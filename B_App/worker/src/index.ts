@@ -3,14 +3,12 @@
 //   /de/reisen/                 početna Reisen (reisen_uebersicht)
 //   /de/reisen/YYYY-MM-DD/      javna stranica dana (reisen_tag; null → 404: dan ne postoji ili još nije zatvoren)
 //   /de/reisen/archiv/          svi zatvoreni dani (reisen_archiv)
-//   /de/regio/<ime>/reisen/, …/JJJJ-MM-TT/, …/archiv/   isto za Regio lige (Sprint 17, R1 iz 10a; javno za sve – R2)
+//   /de/regio/…                Sprint 60: Regio lige ukinute – 301 na /de/ (Reisen regije → /de/reisen/)
 //   /de/reisen/stil.css, fahrt.js, karte-de.svg   statično iz Workera
 //   /de/bahnhof/                svih 81 stanica (bahnhof_liste) – Sprint 05c
 //   /de/bahnhof/{slug}/         stranica stanice (bahnhof_seite; slug = ID s „-“, nepoznat → 404)
 //   /de/erfolge/, /de/erfolge/<id>/   javna stranica Erfolga (Sprint 37-08; erfolge_oeffentlich – zbirno, bez podataka o igraču)
 //   /sitemap.xml, /robots.txt
-//   /de/regio/<ime>/…          Regio igre (Sprint 10b): statično iz web/out/de/regio/<ime>/ (npm run build:alle u web/);
-//                              ovdje dolazi samo ono čega nema – Regio igra koja još nije objavljena ili nepoznata stranica
 // Baza: javni ključ (sb_publishable_…), samo funkcije reisen_* (zbirni podaci, pragovi u bazi). Tajni ključ nikad.
 // Cache (caches.default, samo HTML bez osobnih podataka): dan koji se još mijenja 30 min, zamrznut dan 1 dan,
 // početna 10 min, arhiva i sitemap 1 h, 404 2 min. Okvir „Deine Fahrt“ puni preglednik (fahrt.js).
@@ -32,7 +30,6 @@ import {
   HAUPT,
   LIGEN,
   karteSvg,
-  ligaAusRegio,
   robots,
   seiteArchiv,
   seiteNichtGefunden,
@@ -41,7 +38,6 @@ import {
   sitemap,
   type ArchivTag,
   type Liga,
-  type RegioHeute,
   type TagDaten,
   type Uebersicht,
   type Umgebung,
@@ -81,7 +77,7 @@ async function zoneMelden(req: Request, env: Env): Promise<Response> {
 const TAG = /^\/de\/reisen\/(\d{4}-\d{2}-\d{2})(\/?)$/;
 const BAHNHOF = /^\/de\/bahnhof\/([A-Za-z0-9_-]{2,40})(\/?)$/;
 const ERFOLG = /^\/de\/erfolge\/([a-z0-9_]{2,40})(\/?)$/; // Sprint 37-08
-// Sprint 17 (R1): Reisen Regio lige – /de/regio/<ime>/reisen/[archiv/|JJJJ-MM-TT/]
+// Sprint 60: stare adrese Reisen bivših Regio liga (/de/regio/<ime>/reisen/[archiv/|JJJJ-MM-TT/]) – 301 na /de/reisen/
 const REGIO_REISEN = /^\/de\/regio\/([a-z]+)\/reisen(?:\/(archiv|\d{4}-\d{2}-\d{2}))?(\/?)$/;
 // Reisen stranica (sve lige): liga + vrsta (početna, arhiva, dan)
 type ReisenZiel = { liga: Liga; art: "start" | "archiv" | "tag"; datum?: string };
@@ -90,16 +86,12 @@ function reisenZiel(pfad: string): ReisenZiel | null {
   if (pfad === "/de/reisen/archiv/") return { liga: HAUPT, art: "archiv" };
   const t = pfad.match(TAG);
   if (t && t[2]) return { liga: HAUPT, art: "tag", datum: t[1] };
-  const r = pfad.match(REGIO_REISEN);
-  if (!r || !r[3]) return null;
-  const liga = ligaAusRegio(r[1]);
-  if (!liga) return null;
-  return !r[2] ? { liga, art: "start" } : r[2] === "archiv" ? { liga, art: "archiv" } : { liga, art: "tag", datum: r[2] };
+  return null;
 }
-// Sprint 10a (odluke Kresimira 19. 11. 2026): izdanje igre iz putanje – /de/… = "de", /de/regio/<ime>/… = "de-regio-<ime>"
+// Sprint 60: ostale stare adrese bivših Regio liga – 301 na /de/
 const REGIO = /^\/de\/regio(\/|$)/;
 const SPIEL = "de";
-// p_spiel ide u bazu samo za Regio igre → radi i prije i poslije migracije 10a
+// p_spiel ide u bazu samo za igre osim "de" (zadano u funkcijama baze)
 const mitSpiel = (args: Record<string, unknown>, spiel = SPIEL) => (spiel === "de" ? args : { ...args, p_spiel: spiel });
 const MIN = 60;
 const STUNDE = 60 * MIN;
@@ -133,7 +125,7 @@ async function rpc<T>(env: Env, fn: string, args: Record<string, unknown> = {}):
   return (await r.json()) as T;
 }
 
-// Sprint 16 (O2): popisi kolodvora svih liga (Bundesliga + Regio); liga bez podataka (npr. prije migracije) → null
+// Sprint 16 (O2): popisi kolodvora svih igara; liga bez podataka (npr. prije migracije) → null
 async function alleListen(env: Env): Promise<Record<string, BahnhofListe | null>> {
   const r = await Promise.all(SPIELE.map((s) => rpc<BahnhofListe>(env, "bahnhof_liste", mitSpiel({}, s.id)).catch(() => null)));
   return Object.fromEntries(SPIELE.map((s, i) => [s.id, r[i]]));
@@ -164,7 +156,7 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   if (b) {
     const id = b[1].replace(/-/g, "_");
     if (!istBahnhof(id)) return antwort(seiteNichtGefunden(u, pfad, T("worker.bahnhof_fehlt")), "text/html", STUNDE, 404);
-    // jedna stranica po mjestu: podaci iz svake lige u kojoj je mjesto (najviše 2 poziva: Bundesliga + jedna Regio liga)
+    // jedna stranica po mjestu: podaci iz svake lige u kojoj je mjesto (jedan poziv po igri)
     const ligen = ligenVon(id);
     const r = await Promise.all(ligen.map((s) => rpc<BahnhofDaten | null>(env, "bahnhof_seite", mitSpiel({ p_id: id }, s.id)).catch(() => null)));
     const proLiga = Object.fromEntries(ligen.map((s, i) => [s.id, r[i]]));
@@ -173,14 +165,8 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   }
   const z = reisenZiel(pfad);
   if (z?.art === "start") {
-    // R4: na Bundesligi i današnji trokuti Regio liga („Regio heute“)
-    const regio = z.liga.art === "haupt" ? LIGEN.filter((l) => l.art !== "haupt") : [];
-    const [d, ...r] = await Promise.all([
-      rpc<Uebersicht>(env, "reisen_uebersicht", mitSpiel({}, z.liga.id)),
-      ...regio.map((l) => rpc<Uebersicht>(env, "reisen_uebersicht", mitSpiel({}, l.id)).catch(() => null)),
-    ]);
-    const regioHeute: RegioHeute = regio.map((liga, i) => ({ liga, heute: r[i]?.heute ?? null }));
-    return antwort(seiteUebersicht(u, d, z.liga, regioHeute), "text/html", 10 * MIN);
+    const d = await rpc<Uebersicht>(env, "reisen_uebersicht", mitSpiel({}, z.liga.id));
+    return antwort(seiteUebersicht(u, d, z.liga), "text/html", 10 * MIN);
   }
   if (z?.art === "archiv") return antwort(seiteArchiv(u, await rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({}, z.liga.id)), z.liga), "text/html", STUNDE);
   if (z?.art === "tag" && z.datum) {
@@ -264,28 +250,17 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     if (ef && !ef[2]) return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
     const tag = pfad.match(TAG);
     if (tag && !tag[2]) return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
+    // Sprint 60 (odluka Kresimira 4. 12. 2026): Regio lige ukinute – stare adrese vode na glavnu igru
     const rr = pfad.match(REGIO_REISEN);
-    if (rr && !rr[3]) return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
-    const reisenRegio = !!(rr && ligaAusRegio(rr[1]));
+    if (rr) return Response.redirect(`${url.origin}/de/reisen/${rr[2] ? `${rr[2]}/` : ""}`, 301);
+    if (REGIO.test(pfad)) return Response.redirect(`${url.origin}/de/`, 301);
 
     // statično iz Workera
     if (pfad === "/de/reisen/stil.css") return antwort(stil(daten.cssVars, (daten as { kopfCss?: string }).kopfCss ?? ""), "text/css", 24 * STUNDE);
     if (pfad === "/de/reisen/fahrt.js") return antwort(KLIENT_JS, "text/javascript", STUNDE);
     if (pfad === "/de/reisen/karte-de.svg") return antwort(karteSvg(), "image/svg+xml", 7 * 24 * STUNDE);
-    // Sprint 16: osnovne karte Regio liga za stranice kolodvora (/de/reisen/karte-de-regio-<ime>.svg)
-    const ks = pfad.match(/^\/de\/reisen\/karte-(de-regio-[a-z]+)\.svg$/);
-    if (ks) {
-      const svg = karteSvgLiga(ks[1]);
-      if (svg) return antwort(svg, "image/svg+xml", 7 * 24 * STUNDE);
-    }
 
-    // Regio (10b): objavljena Regio igra je u statičnim datotekama (assets); ovamo dolazi samo ono čega nema
-    if (REGIO.test(pfad) && !reisenRegio) {
-      const uR: Umgebung = { origin: url.origin, supabaseUrl: env.SUPABASE_URL, publishableKey: "", indexieren: false };
-      return antwort(seiteNichtGefunden(uR, pfad, T("worker.region_bald")), "text/html", 10 * MIN, 404);
-    }
-
-    const istSeite = pfad.startsWith("/de/reisen/") || reisenRegio || pfad.startsWith("/de/bahnhof/") || pfad.startsWith("/de/erfolge/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
+    const istSeite = pfad.startsWith("/de/reisen/") || pfad.startsWith("/de/bahnhof/") || pfad.startsWith("/de/erfolge/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
     if (!istSeite) {
       // nije datoteka igre (inače bi je assets već poslao): 404 stranica igre
       const r = await env.ASSETS.fetch(new Request(`${url.origin}/404.html`));
@@ -299,7 +274,7 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
       indexieren: env.INDEXIEREN === "1",
       analyticsToken: env.CF_ANALYTICS_TOKEN ?? "",
     };
-    // Sprint 16: filtar popisa kolodvora po ligi (?liga=de-regio-nord) – samo poznate lige, dio ključa cachea
+    // Sprint 16: filtar popisa kolodvora po ligi (?liga=<id>) – samo poznate lige, dio ključa cachea
     const ligaParam = url.searchParams.get("liga");
     const liga = pfad === "/de/bahnhof/" && ligaParam && SPIELE.some((s) => s.id === ligaParam) ? ligaParam : null;
     const cache = caches.default;

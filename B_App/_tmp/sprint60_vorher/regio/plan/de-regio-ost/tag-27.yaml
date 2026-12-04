@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 27, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Cottbus – Halberstadt: 355 km über Bautzen
+#   Cottbus – Waren (Müritz): 309 km über Schwedt/Oder
+#   Halberstadt – Waren (Müritz): 333 km über Lutherstadt Wittenberg
+format: 2
+tag: 27
+netz: de-regio-ost
+stationen:
+  - cottbus
+  - halberstadt
+  - waren
+trassen:
+  cottbus>halberstadt:
+    ueber: [bautzen]
+    km: 355
+    ids: [cottbus, hoyerswerda, bautzen, bad_schandau, dresden, meissen, riesa, leipzig, halle, quedlinburg, halberstadt]
+  halberstadt>cottbus:
+    ueber: [bautzen]
+    km: 355
+    ids: [halberstadt, quedlinburg, halle, leipzig, riesa, meissen, dresden, bad_schandau, bautzen, hoyerswerda, cottbus]
+  cottbus>waren:
+    ueber: [schwedt_oder]
+    km: 309
+    ids: [cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, schwedt_oder, prenzlau, neustrelitz, waren]
+  waren>cottbus:
+    ueber: [schwedt_oder]
+    km: 309
+    ids: [waren, neustrelitz, prenzlau, schwedt_oder, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus]
+  halberstadt>waren:
+    ueber: [wittenberg]
+    km: 333
+    ids: [halberstadt, magdeburg, dessau_rosslau, wittenberg, brandenburg, neuruppin, neustrelitz, waren]
+  waren>halberstadt:
+    ueber: [wittenberg]
+    km: 333
+    ids: [waren, neustrelitz, neuruppin, brandenburg, wittenberg, dessau_rosslau, magdeburg, halberstadt]
+hinfahrt:
+  - kat_ost_e90_09_03_07
+  - kat_ost_e90_06_01_07
+  - kat_ost_e90_20_04_07
+  - kat_ost_e90_15_03_02
+  - kat_ost_e90_18_05_02
+  - kat_ost_e90_23_06_07

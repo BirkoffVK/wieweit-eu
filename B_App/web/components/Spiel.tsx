@@ -1,18 +1,17 @@
 "use client";
 // Igra – ljuska (Sprint 12, odluke Kresimira 20. 11. 2026): jedna aplikacija za sve lige.
-//   Spiel        – učitava aktivnu ligu (Bundesliga ugrađena, Regio iz public/daten/) i na promjenu lige iznova složi igru
-//   SpielAnsicht – prikazi (Heute · Karte · Mehr · Fahrgast · Regeln), dan igre, Regio zaključavanje
+//   Spiel        – učitava aktivnu ligu (Bundesliga ugrađena, ostale glavne igre iz public/daten/) i na promjenu lige iznova složi igru
+//   SpielAnsicht – prikazi (Heute · Karte · Mehr · Fahrgast · Regeln), dan igre
 //   igra dana    – components/spiel/ (Partie, Tagesbilanz, Antworten, Teile, allgemein)
-// Adresa: / = Bundesliga, /de/regio/<ime>/ = Regio liga (statične ulazne stranice, app/de/regio/[regio]); promjena lige
+// Adresa: /de/ = Bundesliga (Sprint 60: Regio lige ukinute, Worker stare /de/regio/… šalje na /de/); promjena lige
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
-import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, regioOffen, startMerken, type Liga } from "@/lib/liga";
+import { DUELL_EVENT, SERVER_AKTIV, tageLaden, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { D, SPIEL_ID } from "@/lib/spieldaten";
+import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, startMerken, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
-import { tagFehler } from "@/lib/dreieck";
-import { RegioSperre } from "./Abo";
+import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
 import { ErfolgeAnsicht } from "./Erfolge";
@@ -134,6 +133,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
     try {
       const l = await ligaLaden(id);
       await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
+      await tageLaden(l.id, l.D).catch(() => {}); // 61-04: dani igre iz baze (bez veze ostaju dani iz builda, ako ih ima)
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
       setFehler(null);
@@ -344,18 +344,6 @@ function SpielAnsicht() {
     },
     [ansichtSetzen]
   );
-  // 06b (odluke Kresimira 20. 11. 2026): Regio samo s Aboom ili probom za ovu ligu – ovdje prikaz, server odbija vožnju (403)
-  const [regio, setRegio] = useState<{ ok: boolean; st: AboStatus | null } | null>(REGIO && SERVER_AKTIV ? null : { ok: true, st: null });
-  useEffect(() => {
-    if (!REGIO || !SERVER_AKTIV) return;
-    const pruefen = () =>
-      meinStatus()
-        .then((st) => setRegio({ ok: !st || st.spiele.includes(SPIEL_ID), st })) // bez migracije 06b: ne blokirati
-        .catch(() => setRegio({ ok: true, st: null }));
-    pruefen();
-    window.addEventListener(ABO_EVENT, pruefen);
-    return () => window.removeEventListener(ABO_EVENT, pruefen);
-  }, []);
   if (tagNr == null)
     return (
       <main className="seite">
@@ -379,7 +367,7 @@ function SpielAnsicht() {
       marke={{ duell: duellDranZahl, ligen: gruppeDranZahl }}
     />
   );
-  // za ovaj dan još nema plana ili plan nije valjan Tagesdreieck
+  // za ovaj dan još nema plana ili plan nije valjan (Sprint 60: jedna trasa Von → cilj)
   const planFehler = tagFehler(D.tage[tagNr - 1]);
   if (planFehler && ansicht === "heute")
     return (
@@ -405,16 +393,7 @@ function SpielAnsicht() {
       {/* Sprint 37-08: proslava novog Erfolga – najviše jedna dnevno */}
       <ProslavaHost />
       <div hidden={ansicht !== "heute"}>
-        {planFehler ? null : !regio ? (
-          <main className="seite">
-            <p className="leise">{t("allgemein.laedt")}</p>
-          </main>
-        ) : REGIO && !regioOffen(ligaInfo(SPIEL_ID)) ? (
-          // Test 24. 11. 2026 (odluka Kresimira): Regio liga danas nije u trokutu – zatvorena za sve
-          <RegioSperre status={regio.st} nav={nav} geschlossen />
-        ) : !regio.ok ? (
-          <RegioSperre status={regio.st} nav={nav} />
-        ) : (
+        {planFehler ? null : (
           <Partie
             key={tagNr}
             tagNr={tagNr}

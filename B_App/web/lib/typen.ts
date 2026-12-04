@@ -1,5 +1,5 @@
 // p (Test 24. 11. 2026): udio igrača s tim odgovorom (0–1) – sa servera, konačno nakon ponoći
-export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number };
+export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number; k?: string }; // k = šifra odgovora (63-03a, samo puni dan na serveru)
 
 export type Frage = {
   id: string;
@@ -27,15 +27,11 @@ export type Regeln = {
   jackpot: Fahrzeug;
   radar_ab_km: number;
   radar_km: number;
-  rueckfahrt_sperre_h: number;
-  rueckfahrt_spaetestens?: string;
-  rueckfahrt_sperre_spaet_h?: number;
   seltenheit_min_fahrten?: number; // Sprint 03e: prag za rijetkost iz odgovora igrača
   seltenheit_k?: number; // Sprint 03e: seltenheit = 1 − ln(1 + k·udio) / ln(1 + k)
   km_anteil_min?: number; // Sprint 09e: km = trasa × (min + (max − min) × seltenheit)
   km_anteil_max?: number;
-  fragen_pro_tag?: number; // Sprint 10b: Regio 6
-  rueckfahrt?: boolean; // Sprint 10b: Regio false (samo Hinfahrt)
+  fragen_pro_tag?: number; // Sprint 60: 8 pitanja dnevno
 };
 
 export type Station = { id: string; name: string; x: number; y: number; typ: string };
@@ -52,17 +48,16 @@ export type Netz = { orte: Station[]; kanten: [string, string, number][] };
 // trasa smjera Von → Nach (krivudava, iz plana): usputni gradovi, km i sve stanice redom
 export type Trasse = { ueber: string[]; km: number; ids: string[] };
 
-// Tagesdreieck (Sprint 01): 3 stanice; svaka je polazište s točno 2 cilja (preostale dvije) → 6 smjerova, 3 para.
-// Ciljevi se ne spremaju posebno nego izvode iz `stationen` (lib/dreieck.ts). Učitani dan provjerava `tagFehler`.
+// Vožnja dana (Sprint 60, odluke Kresimira 4. 12. 2026): jedna trasa Von → cilj, ista za sve, uvijek jedan smjer; igraču se na početku
+// pokazuje samo Von, cilj (i cijela dionica) tek na kraju vožnje. 8 pitanja, sva iz Kataloga (bez lokalnog pitanja, bez Rückfahrta).
+// Učitani dan provjerava `tagFehler` (lib/tagplan.ts).
 export type Tag = {
   tag: number;
-  format: 2;
-  stationen: [string, string, string];
-  trassen: Record<string, Trasse>; // ključ "von>nach", svih 6 smjerova
-  hin: Frage[];
-  rueck: Frage[];
-  // platz/rueck_platz: mjesto koje zamjenjuje lokalno pitanje; je_ort: mjesto → [šifra za Hin, šifra za Rück] (→ Spieldaten.routenfragen)
-  routenfrage: { platz: number; rueck_platz: number; je_ort: Record<string, string[]> };
+  format: 3;
+  von: string;
+  ziel: string;
+  trasse: Trasse;
+  fragen: Frage[];
 };
 
 // Sprint 10b: izdanje igre (content/spiele.yaml)
@@ -81,7 +76,6 @@ export type Spieldaten = {
   klein: Klein[];
   texte: Record<string, { gruss: string; text: string }>;
   tage: Tag[];
-  routenfragen?: Record<string, Frage>;
 };
 
 export type Versuch = { text: string; grund: string; zeit?: string }; // zeit: vrijeme upisa (Sprint 03b, red za pregled)
@@ -106,4 +100,4 @@ export type Ergebnis = {
   anteil?: number;
 };
 
-export type Modus = "hin" | "rueck";
+export type Modus = "hin"; // Sprint 60: samo jedna vožnja dnevno (stupac direction u bazi ostaje)

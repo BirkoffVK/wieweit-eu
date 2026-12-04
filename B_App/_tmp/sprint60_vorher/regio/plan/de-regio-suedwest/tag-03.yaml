@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 3, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Mannheim – Konstanz: 324 km über Schwäbisch Gmünd
+#   Mannheim – Marburg: 315 km über Bad Mergentheim
+#   Konstanz – Marburg: 394 km über Rottweil, Tübingen
+format: 2
+tag: 3
+netz: de-regio-suedwest
+stationen:
+  - mannheim
+  - konstanz
+  - marburg
+trassen:
+  mannheim>konstanz:
+    ueber: [schwaebisch_gmuend]
+    km: 324
+    ids: [mannheim, heidelberg, heilbronn, schwaebisch_hall, schwaebisch_gmuend, goeppingen, ulm, biberach, sigmaringen, konstanz]
+  konstanz>mannheim:
+    ueber: [schwaebisch_gmuend]
+    km: 324
+    ids: [konstanz, sigmaringen, biberach, ulm, goeppingen, schwaebisch_gmuend, schwaebisch_hall, heilbronn, heidelberg, mannheim]
+  mannheim>marburg:
+    ueber: [bad_mergentheim]
+    km: 315
+    ids: [mannheim, heidelberg, heilbronn, bad_mergentheim, wertheim, hanau, frankfurt, bad_homburg, giessen, marburg]
+  marburg>mannheim:
+    ueber: [bad_mergentheim]
+    km: 315
+    ids: [marburg, giessen, bad_homburg, frankfurt, hanau, wertheim, bad_mergentheim, heilbronn, heidelberg, mannheim]
+  konstanz>marburg:
+    ueber: [rottweil, tuebingen]
+    km: 394
+    ids: [konstanz, tuttlingen, rottweil, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, bad_homburg, giessen, marburg]
+  marburg>konstanz:
+    ueber: [tuebingen, rottweil]
+    km: 394
+    ids: [marburg, giessen, bad_homburg, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, rottweil, tuttlingen, konstanz]
+hinfahrt:
+  - kat_suedwest_e90_15_04_04
+  - kat_suedwest_e90_22_05_09
+  - kat_suedwest_e90_21_04_09
+  - kat_suedwest_e90_13_05_09
+  - kat_suedwest_e90_01_06_05
+  - kat_suedwest_e90_08_05_04

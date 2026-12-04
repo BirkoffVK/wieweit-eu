@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 18, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Aachen – Ludwigshafen am Rhein: 364 km über Krefeld
+#   Aachen – Hamm: 316 km über Bonn, Bocholt
+#   Ludwigshafen am Rhein – Hamm: 355 km über Düsseldorf, Bochum
+format: 2
+tag: 18
+netz: de-regio-west
+stationen:
+  - aachen
+  - ludwigshafen
+  - hamm
+trassen:
+  aachen>ludwigshafen:
+    ueber: [krefeld]
+    km: 364
+    ids: [aachen, dueren, moenchengladbach, krefeld, duesseldorf, koeln, bonn, mayen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen]
+  ludwigshafen>aachen:
+    ueber: [krefeld]
+    km: 364
+    ids: [ludwigshafen, worms, bad_kreuznach, bingen, koblenz, mayen, bonn, koeln, duesseldorf, krefeld, moenchengladbach, dueren, aachen]
+  aachen>hamm:
+    ueber: [bonn, bocholt]
+    km: 316
+    ids: [aachen, dueren, euskirchen, bonn, koeln, duesseldorf, krefeld, xanten, bocholt, recklinghausen, dortmund, hamm]
+  hamm>aachen:
+    ueber: [bocholt, bonn]
+    km: 316
+    ids: [hamm, dortmund, recklinghausen, bocholt, xanten, krefeld, duesseldorf, koeln, bonn, euskirchen, dueren, aachen]
+  ludwigshafen>hamm:
+    ueber: [duesseldorf, bochum]
+    km: 355
+    ids: [ludwigshafen, worms, bad_kreuznach, bingen, koblenz, mayen, bonn, koeln, duesseldorf, wuppertal, bochum, dortmund, hamm]
+  hamm>ludwigshafen:
+    ueber: [bochum, duesseldorf]
+    km: 355
+    ids: [hamm, dortmund, bochum, wuppertal, duesseldorf, koeln, bonn, mayen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen]
+hinfahrt:
+  - kat_west_e90_20_06_03
+  - kat_west_e90_01_03_03
+  - kat_west_e90_18_02_08
+  - kat_west_e90_23_04_08
+  - kat_west_e90_15_02_03
+  - kat_west_e90_03_02_08

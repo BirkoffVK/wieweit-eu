@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 35, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Erfurt – Dresden: 305 km über Nordhausen
+#   Erfurt – Waren (Müritz): 373 km über Nordhausen
+#   Dresden – Waren (Müritz): 400 km über Schwedt/Oder
+format: 2
+tag: 35
+netz: de-regio-ost
+stationen:
+  - erfurt
+  - dresden
+  - waren
+trassen:
+  erfurt>dresden:
+    ueber: [nordhausen]
+    km: 305
+    ids: [erfurt, nordhausen, quedlinburg, halle, leipzig, riesa, meissen, dresden]
+  dresden>erfurt:
+    ueber: [nordhausen]
+    km: 305
+    ids: [dresden, meissen, riesa, leipzig, halle, quedlinburg, nordhausen, erfurt]
+  erfurt>waren:
+    ueber: [nordhausen]
+    km: 373
+    ids: [erfurt, nordhausen, quedlinburg, halberstadt, magdeburg, stendal, neuruppin, neustrelitz, waren]
+  waren>erfurt:
+    ueber: [nordhausen]
+    km: 373
+    ids: [waren, neustrelitz, neuruppin, stendal, magdeburg, halberstadt, quedlinburg, nordhausen, erfurt]
+  dresden>waren:
+    ueber: [schwedt_oder]
+    km: 400
+    ids: [dresden, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, schwedt_oder, prenzlau, neustrelitz, waren]
+  waren>dresden:
+    ueber: [schwedt_oder]
+    km: 400
+    ids: [waren, neustrelitz, prenzlau, schwedt_oder, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, dresden]
+hinfahrt:
+  - kat_ost_e90_09_04_02
+  - kat_ost_e90_01_05_03
+  - kat_ost_e90_21_02_07
+  - kat_ost_e90_15_06_07
+  - kat_ost_e90_14_03_07
+  - kat_ost_e90_07_03_02

@@ -1,0 +1,49 @@
+# Tag 54 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Neubrandenburg – Dortmund: 752 km über Chemnitz
+#   Neubrandenburg – Lindau: 955 km über Braunschweig, Karlsruhe
+#   Dortmund – Lindau: 721 km über Bamberg, Tübingen
+format: 2
+tag: 54
+netz: de
+stationen:
+  - neubrandenburg
+  - dortmund
+  - lindau
+trassen:
+  neubrandenburg>dortmund:
+    ueber: [chemnitz]
+    km: 752
+    ids: [neubrandenburg, neuruppin, potsdam, wittenberg, leipzig, chemnitz, zwickau, jena, erfurt, eisenach, kassel, paderborn, dortmund]
+  dortmund>neubrandenburg:
+    ueber: [chemnitz]
+    km: 752
+    ids: [dortmund, paderborn, kassel, eisenach, erfurt, jena, zwickau, chemnitz, leipzig, wittenberg, potsdam, neuruppin, neubrandenburg]
+  neubrandenburg>lindau:
+    ueber: [braunschweig, karlsruhe]
+    km: 955
+    ids: [neubrandenburg, neuruppin, magdeburg, braunschweig, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, stuttgart, tuebingen, konstanz, lindau]
+  lindau>neubrandenburg:
+    ueber: [karlsruhe, braunschweig]
+    km: 955
+    ids: [lindau, konstanz, tuebingen, stuttgart, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, braunschweig, magdeburg, neuruppin, neubrandenburg]
+  dortmund>lindau:
+    ueber: [bamberg, tuebingen]
+    km: 721
+    ids: [dortmund, paderborn, kassel, eisenach, bamberg, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz, lindau]
+  lindau>dortmund:
+    ueber: [tuebingen, bamberg]
+    km: 721
+    ids: [lindau, konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, bamberg, eisenach, kassel, paderborn, dortmund]
+hinfahrt:
+  - monde
+  - kat_e01_06_01_05
+  - kat_e01_23_04_09
+  - sternzeichen
+  - kat_e01_08_05_06
+  - kat_e01_15_02_04
+  - kat_e01_21_05_05
+  - kat_e01_02_03_04
+routenfrage:
+  ersetzt_platz: 2

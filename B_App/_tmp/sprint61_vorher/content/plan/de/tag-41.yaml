@@ -1,0 +1,49 @@
+# Tag 41 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Tübingen: 791 km über Marburg
+#   Görlitz – Oldenburg: 776 km über Neuruppin, Paderborn
+#   Tübingen – Oldenburg: 717 km über Trier
+format: 2
+tag: 41
+netz: de
+stationen:
+  - goerlitz
+  - tuebingen
+  - oldenburg
+trassen:
+  goerlitz>tuebingen:
+    ueber: [marburg]
+    km: 791
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, tuebingen]
+  tuebingen>goerlitz:
+    ueber: [marburg]
+    km: 791
+    ids: [tuebingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>oldenburg:
+    ueber: [neuruppin, paderborn]
+    km: 776
+    ids: [goerlitz, cottbus, berlin, neuruppin, magdeburg, braunschweig, hannover, paderborn, bielefeld, osnabrueck, oldenburg]
+  oldenburg>goerlitz:
+    ueber: [paderborn, neuruppin]
+    km: 776
+    ids: [oldenburg, osnabrueck, bielefeld, paderborn, hannover, braunschweig, magdeburg, neuruppin, berlin, cottbus, goerlitz]
+  tuebingen>oldenburg:
+    ueber: [trier]
+    km: 717
+    ids: [tuebingen, stuttgart, karlsruhe, kaiserslautern, saarbruecken, trier, koblenz, siegen, dortmund, muenster, osnabrueck, oldenburg]
+  oldenburg>tuebingen:
+    ueber: [trier]
+    km: 717
+    ids: [oldenburg, osnabrueck, muenster, dortmund, siegen, koblenz, trier, saarbruecken, kaiserslautern, karlsruhe, stuttgart, tuebingen]
+hinfahrt:
+  - getreide
+  - kat_e01_07_04_05
+  - kat_e01_13_01_07
+  - kat_e01_16_01_06
+  - kat_e01_18_02_10
+  - kat_e01_02_06_10
+  - kat_e01_17_02_08
+  - huelsenfruechte
+routenfrage:
+  ersetzt_platz: 8

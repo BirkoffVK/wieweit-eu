@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 6, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Speyer – Minden: 391 km über Mainz
+#   Speyer – Lüdenscheid: 342 km über Ludwigshafen am Rhein, Düsseldorf
+#   Minden – Lüdenscheid: 310 km über Krefeld
+format: 2
+tag: 6
+netz: de-regio-west
+stationen:
+  - speyer
+  - minden
+  - luedenscheid
+trassen:
+  speyer>minden:
+    ueber: [mainz]
+    km: 391
+    ids: [speyer, ludwigshafen, worms, mainz, bingen, koblenz, siegen, winterberg, brilon, paderborn, detmold, minden]
+  minden>speyer:
+    ueber: [mainz]
+    km: 391
+    ids: [minden, detmold, paderborn, brilon, winterberg, siegen, koblenz, bingen, mainz, worms, ludwigshafen, speyer]
+  speyer>luedenscheid:
+    ueber: [ludwigshafen, duesseldorf]
+    km: 342
+    ids: [speyer, ludwigshafen, worms, bad_kreuznach, bingen, koblenz, mayen, bonn, koeln, duesseldorf, wuppertal, hagen, luedenscheid]
+  luedenscheid>speyer:
+    ueber: [duesseldorf, ludwigshafen]
+    km: 342
+    ids: [luedenscheid, hagen, wuppertal, duesseldorf, koeln, bonn, mayen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen, speyer]
+  minden>luedenscheid:
+    ueber: [krefeld]
+    km: 310
+    ids: [minden, bielefeld, guetersloh, muenster, recklinghausen, bochum, essen, duisburg, krefeld, duesseldorf, wuppertal, hagen, luedenscheid]
+  luedenscheid>minden:
+    ueber: [krefeld]
+    km: 310
+    ids: [luedenscheid, hagen, wuppertal, duesseldorf, krefeld, duisburg, essen, bochum, recklinghausen, muenster, guetersloh, bielefeld, minden]
+hinfahrt:
+  - kat_west_e90_03_04_08
+  - kat_west_e90_08_04_08
+  - kat_west_e90_17_01_03
+  - kat_west_e90_24_03_08
+  - kat_west_e90_05_02_08
+  - kat_west_e90_04_02_03

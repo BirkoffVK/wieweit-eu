@@ -1,0 +1,49 @@
+# Tag 8 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Rügen – München: 756 km über Leipzig
+#   Rügen – Köln: 732 km über Paderborn, Osnabrück
+#   München – Köln: 719 km über Freiburg im Breisgau
+format: 2
+tag: 8
+netz: de
+stationen:
+  - ruegen
+  - muenchen
+  - koeln
+trassen:
+  ruegen>muenchen:
+    ueber: [leipzig]
+    km: 756
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, leipzig, zwickau, bayreuth, nuernberg, ingolstadt, muenchen]
+  muenchen>ruegen:
+    ueber: [leipzig]
+    km: 756
+    ids: [muenchen, ingolstadt, nuernberg, bayreuth, zwickau, leipzig, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>koeln:
+    ueber: [paderborn, osnabrueck]
+    km: 732
+    ids: [ruegen, rostock, schwerin, lueneburg, hannover, paderborn, bielefeld, osnabrueck, muenster, dortmund, essen, duesseldorf, koeln]
+  koeln>ruegen:
+    ueber: [osnabrueck, paderborn]
+    km: 732
+    ids: [koeln, duesseldorf, essen, dortmund, muenster, osnabrueck, bielefeld, paderborn, hannover, lueneburg, schwerin, rostock, ruegen]
+  muenchen>koeln:
+    ueber: [freiburg]
+    km: 719
+    ids: [muenchen, augsburg, ulm, konstanz, freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln]
+  koeln>muenchen:
+    ueber: [freiburg]
+    km: 719
+    ids: [koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg, konstanz, ulm, augsburg, muenchen]
+hinfahrt:
+  - kat_e01_09_01_09
+  - kat_e01_06_04_03
+  - kat_e01_15_01_10
+  - kat_e01_22_01_03
+  - kat_e01_17_04_09
+  - kat_e01_01_03_02
+  - kat_e01_24_02_05
+  - kat_e01_20_04_02
+routenfrage:
+  ersetzt_platz: 4

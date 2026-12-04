@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 2, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Hof – Kempten (Allgäu): 400 km über Weiden in der Oberpfalz, Regensburg
+#   Hof – Berchtesgaden: 379 km über Weiden in der Oberpfalz
+#   Kempten (Allgäu) – Berchtesgaden: 326 km über Neu-Ulm
+format: 2
+tag: 2
+netz: de-regio-bayern
+stationen:
+  - hof
+  - kempten
+  - berchtesgaden
+trassen:
+  hof>kempten:
+    ueber: [weiden, regensburg]
+    km: 400
+    ids: [hof, kulmbach, bayreuth, weiden, amberg, regensburg, ingolstadt, augsburg, kaufbeuren, kempten]
+  kempten>hof:
+    ueber: [regensburg, weiden]
+    km: 400
+    ids: [kempten, kaufbeuren, augsburg, ingolstadt, regensburg, amberg, weiden, bayreuth, kulmbach, hof]
+  hof>berchtesgaden:
+    ueber: [weiden]
+    km: 379
+    ids: [hof, kulmbach, bayreuth, weiden, amberg, regensburg, landshut, altoetting, traunstein, bad_reichenhall, berchtesgaden]
+  berchtesgaden>hof:
+    ueber: [weiden]
+    km: 379
+    ids: [berchtesgaden, bad_reichenhall, traunstein, altoetting, landshut, regensburg, amberg, weiden, bayreuth, kulmbach, hof]
+  kempten>berchtesgaden:
+    ueber: [neu_ulm]
+    km: 326
+    ids: [kempten, memmingen, neu_ulm, augsburg, muenchen, rosenheim, prien, traunstein, bad_reichenhall, berchtesgaden]
+  berchtesgaden>kempten:
+    ueber: [neu_ulm]
+    km: 326
+    ids: [berchtesgaden, bad_reichenhall, traunstein, prien, rosenheim, muenchen, augsburg, neu_ulm, memmingen, kempten]
+hinfahrt:
+  - kat_bayern_e90_24_01_10
+  - kat_bayern_e90_09_01_10
+  - kat_bayern_e90_23_03_05
+  - kat_bayern_e90_20_04_10
+  - kat_bayern_e90_19_04_10
+  - kat_bayern_e90_07_04_10

@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 4, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lindau – Deggendorf: 397 km über Nördlingen
+#   Lindau – Donauwörth: 349 km über Bad Tölz, Freising
+#   Deggendorf – Donauwörth: 314 km über Weiden in der Oberpfalz, Nördlingen
+format: 2
+tag: 4
+netz: de-regio-bayern
+stationen:
+  - lindau
+  - deggendorf
+  - donauwoerth
+trassen:
+  lindau>deggendorf:
+    ueber: [noerdlingen]
+    km: 397
+    ids: [lindau, kempten, memmingen, neu_ulm, noerdlingen, donauwoerth, eichstaett, ingolstadt, regensburg, straubing, deggendorf]
+  deggendorf>lindau:
+    ueber: [noerdlingen]
+    km: 397
+    ids: [deggendorf, straubing, regensburg, ingolstadt, eichstaett, donauwoerth, noerdlingen, neu_ulm, memmingen, kempten, lindau]
+  lindau>donauwoerth:
+    ueber: [bad_toelz, freising]
+    km: 349
+    ids: [lindau, oberstdorf, fuessen, garmisch, bad_toelz, starnberg, muenchen, freising, augsburg, donauwoerth]
+  donauwoerth>lindau:
+    ueber: [freising, bad_toelz]
+    km: 349
+    ids: [donauwoerth, augsburg, freising, muenchen, starnberg, bad_toelz, garmisch, fuessen, oberstdorf, lindau]
+  deggendorf>donauwoerth:
+    ueber: [weiden, noerdlingen]
+    km: 314
+    ids: [deggendorf, straubing, cham, weiden, amberg, neumarkt, gunzenhausen, noerdlingen, donauwoerth]
+  donauwoerth>deggendorf:
+    ueber: [noerdlingen, weiden]
+    km: 314
+    ids: [donauwoerth, noerdlingen, gunzenhausen, neumarkt, amberg, weiden, cham, straubing, deggendorf]
+hinfahrt:
+  - kat_bayern_e90_03_03_05
+  - kat_bayern_e90_19_01_10
+  - kat_bayern_e90_22_04_10
+  - kat_bayern_e90_14_01_10
+  - kat_bayern_e90_16_06_10
+  - kat_bayern_e90_21_05_10

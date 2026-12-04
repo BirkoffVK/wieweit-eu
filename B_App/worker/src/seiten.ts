@@ -60,18 +60,16 @@ export type Umgebung = { origin: string; supabaseUrl: string; publishableKey: st
 // 44-04: igra je na putanji jezika (/de/) – zaglavlje i sitemap vode izravno onamo (ne preko „/“)
 const START = ((daten as { spiele?: { art: string; pfad: string }[] }).spiele ?? []).find((s) => s.art === "haupt")?.pfad ?? "/de/";
 const ST = daten.stationen as Record<string, { n: string; x: number; y: number }>;
-// Sprint 16: sva mjesta svih liga (poveznice na stranice kolodvora i za Regio mjesta)
+// Sprint 16: sva mjesta svih liga (poveznice na stranice kolodvora)
 const ORTE = daten.orte as unknown as Record<string, { n: string }>;
 
 // Sprint 17 (odluke Kresimira 22. 11. 2026, A_Doku/AC_Sprint/17_Sprint_Reisen.md): Reisen za sve lige.
-// R1 (iz 10a): Bundesliga /de/reisen/…, Regio /de/regio/<ime>/reisen/…; R2: javno za sve; R3/R7: isti pragovi i indeks.
+// R1 (iz 10a): Bundesliga /de/reisen/… (Sprint 60: Regio lige ukinute); R2: javno za sve; R3/R7: isti pragovi i indeks.
 export type Liga = { id: string; name: string; kurz: string; art: string; pfad: string };
 export const LIGEN = daten.spiele as Liga[];
 export const HAUPT = LIGEN.find((s) => s.art === "haupt") ?? LIGEN[0];
-const regioName = (s: Liga) => s.id.replace(/^de-regio-/, "");
-export const reisenBasis = (s: Liga) => (s.art === "haupt" ? "/de/reisen/" : `/de/regio/${regioName(s)}/reisen/`);
-export const ligaTitel = (s: Liga) => (s.art === "haupt" ? T("liga.bundesliga") : T("liga.regio_name", { kurz: s.kurz }));
-export const ligaAusRegio = (ime: string) => LIGEN.find((s) => s.art === "regio" && regioName(s) === ime) ?? null;
+export const reisenBasis = (s: Liga) => `${s.pfad}reisen/`;
+export const ligaTitel = (s: Liga) => (s.id === "de" ? T("liga.bundesliga") : s.name);
 type OrtVoll = { n: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
 const OV = daten.orte as unknown as Record<string, OrtVoll>;
 const KARTEN = daten.karten as unknown as Record<string, { w: number; h: number; box: number[] }>;
@@ -214,12 +212,8 @@ function karte(t: { stationen: string[]; trassen: TagDaten["trassen"] }, liga: L
     const p = OV[id]?.s[liga.id];
     return p ? { id, x: p[0], y: p[1], n: OV[id].n } : null;
   };
-  const [a, b, c] = t.stationen;
-  const paare = [
-    [a, b],
-    [a, c],
-    [b, c],
-  ];
+  // Sprint 60: dan ima jednu trasu (2 kolodvora); stari dani s trokutom (3) i dalje rade
+  const paare = t.stationen.flatMap((x, i) => t.stationen.slice(i + 1).map((y) => [x, y]));
   const linien = paare
     .map(([x, y]) => tr[`${x}>${y}`]?.ids ?? tr[`${y}>${x}`]?.ids ?? [x, y])
     .map((ids) => ids.map(pos).filter((p): p is P => p !== null))
@@ -287,13 +281,9 @@ function histogramm(h: Histo): string {
 }
 
 function strecken(t: TagDaten): string {
-  const [a, b, c] = t.stationen;
   const tr = t.trassen ?? {};
-  return `<ul>${[
-    [a, b],
-    [a, c],
-    [b, c],
-  ]
+  return `<ul>${t.stationen
+    .flatMap((x, i) => t.stationen.slice(i + 1).map((y) => [x, y]))
     .map(([x, y]) => {
       const s = tr[`${x}>${y}`] ?? tr[`${y}>${x}`];
       return `<li>${bahnhofLink(x)} – ${bahnhofLink(y)}${s ? `: ${esc(T("einheit.km", { n: zahl(s.km) }))}${s.ueber.length ? ` ${esc(T("bilanz.ueber"))} ${s.ueber.map(bahnhofLink).join(", ")}` : ""}` : ""}</li>`;
@@ -329,25 +319,22 @@ function schwersteKarte(f: Frage | null, titel: string): string {
 <p class="leise klein">${esc(T("worker.schwerste_text", { wert, n: zahl(f.anzahl_antworten) }))}</p></section>`;
 }
 
-// ---------- stranica dana: /de/reisen/YYYY-MM-DD/ i /de/regio/<ime>/reisen/YYYY-MM-DD/ ----------
+// ---------- stranica dana: /de/reisen/YYYY-MM-DD/ ----------
 export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = HAUPT, amSelbenTag: Liga[] = []): string {
-  const regio = liga.art !== "haupt";
   const basis = reisenBasis(liga);
-  const spielName = regio ? T("worker.spielname_regio", { liga: ligaTitel(liga) }) : T("meta.seitenname");
+  const spielName = T("meta.seitenname");
   const titel = T("worker.tag_titel", { spiel: spielName, datum: datumKurz(t.datum), jahr: t.datum.slice(0, 4), dreieck: dreieck(t.stationen) });
-  const beschreibung = `${regio ? `${ligaTitel(liga)} · ` : ""}${T("worker.tag_beschreibung", { n: t.tag, dreieck: dreieck(t.stationen), fahrten: t.statistik_ok ? T("worker.tag_beschreibung_fahrten", { n: zahl(t.fahrten) }) : "" })}`;
+  const beschreibung = `${T("worker.tag_beschreibung", { n: t.tag, dreieck: dreieck(t.stationen), fahrten: t.statistik_ok ? T("worker.tag_beschreibung_fahrten", { n: zahl(t.fahrten) }) : "" })}`;
   const st = t.statistik;
   // pitanje koje taj dan nitko nije dobio (zadano mjesto zamijenila su lokalna pitanja) se ne prikazuje (19. 11. 2026)
   const gestellt = (f: Frage) => t.fahrten === 0 || f.fahrten > 0;
   const hin = t.fragen.filter((f) => f.richtung === "hin" && gestellt(f));
-  const rueck = t.fragen.filter((f) => f.richtung === "rueck" && gestellt(f));
   const statistik =
     t.statistik_ok && st
       ? `<section class="kachel"><h2>${esc(T("worker.unterwegs"))}</h2>
-<div class="zahlen"><div><b>${zahl(t.fahrten)}</b><span>${esc(T("worker.offizielle_fahrten"))}</span></div>${st.rueck ? `<div><b>${zahl(st.rueck)}</b><span>${esc(T("worker.mit_rueckfahrt"))}</span></div>` : ""}<div><b>${zelle(st.meister)}</b><span>${esc(T("worker.streckenmeister"))}</span></div></div>
+<div class="zahlen"><div><b>${zahl(t.fahrten)}</b><span>${esc(T("worker.offizielle_fahrten"))}</span></div><div><b>${zelle(st.meister)}</b><span>${esc(T("worker.streckenmeister"))}</span></div></div>
 <h3>${esc(T("worker.hinfahrt_wie_weit"))}</h3>${histogramm(st.hin)}
 <p class="leise klein">${esc(T("worker.histo_info", { avg: proz(st.hin.avg), max: proz(st.hin.max) }))}${zelle(st.radar_hin)}</p>
-${st.rueck_hist ? `<h3>${esc(T("worker.rueckfahrt"))}</h3>${histogramm(st.rueck_hist)}<p class="leise klein">${esc(T("worker.histo_info", { avg: proz(st.rueck_hist.avg), max: proz(st.rueck_hist.max) }))}${zelle(st.radar_rueck)}</p>` : ""}
 <h3>${esc(T("worker.gewaehlte_strecken"))}</h3><table class="tabelle">${Object.entries(st.richtungen)
           .sort((x, y) => x[0].localeCompare(y[0]))
           .map(([r, n]) => {
@@ -370,7 +357,6 @@ ${st.rueck_hist ? `<h3>${esc(T("worker.rueckfahrt"))}</h3>${histogramm(st.rueck_
   // R7: BreadcrumbList (Reisen › Liga › Datum)
   const krumen = [
     { name: T("navi.reisen"), item: `${u.origin}/de/reisen/` },
-    ...(regio ? [{ name: ligaTitel(liga), item: `${u.origin}${basis}` }] : []),
     { name: datumLang(t.datum), item: `${u.origin}${basis}${t.datum}/` },
   ];
   const jsonld = {
@@ -379,18 +365,17 @@ ${st.rueck_hist ? `<h3>${esc(T("worker.rueckfahrt"))}</h3>${histogramm(st.rueck_
     itemListElement: krumen.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })),
   };
 
-  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}${regio ? ` · ${esc(ligaTitel(liga))}` : ""} · ${esc(T("spiel.tag_nr", { n: t.tag }))}</p>
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))} · ${esc(T("spiel.tag_nr", { n: t.tag }))}</p>
 <h1>${esc(datumLang(t.datum))}</h1>
-<p class="leise">${esc(T("bilanz.tagesdreieck"))} <b>${dreieckLinks(t.stationen)}</b></p>
+<p class="leise">${esc(T("worker.tag_strecke"))} <b>${dreieckLinks(t.stationen)}</b></p>
 ${t.endgueltig ? "" : `<p class="hinweis klein">${esc(T("worker.vorlaeufig"))}</p>`}
 ${orte.html}
 <section class="kachel" id="deine-fahrt" data-datum="${t.datum}" data-spiel="${esc(liga.id)}" hidden></section>
 <div class="raster">
-  <div><section class="kachel">${karte(t, liga)}<h3>${esc(T("worker.drei_strecken"))}</h3>${strecken(t)}<p class="leise klein">${esc(kmHinweis())}</p></section></div>
+  <div><section class="kachel">${karte(t, liga)}<h3>${esc(T("worker.die_strecke"))}</h3>${strecken(t)}<p class="leise klein">${esc(kmHinweis())}</p></section></div>
   <div>${statistik}${t.statistik_ok ? schwersteKarte(t.schwerste, T("worker.schwerste_frage")) : ""}</div>
 </div>
-<h2>${esc(rueck.length ? T("worker.hin_fragen") : T("worker.die_fragen"))}</h2><ol class="fragen">${hin.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>
-${rueck.length ? `<h2>${esc(T("worker.rueck_fragen"))}</h2><ol class="fragen">${rueck.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>` : "" /* od Sprinta 06a samo Hinfahrt */}
+<h2>${esc(T("worker.die_fragen"))}</h2><ol class="fragen">${hin.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>
 <p class="leise klein" style="margin-top:12px">${esc(T("worker.oeffentlich_hinweis"))}</p>
 ${selben}
 ${blaettern}`;
@@ -417,32 +402,19 @@ function tagZeile(t: ArchivTag, liga: Liga = HAUPT): string {
   )}</span></span><span class="leise klein">${t.fahrten != null ? esc(T("worker.n_fahrten", { n: zahl(t.fahrten) })) : ""}</span></a></li>`;
 }
 
-// pilule lige (kao na /de/bahnhof/): Bundesliga + 5 Regio liga
+// pilule lige (kao na /de/bahnhof/) – samo kad ima više igara
 function ligaPillen(aktiv: Liga, ziel: (s: Liga) => string): string {
+  if (LIGEN.length < 2) return "";
   return `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${LIGEN.map(
     (s) => `<a href="${ziel(s)}" class="${s.id === aktiv.id ? "an" : ""}"${s.id === aktiv.id ? ' aria-current="page"' : ""}>${esc(ligaTitel(s))}</a>`
   ).join("")}</nav>`;
 }
 
-// R4 (odluka Kresimira 22. 11. 2026): na /de/reisen/ ispod Bundeslige blok „Regio heute“ – današnji trokut svake Regio lige
-export type RegioHeute = { liga: Liga; heute: Uebersicht["heute"] }[];
-function regioHeuteBlock(regio: RegioHeute): string {
-  const mit = regio.filter((r) => r.heute);
-  if (!mit.length) return "";
-  return `<h2>${esc(T("worker.regio_heute"))}</h2><div class="liga-karten">${mit
-    .map(
-      (r) => `<section class="kachel"><p class="caps">${esc(ligaTitel(r.liga))} · ${esc(T("spiel.tag_nr", { n: r.heute!.tag }))}</p><p style="margin:4px 0 8px"><b>${esc(dreieck(r.heute!.stationen))}</b></p>
-<p class="liga-links"><a class="knopf" href="${esc(r.liga.pfad)}">${esc(T("worker.jetzt_spielen"))}</a> <a class="knopf zweit" href="${reisenBasis(r.liga)}">${esc(T("navi.reisen"))}</a></p></section>`
-    )
-    .join("")}</div>`;
-}
-
-export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT, regio: RegioHeute = []): string {
-  const istRegio = liga.art !== "haupt";
+export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT): string {
   const basis = reisenBasis(liga);
   const heute = d.heute
-    ? `<section class="kachel"><p class="caps">${esc(T("navi.heute"))} · ${esc(T("spiel.tag_nr", { n: d.heute.tag }))}</p><h1>${esc(dreieck(d.heute.stationen))}</h1>
-<p class="leise">${esc(T("worker.waehle_start"))}</p><a class="knopf" href="${esc(liga.pfad)}">${esc(T("worker.jetzt_spielen"))}</a></section>`
+    ? `<section class="kachel"><p class="caps">${esc(T("navi.heute"))} · ${esc(T("spiel.tag_nr", { n: d.heute.tag }))}</p><h1>${esc(T("start.ab", { ort: name(d.heute.stationen[0]) }))}</h1>
+<p class="leise">${esc(T("worker.heute_text"))}</p><a class="knopf" href="${esc(liga.pfad)}">${esc(T("worker.jetzt_spielen"))}</a></section>`
     : "";
   const g = d.gestern;
   const gestern = g
@@ -457,19 +429,13 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT, 
         .map((m) => `<a href="${basis}archiv/#m-${m.monat}">${esc(monatName(m.monat))}</a> <span class="leise klein">(${m.tage})</span>`)
         .join(" · ")}</p>`
     : "";
-  const bahnhoefe = istRegio
-    ? `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_regio", { liga: ligaTitel(liga) }))} <a href="/de/bahnhof/?liga=${esc(liga.id)}">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`
-    : `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE).length }))} <a href="/de/bahnhof/">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
-  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}${istRegio ? ` · ${esc(ligaTitel(liga))}` : ""}</p>${ligaPillen(liga, reisenBasis)}${heute}${gestern}${
-    istRegio ? "" : regioHeuteBlock(regio)
-  }${letzte}${monate}${bahnhoefe}${!d.gestern ? `<p class="leise">${esc(T("worker.erste_reise"))}</p>` : ""}`;
+  const bahnhoefe = `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE).length }))} <a href="/de/bahnhof/">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p>${ligaPillen(liga, reisenBasis)}${heute}${gestern}${letzte}${monate}${bahnhoefe}${!d.gestern ? `<p class="leise">${esc(T("worker.erste_reise"))}</p>` : ""}`;
   return rahmen(
     u,
     {
-      titel: istRegio ? T("worker.reisen_titel_regio", { liga: ligaTitel(liga) }) : T("worker.reisen_titel"),
-      beschreibung: istRegio
-        ? T("worker.reisen_beschreibung_regio", { liga: ligaTitel(liga) })
-        : T("worker.reisen_beschreibung"),
+      titel: T("worker.reisen_titel"),
+      beschreibung: T("worker.reisen_beschreibung"),
       pfad: basis,
       index: true,
       aktiv: "reisen",
@@ -479,12 +445,11 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT, 
   );
 }
 
-// ---------- arhiva: /de/reisen/archiv/ i /de/regio/<ime>/reisen/archiv/ ----------
+// ---------- arhiva: /de/reisen/archiv/ ----------
 export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = HAUPT): string {
-  const istRegio = liga.art !== "haupt";
   const nachMonat = new Map<string, ArchivTag[]>();
   for (const t of tage) nachMonat.set(t.datum.slice(0, 7), [...(nachMonat.get(t.datum.slice(0, 7)) ?? []), t]);
-  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}${istRegio ? ` · ${esc(ligaTitel(liga))}` : ""}</p><h1>${esc(T("worker.archiv"))}</h1>${ligaPillen(liga, (s) => `${reisenBasis(s)}archiv/`)}${
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p><h1>${esc(T("worker.archiv"))}</h1>${ligaPillen(liga, (s) => `${reisenBasis(s)}archiv/`)}${
     tage.length
       ? [...nachMonat.entries()].map(([m, ts]) => `<h2 id="m-${m}">${esc(monatName(m))}</h2><ol class="tage">${ts.map((t) => tagZeile(t, liga)).join("")}</ol>`).join("")
       : `<p class="leise">${esc(T("worker.noch_keine_tage"))}</p>`
@@ -492,8 +457,8 @@ export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = HAUPT):
   return rahmen(
     u,
     {
-      titel: istRegio ? T("worker.archiv_titel_regio", { liga: ligaTitel(liga) }) : T("worker.archiv_titel"),
-      beschreibung: istRegio ? T("worker.archiv_beschreibung_regio", { liga: ligaTitel(liga) }) : T("worker.archiv_beschreibung"),
+      titel: T("worker.archiv_titel"),
+      beschreibung: T("worker.archiv_beschreibung"),
       pfad: `${reisenBasis(liga)}archiv/`,
       index: true,
       aktiv: "reisen",

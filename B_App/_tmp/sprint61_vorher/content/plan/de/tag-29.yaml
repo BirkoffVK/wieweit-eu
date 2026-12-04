@@ -1,0 +1,49 @@
+# Tag 29 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Passau – Schwerin: 782 km über Magdeburg, Lüneburg
+#   Passau – Saarbrücken: 771 km über Kassel
+#   Schwerin – Saarbrücken: 786 km über Bielefeld, Karlsruhe
+format: 2
+tag: 29
+netz: de
+stationen:
+  - passau
+  - schwerin
+  - saarbruecken
+trassen:
+  passau>schwerin:
+    ueber: [magdeburg, lueneburg]
+    km: 782
+    ids: [passau, regensburg, nuernberg, bayreuth, jena, halle, magdeburg, braunschweig, lueneburg, schwerin]
+  schwerin>passau:
+    ueber: [lueneburg, magdeburg]
+    km: 782
+    ids: [schwerin, lueneburg, braunschweig, magdeburg, halle, jena, bayreuth, nuernberg, regensburg, passau]
+  passau>saarbruecken:
+    ueber: [kassel]
+    km: 771
+    ids: [passau, regensburg, nuernberg, bamberg, eisenach, kassel, marburg, frankfurt, wiesbaden, mainz, kaiserslautern, saarbruecken]
+  saarbruecken>passau:
+    ueber: [kassel]
+    km: 771
+    ids: [saarbruecken, kaiserslautern, mainz, wiesbaden, frankfurt, marburg, kassel, eisenach, bamberg, nuernberg, regensburg, passau]
+  schwerin>saarbruecken:
+    ueber: [bielefeld, karlsruhe]
+    km: 786
+    ids: [schwerin, lueneburg, hannover, bielefeld, paderborn, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, kaiserslautern, saarbruecken]
+  saarbruecken>schwerin:
+    ueber: [karlsruhe, bielefeld]
+    km: 786
+    ids: [saarbruecken, kaiserslautern, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, paderborn, bielefeld, hannover, lueneburg, schwerin]
+hinfahrt:
+  - kat_e01_10_02_04
+  - kat_e01_05_01_08
+  - kat_e01_17_04_06
+  - kat_e01_24_06_02
+  - kat_e01_19_01_09
+  - kat_e01_04_02_09
+  - kat_e01_07_02_05
+  - kat_e01_08_06_02
+routenfrage:
+  ersetzt_platz: 2

@@ -106,7 +106,6 @@ ${kopfCss}
 /* Deine Fahrt (učitava preglednik, fahrt.js) */
 section#deine-fahrt { border: 2px solid var(--gelb); }
 section#deine-fahrt h2 { margin: 0 0 6px; }
-.df-teil { margin: 10px 0 4px; }
 .df-liste { list-style: none; margin: 0; padding: 0; }
 .df-liste > li { padding: 6px 0; border-bottom: 1px solid var(--linie); }
 .df-liste > li:last-child { border-bottom: 0; }
@@ -137,7 +136,7 @@ section#deine-fahrt h2 { margin: 0 0 6px; }
 .tag-ohne { display: flex; justify-content: space-between; gap: 10px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; }
 .raster > div > .kachel + .kachel { margin-top: 0; }
 
-/* Sprint 17 – Reisen za sve lige: kartice kolodvora (R5), „Regio heute“ (R4), „Am selben Tag“ (R6) */
+/* Sprint 17 – Reisen za sve lige: kartice kolodvora (R5), „Am selben Tag“ (R6) */
 .ort-karten { display: grid; gap: 10px; margin: 4px 0 14px; }
 @media (min-width: 640px) { .ort-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ort-karte { display: flex; flex-direction: column; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; overflow: hidden; color: var(--tinte); text-decoration: none; box-shadow: var(--schatten); min-height: 44px; }
@@ -146,11 +145,6 @@ section#deine-fahrt h2 { margin: 0 0 6px; }
 .ort-text { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px; }
 .ort-text b { font-size: 1.05rem; }
 .ort-mehr { margin-top: 4px; color: var(--teal-hell); font-weight: 600; }
-.liga-karten { display: grid; gap: 10px; margin-bottom: 12px; }
-@media (min-width: 640px) { .liga-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 980px) { .liga-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 980px) { .liga-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.liga-karten .kachel { margin: 0; }
 .liga-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
 .am-selben { margin-top: 16px; }
 `;

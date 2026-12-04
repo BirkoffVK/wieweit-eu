@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 12, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Tübingen – Darmstadt: 313 km über Villingen-Schwenningen, Offenburg
+#   Tübingen – Kassel: 384 km über Mannheim
+#   Darmstadt – Kassel: 304 km über Limburg an der Lahn, Eschwege
+format: 2
+tag: 12
+netz: de-regio-suedwest
+stationen:
+  - tuebingen
+  - darmstadt
+  - kassel
+trassen:
+  tuebingen>darmstadt:
+    ueber: [villingen_schwenningen, offenburg]
+    km: 313
+    ids: [tuebingen, balingen, rottweil, villingen_schwenningen, triberg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt]
+  darmstadt>tuebingen:
+    ueber: [offenburg, villingen_schwenningen]
+    km: 313
+    ids: [darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, triberg, villingen_schwenningen, rottweil, balingen, tuebingen]
+  tuebingen>kassel:
+    ueber: [mannheim]
+    km: 384
+    ids: [tuebingen, stuttgart, heilbronn, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen, marburg, korbach, kassel]
+  kassel>tuebingen:
+    ueber: [mannheim]
+    km: 384
+    ids: [kassel, korbach, marburg, giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, heilbronn, stuttgart, tuebingen]
+  darmstadt>kassel:
+    ueber: [limburg, eschwege]
+    km: 304
+    ids: [darmstadt, wiesbaden, limburg, giessen, marburg, alsfeld, bad_hersfeld, eschwege, kassel]
+  kassel>darmstadt:
+    ueber: [eschwege, limburg]
+    km: 304
+    ids: [kassel, eschwege, bad_hersfeld, alsfeld, marburg, giessen, limburg, wiesbaden, darmstadt]
+hinfahrt:
+  - kat_suedwest_e90_21_05_04
+  - kat_suedwest_e90_09_06_09
+  - kat_suedwest_e90_23_02_09
+  - kat_suedwest_e90_01_03_09
+  - kat_suedwest_e90_03_06_09
+  - kat_suedwest_e90_19_02_04

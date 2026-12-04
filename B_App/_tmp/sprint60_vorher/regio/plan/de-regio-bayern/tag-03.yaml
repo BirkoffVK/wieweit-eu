@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 3, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Füssing – Kulmbach: 323 km über Altötting, Neumarkt in der Oberpfalz
+#   Bad Füssing – Füssen: 329 km über Memmingen
+#   Kulmbach – Füssen: 351 km über Neu-Ulm, Kaufbeuren
+format: 2
+tag: 3
+netz: de-regio-bayern
+stationen:
+  - bad_fuessing
+  - kulmbach
+  - fuessen
+trassen:
+  bad_fuessing>kulmbach:
+    ueber: [altoetting, neumarkt]
+    km: 323
+    ids: [bad_fuessing, altoetting, landshut, regensburg, neumarkt, amberg, bayreuth, kulmbach]
+  kulmbach>bad_fuessing:
+    ueber: [neumarkt, altoetting]
+    km: 323
+    ids: [kulmbach, bayreuth, amberg, neumarkt, regensburg, landshut, altoetting, bad_fuessing]
+  bad_fuessing>fuessen:
+    ueber: [memmingen]
+    km: 329
+    ids: [bad_fuessing, altoetting, landshut, freising, augsburg, memmingen, kempten, fuessen]
+  fuessen>bad_fuessing:
+    ueber: [memmingen]
+    km: 329
+    ids: [fuessen, kempten, memmingen, augsburg, freising, landshut, altoetting, bad_fuessing]
+  kulmbach>fuessen:
+    ueber: [neu_ulm, kaufbeuren]
+    km: 351
+    ids: [kulmbach, bayreuth, erlangen, nuernberg, gunzenhausen, noerdlingen, neu_ulm, memmingen, kaufbeuren, fuessen]
+  fuessen>kulmbach:
+    ueber: [kaufbeuren, neu_ulm]
+    km: 351
+    ids: [fuessen, kaufbeuren, memmingen, neu_ulm, noerdlingen, gunzenhausen, nuernberg, erlangen, bayreuth, kulmbach]
+hinfahrt:
+  - kat_bayern_e90_20_05_05
+  - kat_bayern_e90_01_02_01
+  - kat_bayern_e90_11_05_05
+  - kat_bayern_e90_14_04_10
+  - kat_bayern_e90_18_01_05
+  - kat_bayern_e90_03_02_05

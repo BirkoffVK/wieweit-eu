@@ -9,6 +9,7 @@ const OPIS: Record<string, TextKey> = {
   heute: "admin.app_hilfe_heute",
   inhalte: "admin.app_hilfe_inhalte",
   spieler: "admin.app_hilfe_spieler",
+  uebersetzung: "admin.app_hilfe_uebersetzung", // 63-06c
   betrieb: "admin.app_hilfe_betrieb",
 };
 

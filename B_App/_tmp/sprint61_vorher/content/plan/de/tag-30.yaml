@@ -1,0 +1,49 @@
+# Tag 30 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Dresden – Lindau: 737 km über Karlsruhe, Freiburg im Breisgau
+#   Dresden – Düsseldorf: 755 km über Halle (Saale), Bamberg
+#   Lindau – Düsseldorf: 735 km über Konstanz, Nürnberg
+format: 2
+tag: 30
+netz: de
+stationen:
+  - dresden
+  - lindau
+  - duesseldorf
+trassen:
+  dresden>lindau:
+    ueber: [karlsruhe, freiburg]
+    km: 737
+    ids: [dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, heidelberg, karlsruhe, baden_baden, freiburg, konstanz, lindau]
+  lindau>dresden:
+    ueber: [freiburg, karlsruhe]
+    km: 737
+    ids: [lindau, konstanz, freiburg, baden_baden, karlsruhe, heidelberg, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden]
+  dresden>duesseldorf:
+    ueber: [halle, bamberg]
+    km: 755
+    ids: [dresden, chemnitz, leipzig, halle, jena, bayreuth, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, bonn, koeln, duesseldorf]
+  duesseldorf>dresden:
+    ueber: [bamberg, halle]
+    km: 755
+    ids: [duesseldorf, koeln, bonn, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, bayreuth, jena, halle, leipzig, chemnitz, dresden]
+  lindau>duesseldorf:
+    ueber: [konstanz, nuernberg]
+    km: 735
+    ids: [lindau, konstanz, ulm, goeppingen, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, bonn, koeln, duesseldorf]
+  duesseldorf>lindau:
+    ueber: [nuernberg, konstanz]
+    km: 735
+    ids: [duesseldorf, koeln, bonn, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, goeppingen, ulm, konstanz, lindau]
+hinfahrt:
+  - kat_e01_24_05_09
+  - kat_e01_22_02_03
+  - kat_e01_02_01_02
+  - kat_e01_12_03_09
+  - kat_e01_17_05_10
+  - kat_e01_19_06_03
+  - kat_e01_08_01_05
+  - kat_e01_20_05_10
+routenfrage:
+  ersetzt_platz: 7

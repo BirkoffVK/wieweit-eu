@@ -391,7 +391,6 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
               if (h.monat_platz) teile.push(t("ligen.monat_platz", { n: h.monat_platz }));
               if (h.vorne && !h.vorne.ich) teile.push(t("ligen.vorne", { name: h.vorne.name, proz: prozText(h.vorne.proz) }));
               else if (l.rolle !== "besitzer" && l.besitzer) teile.push(<span key="o" className="lz-org">{l.besitzer}</span>);
-              for (const r of h.regio ?? []) teile.push(t("ligen.regio_plus", { name: ligaName(ligaInfo(r)) || r }));
             } else {
               teile.push(tn("ligen.mitglieder", l.mitglieder));
               if (l.rolle !== "besitzer" && l.besitzer) teile.push(t("ligen.von", { name: l.besitzer }).replace(/^ · /, ""));
@@ -580,7 +579,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [antwortenOffen, setAntwortenOffen] = useState<string | null>(null); // dopuna 5: čiji su odgovori rasklopljeni
   const monatAnsicht = ansicht === "monat";
 
-  // Sprint 37-02 (dopuna): igra prikazanog dana – Bundesliga (null) ili Regio liga otvorena taj dan
+  // Sprint 37-02 (dopuna): igra prikazanog dana – glavna igra lige (null) ili druga igra koju su članovi vozili
   const [spiel, setSpiel] = useState<string | null>(null);
   const laden = useCallback(
     (d?: string, s: string | null = null) =>
@@ -652,7 +651,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const besitzer = liga.rolle === "besitzer";
   const gefahren = tab?.zeilen.filter((z) => z.gefahren).length ?? 0;
   const infoL = useSpielerInfo(tab?.zeilen.map((z) => z.user) ?? []); // Sprint 20: razina i značke uz ime
-  // Sprint 37-02: trase i polja dana (karta, „Zusammen erobert“); Regio liga – njezina karta i kolodvori (učitaju se jednom)
+  // Sprint 37-02: trase i polja dana (karta, „Zusammen erobert“); druga igra – njezina karta i kolodvori (učitaju se jednom)
   const [spielLiga, setSpielLiga] = useState<Liga>(HAUPT);
   const tabSpiel = tab?.spiel ?? HAUPT.id;
   useEffect(() => {
@@ -688,7 +687,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
           </button>
         </div>
       )}
-      {/* Sprint 37-02 (dopuna, odluka Kresimira 25. 11. 2026): za svaki dan prvo Bundesliga, zatim Regio lige otvorene taj dan */}
+      {/* Sprint 37-02 (dopuna, odluka Kresimira 25. 11. 2026): za svaki dan prvo glavna igra, zatim ostale igre toga dana */}
       {ansicht === "heute" && tab?.spiele && tab.spiele.length > 1 && (
         <ChipLeiste label={t("ligen.spiel_auswahl")} anzahl={tab.spiele.length}>
           {tab.spiele.map((id) => (

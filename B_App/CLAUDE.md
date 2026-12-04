@@ -28,7 +28,7 @@ Pročitaj ga prije većih odluka.
 - **Logika igre bez DOM-a je zajednička s serverom:** `web/lib/erkennen.ts`, `felder.ts`, `netz.ts`, `fahrt.ts`, `typen.ts`
   kopiraju se u `supabase/functions/_shared/lib/` (`npm run supabase:sync`). Nakon promjene u tim datotekama ili u
   pravilima/mreži: `npm run data` → `npm run supabase:sync` → deploy funkcije (vidi `supabase/README.md`).
-  U `lib/` samo relativni importi (bez `@/`). Tijek vožnje (pitanja, Endstation, Rückfahrt, čekanje) je u `lib/fahrt.ts`.
+  U `lib/` samo relativni importi (bez `@/`). Tijek vožnje (trasa dana, pitanja, Endstation) je u `lib/fahrt.ts`.
 - Logiku bodovanja i provjere odgovora drži u jednom modulu bez ovisnosti o DOM-u,
   jer kasnije prelazi na server (Edge Functions).
 
@@ -39,16 +39,14 @@ B_App/
   CLAUDE.md
   content/
     kategorien/   jedna YAML datoteka po kategoriji, u mapi svog područja (geografie/, natur/ …)
-    plan/de/      raspored: tag-XX.yaml (format 2) = **Tagesdreieck**: 3 stanice A, B, C (međusobno barem 450 km zračno); igrač bira polazište i jedno od preostala dva odredišta (6 smjerova, 3 para); za svaki par krivudava trasa 700–1000 km (usputni gradovi, bez ponavljanja stanica, okret najviše 120°, zaobilazak po mogućnosti ≤ 1,45×), obrnuti smjer = ista trasa unatrag; 8 Hinfahrt + 8 Rückfahrt kategorija (generira `npm run plan`, provjera `web/scripts/dreieck.mjs`); lokalna pitanja (2 po igri) bira igra po trasi – bilo koje mjesto na trasi
-    spiele.yaml   izdanja igre (Sprint 10b): de + 5 Regio igara (de-regio-nord/ost/west/suedwest/bayern) – zemlje, putanja, start (Tag 1), regio_regeln (6 pitanja, samo Hinfahrt, trase 300–400 km); odgovara tablici public.spiele
-    plan/de-regio-*/  plan Regio igre (`npm run plan:regio`, isti format 2, samo hinfahrt; `test_opce: true` = posuđena opća pitanja za test)
-    katalog-regio/<regija>/  Regio pitanja (Sprint 10b): isti format kao katalog/, id u igri kat_<regija>_GG_PP_QQ; uvoz `npm run import -- --regio <regija>`
+    plan/de/      raspored: tag-XX.yaml – **Sprint 60: jedna trasa dana Von → cilj (format 3: von, ziel, trasse, fragen – 8 pitanja iz Kataloga)**;
+                  do Sprinta 61 (novi generator: paketi pitanja odvojeno od trasa, raspored od 1. 11. 2026) postoje stari dani format 2 (Tagesdreieck),
+                  koje `build-data.mjs` čita kao prvi par trokuta (premosnica)
+    spiele.yaml   izdanja igre (Sprint 10b) – samo glavne igre (Sprint 60: Regio lige i karte ukinute, arhiva `_tmp/sprint60_vorher/regio/`); odgovara tablici public.spiele
     katalog/      baza pitanja iz Kataloga (Sprint 09, izdanja Sprint 11): e<NN>/gruppen.yaml + e<NN>/GG/GG.PP.QQ.yaml (pitanje + odgovori s pv_monat); puni je `npm run import` u editor/ iz source-liste/ (Excel od ChatGPT-a = ulaz, ne baza); uređuje se u editoru; u plan idu samo `status: bereit`
-    source-liste/ ulazne Excel liste (ChatGPT) – samo čitanje; DE-DE/ = glavna igra, DE-R1/ = Regio Nord (liga u spiele.yaml)
-    routenfragen/ pitanja s rute po točki: <ZEMLJA>/<REGIJA_Ime>/<KRATICA_Ime>/<ŠIFRA>.yaml; šifre u codes.yaml (vidi README.md)
+    source-liste/ ulazne Excel liste (ChatGPT) – samo čitanje; DE-DE/ = glavna igra
+    routenfragen/ (Sprint 60: lokalno pitanje ukinuto – ne ide u igru) pitanja s rute po točki: <ZEMLJA>/<REGIJA_Ime>/<KRATICA_Ime>/<ŠIFRA>.yaml; šifre u codes.yaml (vidi README.md)
     routen/       orte*.yaml = točke (DE/AT/CH); netz_de.yaml = željezničke veze (generira tools/netz.py);
-                  orte_regio.yaml = novi kolodvori Regio igara (po polju regio), netz_de-regio-*.yaml (tools/netz.py regio);
-                  karte Regio igara: web/data/karte_de-regio-*.json (tools/karte_regio.py);
                   de_*.yaml = stare fiksne rute iz Koncepta 1 (samo referenca);
                   texte_de.yaml = tekst i lokalni pozdrav po gradu (vrijedi za sve rute)
   supabase/       baza: migrations/ (SQL), functions/ (Edge Functions) – vidi supabase/README.md
@@ -93,7 +91,7 @@ id: kantone_ch
 frage: "Nenne einen Schweizer Kanton"
 grenzen: "Što vrijedi, što ne. Igrač ovo vidi."
 bereich: geografie        # jedno od 8 područja (vidi niže)
-schwierigkeit: mittel     # leicht | mittel | schwer – po vožnji 4 lakih, 2 srednja, 1 teško + 1 lokalno (plan.mjs)
+schwierigkeit: mittel     # leicht | mittel | schwer (raspodjela po danu: Sprint 61)
 basis: kantone            # izvor podataka; više kategorija (varijanti) može dijeliti isti
 typ: geschlossen          # geschlossen = konačan popis | offen = otvorena kategorija
 komplett: true            # popis je potpun (zatvoren skup, npr. 16 Landeshauptstädte) – npm run pruefen ne traži minimum
@@ -124,16 +122,14 @@ ali neočekivani ili duhoviti (Quietscheente u kupaonici), ne opskurni. Vrijede 
 Sve brojke (vrijeme, pokušaji, vozila, km, cilj) su u `content/regeln.yaml`. Kod ih čita odande,
 nikad ih ne upisuje ručno. Promjena pravila = promjena te datoteke.
 
-## Dva načina: Hinfahrt i Rückfahrt
+## Vožnja dana (Sprint 60, odluke Kresimira 4. 12. 2026)
 
-**Tagesdreieck (Sprint 01, 17. 11. 2026; koncept: `A_Doku/AC_Sprint/`):** svaki dan točno 3 istaknute stanice;
-igrač bira jednu kao polazište (Von) i jednu od preostale dvije kao odredište (Nach). Opisuju se samo te tri stanice;
-stanice kroz koje vlak prolazi su statistički događaji (prolaz), ne dnevni izbori. Stari plan sa 6 stanica ne prolazi build.
-
-Svaki dan dva seta od 8 pitanja: Hinfahrt (Von → Nach) i Rückfahrt (od Endstation natrag do Von).
-**Od 17. 11. 2026 oba načina imaju istu logiku:** rjeđi odgovor vozi dalje (Rakete, radar isto).
-Rückfahrt vozi **drugim putem** kroz mrežu koliko god je moguće (veze i polja iz Hinfahrta jako
-penalizirani u traženju puta), da osvaja nova polja. Setovi se ne preklapaju. Statistika odgovora odvojeno po načinu.
+- **Jedna vožnja dnevno, uvijek jedan smjer, ista za sve igrače:** trasa Von → cilj iz plana dana (`Tag`: `von`, `ziel`, `trasse`, `fragen`).
+- Igrač na početku vidi samo **„Heute ab X“**; **cilj i cijela dionica otkrivaju se tek na kraju vožnje** (karta tijekom vožnje: `Karte` › `verdeckt`
+  crta trasu samo do vlaka, bez obruba mogućih polja). Skrivanje je samo u sučelju – podaci dana u pregledniku sadrže cilj.
+- **8 pitanja, sva iz Kataloga**; nema lokalnog pitanja ni Rückfahrta (oboje uklonjeno iz koda 4. 12. 2026). Vozila ostaju na glavnom ekranu
+  (pozicije za prodaju). Server (`fahrt`) uzima Von i cilj iz dana, ne iz zahtjeva.
+- Nakon Sprinta 61: paketi po 8 pitanja (po jedno iz 8 područja) složeni jednom u bazu, trase dana generirane posebno, raspored od 1. 11. 2026.
 
 ## Polja i bodovanje površinom
 
@@ -141,14 +137,14 @@ Karta je podijeljena na **polja** (Voronoi oko svih 81 točaka mreže, odrezano 
 Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje je u `web/lib/felder.ts` (bez DOM-a).
 - Vozila i dalje određuju koliko km vlak ide po pruzi; **boduje se površina polja** u koja vlak uđe.
 - Polje se računa **čim vlak uđe u njega**; polazno polje se računa odmah pri polasku.
-- **Endstation = polje u kojem je vlak stao.** Rückfahrt u Von-polje = Streckenmeister; **Von-polje se tada računa još jednom** (bonus, rijetko).
-- Ocjena = **% od mogućeg** na izabranoj trasi (Hin: sva polja puta uključivo polazno; Rück: nova polja povratnog puta). Prikazuju se km² i %.
-- Nakon Hinfahrta igrač vidi pitanja i sve odgovore; **Rückfahrt se otključava `rueckfahrt_sperre_h` (4) sata nakon kraja Hinfahrta, tko završi Hin poslije 19:30 čeka samo `rueckfahrt_sperre_spaet_h` (1 h); pokrenuti se može samo do `rueckfahrt_spaetestens` (23:30) istog dana**. Dani su apsolutni (Tag 1 = 16. 11. 2026) i ne ponavljaju se.
+- **Endstation = polje u kojem je vlak stao.**
+- Ocjena = **% od mogućeg** na trasi dana (sva polja puta uključivo polazno). Prikazuju se km² i %.
+- Nakon vožnje igrač vidi pitanja i sve odgovore. Dani su apsolutni i ne ponavljaju se.
 - Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): **samo prijavljeni računi s popisa `testmodus_emails`** (Admin → Einstellungen, do 5 adresa;
   baza `bin_tester()` / `ist_tester(uid)`; `lib/testmodus.ts` + `useTestmodus()`; Edge Function po zahtjevu). Kao odgovor broj = km vozila
   (15 … 175), 0 = ništa; izbor dana, „Tag zurücksetzen“, „Feier testen“, erkennung-ispis. Secret `WIEWEIT_TESTMODUS=0` gasi sve. Prije
   objave ništa ne treba isključivati – popis se isprazni. Bez servera (lokalni razvoj) Testmodus je uvijek uključen.
-- Rezultat dana sprema se u pregledniku (`wieweit:de:ergebnisse`: dnevni %, km², osvojena polja); stanje partije `wieweit:de:v3:tag:N` (v3 = Tagesdreieck). Kasnije službena vožnja na serveru (Sprint 02).
+- Rezultat dana sprema se u pregledniku (`wieweit:de:ergebnisse`: dnevni %, km², osvojena polja); stanje partije `wieweit:de:v3:tag:N`. Kasnije službena vožnja na serveru (Sprint 02).
 
 ## Područja i raspored
 
@@ -160,9 +156,12 @@ geografie 01·02·05 · natur 04·20·21 · essen („Essen & Zuhause“) 08·09
 wissenschaft 10·16·22 · alltag 06·07·12 · offen 03·17·23; `regional` = pitanja s rute. Izvor: `content/katalog/e01/gruppen.yaml`
 (editor → Područja); igra ga dobiva kao `katalog_gruppen` (build-data). Sve što se radi s pitanjima mora biti provedeno i u editoru.
 **Ponavljanje (odluka 17. 11. 2026):** kategorija se vraća nasumično nakon 30–60 dana (prosjek ~45), nikad dvaput u istom danu;
-isti `basis` ne isti dan. Svaki dan jedna `kurzliste` **ako je ima** (bira se ciljano, najviše jedna dnevno; bez nje dan ide dalje – odluka Kresimira 27. 11.). `npm run plan -- --ueberschreiben`
-slaže dane redom dok sadržaj dopušta (najviše 40) i ispiše što nedostaje. Za početak treba rezerva za ~40 dana
-(≈ 450–500 kategorija: ~270 lakih, ~135 srednjih, ~65 teških).
+isti `basis` ne isti dan. Svaki dan jedna `kurzliste` **ako je ima** (bira se ciljano, najviše jedna dnevno; bez nje dan ide dalje – odluka Kresimira 27. 11.).
+**Sprint 61 (odluke Kresimira 4. 12. 2026) – dani igre slaže BAZA, sve se pokreće iz admina:** paketi od 8 pitanja (`tag_pakete`, `pakete_erzeugen`:
+po jedno iz svakog područja, 5 leicht + 2 mittel + 1 schwer, krug = svako pitanje jednom), trase dana (`tag_trassen`, 700–1000 km; mreža `netz_orte` / `netz_kanten`, prvo punjenje
+`npm run supabase:netz`; nove trase iz admina – `fahrt` radnja `trassen`, logika `web/lib/trassen.ts`), dan = trasa + sljedeći paket (`tag_erstellen` / `tage_erzeugen` → `daily_offers`); noću 30 dana unaprijed (pg_cron),
+u adminu Inhalte › Bestand › Generator. Igra učitava dane iz baze (`lib/server.ts` `tageLaden`). Tag 1 = 1. 11. 2026.
+`plan.mjs`, `supabase:tage`, `content/plan/` → `B_App/_tmp/sprint61_vorher/` (arhiva). Plan: `A_Doku/AC_Sprint/61_Sprint_Paketi_pitanja_i_trase.md`.
 **Popis odgovora u YAML-u je stalan;** odgovori igrača spremaju se posebno, po pojavljivanju kategorije –
 kad se kategorija vrati, njihov popis kreće od nule (rijetkost dok nema igrača = `seltenheit_start`).
 **Stil pitanja:** svatko zna barem 3–5 odgovora; popis što duži (30+, bolje 50+); odgovori kratki;
@@ -280,7 +279,7 @@ Na Windowsu umjesto `python` po potrebi `py`.
 
 - Svaki očišćeni set pitanja = izdanje (`content/katalog/e01/`, Regio `content/katalog-regio/<ime>/e01/`), id `kat_e01_GG_PP_QQ`.
 - Nova lista se prije ulaska u bazu čisti ovdje u chatu i prolazi Wikipediju; tek tada `npm run import`.
-- Plan uzima samo `status: bereit` + `freigabe: true`; `npm run supabase:tage` upisuje `veroeffentlicht` i `freigabe: false`.
+- Paketi uzimaju samo `status: bereit` + `freigabe: true` (+ `aktiv`) iz baze; kada je pitanje bilo u igri bilježi `katalog_objave` (61-03).
   Objavljeno pitanje uvoz ne dira. Detalji: `A_Doku/AC_Sprint/Done/11_Izdanja_i_objava.md`.
 - `content/kategorien/` i `content/routenfragen/` = `status: test` (brišu se prije puštanja, ne idu u masovnu obradu).
 - **QA sadržaja (27. 11. 2026):** Excel u `source-liste/DE-DE` je Gemini-pregledana verzija (1440 „Spremno“, odgovori
@@ -290,9 +289,8 @@ Na Windowsu umjesto `python` po potrebi `py`.
   drugog aktivnog odgovora ostaje samo kod češćeg. Ispravke sadržaja idu u Excel (list `Audit_Protokoll`), ne u YAML.
   Nalaz: `A_Doku/AC_Sprint/Done/39_Inhalt_QA_Katalog.md`.
 
-## Fahrtenbuch i samo Hinfahrt (Sprint 06a, odluke Kresimira 20. 11. 2026)
+## Fahrtenbuch (Sprint 06a, odluke Kresimira 20. 11. 2026)
 
-- Glavna igra: samo Hinfahrt, 8 pitanja (`content/regeln.yaml` `rueckfahrt: false`); Regio 6 pitanja.
 - Detalji vožnji starijih od jučer samo s pravom `fahrtenbuch_archive` (tablica `entitlements`; RLS + Edge funkcija).
   Detalji: `A_Doku/AC_Sprint/Done/06_Sprint_Meine_Fahrtenbuch_Pretplata.md`.
 
@@ -311,11 +309,10 @@ Na Windowsu umjesto `python` po potrebi `py`.
 
 ## Jedna aplikacija za sve lige (Sprint 12, odluke Kresimira 20. 11. 2026)
 
-- Bundesliga i Regio lige su ista igra; liga se bira na Heute (red tipki `LigaLeiste` – samo danas otvorene lige; izbornik u zaglavlju otpao 26. 11.), adrese `/` i `/de/regio/<ime>/`.
+- Jedna aplikacija za sve glavne igre (Sprint 60: Regio lige ukinute; `/de/regio/…` → 301 na `/de/`); infrastruktura za više igara ostaje za HR / UK (Sprint 57).
 - Aktivna liga: `web/lib/liga.ts` (žive vrijednosti, `ligaLaden`/`ligaSetzen`, `LIGA_EVENT`). Podatke lige čitati pri
   iscrtavanju ili u funkciji – **nikad u konstanti na razini modula**. Promjena lige iznova složi igru (`key = liga`).
 - Igra dana je u `web/components/spiel/` (Partie, Tagesbilanz, Antworten, Teile, allgemein); `components/Spiel.tsx` je ljuska.
-- Rückfahrt je izbačen iz igre; `lib/fahrt.ts` (kopira se na server, `supabase:sync`) i dalje ga ima za stare vožnje.
 - Podaci liga za preglednik: `public/daten/` (build-data, generirano); u igru je ugrađena samo glavna igra.
 - Jedan build (`npm run build` = `build:alle`). Detalji: `A_Doku/AC_Sprint/Done/12_Jedna_aplikacija_lige.md`.
 
@@ -364,8 +361,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - Detalji: `A_Doku/AC_Sprint/Done/16_Sprint_Bahnhoefe.md`.
 
 ## Reisen za sve lige (Sprint 17, odluke Kresimira 22. 11. 2026)
-- Bundesliga `/de/reisen/…`, Regio `/de/regio/<ime>/reisen/…` (Worker); `/de/regio/<ime>/` ostaje igra (statično).
-- Regio dnevne stranice javne za sve (bez Aboa), isti pragovi (20 vožnji, < 5) i isto indeksiranje kao Bundesliga.
+- `/de/reisen/…` (Worker); Sprint 60: Regio Reisen ukinut (`/de/regio/<ime>/reisen/…` → 301 na `/de/reisen/…`).
 - Stranica dana: kratke kartice tri kolodvora (pozdrav, prva rečenica, slika, poveznica) – puni tekst samo na stranici
   kolodvora; „Am selben Tag“ vodi na isti dan u ostalim ligama; `/de/reisen/` ima blok „Regio heute“.
 - U igri: `reisenUrl()` (`components/Navi.tsx`) vodi na Reisen aktivne lige.
@@ -484,7 +480,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   `--stupac` u `globals.css` (`:root`). HTML zaglavlja u Workeru (`seiten.ts` `rahmen`) mora imati iste klase kao `Kopf` / `Navi` u igri.
 - **37-11d:** vozila i na Workeru kao slike iz Blendera, prodano vozilo = logo partnera (`worker/src/klient.ts`, „Deine Fahrt“); stil vozila i
   oznake partnera (`.fz-bild`, `.fz-logo`, `.sponsor`, `.sp-anzeige`) također u `kopf.css`.
-- Redoslijed: liga-red → Tagesdreieck → **mala karta tek nakon izbora polazišta** (`gewaehlt.von`) → Abfahrt → **vozila 2 × 4**
+- Redoslijed (Sprint 60): kartica „Heute ab X“ → mala karta samo s polazištem → Abfahrt → **vozila 2 × 4**
   (`<Legende … gross />`: ikona 60 px, naziv, „+km“; prodano vozilo `SponsorMarke kurz`) → Duell → sljedeći prozor.
 - Ne kopirati izgled Doklea – preuzeto je samo načelo (jedan stupac, vozila kao glavni lik).
 

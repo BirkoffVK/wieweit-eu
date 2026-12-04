@@ -1,0 +1,49 @@
+# Tag 59 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   München – Köln: 732 km über Jena, Koblenz
+#   München – Rügen: 822 km über Regensburg
+#   Köln – Rügen: 811 km über Bremen, Braunschweig
+format: 2
+tag: 59
+netz: de
+stationen:
+  - muenchen
+  - koeln
+  - ruegen
+trassen:
+  muenchen>koeln:
+    ueber: [jena, koblenz]
+    km: 732
+    ids: [muenchen, ingolstadt, nuernberg, bayreuth, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, koblenz, bonn, koeln]
+  koeln>muenchen:
+    ueber: [koblenz, jena]
+    km: 732
+    ids: [koeln, bonn, koblenz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, bayreuth, nuernberg, ingolstadt, muenchen]
+  muenchen>ruegen:
+    ueber: [regensburg]
+    km: 822
+    ids: [muenchen, ingolstadt, regensburg, nuernberg, bayreuth, jena, halle, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>muenchen:
+    ueber: [regensburg]
+    km: 822
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, halle, jena, bayreuth, nuernberg, regensburg, ingolstadt, muenchen]
+  koeln>ruegen:
+    ueber: [bremen, braunschweig]
+    km: 811
+    ids: [koeln, duesseldorf, essen, dortmund, muenster, osnabrueck, bremen, hannover, braunschweig, lueneburg, schwerin, rostock, ruegen]
+  ruegen>koeln:
+    ueber: [braunschweig, bremen]
+    km: 811
+    ids: [ruegen, rostock, schwerin, lueneburg, braunschweig, hannover, bremen, osnabrueck, muenster, dortmund, essen, duesseldorf, koeln]
+hinfahrt:
+  - kat_e01_21_01_09
+  - kat_e01_17_02_07
+  - kat_e01_01_01_05
+  - kat_e01_18_03_09
+  - kat_e01_13_05_10
+  - kat_e01_07_04_02
+  - grundrechenarten
+  - kat_e01_09_05_08
+routenfrage:
+  ersetzt_platz: 1

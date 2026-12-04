@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 16, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Detmold – Wuppertal: 318 km über Bonn, Düren
+#   Detmold – Saarbrücken: 390 km über Euskirchen
+#   Wuppertal – Saarbrücken: 309 km über Duisburg, Idar-Oberstein
+format: 2
+tag: 16
+netz: de-regio-west
+stationen:
+  - detmold
+  - wuppertal
+  - saarbruecken
+trassen:
+  detmold>wuppertal:
+    ueber: [bonn, dueren]
+    km: 318
+    ids: [detmold, paderborn, lippstadt, soest, luedenscheid, gummersbach, bonn, euskirchen, dueren, koeln, wuppertal]
+  wuppertal>detmold:
+    ueber: [dueren, bonn]
+    km: 318
+    ids: [wuppertal, koeln, dueren, euskirchen, bonn, gummersbach, luedenscheid, soest, lippstadt, paderborn, detmold]
+  detmold>saarbruecken:
+    ueber: [euskirchen]
+    km: 390
+    ids: [detmold, paderborn, lippstadt, soest, luedenscheid, gummersbach, bonn, euskirchen, gerolstein, trier, saarlouis, saarbruecken]
+  saarbruecken>detmold:
+    ueber: [euskirchen]
+    km: 390
+    ids: [saarbruecken, saarlouis, trier, gerolstein, euskirchen, bonn, gummersbach, luedenscheid, soest, lippstadt, paderborn, detmold]
+  wuppertal>saarbruecken:
+    ueber: [duisburg, idar_oberstein]
+    km: 309
+    ids: [wuppertal, essen, duisburg, duesseldorf, koeln, bonn, mayen, cochem, idar_oberstein, homburg, saarbruecken]
+  saarbruecken>wuppertal:
+    ueber: [idar_oberstein, duisburg]
+    km: 309
+    ids: [saarbruecken, homburg, idar_oberstein, cochem, mayen, bonn, koeln, duesseldorf, duisburg, essen, wuppertal]
+hinfahrt:
+  - kat_west_e90_12_01_08
+  - kat_west_e90_01_05_04
+  - kat_west_e90_08_02_03
+  - kat_west_e90_15_04_08
+  - kat_west_e90_22_04_08
+  - kat_west_e90_04_02_08

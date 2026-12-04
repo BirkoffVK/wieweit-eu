@@ -144,7 +144,6 @@ body { margin: 0; background: var(--bg); color: var(--tinte); }
 .a-paket.aktiv { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
 .a-liga-pakete { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; }
 .a-liga-name { font-weight: 600; font-size: var(--fs-s); }
-.a-pakete.eins { grid-template-columns: minmax(0, 1fr); max-width: calc(25% - 6px); }
 .a-ki-anzahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .a-ki-anzahl input { font: inherit; width: 88px; padding: 6px 8px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); color: var(--tinte); }
 .a-ki-feld { display: flex; flex-direction: column; gap: 4px; }
@@ -158,7 +157,6 @@ body { margin: 0; background: var(--bg); color: var(--tinte); }
   .a-taste, .a-nur-computer { display: none; }
   .a-pakete { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .a-liga-pakete { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .a-pakete.eins { max-width: none; }
 }
 
 /* ---------- 45-01c: Betrieb › Regeln (maketa) ---------- */
@@ -281,3 +279,13 @@ body { margin: 0; background: var(--bg); color: var(--tinte); }
   .a-kopf, .a-navi, .a-titel, .a-nicht-drucken { display: none !important; }
   .a-karte { border: 0; padding: 0; }
 }
+
+/* ---------- 62-01: Inhalte › Fragen – izbor jezika (isti izgled kao kartice) ---------- */
+button.a-reiter-punkt { font: inherit; font-weight: 600; font-size: var(--fs-s); cursor: pointer; }
+
+/* ---------- 63-06: Inhalte › Übersetzen – pločica kao izbor vrste ---------- */
+button.a-kachel { font: inherit; color: inherit; text-align: left; border: 1px solid transparent; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+button.a-kachel.a-kachel-an { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+/* 63-07a: Fragen › Šifra – tekstovi po jeziku (prelamanje), oznaka strojnog prijevoda */
+.a-code-tab th, .a-code-tab td { text-align: left; vertical-align: top; white-space: normal; min-width: 150px; }
+.a-ki-marke { margin-left: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--flaeche-2); color: var(--leise); font-size: var(--fs-xs); font-weight: 600; }

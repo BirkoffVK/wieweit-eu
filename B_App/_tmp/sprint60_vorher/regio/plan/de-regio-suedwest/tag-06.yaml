@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 6, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Crailsheim – Bad Homburg vor der Höhe: 305 km über Schwäbisch Gmünd, Bruchsal
+#   Crailsheim – Baden-Baden: 309 km über Sigmaringen, Villingen-Schwenningen
+#   Bad Homburg vor der Höhe – Baden-Baden: 311 km über Balingen
+format: 2
+tag: 6
+netz: de-regio-suedwest
+stationen:
+  - crailsheim
+  - bad_homburg
+  - baden_baden
+trassen:
+  crailsheim>bad_homburg:
+    ueber: [schwaebisch_gmuend, bruchsal]
+    km: 305
+    ids: [crailsheim, aalen, schwaebisch_gmuend, goeppingen, stuttgart, pforzheim, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg]
+  bad_homburg>crailsheim:
+    ueber: [bruchsal, schwaebisch_gmuend]
+    km: 305
+    ids: [bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, pforzheim, stuttgart, goeppingen, schwaebisch_gmuend, aalen, crailsheim]
+  crailsheim>baden_baden:
+    ueber: [sigmaringen, villingen_schwenningen]
+    km: 309
+    ids: [crailsheim, aalen, heidenheim, ulm, biberach, sigmaringen, tuttlingen, villingen_schwenningen, rottweil, freudenstadt, baden_baden]
+  baden_baden>crailsheim:
+    ueber: [villingen_schwenningen, sigmaringen]
+    km: 309
+    ids: [baden_baden, freudenstadt, rottweil, villingen_schwenningen, tuttlingen, sigmaringen, biberach, ulm, heidenheim, aalen, crailsheim]
+  bad_homburg>baden_baden:
+    ueber: [balingen]
+    km: 311
+    ids: [bad_homburg, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, freudenstadt, baden_baden]
+  baden_baden>bad_homburg:
+    ueber: [balingen]
+    km: 311
+    ids: [baden_baden, freudenstadt, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, bad_homburg]
+hinfahrt:
+  - kat_suedwest_e90_08_05_09
+  - kat_suedwest_e90_23_05_04
+  - kat_suedwest_e90_05_03_09
+  - kat_suedwest_e90_03_02_04
+  - kat_suedwest_e90_15_01_04
+  - kat_suedwest_e90_14_06_09

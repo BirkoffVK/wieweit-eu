@@ -1,0 +1,49 @@
+# Tag 2 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Düsseldorf – München: 722 km über Bielefeld, Augsburg
+#   Düsseldorf – Neuruppin: 729 km über Köln, Zwickau
+#   München – Neuruppin: 730 km über Ulm
+format: 2
+tag: 2
+netz: de
+stationen:
+  - duesseldorf
+  - muenchen
+  - neuruppin
+trassen:
+  duesseldorf>muenchen:
+    ueber: [bielefeld, augsburg]
+    km: 722
+    ids: [duesseldorf, essen, dortmund, muenster, bielefeld, paderborn, kassel, eisenach, bamberg, nuernberg, ingolstadt, augsburg, muenchen]
+  muenchen>duesseldorf:
+    ueber: [augsburg, bielefeld]
+    km: 722
+    ids: [muenchen, augsburg, ingolstadt, nuernberg, bamberg, eisenach, kassel, paderborn, bielefeld, muenster, dortmund, essen, duesseldorf]
+  duesseldorf>neuruppin:
+    ueber: [koeln, zwickau]
+    km: 729
+    ids: [duesseldorf, koeln, bonn, siegen, marburg, fulda, eisenach, erfurt, jena, zwickau, leipzig, wittenberg, potsdam, neuruppin]
+  neuruppin>duesseldorf:
+    ueber: [zwickau, koeln]
+    km: 729
+    ids: [neuruppin, potsdam, wittenberg, leipzig, zwickau, jena, erfurt, eisenach, fulda, marburg, siegen, bonn, koeln, duesseldorf]
+  muenchen>neuruppin:
+    ueber: [ulm]
+    km: 730
+    ids: [muenchen, augsburg, ulm, goeppingen, nuernberg, bayreuth, jena, halle, wittenberg, potsdam, neuruppin]
+  neuruppin>muenchen:
+    ueber: [ulm]
+    km: 730
+    ids: [neuruppin, potsdam, wittenberg, halle, jena, bayreuth, nuernberg, goeppingen, ulm, augsburg, muenchen]
+hinfahrt:
+  - kat_e01_18_03_05
+  - kat_e01_05_01_09
+  - kat_e01_03_04_03
+  - kat_e01_13_05_03
+  - franzoesische_kueche
+  - kat_e01_07_06_03
+  - kat_e01_22_02_01
+  - kat_e01_21_01_06
+routenfrage:
+  ersetzt_platz: 4

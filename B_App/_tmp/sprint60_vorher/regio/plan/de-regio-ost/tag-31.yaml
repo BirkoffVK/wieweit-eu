@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 31, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bautzen – Gotha: 331 km über Hoyerswerda, Leipzig
+#   Bautzen – Neuruppin: 392 km über Neubrandenburg
+#   Gotha – Neuruppin: 335 km über Wittenberge
+format: 2
+tag: 31
+netz: de-regio-ost
+stationen:
+  - bautzen
+  - gotha
+  - neuruppin
+trassen:
+  bautzen>gotha:
+    ueber: [hoyerswerda, leipzig]
+    km: 331
+    ids: [bautzen, hoyerswerda, dresden, meissen, riesa, leipzig, naumburg, jena, weimar, erfurt, gotha]
+  gotha>bautzen:
+    ueber: [leipzig, hoyerswerda]
+    km: 331
+    ids: [gotha, erfurt, weimar, jena, naumburg, leipzig, riesa, meissen, dresden, hoyerswerda, bautzen]
+  bautzen>neuruppin:
+    ueber: [neubrandenburg]
+    km: 392
+    ids: [bautzen, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, prenzlau, neubrandenburg, neustrelitz, neuruppin]
+  neuruppin>bautzen:
+    ueber: [neubrandenburg]
+    km: 392
+    ids: [neuruppin, neustrelitz, neubrandenburg, prenzlau, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, bautzen]
+  gotha>neuruppin:
+    ueber: [wittenberge]
+    km: 335
+    ids: [gotha, nordhausen, quedlinburg, halberstadt, magdeburg, stendal, wittenberge, neuruppin]
+  neuruppin>gotha:
+    ueber: [wittenberge]
+    km: 335
+    ids: [neuruppin, wittenberge, stendal, magdeburg, halberstadt, quedlinburg, nordhausen, gotha]
+hinfahrt:
+  - kat_ost_e90_06_04_02
+  - kat_ost_e90_11_04_02
+  - kat_ost_e90_20_02_02
+  - kat_ost_e90_05_04_02
+  - kat_ost_e90_13_01_07
+  - kat_ost_e90_19_05_07

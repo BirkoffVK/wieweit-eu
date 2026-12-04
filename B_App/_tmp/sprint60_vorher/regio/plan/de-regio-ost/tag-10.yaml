@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 10, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Waren (Müritz) – Frankfurt (Oder): 322 km über Brandenburg an der Havel
+#   Waren (Müritz) – Halle (Saale): 339 km über Halberstadt
+#   Frankfurt (Oder) – Halle (Saale): 325 km über Chemnitz
+format: 2
+tag: 10
+netz: de-regio-ost
+stationen:
+  - waren
+  - frankfurt_oder
+  - halle
+trassen:
+  waren>frankfurt_oder:
+    ueber: [brandenburg]
+    km: 322
+    ids: [waren, neustrelitz, neuruppin, brandenburg, potsdam, berlin, eberswalde, frankfurt_oder]
+  frankfurt_oder>waren:
+    ueber: [brandenburg]
+    km: 322
+    ids: [frankfurt_oder, eberswalde, berlin, potsdam, brandenburg, neuruppin, neustrelitz, waren]
+  waren>halle:
+    ueber: [halberstadt]
+    km: 339
+    ids: [waren, neustrelitz, neuruppin, stendal, magdeburg, halberstadt, quedlinburg, halle]
+  halle>waren:
+    ueber: [halberstadt]
+    km: 339
+    ids: [halle, quedlinburg, halberstadt, magdeburg, stendal, neuruppin, neustrelitz, waren]
+  frankfurt_oder>halle:
+    ueber: [chemnitz]
+    km: 325
+    ids: [frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, dresden, freiberg, chemnitz, leipzig, halle]
+  halle>frankfurt_oder:
+    ueber: [chemnitz]
+    km: 325
+    ids: [halle, leipzig, chemnitz, freiberg, dresden, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder]
+hinfahrt:
+  - kat_ost_e90_18_03_07
+  - kat_ost_e90_24_03_02
+  - kat_ost_e90_04_04_07
+  - kat_ost_e90_03_05_02
+  - kat_ost_e90_13_04_07
+  - kat_ost_e90_05_05_02

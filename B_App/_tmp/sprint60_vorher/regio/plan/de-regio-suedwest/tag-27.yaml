@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 27, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Tuttlingen – Gießen: 352 km über Villingen-Schwenningen, Pforzheim
+#   Tuttlingen – Bad Mergentheim: 314 km über Offenburg, Heidelberg
+#   Gießen – Bad Mergentheim: 307 km über Pforzheim
+format: 2
+tag: 27
+netz: de-regio-suedwest
+stationen:
+  - tuttlingen
+  - giessen
+  - bad_mergentheim
+trassen:
+  tuttlingen>giessen:
+    ueber: [villingen_schwenningen, pforzheim]
+    km: 352
+    ids: [tuttlingen, villingen_schwenningen, rottweil, freudenstadt, baden_baden, pforzheim, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen]
+  giessen>tuttlingen:
+    ueber: [pforzheim, villingen_schwenningen]
+    km: 352
+    ids: [giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, pforzheim, baden_baden, freudenstadt, rottweil, villingen_schwenningen, tuttlingen]
+  tuttlingen>bad_mergentheim:
+    ueber: [offenburg, heidelberg]
+    km: 314
+    ids: [tuttlingen, villingen_schwenningen, triberg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, heilbronn, bad_mergentheim]
+  bad_mergentheim>tuttlingen:
+    ueber: [heidelberg, offenburg]
+    km: 314
+    ids: [bad_mergentheim, heilbronn, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, triberg, villingen_schwenningen, tuttlingen]
+  giessen>bad_mergentheim:
+    ueber: [pforzheim]
+    km: 307
+    ids: [giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, pforzheim, heilbronn, bad_mergentheim]
+  bad_mergentheim>giessen:
+    ueber: [pforzheim]
+    km: 307
+    ids: [bad_mergentheim, heilbronn, pforzheim, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen]
+hinfahrt:
+  - kat_suedwest_e90_18_06_04
+  - kat_suedwest_e90_04_01_09
+  - kat_suedwest_e90_15_06_09
+  - kat_suedwest_e90_08_01_04
+  - kat_suedwest_e90_06_03_09
+  - kat_suedwest_e90_05_04_04

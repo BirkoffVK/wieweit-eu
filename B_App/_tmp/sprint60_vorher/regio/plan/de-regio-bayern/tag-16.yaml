@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 16, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Regensburg – Aschaffenburg: 303 km über Bayreuth
+#   Regensburg – Neu-Ulm: 304 km über Landshut, Kempten (Allgäu)
+#   Aschaffenburg – Neu-Ulm: 366 km über Erlangen, Donauwörth
+format: 2
+tag: 16
+netz: de-regio-bayern
+stationen:
+  - regensburg
+  - aschaffenburg
+  - neu_ulm
+trassen:
+  regensburg>aschaffenburg:
+    ueber: [bayreuth]
+    km: 303
+    ids: [regensburg, amberg, bayreuth, bamberg, schweinfurt, bad_kissingen, aschaffenburg]
+  aschaffenburg>regensburg:
+    ueber: [bayreuth]
+    km: 303
+    ids: [aschaffenburg, bad_kissingen, schweinfurt, bamberg, bayreuth, amberg, regensburg]
+  regensburg>neu_ulm:
+    ueber: [landshut, kempten]
+    km: 304
+    ids: [regensburg, landshut, freising, muenchen, starnberg, kaufbeuren, kempten, memmingen, neu_ulm]
+  neu_ulm>regensburg:
+    ueber: [kempten, landshut]
+    km: 304
+    ids: [neu_ulm, memmingen, kempten, kaufbeuren, starnberg, muenchen, freising, landshut, regensburg]
+  aschaffenburg>neu_ulm:
+    ueber: [erlangen, donauwoerth]
+    km: 366
+    ids: [aschaffenburg, bad_kissingen, schweinfurt, bamberg, erlangen, nuernberg, gunzenhausen, noerdlingen, donauwoerth, neu_ulm]
+  neu_ulm>aschaffenburg:
+    ueber: [donauwoerth, erlangen]
+    km: 366
+    ids: [neu_ulm, donauwoerth, noerdlingen, gunzenhausen, nuernberg, erlangen, bamberg, schweinfurt, bad_kissingen, aschaffenburg]
+hinfahrt:
+  - kat_bayern_e90_18_02_05
+  - kat_bayern_e90_13_03_10
+  - kat_bayern_e90_04_02_05
+  - kat_bayern_e90_03_01_10
+  - kat_bayern_e90_22_03_05
+  - kat_bayern_e90_05_05_05

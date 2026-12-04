@@ -9,7 +9,7 @@ import { versionSperre } from "./version";
 // Tajni API ključ i webhook secret NIKAD ovdje – samo Supabase secrets (Edge funkcije paddle i fahrt).
 // Pravo pristupa ne daje preglednik: nakon kupnje Paddle šalje webhook → baza upisuje Abo; igra samo čeka stanje.
 
-export const ABO_EVENT = "wieweit-abo"; // stanje Aboa/probe promijenjeno (Spiel ponovno provjerava Regio)
+export const ABO_EVENT = "wieweit-abo"; // stanje Aboa/probe promijenjeno (Spiel ponovno provjerava status)
 export const ABO_PREISE = { monat: "3,99 €", jahr: "29,99 €" };
 
 const TOKEN = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? "";

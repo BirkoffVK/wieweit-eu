@@ -6,7 +6,7 @@ export function stationMap(netz: Netz): Record<string, Station> {
   return Object.fromEntries(netz.orte.map((o) => [o.id, o]));
 }
 
-// najkraći put kroz mrežu; kosten = težina veze za traženje (npr. kazne za Rückfahrt),
+// najkraći put kroz mrežu; kosten = težina veze za traženje (npr. kazne),
 // km u rezultatu su uvijek stvarni km duž puta
 export function pfadFinden(
   netz: Netz,
@@ -108,15 +108,10 @@ export function kleinAufPfad(p: PfadPunkt[], klein: Klein[]): KleinAufPfad[] {
 }
 
 // mjesto u kojem je igrač (zadnje prođeno u smjeru vožnje)
-export function ortBei(p: PfadPunkt[], klein: KleinAufPfad[], km: number, rueck = false): string {
+export function ortBei(p: PfadPunkt[], klein: KleinAufPfad[], km: number): string {
   const alle = [...p.map((s) => ({ name: s.name, km: s.km })), ...klein.map((k) => ({ name: k.n, km: k.km }))];
-  if (!rueck) {
-    let best = alle[0];
-    for (const a of alle) if (a.km <= km + 0.01 && a.km >= best.km) best = a;
-    return best.name;
-  }
-  let best = { name: p[p.length - 1].name, km: Infinity };
-  for (const a of alle) if (a.km >= km - 0.01 && a.km < best.km) best = a;
+  let best = alle[0];
+  for (const a of alle) if (a.km <= km + 0.01 && a.km >= best.km) best = a;
   return best.name;
 }
 
@@ -124,11 +119,7 @@ export function naechsteStation(p: PfadPunkt[], km: number): PfadPunkt {
   return p.reduce((best, s) => (Math.abs(s.km - km) < Math.abs(best.km - km) ? s : best), p[0]);
 }
 
-export function voraus(p: PfadPunkt[], km: number, rueck: boolean, n = 3): PfadPunkt[] {
-  return rueck ? p.filter((s) => s.km < km - 0.5).reverse().slice(0, n) : p.filter((s) => s.km > km + 0.5).slice(0, n);
-}
-
-// Hin i Rück imaju istu logiku (odluka 17. 11.): rjeđi odgovor vozi dalje, jackpot = Rakete
+// (odluka 17. 11.): rjeđi odgovor vozi dalje, jackpot = Rakete
 export function fahrzeugFuer(a: Antwort, R: Regeln): Fahrzeug {
   if (a.j) return R.jackpot;
   let f = R.fahrzeuge[0];

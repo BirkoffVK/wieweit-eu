@@ -1,0 +1,49 @@
+# Tag 15 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Karlsruhe: 719 km über Marburg
+#   Görlitz – Emden: 729 km über Frankfurt (Oder)
+#   Karlsruhe – Emden: 847 km über Jena
+format: 2
+tag: 15
+netz: de
+stationen:
+  - goerlitz
+  - karlsruhe
+  - emden
+trassen:
+  goerlitz>karlsruhe:
+    ueber: [marburg]
+    km: 719
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe]
+  karlsruhe>goerlitz:
+    ueber: [marburg]
+    km: 719
+    ids: [karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>emden:
+    ueber: [frankfurt_oder]
+    km: 729
+    ids: [goerlitz, cottbus, frankfurt_oder, berlin, neuruppin, schwerin, luebeck, hamburg, bremen, oldenburg, emden]
+  emden>goerlitz:
+    ueber: [frankfurt_oder]
+    km: 729
+    ids: [emden, oldenburg, bremen, hamburg, luebeck, schwerin, neuruppin, berlin, frankfurt_oder, cottbus, goerlitz]
+  karlsruhe>emden:
+    ueber: [jena]
+    km: 847
+    ids: [karlsruhe, heidelberg, wuerzburg, bamberg, bayreuth, jena, erfurt, wernigerode, goslar, braunschweig, hannover, bremen, oldenburg, emden]
+  emden>karlsruhe:
+    ueber: [jena]
+    km: 847
+    ids: [emden, oldenburg, bremen, hannover, braunschweig, goslar, wernigerode, erfurt, jena, bayreuth, bamberg, wuerzburg, heidelberg, karlsruhe]
+hinfahrt:
+  - zeiteinheiten
+  - kat_e01_02_04_03
+  - kat_e01_19_05_02
+  - kat_e01_07_02_09
+  - kat_e01_14_01_07
+  - kat_e01_20_06_06
+  - kat_e01_08_01_03
+  - kat_e01_17_05_01
+routenfrage:
+  ersetzt_platz: 2

@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 4, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Wiesbaden – Triberg im Schwarzwald: 304 km über Pforzheim, Rottweil
+#   Wiesbaden – Aalen: 366 km über Freudenstadt
+#   Triberg im Schwarzwald – Aalen: 302 km über Bruchsal, Bad Mergentheim
+format: 2
+tag: 4
+netz: de-regio-suedwest
+stationen:
+  - wiesbaden
+  - triberg
+  - aalen
+trassen:
+  wiesbaden>triberg:
+    ueber: [pforzheim, rottweil]
+    km: 304
+    ids: [wiesbaden, darmstadt, mannheim, heidelberg, bruchsal, pforzheim, baden_baden, freudenstadt, rottweil, villingen_schwenningen, triberg]
+  triberg>wiesbaden:
+    ueber: [rottweil, pforzheim]
+    km: 304
+    ids: [triberg, villingen_schwenningen, rottweil, freudenstadt, baden_baden, pforzheim, bruchsal, heidelberg, mannheim, darmstadt, wiesbaden]
+  wiesbaden>aalen:
+    ueber: [freudenstadt]
+    km: 366
+    ids: [wiesbaden, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend, aalen]
+  aalen>wiesbaden:
+    ueber: [freudenstadt]
+    km: 366
+    ids: [aalen, schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, wiesbaden]
+  triberg>aalen:
+    ueber: [bruchsal, bad_mergentheim]
+    km: 302
+    ids: [triberg, freudenstadt, baden_baden, karlsruhe, bruchsal, heilbronn, bad_mergentheim, crailsheim, aalen]
+  aalen>triberg:
+    ueber: [bad_mergentheim, bruchsal]
+    km: 302
+    ids: [aalen, crailsheim, bad_mergentheim, heilbronn, bruchsal, karlsruhe, baden_baden, freudenstadt, triberg]
+hinfahrt:
+  - kat_suedwest_e90_22_02_09
+  - kat_suedwest_e90_19_01_09
+  - kat_suedwest_e90_04_06_04
+  - kat_suedwest_e90_14_03_04
+  - kat_suedwest_e90_12_06_04
+  - kat_suedwest_e90_24_05_04

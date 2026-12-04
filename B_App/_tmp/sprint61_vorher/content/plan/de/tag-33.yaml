@@ -1,0 +1,49 @@
+# Tag 33 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Sylt – Dresden: 746 km über Erfurt
+#   Sylt – Trier: 839 km über Wiesbaden
+#   Dresden – Trier: 838 km über Göttingen, Hannover
+format: 2
+tag: 33
+netz: de
+stationen:
+  - sylt
+  - dresden
+  - trier
+trassen:
+  sylt>dresden:
+    ueber: [erfurt]
+    km: 746
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, wernigerode, erfurt, jena, zwickau, chemnitz, dresden]
+  dresden>sylt:
+    ueber: [erfurt]
+    km: 746
+    ids: [dresden, chemnitz, zwickau, jena, erfurt, wernigerode, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>trier:
+    ueber: [wiesbaden]
+    km: 839
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, hannover, paderborn, marburg, frankfurt, wiesbaden, koblenz, trier]
+  trier>sylt:
+    ueber: [wiesbaden]
+    km: 839
+    ids: [trier, koblenz, wiesbaden, frankfurt, marburg, paderborn, hannover, lueneburg, hamburg, kiel, flensburg, sylt]
+  dresden>trier:
+    ueber: [goettingen, hannover]
+    km: 838
+    ids: [dresden, chemnitz, zwickau, jena, erfurt, eisenach, goettingen, goslar, braunschweig, hannover, paderborn, siegen, koblenz, trier]
+  trier>dresden:
+    ueber: [hannover, goettingen]
+    km: 838
+    ids: [trier, koblenz, siegen, paderborn, hannover, braunschweig, goslar, goettingen, eisenach, erfurt, jena, zwickau, chemnitz, dresden]
+hinfahrt:
+  - kat_e01_17_02_06
+  - kat_e01_07_05_08
+  - kat_e01_02_03_10
+  - kat_e01_24_02_06
+  - kat_e01_16_04_09
+  - kat_e01_18_05_08
+  - kat_e01_09_04_09
+  - kat_e01_21_04_04
+routenfrage:
+  ersetzt_platz: 1

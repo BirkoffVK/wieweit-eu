@@ -1,17 +1,13 @@
-// Sprint 19b – duel-pitanja u bazu: content/duell/**/<paket>.yaml → public.duell_fragen (funkcija duell_fragen_laden).
+// Sprint 19b – duel-pitanja u bazu → public.duell_fragen, duell_optionen, duell_texte (63-01: funkcija duell_master_laden).
+// Sprint 61-06 (odluka Kresimira 4. 12. 2026): izvor je njemački Duell-master (content/duell-master/duell_de_GG.json), ne više YAML paketi.
 //
 // Pokretanje (Kresimir, iz B_App/web; najprije migracija 20261123100000_sprint19b_duell.sql u SQL Editoru):
 //   npm run supabase:duell -- --trocken     ← samo pregled (piše data/supabase-duell.json), ništa se ne šalje
-//   npm run supabase:duell                  ← šalje sva pitanja spremna za igru (i testna iz content/duell/test/)
-//   npm run supabase:duell -- --ohne-test   ← bez testnih pitanja (prije objave)
-//   npm run supabase:duell -- --spiel de    ← 44-07: samo pitanja jedne igre (glavna igra s Regio ligama)
+//   npm run supabase:duell                  ← šalje sva pregledana pitanja (u obrocima)
 //
-// U bazu idu samo pitanja: status ok, freigabe: true, bez pogrešaka (pruefung „F: …“), točno 4 odgovora i točno jedan
-// točan. Pitanja kojih više nema u popisu postaju u bazi neaktivna (ne brišu se – možda su u odigranim duelima).
-//
-// Područje (bereich, odluka Kresimira 22. 11. 2026: Regio pitanja = „regional“):
-//   Regio liga (de-regio-*) ili grupa „Regional“ → regional; inače grupa Kataloga (katalog_code GG… ili naziv grupe)
-//   → bereich iz content/katalog/e01/gruppen.yaml, a dok je tamo prazan → prijedlog editora (Područja, 19. 11. 2026).
+// U bazu idu pitanja s ocjenom claude_1 = ok, točno 3 kriva odgovora, sve s objašnjenjem. Pitanja kojih više nema u popisu
+// postaju u bazi neaktivna (ne brišu se – možda su u odigranim duelima). Tema = grupa Kataloga GG, područje iz
+// content/katalog/e01/gruppen.yaml (dok je tamo prazno → prijedlog editora).
 //
 // Potrebno u .env.local (ne ide u git): NEXT_PUBLIC_SUPABASE_URL i SUPABASE_SECRET_KEY (sb_secret_…).
 import fs from "node:fs";
@@ -23,15 +19,12 @@ import { hauptSpiele, spielPfade, spieleLaden } from "./spiele.mjs";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..");
 const CONTENT = path.resolve(WEB, "../content");
-const DUELL = path.join(CONTENT, "duell");
 
 const args = new Set(process.argv.slice(2));
 const TROCKEN = args.has("--trocken");
-const OHNE_TEST = args.has("--ohne-test");
 // 44-07: --spiel <igra> → samo pitanja te igre (glavna igra uključuje svoje Regio lige); bez njega sve igre
 const NUR_SPIEL = process.argv.includes("--spiel") ? process.argv[process.argv.indexOf("--spiel") + 1] : null;
 
-const BEREICHE = ["geografie", "natur", "essen", "sport", "kultur", "wissenschaft", "alltag", "offen", "regional"];
 // isti prijedlog kao editor (editor/public/editor.js, Područja → „Preuzmi prijedlog“) – vrijedi dok gruppen.yaml nema bereich
 const PRIJEDLOG = {
   "01": "geografie", "02": "geografie", "05": "geografie",
@@ -44,7 +37,6 @@ const PRIJEDLOG = {
   "15": "offen", "16": "offen", "24": "offen",
 };
 
-const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 function envLaden() {
   const p = path.join(WEB, ".env.local");
@@ -72,86 +64,37 @@ function gruppenFuer(liga) {
   return GRUPPEN_JE.get(h);
 }
 const bereichFuerCode = (gg, liga) => gruppenFuer(liga)[gg]?.bereich || PRIJEDLOG[gg] || null;
-const codeFuerName = (liga) => new Map(Object.entries(gruppenFuer(liga)).map(([gg, g]) => [norm(g?.name), gg]));
-
-function bereichFinden(f) {
-  const liga = String(f.liga ?? STANDARD);
-  if (liga.includes("-regio-") || norm(f.gruppe) === "regional") return { bereich: "regional" };
-  if (f.bereich && BEREICHE.includes(f.bereich)) return { bereich: f.bereich };
-  const kod = String(f.katalog_code ?? "").trim().replace(/^R\d+\./i, "").replace(/^kat_(?:[a-z]{2}_)?e\d+_/i, "");
-  const gg = kod.match(/^(\d{2})/)?.[1];
-  if (gg && bereichFuerCode(gg, liga)) return { bereich: bereichFuerCode(gg, liga) };
-  const n = norm(f.gruppe);
-  const namen = codeFuerName(liga);
-  if (namen.has(n)) return { bereich: bereichFuerCode(namen.get(n), liga) ?? "offen" };
-  // naziv grupe malo drukčiji (npr. „Fernsehen, Film & Serien“ ↔ „Fernsehen, Serien & Kino“): prva riječ
-  const prva = n.split(" ")[0];
-  const kandidati = [...namen.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
-  if (kandidati.length === 1) return { bereich: bereichFuerCode(kandidati[0][1], liga) ?? "offen" };
-  return { bereich: "offen", warnung: `područje nepoznato (grupa „${f.gruppe ?? ""}“) → offen` };
-}
-
-// Sprint 30 (odluke Kresimira 23./24. 11. 2026): tema duela = grupa Kataloga „01“…„24“ (i za Regio – bez „regional“)
-function themaFinden(f) {
-  const liga = String(f.liga ?? STANDARD); // 44-07: grupe Kataloga glavne igre pitanja
-  const kod = String(f.katalog_code ?? "").trim().replace(/^R\d+\./i, "").replace(/^kat_e\d+_/i, "").replace(/^kat_[a-z]+_/i, "");
-  const gg = kod.match(/^(\d{2})/)?.[1];
-  if (gg && gruppenFuer(liga)[gg]) return gg;
-  const n = norm(f.gruppe);
-  const namen = codeFuerName(liga);
-  if (namen.has(n)) return namen.get(n);
-  const prva = n.split(" ")[0];
-  const kandidati = [...namen.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
-  if (kandidati.length === 1) return kandidati[0][1];
-  return null;
-}
-
-// ───────────── čitanje paketa ─────────────
-function yamlDateien(dir) {
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) {
-      if (e.name === "eingang" || e.name.startsWith("_")) continue;
-      out.push(...yamlDateien(p));
-    } else if (e.name.endsWith(".yaml") && !e.name.endsWith(".neu.yaml")) out.push(p);
-  }
-  return out.sort();
-}
-
+// ───────────── čitanje: Duell-master (Sprint 61-06, odluka Kresimira 4. 12. 2026) ─────────────
+// content/duell-master/duell_de_GG.json – njemački master svih duel-pitanja (ed_01). U bazu idu pitanja s ocjenom
+// pruefung.claude_1 = „ok“ (pregledana); nesigurna / s greškom / bez ocjene ostaju vani. Tema = grupa GG iz šifre (DE-GG-PP-QQ-NNN).
+// Stari YAML paketi (content/duell/) i testna pitanja više ne idu u bazu – u bazi postaju neaktivni (duell_fragen_nur_quelle).
+const MASTER = path.join(CONTENT, "duell-master");
 const fragen = [];
 const zaehl = { gesamt: 0, ok: 0, ohne_freigabe: 0, fehler: 0, status: 0, test: 0 };
 const warnungen = [];
 const ids = new Set();
-for (const datei of yamlDateien(DUELL)) {
-  const rel = path.relative(DUELL, datei).split(path.sep).join("/");
-  const test = rel.startsWith("test/");
-  if (test && OHNE_TEST) continue;
-  const p = yaml.load(fs.readFileSync(datei, "utf8"));
-  for (const f of p?.fragen ?? []) {
+for (const datei of fs.readdirSync(MASTER).filter((f) => /^duell_de_\d{2}\.json$/.test(f)).sort()) {
+  for (const q of JSON.parse(fs.readFileSync(path.join(MASTER, datei), "utf8"))) {
     zaehl.gesamt++;
-    if (f.status !== "ok") { zaehl.status++; continue; }
-    if (f.freigabe !== true) { zaehl.ohne_freigabe++; continue; }
-    const a = f.antworten ?? [];
-    const fehlerhaft = (f.pruefung ?? []).some((x) => String(x).startsWith("F:"))
-      || a.length !== 4 || a.filter((x) => x.richtig === true).length !== 1
-      || a.some((x) => !x.text || !x.erklaerung) || !["dazu", "nicht_dazu"].includes(f.typ) || !f.frage || !f.id;
-    if (fehlerhaft) { zaehl.fehler++; warnungen.push(`${f.id ?? rel}: pogreška – ne ide u bazu`); continue; }
-    if (ids.has(f.id)) { zaehl.fehler++; warnungen.push(`${f.id}: id dvaput – drugi preskočen (${rel})`); continue; }
-    ids.add(f.id);
-    const b = bereichFinden(f);
-    if (b.warnung) warnungen.push(`${f.id}: ${b.warnung}`);
-    const thema = themaFinden(f);
-    if (!thema) warnungen.push(`${f.id}: tema (grupa Kataloga) nepoznata – grupa „${f.gruppe ?? ""}“ (pitanje ide pod staro područje)`);
+    if (q.pruefung?.claude_1 !== "ok") { zaehl.status++; continue; }
+    const m = String(q.sifra ?? "").match(/^DE-(\d{2})-(\d{2})-(\d{2})-(\d{3})$/);
+    const falsch = Array.isArray(q.falsch) ? q.falsch : [];
+    const fehlerhaft = !m || !q.frage || !q.richtig || !q.erklaerung || falsch.length !== 3 || falsch.some((x) => !x?.antwort || !x?.erklaerung)
+      || !["dazu", "nicht_dazu"].includes(q.typ);
+    if (fehlerhaft) { zaehl.fehler++; warnungen.push(`${q.sifra ?? datei}: nepotpuno – ne ide u bazu`); continue; }
+    // 63-01: šifra bez jezika (ista u svakom jeziku); odgovori dobivaju <šifra>-1 … -4 u bazi
+    const id = `D-${m[1]}-${m[2]}-${m[3]}-${m[4]}`;
+    if (ids.has(id)) { zaehl.fehler++; warnungen.push(`${id}: šifra dvaput – drugo preskočeno`); continue; }
+    ids.add(id);
+    const gg = m[1];
     fragen.push({
-      id: f.id, liga: f.liga ?? p.liga ?? STANDARD, paket: f.paket ?? p.paket ?? null, typ: f.typ, frage: f.frage,
-      bereich: b.bereich, thema, schwierigkeit: f.schwierigkeit || null,
-      antworten: a.map((x) => ({ text: String(x.text), richtig: x.richtig === true, erklaerung: String(x.erklaerung) })),
-      quelle: f.quelle ?? null, test,
+      id, liga: STANDARD, sprache: "de", katalog_code: `${m[1]}.${m[2]}.${m[3]}`, edition: q.edition ?? "ed_01", pruefung: q.pruefung ?? {},
+      typ: q.typ, frage: q.frage, bereich: bereichFuerCode(gg, STANDARD) ?? "offen", thema: gg, schwierigkeit: q.schwierigkeit || null,
+      // točan odgovor prvi – baza redni broj odgovora miješa po šifri (iz broja se ne vidi točan)
+      optionen: [{ text: String(q.richtig), richtig: true, erklaerung: String(q.erklaerung) },
+        ...falsch.map((x) => ({ text: String(x.antwort), richtig: false, erklaerung: String(x.erklaerung) }))],
     });
     zaehl.ok++;
-    if (test) zaehl.test++;
   }
 }
 
@@ -190,8 +133,8 @@ const KEY = env.SUPABASE_SECRET_KEY;
 if (!URL_ || !KEY) throw new Error("u .env.local nedostaje NEXT_PUBLIC_SUPABASE_URL ili SUPABASE_SECRET_KEY");
 if (!KEY.startsWith("sb_secret_")) throw new Error("SUPABASE_SECRET_KEY mora počinjati sa sb_secret_");
 
-// 27. 11. 2026: u obrocima (9.656 odjednom → „statement timeout“); na kraju duell_fragen_deaktivieren za sve kojih više nema
-const OBROK = 1500;
+// 27. 11. 2026: u obrocima (9.656 odjednom → „statement timeout“); na kraju duell_fragen_nur_quelle (neaktivno sve što nije iz mastera)
+const OBROK = 500; // 63-01: novi oblik piše 3 tablice po pitanju – manji obroci (vremensko ograničenje)
 async function rpc(ime, body) {
   const res = await fetch(`${URL_}/rest/v1/rpc/${ime}`, {
     method: "POST",
@@ -204,10 +147,11 @@ async function rpc(ime, body) {
 }
 let neu = 0, aktualisiert = 0;
 for (let i = 0; i < fragen.length; i += OBROK) {
-  const r = await rpc("duell_fragen_laden", { p_fragen: fragen.slice(i, i + OBROK), p_alle: false });
+  const r = await rpc("duell_master_laden", { p_fragen: fragen.slice(i, i + OBROK) }); // 63-01: pitanje + odgovori + tekst po jeziku
   neu += r.neu; aktualisiert += r.aktualisiert;
   console.log(`supabase:duell: obrok ${Math.min(i + OBROK, fragen.length)} / ${fragen.length}`);
 }
-const r = await rpc("duell_fragen_deaktivieren", { p_ids: fragen.map((f) => f.id) });
+// 61-06: neaktivno sve što nije iz Duell-mastera (stari YAML paketi, testna pitanja)
+const r = await rpc("duell_fragen_nur_quelle", { p_quelle: "duell-master" });
 console.log(`supabase:duell: poslano – novih ${neu}, ažuriranih ${aktualisiert}, neaktivnih ${r.deaktiviert}`);
 console.log(`supabase:duell: aktivno u bazi po području ${Object.entries(r.aktiv_pro_bereich ?? {}).map(([b, n]) => `${b} ${n}`).join(" · ")}`);

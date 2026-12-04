@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 10, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Dortmund – Gerolstein: 315 km über Münster, Krefeld
+#   Dortmund – Speyer: 357 km über Düren, Bingen am Rhein
+#   Gerolstein – Speyer: 347 km über Düren, Köln
+format: 2
+tag: 10
+netz: de-regio-west
+stationen:
+  - dortmund
+  - gerolstein
+  - speyer
+trassen:
+  dortmund>gerolstein:
+    ueber: [muenster, krefeld]
+    km: 315
+    ids: [dortmund, hamm, muenster, recklinghausen, bochum, essen, duisburg, krefeld, duesseldorf, koeln, euskirchen, gerolstein]
+  gerolstein>dortmund:
+    ueber: [krefeld, muenster]
+    km: 315
+    ids: [gerolstein, euskirchen, koeln, duesseldorf, krefeld, duisburg, essen, bochum, recklinghausen, muenster, hamm, dortmund]
+  dortmund>speyer:
+    ueber: [dueren, bingen]
+    km: 357
+    ids: [dortmund, hagen, wuppertal, koeln, dueren, euskirchen, mayen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen, speyer]
+  speyer>dortmund:
+    ueber: [bingen, dueren]
+    km: 357
+    ids: [speyer, ludwigshafen, worms, bad_kreuznach, bingen, koblenz, mayen, euskirchen, dueren, koeln, wuppertal, hagen, dortmund]
+  gerolstein>speyer:
+    ueber: [dueren, koeln]
+    km: 347
+    ids: [gerolstein, euskirchen, dueren, koeln, bonn, mayen, cochem, idar_oberstein, kaiserslautern, neustadt, speyer]
+  speyer>gerolstein:
+    ueber: [koeln, dueren]
+    km: 347
+    ids: [speyer, neustadt, kaiserslautern, idar_oberstein, cochem, mayen, bonn, koeln, dueren, euskirchen, gerolstein]
+hinfahrt:
+  - kat_west_e90_19_05_08
+  - kat_west_e90_05_01_03
+  - kat_west_e90_06_02_03
+  - kat_west_e90_22_05_03
+  - kat_west_e90_17_04_08
+  - kat_west_e90_09_03_08

@@ -1,0 +1,49 @@
+# Tag 45 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Passau – Trier: 865 km über Mannheim, Düsseldorf
+#   Passau – Lübeck: 867 km über Bamberg, Berlin
+#   Trier – Lübeck: 770 km über Neuruppin
+format: 2
+tag: 45
+netz: de
+stationen:
+  - passau
+  - trier
+  - luebeck
+trassen:
+  passau>trier:
+    ueber: [mannheim, duesseldorf]
+    km: 865
+    ids: [passau, regensburg, nuernberg, bamberg, wuerzburg, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, aachen, trier]
+  trier>passau:
+    ueber: [duesseldorf, mannheim]
+    km: 865
+    ids: [trier, aachen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, wuerzburg, bamberg, nuernberg, regensburg, passau]
+  passau>luebeck:
+    ueber: [bamberg, berlin]
+    km: 867
+    ids: [passau, regensburg, nuernberg, bamberg, bayreuth, jena, halle, wittenberg, potsdam, berlin, neuruppin, schwerin, luebeck]
+  luebeck>passau:
+    ueber: [berlin, bamberg]
+    km: 867
+    ids: [luebeck, schwerin, neuruppin, berlin, potsdam, wittenberg, halle, jena, bayreuth, bamberg, nuernberg, regensburg, passau]
+  trier>luebeck:
+    ueber: [neuruppin]
+    km: 770
+    ids: [trier, koblenz, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, schwerin, luebeck]
+  luebeck>trier:
+    ueber: [neuruppin]
+    km: 770
+    ids: [luebeck, schwerin, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, koblenz, trier]
+hinfahrt:
+  - kat_e01_08_05_10
+  - kat_e01_21_06_09
+  - kat_e01_23_04_02
+  - kat_e01_12_05_01
+  - kat_e01_14_06_08
+  - kat_e01_18_06_09
+  - kat_e01_02_03_06
+  - kat_e01_22_03_05
+routenfrage:
+  ersetzt_platz: 5

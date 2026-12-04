@@ -1,0 +1,49 @@
+# Tag 43 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Bielefeld – Görlitz: 710 km über Dortmund, Braunschweig
+#   Bielefeld – Lindau: 700 km über Erfurt, Ingolstadt
+#   Görlitz – Lindau: 796 km über Halle (Saale), Augsburg
+format: 2
+tag: 43
+netz: de
+stationen:
+  - bielefeld
+  - goerlitz
+  - lindau
+trassen:
+  bielefeld>goerlitz:
+    ueber: [dortmund, braunschweig]
+    km: 710
+    ids: [bielefeld, muenster, dortmund, paderborn, hannover, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
+  goerlitz>bielefeld:
+    ueber: [braunschweig, dortmund]
+    km: 710
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, hannover, paderborn, dortmund, muenster, bielefeld]
+  bielefeld>lindau:
+    ueber: [erfurt, ingolstadt]
+    km: 700
+    ids: [bielefeld, paderborn, kassel, eisenach, erfurt, bamberg, nuernberg, ingolstadt, augsburg, ulm, lindau]
+  lindau>bielefeld:
+    ueber: [ingolstadt, erfurt]
+    km: 700
+    ids: [lindau, ulm, augsburg, ingolstadt, nuernberg, bamberg, erfurt, eisenach, kassel, paderborn, bielefeld]
+  goerlitz>lindau:
+    ueber: [halle, augsburg]
+    km: 796
+    ids: [goerlitz, dresden, chemnitz, leipzig, halle, jena, bayreuth, nuernberg, ingolstadt, augsburg, ulm, lindau]
+  lindau>goerlitz:
+    ueber: [augsburg, halle]
+    km: 796
+    ids: [lindau, ulm, augsburg, ingolstadt, nuernberg, bayreuth, jena, halle, leipzig, chemnitz, dresden, goerlitz]
+hinfahrt:
+  - flagge_de
+  - kat_e01_11_04_10
+  - kat_e01_01_02_08
+  - kat_e01_22_01_04
+  - kat_e01_04_06_05
+  - kat_e01_15_04_05
+  - kat_e01_03_05_10
+  - kat_e01_13_03_08
+routenfrage:
+  ersetzt_platz: 3

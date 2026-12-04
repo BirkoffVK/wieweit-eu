@@ -42,7 +42,8 @@ function semafor(d: HeuteDaten): { stufe: "gruen" | "gelb" | "rot"; punkte: stri
       if (c.status === "failed") {
         hoch("rot");
         punkte.push(t("admin.app_cron_fehler", { job: c.job, zeit: c.start ? zeit(c.start) : "–" }));
-      } else if (!c.start || Date.now() - Date.parse(c.start) > grenze) {
+      } else if (c.start && Date.now() - Date.parse(c.start) > grenze) {
+        // 61-03: posao koji još nijednom nije radio (novi, npr. wieweit-tage-erzeugen do prve noći) nije smetnja
         hoch("gelb");
         punkte.push(t("admin.app_cron_alt", { job: c.job, zeit: c.start ? zeit(c.start) : "–" }));
       }

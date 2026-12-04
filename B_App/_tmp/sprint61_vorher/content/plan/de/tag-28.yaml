@@ -1,0 +1,49 @@
+# Tag 28 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Sylt – Görlitz: 787 km über Zwickau
+#   Sylt – Wiesbaden: 798 km über Magdeburg
+#   Görlitz – Wiesbaden: 738 km über Neuruppin
+format: 2
+tag: 28
+netz: de
+stationen:
+  - sylt
+  - goerlitz
+  - wiesbaden
+trassen:
+  sylt>goerlitz:
+    ueber: [zwickau]
+    km: 787
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, magdeburg, halle, leipzig, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>sylt:
+    ueber: [zwickau]
+    km: 787
+    ids: [goerlitz, dresden, chemnitz, zwickau, leipzig, halle, magdeburg, schwerin, luebeck, kiel, flensburg, sylt]
+  sylt>wiesbaden:
+    ueber: [magdeburg]
+    km: 798
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden]
+  wiesbaden>sylt:
+    ueber: [magdeburg]
+    km: 798
+    ids: [wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, schwerin, luebeck, kiel, flensburg, sylt]
+  goerlitz>wiesbaden:
+    ueber: [neuruppin]
+    km: 738
+    ids: [goerlitz, cottbus, berlin, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden]
+  wiesbaden>goerlitz:
+    ueber: [neuruppin]
+    km: 738
+    ids: [wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, berlin, cottbus, goerlitz]
+hinfahrt:
+  - kat_e01_09_01_05
+  - jahreszeiten
+  - kat_e01_12_03_04
+  - kat_e01_15_02_06
+  - kat_e01_16_02_01
+  - kat_e01_23_02_08
+  - kat_e01_14_04_06
+  - kat_e01_02_01_03
+routenfrage:
+  ersetzt_platz: 6

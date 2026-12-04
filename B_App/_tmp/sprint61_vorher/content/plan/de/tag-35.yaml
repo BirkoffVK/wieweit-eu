@@ -1,0 +1,49 @@
+# Tag 35 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Konstanz – Sylt: 993 km über Ulm
+#   Konstanz – Leipzig: 743 km über Mainz, Chemnitz
+#   Sylt – Leipzig: 705 km über Göttingen, Erfurt
+format: 2
+tag: 35
+netz: de
+stationen:
+  - konstanz
+  - sylt
+  - leipzig
+trassen:
+  konstanz>sylt:
+    ueber: [ulm]
+    km: 993
+    ids: [konstanz, ulm, goeppingen, nuernberg, bamberg, erfurt, wernigerode, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>konstanz:
+    ueber: [ulm]
+    km: 993
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, wernigerode, erfurt, bamberg, nuernberg, goeppingen, ulm, konstanz]
+  konstanz>leipzig:
+    ueber: [mainz, chemnitz]
+    km: 743
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, zwickau, chemnitz, leipzig]
+  leipzig>konstanz:
+    ueber: [chemnitz, mainz]
+    km: 743
+    ids: [leipzig, chemnitz, zwickau, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, tuebingen, konstanz]
+  sylt>leipzig:
+    ueber: [goettingen, erfurt]
+    km: 705
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, eisenach, erfurt, jena, leipzig]
+  leipzig>sylt:
+    ueber: [erfurt, goettingen]
+    km: 705
+    ids: [leipzig, jena, erfurt, eisenach, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+hinfahrt:
+  - kat_e01_06_06_02
+  - kat_e01_22_04_08
+  - kat_e01_13_04_10
+  - kat_e01_02_03_08
+  - kat_e01_18_01_03
+  - kat_e01_17_01_03
+  - weinregionen_welt
+  - kat_e01_20_06_01
+routenfrage:
+  ersetzt_platz: 2

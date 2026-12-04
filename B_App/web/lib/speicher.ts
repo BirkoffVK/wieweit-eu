@@ -9,11 +9,10 @@ export type TagesErgebnis = {
   von: string;
   nach: string;
   hin: Teilwertung;
-  rueck: (Teilwertung & { meister: boolean }) | null;
-  km2: number; // Hin + Rück
+  km2: number;
   moeglich: number;
   proz: number; // km2 / moeglich
-  felder: string[]; // sva osvojena polja dana (Hin + Rück)
+  felder: string[]; // sva osvojena polja dana
 };
 
 // Sprint 12: ključ aktivne lige pri svakom pozivu (ne konstanta modula)

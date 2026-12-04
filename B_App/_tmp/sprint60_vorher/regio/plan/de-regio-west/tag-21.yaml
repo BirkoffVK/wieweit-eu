@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 21, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Xanten – Mayen: 302 km über Soest
+#   Xanten – Bielefeld: 307 km über Krefeld, Siegen
+#   Mayen – Bielefeld: 302 km über Koblenz, Hamm
+format: 2
+tag: 21
+netz: de-regio-west
+stationen:
+  - xanten
+  - mayen
+  - bielefeld
+trassen:
+  xanten>mayen:
+    ueber: [soest]
+    km: 302
+    ids: [xanten, duisburg, essen, bochum, dortmund, hamm, soest, luedenscheid, gummersbach, bonn, mayen]
+  mayen>xanten:
+    ueber: [soest]
+    km: 302
+    ids: [mayen, bonn, gummersbach, luedenscheid, soest, hamm, dortmund, bochum, essen, duisburg, xanten]
+  xanten>bielefeld:
+    ueber: [krefeld, siegen]
+    km: 307
+    ids: [xanten, krefeld, duesseldorf, wuppertal, gummersbach, siegen, winterberg, brilon, lippstadt, guetersloh, bielefeld]
+  bielefeld>xanten:
+    ueber: [siegen, krefeld]
+    km: 307
+    ids: [bielefeld, guetersloh, lippstadt, brilon, winterberg, siegen, gummersbach, wuppertal, duesseldorf, krefeld, xanten]
+  mayen>bielefeld:
+    ueber: [koblenz, hamm]
+    km: 302
+    ids: [mayen, koblenz, siegen, gummersbach, luedenscheid, hagen, dortmund, hamm, soest, lippstadt, guetersloh, bielefeld]
+  bielefeld>mayen:
+    ueber: [hamm, koblenz]
+    km: 302
+    ids: [bielefeld, guetersloh, lippstadt, soest, hamm, dortmund, hagen, luedenscheid, gummersbach, siegen, koblenz, mayen]
+hinfahrt:
+  - kat_west_e90_09_01_08
+  - kat_west_e90_22_06_03
+  - kat_west_e90_06_03_03
+  - kat_west_e90_20_03_08
+  - kat_west_e90_01_03_04
+  - kat_west_e90_13_04_08

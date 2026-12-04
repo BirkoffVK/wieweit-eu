@@ -1,10 +1,10 @@
 // Priprema Workera (Sprint 04f): podaci iz igre → src/daten.json, javni ključ → .dev.vars (samo za `wrangler dev`).
 // Pokretanje: `npm run daten` (ili automatski kod `npm run dev` / `npm run deploy`) iz B_App/worker.
-// Ulaz: ../web/data/spiele/de.json (glavna igra; Sprint 10b – spiel.json može biti Regio igra) i karte_de.json
+// Ulaz: ../web/data/spiele/de.json (glavna igra) i karte_de.json
 //       (`npm run data` u web/), ../web/app/globals.css (boje teme),
 //       ../content/routen/orte.yaml (savezna zemlja, naslov Wikipedia članka – Sprint 05),
 //       Sprint 16: ../web/data/spiele/*.json (sve lige: koordinate po karti lige, veze, tekstovi), ../web/data/karte_<liga>.json,
-//       ../content/routen/orte_regio.yaml (novi Regio kolodvori), ../content/routen/bahnhof_medien.yaml (slike i činjenice –
+//       ../content/routen/orte_regio.yaml (bivši Regio kolodvori – samo geo podaci; Sprint 60 Regio ukinut), ../content/routen/bahnhof_medien.yaml (slike i činjenice –
 //       samo stavke s freigabe: true; puni tools/bahnhof_medien.py),
 //       ../web/.env.local (samo NEXT_PUBLIC_SUPABASE_URL i NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY – tajni ključ se ne čita).
 import fs from "node:fs";
@@ -72,7 +72,7 @@ for (const o of spiel.netz.orte) {
 }
 
 // ---------- Sprint 16 (odluke Kresimira 21. 11. 2026): jedna stranica po mjestu za sve lige ----------
-// orte: svih 81 + 171 Regio mjesta; po ligi koordinate na karti te lige, površina polja i veze
+// orte: mjesta svih igara; po ligi koordinate na karti te lige, površina polja i veze
 const regioYaml = fs.readFileSync(path.resolve(W, "../content/routen/orte_regio.yaml"), "utf8");
 const geo = {};
 for (const txt of [orteYaml, regioYaml])
@@ -156,7 +156,8 @@ for (const s of spieleInfo) {
     orte[o.id].s[s.id] = [o.x, o.y, fl[o.id] ?? null];
   }
 }
-for (const id of Object.keys(medien)) if (!orte[id]) throw new Error(`bahnhof_medien.yaml: nepoznato mjesto ${id}`);
+// Sprint 60: slike i činjenice kolodvora kojih više nema ni u jednoj igri (bivše Regio lige) ostaju u yaml-u, ali ne idu u Worker
+for (const id of Object.keys(medien)) if (!orte[id]) delete medien[id];
 
 // 44-01: ostali jezici sučelja (de-DE Worker uvozi izravno) – novi jezik = nova datoteka u web/texte/, bez izmjene koda
 const TEXTE_DIR = path.join(WEB, "texte");

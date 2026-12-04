@@ -1,0 +1,49 @@
+# Tag 6 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Passau – Aachen: 770 km über Wiesbaden, Kaiserslautern
+#   Passau – Neuruppin: 863 km über Paderborn
+#   Aachen – Neuruppin: 813 km über Saarbrücken
+format: 2
+tag: 6
+netz: de
+stationen:
+  - passau
+  - aachen
+  - neuruppin
+trassen:
+  passau>aachen:
+    ueber: [wiesbaden, kaiserslautern]
+    km: 770
+    ids: [passau, regensburg, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, mainz, kaiserslautern, saarbruecken, trier, aachen]
+  aachen>passau:
+    ueber: [kaiserslautern, wiesbaden]
+    km: 770
+    ids: [aachen, trier, saarbruecken, kaiserslautern, mainz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, regensburg, passau]
+  passau>neuruppin:
+    ueber: [paderborn]
+    km: 863
+    ids: [passau, regensburg, nuernberg, bamberg, eisenach, kassel, paderborn, hannover, braunschweig, magdeburg, neuruppin]
+  neuruppin>passau:
+    ueber: [paderborn]
+    km: 863
+    ids: [neuruppin, magdeburg, braunschweig, hannover, paderborn, kassel, eisenach, bamberg, nuernberg, regensburg, passau]
+  aachen>neuruppin:
+    ueber: [saarbruecken]
+    km: 813
+    ids: [aachen, trier, saarbruecken, kaiserslautern, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin]
+  neuruppin>aachen:
+    ueber: [saarbruecken]
+    km: 813
+    ids: [neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, kaiserslautern, saarbruecken, trier, aachen]
+hinfahrt:
+  - kat_e01_21_04_07
+  - kat_e01_24_04_06
+  - kat_e01_19_02_05
+  - kat_e01_09_03_05
+  - chinesisches_horoskop
+  - kat_e01_17_03_09
+  - kat_e01_22_02_09
+  - kat_e01_05_01_04
+routenfrage:
+  ersetzt_platz: 7

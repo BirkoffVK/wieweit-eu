@@ -22,7 +22,7 @@ export function LernFahrt({
   stand: LernStand;
   onAntwort: (kod: string, richtig: boolean) => void;
   onEnde: (richtig: number) => void;
-  onRichtig?: (pos: number) => void; // položaj vlaka na Regio karti: točno = stanica naprijed, krivo = stanica natrag (ne ispod 0)
+  onRichtig?: (pos: number) => void; // položaj vlaka na liniji: točno = stanica naprijed, krivo = stanica natrag (ne ispod 0)
 }) {
   // prekidač „Zweisprachig“ je stalno vidljiv kad bilo koje pitanje vožnje ima drugi jezik (ispravak 2. 12., Kresimir)
   const zweiMoeglich = fragen.some((q) => q.parallel);

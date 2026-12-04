@@ -22,10 +22,9 @@ const SEED = 20261116;
 const UEBERSCHREIBEN = process.argv.includes("--ueberschreiben");
 const BEREICHE = ["geografie", "natur", "essen", "sport", "kultur", "wissenschaft", "alltag", "offen"];
 const lies = (p) => yaml.load(fs.readFileSync(path.join(CONTENT, p), "utf8"));
-// 44-07: glavna igra iz --spiel (zadano de); Regio igre: npm run plan:regio
+// 44-07: glavna igra iz --spiel (zadano de)
 const SPIEL = spielId(CONTENT);
 const S = spielKonfig(CONTENT, SPIEL);
-if (S.art === "regio") throw new Error(`${SPIEL} je Regio igra – pokreni: npm run plan:regio -- --spiel ${SPIEL}`);
 const P = spielPfade(CONTENT, SPIEL);
 
 function rng(seed) {

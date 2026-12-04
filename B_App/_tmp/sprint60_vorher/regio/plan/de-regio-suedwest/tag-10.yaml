@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 10, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Rottweil – Crailsheim: 301 km über Michelstadt
+#   Rottweil – Bad Hersfeld: 381 km über Bad Mergentheim
+#   Crailsheim – Bad Hersfeld: 334 km über Schwäbisch Gmünd
+format: 2
+tag: 10
+netz: de-regio-suedwest
+stationen:
+  - rottweil
+  - crailsheim
+  - bad_hersfeld
+trassen:
+  rottweil>crailsheim:
+    ueber: [michelstadt]
+    km: 301
+    ids: [rottweil, balingen, tuebingen, stuttgart, heilbronn, michelstadt, wertheim, bad_mergentheim, crailsheim]
+  crailsheim>rottweil:
+    ueber: [michelstadt]
+    km: 301
+    ids: [crailsheim, bad_mergentheim, wertheim, michelstadt, heilbronn, stuttgart, tuebingen, balingen, rottweil]
+  rottweil>bad_hersfeld:
+    ueber: [bad_mergentheim]
+    km: 381
+    ids: [rottweil, balingen, tuebingen, stuttgart, heilbronn, bad_mergentheim, wertheim, hanau, fulda, bad_hersfeld]
+  bad_hersfeld>rottweil:
+    ueber: [bad_mergentheim]
+    km: 381
+    ids: [bad_hersfeld, fulda, hanau, wertheim, bad_mergentheim, heilbronn, stuttgart, tuebingen, balingen, rottweil]
+  crailsheim>bad_hersfeld:
+    ueber: [schwaebisch_gmuend]
+    km: 334
+    ids: [crailsheim, aalen, schwaebisch_gmuend, schwaebisch_hall, bad_mergentheim, wertheim, hanau, fulda, bad_hersfeld]
+  bad_hersfeld>crailsheim:
+    ueber: [schwaebisch_gmuend]
+    km: 334
+    ids: [bad_hersfeld, fulda, hanau, wertheim, bad_mergentheim, schwaebisch_hall, schwaebisch_gmuend, aalen, crailsheim]
+hinfahrt:
+  - kat_suedwest_e90_14_06_04
+  - kat_suedwest_e90_16_05_09
+  - kat_suedwest_e90_07_05_04
+  - kat_suedwest_e90_19_02_09
+  - kat_suedwest_e90_04_06_09
+  - kat_suedwest_e90_23_05_09

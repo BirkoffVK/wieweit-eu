@@ -1,0 +1,49 @@
+# Tag 17 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Chemnitz – Sylt: 781 km über Jena, Bremen
+#   Chemnitz – Aachen: 749 km über Göppingen, Wiesbaden
+#   Sylt – Aachen: 914 km über Osnabrück, Frankfurt am Main
+format: 2
+tag: 17
+netz: de
+stationen:
+  - chemnitz
+  - sylt
+  - aachen
+trassen:
+  chemnitz>sylt:
+    ueber: [jena, bremen]
+    km: 781
+    ids: [chemnitz, zwickau, jena, erfurt, wernigerode, goslar, braunschweig, hannover, bremen, hamburg, kiel, flensburg, sylt]
+  sylt>chemnitz:
+    ueber: [bremen, jena]
+    km: 781
+    ids: [sylt, flensburg, kiel, hamburg, bremen, hannover, braunschweig, goslar, wernigerode, erfurt, jena, zwickau, chemnitz]
+  chemnitz>aachen:
+    ueber: [goeppingen, wiesbaden]
+    km: 749
+    ids: [chemnitz, zwickau, bayreuth, nuernberg, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, aachen]
+  aachen>chemnitz:
+    ueber: [wiesbaden, goeppingen]
+    km: 749
+    ids: [aachen, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, nuernberg, bayreuth, zwickau, chemnitz]
+  sylt>aachen:
+    ueber: [osnabrueck, frankfurt]
+    km: 914
+    ids: [sylt, flensburg, kiel, hamburg, bremen, osnabrueck, bielefeld, paderborn, marburg, frankfurt, wiesbaden, koblenz, bonn, koeln, aachen]
+  aachen>sylt:
+    ueber: [frankfurt, osnabrueck]
+    km: 914
+    ids: [aachen, koeln, bonn, koblenz, wiesbaden, frankfurt, marburg, paderborn, bielefeld, osnabrueck, bremen, hamburg, kiel, flensburg, sylt]
+hinfahrt:
+  - kat_e01_24_03_01
+  - kat_e01_16_05_05
+  - kat_e01_03_05_02
+  - kat_e01_21_04_09
+  - kat_e01_07_02_03
+  - kat_e01_19_05_01
+  - kat_e01_02_04_01
+  - kat_e01_08_02_09
+routenfrage:
+  ersetzt_platz: 2

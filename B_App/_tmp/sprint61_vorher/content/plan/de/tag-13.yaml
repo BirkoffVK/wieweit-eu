@@ -1,0 +1,49 @@
+# Tag 13 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Essen – München: 752 km über Kassel, Heidelberg
+#   Essen – Berlin: 749 km über Chemnitz, Frankfurt (Oder)
+#   München – Berlin: 733 km über Fulda
+format: 2
+tag: 13
+netz: de
+stationen:
+  - essen
+  - muenchen
+  - berlin
+trassen:
+  essen>muenchen:
+    ueber: [kassel, heidelberg]
+    km: 752
+    ids: [essen, dortmund, paderborn, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen]
+  muenchen>essen:
+    ueber: [heidelberg, kassel]
+    km: 752
+    ids: [muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, paderborn, dortmund, essen]
+  essen>berlin:
+    ueber: [chemnitz, frankfurt_oder]
+    km: 749
+    ids: [essen, dortmund, paderborn, kassel, eisenach, erfurt, jena, zwickau, chemnitz, dresden, cottbus, frankfurt_oder, berlin]
+  berlin>essen:
+    ueber: [frankfurt_oder, chemnitz]
+    km: 749
+    ids: [berlin, frankfurt_oder, cottbus, dresden, chemnitz, zwickau, jena, erfurt, eisenach, kassel, paderborn, dortmund, essen]
+  muenchen>berlin:
+    ueber: [fulda]
+    km: 733
+    ids: [muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, berlin]
+  berlin>muenchen:
+    ueber: [fulda]
+    km: 733
+    ids: [berlin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen]
+hinfahrt:
+  - kat_e01_13_01_04
+  - kat_e01_01_04_10
+  - kat_e01_08_04_06
+  - kat_e01_04_06_01
+  - kat_e01_06_05_05
+  - kat_e01_15_06_06
+  - kat_e01_22_02_03
+  - kat_e01_23_06_06
+routenfrage:
+  ersetzt_platz: 7

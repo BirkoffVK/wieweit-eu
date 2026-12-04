@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 20, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Kreuznach – Minden: 329 km über Detmold, Bielefeld
+#   Bad Kreuznach – Bochum: 323 km über Hagen, Krefeld
+#   Minden – Bochum: 310 km über Bonn
+format: 2
+tag: 20
+netz: de-regio-west
+stationen:
+  - bad_kreuznach
+  - minden
+  - bochum
+trassen:
+  bad_kreuznach>minden:
+    ueber: [detmold, bielefeld]
+    km: 329
+    ids: [bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, paderborn, detmold, bielefeld, minden]
+  minden>bad_kreuznach:
+    ueber: [bielefeld, detmold]
+    km: 329
+    ids: [minden, bielefeld, detmold, paderborn, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach]
+  bad_kreuznach>bochum:
+    ueber: [hagen, krefeld]
+    km: 323
+    ids: [bad_kreuznach, bingen, koblenz, siegen, gummersbach, luedenscheid, hagen, wuppertal, duesseldorf, krefeld, duisburg, essen, bochum]
+  bochum>bad_kreuznach:
+    ueber: [krefeld, hagen]
+    km: 323
+    ids: [bochum, essen, duisburg, krefeld, duesseldorf, wuppertal, hagen, luedenscheid, gummersbach, siegen, koblenz, bingen, bad_kreuznach]
+  minden>bochum:
+    ueber: [bonn]
+    km: 310
+    ids: [minden, bielefeld, guetersloh, lippstadt, soest, luedenscheid, gummersbach, bonn, koeln, wuppertal, bochum]
+  bochum>minden:
+    ueber: [bonn]
+    km: 310
+    ids: [bochum, wuppertal, koeln, bonn, gummersbach, luedenscheid, soest, lippstadt, guetersloh, bielefeld, minden]
+hinfahrt:
+  - kat_west_e90_01_01_04
+  - kat_west_e90_16_02_03
+  - kat_west_e90_03_06_03
+  - kat_west_e90_04_06_08
+  - kat_west_e90_19_04_08
+  - kat_west_e90_11_05_03

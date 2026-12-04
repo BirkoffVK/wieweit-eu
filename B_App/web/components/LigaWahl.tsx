@@ -1,10 +1,10 @@
 "use client";
 // Sprint 12 – izbor lige (odluka Kresimira 20. 11. 2026: jedna aplikacija za sve lige).
 // Odluka Kresimira 26. 11. 2026 (18:48): izbornik u zaglavlju otpada – na Heute red tipki samo s danas otvorenim ligama
-// (Bundesliga + Regio lige današnjeg trokuta), ✓ = danas odvoženo. Stari izbornik: B_App/_tmp/liga_wahl_alt/LigaWahl.tsx.
+// (glavne igre igrača), ✓ = danas odvoženo. Stari izbornik: B_App/_tmp/liga_wahl_alt/LigaWahl.tsx.
 // Odabir šalje LIGA_EVENT – Spiel.tsx učita ligu i iznova složi igru (bez ponovnog učitavanja stranice).
 import { useEffect, useState } from "react";
-import { LIGA_EVENT, LIGEN, SPIEL_ID, ligaInfo, ligaName, regioOffen } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, SPIEL_ID, ligaInfo, ligaName } from "@/lib/liga";
 import { ChipLeiste } from "./DuellProfil";
 import { heutigerTagFuer, speicherKeyFuer } from "./spiel/allgemein";
 import { SERVER_AKTIV, meineFahrten } from "@/lib/server";
@@ -30,13 +30,13 @@ export function useOffeneLigenHeute(aktiv = true): { liga: (typeof LIGEN)[number
       .catch(() => setServer(new Set()));
   }, [aktiv]);
   if (!aktiv || !server) return [];
-  return LIGEN.filter((s) => s.id !== SPIEL_ID && regioOffen(s)).map((s) => ({ liga: s, fertig: heuteGespielt(s.id, s.start) || server.has(s.id) }));
+  return LIGEN.filter((s) => s.id !== SPIEL_ID).map((s) => ({ liga: s, fertig: heuteGespielt(s.id, s.start) || server.has(s.id) }));
 }
 
 // red tipki liga na Heute prije vožnje (odluka 26. 11., 19:13: na Tagesbilanzu ne – ondje su gumbi dolje).
 // titel = red s h2 za čitač zaslona; kad je danas otvorena samo jedna liga – samo naslov (ili ništa).
 export function LigaLeiste({ titel = false }: { titel?: boolean }) {
-  const offen = LIGEN.filter((s) => s.id === SPIEL_ID || regioOffen(s));
+  const offen = LIGEN;
   const [server, setServer] = useState<Set<string>>(new Set());
   useEffect(() => {
     if (!SERVER_AKTIV || offen.length < 2) return;

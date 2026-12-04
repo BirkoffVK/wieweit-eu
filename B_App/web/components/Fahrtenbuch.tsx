@@ -38,13 +38,8 @@ const monatPlus = (ym: string, n: number) => {
   return d.toISOString().slice(0, 7);
 };
 const URL_PARAM = "fahrt";
-// kratka oznaka lige u kalendaru: B = Bundesliga, N/O/W/S/By = Regio
-const kuerzel = (spiel: string) => {
-  const s = ligaInfo(spiel);
-  if (!s || s.art !== "regio") return "B";
-  const k = s.kurz || s.name;
-  return k === "Bayern" ? "By" : k.slice(0, 1);
-};
+// kratka oznaka igre u kalendaru (više glavnih igara, npr. de + hr): oznaka igre iz spiele.id
+const kuerzel = (spiel: string) => (ligaInfo(spiel)?.id ?? spiel).slice(0, 2).toUpperCase();
 
 // liga vožnje (imena stanica, vozila): aktivna odmah, ostale se učitavaju
 function useLiga(spiel: string): Liga | null {
@@ -114,7 +109,7 @@ export default function Fahrtenbuch({ liste, archiv, spiel = L.id }: { liste: Fa
   const fav = useFavoriten();
   const meineFav = fav.liste.filter((f) => f.spiel === spiel).sort((a, b) => b.d.localeCompare(a.d));
   const istFav = (d: string) => meineFav.some((f) => f.d === d);
-  const start = ligaInfo(spiel)?.start ?? "2026-11-16";
+  const start = ligaInfo(spiel)?.start ?? "2026-11-01";
   const heute = zonenDatum(Date.now(), aktuelleZone());
   const g = gestern();
   const proTag = new Map<string, FahrtbuchZeile[]>();

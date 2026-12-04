@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 4, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Flensburg – Hildesheim: 321 km
+#   Flensburg – Emden: 383 km über Bad Oldesloe
+#   Hildesheim – Emden: 356 km über Wolfsburg
+format: 2
+tag: 4
+netz: de-regio-nord
+stationen:
+  - flensburg
+  - hildesheim
+  - emden
+trassen:
+  flensburg>hildesheim:
+    ueber: []
+    km: 321
+    ids: [flensburg, schleswig, rendsburg, itzehoe, elmshorn, hamburg, soltau, celle, peine, hildesheim]
+  hildesheim>flensburg:
+    ueber: []
+    km: 321
+    ids: [hildesheim, peine, celle, soltau, hamburg, elmshorn, itzehoe, rendsburg, schleswig, flensburg]
+  flensburg>emden:
+    ueber: [bad_oldesloe]
+    km: 383
+    ids: [flensburg, schleswig, rendsburg, neumuenster, bad_oldesloe, hamburg, stade, bremerhaven, oldenburg, leer, emden]
+  emden>flensburg:
+    ueber: [bad_oldesloe]
+    km: 383
+    ids: [emden, leer, oldenburg, bremerhaven, stade, hamburg, bad_oldesloe, neumuenster, rendsburg, schleswig, flensburg]
+  hildesheim>emden:
+    ueber: [wolfsburg]
+    km: 356
+    ids: [hildesheim, salzgitter, braunschweig, wolfsburg, gifhorn, celle, soltau, verden, bremen, oldenburg, leer, emden]
+  emden>hildesheim:
+    ueber: [wolfsburg]
+    km: 356
+    ids: [emden, leer, oldenburg, bremen, verden, soltau, celle, gifhorn, wolfsburg, braunschweig, salzgitter, hildesheim]
+hinfahrt:
+  - kat_nord_e90_10_06_01
+  - kat_nord_e90_24_01_06
+  - kat_nord_e90_02_05_01
+  - kat_nord_e90_09_06_01
+  - kat_nord_e90_14_01_01
+  - kat_nord_e90_19_05_06

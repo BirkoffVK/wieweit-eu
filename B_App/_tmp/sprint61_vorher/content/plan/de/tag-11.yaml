@@ -1,0 +1,49 @@
+# Tag 11 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Münster – Rügen: 738 km über Marburg
+#   Münster – Augsburg: 718 km über Trier, Heilbronn
+#   Rügen – Augsburg: 900 km über Rostock, Göppingen
+format: 2
+tag: 11
+netz: de
+stationen:
+  - muenster
+  - ruegen
+  - augsburg
+trassen:
+  muenster>ruegen:
+    ueber: [marburg]
+    km: 738
+    ids: [muenster, dortmund, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg, ruegen]
+  ruegen>muenster:
+    ueber: [marburg]
+    km: 738
+    ids: [ruegen, neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, dortmund, muenster]
+  muenster>augsburg:
+    ueber: [trier, heilbronn]
+    km: 718
+    ids: [muenster, dortmund, siegen, koblenz, trier, saarbruecken, kaiserslautern, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg]
+  augsburg>muenster:
+    ueber: [heilbronn, trier]
+    km: 718
+    ids: [augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, kaiserslautern, saarbruecken, trier, koblenz, siegen, dortmund, muenster]
+  ruegen>augsburg:
+    ueber: [rostock, goeppingen]
+    km: 900
+    ids: [ruegen, rostock, schwerin, magdeburg, halle, jena, bayreuth, nuernberg, goeppingen, ulm, augsburg]
+  augsburg>ruegen:
+    ueber: [goeppingen, rostock]
+    km: 900
+    ids: [augsburg, ulm, goeppingen, nuernberg, bayreuth, jena, halle, magdeburg, schwerin, rostock, ruegen]
+hinfahrt:
+  - kat_e01_09_03_03
+  - kat_e01_01_04_01
+  - kat_e01_12_03_08
+  - kat_e01_18_03_07
+  - kat_e01_21_04_01
+  - kat_e01_10_03_04
+  - kartenfarben
+  - kat_e01_03_03_02
+routenfrage:
+  ersetzt_platz: 6

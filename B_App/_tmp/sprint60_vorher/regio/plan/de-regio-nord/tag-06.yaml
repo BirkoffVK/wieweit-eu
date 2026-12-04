@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 6, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lübeck – Nordhorn: 381 km über Lüneburg
+#   Lübeck – Celle: 314 km über Bremen, Hannover
+#   Nordhorn – Celle: 363 km über Diepholz, Stade
+format: 2
+tag: 6
+netz: de-regio-nord
+stationen:
+  - luebeck
+  - nordhorn
+  - celle
+trassen:
+  luebeck>nordhorn:
+    ueber: [lueneburg]
+    km: 381
+    ids: [luebeck, bad_oldesloe, hamburg, lueneburg, soltau, verden, bremen, oldenburg, cloppenburg, lingen, nordhorn]
+  nordhorn>luebeck:
+    ueber: [lueneburg]
+    km: 381
+    ids: [nordhorn, lingen, cloppenburg, oldenburg, bremen, verden, soltau, lueneburg, hamburg, bad_oldesloe, luebeck]
+  luebeck>celle:
+    ueber: [bremen, hannover]
+    km: 314
+    ids: [luebeck, bad_oldesloe, hamburg, stade, bremen, verden, nienburg_weser, hannover, celle]
+  celle>luebeck:
+    ueber: [hannover, bremen]
+    km: 314
+    ids: [celle, hannover, nienburg_weser, verden, bremen, stade, hamburg, bad_oldesloe, luebeck]
+  nordhorn>celle:
+    ueber: [diepholz, stade]
+    km: 363
+    ids: [nordhorn, lingen, cloppenburg, diepholz, bremen, stade, soltau, celle]
+  celle>nordhorn:
+    ueber: [stade, diepholz]
+    km: 363
+    ids: [celle, soltau, stade, bremen, diepholz, cloppenburg, lingen, nordhorn]
+hinfahrt:
+  - kat_nord_e90_10_05_01
+  - kat_nord_e90_24_06_01
+  - kat_nord_e90_19_04_06
+  - kat_nord_e90_05_02_01
+  - kat_nord_e90_14_01_06
+  - kat_nord_e90_09_03_06

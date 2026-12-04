@@ -1,0 +1,49 @@
+# Tag 50 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Essen – Regensburg: 735 km über Koblenz, Jena
+#   Essen – Rügen: 783 km über Leipzig
+#   Regensburg – Rügen: 972 km über Erfurt, Görlitz
+format: 2
+tag: 50
+netz: de
+stationen:
+  - essen
+  - regensburg
+  - ruegen
+trassen:
+  essen>regensburg:
+    ueber: [koblenz, jena]
+    km: 735
+    ids: [essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, bayreuth, nuernberg, regensburg]
+  regensburg>essen:
+    ueber: [jena, koblenz]
+    km: 735
+    ids: [regensburg, nuernberg, bayreuth, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen]
+  essen>ruegen:
+    ueber: [leipzig]
+    km: 783
+    ids: [essen, dortmund, paderborn, kassel, eisenach, erfurt, jena, leipzig, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>essen:
+    ueber: [leipzig]
+    km: 783
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, leipzig, jena, erfurt, eisenach, kassel, paderborn, dortmund, essen]
+  regensburg>ruegen:
+    ueber: [erfurt, goerlitz]
+    km: 972
+    ids: [regensburg, nuernberg, bamberg, erfurt, jena, zwickau, chemnitz, dresden, goerlitz, cottbus, berlin, neuruppin, neubrandenburg, ruegen]
+  ruegen>regensburg:
+    ueber: [goerlitz, erfurt]
+    km: 972
+    ids: [ruegen, neubrandenburg, neuruppin, berlin, cottbus, goerlitz, dresden, chemnitz, zwickau, jena, erfurt, bamberg, nuernberg, regensburg]
+hinfahrt:
+  - kat_e01_02_05_03
+  - kat_e01_04_03_01
+  - kat_e01_24_04_03
+  - kat_e01_12_02_06
+  - kat_e01_09_04_02
+  - kat_e01_15_05_02
+  - kat_e01_17_04_08
+  - kat_e01_10_06_07
+routenfrage:
+  ersetzt_platz: 7

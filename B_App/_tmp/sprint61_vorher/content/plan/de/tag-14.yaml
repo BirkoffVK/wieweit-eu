@@ -1,0 +1,49 @@
+# Tag 14 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Aachen – Lutherstadt Wittenberg: 732 km über Hamburg
+#   Aachen – Berchtesgaden: 829 km über Dortmund, Koblenz
+#   Lutherstadt Wittenberg – Berchtesgaden: 827 km über Berlin, Cottbus
+format: 2
+tag: 14
+netz: de
+stationen:
+  - aachen
+  - wittenberg
+  - berchtesgaden
+trassen:
+  aachen>wittenberg:
+    ueber: [hamburg]
+    km: 732
+    ids: [aachen, duesseldorf, essen, dortmund, muenster, osnabrueck, bremen, hamburg, lueneburg, braunschweig, magdeburg, wittenberg]
+  wittenberg>aachen:
+    ueber: [hamburg]
+    km: 732
+    ids: [wittenberg, magdeburg, braunschweig, lueneburg, hamburg, bremen, osnabrueck, muenster, dortmund, essen, duesseldorf, aachen]
+  aachen>berchtesgaden:
+    ueber: [dortmund, koblenz]
+    km: 829
+    ids: [aachen, duesseldorf, essen, dortmund, siegen, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, berchtesgaden]
+  berchtesgaden>aachen:
+    ueber: [koblenz, dortmund]
+    km: 829
+    ids: [berchtesgaden, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, siegen, dortmund, essen, duesseldorf, aachen]
+  wittenberg>berchtesgaden:
+    ueber: [berlin, cottbus]
+    km: 827
+    ids: [wittenberg, potsdam, berlin, cottbus, dresden, chemnitz, zwickau, bayreuth, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>wittenberg:
+    ueber: [cottbus, berlin]
+    km: 827
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bayreuth, zwickau, chemnitz, dresden, cottbus, berlin, potsdam, wittenberg]
+hinfahrt:
+  - kat_e01_04_02_10
+  - kat_e01_22_03_08
+  - kat_e01_15_06_03
+  - kat_e01_11_01_08
+  - kat_e01_01_05_01
+  - kat_e01_17_04_01
+  - kat_e01_24_02_10
+  - kat_e01_06_05_02
+routenfrage:
+  ersetzt_platz: 6

@@ -1,6 +1,6 @@
 "use client";
 // Sprint 45-01b2 (odluka Kresimira 29. 11. 2026): KI-provjera je OSNOVA moderacije – poluautomatski, bez API-ja. Tijek (45-01b6, Kresimir 29. 11.):
-// 1. klik na paket (po ligi: Bundesliga Fragen 1–2 … 7–8, svaka Regio liga jedan paket) SLOŽI prompt (najviše LLM_MAX upisa) u vidljivo polje;
+// 1. klik na paket (po igri: Fragen 1–2 … 7–8) SLOŽI prompt (najviše LLM_MAX upisa) u vidljivo polje;
 // (45-P3: brojevi paketa iz admin_ki_pakete, redci kliknutog paketa iz admin_ki_paket – cijeli red za pregled se ne povlači)
 // 2. tek gumb „Prompt kopieren“ ispod polja kopira u međuspremnik → zalijepiti u KI; 3. odgovor KI-ja u JEDNO polje → „Anwenden“ (admin_vorschlaege).
 // Nakon „Anwenden“ brojevi se osvježe i polje s promptom se isprazni – ponovni klik na paket složi sljedeći prompt.
@@ -27,7 +27,7 @@ type Props = {
 export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, preracunen, offenNeu }: Props) {
   // jedan jezik po krugu: s više igara treba izabrati igru u zaglavlju
   const igra = spiel ? ich.spiele.find((s) => s.id === spiel) : ich.spiele.length === 1 ? ich.spiele[0] : undefined;
-  // paketi te igre: Bundesliga + njezine Regio lige (redom iz public.spiele)
+  // paketi te igre
   const pakete = useMemo(() => (igra && ligen ? paketeBauen(ligen.filter((l) => l.haupt === igra.id)) : []), [igra, ligen]);
   const [offen, setOffen] = useState<Map<string, number> | null>(null); // paket → broj otvorenih bez KI-prijedloga
   const [prompt, setPrompt] = useState<{ key: string; titel: string; text: string } | null>(null);
@@ -206,11 +206,11 @@ export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, pr
             />
             <span className="a-leise a-klein">{t("admin.app_ki_anzahl_bereich", { von: LLM_MIN, bis: LLM_GRENZE })}</span>
           </label>
-          {/* po ligi jedan red: Bundesliga 4 paketa (2 pitanja), Regio liga 1 paket (sva pitanja) */}
+          {/* po igri jedan red: 4 paketa (po 2 pitanja) */}
           {ligen?.filter((l) => l.haupt === igra.id).map((l) => (
             <div key={l.id} className="a-liga-pakete">
               <span className="a-liga-name">{l.name}</span>
-              <div className={l.regio ? "a-pakete eins" : "a-pakete"}>
+              <div className="a-pakete">
                 {pakete
                   .filter((x) => x.liga.id === l.id)
                   .map((x) => {

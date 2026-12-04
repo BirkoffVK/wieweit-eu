@@ -48,7 +48,7 @@ export default function Antworten() {
   const [filterOffen, setFilterOffen] = useState(false);
   const [aliasOffen, setAliasOffen] = useState(false);
   const [name, setName] = useState("");
-  // lige (Bundesliga + Regio) – odgovori Regio liga dolaze u isti red kao Bundesliga
+  // igre (public.spiele)
   const [ligen, setLigen] = useState<Liga[] | null>(null);
   useEffect(() => {
     // 45 (30. 11. 2026): preko funkcije – izravno čitanje tablice daje samo lige aktivne u igri, a prijave postoje i za ostale

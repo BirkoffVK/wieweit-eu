@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 7, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gießen – Bruchsal: 307 km über Fulda
+#   Gießen – Friedrichshafen: 391 km über Schwäbisch Gmünd
+#   Bruchsal – Friedrichshafen: 315 km über Freiburg im Breisgau
+format: 2
+tag: 7
+netz: de-regio-suedwest
+stationen:
+  - giessen
+  - bruchsal
+  - friedrichshafen
+trassen:
+  giessen>bruchsal:
+    ueber: [fulda]
+    km: 307
+    ids: [giessen, marburg, alsfeld, fulda, hanau, frankfurt, darmstadt, mannheim, heidelberg, bruchsal]
+  bruchsal>giessen:
+    ueber: [fulda]
+    km: 307
+    ids: [bruchsal, heidelberg, mannheim, darmstadt, frankfurt, hanau, fulda, alsfeld, marburg, giessen]
+  giessen>friedrichshafen:
+    ueber: [schwaebisch_gmuend]
+    km: 391
+    ids: [giessen, bad_homburg, frankfurt, hanau, wertheim, bad_mergentheim, schwaebisch_hall, schwaebisch_gmuend, goeppingen, ulm, biberach, ravensburg, friedrichshafen]
+  friedrichshafen>giessen:
+    ueber: [schwaebisch_gmuend]
+    km: 391
+    ids: [friedrichshafen, ravensburg, biberach, ulm, goeppingen, schwaebisch_gmuend, schwaebisch_hall, bad_mergentheim, wertheim, hanau, frankfurt, bad_homburg, giessen]
+  bruchsal>friedrichshafen:
+    ueber: [freiburg]
+    km: 315
+    ids: [bruchsal, karlsruhe, baden_baden, offenburg, freiburg, titisee_neustadt, villingen_schwenningen, tuttlingen, sigmaringen, ravensburg, friedrichshafen]
+  friedrichshafen>bruchsal:
+    ueber: [freiburg]
+    km: 315
+    ids: [friedrichshafen, ravensburg, sigmaringen, tuttlingen, villingen_schwenningen, titisee_neustadt, freiburg, offenburg, baden_baden, karlsruhe, bruchsal]
+hinfahrt:
+  - kat_suedwest_e90_19_04_04
+  - kat_suedwest_e90_08_02_04
+  - kat_suedwest_e90_01_06_09
+  - kat_suedwest_e90_14_01_09
+  - kat_suedwest_e90_15_03_04
+  - kat_suedwest_e90_04_03_09

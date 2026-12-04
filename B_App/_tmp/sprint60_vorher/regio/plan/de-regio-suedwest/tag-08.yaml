@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 8, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Hanau – Baden-Baden: 305 km über Schwäbisch Hall, Freudenstadt
+#   Hanau – Ravensburg: 375 km über Bad Homburg vor der Höhe, Wiesbaden
+#   Baden-Baden – Ravensburg: 304 km über Crailsheim
+format: 2
+tag: 8
+netz: de-regio-suedwest
+stationen:
+  - hanau
+  - baden_baden
+  - ravensburg
+trassen:
+  hanau>baden_baden:
+    ueber: [schwaebisch_hall, freudenstadt]
+    km: 305
+    ids: [hanau, wertheim, bad_mergentheim, schwaebisch_hall, stuttgart, tuebingen, freudenstadt, baden_baden]
+  baden_baden>hanau:
+    ueber: [freudenstadt, schwaebisch_hall]
+    km: 305
+    ids: [baden_baden, freudenstadt, tuebingen, stuttgart, schwaebisch_hall, bad_mergentheim, wertheim, hanau]
+  hanau>ravensburg:
+    ueber: [bad_homburg, wiesbaden]
+    km: 375
+    ids: [hanau, frankfurt, bad_homburg, wiesbaden, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, sigmaringen, ravensburg]
+  ravensburg>hanau:
+    ueber: [wiesbaden, bad_homburg]
+    km: 375
+    ids: [ravensburg, sigmaringen, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, wiesbaden, bad_homburg, frankfurt, hanau]
+  baden_baden>ravensburg:
+    ueber: [crailsheim]
+    km: 304
+    ids: [baden_baden, pforzheim, heilbronn, schwaebisch_hall, crailsheim, aalen, heidenheim, ulm, biberach, ravensburg]
+  ravensburg>baden_baden:
+    ueber: [crailsheim]
+    km: 304
+    ids: [ravensburg, biberach, ulm, heidenheim, aalen, crailsheim, schwaebisch_hall, heilbronn, pforzheim, baden_baden]
+hinfahrt:
+  - kat_suedwest_e90_12_01_09
+  - kat_suedwest_e90_04_01_04
+  - kat_suedwest_e90_08_06_04
+  - kat_suedwest_e90_23_03_04
+  - kat_suedwest_e90_14_04_04
+  - kat_suedwest_e90_18_01_09

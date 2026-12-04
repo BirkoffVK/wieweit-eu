@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 26, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Oranienburg – Zwickau: 302 km über Brandenburg an der Havel
+#   Oranienburg – Görlitz: 383 km über Dresden
+#   Zwickau – Görlitz: 303 km über Leipzig
+format: 2
+tag: 26
+netz: de-regio-ost
+stationen:
+  - oranienburg
+  - zwickau
+  - goerlitz
+trassen:
+  oranienburg>zwickau:
+    ueber: [brandenburg]
+    km: 302
+    ids: [oranienburg, berlin, potsdam, brandenburg, wittenberg, leipzig, gera, zwickau]
+  zwickau>oranienburg:
+    ueber: [brandenburg]
+    km: 302
+    ids: [zwickau, gera, leipzig, wittenberg, brandenburg, potsdam, berlin, oranienburg]
+  oranienburg>goerlitz:
+    ueber: [dresden]
+    km: 383
+    ids: [oranienburg, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, dresden, bad_schandau, bautzen, goerlitz]
+  goerlitz>oranienburg:
+    ueber: [dresden]
+    km: 383
+    ids: [goerlitz, bautzen, bad_schandau, dresden, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, oranienburg]
+  zwickau>goerlitz:
+    ueber: [leipzig]
+    km: 303
+    ids: [zwickau, gera, leipzig, riesa, meissen, dresden, bad_schandau, bautzen, goerlitz]
+  goerlitz>zwickau:
+    ueber: [leipzig]
+    km: 303
+    ids: [goerlitz, bautzen, bad_schandau, dresden, meissen, riesa, leipzig, gera, zwickau]
+hinfahrt:
+  - kat_ost_e90_15_06_02
+  - kat_ost_e90_17_06_07
+  - kat_ost_e90_11_01_07
+  - kat_ost_e90_09_05_02
+  - kat_ost_e90_03_03_07
+  - kat_ost_e90_18_01_02

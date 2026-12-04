@@ -1,0 +1,49 @@
+# Tag 52 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Saarbrücken – Berchtesgaden: 709 km über Koblenz
+#   Saarbrücken – Magdeburg: 709 km über Göppingen, Zwickau
+#   Berchtesgaden – Magdeburg: 809 km über Marburg
+format: 2
+tag: 52
+netz: de
+stationen:
+  - saarbruecken
+  - berchtesgaden
+  - magdeburg
+trassen:
+  saarbruecken>berchtesgaden:
+    ueber: [koblenz]
+    km: 709
+    ids: [saarbruecken, trier, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, berchtesgaden]
+  berchtesgaden>saarbruecken:
+    ueber: [koblenz]
+    km: 709
+    ids: [berchtesgaden, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, trier, saarbruecken]
+  saarbruecken>magdeburg:
+    ueber: [goeppingen, zwickau]
+    km: 709
+    ids: [saarbruecken, kaiserslautern, karlsruhe, stuttgart, goeppingen, nuernberg, bayreuth, zwickau, leipzig, halle, magdeburg]
+  magdeburg>saarbruecken:
+    ueber: [zwickau, goeppingen]
+    km: 709
+    ids: [magdeburg, halle, leipzig, zwickau, bayreuth, nuernberg, goeppingen, stuttgart, karlsruhe, kaiserslautern, saarbruecken]
+  berchtesgaden>magdeburg:
+    ueber: [marburg]
+    km: 809
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, marburg, kassel, goettingen, goslar, wernigerode, magdeburg]
+  magdeburg>berchtesgaden:
+    ueber: [marburg]
+    km: 809
+    ids: [magdeburg, wernigerode, goslar, goettingen, kassel, marburg, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+hinfahrt:
+  - kat_e01_21_02_04
+  - kat_e01_05_01_01
+  - kat_e01_10_03_01
+  - nuesse
+  - kat_e01_17_03_07
+  - kat_e01_07_03_07
+  - kat_e01_15_03_10
+  - goethe_werke
+routenfrage:
+  ersetzt_platz: 2

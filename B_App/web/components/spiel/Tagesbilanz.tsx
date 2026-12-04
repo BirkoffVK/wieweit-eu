@@ -13,11 +13,11 @@ import { fahrzeugById, kleinAufPfad, ortBei } from "@/lib/netz";
 import { kmFuer, type Ende } from "@/lib/fahrt";
 import { ergebnisseLaden } from "@/lib/speicher";
 import { SERVER_AKTIV, datumFuerTag } from "@/lib/server";
-import { D, DE_KM2, FM, REGIO, ST, kmText, prozText } from "@/lib/spieldaten";
+import { D, DE_KM2, FM, ST, kmText, prozText } from "@/lib/spieldaten";
 import { LIGA_EVENT, ligaInfo, ligaName, L } from "@/lib/liga";
 import { ANSICHT_EVENT, KontoBox } from "../Konto";
 import { useOffeneLigenHeute } from "../LigaWahl";
-import { LEER, REPLAY_SCHRITT_MS, TAG_EVENT, heutigerTag, hinFragen, neueFelder, segmenteAus, useTestmodus, type Speicher } from "./allgemein";
+import { LEER, REPLAY_SCHRITT_MS, TAG_EVENT, heutigerTag, neueFelder, segmenteAus, useTestmodus, type Speicher } from "./allgemein";
 import { Countdown, KartenRahmen, SpielKopf } from "./Teile";
 import { AntwortListe } from "./Antworten";
 import { BahnhofLink, BahnhofListe } from "../BahnhofLink";
@@ -36,9 +36,8 @@ export const kannPruefen = (e: Ergebnis | undefined) => !!e?.kandidatur?.offen &
 
 // Sprint 28 (C4, odluka Kresimira 24. 11. 2026): nakon vožnje sljedeći koraci, bez naslova.
 // Odluka Kresimira 25. 11. 2026: ispod „Ergebnis teilen“ veliki žuti „Duell starten“ (isti gumb kao na C2),
-// ispod njega „Freunde einladen“ i „Regio-Ligen“ po pola širine
+// ispod njega „Freunde einladen“
 function NochLust({ aktiv }: { aktiv: boolean }) {
-  const offene = useOffeneLigenHeute(aktiv);
   const ansicht = (a: string, ziel?: string) => {
     window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: a }));
     window.setTimeout(() => (ziel ? document.getElementById(ziel)?.scrollIntoView({ block: "start" }) : window.scrollTo(0, 0)), 80);
@@ -49,19 +48,7 @@ function NochLust({ aktiv }: { aktiv: boolean }) {
         <DuellStartenKnopf aktiv={aktiv} />
       </div>
       {/* 56-05a (odluka Kresimira 2. 12. 2026): ostale lige i „Pozovi“ u jednom redu čipova umjesto 4 velika gumba */}
-      <div className="chips noch-lust-chips" role="group" aria-label={t("bilanz.regio_heute")}>
-        {offene.length > 0 && <span className="leise klein">{t("bilanz.regio_heute")}</span>}
-        {/* Sprint 37-05 (dopune, odluke Kresimira 26. 11. 2026): po gumb za svaku ligu koja je danas otvorena; odvežena ostaje kao
-            „✓ …“ i otvara Tagesbilanz te lige; kad drugih otvorenih liga nema – samo „Freunde einladen“ (izbornik liga otpao 26. 11.) */}
-        {offene.map(({ liga: s, fertig }) => (
-          <button
-            key={s.id}
-            className={fertig ? "liga-erledigt" : ""}
-            onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }))}
-          >
-            {fertig ? t("bilanz.liga_erledigt", { liga: s.kurz || ligaName(s) }) : s.kurz || ligaName(s)}
-          </button>
-        ))}
+      <div className="chips noch-lust-chips">
         <button onClick={() => ansicht("ligen")}>{t("bilanz.freunde_einladen")}</button>
       </div>
     </>
@@ -146,14 +133,14 @@ export default function Tagesbilanz(props: {
     setFrueher({ ids: alle.flatMap((e) => (e.tag === tagNr ? [] : e.felder)), tage: alle.length });
   }, [tagNr, hinEnde]);
 
-  const fragen = hinFragen(tag, pfad);
+  const fragen = tag.fragen;
   const L_km = pfad[pfad.length - 1].km;
   const faktor = L_km / R.ziel_km;
   const emojis = (e: Ergebnis[], n: number) => Array.from({ length: n }, (_, k) => fahrzeugById(e[k]?.fahrzeug, R)?.emoji ?? "⚠️").join("");
   const tagProz = hinEnde?.proz ?? 0;
   const tagFelder = hinEnde?.ids ?? [];
   const gesamt = anteilDeutschland([...frueher.ids, ...tagFelder], FM, DE_KM2);
-  const ligaZeile = REGIO ? t("teilen.liga_zeile_regio", { liga: ligaName(L.info), n: tagNr }) : t("teilen.liga_zeile", { n: tagNr });
+  const ligaZeile = t("teilen.liga_zeile", { n: tagNr });
   const teilen = [
     ligaZeile,
     `🚆 ${ST[von].name} → ${ST[nach].name}`,
@@ -209,7 +196,8 @@ export default function Tagesbilanz(props: {
   }
 
 
-  // ---------- Replay: ubrzano ponavljanje vožnje ----------
+  // ---------- 60-10 (odluka Kresimira 4. 12. 2026): vožnja na karti u beskrajnoj petlji – polako, dionica po dionica,
+  // vlak nosi ikonu vozila tog odgovora; kadar cijela trasa. „Smanji pokrete“ → statična karta. ----------
   type Schritt = { von: number; bis: number; idx: number; emoji: string };
   const schritte: Schritt[] = [];
   {
@@ -221,26 +209,34 @@ export default function Tagesbilanz(props: {
       a = b;
     });
   }
-  const gesamtMs = schritte.length * REPLAY_SCHRITT_MS;
-  const [replayAn, setReplayAn] = useState(false);
+  const SCHRITT_MS = REPLAY_SCHRITT_MS * 2.4; // polako (≈ 1,8 s po odgovoru)
+  const PAUSE_MS = 2500; // na kraju trase kratko stoji, zatim ispočetka
+  const gesamtMs = schritte.length * SCHRITT_MS;
+  const replayAn = aktiv && !ruhig && schritte.length > 0 && !!hinEnde && !hinEnde.radar;
+  // dva prolaza u krug (Kresimir 4. 12. 2026): 1. cijela trasa u kadru, 2. zumirano na vlak i malo sporije
+  const ZOOM_FAKTOR = 1.35;
   const [replayT, setReplayT] = useState(0);
+  const [zoomPass, setZoomPass] = useState(false);
   useEffect(() => {
     if (!replayAn) return;
-    const t0 = performance.now();
+    let t0 = performance.now();
+    let zoom = false;
     let raf = 0;
     const f = (t: number) => {
-      // vrijeme okvira (rAF) može biti malo prije t0 → nikad negativno
-      const d = Math.max(0, t - t0);
+      const faktorPass = zoom ? ZOOM_FAKTOR : 1;
+      let d = Math.max(0, t - t0) / faktorPass; // vrijeme okvira (rAF) može biti malo prije t0 → nikad negativno
+      if (d > gesamtMs + PAUSE_MS) {
+        t0 = t;
+        d = 0;
+        zoom = !zoom;
+        setZoomPass(zoom);
+      }
       setReplayT(d);
-      if (d < gesamtMs + 900) raf = requestAnimationFrame(f);
-      else setReplayAn(false);
+      raf = requestAnimationFrame(f);
     };
     raf = requestAnimationFrame(f);
     return () => cancelAnimationFrame(raf);
   }, [replayAn, gesamtMs]);
-  useEffect(() => {
-    if (!aktiv) setReplayAn(false); // drugi prikaz otvoren: Replay stop
-  }, [aktiv]);
 
   let karteProps = {
     km: hinEnde?.radar ? 0 : hinEnde?.km ?? 0,
@@ -251,8 +247,8 @@ export default function Tagesbilanz(props: {
     ich: undefined as string | undefined,
   };
   if (replayAn && schritte.length) {
-    const k = Math.max(0, Math.min(schritte.length - 1, Math.floor(replayT / REPLAY_SCHRITT_MS)));
-    const p = Math.max(0, Math.min(1, (replayT - k * REPLAY_SCHRITT_MS) / (REPLAY_SCHRITT_MS * 0.85)));
+    const k = Math.max(0, Math.min(schritte.length - 1, Math.floor(replayT / SCHRITT_MS)));
+    const p = Math.max(0, Math.min(1, (replayT - k * SCHRITT_MS) / (SCHRITT_MS * 0.85)));
     const s = schritte[k];
     const km = s.von + (s.bis - s.von) * (1 - Math.pow(1 - p, 3));
     const w = wertung(hinFolge, km, FM);
@@ -265,19 +261,7 @@ export default function Tagesbilanz(props: {
       ich: s.emoji,
     };
   }
-  const replayKnopf = (
-    <button
-      className={replayAn ? "k-replay an" : "k-replay"}
-      onClick={() => {
-        if (replayAn) return setReplayAn(false);
-        setReplayT(0);
-        setReplayAn(true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }}
-    >
-      {replayAn ? t("bilanz.stopp") : t("bilanz.replay")}
-    </button>
-  );
+
 
   return (
     <main className="seite bilanz-seite">
@@ -290,18 +274,18 @@ export default function Tagesbilanz(props: {
         klein={klein}
         // Test 24. 11. 2026 (odluka Kresimira): „Ganze Strecke“ = kadar oko trase dana (ne cijela Njemačka); na mobitelu karta
         // upola niža (bilanz-karte), da se rezultat i „Ergebnis teilen“ vide bez skrolanja
-        kamera={replayAn ? "folgt" : kamera === "ganz" ? "dreieck" : kamera}
-        setKamera={replayAn ? undefined : setKamera}
+        kamera={replayAn && zoomPass ? "folgt" : "dreieck"}
+        setKamera={undefined}
         hier={karteProps.hier}
         schild={karteProps.schild}
         ich={karteProps.ich}
-        extra={schritte.length && !ruhig ? replayKnopf : null}
+        extra={null}
         klasse="bilanz-karte"
       />
       <section className="karte-text">
         {/* 56-05a (odluka Kresimira 2. 12. 2026): partneri odmah ispod karte – važni su (doseg, Sprint 37-09) */}
         <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
-        {/* Odluke Kresimira 26. 11. 2026: naziv lige (5 Regio liga + Bundesliga, kao i karta) i odbrojavanje; riječ „Tagesbilanz“ otpada */}
+        {/* Odluke Kresimira 26. 11. 2026: naziv lige i odbrojavanje; riječ „Tagesbilanz“ otpada */}
         <div className="ende-kopf">
           {/* odluka Kresimira 26. 11. 2026 (19:13): na Tagesbilanzu bez reda tipki liga – ostale lige su gumbi dolje („… fahren“ / „✓ …“) */}
           <h2 className="bilanz-liga">{ligaName(ligaInfo(SPIEL_ID))}</h2>
@@ -439,40 +423,21 @@ export default function Tagesbilanz(props: {
         {props.speicher !== "sendet" && props.speicher !== "pruefe" && (
           <>
             <FahrtPunkte key={`bp|${props.speicher}`} spiel={SPIEL_ID} datum={datumFuerTag(tagNr)} />
-            <Vergleich key={`vg|${props.speicher}`} datum={datumFuerTag(tagNr)} hin={hinEnde} rueck={null} />
+            <Vergleich key={`vg|${props.speicher}`} datum={datumFuerTag(tagNr)} hin={hinEnde} />
           </>
         )}
         <details className="strecke-heute">
           <summary>{t("bilanz.entdecke_strecke")}</summary>
+          {/* Sprint 60: jedna trasa dana – cijela dionica (cilj se otkriva na kraju vožnje) */}
           <p>
-            {t("bilanz.tagesdreieck")}{" "}
-            <b>
-              <BahnhofListe ids={tag.stationen} name={(x) => ST[x].name} trenner=" · " />
-            </b>
+            {ST[von].name} – {ST[nach].name}: {kmText(tag.trasse.km)}
+            {tag.trasse.ueber.length ? (
+              <>
+                {` ${t("bilanz.ueber")} `}
+                <BahnhofListe ids={tag.trasse.ueber} name={(u) => ST[u].name} trenner=", " />
+              </>
+            ) : null}
           </p>
-          <ul>
-            {[0, 1, 2].flatMap((x) =>
-              [0, 1, 2]
-                .filter((y) => y > x)
-                .map((y) => {
-                  const [a, b] = [tag.stationen[x], tag.stationen[y]];
-                  const tr = tag.trassen[`${a}>${b}`];
-                  const deine = (a === von && b === nach) || (a === nach && b === von);
-                  return (
-                    <li key={a + b}>
-                      {ST[a].name} – {ST[b].name}: {kmText(tr?.km ?? 0)}
-                      {tr?.ueber.length ? (
-                        <>
-                          {` ${t("bilanz.ueber")} `}
-                          <BahnhofListe ids={tr.ueber} name={(u) => ST[u].name} trenner=", " />
-                        </>
-                      ) : null}
-                      {deine ? t("bilanz.deine_strecke") : ""}
-                    </li>
-                  );
-                })
-            )}
-          </ul>
           <p>
             {t("bilanz.durchfahren")}{" "}
             <BahnhofListe
@@ -488,7 +453,7 @@ export default function Tagesbilanz(props: {
 
         <p className="gesamt-de">
           {tx("bilanz.deine_karte", { n: <b key="n">{gesamt.n}</b>, von: D.felder.length, proz: <b key="p">{t("allgemein.prozent", { n: fmtZahl(gesamt.proz, { maximumFractionDigits: 1 }) })}</b> })}{" "}
-          {REGIO ? tn("bilanz.region_erobert", frueher.tage, { region: D.spiel?.kurz ?? "" }) : tn("bilanz.land_erobert", frueher.tage)}
+          {tn("bilanz.land_erobert", frueher.tage)}
         </p>
 
         {/* 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja istog dana – samo za zabavu (bez zapisa); „natrag na danas“ je gore */}

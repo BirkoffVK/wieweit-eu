@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 22, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Wismar – Chemnitz: 391 km
+#   Wismar – Potsdam: 336 km über Rostock, Prenzlau
+#   Chemnitz – Potsdam: 302 km über Magdeburg
+format: 2
+tag: 22
+netz: de-regio-ost
+stationen:
+  - wismar
+  - chemnitz
+  - potsdam
+trassen:
+  wismar>chemnitz:
+    ueber: []
+    km: 391
+    ids: [wismar, schwerin, ludwigslust, wittenberge, stendal, brandenburg, wittenberg, leipzig, chemnitz]
+  chemnitz>wismar:
+    ueber: []
+    km: 391
+    ids: [chemnitz, leipzig, wittenberg, brandenburg, stendal, wittenberge, ludwigslust, schwerin, wismar]
+  wismar>potsdam:
+    ueber: [rostock, prenzlau]
+    km: 336
+    ids: [wismar, rostock, guestrow, waren, neustrelitz, prenzlau, eberswalde, berlin, potsdam]
+  potsdam>wismar:
+    ueber: [prenzlau, rostock]
+    km: 336
+    ids: [potsdam, berlin, eberswalde, prenzlau, neustrelitz, waren, guestrow, rostock, wismar]
+  chemnitz>potsdam:
+    ueber: [magdeburg]
+    km: 302
+    ids: [chemnitz, leipzig, halle, dessau_rosslau, magdeburg, brandenburg, potsdam]
+  potsdam>chemnitz:
+    ueber: [magdeburg]
+    km: 302
+    ids: [potsdam, brandenburg, magdeburg, dessau_rosslau, halle, leipzig, chemnitz]
+hinfahrt:
+  - kat_ost_e90_05_02_07
+  - kat_ost_e90_18_01_07
+  - kat_ost_e90_23_05_02
+  - kat_ost_e90_21_03_07
+  - kat_ost_e90_10_04_07
+  - kat_ost_e90_15_01_07

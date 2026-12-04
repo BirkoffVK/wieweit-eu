@@ -7,8 +7,8 @@
 //   npm run supabase:tage                ← šalje dane od danas nadalje
 //   npm run supabase:tage -- --alle      ← i prošle dane (dan sa službenim vožnjama baza ne mijenja)
 //   npm run supabase:tage -- --entwurf   ← status draft (nije vidljiv igračima)
-//   npm run supabase:tage -- --spiel de  ← izdanje igre (Sprint 10a, spiele.id; zadano "de"; Regio: de-regio-<ime> ili nord)
-//   npm run supabase:tage -- --spiel nord --test  ← Regio i s testnim danima (posuđena opća pitanja, plan:regio --opce)
+//   npm run supabase:tage -- --spiel de  ← izdanje igre (Sprint 10a, spiele.id; zadano "de")
+//   npm run supabase:tage -- --test      ← i testni dani (posuđena opća pitanja)
 //
 // Objava (odluka Kresimira 20. 11. 2026): za svaki uspješno poslan dan (status published, bez --test) pitanja iz
 // Kataloga dobivaju u YAML-u `veroeffentlicht` (datum, igra, dan) i `freigabe: false` – scripts/objava.mjs.
@@ -66,32 +66,27 @@ const START = Date.UTC(SJ, SM - 1, SD);
 const datumFuerTag = (n) => new Date(START + (n - 1) * 86400000).toISOString().slice(0, 10);
 const testTage = D.tage.filter((t) => t.test_opce).length;
 if (testTage && !TEST)
-  throw new Error(`${SPIEL}: ${testTage} testnih dana s posuđenim općim pitanjima (plan:regio --opce) – ne šaljem; za probu: --test`);
+  throw new Error(`${SPIEL}: ${testTage} testnih dana s posuđenim općim pitanjima – ne šaljem; za probu: --test`);
 
 const danas = heute();
 const tage = D.tage
   .map((t) => {
-    // lokalna pitanja koja se toga dana mogu pojaviti (po šifri)
-    const codes = [...new Set(Object.values(t.routenfrage?.je_ort ?? {}).flat())].sort();
-    const routenfragen = Object.fromEntries(codes.map((c) => [c, D.routenfragen[c]]).filter(([, f]) => f));
-    const full = { ...t, routenfragen };
-    const oeffentlich = {
-      ...t,
-      hin: t.hin.map(ohneAntworten),
-      rueck: t.rueck.map(ohneAntworten),
-      routenfragen: Object.fromEntries(Object.entries(routenfragen).map(([c, f]) => [c, ohneAntworten(f)])),
-    };
+    // Sprint 60: dan = jedna trasa Von → cilj + pitanja (bez lokalnih pitanja i Rückfahrta)
+    // PREMOSNICA do Sprinta 61: funkcije u bazi (statistika, reisen_*) čitaju duljinu trase iz public_day.trassen["von>nach"]
+    const trassen = { [`${t.von}>${t.ziel}`]: t.trasse };
+    const full = { ...t, trassen };
+    const oeffentlich = { ...t, trassen, fragen: t.fragen.map(ohneAntworten) };
     return {
       country: SPIEL,
       game_date: datumFuerTag(t.tag),
       day_no: t.tag,
-      stations: t.stationen,
+      stations: [t.von, t.ziel],
       plan_version: hash(full),
       rules_version: rulesVersion,
       status: STATUS,
       public_day: oeffentlich,
       full_day: full,
-      _katalog: [...t.hin, ...t.rueck].map((f) => f.id).filter((id) => String(id).startsWith("kat_")),
+      _katalog: t.fragen.map((f) => f.id).filter((id) => String(id).startsWith("kat_")),
     };
   })
   .filter((p) => ALLE || p.game_date >= danas);

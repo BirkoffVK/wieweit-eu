@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 5, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Mönchengladbach – Trier: 302 km über Dortmund
+#   Mönchengladbach – Gütersloh: 306 km über Essen, Bonn
+#   Trier – Gütersloh: 329 km über Mayen, Münster
+format: 2
+tag: 5
+netz: de-regio-west
+stationen:
+  - moenchengladbach
+  - trier
+  - guetersloh
+trassen:
+  moenchengladbach>trier:
+    ueber: [dortmund]
+    km: 302
+    ids: [moenchengladbach, krefeld, duisburg, essen, bochum, dortmund, hagen, wuppertal, koeln, euskirchen, gerolstein, trier]
+  trier>moenchengladbach:
+    ueber: [dortmund]
+    km: 302
+    ids: [trier, gerolstein, euskirchen, koeln, wuppertal, hagen, dortmund, bochum, essen, duisburg, krefeld, moenchengladbach]
+  moenchengladbach>guetersloh:
+    ueber: [essen, bonn]
+    km: 306
+    ids: [moenchengladbach, krefeld, duisburg, essen, wuppertal, koeln, bonn, gummersbach, luedenscheid, soest, lippstadt, guetersloh]
+  guetersloh>moenchengladbach:
+    ueber: [bonn, essen]
+    km: 306
+    ids: [guetersloh, lippstadt, soest, luedenscheid, gummersbach, bonn, koeln, wuppertal, essen, duisburg, krefeld, moenchengladbach]
+  trier>guetersloh:
+    ueber: [mayen, muenster]
+    km: 329
+    ids: [trier, cochem, mayen, bonn, koeln, wuppertal, bochum, recklinghausen, muenster, guetersloh]
+  guetersloh>trier:
+    ueber: [muenster, mayen]
+    km: 329
+    ids: [guetersloh, muenster, recklinghausen, bochum, wuppertal, koeln, bonn, mayen, cochem, trier]
+hinfahrt:
+  - kat_west_e90_18_05_08
+  - kat_west_e90_16_06_08
+  - kat_west_e90_23_05_03
+  - kat_west_e90_08_06_08
+  - kat_west_e90_05_03_08
+  - kat_west_e90_07_06_03

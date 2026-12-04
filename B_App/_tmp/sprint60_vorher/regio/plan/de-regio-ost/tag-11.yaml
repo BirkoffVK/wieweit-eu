@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 11, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Halberstadt – Stralsund: 344 km
+#   Halberstadt – Hoyerswerda: 339 km über Magdeburg
+#   Stralsund – Hoyerswerda: 374 km
+format: 2
+tag: 11
+netz: de-regio-ost
+stationen:
+  - halberstadt
+  - stralsund
+  - hoyerswerda
+trassen:
+  halberstadt>stralsund:
+    ueber: []
+    km: 344
+    ids: [halberstadt, magdeburg, stendal, neuruppin, neustrelitz, neubrandenburg, greifswald, stralsund]
+  stralsund>halberstadt:
+    ueber: []
+    km: 344
+    ids: [stralsund, greifswald, neubrandenburg, neustrelitz, neuruppin, stendal, magdeburg, halberstadt]
+  halberstadt>hoyerswerda:
+    ueber: [magdeburg]
+    km: 339
+    ids: [halberstadt, magdeburg, dessau_rosslau, halle, leipzig, riesa, meissen, dresden, hoyerswerda]
+  hoyerswerda>halberstadt:
+    ueber: [magdeburg]
+    km: 339
+    ids: [hoyerswerda, dresden, meissen, riesa, leipzig, halle, dessau_rosslau, magdeburg, halberstadt]
+  stralsund>hoyerswerda:
+    ueber: []
+    km: 374
+    ids: [stralsund, greifswald, neubrandenburg, prenzlau, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda]
+  hoyerswerda>stralsund:
+    ueber: []
+    km: 374
+    ids: [hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, prenzlau, neubrandenburg, greifswald, stralsund]
+hinfahrt:
+  - kat_ost_e90_17_04_07
+  - kat_ost_e90_01_02_07
+  - kat_ost_e90_19_02_02
+  - kat_ost_e90_04_05_07
+  - kat_ost_e90_09_02_07
+  - kat_ost_e90_16_04_02

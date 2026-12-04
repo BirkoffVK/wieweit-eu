@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 25, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Wittenberge – Suhl: 385 km über Nordhausen, Jena
+#   Wittenberge – Bad Schandau: 393 km über Neuruppin
+#   Suhl – Bad Schandau: 310 km über Naumburg (Saale), Zwickau
+format: 2
+tag: 25
+netz: de-regio-ost
+stationen:
+  - wittenberge
+  - suhl
+  - bad_schandau
+trassen:
+  wittenberge>suhl:
+    ueber: [nordhausen, jena]
+    km: 385
+    ids: [wittenberge, stendal, magdeburg, halberstadt, quedlinburg, nordhausen, erfurt, weimar, jena, saalfeld_saale, suhl]
+  suhl>wittenberge:
+    ueber: [jena, nordhausen]
+    km: 385
+    ids: [suhl, saalfeld_saale, jena, weimar, erfurt, nordhausen, quedlinburg, halberstadt, magdeburg, stendal, wittenberge]
+  wittenberge>bad_schandau:
+    ueber: [neuruppin]
+    km: 393
+    ids: [wittenberge, neuruppin, brandenburg, wittenberg, leipzig, riesa, meissen, dresden, bad_schandau]
+  bad_schandau>wittenberge:
+    ueber: [neuruppin]
+    km: 393
+    ids: [bad_schandau, dresden, meissen, riesa, leipzig, wittenberg, brandenburg, neuruppin, wittenberge]
+  suhl>bad_schandau:
+    ueber: [naumburg, zwickau]
+    km: 310
+    ids: [suhl, saalfeld_saale, jena, naumburg, gera, zwickau, chemnitz, freiberg, dresden, bad_schandau]
+  bad_schandau>suhl:
+    ueber: [zwickau, naumburg]
+    km: 310
+    ids: [bad_schandau, dresden, freiberg, chemnitz, zwickau, gera, naumburg, jena, saalfeld_saale, suhl]
+hinfahrt:
+  - kat_ost_e90_13_06_02
+  - kat_ost_e90_19_06_07
+  - kat_ost_e90_23_02_02
+  - kat_ost_e90_16_02_02
+  - kat_ost_e90_02_05_07
+  - kat_ost_e90_08_05_02

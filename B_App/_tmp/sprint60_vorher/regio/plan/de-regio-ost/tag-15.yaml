@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 15, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lübbenau/Spreewald – Magdeburg: 392 km über Freiberg, Lutherstadt Wittenberg
+#   Lübbenau/Spreewald – Zwickau: 316 km über Leipzig
+#   Magdeburg – Zwickau: 307 km über Meißen
+format: 2
+tag: 15
+netz: de-regio-ost
+stationen:
+  - luebbenau_spreewald
+  - magdeburg
+  - zwickau
+trassen:
+  luebbenau_spreewald>magdeburg:
+    ueber: [freiberg, wittenberg]
+    km: 392
+    ids: [luebbenau_spreewald, cottbus, hoyerswerda, dresden, freiberg, chemnitz, leipzig, wittenberg, dessau_rosslau, magdeburg]
+  magdeburg>luebbenau_spreewald:
+    ueber: [wittenberg, freiberg]
+    km: 392
+    ids: [magdeburg, dessau_rosslau, wittenberg, leipzig, chemnitz, freiberg, dresden, hoyerswerda, cottbus, luebbenau_spreewald]
+  luebbenau_spreewald>zwickau:
+    ueber: [leipzig]
+    km: 316
+    ids: [luebbenau_spreewald, cottbus, hoyerswerda, dresden, meissen, riesa, leipzig, gera, zwickau]
+  zwickau>luebbenau_spreewald:
+    ueber: [leipzig]
+    km: 316
+    ids: [zwickau, gera, leipzig, riesa, meissen, dresden, hoyerswerda, cottbus, luebbenau_spreewald]
+  magdeburg>zwickau:
+    ueber: [meissen]
+    km: 307
+    ids: [magdeburg, dessau_rosslau, halle, leipzig, riesa, meissen, freiberg, chemnitz, zwickau]
+  zwickau>magdeburg:
+    ueber: [meissen]
+    km: 307
+    ids: [zwickau, chemnitz, freiberg, meissen, riesa, leipzig, halle, dessau_rosslau, magdeburg]
+hinfahrt:
+  - kat_ost_e90_23_03_07
+  - kat_ost_e90_06_01_02
+  - kat_ost_e90_01_03_07
+  - kat_ost_e90_21_06_02
+  - kat_ost_e90_15_03_07
+  - kat_ost_e90_17_01_02

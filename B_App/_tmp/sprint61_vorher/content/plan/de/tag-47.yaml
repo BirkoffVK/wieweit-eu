@@ -1,0 +1,49 @@
+# Tag 47 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Freiburg im Breisgau – Emden: 896 km über Stuttgart, Saarbrücken
+#   Freiburg im Breisgau – Chemnitz: 738 km über Göttingen
+#   Emden – Chemnitz: 705 km über Bamberg
+format: 2
+tag: 47
+netz: de
+stationen:
+  - freiburg
+  - emden
+  - chemnitz
+trassen:
+  freiburg>emden:
+    ueber: [stuttgart, saarbruecken]
+    km: 896
+    ids: [freiburg, tuebingen, stuttgart, karlsruhe, kaiserslautern, saarbruecken, trier, koblenz, siegen, dortmund, muenster, osnabrueck, oldenburg, emden]
+  emden>freiburg:
+    ueber: [saarbruecken, stuttgart]
+    km: 896
+    ids: [emden, oldenburg, osnabrueck, muenster, dortmund, siegen, koblenz, trier, saarbruecken, kaiserslautern, karlsruhe, stuttgart, tuebingen, freiburg]
+  freiburg>chemnitz:
+    ueber: [goettingen]
+    km: 738
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, eisenach, erfurt, jena, zwickau, chemnitz]
+  chemnitz>freiburg:
+    ueber: [goettingen]
+    km: 738
+    ids: [chemnitz, zwickau, jena, erfurt, eisenach, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  emden>chemnitz:
+    ueber: [bamberg]
+    km: 705
+    ids: [emden, oldenburg, osnabrueck, bielefeld, paderborn, kassel, eisenach, bamberg, bayreuth, zwickau, chemnitz]
+  chemnitz>emden:
+    ueber: [bamberg]
+    km: 705
+    ids: [chemnitz, zwickau, bayreuth, bamberg, eisenach, kassel, paderborn, bielefeld, osnabrueck, oldenburg, emden]
+hinfahrt:
+  - kat_e01_21_02_08
+  - kat_e01_05_06_04
+  - kat_e01_22_01_05
+  - kat_e01_06_01_08
+  - kat_e01_23_03_02
+  - kat_e01_11_06_04
+  - kat_e01_24_01_08
+  - olympische_ringe
+routenfrage:
+  ersetzt_platz: 1

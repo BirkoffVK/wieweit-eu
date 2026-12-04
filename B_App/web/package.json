@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "plan": "node scripts/plan.mjs",
-    "plan:regio": "node scripts/plan-regio.mjs",
-    "regio": "node scripts/spiel.mjs",
     "build:alle": "node scripts/build-alle.mjs",
     "data": "node scripts/build-data.mjs",
     "lernen": "node scripts/lernen.mjs",
@@ -18,13 +15,13 @@
     "pruefen": "node scripts/pruefen.mjs",
     "texte:pruefen": "node scripts/texte-pruefen.mjs",
     "texte:admin": "node scripts/texte-admin.mjs",
-    "supabase:tage": "node scripts/supabase-tage.mjs",
     "supabase:sync": "node scripts/supabase-sync.mjs",
     "supabase:duell": "node scripts/supabase-duell.mjs",
     "supabase:erfolge": "node scripts/supabase-erfolge.mjs",
     "supabase:sponsoren": "node scripts/supabase-sponsoren.mjs",
     "supabase:lernen": "node scripts/supabase-lernen.mjs",
-    "testdaten": "node scripts/testdaten.mjs"
+    "supabase:katalog": "node scripts/supabase-katalog.mjs",
+    "supabase:netz": "node scripts/supabase-netz.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

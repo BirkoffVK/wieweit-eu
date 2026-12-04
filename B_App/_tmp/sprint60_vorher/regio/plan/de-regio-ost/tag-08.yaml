@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 8, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Leipzig – Eisenach: 301 km über Chemnitz, Saalfeld/Saale
+#   Leipzig – Eisenhüttenstadt: 337 km über Dessau-Roßlau
+#   Eisenach – Eisenhüttenstadt: 394 km
+format: 2
+tag: 8
+netz: de-regio-ost
+stationen:
+  - leipzig
+  - eisenach
+  - eisenhuettenstadt
+trassen:
+  leipzig>eisenach:
+    ueber: [chemnitz, saalfeld_saale]
+    km: 301
+    ids: [leipzig, chemnitz, zwickau, plauen, saalfeld_saale, weimar, erfurt, gotha, eisenach]
+  eisenach>leipzig:
+    ueber: [saalfeld_saale, chemnitz]
+    km: 301
+    ids: [eisenach, gotha, erfurt, weimar, saalfeld_saale, plauen, zwickau, chemnitz, leipzig]
+  leipzig>eisenhuettenstadt:
+    ueber: [dessau_rosslau]
+    km: 337
+    ids: [leipzig, halle, dessau_rosslau, wittenberg, potsdam, berlin, eberswalde, frankfurt_oder, eisenhuettenstadt]
+  eisenhuettenstadt>leipzig:
+    ueber: [dessau_rosslau]
+    km: 337
+    ids: [eisenhuettenstadt, frankfurt_oder, eberswalde, berlin, potsdam, wittenberg, dessau_rosslau, halle, leipzig]
+  eisenach>eisenhuettenstadt:
+    ueber: []
+    km: 394
+    ids: [eisenach, gotha, erfurt, weimar, jena, gera, zwickau, chemnitz, freiberg, dresden, hoyerswerda, cottbus, eisenhuettenstadt]
+  eisenhuettenstadt>eisenach:
+    ueber: []
+    km: 394
+    ids: [eisenhuettenstadt, cottbus, hoyerswerda, dresden, freiberg, chemnitz, zwickau, gera, jena, weimar, erfurt, gotha, eisenach]
+hinfahrt:
+  - kat_ost_e90_01_06_07
+  - kat_ost_e90_12_05_02
+  - kat_ost_e90_24_04_07
+  - kat_ost_e90_23_04_02
+  - kat_ost_e90_17_03_02
+  - kat_ost_e90_21_05_07

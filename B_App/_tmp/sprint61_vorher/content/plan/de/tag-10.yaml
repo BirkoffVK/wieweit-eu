@@ -1,0 +1,49 @@
+# Tag 10 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Dortmund – München: 805 km über Saarbrücken, Nürnberg
+#   Dortmund – Neubrandenburg: 713 km über Hannover, Bremerhaven
+#   München – Neubrandenburg: 887 km über Lübeck
+format: 2
+tag: 10
+netz: de
+stationen:
+  - dortmund
+  - muenchen
+  - neubrandenburg
+trassen:
+  dortmund>muenchen:
+    ueber: [saarbruecken, nuernberg]
+    km: 805
+    ids: [dortmund, siegen, koblenz, trier, saarbruecken, kaiserslautern, mannheim, heidelberg, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen]
+  muenchen>dortmund:
+    ueber: [nuernberg, saarbruecken]
+    km: 805
+    ids: [muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, heidelberg, mannheim, kaiserslautern, saarbruecken, trier, koblenz, siegen, dortmund]
+  dortmund>neubrandenburg:
+    ueber: [hannover, bremerhaven]
+    km: 713
+    ids: [dortmund, paderborn, hannover, bremen, bremerhaven, hamburg, luebeck, schwerin, rostock, neubrandenburg]
+  neubrandenburg>dortmund:
+    ueber: [bremerhaven, hannover]
+    km: 713
+    ids: [neubrandenburg, rostock, schwerin, luebeck, hamburg, bremerhaven, bremen, hannover, paderborn, dortmund]
+  muenchen>neubrandenburg:
+    ueber: [luebeck]
+    km: 887
+    ids: [muenchen, ingolstadt, nuernberg, bamberg, erfurt, wernigerode, goslar, braunschweig, lueneburg, luebeck, schwerin, rostock, neubrandenburg]
+  neubrandenburg>muenchen:
+    ueber: [luebeck]
+    km: 887
+    ids: [neubrandenburg, rostock, schwerin, luebeck, lueneburg, braunschweig, goslar, wernigerode, erfurt, bamberg, nuernberg, ingolstadt, muenchen]
+hinfahrt:
+  - kat_e01_10_06_05
+  - kat_e01_15_04_02
+  - kat_e01_09_05_04
+  - kat_e01_06_02_02
+  - kat_e01_01_04_06
+  - kat_e01_04_03_06
+  - kat_e01_24_04_04
+  - kat_e01_23_06_02
+routenfrage:
+  ersetzt_platz: 5

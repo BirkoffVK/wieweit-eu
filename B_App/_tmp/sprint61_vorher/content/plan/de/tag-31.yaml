@@ -1,0 +1,49 @@
+# Tag 31 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Zwickau – Freiburg im Breisgau: 705 km über Göttingen, Kassel
+#   Zwickau – Emden: 738 km über Halle (Saale), Dortmund
+#   Freiburg im Breisgau – Emden: 825 km über Fulda, Dortmund
+format: 2
+tag: 31
+netz: de
+stationen:
+  - zwickau
+  - freiburg
+  - emden
+trassen:
+  zwickau>freiburg:
+    ueber: [goettingen, kassel]
+    km: 705
+    ids: [zwickau, jena, erfurt, eisenach, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  freiburg>zwickau:
+    ueber: [kassel, goettingen]
+    km: 705
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, eisenach, erfurt, jena, zwickau]
+  zwickau>emden:
+    ueber: [halle, dortmund]
+    km: 738
+    ids: [zwickau, leipzig, halle, wernigerode, goslar, goettingen, kassel, paderborn, dortmund, muenster, osnabrueck, oldenburg, emden]
+  emden>zwickau:
+    ueber: [dortmund, halle]
+    km: 738
+    ids: [emden, oldenburg, osnabrueck, muenster, dortmund, paderborn, kassel, goettingen, goslar, wernigerode, halle, leipzig, zwickau]
+  freiburg>emden:
+    ueber: [fulda, dortmund]
+    km: 825
+    ids: [freiburg, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, marburg, siegen, dortmund, muenster, osnabrueck, oldenburg, emden]
+  emden>freiburg:
+    ueber: [dortmund, fulda]
+    km: 825
+    ids: [emden, oldenburg, osnabrueck, muenster, dortmund, siegen, marburg, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, freiburg]
+hinfahrt:
+  - kat_e01_07_06_01
+  - kat_e01_04_01_05
+  - kat_e01_23_02_10
+  - kat_e01_24_05_06
+  - kat_e01_19_06_07
+  - nudelsorten
+  - kat_e01_05_03_09
+  - kat_e01_10_03_04
+routenfrage:
+  ersetzt_platz: 4

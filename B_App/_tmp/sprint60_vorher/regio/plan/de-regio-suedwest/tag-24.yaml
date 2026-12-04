@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 24, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Homburg vor der Höhe – Stuttgart: 303 km über Heidelberg, Aalen
+#   Bad Homburg vor der Höhe – Lörrach: 370 km über Mannheim, Tübingen
+#   Stuttgart – Lörrach: 307 km über Heidelberg
+format: 2
+tag: 24
+netz: de-regio-suedwest
+stationen:
+  - bad_homburg
+  - stuttgart
+  - loerrach
+trassen:
+  bad_homburg>stuttgart:
+    ueber: [heidelberg, aalen]
+    km: 303
+    ids: [bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, heilbronn, schwaebisch_hall, aalen, schwaebisch_gmuend, goeppingen, stuttgart]
+  stuttgart>bad_homburg:
+    ueber: [aalen, heidelberg]
+    km: 303
+    ids: [stuttgart, goeppingen, schwaebisch_gmuend, aalen, schwaebisch_hall, heilbronn, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg]
+  bad_homburg>loerrach:
+    ueber: [mannheim, tuebingen]
+    km: 370
+    ids: [bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, heilbronn, stuttgart, tuebingen, balingen, rottweil, villingen_schwenningen, titisee_neustadt, loerrach]
+  loerrach>bad_homburg:
+    ueber: [tuebingen, mannheim]
+    km: 370
+    ids: [loerrach, titisee_neustadt, villingen_schwenningen, rottweil, balingen, tuebingen, stuttgart, heilbronn, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg]
+  stuttgart>loerrach:
+    ueber: [heidelberg]
+    km: 307
+    ids: [stuttgart, heilbronn, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, freiburg, loerrach]
+  loerrach>stuttgart:
+    ueber: [heidelberg]
+    km: 307
+    ids: [loerrach, freiburg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, heilbronn, stuttgart]
+hinfahrt:
+  - kat_suedwest_e90_09_02_04
+  - kat_suedwest_e90_22_05_04
+  - kat_suedwest_e90_04_02_04
+  - kat_suedwest_e90_18_05_09
+  - kat_suedwest_e90_10_03_04
+  - kat_suedwest_e90_02_04_04

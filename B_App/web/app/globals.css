@@ -52,7 +52,6 @@
   --z0: #EAF2EF; --z1: #F3EEE2; --z2: #E6EEF4; --z3: #F2E9EC; --z4: #EDEFE3;
   --z-rand: #FFFFFF;
   --z-hin: #7FC1D6;
-  --z-rueck: #F7D27A;
   --z-frueher: #D3E4E9;
   --z-moeglich-rand: #1C6E8C;
   color-scheme: light;
@@ -83,7 +82,6 @@
   --z0: #13242B; --z1: #1A2226; --z2: #112029; --z3: #1B2028; --z4: #172624;
   --z-rand: #0B1316;
   --z-hin: #1F6E87;
-  --z-rueck: #8A6A1C;
   --z-frueher: #1A3540;
   --z-moeglich-rand: #2A8DB0;
   color-scheme: dark;
@@ -95,7 +93,6 @@ body { font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Ro
 button, input, select { font: inherit; color: inherit; }
 
 .seite { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; min-height: 100dvh; display: flex; flex-direction: column; gap: 0; }
-.marke-regio { font-size: 0.62em; font-weight: 600; color: var(--gelb-text); border: 1px solid var(--linie); border-radius: var(--r-pill); padding: 1px 8px; } /* Sprint 10b */
 .gelb { color: var(--gelb); }
 .kopf-info .km { color: var(--gelb-text); font-weight: 600; font-size: var(--fs-m); font-variant-numeric: tabular-nums; }
 .leise { color: var(--leise); }
@@ -131,11 +128,9 @@ button.kachel:hover { border-color: var(--teal); }
 .k-feld.z0 { fill: var(--z0); } .k-feld.z1 { fill: var(--z1); } .k-feld.z2 { fill: var(--z2); } .k-feld.z3 { fill: var(--z3); } .k-feld.z4 { fill: var(--z4); }
 .k-feld.frueher { fill: var(--z-frueher); }
 .k-feld.hin { fill: var(--z-hin); }
-.k-feld.rueck { fill: var(--z-rueck); }
 .k-feld.moeglich { stroke: var(--z-moeglich-rand); stroke-dasharray: 5 4; }
 .k-gleis { stroke: var(--k-gleis); stroke-linecap: round; }
 .k-route { fill: none; stroke: var(--k-route); stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
-.k-route.rueck { stroke: var(--gelb-text); opacity: 0.75; stroke-dasharray: 2 10; }
 .k-seg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .k-st circle { fill: var(--k-st-fuell); stroke: var(--k-gleis); }
 .k-st.auf circle { stroke: var(--k-route); }
@@ -197,10 +192,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* ---------- pitanje ---------- */
 .fortschritt { height: 6px; background: var(--flaeche-2); border-radius: var(--r-xs); overflow: hidden; }
 .fortschritt div { height: 100%; background: var(--gelb); }
-.fortschritt.rueck div { background: var(--teal); }
 .wo { color: var(--leise); font-size: var(--fs-s); margin: 8px 0; display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
 .etikett { background: var(--gelb); color: var(--auf-gelb); border-radius: var(--r-pill); padding: 1px 10px; font-size: var(--fs-xs); font-weight: 600; }
-.etikett.rueck { background: var(--teal); color: var(--auf-farbe); }
 .etikett.hell { background: var(--flaeche-2); color: var(--tinte); border: 1px solid var(--linie); }
 .frage-box { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-l); padding: 16px; display: flex; flex-direction: column; gap: var(--sp-3); box-shadow: var(--schatten); }
 .grenzen { margin: 0; color: var(--leise); border-left: 3px solid var(--teal); padding-left: 10px; font-size: var(--fs-s); }
@@ -281,7 +274,6 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .fs-halt + .fs-halt::before { content: ""; }
 .fs-halt:not(:last-child) { margin-right: 14px; position: relative; }
 .fs-halt:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 50%; width: 14px; border-top: 3px solid var(--teal); }
-.fs-halt.rueck { border-color: var(--teal); }
 .fs-wende { font-weight: 700; color: var(--teal); margin-right: 10px; }
 .teilen { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-m); padding: 12px; white-space: pre-wrap; font-family: inherit; margin: 4px 0; }
 .abstand { margin-top: 10px; }
@@ -314,7 +306,6 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .fahrtenbuch { list-style: none; margin: 0; padding: 0 0 0 6px; border-left: 4px solid var(--teal); display: flex; flex-direction: column; }
 .fahrtenbuch li { display: grid; grid-template-columns: 2rem 1fr auto; column-gap: var(--sp-2); padding: 6px 0 6px 6px; position: relative; }
 .fahrtenbuch li::before { content: ""; position: absolute; left: -13px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--flaeche); border: 3px solid var(--teal); }
-.fahrtenbuch li.rueck::before { border-color: var(--gelb); }
 .fb-emoji { font-size: var(--fs-l); grid-row: span 2; align-self: center; }
 .fb-ort { font-weight: 600; }
 .fb-km { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--gelb-text); text-align: right; }
@@ -327,17 +318,14 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .fahrtenbuch li.fb-wende { display: block; margin: 4px 0; padding: 4px 10px; background: var(--flaeche-2); border-radius: var(--r-s); font-weight: 600; color: var(--teal); font-size: var(--fs-s); }
 .fahrtenbuch li.fb-wende::before { border-color: var(--teal); background: var(--teal); top: 10px; }
 
-/* ---------- broj pitanja, zaključan Rückfahrt ---------- */
+/* ---------- broj pitanja ---------- */
 .zaehler { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
 .zaehler-nr { font-size: var(--fs-m); color: var(--leise); font-weight: 600; letter-spacing: 0.02em; }
 .zaehler-nr b { color: var(--tinte); font-size: var(--fs-xl); }
 .zaehler-punkte { display: flex; gap: var(--sp-2); }
 .zaehler-punkte span { width: 12px; height: 12px; border-radius: 50%; background: var(--flaeche-2); border: 2px solid var(--linie); }
 .zaehler-punkte span.jetzt { border-color: var(--gelb); background: var(--flaeche); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gelb) 33%, transparent); }
-.zaehler.rueck .zaehler-punkte span.jetzt { border-color: var(--teal); box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 27%, transparent); }
 .fahrt-kopf .zaehler { margin-bottom: 6px; }
-.rueck-sperre { display: flex; flex-direction: column; gap: var(--sp-2); }
-.rueck-sperre p { margin: 0; background: var(--flaeche-2); border-radius: var(--r-m); padding: 8px 12px; font-size: var(--fs-s); }
 
 /* ---------- navigacija (mobitel: traka dolje, računalo: u zaglavlju) ---------- */
 .link-knopf { background: none; border: 0; padding: 4px 0; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; }
@@ -398,7 +386,7 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* ---------- animacije: vozilo, osvajanje polja, Replay ---------- */
 .k-fahrzeug text { pointer-events: none; }
 .k-fahrzeug .k-ich { fill: var(--flaeche); stroke: var(--ich); }
-.k-feld.hin, .k-feld.rueck { animation: feld-ein 0.9s ease-out; }
+.k-feld.hin { animation: feld-ein 0.9s ease-out; }
 @keyframes feld-ein {
   0% { fill: var(--gelb); }
   35% { fill: var(--gelb); }
@@ -406,7 +394,7 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .k-replay { position: absolute; left: 10px; bottom: 10px; background: var(--tinte); color: var(--bg); border: 0; border-radius: var(--r-m); padding: 7px 14px; font-weight: 600; font-size: var(--fs-s); cursor: pointer; box-shadow: var(--schatten); }
 .k-replay.an { background: var(--rot); color: var(--auf-farbe); }
 @media (prefers-reduced-motion: reduce) {
-  .k-feld.hin, .k-feld.rueck { animation: none; }
+  .k-feld.hin { animation: none; }
 }
 
 /* ---------- prepoznavanje: priznato uz ispravak ---------- */
@@ -549,7 +537,7 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .fb-kal-ligen i { font-style: normal; font-weight: 700; padding: 0 2px; border-radius: var(--r-xs); background: var(--flaeche-2); }
 .fb-liga { display: inline-block; margin-right: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--teal); }
 @media (max-width: 420px) { .liga-knopf { padding: 3px 8px; font-size: var(--fs-s); } }
-/* mobitel: mjesto za izbornik liga – tema je u Mehr, Tag u karti dana, „Regio“ se podrazumijeva;
+/* mobitel: mjesto za izbornik liga – tema je u Mehr, Tag u karti dana;
    Sprint 25 (D3, odluka Kresimira 24. 11. 2026): 🔊 ostaje uvijek u zaglavlju */
 @media (max-width: 480px) {
   .liga-praefix { display: none; }
@@ -882,9 +870,6 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* Test 24. 11. 2026: karta na početnoj (Tagesdreieck) upola niža – okvir 3 : 2 umjesto 3 : 4, kadar oko trokuta */
 @media (max-width: 899px) { .start-karte .karte { aspect-ratio: 3 / 2; max-height: 34dvh; } }
 
-/* Test 24. 11. 2026: Regio liga koja danas nije u trokutu – vidljiva, ne može se odabrati */
-.liga-liste button.zu { cursor: default; color: var(--leise); }
-.liga-liste button.zu:hover { background: none; }
 
 /* Test 24. 11. 2026 (Kresimir: previše praznog prostora): pitanje više ne drži stalno mjesto za 3 retka – visina po
    tekstu, najviše 3 retka (dulje se smanjuje kao i dosad) */
@@ -1742,7 +1727,7 @@ button.st-k-knopf { cursor: pointer; }
 .lernen-stempel { align-self: center; margin: 6px 0; padding: 10px 18px; border: 3px solid var(--linie); border-radius: var(--r-m); font-weight: 800; font-size: var(--fs-l); transform: rotate(-4deg); }
 .lernen-stempel.ok { border-color: var(--gruen-knopf); color: var(--gruen-knopf); }
 
-/* 56-02 (odluka Kresimira 2. 12. 2026, po uzoru na dokle.eu): isti raspored svugdje – glavna igra, Regio, Duell, Lernen, i na računalu.
+/* 56-02 (odluka Kresimira 2. 12. 2026, po uzoru na dokle.eu): isti raspored svugdje – glavna igra, Duell, Lernen, i na računalu.
    Karta je UVIJEK GORE, landscape, u toku stranice (listanjem odlazi gore), sadržaj ispod u jednom stupcu iste širine kao stranice bez karte.
    Zamjenjuje raspored „karta lijevo (fiksna) / sadržaj desno“ (min-width 900px gore u datoteci). Mobitel ostaje: mala landscape karta gore. */
 @media (min-width: 900px) {
@@ -1793,3 +1778,18 @@ button.st-k-knopf { cursor: pointer; }
 .noch-lust-chips { margin: 0; }
 .chips button.liga-erledigt { color: var(--uspjeh); border-color: var(--uspjeh); }
 .mehr-zum-tag > :not(summary) + :not(summary) { margin-top: var(--sp-3); }
+
+/* Sprint 60 (odluke Kresimira 4. 12. 2026): vožnja dana – samo „Heute ab X“, cilj na kraju */
+.fahrkarte.tag-fahrt { display: flex; flex-direction: column; gap: var(--sp-2); }
+.fahrkarte.tag-fahrt::after { display: none; }
+.fahrkarte.tag-fahrt .fk-kopf { padding-bottom: var(--sp-1); border-bottom: 2px dashed var(--linie); }
+.tag-von { margin: 0; font-size: var(--fs-l); font-weight: 600; display: flex; align-items: center; gap: var(--sp-1); }
+
+/* 60-10 (odluka Kresimira 4. 12. 2026): Lernen – izbornik linija bez karte; otvorena linija s kartom i gumbom natrag */
+.lernen-linien-menu { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+@media (min-width: 700px) { .lernen-linien-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lernen-menu-linie { width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: var(--sp-3); text-align: left; font: inherit; color: inherit; cursor: pointer;
+  border-left: 6px solid var(--lernen-farbe, var(--tinte)); }
+.lernen-menu-linie b { flex: 1; }
+.lernen-menu-linie:hover { border-color: var(--teal); border-left-color: var(--lernen-farbe, var(--tinte)); }
+.lernen-zurueck { align-self: flex-start; margin: var(--sp-2) 0; }

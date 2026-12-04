@@ -57,8 +57,9 @@ export function KartenRahmen(props: {
   // Test 24. 11. 2026 (odluka Kresimira): ista mala karta kao kod pitanja (bez prekidača kamere; Wegweiser crta pozivatelj ispod karte)
   mini?: boolean;
   klasse?: string; // dodatna klasa okvira (npr. bilanz-karte: na mobitelu niža karta)
+  verdeckt?: boolean; // Sprint 60: tijekom vožnje trasa samo do vlaka (cilj na kraju)
 }) {
-  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse } = props;
+  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse, verdeckt } = props;
   return (
     <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
       {/* 56-02 (odluka Kresimira 2. 12. 2026): „cijela trasa“ = kadar zumiran na trasu (kao dnevni trokut), ne cijela Njemačka */}
@@ -74,6 +75,7 @@ export function KartenRahmen(props: {
         dreieck={(strecken ?? []).map((s) => s.pfad)}
         ich={ich}
         fuellen={mini}
+        verdeckt={verdeckt}
       />
       {extra}
       <div className="k-ortsschild">

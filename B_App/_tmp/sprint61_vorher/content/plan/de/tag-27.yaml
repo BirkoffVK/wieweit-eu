@@ -1,0 +1,49 @@
+# Tag 27 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Flensburg – Aachen: 719 km über Koblenz
+#   Flensburg – Chemnitz: 709 km über Bremerhaven
+#   Aachen – Chemnitz: 749 km über Wiesbaden, Stuttgart
+format: 2
+tag: 27
+netz: de
+stationen:
+  - flensburg
+  - aachen
+  - chemnitz
+trassen:
+  flensburg>aachen:
+    ueber: [koblenz]
+    km: 719
+    ids: [flensburg, kiel, hamburg, lueneburg, hannover, paderborn, siegen, koblenz, bonn, koeln, aachen]
+  aachen>flensburg:
+    ueber: [koblenz]
+    km: 719
+    ids: [aachen, koeln, bonn, koblenz, siegen, paderborn, hannover, lueneburg, hamburg, kiel, flensburg]
+  flensburg>chemnitz:
+    ueber: [bremerhaven]
+    km: 709
+    ids: [flensburg, kiel, hamburg, bremerhaven, bremen, hannover, braunschweig, magdeburg, halle, leipzig, chemnitz]
+  chemnitz>flensburg:
+    ueber: [bremerhaven]
+    km: 709
+    ids: [chemnitz, leipzig, halle, magdeburg, braunschweig, hannover, bremen, bremerhaven, hamburg, kiel, flensburg]
+  aachen>chemnitz:
+    ueber: [wiesbaden, stuttgart]
+    km: 749
+    ids: [aachen, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, nuernberg, bayreuth, zwickau, chemnitz]
+  chemnitz>aachen:
+    ueber: [stuttgart, wiesbaden]
+    km: 749
+    ids: [chemnitz, zwickau, bayreuth, nuernberg, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, aachen]
+hinfahrt:
+  - kat_e01_17_02_03
+  - kat_e01_01_03_06
+  - kat_e01_19_04_02
+  - voegel_flugunfaehig
+  - kat_e01_12_04_07
+  - kat_e01_14_01_08
+  - nationalgerichte
+  - kat_e01_22_05_02
+routenfrage:
+  ersetzt_platz: 2

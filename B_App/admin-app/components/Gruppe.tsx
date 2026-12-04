@@ -5,23 +5,31 @@ import { useAdmin } from "@/lib/admin";
 import { Reiter } from "./Shell";
 import { t, type TextKey } from "@web/lib/texte";
 
-const REITER: Record<"inhalte" | "spieler" | "betrieb", { href: string; text: TextKey }[]> = {
+const REITER: Record<"inhalte" | "spieler" | "betrieb" | "uebersetzung", { href: string; text: TextKey }[]> = {
   inhalte: [
     { href: "/inhalte/antworten/", text: "admin.app_antworten" },
+    { href: "/inhalte/fragen/", text: "admin.app_fragen" }, // 62-01: sadržaj po jeziku i grupama
+    { href: "/inhalte/spielplan/", text: "admin.app_spielplan" }, // 62-01: generator izdvojen iz Bestanda
     { href: "/inhalte/bestand/", text: "admin.app_bestand" },
   ],
   spieler: [
     { href: "/spieler/", text: "admin.app_suche" },
     { href: "/spieler/namen/", text: "admin.app_namen" },
   ],
+  // 63-06c (odluka Kresimira 5. 12. 2026): prijevod kao zasebna opcija izbornika
+  uebersetzung: [
+    { href: "/uebersetzung/", text: "admin.app_ue_batch" },
+    { href: "/uebersetzung/einzeln/", text: "admin.app_ue_einzeln" },
+  ],
   betrieb: [
     { href: "/betrieb/partner/", text: "admin.app_partner" },
     { href: "/betrieb/zahlen/", text: "admin.app_zahlen" },
     { href: "/betrieb/regeln/", text: "admin.app_regeln" },
     { href: "/betrieb/system/", text: "admin.app_system" },
+    { href: "/betrieb/testdaten/", text: "admin.app_testdaten" }, // 61-06
   ],
 };
-const TITEL: Record<keyof typeof REITER, TextKey> = { inhalte: "admin.app_inhalte", spieler: "admin.app_spieler", betrieb: "admin.app_betrieb" };
+const TITEL: Record<keyof typeof REITER, TextKey> = { inhalte: "admin.app_inhalte", spieler: "admin.app_spieler", betrieb: "admin.app_betrieb", uebersetzung: "admin.app_uebersetzung" };
 
 export function Gruppe({ bereich, children }: { bereich: keyof typeof REITER; children: ReactNode }) {
   const { offen } = useAdmin();

@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 8, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Altötting – Oberstdorf: 309 km über Traunstein, Augsburg
+#   Altötting – Amberg: 301 km über Rosenheim
+#   Oberstdorf – Amberg: 342 km über Ansbach
+format: 2
+tag: 8
+netz: de-regio-bayern
+stationen:
+  - altoetting
+  - oberstdorf
+  - amberg
+trassen:
+  altoetting>oberstdorf:
+    ueber: [traunstein, augsburg]
+    km: 309
+    ids: [altoetting, traunstein, prien, rosenheim, muenchen, augsburg, kaufbeuren, kempten, oberstdorf]
+  oberstdorf>altoetting:
+    ueber: [augsburg, traunstein]
+    km: 309
+    ids: [oberstdorf, kempten, kaufbeuren, augsburg, muenchen, rosenheim, prien, traunstein, altoetting]
+  altoetting>amberg:
+    ueber: [rosenheim]
+    km: 301
+    ids: [altoetting, traunstein, prien, rosenheim, muenchen, freising, landshut, regensburg, amberg]
+  amberg>altoetting:
+    ueber: [rosenheim]
+    km: 301
+    ids: [amberg, regensburg, landshut, freising, muenchen, rosenheim, prien, traunstein, altoetting]
+  oberstdorf>amberg:
+    ueber: [ansbach]
+    km: 342
+    ids: [oberstdorf, kempten, memmingen, neu_ulm, noerdlingen, gunzenhausen, ansbach, nuernberg, neumarkt, amberg]
+  amberg>oberstdorf:
+    ueber: [ansbach]
+    km: 342
+    ids: [amberg, neumarkt, nuernberg, ansbach, gunzenhausen, noerdlingen, neu_ulm, memmingen, kempten, oberstdorf]
+hinfahrt:
+  - kat_bayern_e90_03_02_10
+  - kat_bayern_e90_09_02_10
+  - kat_bayern_e90_01_03_10
+  - kat_bayern_e90_19_05_10
+  - kat_bayern_e90_24_04_05
+  - kat_bayern_e90_17_03_10

@@ -3,8 +3,8 @@
 // promijeni (ligaSetzen), igra se iznova složi (Spiel.tsx: key = liga), pa svaka komponenta pri iscrtavanju vidi novu ligu.
 // Pravilo: podatke lige čitati samo PRI ISCRTAVANJU ili u funkciji – nikad u konstanti na razini modula.
 //
-// Glavna igra (Bundesliga) je ugrađena (data/spiel.json, data/karte.json – brzo prvo otvaranje); Regio lige se
-// učitavaju tek kad ih igrač odabere (public/daten/<id>.json, karte_<id>.json – build-data).
+// Glavna igra (Bundesliga) je ugrađena (data/spiel.json, data/karte.json – brzo prvo otvaranje); ostale glavne igre (npr. hr, Sprint 57)
+// učitavaju se tek kad ih igrač odabere (public/daten/<id>.json, karte_<id>.json – build-data). Sprint 60: Regio lige ukinute.
 // Kasnije (06b odluke): privatna liga = tablica nad Bundesligom (art "privat", basis "de"), dvoboj = vlastiti način igre
 // s vlastitim pitanjima – oba dolaze kao nove vrste u LigaInfo, ne kao nova izvedba igre.
 import deDaten from "@/data/spiel.json";
@@ -25,7 +25,7 @@ export type KarteDaten = {
 };
 
 export type Liga = {
-  id: string; // spiele.id: "de", "de-regio-nord" …
+  id: string; // spiele.id: "de" …
   info: SpielInfo;
   D: Spieldaten;
   karte: KarteDaten;
@@ -59,7 +59,6 @@ export let FM = HAUPT.FM;
 export let DE_KM2 = HAUPT.flaeche; // ime ostaje (glavna igra: km² Njemačke)
 export let KARTE: KarteDaten = HAUPT.karte;
 export let SPIEL_ID = HAUPT.id;
-export let REGIO = HAUPT.info.art === "regio";
 // ključevi u pregledniku po ligi (glavna igra ostaje "wieweit:de:…" – stari spremljeni dani ostaju)
 export let SPEICHER_PREFIX = `wieweit:${HAUPT.id}:`;
 spracheSetzen(HAUPT.info.sprache, HAUPT.info.zeitzone); // Sprint 37
@@ -72,7 +71,6 @@ export function ligaSetzen(l: Liga) {
   DE_KM2 = l.flaeche;
   KARTE = l.karte;
   SPIEL_ID = l.id;
-  REGIO = l.info.art === "regio";
   SPEICHER_PREFIX = `wieweit:${l.id}:`;
   spracheSetzen(l.info.sprache, l.info.zeitzone); // Sprint 37: jezik i zona aktivne igre
 }
@@ -85,38 +83,6 @@ export function ligaInfo(id: string): SpielInfo | undefined {
   return LIGEN.find((s) => s.id === id);
 }
 
-// ---------- Test 24. 11. 2026 (odluka Kresimira): Regio liga otvorena samo na dan svog trokuta ----------
-// Regio liga je otvorena na dan kad je barem jedan od tri kolodvora dnevnog trokuta Bundeslige u njezinoj regiji
-// (savezne zemlje iz content/spiele.yaml → laender). Ostale su taj dan zatvorene za sve. Isto pravilo na serveru:
-// public.regio_offen() (migracija 20261124180000_regio_dreieck.sql).
-const START_DE = () => HAUPT.info.start ?? "2026-11-16";
-export function bundesligaTagHeute(): number {
-  const [j, m, d] = START_DE().split("-").map(Number);
-  const heute = new Date();
-  heute.setHours(0, 0, 0, 0);
-  return Math.round((heute.getTime() - new Date(j, m - 1, d).getTime()) / 86400000) + 1;
-}
-export function regioOffen(s: SpielInfo | undefined, tag = bundesligaTagHeute()): boolean {
-  if (!s || s.art !== "regio" || !s.laender?.length) return true; // stari podaci bez laender: ne zaključavati (server odlučuje)
-  const t = HAUPT.D.tage[tag - 1];
-  if (!t) return true;
-  return t.stationen.some((id) => {
-    const bl = HAUPT.FM[id]?.bl?.replace(/^DE-/, ""); // polja: „DE-BY“, spiele.yaml: „BY“
-    return !!bl && s.laender!.includes(bl);
-  });
-}
-// sljedeći dan kad je liga opet otvorena: „morgen“ ili „Do 26.11.“; null = nije u planu
-export function regioWiederOffen(s: SpielInfo | undefined): string | null {
-  const heute = bundesligaTagHeute();
-  for (let n = heute + 1; n <= HAUPT.D.tage.length; n++) {
-    if (!regioOffen(s, n)) continue;
-    if (n === heute + 1) return "morgen";
-    const [j, m, d] = START_DE().split("-").map(Number);
-    const dt = new Date(j, m - 1, d + n - 1);
-    return dt.toLocaleDateString(intlSprache(), { weekday: "short", day: "numeric", month: "numeric" });
-  }
-  return null;
-}
 
 export function ligaLaden(id: string): Promise<Liga> {
   let p = CACHE.get(id);
@@ -137,14 +103,20 @@ export function ligaLaden(id: string): Promise<Liga> {
   return p;
 }
 
-// zahtjev za promjenu lige (detail = spiele.id) – sluša ga Spiel.tsx (izbornik liga, Mehr, Regio zaključavanje)
+// zahtjev za promjenu lige (detail = spiele.id) – sluša ga Spiel.tsx (izbornik liga, Mehr)
 export const LIGA_EVENT = "wieweit:liga";
 
 // kratki naziv za izbornik i zaglavlje
-export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : s.art === "regio" ? t("liga.regio_name", { kurz: s.kurz || s.name }) : t("liga.bundesliga"));
+export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : t("liga.bundesliga"));
+
+// liga iz adrese: ?liga=<id>; inače glavna igra
+export function ligaAusUrl(_pfad: string, suche: string): string {
+  const id = new URLSearchParams(suche).get("liga");
+  return id && ligaInfo(id) ? id : HAUPT.id;
+}
 
 // 44-04 (odluka Kresimira 28. 11. 2026, O1): svaka glavna igra na putanji svog jezika (/de/ …). Putanja igre aktivne lige
-// (Regio liga → njezina glavna igra: /de/regio/nord/ → /de/) – za poveznice (pozivnica, duel) i za „/“.
+// – za poveznice (pozivnica, duel) i za „/“.
 export const startPfad = (pfad = L.info.pfad) => `/${pfad.split("/").filter(Boolean)[0] ?? "de"}/`;
 // zapamćena igra: Worker na „/“ šalje igrača na nju (prije jezika preglednika); godinu dana, samo ova domena
 export function startMerken(pfad = L.info.pfad) {
@@ -174,12 +146,4 @@ export const flagge = (sprache = "de-DE") =>
   ZNAK[sprache] ?? // texte:ignore (znak, ne tekst)
   String.fromCodePoint(...(sprache.split("-")[1] ?? "DE").toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 
-// liga iz adrese: /de/regio/<ime>/ ili ?liga=<ime|id>; inače glavna igra
-export function ligaAusUrl(pfad: string, suche: string): string {
-  const m = pfad.match(/\/de\/regio\/([a-z0-9-]+)/);
-  const q = new URLSearchParams(suche).get("liga");
-  const kurz = m?.[1] ?? q;
-  if (!kurz) return HAUPT.id;
-  const id = kurz.startsWith("de") ? kurz : `de-regio-${kurz}`;
-  return ligaInfo(id) ? id : HAUPT.id;
-}
+

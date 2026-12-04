@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 10, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bayreuth – Kaufbeuren: 334 km über Cham
+#   Bayreuth – Zwiesel: 315 km über Eichstätt
+#   Kaufbeuren – Zwiesel: 330 km über Kempten (Allgäu), Memmingen
+format: 2
+tag: 10
+netz: de-regio-bayern
+stationen:
+  - bayreuth
+  - kaufbeuren
+  - zwiesel
+trassen:
+  bayreuth>kaufbeuren:
+    ueber: [cham]
+    km: 334
+    ids: [bayreuth, weiden, cham, regensburg, ingolstadt, augsburg, kaufbeuren]
+  kaufbeuren>bayreuth:
+    ueber: [cham]
+    km: 334
+    ids: [kaufbeuren, augsburg, ingolstadt, regensburg, cham, weiden, bayreuth]
+  bayreuth>zwiesel:
+    ueber: [eichstaett]
+    km: 315
+    ids: [bayreuth, amberg, neumarkt, eichstaett, ingolstadt, regensburg, straubing, deggendorf, zwiesel]
+  zwiesel>bayreuth:
+    ueber: [eichstaett]
+    km: 315
+    ids: [zwiesel, deggendorf, straubing, regensburg, ingolstadt, eichstaett, neumarkt, amberg, bayreuth]
+  kaufbeuren>zwiesel:
+    ueber: [kempten, memmingen]
+    km: 330
+    ids: [kaufbeuren, kempten, memmingen, augsburg, freising, landshut, straubing, deggendorf, zwiesel]
+  zwiesel>kaufbeuren:
+    ueber: [memmingen, kempten]
+    km: 330
+    ids: [zwiesel, deggendorf, straubing, landshut, freising, augsburg, memmingen, kempten, kaufbeuren]
+hinfahrt:
+  - kat_bayern_e90_04_05_05
+  - kat_bayern_e90_15_03_05
+  - kat_bayern_e90_23_06_10
+  - kat_bayern_e90_18_02_10
+  - kat_bayern_e90_12_01_05
+  - kat_bayern_e90_14_02_05

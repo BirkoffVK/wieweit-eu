@@ -15,10 +15,9 @@ export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr",
 
 // lokalno (npm run mobil) nema Workera: NEXT_PUBLIC_WIEWEIT_REISEN_URL može pokazati npr. na `npx wrangler dev`
 export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "/de/reisen/";
-// Sprint 17 (R1): Reisen aktivne lige – Bundesliga /de/reisen/, Regio /de/regio/<ime>/reisen/ (isti oblik kao Worker)
-export function reisenUrl(spielId: string = SPIEL_ID): string {
-  if (!spielId.startsWith("de-regio-")) return REISEN_URL;
-  return `${REISEN_URL.replace(/\/de\/reisen\/$/, "")}/de/regio/${spielId.slice("de-regio-".length)}/reisen/`;
+// Sprint 17 (R1): Reisen aktivne lige (Sprint 60: samo glavna igra)
+export function reisenUrl(_spielId: string = SPIEL_ID): string {
+  return REISEN_URL;
 }
 
 // Sprint 52 (odluka Kresimira 1. 12. 2026): Lernen je dio glavne igre; NEXT_PUBLIC_WIEWEIT_LERNEN=0 ga skriva

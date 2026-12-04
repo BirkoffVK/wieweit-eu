@@ -5,14 +5,14 @@
 // 3) provjerava da ostali jezici (texte/*.json) nemaju ključeve kojih nema u de-DE;
 // 4) provjerava da vozila, stupnjevi i Erfolgi iz content/ imaju tekst u de-DE (novi id = novi ključ).
 // Iznimke: redak s komentarom `texte:ignore`, blok između `texte:ignore-start` i `texte:ignore-end`.
-// Ne provjeravaju se datoteke koje se kopiraju na server (lib/erkennen, felder, netz, fahrt, typen) ni lib/dreieck (Testmodus).
+// Ne provjeravaju se datoteke koje se kopiraju na server (lib/erkennen, felder, netz, fahrt, typen) ni lib/tagplan (razvojne poruke o planu dana).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { adminTexteJs } from "./texte-admin.mjs";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/dreieck.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
+const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/tagplan.ts", "lib/trassen.ts", "lib/testdaten.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
 const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 

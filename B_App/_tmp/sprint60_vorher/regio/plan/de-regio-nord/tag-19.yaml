@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 19, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Holzminden – Cuxhaven: 350 km über Nienburg/Weser, Lüneburg
+#   Holzminden – Fehmarn: 379 km über Hannover, Peine
+#   Cuxhaven – Fehmarn: 360 km über Verden (Aller)
+format: 2
+tag: 19
+netz: de-regio-nord
+stationen:
+  - holzminden
+  - cuxhaven
+  - fehmarn
+trassen:
+  holzminden>cuxhaven:
+    ueber: [nienburg_weser, lueneburg]
+    km: 350
+    ids: [holzminden, hameln, nienburg_weser, verden, soltau, lueneburg, hamburg, stade, cuxhaven]
+  cuxhaven>holzminden:
+    ueber: [lueneburg, nienburg_weser]
+    km: 350
+    ids: [cuxhaven, stade, hamburg, lueneburg, soltau, verden, nienburg_weser, hameln, holzminden]
+  holzminden>fehmarn:
+    ueber: [hannover, peine]
+    km: 379
+    ids: [holzminden, hameln, hannover, peine, celle, soltau, hamburg, bad_oldesloe, luebeck, fehmarn]
+  fehmarn>holzminden:
+    ueber: [peine, hannover]
+    km: 379
+    ids: [fehmarn, luebeck, bad_oldesloe, hamburg, soltau, celle, peine, hannover, hameln, holzminden]
+  cuxhaven>fehmarn:
+    ueber: [verden]
+    km: 360
+    ids: [cuxhaven, bremerhaven, bremen, verden, soltau, hamburg, bad_oldesloe, luebeck, fehmarn]
+  fehmarn>cuxhaven:
+    ueber: [verden]
+    km: 360
+    ids: [fehmarn, luebeck, bad_oldesloe, hamburg, soltau, verden, bremen, bremerhaven, cuxhaven]
+hinfahrt:
+  - kat_nord_e90_07_05_06
+  - kat_nord_e90_17_02_06
+  - kat_nord_e90_15_06_01
+  - kat_nord_e90_02_05_06
+  - kat_nord_e90_04_03_01
+  - kat_nord_e90_22_04_01

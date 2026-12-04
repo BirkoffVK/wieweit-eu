@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..");
 const ZIEL = path.resolve(WEB, "../supabase/functions/_shared");
-const DATEIEN = ["typen.ts", "erkennen.ts", "netz.ts", "felder.ts", "fahrt.ts"];
+const DATEIEN = ["typen.ts", "erkennen.ts", "netz.ts", "felder.ts", "fahrt.ts", "trassen.ts", "testdaten.ts"]; // 61-03b: generator trasa; 61-06: testni podaci
 const KOPF = "// AUTOMATSKI KOPIRANO iz web/lib/ (npm run supabase:sync) – ne uređivati ovdje.\n";
 
 fs.mkdirSync(path.join(ZIEL, "lib"), { recursive: true });
@@ -21,7 +21,7 @@ for (const f of DATEIEN) {
   fs.writeFileSync(path.join(ZIEL, "lib", f), KOPF + s);
 }
 
-// Sprint 10b: podaci SVAKE igre (glavna + Regio) iz data/spiele/<id>.json – build-data ih uvijek gradi sve
+// Sprint 10b: podaci SVAKE igre iz data/spiele/<id>.json – build-data ih uvijek gradi sve
 const dir = path.join(WEB, "data", "spiele");
 if (!fs.existsSync(path.join(dir, "de.json"))) throw new Error("nema data/spiele/de.json – najprije 'npm run data'");
 const daten = {};
@@ -32,7 +32,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
 fs.writeFileSync(
   path.join(ZIEL, "spieldaten.ts"),
   KOPF.replace("web/lib/", "web/data/spiele/*.json") +
-    "// Pravila, mreža i površine polja po izdanju igre (de, de-regio-*) za izračun na serveru (dani i odgovori su u bazi).\n" +
+    "// Pravila, mreža i površine polja po izdanju igre (de …) za izračun na serveru (dani i odgovori su u bazi).\n" +
     `export const SPIELDATEN = ${JSON.stringify(daten)};\n`
 );
 console.log(

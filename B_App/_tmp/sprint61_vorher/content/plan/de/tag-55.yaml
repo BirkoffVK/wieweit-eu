@@ -1,0 +1,49 @@
+# Tag 55 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Chemnitz – Freiburg im Breisgau: 738 km über Göttingen
+#   Chemnitz – Emden: 714 km über Göttingen, Lüneburg
+#   Freiburg im Breisgau – Emden: 853 km über Konstanz
+format: 2
+tag: 55
+netz: de
+stationen:
+  - chemnitz
+  - freiburg
+  - emden
+trassen:
+  chemnitz>freiburg:
+    ueber: [goettingen]
+    km: 738
+    ids: [chemnitz, zwickau, jena, erfurt, eisenach, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  freiburg>chemnitz:
+    ueber: [goettingen]
+    km: 738
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, eisenach, erfurt, jena, zwickau, chemnitz]
+  chemnitz>emden:
+    ueber: [goettingen, lueneburg]
+    km: 714
+    ids: [chemnitz, zwickau, jena, erfurt, eisenach, goettingen, goslar, braunschweig, lueneburg, hamburg, bremen, oldenburg, emden]
+  emden>chemnitz:
+    ueber: [lueneburg, goettingen]
+    km: 714
+    ids: [emden, oldenburg, bremen, hamburg, lueneburg, braunschweig, goslar, goettingen, eisenach, erfurt, jena, zwickau, chemnitz]
+  freiburg>emden:
+    ueber: [konstanz]
+    km: 853
+    ids: [freiburg, konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, paderborn, bielefeld, osnabrueck, oldenburg, emden]
+  emden>freiburg:
+    ueber: [konstanz]
+    km: 853
+    ids: [emden, oldenburg, osnabrueck, bielefeld, paderborn, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz, freiburg]
+hinfahrt:
+  - kat_e01_11_05_08
+  - kat_e01_13_04_07
+  - kat_e01_17_01_02
+  - kat_e01_05_06_10
+  - kat_e01_19_01_04
+  - raumfahrer
+  - kat_e01_12_06_05
+  - kat_e01_20_03_04
+routenfrage:
+  ersetzt_platz: 2

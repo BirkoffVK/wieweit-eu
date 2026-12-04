@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 1, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Erfurt – Schwedt/Oder: 379 km über Halberstadt
+#   Erfurt – Güstrow: 391 km
+#   Schwedt/Oder – Güstrow: 315 km über Wittenberge
+format: 2
+tag: 1
+netz: de-regio-ost
+stationen:
+  - erfurt
+  - schwedt_oder
+  - guestrow
+trassen:
+  erfurt>schwedt_oder:
+    ueber: [halberstadt]
+    km: 379
+    ids: [erfurt, nordhausen, quedlinburg, halberstadt, magdeburg, brandenburg, potsdam, berlin, eberswalde, schwedt_oder]
+  schwedt_oder>erfurt:
+    ueber: [halberstadt]
+    km: 379
+    ids: [schwedt_oder, eberswalde, berlin, potsdam, brandenburg, magdeburg, halberstadt, quedlinburg, nordhausen, erfurt]
+  erfurt>guestrow:
+    ueber: []
+    km: 391
+    ids: [erfurt, nordhausen, quedlinburg, halberstadt, magdeburg, stendal, wittenberge, ludwigslust, schwerin, guestrow]
+  guestrow>erfurt:
+    ueber: []
+    km: 391
+    ids: [guestrow, schwerin, ludwigslust, wittenberge, stendal, magdeburg, halberstadt, quedlinburg, nordhausen, erfurt]
+  schwedt_oder>guestrow:
+    ueber: [wittenberge]
+    km: 315
+    ids: [schwedt_oder, eberswalde, oranienburg, neuruppin, wittenberge, ludwigslust, schwerin, guestrow]
+  guestrow>schwedt_oder:
+    ueber: [wittenberge]
+    km: 315
+    ids: [guestrow, schwerin, ludwigslust, wittenberge, neuruppin, oranienburg, eberswalde, schwedt_oder]
+hinfahrt:
+  - kat_ost_e90_01_01_02
+  - kat_ost_e90_07_06_07
+  - kat_ost_e90_04_01_02
+  - kat_ost_e90_24_03_07
+  - kat_ost_e90_22_05_07
+  - kat_ost_e90_18_06_07

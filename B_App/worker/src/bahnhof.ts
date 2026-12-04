@@ -61,9 +61,9 @@ const TYP: Record<string, TextKey> = { metropole: "bahnhof.typ_metropole", gross
 const typ = (k: string) => (TYP[k] ? T(TYP[k]) : k);
 
 export const istBahnhof = (id: string) => !!O[id];
-export const ligaName = (s: SpielInfo) => (s.art === "haupt" ? T("liga.bundesliga") : T("liga.regio_name", { kurz: s.kurz }));
-// kratka oznaka lige (kao Fahrtenbuch u igri): B = Bundesliga, N/O/W/S/By = Regio
-const kuerzel = (s: SpielInfo) => (s.art === "haupt" ? "B" : s.kurz === "Bayern" ? "By" : s.kurz.slice(0, 1));
+export const ligaName = (s: SpielInfo) => (s.id === "de" ? T("liga.bundesliga") : s.name);
+// kratka oznaka igre (kao Fahrtenbuch u igri)
+const kuerzel = (s: SpielInfo) => s.id.slice(0, 2).toUpperCase();
 // lige u kojima je mjesto (Bundesliga prva)
 export const ligenVon = (id: string) => SPIELE.filter((s) => O[id]?.s[s.id]);
 const nachbarn = (id: string, spiel: string) =>
@@ -74,7 +74,7 @@ const nachbarn = (id: string, spiel: string) =>
     .sort((x, y) => x.km - y.km);
 const wikiUrl = (id: string) => `https://de.wikipedia.org/wiki/${encodeURIComponent((O[id].w ?? O[id].n).replace(/ /g, "_"))}`;
 const link = (id: string) => (O[id] ? `<a href="/de/bahnhof/${slug(id)}/">${esc(O[id].n)}</a>` : esc(id));
-// dan u trokutu: stranica dana lige (Sprint 17: i Regio – /de/regio/<ime>/reisen/<datum>/)
+// dan: stranica dana lige (/de/reisen/<datum>/)
 const tagLink = (s: SpielInfo, datum: string): string | null => `${reisenBasis(s)}${datum}/`;
 
 // karta lige: cijela mreža blijedo, veze mjesta naglašene, mjesto žuto
@@ -112,7 +112,6 @@ export function seiteBahnhof(u: Umgebung, id: string, proLiga: Record<string, Ba
   const land = LAENDER[o.l] ?? o.l;
   const ligen = ligenVon(id).filter((s) => proLiga[s.id]);
   const md = MEDIEN[id];
-  const regio = ligenVon(id).find((s) => s.art === "regio");
   const titel = T("bahnhof.titel", { ort: o.n, land });
   const beschreibung = T("bahnhof.beschreibung", { ort: o.n, text: o.tx ?? T("bahnhof.typ_in_land", { typ: TYP[o.t] ? typ(o.t) : T("bahnhof.ort"), land }) }).slice(0, 300);
   const erste = ligen.map((s) => proLiga[s.id]!).find(Boolean);
@@ -158,7 +157,6 @@ export function seiteBahnhof(u: Umgebung, id: string, proLiga: Record<string, Ba
   const quellenZeile = quellen.size ? `<p class="leise klein">${esc(T("bahnhof.daten"))} ${[...quellen].map(esc).join(" · ")}</p>` : "";
   const steckbrief = `<section class="kachel"><h2>${esc(T("bahnhof.steckbrief"))}</h2><table class="tabelle">
 <tr><td>${esc(T("bahnhof.bundesland"))}</td><td>${esc(land)}</td></tr>
-${regio ? `<tr><td>${esc(T("stat.region"))}</td><td>${esc(regio.kurz)}</td></tr>` : ""}
 <tr><td>${esc(T("bahnhof.im_spiel"))}</td><td>${ligenVon(id).map((s) => esc(ligaName(s))).join(" · ")}</td></tr>
 <tr><td>${esc(T("bahnhof.art"))}</td><td>${esc(typ(o.t))}</td></tr>
 ${felder ? `<tr><td>${esc(T("bahnhof.feld"))}</td><td>${felder}</td></tr>` : ""}

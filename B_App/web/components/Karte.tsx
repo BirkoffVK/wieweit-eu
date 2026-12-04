@@ -6,12 +6,12 @@ import type { Feld, KleinAufPfad, Netz, PfadPunkt } from "@/lib/typen";
 import { linie, position, stationMap, stueck } from "@/lib/netz";
 
 import { t } from "@/lib/texte";
-export type Segment = { von: number; bis: number; farbe: string; rueck?: boolean };
+export type Segment = { von: number; bis: number; farbe: string };
 // Test 24. 11. 2026: "dreieck" = kadar oko dnevnog trokuta (početna, mala karta 3 : 2)
 export type Kamera = "folgt" | "ganz" | "dreieck";
-export type Strecke = { pfad: PfadPunkt[]; segmente?: Segment[]; rueck?: boolean };
+export type Strecke = { pfad: PfadPunkt[]; segmente?: Segment[] };
 // stanje polja na karti: osvojeno na Hin / Rück, moguće na trenutnoj trasi
-export type FelderZustand = { hin?: Iterable<string>; rueck?: Iterable<string>; moeglich?: Iterable<string>; frueher?: Iterable<string> };
+export type FelderZustand = { hin?: Iterable<string>; moeglich?: Iterable<string>; frueher?: Iterable<string> };
 
 type Props = {
   netz: Netz;
@@ -28,11 +28,12 @@ type Props = {
   nachIds?: string[];
   gewaehlt?: { von: string; nach: string };
   ich?: string; // ikona vozila na položaju igrača (emoji); bez nje točka
-  // Sprint 37-02: obris karte (npr. Freundesliga uvijek Njemačka, i kad je aktivna Regio liga); bez toga obris aktivne lige
+  // Sprint 37-02: obris karte (npr. Freundesliga uvijek Njemačka); bez toga obris aktivne lige
   karte?: KarteDaten;
   // dopuna 37-02: boja polja (npr. statistika lige – boja člana koji je polje najčešće osvojio)
   feldFarben?: Record<string, string>;
   fuellen?: boolean; // ispuni okvir (izreže rubove) umjesto da cijela slika stane – za malu kartu iznad pitanja
+  verdeckt?: boolean; // Sprint 60: trasa samo do vlaka (km) – ostatak trase i cilj skriveni do kraja vožnje
 };
 
 const SEITE = 3 / 4;
@@ -63,6 +64,7 @@ export default function Karte({
   ich,
   karte,
   feldFarben,
+  verdeckt = false,
 }: Props) {
   const K = karte ?? KARTE;
   const clipId = "de-" + useId().replace(/:/g, "");
@@ -81,13 +83,19 @@ export default function Karte({
     return () => ro.disconnect();
   }, [kamera]);
   const st = stationMap(netz);
-  const linien: Strecke[] = strecken ?? (pfad ? [{ pfad, segmente }] : []);
+  // Sprint 60: skrivena trasa – samo prijeđeni dio (do položaja vlaka)
+  const schnitt = (p: PfadPunkt[]): PfadPunkt[] => {
+    if (!verdeckt || !p.length) return p;
+    const vor = p.filter((q) => q.km <= km + 0.01);
+    return [...vor, { ...vor[vor.length - 1], ...position(p, km), id: "", km }];
+  };
+  const linien: Strecke[] = (strecken ?? (pfad ? [{ pfad, segmente }] : [])).map((l) => ({ ...l, pfad: schnitt(l.pfad) }));
+  dreieck = dreieck.map(schnitt);
   const pos = pfad ? position(pfad, km) : null;
   const naPfadu = new Set(linien.flatMap((l) => l.pfad.map((p) => p.id)));
   const zoom = kamera === "folgt" && pos;
   let s = zoom ? 0.6 : 1;
   const hin = new Set(zustand.hin ?? []);
-  const rueck = new Set(zustand.rueck ?? []);
   const moeglich = new Set(zustand.moeglich ?? []);
   const frueher = new Set(zustand.frueher ?? []);
 
@@ -126,9 +134,9 @@ export default function Karte({
   const links = (o: { x: number; y: number; id: string }) =>
     netz.orte.some((q) => q.id !== o.id && beschriften.has(q.id) && q.x > o.x && q.x - o.x < 90 && Math.abs(q.y - o.y) < 15);
   // obrub mogućih polja crta se zadnji, da ga susjedi ne prekriju
-  const rang = (id: string) => (moeglich.has(id) && !hin.has(id) && !rueck.has(id) ? 2 : hin.has(id) || rueck.has(id) ? 1 : 0);
+  const rang = (id: string) => (moeglich.has(id) && !hin.has(id) ? 2 : hin.has(id) ? 1 : 0);
   const erreicht = (id: string) => {
-    if (hin.has(id) || rueck.has(id)) return true;
+    if (hin.has(id)) return true;
     const p = pfad?.find((q) => q.id === id);
     return !!p && p.km <= km + 0.01;
   };
@@ -162,8 +170,8 @@ export default function Karte({
             const cls = [
               "k-feld",
               `z${f.f % 5}`,
-              hin.has(f.id) ? "hin" : rueck.has(f.id) ? "rueck" : frueher.has(f.id) ? "frueher" : "",
-              moeglich.has(f.id) && !hin.has(f.id) && !rueck.has(f.id) ? "moeglich" : "",
+              hin.has(f.id) ? "hin" : frueher.has(f.id) ? "frueher" : "",
+              moeglich.has(f.id) && !hin.has(f.id) ? "moeglich" : "",
             ].join(" ");
             const farbe = feldFarben?.[f.id];
             return <path key={f.id} d={f.d} className={cls} style={farbe ? { strokeWidth: 1.6 * s, fill: farbe, fillOpacity: 0.8 } : { strokeWidth: 1.6 * s }} />;
@@ -180,7 +188,7 @@ export default function Karte({
         <path key={"d" + k} d={linie(p)} className="k-dreieck" style={{ strokeWidth: 5 * s }} />
       ))}
       {linien.map((l, k) => (
-        <path key={"r" + k} d={linie(l.pfad)} className={l.rueck ? "k-route rueck" : "k-route"} style={{ strokeWidth: (l.rueck ? 6 : 8) * s }} />
+        <path key={"r" + k} d={linie(l.pfad)} className="k-route" style={{ strokeWidth: 8 * s }} />
       ))}
       {linien.map((l, k) =>
         (l.segmente ?? []).map((g, i) => (
@@ -188,7 +196,7 @@ export default function Karte({
             key={k + "-" + i}
             d={stueck(l.pfad, g.von, g.bis)}
             className="k-seg"
-            style={{ stroke: g.farbe, strokeWidth: (g.rueck || l.rueck ? 6 : 9) * s }}
+            style={{ stroke: g.farbe, strokeWidth: 9 * s }}
           />
         ))
       )}

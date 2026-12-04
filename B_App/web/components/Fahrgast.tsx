@@ -609,16 +609,14 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
 // ---------- bilanca ----------
 const tagNr = (iso: string) => Math.round(Date.parse(`${iso}T12:00:00Z`) / 86400000);
 
-// službene vožnje kao redci popisa (najnovije prve); rezultat dana = (Hin + Rück km²) / (Hin + Rück moguće)
-// (Rück samo u starim vožnjama do 20. 11. 2026)
+// službene vožnje kao redci popisa (najnovije prve); rezultat dana = km² / moguće
 function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
   return alle
     .filter((f) => !f.superseded_at && f.hin_result)
     .map((f) => {
       const h = f.hin_result;
-      const r = f.rueck_result;
-      const km2 = (h.km2 ?? 0) + (r?.km2 ?? 0);
-      const moeglich = (h.moeglich ?? 0) + (r?.moeglich ?? 0);
+      const km2 = h.km2 ?? 0;
+      const moeglich = h.moeglich ?? 0;
       return {
         spiel: f.spiel,
         datum: f.datum,
@@ -626,9 +624,8 @@ function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
         nach: f.destination,
         proz: moeglich ? (100 * km2) / moeglich : 0,
         km2,
-        km: (h.km ?? 0) + (r?.km ?? 0),
+        km: h.km ?? 0,
         hin: { proz: h.proz ?? 0, radar: !!h.radar },
-        rueck: r ? { proz: r.proz ?? 0, radar: !!r.radar, meister: !!r.meister } : null,
       };
     })
     .sort((a, b) => b.datum.localeCompare(a.datum));
@@ -636,7 +633,7 @@ function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
 
 function bilanz(alle: MeineFahrt[], liga: Liga) {
   const off = alle.filter((f) => !f.superseded_at);
-  const ids = off.flatMap((f) => [...(f.hin_result?.ids ?? []), ...(f.rueck_result?.ids ?? [])]);
+  const ids = off.flatMap((f) => f.hin_result?.ids ?? []);
   const g = anteilDeutschland(ids, liga.FM, liga.flaeche);
   const tage = [...new Set(off.map((f) => f.datum).filter(Boolean))].sort();
   let best = 0;
@@ -652,8 +649,8 @@ function bilanz(alle: MeineFahrt[], liga: Liga) {
   const aktuell = vorher !== null && tagNr(zonenDatum(Date.now(), aktuelleZone())) - vorher <= 1 ? lauf : 0;
   return {
     fahrten: off.length,
-    weiteste: Math.max(0, ...off.map((f) => (f.hin_result?.radar ? 0 : (f.hin_result?.km ?? 0) + (f.rueck_result?.km ?? 0)))),
-    geblitzt: off.filter((f) => f.hin_result?.radar || f.rueck_result?.radar).length,
+    weiteste: Math.max(0, ...off.map((f) => (f.hin_result?.radar ? 0 : (f.hin_result?.km ?? 0)))),
+    geblitzt: off.filter((f) => f.hin_result?.radar).length,
     nichtOffiziell: alle.length - off.length,
     proz: g.proz,
     aktuell,
@@ -708,9 +705,7 @@ function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boole
         <div className="mehr-raster" id="fg-fahrtenbuch" role="tablist" aria-label={t("fahrgast.liga_aria")}>
           {LIGEN.map((s) => (
             <button key={s.id} role="tab" aria-selected={s.id === spiel} className="knopf" onClick={() => setSpiel(s.id)}>
-              {/* Test 24. 11. 2026 (odluka Kresimira): na uskom ekranu kratko („Nord“), „Regio“ se podrazumijeva */}
-              <span className="name-lang">{ligaName(s)}</span>
-              <span className="name-kurz">{s.art === "regio" ? s.kurz || ligaName(s) : ligaName(s)}</span>
+              {ligaName(s)}
             </button>
           ))}
         </div>
@@ -723,7 +718,6 @@ function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boole
 
 function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
   const b = bilanz(fahrten, liga);
-  const regio = liga.info.art === "regio";
   return (
     <>
       {/* Test 24. 11. 2026: bez naslova „Deine Bilanz · …“ – liga je odabrana gumbom iznad; 9. polje = Deine Karte */}
@@ -739,7 +733,7 @@ function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
         </button>
         <button type="button" className="kachel" onClick={() => statistikOeffnen("karte", liga.id)}>
           <b>{prozText(b.proz)}</b>
-          <span>{regio ? t("stat.region_erobert", { region: liga.info.kurz || t("stat.region") }) : t("stat.land_erobert")}</span>
+          <span>{t("stat.land_erobert")}</span>
         </button>
         <button type="button" className="kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
           <b>{b.aktuell}</b>

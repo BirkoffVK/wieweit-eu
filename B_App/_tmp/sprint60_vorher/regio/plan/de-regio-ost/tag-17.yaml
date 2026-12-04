@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 17, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Meißen – Stendal: 312 km über Chemnitz, Magdeburg
+#   Meißen – Weimar: 304 km über Nordhausen
+#   Stendal – Weimar: 339 km über Halle (Saale), Nordhausen
+format: 2
+tag: 17
+netz: de-regio-ost
+stationen:
+  - meissen
+  - stendal
+  - weimar
+trassen:
+  meissen>stendal:
+    ueber: [chemnitz, magdeburg]
+    km: 312
+    ids: [meissen, freiberg, chemnitz, leipzig, halle, dessau_rosslau, magdeburg, stendal]
+  stendal>meissen:
+    ueber: [magdeburg, chemnitz]
+    km: 312
+    ids: [stendal, magdeburg, dessau_rosslau, halle, leipzig, chemnitz, freiberg, meissen]
+  meissen>weimar:
+    ueber: [nordhausen]
+    km: 304
+    ids: [meissen, riesa, leipzig, halle, quedlinburg, nordhausen, erfurt, weimar]
+  weimar>meissen:
+    ueber: [nordhausen]
+    km: 304
+    ids: [weimar, erfurt, nordhausen, quedlinburg, halle, leipzig, riesa, meissen]
+  stendal>weimar:
+    ueber: [halle, nordhausen]
+    km: 339
+    ids: [stendal, magdeburg, dessau_rosslau, halle, quedlinburg, nordhausen, erfurt, weimar]
+  weimar>stendal:
+    ueber: [nordhausen, halle]
+    km: 339
+    ids: [weimar, erfurt, nordhausen, quedlinburg, halle, dessau_rosslau, magdeburg, stendal]
+hinfahrt:
+  - kat_ost_e90_20_06_02
+  - kat_ost_e90_19_04_07
+  - kat_ost_e90_24_01_07
+  - kat_ost_e90_06_06_07
+  - kat_ost_e90_23_02_07
+  - kat_ost_e90_13_05_02

@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 7, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Dessau-Roßlau – Bautzen: 316 km über Gera
+#   Dessau-Roßlau – Saalfeld/Saale: 303 km über Halberstadt, Suhl
+#   Bautzen – Saalfeld/Saale: 307 km über Chemnitz, Leipzig
+format: 2
+tag: 7
+netz: de-regio-ost
+stationen:
+  - dessau_rosslau
+  - bautzen
+  - saalfeld_saale
+trassen:
+  dessau_rosslau>bautzen:
+    ueber: [gera]
+    km: 316
+    ids: [dessau_rosslau, halle, naumburg, gera, zwickau, chemnitz, freiberg, dresden, bad_schandau, bautzen]
+  bautzen>dessau_rosslau:
+    ueber: [gera]
+    km: 316
+    ids: [bautzen, bad_schandau, dresden, freiberg, chemnitz, zwickau, gera, naumburg, halle, dessau_rosslau]
+  dessau_rosslau>saalfeld_saale:
+    ueber: [halberstadt, suhl]
+    km: 303
+    ids: [dessau_rosslau, magdeburg, halberstadt, quedlinburg, nordhausen, gotha, suhl, saalfeld_saale]
+  saalfeld_saale>dessau_rosslau:
+    ueber: [suhl, halberstadt]
+    km: 303
+    ids: [saalfeld_saale, suhl, gotha, nordhausen, quedlinburg, halberstadt, magdeburg, dessau_rosslau]
+  bautzen>saalfeld_saale:
+    ueber: [chemnitz, leipzig]
+    km: 307
+    ids: [bautzen, bad_schandau, dresden, freiberg, chemnitz, leipzig, naumburg, jena, saalfeld_saale]
+  saalfeld_saale>bautzen:
+    ueber: [leipzig, chemnitz]
+    km: 307
+    ids: [saalfeld_saale, jena, naumburg, leipzig, chemnitz, freiberg, dresden, bad_schandau, bautzen]
+hinfahrt:
+  - kat_ost_e90_21_02_02
+  - kat_ost_e90_19_05_02
+  - kat_ost_e90_22_02_07
+  - kat_ost_e90_07_04_02
+  - kat_ost_e90_01_05_07
+  - kat_ost_e90_09_01_07

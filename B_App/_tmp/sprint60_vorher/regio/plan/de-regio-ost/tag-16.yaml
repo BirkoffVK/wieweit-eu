@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 16, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Eberswalde – Greifswald: 303 km über Brandenburg an der Havel
+#   Eberswalde – Dresden: 337 km über Brandenburg an der Havel
+#   Greifswald – Dresden: 398 km
+format: 2
+tag: 16
+netz: de-regio-ost
+stationen:
+  - eberswalde
+  - greifswald
+  - dresden
+trassen:
+  eberswalde>greifswald:
+    ueber: [brandenburg]
+    km: 303
+    ids: [eberswalde, berlin, potsdam, brandenburg, neuruppin, neustrelitz, neubrandenburg, greifswald]
+  greifswald>eberswalde:
+    ueber: [brandenburg]
+    km: 303
+    ids: [greifswald, neubrandenburg, neustrelitz, neuruppin, brandenburg, potsdam, berlin, eberswalde]
+  eberswalde>dresden:
+    ueber: [brandenburg]
+    km: 337
+    ids: [eberswalde, berlin, potsdam, brandenburg, wittenberg, leipzig, riesa, meissen, dresden]
+  dresden>eberswalde:
+    ueber: [brandenburg]
+    km: 337
+    ids: [dresden, meissen, riesa, leipzig, wittenberg, brandenburg, potsdam, berlin, eberswalde]
+  greifswald>dresden:
+    ueber: []
+    km: 398
+    ids: [greifswald, neubrandenburg, prenzlau, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, dresden]
+  dresden>greifswald:
+    ueber: []
+    km: 398
+    ids: [dresden, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, prenzlau, neubrandenburg, greifswald]
+hinfahrt:
+  - kat_ost_e90_04_03_02
+  - kat_ost_e90_19_03_02
+  - kat_ost_e90_13_04_02
+  - kat_ost_e90_10_01_02
+  - kat_ost_e90_24_01_02
+  - kat_ost_e90_22_01_02

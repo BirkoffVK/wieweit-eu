@@ -104,7 +104,7 @@ function StatistikTeil() {
     window.addEventListener(ABO_EVENT, laden);
     return () => window.removeEventListener(ABO_EVENT, laden);
   }, [laden]);
-  // imena kolodvora Regio liga (Bundesliga je ugrađena); „Alle“ = sve lige u kojima je igrač vozio (Kresimir 12:51: imena su falila)
+  // imena kolodvora ostalih glavnih igara (Bundesliga je ugrađena); „Alle“ = sve lige u kojima je igrač vozio (Kresimir 12:51: imena su falila)
   const spieleKey = s && s.stufe !== "gast" ? (s.spiele ?? []).join(",") : "";
   useEffect(() => {
     const ids = (spiel ? [spiel] : spieleKey.split(",")).filter((x) => x && x !== HAUPT.id);
@@ -173,7 +173,7 @@ function StatistikTeil() {
           <Kachel wert={t("einheit.km", { n: zahl(u.weiteste) })} text={t("stat.weiteste_fahrt")} unter={tagText(u.weiteste_d)} onClick={() => springe("beste")} />
           <Kachel
             wert={prozText(u.erobert)}
-            text={u.karte === HAUPT.id ? t("stat.land_erobert") : t("stat.region_erobert", { region: ligaInfo(u.karte)?.kurz || t("stat.region") })}
+            text={t("stat.land_erobert")}
             onClick={() => springe("karte")}
           />
           <Kachel wert={zahl(u.serie)} text={t("stat.serie")} onClick={() => springe("serien")} />
@@ -470,12 +470,11 @@ function StatistikTeil() {
                 <Saeulen proz werte={s.wochentage.map((w) => ({ k: String(w.tag), wert: w.proz ?? 0, label: t(WOCHENTAG[w.tag - 1]) }))} />
               </>
             )}
-            {/* Kresimir 27. 11. 2026 (12:46): Regio lige zbirno u jednom retku (uz Bundesligu) */}
             {(s.ligen?.length ?? 0) > 1 && (
               <ul className="st-liste kompakt">
-                {ligenZbirno(s.ligen!).map((l) => (
+                {s.ligen!.map((l) => (
                   <li key={l.spiel}>
-                    <b>{l.spiel === "regio" ? t("stat2.regio_alle") : spielName(l.spiel)}</b>
+                    <b>{spielName(l.spiel)}</b>
                     <span className="leise klein">{tn("stat2.fahrten_n", l.n)}</span>
                     <span className="st-wert">{prozText(l.schnitt)}</span>
                   </li>
@@ -605,13 +604,6 @@ function StatistikTeil() {
   );
 }
 
-// Bundesliga i sve Regio lige zajedno (ponderirani prosjek po broju vožnji)
-const ligenZbirno = (l: { spiel: string; n: number; schnitt: number }[]) => {
-  const regio = l.filter((x) => ligaInfo(x.spiel)?.art === "regio");
-  const rest = l.filter((x) => ligaInfo(x.spiel)?.art !== "regio");
-  const n = regio.reduce((a, x) => a + x.n, 0);
-  return n ? [...rest, { spiel: "regio", n, schnitt: Math.round((10 * regio.reduce((a, x) => a + x.n * x.schnitt, 0)) / n) / 10 }] : rest;
-};
 // udjeli u % (zbroj 100) iz brojeva
 const anteile = (l: number[]) => {
   const summe = l.reduce((a, b) => a + b, 0);

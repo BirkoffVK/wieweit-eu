@@ -1,7 +1,7 @@
 "use client";
 // Sprint 37-02 (odluka Kresimira 25. 11. 2026, A_Doku/AC_Sprint/37-02_Sprint_Freunde_Karte_Statistik.md):
 // Freundesliga – kartica lige (mjesto danas/u mjesecu, „Zusammen erobert“), karta vožnji svih članova, statistika lige.
-// Karta, trase i polja iz igre prikazanog dana (Bundesliga = HAUPT ili Regio liga toga dana – dopuna 37-02), ne iz aktivne lige.
+// Karta, trase i polja iz igre prikazanog dana (Bundesliga = HAUPT ili druga igra toga dana – dopuna 37-02), ne iz aktivne lige.
 // Trase i osvojena polja računaju se u igri iz dnevne tablice (od, do, km) – isto kao za vlastitu vožnju.
 import { SpielerName } from "./SpielerKarte";
 import { FahrzeugBild } from "./FahrzeugBild";
@@ -10,7 +10,7 @@ import Karte, { type Strecke } from "./Karte";
 import { Tipp } from "./Tipp";
 import { HAUPT, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
 import { ChipLeiste } from "./DuellProfil";
-import { hinFragen, hinPfad } from "@/lib/fahrt";
+import { tagPfad } from "@/lib/fahrt";
 import { fahrzeugById } from "@/lib/netz";
 import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import { SponsorMarke } from "./Sponsor";
@@ -40,7 +40,7 @@ export function useLigaTag(tab: LigaTabelle | null, L: Liga = HAUPT): LigaTag | 
     for (const z of tab.zeilen) {
       if (!z.gefahren || z.radar || !z.von || !z.nach) continue;
       try {
-        const pfad = hinPfad(L.D.netz, tag, z.von, z.nach);
+        const pfad = tagPfad(L.D.netz, tag);
         if (pfad.length < 2) continue;
         const km = Math.min(z.km ?? 0, pfad[pfad.length - 1].km);
         const ids = eroberteIds(feldFolge(L.D.netz, pfad), km);
@@ -107,7 +107,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
   return (
     <>
       <div className="karte-rahmen liga-karte">
-        <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={lt.tag.stationen} />
+        <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} />
         <span className="karte-liga">{ligaName(lt.liga.info)}</span>
       </div>
       <div className="chips liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
@@ -127,7 +127,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
 export function LigaStatistikTab({ ligaId }: { ligaId: string }) {
   const [s, setS] = useState<LigaStatistik | null>(null);
   const [fehler, setFehler] = useState(false);
-  const [spiel, setSpiel] = useState<string | null>(null); // dopuna 37-02: null = Bundesliga, inače Regio liga
+  const [spiel, setSpiel] = useState<string | null>(null); // dopuna 37-02: null = Bundesliga, inače druga igra
   const [spiele, setSpiele] = useState<string[]>([]);
   useEffect(() => {
     let aktuell = true;
@@ -143,7 +143,7 @@ export function LigaStatistikTab({ ligaId }: { ligaId: string }) {
       aktuell = false;
     };
   }, [ligaId, spiel]);
-  // Bundesliga + Regio lige koje su članovi vozili u razdoblju
+  // igre koje su članovi vozili u razdoblju
   const auswahl =
     spiele.length > 1 ? (
       <ChipLeiste label={t("ligen.spiel_auswahl_statistik")} anzahl={spiele.length}>
@@ -245,7 +245,7 @@ function LigaStatistikKarte({ s }: { s: LigaStatistik }) {
       const key = `${nr}|${von}|${nach}`;
       if (!folgen.has(key)) {
         try {
-          const pfad = hinPfad(L.D.netz, tag, von, nach);
+          const pfad = tagPfad(L.D.netz, tag);
           folgen.set(key, pfad.length > 1 ? feldFolge(L.D.netz, pfad) : null);
         } catch {
           folgen.set(key, null);
@@ -337,8 +337,8 @@ export function LigaAntwortenListe({ ligaId, user, datum, heute, spiel, L }: { l
     const nr = heutigerTagFuer(L.D.spiel?.start) - tageZwischen(heute, datum);
     const tag = L.D.tage[nr - 1];
     if (tag) {
-      const pfad = hinPfad(L.D.netz, tag, a.von, a.nach);
-      fragen = hinFragen(tag, pfad, L.D.routenfragen);
+      const pfad = tagPfad(L.D.netz, tag);
+      fragen = tag.fragen;
       trasse = pfad[pfad.length - 1]?.km ?? 0;
     }
   } catch {

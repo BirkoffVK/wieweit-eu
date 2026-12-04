@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 19, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Siegen – Worms: 312 km über Homburg
+#   Siegen – Bocholt: 326 km über Detmold
+#   Worms – Bocholt: 327 km über Recklinghausen
+format: 2
+tag: 19
+netz: de-regio-west
+stationen:
+  - siegen
+  - worms
+  - bocholt
+trassen:
+  siegen>worms:
+    ueber: [homburg]
+    km: 312
+    ids: [siegen, koblenz, mayen, cochem, idar_oberstein, homburg, kaiserslautern, neustadt, ludwigshafen, worms]
+  worms>siegen:
+    ueber: [homburg]
+    km: 312
+    ids: [worms, ludwigshafen, neustadt, kaiserslautern, homburg, idar_oberstein, cochem, mayen, koblenz, siegen]
+  siegen>bocholt:
+    ueber: [detmold]
+    km: 326
+    ids: [siegen, winterberg, brilon, paderborn, detmold, bielefeld, guetersloh, muenster, recklinghausen, bocholt]
+  bocholt>siegen:
+    ueber: [detmold]
+    km: 326
+    ids: [bocholt, recklinghausen, muenster, guetersloh, bielefeld, detmold, paderborn, brilon, winterberg, siegen]
+  worms>bocholt:
+    ueber: [recklinghausen]
+    km: 327
+    ids: [worms, bad_kreuznach, bingen, koblenz, mayen, bonn, koeln, wuppertal, bochum, recklinghausen, bocholt]
+  bocholt>worms:
+    ueber: [recklinghausen]
+    km: 327
+    ids: [bocholt, recklinghausen, bochum, wuppertal, koeln, bonn, mayen, koblenz, bingen, bad_kreuznach, worms]
+hinfahrt:
+  - kat_west_e90_14_03_03
+  - kat_west_e90_16_05_08
+  - kat_west_e90_06_06_08
+  - kat_west_e90_02_04_03
+  - kat_west_e90_23_06_03
+  - kat_west_e90_18_01_08

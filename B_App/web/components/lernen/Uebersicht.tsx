@@ -6,7 +6,24 @@ import { Kachel } from "../ui/Kachel";
 import { BahnhofLink } from "../BahnhofLink";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN } from "@/lib/zahlen";
 import { t } from "@/lib/texte";
-import { LERN_SPRACHEN, PROBE_STATIONEN, SAVLADANO, aktuelleStation, savladano, serie, stationFertig, zugPosition, zoneFertig, zoneKey, kontrolleBestanden, KONTROLLE, type LernDaten, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
+import {
+  LERN_SPRACHEN,
+  PROBE_STATIONEN,
+  SAVLADANO,
+  aktuelleStation,
+  savladano,
+  serie,
+  stationFertig,
+  zugPosition,
+  zoneFertig,
+  zoneKey,
+  kontrolleBestanden,
+  KONTROLLE,
+  type LernDaten,
+  type LernStand,
+  type LernStation,
+  type Sprache,
+} from "@/lib/lernen";
 import { ORT_NAME, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
 import { WortListe } from "./WortListe";
 import { ZahlenStrecke } from "./ZahlenStrecke";
@@ -23,6 +40,9 @@ export function Uebersicht({
   abo,
   starten,
   kontrolleStarten,
+  menu = false,
+  oeffnen,
+  zurueck,
 }: {
   daten: LernDaten;
   stand: LernStand;
@@ -35,6 +55,10 @@ export function Uebersicht({
   abo: boolean | null;
   starten: () => void;
   kontrolleStarten: (zone: string) => void;
+  // 60-10 (odluka Kresimira 4. 12. 2026): izbornik linija bez karte; otvorena linija = karta (vlak do spremljene točke) + stanice
+  menu?: boolean;
+  oeffnen?: (l: string) => void;
+  zurueck?: () => void;
 }) {
   const [offeneStation, setOffeneStation] = useState<string | null>(null);
   // 56-05 (odluka Kresimira 3. 12. 2026): otvorena samo zona u kojoj se uči, ostale jedan redak koji se otvara dodirom
@@ -75,158 +99,197 @@ export function Uebersicht({
           </button>
         ))}
       </div>
-      {/* kartica aktualne linije: izbor (padajući izbornik), zona i napredak, odmah gumb za polazak */}
-      <div className="kasten lernen-linie-karte" style={{ ["--lernen-farbe" as string]: farbe }}>
-        <label className="lernen-wahl">
-          <span className="lernen-linie-marke" aria-hidden>
-            {istZahlen ? "123" : Number(linie)}
-          </span>
-          <select value={linie} onChange={(e) => linieSetzen(e.target.value)} aria-label={t("lernen.linie_aria")}>
-            <option value={ZAHLEN_LINIE}>
-              123 · {t("lernen.linie_zahlen")} ({ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length}/{ZAHLEN_STATIONEN.length})
-            </option>
-            {daten.linien.map((l) => {
-              const sl = daten.stationen.filter((s) => s.linie === l.id);
-              return (
-                <option key={l.id} value={l.id}>
-                  {Number(l.id)} · {LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id} ({sl.filter((s) => stationFertig(stand, s)).length}/{sl.length})
-                </option>
-              );
-            })}
-          </select>
-        </label>
-        <div className="lernen-linie-stand">
-          <span className="leise klein">
-            {istZahlen
-              ? t("lernen.stationen_stand", {
-                  n: zFertig,
-                  von: ZAHLEN_STATIONEN.length,
-                })
-              : t("lernen.zone_stand", {
-                  zone: akt?.zone ?? zonen[zonen.length - 1] ?? "A1",
-                  n: lFertig,
-                  von: stationen.length,
-                })}
-          </span>
-          <div className="lernen-fortschritt">
-            <span
-              style={{
-                width: `${(istZahlen ? zFertig / ZAHLEN_STATIONEN.length : lFertig / Math.max(1, stationen.length)) * 100}%`,
-              }}
-            />
-          </div>
-        </div>
-        {gesperrt ? (
-          <p className="meldung">{abo === null ? t("allgemein.laedt") : t("lernen.abo_noetig", { n: PROBE_STATIONEN })}</p>
-        ) : (
-          <button className="knopf haupt gross" onClick={starten}>
-            {!istZahlen && aktName ? t("lernen.fahrt_nach", { ort: aktName }) : t("lernen.fahrt_starten")}
-          </button>
-        )}
-      </div>
-      <div className="kacheln lernen-zahlen">
-        <Kachel
-          wert={`${fertig} / ${alle.length}`}
-          text={
-            <>
-              {t("lernen.savladano")} <Tipp text={t("lernen.savladano_tipp", { n: SAVLADANO })} label={t("lernen.savladano")} />
-            </>
-          }
-        />
-        <Kachel wert={serie(stand)} text={t("lernen.serie")} />
-        <Kachel wert={stand.fahrten ?? 0} text={t("lernen.fahrten")} />
-      </div>
-      {istZahlen && <ZahlenStrecke stand={stand} akt={zAkt} abo={abo} />}
-      {!istZahlen &&
-        zonen.map((zone) => {
-          const auf = zoneAuf(zone);
-          const kods = stationen.filter((s) => s.zone === zone).flatMap((s) => s.kods);
-          return (
-            <div key={zone}>
-              <h2 className="lernen-zone">
-                <button type="button" className="lernen-zone-knopf" aria-expanded={auf} onClick={() => zoneUmschalten(zone)}>
-                  <span className="lernen-zone-pfeil" aria-hidden>
-                    ▸
+      {menu ? (
+        <ul className="lernen-linien-menu">
+          <li>
+            <button className="kasten lernen-menu-linie" style={{ ["--lernen-farbe" as string]: ZAHLEN_FARBE }} onClick={() => oeffnen?.(ZAHLEN_LINIE)}>
+              <span className="lernen-linie-marke" aria-hidden>
+                123
+              </span>
+              <b>{t("lernen.linie_zahlen")}</b>
+              <span className="leise klein">
+                {zFertig}/{ZAHLEN_STATIONEN.length}
+              </span>
+            </button>
+          </li>
+          {daten.linien.map((l) => {
+            const sl = daten.stationen.filter((x) => x.linie === l.id);
+            return (
+              <li key={l.id}>
+                <button className="kasten lernen-menu-linie" style={{ ["--lernen-farbe" as string]: linienFarbe(l.id) }} onClick={() => oeffnen?.(l.id)}>
+                  <span className="lernen-linie-marke" aria-hidden>
+                    {Number(l.id)}
                   </span>
-                  {t("lernen.zone", { zone })}
-                  <span className="lernen-zone-stand">
-                    {t("lernen.station_stand", {
-                      n: kods.filter((k) => savladano(stand, k)).length,
-                      von: kods.length,
-                    })}
+                  <b>{LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id}</b>
+                  <span className="leise klein">
+                    {sl.filter((x) => stationFertig(stand, x)).length}/{sl.length}
                   </span>
                 </button>
-              </h2>
-              {auf && (
-                <ol className="lernen-strecke" style={{ ["--lernen-farbe" as string]: farbe }}>
-                  {stationen
-                    .filter((s) => s.zone === zone)
-                    .map((s) => {
-                      const n = s.kods.filter((k) => savladano(stand, k)).length;
-                      const zu = !offen(s);
-                      const status = s.id === zug?.id ? "aktuell" : stationFertig(stand, s) ? "fertig" : zu ? "zu" : "";
-                      const name = ortName(s);
-                      const auf = offeneStation === s.id;
-                      return (
-                        <li key={s.id} className={status}>
-                          <span className="lernen-punkt" aria-hidden>
-                            {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : zu ? "🔒" : ""}
-                          </span>
-                          <span className="lernen-halt">
-                            {name && s.ort.de ? <BahnhofLink id={s.ort.de} name={name} /> : t("lernen.station", { n: s.nr })}
-                            <button className="lernen-woerter-knopf leise klein" aria-expanded={auf} onClick={() => setOffeneStation(auf ? null : s.id)}>
-                              {t("lernen.station_stand", {
-                                n,
-                                von: s.kods.length,
-                              })}{" "}
-                              {auf ? "▴" : "▾"}
-                            </button>
-                            {auf && <WortListe daten={daten} stand={stand} kods={s.kods} mutter={mutter} ziel={ziel} />}
-                          </span>
-                        </li>
-                      );
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <>
+          {zurueck && (
+            <button type="button" className="link-knopf lernen-zurueck" onClick={zurueck}>
+              ← {t("lernen.alle_linien")}
+            </button>
+          )}
+          {/* kartica aktualne linije: izbor (padajući izbornik), zona i napredak, odmah gumb za polazak */}
+          <div className="kasten lernen-linie-karte" style={{ ["--lernen-farbe" as string]: farbe }}>
+            <label className="lernen-wahl">
+              <span className="lernen-linie-marke" aria-hidden>
+                {istZahlen ? "123" : Number(linie)}
+              </span>
+              <select value={linie} onChange={(e) => linieSetzen(e.target.value)} aria-label={t("lernen.linie_aria")}>
+                <option value={ZAHLEN_LINIE}>
+                  123 · {t("lernen.linie_zahlen")} ({ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length}/{ZAHLEN_STATIONEN.length})
+                </option>
+                {daten.linien.map((l) => {
+                  const sl = daten.stationen.filter((s) => s.linie === l.id);
+                  return (
+                    <option key={l.id} value={l.id}>
+                      {Number(l.id)} · {LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id} ({sl.filter((s) => stationFertig(stand, s)).length}/{sl.length})
+                    </option>
+                  );
+                })}
+              </select>
+            </label>
+            <div className="lernen-linie-stand">
+              <span className="leise klein">
+                {istZahlen
+                  ? t("lernen.stationen_stand", {
+                      n: zFertig,
+                      von: ZAHLEN_STATIONEN.length,
+                    })
+                  : t("lernen.zone_stand", {
+                      zone: akt?.zone ?? zonen[zonen.length - 1] ?? "A1",
+                      n: lFertig,
+                      von: stationen.length,
                     })}
-                  {/* Kontrolni kolodvor na kraju zone (10.14): otključan kad su sve stanice zone osvojene */}
-                  {(() => {
-                    const fertigZone = zoneFertig(daten, stand, linie, zone);
-                    const best = stand.k?.[zoneKey(linie, zone)];
-                    const ok = kontrolleBestanden(stand, linie, zone);
-                    return (
-                      <li className={ok ? "fertig lernen-kontrolle" : fertigZone ? "aktuell lernen-kontrolle" : "zu lernen-kontrolle"}>
-                        <span className="lernen-punkt" aria-hidden>
-                          {ok ? "✓" : "🎫"}
-                        </span>
-                        <span className="lernen-halt">
-                          <b>{t("lernen.kontrolle", { zone })}</b>
-                          <span className="leise klein">
-                            {ok
-                              ? t("lernen.kontrolle_ok", { p: best ?? 0 })
-                              : fertigZone
-                                ? best != null
-                                  ? t("lernen.kontrolle_nochmal", {
-                                      p: best,
-                                      q: KONTROLLE.quote * 100,
-                                    })
-                                  : t("lernen.kontrolle_bereit", {
-                                      n: KONTROLLE.laenge,
-                                      q: KONTROLLE.quote * 100,
-                                    })
-                                : t("lernen.kontrolle_zu")}
-                          </span>
-                          {fertigZone && (
-                            <button className="knopf klein" onClick={() => kontrolleStarten(zone)}>
-                              {ok ? t("lernen.kontrolle_wiederholen") : t("lernen.kontrolle_starten")}
-                            </button>
-                          )}
-                        </span>
-                      </li>
-                    );
-                  })()}
-                </ol>
-              )}
+              </span>
+              <div className="lernen-fortschritt">
+                <span
+                  style={{
+                    width: `${(istZahlen ? zFertig / ZAHLEN_STATIONEN.length : lFertig / Math.max(1, stationen.length)) * 100}%`,
+                  }}
+                />
+              </div>
             </div>
-          );
-        })}
+            {gesperrt ? (
+              <p className="meldung">{abo === null ? t("allgemein.laedt") : t("lernen.abo_noetig", { n: PROBE_STATIONEN })}</p>
+            ) : (
+              <button className="knopf haupt gross" onClick={starten}>
+                {!istZahlen && aktName ? t("lernen.fahrt_nach", { ort: aktName }) : t("lernen.fahrt_starten")}
+              </button>
+            )}
+          </div>
+          <div className="kacheln lernen-zahlen">
+            <Kachel
+              wert={`${fertig} / ${alle.length}`}
+              text={
+                <>
+                  {t("lernen.savladano")} <Tipp text={t("lernen.savladano_tipp", { n: SAVLADANO })} label={t("lernen.savladano")} />
+                </>
+              }
+            />
+            <Kachel wert={serie(stand)} text={t("lernen.serie")} />
+            <Kachel wert={stand.fahrten ?? 0} text={t("lernen.fahrten")} />
+          </div>
+          {istZahlen && <ZahlenStrecke stand={stand} akt={zAkt} abo={abo} />}
+          {!istZahlen &&
+            zonen.map((zone) => {
+              const auf = zoneAuf(zone);
+              const kods = stationen.filter((s) => s.zone === zone).flatMap((s) => s.kods);
+              return (
+                <div key={zone}>
+                  <h2 className="lernen-zone">
+                    <button type="button" className="lernen-zone-knopf" aria-expanded={auf} onClick={() => zoneUmschalten(zone)}>
+                      <span className="lernen-zone-pfeil" aria-hidden>
+                        ▸
+                      </span>
+                      {t("lernen.zone", { zone })}
+                      <span className="lernen-zone-stand">
+                        {t("lernen.station_stand", {
+                          n: kods.filter((k) => savladano(stand, k)).length,
+                          von: kods.length,
+                        })}
+                      </span>
+                    </button>
+                  </h2>
+                  {auf && (
+                    <ol className="lernen-strecke" style={{ ["--lernen-farbe" as string]: farbe }}>
+                      {stationen
+                        .filter((s) => s.zone === zone)
+                        .map((s) => {
+                          const n = s.kods.filter((k) => savladano(stand, k)).length;
+                          const zu = !offen(s);
+                          const status = s.id === zug?.id ? "aktuell" : stationFertig(stand, s) ? "fertig" : zu ? "zu" : "";
+                          const name = ortName(s);
+                          const auf = offeneStation === s.id;
+                          return (
+                            <li key={s.id} className={status}>
+                              <span className="lernen-punkt" aria-hidden>
+                                {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : zu ? "🔒" : ""}
+                              </span>
+                              <span className="lernen-halt">
+                                {name && s.ort.de ? <BahnhofLink id={s.ort.de} name={name} /> : t("lernen.station", { n: s.nr })}
+                                <button className="lernen-woerter-knopf leise klein" aria-expanded={auf} onClick={() => setOffeneStation(auf ? null : s.id)}>
+                                  {t("lernen.station_stand", {
+                                    n,
+                                    von: s.kods.length,
+                                  })}{" "}
+                                  {auf ? "▴" : "▾"}
+                                </button>
+                                {auf && <WortListe daten={daten} stand={stand} kods={s.kods} mutter={mutter} ziel={ziel} />}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      {/* Kontrolni kolodvor na kraju zone (10.14): otključan kad su sve stanice zone osvojene */}
+                      {(() => {
+                        const fertigZone = zoneFertig(daten, stand, linie, zone);
+                        const best = stand.k?.[zoneKey(linie, zone)];
+                        const ok = kontrolleBestanden(stand, linie, zone);
+                        return (
+                          <li className={ok ? "fertig lernen-kontrolle" : fertigZone ? "aktuell lernen-kontrolle" : "zu lernen-kontrolle"}>
+                            <span className="lernen-punkt" aria-hidden>
+                              {ok ? "✓" : "🎫"}
+                            </span>
+                            <span className="lernen-halt">
+                              <b>{t("lernen.kontrolle", { zone })}</b>
+                              <span className="leise klein">
+                                {ok
+                                  ? t("lernen.kontrolle_ok", { p: best ?? 0 })
+                                  : fertigZone
+                                    ? best != null
+                                      ? t("lernen.kontrolle_nochmal", {
+                                          p: best,
+                                          q: KONTROLLE.quote * 100,
+                                        })
+                                      : t("lernen.kontrolle_bereit", {
+                                          n: KONTROLLE.laenge,
+                                          q: KONTROLLE.quote * 100,
+                                        })
+                                    : t("lernen.kontrolle_zu")}
+                              </span>
+                              {fertigZone && (
+                                <button className="knopf klein" onClick={() => kontrolleStarten(zone)}>
+                                  {ok ? t("lernen.kontrolle_wiederholen") : t("lernen.kontrolle_starten")}
+                                </button>
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })()}
+                    </ol>
+                  )}
+                </div>
+              );
+            })}
+        </>
+      )}
     </>
   );
 }

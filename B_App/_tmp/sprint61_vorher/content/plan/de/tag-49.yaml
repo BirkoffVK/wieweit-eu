@@ -1,0 +1,49 @@
+# Tag 49 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Berlin – München: 732 km über Braunschweig
+#   Berlin – Düsseldorf: 739 km über Osnabrück, Siegen
+#   München – Düsseldorf: 772 km über Passau
+format: 2
+tag: 49
+netz: de
+stationen:
+  - berlin
+  - muenchen
+  - duesseldorf
+trassen:
+  berlin>muenchen:
+    ueber: [braunschweig]
+    km: 732
+    ids: [berlin, potsdam, wittenberg, magdeburg, braunschweig, goslar, wernigerode, erfurt, bamberg, nuernberg, ingolstadt, muenchen]
+  muenchen>berlin:
+    ueber: [braunschweig]
+    km: 732
+    ids: [muenchen, ingolstadt, nuernberg, bamberg, erfurt, wernigerode, goslar, braunschweig, magdeburg, wittenberg, potsdam, berlin]
+  berlin>duesseldorf:
+    ueber: [osnabrueck, siegen]
+    km: 739
+    ids: [berlin, potsdam, wittenberg, magdeburg, braunschweig, hannover, bielefeld, osnabrueck, muenster, dortmund, siegen, bonn, koeln, duesseldorf]
+  duesseldorf>berlin:
+    ueber: [siegen, osnabrueck]
+    km: 739
+    ids: [duesseldorf, koeln, bonn, siegen, dortmund, muenster, osnabrueck, bielefeld, hannover, braunschweig, magdeburg, wittenberg, potsdam, berlin]
+  muenchen>duesseldorf:
+    ueber: [passau]
+    km: 772
+    ids: [muenchen, bad_fuessing, passau, regensburg, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, bonn, koeln, duesseldorf]
+  duesseldorf>muenchen:
+    ueber: [passau]
+    km: 772
+    ids: [duesseldorf, koeln, bonn, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, regensburg, passau, bad_fuessing, muenchen]
+hinfahrt:
+  - kat_e01_14_05_08
+  - kat_e01_03_05_01
+  - fussball_strafen
+  - kat_e01_01_01_02
+  - kat_e01_06_01_04
+  - kat_e01_10_03_08
+  - huelsenfruechte
+  - kat_e01_20_06_05
+routenfrage:
+  ersetzt_platz: 7

@@ -1,0 +1,49 @@
+# Tag 19 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Bielefeld – Görlitz: 721 km über Dortmund, Göttingen
+#   Bielefeld – Konstanz: 704 km über Essen, Freiburg im Breisgau
+#   Görlitz – Konstanz: 916 km über Braunschweig
+format: 2
+tag: 19
+netz: de
+stationen:
+  - bielefeld
+  - goerlitz
+  - konstanz
+trassen:
+  bielefeld>goerlitz:
+    ueber: [dortmund, goettingen]
+    km: 721
+    ids: [bielefeld, muenster, dortmund, paderborn, kassel, goettingen, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>bielefeld:
+    ueber: [goettingen, dortmund]
+    km: 721
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, goettingen, kassel, paderborn, dortmund, muenster, bielefeld]
+  bielefeld>konstanz:
+    ueber: [essen, freiburg]
+    km: 704
+    ids: [bielefeld, muenster, dortmund, essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg, konstanz]
+  konstanz>bielefeld:
+    ueber: [freiburg, essen]
+    km: 704
+    ids: [konstanz, freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen, dortmund, muenster, bielefeld]
+  goerlitz>konstanz:
+    ueber: [braunschweig]
+    km: 916
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+  konstanz>goerlitz:
+    ueber: [braunschweig]
+    km: 916
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
+hinfahrt:
+  - kat_e01_04_01_04
+  - kat_e01_07_03_06
+  - kat_e01_11_04_09
+  - kat_e01_23_01_09
+  - kat_e01_15_06_08
+  - regenbogenfarben
+  - kat_e01_02_05_09
+  - kat_e01_24_04_09
+routenfrage:
+  ersetzt_platz: 3

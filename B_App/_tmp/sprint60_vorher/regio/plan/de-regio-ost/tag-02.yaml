@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 2, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Plauen – Görlitz: 338 km über Naumburg (Saale)
+#   Plauen – Neubrandenburg: 366 km über Dessau-Roßlau
+#   Görlitz – Neubrandenburg: 380 km über Schwedt/Oder
+format: 2
+tag: 2
+netz: de-regio-ost
+stationen:
+  - plauen
+  - goerlitz
+  - neubrandenburg
+trassen:
+  plauen>goerlitz:
+    ueber: [naumburg]
+    km: 338
+    ids: [plauen, gera, naumburg, leipzig, riesa, meissen, dresden, bad_schandau, bautzen, goerlitz]
+  goerlitz>plauen:
+    ueber: [naumburg]
+    km: 338
+    ids: [goerlitz, bautzen, bad_schandau, dresden, meissen, riesa, leipzig, naumburg, gera, plauen]
+  plauen>neubrandenburg:
+    ueber: [dessau_rosslau]
+    km: 366
+    ids: [plauen, gera, naumburg, halle, dessau_rosslau, brandenburg, neuruppin, neustrelitz, neubrandenburg]
+  neubrandenburg>plauen:
+    ueber: [dessau_rosslau]
+    km: 366
+    ids: [neubrandenburg, neustrelitz, neuruppin, brandenburg, dessau_rosslau, halle, naumburg, gera, plauen]
+  goerlitz>neubrandenburg:
+    ueber: [schwedt_oder]
+    km: 380
+    ids: [goerlitz, bautzen, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, schwedt_oder, prenzlau, neubrandenburg]
+  neubrandenburg>goerlitz:
+    ueber: [schwedt_oder]
+    km: 380
+    ids: [neubrandenburg, prenzlau, schwedt_oder, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, bautzen, goerlitz]
+hinfahrt:
+  - kat_ost_e90_24_04_02
+  - kat_ost_e90_03_06_07
+  - kat_ost_e90_14_05_02
+  - kat_ost_e90_01_03_02
+  - kat_ost_e90_11_02_07
+  - kat_ost_e90_04_05_02

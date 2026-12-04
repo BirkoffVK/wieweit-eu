@@ -70,6 +70,10 @@ provjerava i status `pruefen`): 0 grešaka. Generator: `B_App/tools/ed02.py`.
 - Kresimir: `npm run pageviews` (dohvaća samo nove odgovore – ostalo je u cacheu), zatim Claude primijeni pravila 59-01 na ed_02 → status `bereit`.
 
 ### 59-03 — Shema (migracija `…_sprint59_03_katalog.sql`)
+
+**✅ Napisano 4. 12. 2026:** `B_App/supabase/migrations/20261204100000_sprint59_03_katalog.sql` – 7 tablica (`katalog_editionen`, `katalog_gruppen`, `katalog_fragen`
+s izračunatim `kat_id`, `katalog_fragen_text`, `katalog_antworten`, `katalog_antworten_text`, `katalog_objave`); RLS: igrači bez prava, admin čita (`is_admin()`),
+piše samo service_role. Provjereno u PGliteu (dvaput zaredom, 7 tablica, RLS uključen). **✅ Kresimir izveo 4. 12. 2026 – 7 tablica, RLS true.**
 Isti obrazac kao Lernen (Sprint 52): ključ = šifra, svaki redak `version`, `aktiv` (false = povučeno), `qa`, `geaendert`; čitanje samo
 server (`service_role`) i admin – **igrači ne čitaju popise odgovora** (kao danas: preglednik nikad ne dobiva popis prije zatvaranja dana).
 
@@ -86,6 +90,10 @@ server (`service_role`) i admin – **igrači ne čitaju popise odgovora** (kao 
 Id u igri ostaje **`kat_e01_GG_PP_QQ`** (statistika, moderacija `answer_rules`, `frage_zaehler`, admin već koriste taj ključ) – baza ga daje kao izračunati stupac.
 
 ### 59-04 — Prijenos njemačkog (jednokratno po izdanju)
+
+**✅ Napisano 4. 12. 2026:** `B_App/web/scripts/supabase-katalog.mjs` (`npm run supabase:katalog`, `--trocken`, `--edition 02`). `--trocken`: 2 izdanja, 336 grupa/podgrupa,
+1.665 pitanja, 126.176 odgovora, 346 objava. **✅ Kresimir izveo 4. 12. 2026 – sve tablice upisane bez greške (2 / 336 / 1.665 / 1.665 / 126.176 / 126.176 / 346).**
+**Sprint 59 (korak A) gotov.** e02 se u bazi dopunjuje kad prođe `npm run pageviews -- --edition 02` (+ `supabase:katalog -- --edition 02`).
 - `web/scripts/supabase-katalog.mjs` (`npm run supabase:katalog`, `--trocken`, `--edition e01|e02`): datoteke → tablice (upsert po šifri),
   `veroeffentlicht` → `katalog_objave`. Ponovno pokretanje je bezopasno.
 - SQL provjera: broj pitanja / odgovora / objava po izdanju = brojevi iz `--trocken`.
@@ -123,7 +131,24 @@ Id u igri ostaje **`kat_e01_GG_PP_QQ`** (statistika, moderacija `answer_rules`, 
   **svi mogući i nemogući pregledi** (rubni slučajevi) → zaseban sprint nakon 59-06.
 - Otvoreno pitanje 4 (ostala pitanja – zasebni sprintovi): **prihvaćeno**. Pitanje 1 (šifre ed_02): za 59-02 uzet prijedlog (nastavak e01 brojanja) – lako se mijenja do 59-04.
 
+## 3b. Dogovor Kresimira 4. 12. 2026 (razgovor u vlaku) – novi oblik igre i redoslijed
+
+**Igra:** jedna vožnja dnevno, **uvijek jedan smjer**, ista za sve; igrač na početku vidi samo **„Vozi od: X“**, **do kud je vožnja išla saznaje tek na kraju**
+(razlog za gledanje karte); **nema Rückfahrta** (već ukinut); **vozila ostaju na glavnom ekranu** (pozicije za kasniju prodaju); **regio lige i regio karte se ukidaju**
+(ostaju glavna igra, dvije duel igre i Lernen); **lokalno pitanje se ukida** – svih 8 pitanja dana iz Kataloga, jednaka po vrsti, generator bira iz 8 područja
+(geografie, natur, essen, sport, kultur, wissenschaft, alltag, offen – po 3 grupe).
+**Generator:** paketi pitanja **odvojeni od trasa** – pitanja se slože jednom (8 po danu; ~1.600 pitanja ≈ 200 dana bez ponavljanja, poslije se miješaju) i spreme u bazu;
+trase se generiraju posebno za svaki dan; igra spaja paket i trasu dana. Novi raspored **od 1. 11. 2026** (Tag 1 = 1. 11.).
+**Baza:** stari dani i vožnje se brišu; generiraju se novi testni podaci (~300 igrača s ligama, duelima i ostalim; Kresimirov račun umiješan u sve – pregled statistika).
+**Redoslijed:** **A** = Sprint 59 (Katalog u bazu: 59-03, 59-04) → **B** = Sprint 60 (igra: jedna trasa, „vozi od“, 8 pitanja, bez regio, bez lokalnog pitanja,
+brisanje starih podataka) → **C** = Sprint 61 (paketi pitanja i trase od 1. 11. + testni podaci). Lernen na glavnoj karti – razgovor nakon toga.
+Posljedica za ovaj sprint: 59-05 … 59-08 (rijetkost, odabir, sastavljanje dana u bazi) prelaze u Sprint 61 po novom pravilu; ovdje ostaju **59-03 i 59-04**.
+
 ## 4. Otvorena pitanja (odluka Kresimira prije 59-03)
+
+> **Stanje 4. 12.:** 1 – uzet prijedlog · 2 – **svih ~1.665 (e01 + e02) sa statusom, u pakete idu samo `bereit`** (prijedlog, Kresimir nije imao primjedbu) ·
+> 3 – zastarjelo: trase dana generiraju se posebno po danu (Sprint 61), Tagesdreieck otpada · 4 – prihvaćeno (zasebni sprintovi; regio i lokalna pitanja otpadaju) ·
+> 5 – prijedlog vrijedi dok Kresimir ne kaže drukčije (izmjene nakon prijenosa u bazi).
 
 1. **Šifre ed_02:** nova pitanja dobivaju sljedeću slobodnu šifru u podgrupi **e01** brojanja (šifra jedinstvena preko izdanja, npr. `01.03.11`) – prijedlog;
    ili vlastito brojanje u e02 (tada je ključ uvijek izdanje + šifra).

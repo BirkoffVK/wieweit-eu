@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 23, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Köln – Pirmasens: 303 km über Ludwigshafen am Rhein
+#   Köln – Bielefeld: 312 km über Koblenz
+#   Pirmasens – Bielefeld: 379 km über Mayen, Siegen
+format: 2
+tag: 23
+netz: de-regio-west
+stationen:
+  - koeln
+  - pirmasens
+  - bielefeld
+trassen:
+  koeln>pirmasens:
+    ueber: [ludwigshafen]
+    km: 303
+    ids: [koeln, bonn, mayen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen, neustadt, kaiserslautern, pirmasens]
+  pirmasens>koeln:
+    ueber: [ludwigshafen]
+    km: 303
+    ids: [pirmasens, kaiserslautern, neustadt, ludwigshafen, worms, bad_kreuznach, bingen, koblenz, mayen, bonn, koeln]
+  koeln>bielefeld:
+    ueber: [koblenz]
+    km: 312
+    ids: [koeln, bonn, mayen, koblenz, siegen, winterberg, brilon, lippstadt, guetersloh, bielefeld]
+  bielefeld>koeln:
+    ueber: [koblenz]
+    km: 312
+    ids: [bielefeld, guetersloh, lippstadt, brilon, winterberg, siegen, koblenz, mayen, bonn, koeln]
+  pirmasens>bielefeld:
+    ueber: [mayen, siegen]
+    km: 379
+    ids: [pirmasens, homburg, idar_oberstein, cochem, mayen, koblenz, siegen, winterberg, brilon, lippstadt, guetersloh, bielefeld]
+  bielefeld>pirmasens:
+    ueber: [siegen, mayen]
+    km: 379
+    ids: [bielefeld, guetersloh, lippstadt, brilon, winterberg, siegen, koblenz, mayen, cochem, idar_oberstein, homburg, pirmasens]
+hinfahrt:
+  - kat_west_e90_22_01_08
+  - kat_west_e90_09_02_03
+  - kat_west_e90_20_02_03
+  - kat_west_e90_13_03_08
+  - kat_west_e90_19_02_03
+  - kat_west_e90_06_02_08

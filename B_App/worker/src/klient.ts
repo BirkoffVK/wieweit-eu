@@ -18,7 +18,7 @@ export const KLIENT_JS = `(function () {
   var datum = el.getAttribute("data-datum");
   var kompakt = el.hasAttribute("data-kompakt");
   var link = el.getAttribute("data-link") || "";
-  // Sprint 17: liga dana (Regio dnevne stranice) – fahrt vraća vožnju te lige
+  // Sprint 17: igra dana – fahrt vraća vožnju te igre
   var spiel = el.getAttribute("data-spiel") || "de";
   function T(k, v) {
     var s = (cfg.tx && cfg.tx["klient." + k]) || k;
@@ -118,11 +118,11 @@ export const KLIENT_JS = `(function () {
     })
     .catch(function () {});
 
-  function teilText(t, rueck) {
+  function teilText(t) {
     if (!t || !t.ende) return "";
     var e = t.ende;
-    if (e.radar) return T(rueck ? "rueck_geblitzt" : "hin_geblitzt");
-    return T(rueck ? "rueck_bis" : "hin_bis", { proz: proz(e.proz), ort: esc(name(e.station)) }) + (e.meister ? " 🏅" : "");
+    if (e.radar) return T("hin_geblitzt");
+    return T("hin_bis", { proz: proz(e.proz), ort: esc(name(e.station)) }) + (e.meister ? " 🏅" : "");
   }
 
   function status(erg) {
@@ -134,9 +134,9 @@ export const KLIENT_JS = `(function () {
     return '<div class="df-status ' + esc(p.status) + '">' + T("eingereicht", { text: esc(p.text) }) + " – " + txt + "</div>";
   }
 
-  function liste(titel, t) {
+  function liste(t) {
     if (!t || !t.fragen) return "";
-    var h = '<h3 class="df-teil">' + titel + "</h3><ol class=\\"df-liste\\">";
+    var h = "<ol class=\\"df-liste\\">";
     for (var k = 0; k < t.fragen.length; k++) {
       var f = t.fragen[k], erg = (t.erg || [])[k] || {};
       var a = erg.antwort != null && f.antworten ? f.antworten[erg.antwort] : null;
@@ -157,8 +157,8 @@ export const KLIENT_JS = `(function () {
   }
 
   function zeichnen(f) {
-    var km2 = (f.hin.ende.km2 || 0) + (f.rueck ? f.rueck.ende.km2 || 0 : 0);
-    var mgl = (f.hin.ende.moeglich || 0) + (f.rueck ? f.rueck.ende.moeglich || 0 : 0);
+    var km2 = f.hin.ende.km2 || 0;
+    var mgl = f.hin.ende.moeglich || 0;
     var tag = mgl ? (100 * km2) / mgl : 0;
     var strecke = esc(name(f.von)) + " → " + esc(name(f.nach));
     if (kompakt) {
@@ -167,8 +167,8 @@ export const KLIENT_JS = `(function () {
     }
     var h = "<h2>" + T("deine_fahrt") + "</h2>";
     h += "<p><b>" + strecke + "</b> · " + T("erobert", { proz: "<b>" + proz(tag) + "</b>" }) + "</p>";
-    h += '<p class="leise klein">' + teilText(f.hin, false) + (f.rueck ? " · " + teilText(f.rueck, true) : T("ohne_rueckfahrt")) + "</p>";
-    h += liste(T("hinfahrt"), f.hin) + liste(T("rueckfahrt"), f.rueck);
+    h += '<p class="leise klein">' + teilText(f.hin) + "</p>";
+    h += liste(f.hin);
     zeige(h);
     nachZeichnen();
   }

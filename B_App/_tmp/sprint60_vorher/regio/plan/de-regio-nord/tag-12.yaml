@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 12, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Verden (Aller) – Göttingen: 339 km über Cloppenburg
+#   Verden (Aller) – Nordhorn: 307 km über Wilhelmshaven, Emden
+#   Göttingen – Nordhorn: 362 km über Papenburg
+format: 2
+tag: 12
+netz: de-regio-nord
+stationen:
+  - verden
+  - goettingen
+  - nordhorn
+trassen:
+  verden>goettingen:
+    ueber: [cloppenburg]
+    km: 339
+    ids: [verden, bremen, oldenburg, cloppenburg, diepholz, nienburg_weser, hameln, holzminden, goettingen]
+  goettingen>verden:
+    ueber: [cloppenburg]
+    km: 339
+    ids: [goettingen, holzminden, hameln, nienburg_weser, diepholz, cloppenburg, oldenburg, bremen, verden]
+  verden>nordhorn:
+    ueber: [wilhelmshaven, emden]
+    km: 307
+    ids: [verden, bremen, oldenburg, wilhelmshaven, jever, emden, leer, papenburg, lingen, nordhorn]
+  nordhorn>verden:
+    ueber: [emden, wilhelmshaven]
+    km: 307
+    ids: [nordhorn, lingen, papenburg, leer, emden, jever, wilhelmshaven, oldenburg, bremen, verden]
+  goettingen>nordhorn:
+    ueber: [papenburg]
+    km: 362
+    ids: [goettingen, holzminden, hameln, nienburg_weser, diepholz, cloppenburg, papenburg, lingen, nordhorn]
+  nordhorn>goettingen:
+    ueber: [papenburg]
+    km: 362
+    ids: [nordhorn, lingen, papenburg, cloppenburg, diepholz, nienburg_weser, hameln, holzminden, goettingen]
+hinfahrt:
+  - kat_nord_e90_14_03_06
+  - kat_nord_e90_12_03_01
+  - kat_nord_e90_24_06_06
+  - kat_nord_e90_01_05_07
+  - kat_nord_e90_18_01_06
+  - kat_nord_e90_20_06_01

@@ -1,0 +1,49 @@
+# Tag 48 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Sylt – Halle (Saale): 716 km über Neubrandenburg, Berlin
+#   Sylt – Konstanz: 993 km über Göppingen
+#   Halle (Saale) – Konstanz: 719 km über Braunschweig
+format: 2
+tag: 48
+netz: de
+stationen:
+  - sylt
+  - halle
+  - konstanz
+trassen:
+  sylt>halle:
+    ueber: [neubrandenburg, berlin]
+    km: 716
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, rostock, neubrandenburg, neuruppin, berlin, potsdam, wittenberg, halle]
+  halle>sylt:
+    ueber: [berlin, neubrandenburg]
+    km: 716
+    ids: [halle, wittenberg, potsdam, berlin, neuruppin, neubrandenburg, rostock, schwerin, luebeck, kiel, flensburg, sylt]
+  sylt>konstanz:
+    ueber: [goeppingen]
+    km: 993
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, wernigerode, erfurt, bamberg, nuernberg, goeppingen, ulm, konstanz]
+  konstanz>sylt:
+    ueber: [goeppingen]
+    km: 993
+    ids: [konstanz, ulm, goeppingen, nuernberg, bamberg, erfurt, wernigerode, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  halle>konstanz:
+    ueber: [braunschweig]
+    km: 719
+    ids: [halle, magdeburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+  konstanz>halle:
+    ueber: [braunschweig]
+    km: 719
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, magdeburg, halle]
+hinfahrt:
+  - kat_e01_19_04_08
+  - kat_e01_08_04_04
+  - kat_e01_20_02_01
+  - tech_pioniere
+  - kat_e01_12_02_08
+  - kat_e01_23_01_05
+  - bundeslaender_de
+  - kat_e01_14_05_03
+routenfrage:
+  ersetzt_platz: 2

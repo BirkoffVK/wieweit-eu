@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 28, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Emden – Holzminden: 300 km über Diepholz, Hannover
+#   Emden – Stade: 315 km über Lüneburg
+#   Holzminden – Stade: 319 km über Hannover, Wolfsburg
+format: 2
+tag: 28
+netz: de-regio-nord
+stationen:
+  - emden
+  - holzminden
+  - stade
+trassen:
+  emden>holzminden:
+    ueber: [diepholz, hannover]
+    km: 300
+    ids: [emden, leer, papenburg, cloppenburg, diepholz, nienburg_weser, hannover, hameln, holzminden]
+  holzminden>emden:
+    ueber: [hannover, diepholz]
+    km: 300
+    ids: [holzminden, hameln, hannover, nienburg_weser, diepholz, cloppenburg, papenburg, leer, emden]
+  emden>stade:
+    ueber: [lueneburg]
+    km: 315
+    ids: [emden, leer, oldenburg, bremen, verden, soltau, lueneburg, hamburg, stade]
+  stade>emden:
+    ueber: [lueneburg]
+    km: 315
+    ids: [stade, hamburg, lueneburg, soltau, verden, bremen, oldenburg, leer, emden]
+  holzminden>stade:
+    ueber: [hannover, wolfsburg]
+    km: 319
+    ids: [holzminden, hameln, hannover, peine, braunschweig, wolfsburg, gifhorn, celle, soltau, stade]
+  stade>holzminden:
+    ueber: [wolfsburg, hannover]
+    km: 319
+    ids: [stade, soltau, celle, gifhorn, wolfsburg, braunschweig, peine, hannover, hameln, holzminden]
+hinfahrt:
+  - kat_nord_e90_23_06_06
+  - kat_nord_e90_15_03_06
+  - kat_nord_e90_14_02_06
+  - kat_nord_e90_06_04_06
+  - kat_nord_e90_05_04_01
+  - kat_nord_e90_19_03_01

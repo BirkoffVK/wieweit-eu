@@ -2,17 +2,12 @@
 // Pravila (odluke 16./17. 11. 2026):
 // - polje se računa čim vlak uđe u njega; polazno polje se računa odmah pri polasku (odluka 17. 11.)
 // - Endstation = polje u kojem je vlak stao
-// - ocjena = % od mogućeg na izabranoj trasi (Hin: sva polja puta Von → Nach; Rück: nova polja povratnog puta)
-// - Rückfahrt traži drugi put kroz mrežu: veze i polja iz Hinfahrta jako penalizirani
+// - ocjena = % od mogućeg na trasi dana (sva polja puta Von → cilj)
 import type { Feld, Netz, PfadPunkt } from "./typen";
-import { pfadFinden, position } from "./netz";
+import { position } from "./netz";
 
 export type Eintritt = { id: string; km: number };
 export type Wertung = { km2: number; moeglich: number; proz: number; ids: string[] };
-
-// kazne za Rückfahrt (množitelji duljine veze)
-const STRAFE_KANTE = 6; // veza kojom se vozilo na Hinfahrtu
-const STRAFE_FELD = 3; // ulazak u polje osvojeno na Hinfahrtu
 
 export function feldMap(felder: Feld[]): Record<string, Feld> {
   return Object.fromEntries(felder.map((f) => [f.id, f]));
@@ -89,23 +84,6 @@ export function wertung(folge: Eintritt[], km: number, FM: Record<string, Pick<F
 export function endFeld(netz: Netz, pfad: PfadPunkt[], km: number): string {
   const p = position(pfad, Math.min(km, pfad[pfad.length - 1].km));
   return feldBei(netz, p.x, p.y);
-}
-
-// Rückfahrt: od Endstation natrag do polazne, drugim putem koliko god je moguće
-export function rueckPfadFinden(netz: Netz, start: string, ziel: string, hinPfad: PfadPunkt[], hinStopKm: number, hinErobert: Set<string>): PfadPunkt[] {
-  const gefahren = new Set<string>();
-  for (let i = 1; i < hinPfad.length; i++) {
-    if (hinPfad[i - 1].km >= hinStopKm) break;
-    const a = hinPfad[i - 1].id, b = hinPfad[i].id;
-    gefahren.add(a + "|" + b);
-    gefahren.add(b + "|" + a);
-  }
-  return pfadFinden(netz, start, ziel, (a, b, km) => {
-    let w = km;
-    if (gefahren.has(a + "|" + b)) w += km * STRAFE_KANTE;
-    if (b !== ziel && hinErobert.has(b)) w += km * STRAFE_FELD;
-    return w;
-  });
 }
 
 // "x % Deutschlands": unija osvojenih polja kroz dane

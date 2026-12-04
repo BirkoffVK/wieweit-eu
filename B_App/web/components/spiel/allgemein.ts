@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { TESTMODUS, TESTMODUS_EVENT, testmodusSetzen } from "@/lib/testmodus";
 // Sprint 12 – zajednički dijelovi igre dana (iz starog Spiel.tsx). Sve što ovisi o ligi čita se pri pozivu
 // (lib/liga.ts – žive vrijednosti), nikad u konstanti modula.
-import type { Ergebnis, Frage, PfadPunkt, Regeln, Tag } from "@/lib/typen";
+import type { Ergebnis, Regeln, Tag } from "@/lib/typen";
 import type { Segment } from "../Karte";
 import type { Eintritt } from "@/lib/felder";
 import type { Ende } from "@/lib/fahrt";
-import { hinFragen as hinFragenAus } from "@/lib/fahrt";
 import { fahrzeugById } from "@/lib/netz";
 import type { HinPaket } from "@/lib/server";
 import { D, SPEICHER_PREFIX } from "@/lib/spieldaten";
@@ -57,7 +56,7 @@ export const speicherKeyFuer = (spiel: string, tag: number) => `wieweit:${spiel}
 
 // Dani su apsolutni i ne ponavljaju se (odluka 17. 11.): Tag 1 = start lige (content/spiele.yaml), od lokalne ponoći
 export function heutigerTagFuer(start: string | undefined): number {
-  const [j, m, d] = (start ?? "2026-11-16").split("-").map(Number);
+  const [j, m, d] = (start ?? "2026-11-01").split("-").map(Number);
   const heute = new Date();
   heute.setHours(0, 0, 0, 0);
   return Math.round((heute.getTime() - new Date(j, m - 1, d).getTime()) / 86400000) + 1;
@@ -74,7 +73,7 @@ export function tagWunschNehmen(): number | null {
 }
 // Tag N za datum JJJJ-MM-DD u ligi s početkom start
 export function tagFuerDatum(start: string | undefined, d: string): number {
-  const [j, m, t] = (start ?? "2026-11-16").split("-").map(Number);
+  const [j, m, t] = (start ?? "2026-11-01").split("-").map(Number);
   const [j2, m2, t2] = d.split("-").map(Number);
   return Math.round((Date.UTC(j2, m2 - 1, t2) - Date.UTC(j, m - 1, t)) / 86400000) + 1;
 }
@@ -88,17 +87,9 @@ export function tagFahren(spiel: string, d: string, aktiv: string, spielStart: s
   }
 }
 
-// pitanja vožnje (lib/fahrt.ts) s lokalnim pitanjima lige
-export const hinFragen = (tag: Tag, pfad: PfadPunkt[]): Frage[] => hinFragenAus(tag, pfad, D.routenfragen);
+// potpis dana (pitanja i trasa) – spremljena igra vrijedi samo za isti dan
 export const signatur = (tag: Tag) =>
-  [...tag.hin, ...tag.rueck].map((f) => `${f.id}:${f.anzahl_antworten ?? f.antworten.length}`).join("|") +
-  Object.entries(tag.trassen)
-    .map(([k, t]) => `${k}:${t.ids.length}`)
-    .join() +
-  JSON.stringify(tag.routenfrage.je_ort);
-
-// par trokuta bez obzira na smjer
-export const paarKey = (a: string, b: string) => [a, b].sort().join("|");
+  tag.fragen.map((f) => `${f.id}:${f.anzahl_antworten ?? f.antworten.length}`).join("|") + `|${tag.von}>${tag.ziel}:${tag.trasse.ids.length}`;
 
 // nova polja između dva km (za Fahrtenbuch i prikaz nakon odgovora)
 export function neueFelder(folge: Eintritt[], vonKm: number, bisKm: number, ausser: Set<string>): string[] {

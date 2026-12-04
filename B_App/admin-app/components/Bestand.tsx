@@ -1,6 +1,6 @@
 "use client";
-// Sprint 45-02d: Inhalte › Bestand – stanje sadržaja po igri, samo čitanje. Iz baze (admin_bestand): plan dana, duel-pitanja po području,
-// trajne odluke o odgovorima. Rezerva Kataloga dolazi iz datoteke /daten/bestand.json (scripts/vorbereiten.mjs je slaže iz content/katalog
+// Sprint 45-02d: Inhalte › Bestand – kratak sažetak po igri, samo čitanje. Iz baze (admin_bestand): plan dana, broj duel-pitanja,
+// trajne odluke o odgovorima. 62-01: pitanja po jeziku i grupi → Inhalte › Fragen; generator → Inhalte › Spielplan. Rezerva Kataloga dolazi iz datoteke /daten/bestand.json (scripts/vorbereiten.mjs je slaže iz content/katalog
 // pri pokretanju / buildu admina – zato uz nju stoji vrijeme nastanka). Uređivanje sadržaja ostaje u editoru (Sprint 46).
 import { useEffect, useState } from "react";
 import { rpc, useAdmin } from "@/lib/admin";
@@ -27,7 +27,6 @@ type KatalogDatei = { stand: string; fehler?: string; spiele: Record<string, Kat
 
 const tag = (iso: string | null) => (iso ? fmtDatum(`${iso}T12:00:00Z`, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "–");
 const zeit = (iso: string) => fmtDatum(iso, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-const bereichName = (b: string) => (textDa(`duell.bereich_${b}`) ? t(`duell.bereich_${b}` as Parameters<typeof t>[0]) : b);
 const ortName = (id: string) => (textDa(`ort.${id}`) ? t(`ort.${id}` as Parameters<typeof t>[0]) : id);
 const statusName = (s: string) => (textDa(`admin.app_bs_status_${s}`) ? t(`admin.app_bs_status_${s}` as Parameters<typeof t>[0]) : s);
 
@@ -122,66 +121,7 @@ export default function Bestand() {
                   </div>
                 )}
 
-                {k && (
-                  <>
-                    <h4 className="a-zwischentitel">{t("admin.app_bs_katalog_bereiche")}</h4>
-                    <div className="a-tab-scroll">
-                      <table className="a-tab">
-                        <thead>
-                          <tr>
-                            <th>{t("admin.app_bs_bereich")}</th>
-                            <th>{t("admin.app_bs_bereit")}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {Object.entries(k.je_bereich)
-                            .sort((a, b) => a[1] - b[1])
-                            .map(([b, n]) => (
-                              <tr key={b}>
-                                <td>{bereichName(b)}</td>
-                                <td>{fmtZahl(n)}</td>
-                              </tr>
-                            ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    <p className="a-leise a-klein">
-                      {t("admin.app_bs_katalog_stufen", { l: fmtZahl(k.je_stufe.leicht ?? 0), m: fmtZahl(k.je_stufe.mittel ?? 0), s: fmtZahl(k.je_stufe.schwer ?? 0) })}
-                      {" · "}
-                      {Object.entries(k.status)
-                        .map(([st, n]) => t("admin.app_bs_katalog_status", { status: st, n: fmtZahl(n) }))
-                        .join(" · ")}
-                    </p>
-                  </>
-                )}
-
-                {s.duell.length > 0 && (
-                  <>
-                    <h4 className="a-zwischentitel">{t("admin.app_bs_duell_bereiche")}</h4>
-                    <div className="a-tab-scroll">
-                      <table className="a-tab">
-                        <thead>
-                          <tr>
-                            <th>{t("admin.app_bs_bereich")}</th>
-                            <th>{t("admin.app_bs_d_aktiv")}</th>
-                            <th>{t("admin.app_bs_d_nie")}</th>
-                            <th>{t("admin.app_bs_d_test")}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {s.duell.map((x) => (
-                            <tr key={x.bereich}>
-                              <td>{bereichName(x.bereich)}</td>
-                              <td>{fmtZahl(x.aktiv)}</td>
-                              <td>{fmtZahl(x.nie)}</td>
-                              <td>{fmtZahl(x.test)}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </>
-                )}
+                <p className="a-leise a-klein">{t("admin.app_bs_mehr")}</p>
               </section>
             );
           })}

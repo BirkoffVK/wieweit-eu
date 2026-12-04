@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 22, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Duisburg – Detmold: 300 km über Bonn, Brilon
+#   Duisburg – Cochem: 326 km über Soest, Koblenz
+#   Detmold – Cochem: 327 km über Brilon, Hamm
+format: 2
+tag: 22
+netz: de-regio-west
+stationen:
+  - duisburg
+  - detmold
+  - cochem
+trassen:
+  duisburg>detmold:
+    ueber: [bonn, brilon]
+    km: 300
+    ids: [duisburg, duesseldorf, koeln, bonn, gummersbach, luedenscheid, winterberg, brilon, paderborn, detmold]
+  detmold>duisburg:
+    ueber: [brilon, bonn]
+    km: 300
+    ids: [detmold, paderborn, brilon, winterberg, luedenscheid, gummersbach, bonn, koeln, duesseldorf, duisburg]
+  duisburg>cochem:
+    ueber: [soest, koblenz]
+    km: 326
+    ids: [duisburg, essen, bochum, dortmund, hamm, soest, luedenscheid, gummersbach, siegen, koblenz, mayen, cochem]
+  cochem>duisburg:
+    ueber: [koblenz, soest]
+    km: 326
+    ids: [cochem, mayen, koblenz, siegen, gummersbach, luedenscheid, soest, hamm, dortmund, bochum, essen, duisburg]
+  detmold>cochem:
+    ueber: [brilon, hamm]
+    km: 327
+    ids: [detmold, paderborn, brilon, soest, hamm, dortmund, hagen, luedenscheid, gummersbach, bonn, mayen, cochem]
+  cochem>detmold:
+    ueber: [hamm, brilon]
+    km: 327
+    ids: [cochem, mayen, bonn, gummersbach, luedenscheid, hagen, dortmund, hamm, soest, brilon, paderborn, detmold]
+hinfahrt:
+  - kat_west_e90_15_04_03
+  - kat_west_e90_03_01_08
+  - kat_west_e90_19_06_03
+  - kat_west_e90_01_01_03
+  - kat_west_e90_23_02_08
+  - kat_west_e90_21_01_08

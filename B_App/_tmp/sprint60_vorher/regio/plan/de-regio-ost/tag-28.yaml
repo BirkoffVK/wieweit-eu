@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 28, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Schwerin – Suhl: 398 km über Erfurt
+#   Schwerin – Eisenhüttenstadt: 356 km über Wismar
+#   Suhl – Eisenhüttenstadt: 375 km
+format: 2
+tag: 28
+netz: de-regio-ost
+stationen:
+  - schwerin
+  - suhl
+  - eisenhuettenstadt
+trassen:
+  schwerin>suhl:
+    ueber: [erfurt]
+    km: 398
+    ids: [schwerin, ludwigslust, wittenberge, stendal, magdeburg, halberstadt, quedlinburg, nordhausen, erfurt, gotha, suhl]
+  suhl>schwerin:
+    ueber: [erfurt]
+    km: 398
+    ids: [suhl, gotha, erfurt, nordhausen, quedlinburg, halberstadt, magdeburg, stendal, wittenberge, ludwigslust, schwerin]
+  schwerin>eisenhuettenstadt:
+    ueber: [wismar]
+    km: 356
+    ids: [schwerin, wismar, guestrow, waren, neustrelitz, prenzlau, eberswalde, frankfurt_oder, eisenhuettenstadt]
+  eisenhuettenstadt>schwerin:
+    ueber: [wismar]
+    km: 356
+    ids: [eisenhuettenstadt, frankfurt_oder, eberswalde, prenzlau, neustrelitz, waren, guestrow, wismar, schwerin]
+  suhl>eisenhuettenstadt:
+    ueber: []
+    km: 375
+    ids: [suhl, saalfeld_saale, plauen, zwickau, chemnitz, freiberg, dresden, hoyerswerda, cottbus, eisenhuettenstadt]
+  eisenhuettenstadt>suhl:
+    ueber: []
+    km: 375
+    ids: [eisenhuettenstadt, cottbus, hoyerswerda, dresden, freiberg, chemnitz, zwickau, plauen, saalfeld_saale, suhl]
+hinfahrt:
+  - kat_ost_e90_10_01_07
+  - kat_ost_e90_01_06_08
+  - kat_ost_e90_04_04_02
+  - kat_ost_e90_19_06_02
+  - kat_ost_e90_08_01_07
+  - kat_ost_e90_11_03_07

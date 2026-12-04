@@ -1,0 +1,49 @@
+# Tag 53 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Halle (Saale) – Konstanz: 719 km über Braunschweig
+#   Halle (Saale) – Sylt: 700 km über Erfurt, Göttingen
+#   Konstanz – Sylt: 974 km über Paderborn
+format: 2
+tag: 53
+netz: de
+stationen:
+  - halle
+  - konstanz
+  - sylt
+trassen:
+  halle>konstanz:
+    ueber: [braunschweig]
+    km: 719
+    ids: [halle, magdeburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+  konstanz>halle:
+    ueber: [braunschweig]
+    km: 719
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, magdeburg, halle]
+  halle>sylt:
+    ueber: [erfurt, goettingen]
+    km: 700
+    ids: [halle, jena, erfurt, eisenach, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>halle:
+    ueber: [goettingen, erfurt]
+    km: 700
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, eisenach, erfurt, jena, halle]
+  konstanz>sylt:
+    ueber: [paderborn]
+    km: 974
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, paderborn, hannover, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>konstanz:
+    ueber: [paderborn]
+    km: 974
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, hannover, paderborn, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+hinfahrt:
+  - kat_e01_04_05_08
+  - kartoffelgerichte
+  - kat_e01_12_04_05
+  - kat_e01_01_01_01
+  - kat_e01_13_01_09
+  - kat_e01_16_03_05
+  - kat_e01_03_05_07
+  - kat_e01_15_06_04
+routenfrage:
+  ersetzt_platz: 1

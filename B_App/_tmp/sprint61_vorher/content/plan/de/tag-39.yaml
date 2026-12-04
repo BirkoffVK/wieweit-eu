@@ -1,0 +1,49 @@
+# Tag 39 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Siegen – Rostock: 703 km über Halle (Saale), Lutherstadt Wittenberg
+#   Siegen – Passau: 717 km über Zwickau
+#   Rostock – Passau: 837 km über Lübeck
+format: 2
+tag: 39
+netz: de
+stationen:
+  - siegen
+  - rostock
+  - passau
+trassen:
+  siegen>rostock:
+    ueber: [halle, wittenberg]
+    km: 703
+    ids: [siegen, marburg, kassel, goettingen, goslar, wernigerode, halle, wittenberg, potsdam, neuruppin, neubrandenburg, rostock]
+  rostock>siegen:
+    ueber: [wittenberg, halle]
+    km: 703
+    ids: [rostock, neubrandenburg, neuruppin, potsdam, wittenberg, halle, wernigerode, goslar, goettingen, kassel, marburg, siegen]
+  siegen>passau:
+    ueber: [zwickau]
+    km: 717
+    ids: [siegen, marburg, fulda, eisenach, erfurt, jena, zwickau, bayreuth, nuernberg, regensburg, passau]
+  passau>siegen:
+    ueber: [zwickau]
+    km: 717
+    ids: [passau, regensburg, nuernberg, bayreuth, zwickau, jena, erfurt, eisenach, fulda, marburg, siegen]
+  rostock>passau:
+    ueber: [luebeck]
+    km: 837
+    ids: [rostock, schwerin, luebeck, lueneburg, braunschweig, goslar, wernigerode, erfurt, bamberg, nuernberg, regensburg, passau]
+  passau>rostock:
+    ueber: [luebeck]
+    km: 837
+    ids: [passau, regensburg, nuernberg, bamberg, erfurt, wernigerode, goslar, braunschweig, lueneburg, luebeck, schwerin, rostock]
+hinfahrt:
+  - wochentage
+  - kat_e01_19_02_10
+  - beatles_songs
+  - kat_e01_01_05_04
+  - kat_e01_23_05_05
+  - kat_e01_22_04_08
+  - kat_e01_20_03_07
+  - kat_e01_09_06_04
+routenfrage:
+  ersetzt_platz: 2

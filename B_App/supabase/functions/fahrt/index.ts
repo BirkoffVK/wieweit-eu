@@ -3,10 +3,10 @@
 // Logika je ista kao u igri: _shared/lib/ je kopija web/lib/ (npm run supabase:sync).
 //
 // POST /functions/v1/fahrt, Authorization: Bearer <JWT igrača> (i anonimni), tijelo { aktion, … }:
-//   antwort  { datum, richtung: hin|rueck, von, nach, position, frage_id?, eingabe, ja?, hin_ende? }
+// Sprint 60 (odluke Kresimira 4. 12. 2026): jedna vožnja dana Von → cilj (iz plana dana, ne iz zahtjeva); nema Rückfahrta ni lokalnog pitanja.
+//   antwort  { datum, position, frage_id?, eingabe, ja? }
 //            → prepoznavanje, ništa se ne sprema; pogodak vraća i sam odgovor { n, s, j } (igra ga upiše u svoj popis)
-//   hin      { datum, von, nach, request_id, gestartet, antworten[] }                 → službena Hinfahrt (atomski)
-//   rueck    { datum, request_id, gestartet, antworten[] }                            → Rückfahrt uz vlastitu službenu Hinfahrt
+//   hin      { datum, request_id, gestartet, antworten[] }                            → službena vožnja dana (atomski)
 //   fahrt    { datum }                                                                → vlastita službena vožnja dana ili null
 //            (04b: puni popisi odgovora tek kad je dan zatvoren, do tada samo vlastiti odgovori – nurEigene)
 //   zusammenfuehren { alt_token }  → vožnje starog anonimnog identiteta prelaze na prijavljeni račun (merge_accounts)
@@ -15,12 +15,14 @@
 //                                      (06b: s aktivnim, neotkazanim Aboom 409 – najprije otkazati, da Paddle ne naplaćuje dalje)
 //   abo_verwalten {}                 → (Sprint 06b) privremene poveznice Paddle portala: otkaz jednim klikom, način plaćanja,
 //                                      pregled; samo za vlastitu pretplatu
-//   kandidat { datum, richtung: hin|rueck, position, nr } → (Sprint 04a) igrač za pitanje kandidira jedan nepriznati upis
+//   kandidat { datum, position, nr } → (Sprint 04a) igrač za pitanje kandidira jedan nepriznati upis
 //            (nr iz kandidatur.upisi); vraća vlastitu vožnju { fahrt }
-//   tagesstand { datum, hin?, hin_radar?, rueck?, rueck_radar? } → (Sprint 04c) uživo: broj službenih vožnji dana;
+//   tagesstand { datum, hin?, hin_radar? } → (Sprint 04c) uživo: broj službenih vožnji dana;
 //            od 20 vožnji histogram (5 %) i usporedba igračevog rezultata (hinter/vor); rezultat iz vlastite službene
 //            vožnje, inače (Nur zum Spaß) iz zahtjeva
 //   preracun { limit? }              → (Sprint 03b) obradi red za preračun; samo admin (admins + prijava s TOTP, aal2)
+//   testdaten { schritt, … }         → (Sprint 61-06) admin: testni podaci korak po korak (vidi testdaten.ts)
+//   trassen { spiel, tage }          → (Sprint 61-03b/c) admin: popuni rupe u trasama od Taga 1, zatim N novih dana (mreža iz netz_orte / netz_kanten)
 //   cron {}                          → (Sprint 03e) samo pg_cron, zaglavlje x-wieweit-cron = WIEWEIT_CRON_SECRET:
 //                                      statistika i konačna rijetkost, preračun, e-poruka za moderaciju
 // antworten[i] = { eingabe: string|null, ja?: boolean (prihvaćen „Meinst du?“),
@@ -40,22 +42,9 @@ import { ortPruefen, spitznamePruefen } from "../_shared/fahrgast.ts";
 import type { Ergebnis, Feld, Frage, Netz, Regeln, Tag } from "../_shared/lib/typen.ts";
 import { erkennen, indexBauen, normalisieren } from "../_shared/lib/erkennen.ts";
 import { feldFolge, feldMap } from "../_shared/lib/felder.ts";
-import {
-  RECHEN_VERSION,
-  hinEndeBerechnen,
-  hinFragen,
-  hinPfad,
-  hinSetAus,
-  kmFuer,
-  rueckEndeBerechnen,
-  rueckFenster,
-  rueckFragen,
-  rueckPfadAus,
-  summe,
-  testAntwort,
-  zonenDatum,
-  type Ende,
-} from "../_shared/lib/fahrt.ts";
+import { RECHEN_VERSION, endeBerechnen, kmFuer, summe, tagPfad, testAntwort, zonenDatum } from "../_shared/lib/fahrt.ts";
+import { fehlendeDaten, trassenErzeugen, type NetzKante, type NetzOrt, type TrassenRegeln } from "../_shared/lib/trassen.ts";
+import { testdatenSchritt } from "./testdaten.ts";
 
 // Sprint 10b: pravila, mreža i polja po izdanju igre (SPIELDATEN[spiel] iz web/data/spiele/*.json, npm run supabase:sync)
 type SpielDaten = { R: Regeln; NETZ: Netz; FM: ReturnType<typeof feldMap>; STATIONEN: Set<string> };
@@ -74,7 +63,7 @@ function spielDaten(spiel: string): SpielDaten {
 // glavna igra: zajednička pravila (vozila, prag „novog“ odgovora), postaje profila
 const R = ALLE_SPIELDATEN.de.regeln;
 const NETZ = ALLE_SPIELDATEN.de.netz;
-// Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): brojevi kao odgovori (km vozila), erkennung-ispis, Rückfahrt bez čekanja,
+// Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): brojevi kao odgovori (km vozila), erkennung-ispis,
 // heute_loeschen – samo za prijavljene račune s popisa `testmodus_emails` (Admin → Einstellungen; baza: ist_tester).
 // Secret WIEWEIT_TESTMODUS ostaje glavni prekidač: 0 = nitko (zadano uključeno). Po zahtjevu, bez dijeljenja među zahtjevima.
 const TESTMODUS_GLOBAL = Deno.env.get("WIEWEIT_TESTMODUS") !== "0";
@@ -90,7 +79,6 @@ async function istTester(uid: string): Promise<boolean> {
   testerCache.set(uid, { bis: Date.now() + 60000, ja });
   return ja;
 }
-const RUECK_DAUER_MAX_MS = 45 * 60000; // Rückfahrt pokrenuta do 23:30 smije završiti najkasnije 45 min poslije
 
 function geheimerSchluessel(): string {
   const roh = Deno.env.get("SUPABASE_SECRET_KEYS");
@@ -133,9 +121,9 @@ const heute = () => zonenDatum(Date.now());
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 
 // Sprint 10a (odluke Kresimira 19. 11. 2026): izdanje igre = daily_offers.country = spiele.id – "de" (glavna igra),
-// "de-regio-<ime>" (Regio). Sprint 10b: server ima mrežu, polja i pravila svake igre iz content/spiele.yaml (SPIELDATEN);
+// (Sprint 60: Regio lige ukinute – samo glavne igre, npr. "de", kasnije "hr"). Sprint 10b: server ima mrežu, polja i pravila svake igre iz content/spiele.yaml (SPIELDATEN);
 // igra je igriva čim za nju postoje objavljeni dani (supabase:tage --spiel). Pretplata (premium) – Sprint 06.
-const SPIEL_RE = /^[a-z]{2}(-regio-[a-z0-9]+(-[a-z0-9]+)*)?$/;
+const SPIEL_RE = /^[a-z]{2}$/;
 // deno-lint-ignore no-explicit-any
 function spielAus(b: any): string {
   const s = b?.spiel ?? "de";
@@ -167,7 +155,7 @@ async function adminPruefen(uid: string, aal: string | null) {
 }
 
 // ---------- dan (kratka predmemorija u funkciji) ----------
-type TagVoll = Tag & { routenfragen: Record<string, Frage> };
+type TagVoll = Tag;
 type TagDaten = { offerId: number; datum: string; rulesVersion: string; tag: TagVoll; spiel: string };
 const CACHE = new Map<string, { t: number; d: TagDaten }>();
 
@@ -193,7 +181,7 @@ async function tagLaden(datum: unknown, spiel = "de"): Promise<TagDaten> {
 }
 
 // ---------- odluke moderatora → dopuna popisa dana (Sprint 03b) ----------
-type Extra = { qid: string; neu: boolean; upis: string; name: string };
+type Extra = { qid: string; neu: boolean; upis: string; name: string; kod?: string | null }; // 63-03c: kod = šifra ciljnog odgovora (alias)
 const EXTRA_CACHE = new Map<number, { t: number; d: Extra[] }>();
 // novi odgovor tijekom dana vrijedi kao vrlo rijedak (Flugzeug); konačnu rijetkost računa ponoćni posao (03e)
 const SELTEN_NEU = R.fahrzeuge.find((f) => f.id === "flugzeug")?.ab_seltenheit ?? 0.9;
@@ -204,12 +192,12 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
   const [regeln, tag] = await Promise.all([
     admin
       .from("answer_rules")
-      .select("id, question_id, normalized, kind, display, canonical")
+      .select("id, question_id, normalized, kind, display, canonical, antwort_kod")
       .in("kind", ["dauerhaft", "alias"])
       .order("id"),
     admin
       .from("answer_reviews")
-      .select("id, question_id, normalized, status, sample, canonical")
+      .select("id, question_id, normalized, status, sample, canonical, antwort_kod")
       .eq("daily_offer_id", offerId)
       .in("status", ["heute", "dauerhaft", "alias"])
       .order("id"),
@@ -220,11 +208,11 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
   const schon = new Set<string>();
   for (const r of regeln.data ?? []) {
     schon.add(`${r.question_id}|${r.normalized}`);
-    d.push({ qid: r.question_id, neu: r.kind === "dauerhaft", upis: r.display, name: r.canonical });
+    d.push({ qid: r.question_id, neu: r.kind === "dauerhaft", upis: r.display, name: r.canonical, kod: r.antwort_kod });
   }
   for (const r of tag.data ?? []) {
     if (schon.has(`${r.question_id}|${r.normalized}`)) continue;
-    d.push({ qid: r.question_id, neu: r.status !== "alias", upis: r.sample, name: r.canonical });
+    d.push({ qid: r.question_id, neu: r.status !== "alias", upis: r.sample, name: r.canonical, kod: r.antwort_kod });
   }
   EXTRA_CACHE.set(offerId, { t: Date.now(), d });
   return d;
@@ -234,12 +222,14 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
 function frageMitExtras(f: Frage, ex: Extra[]): Frage {
   const antworten = f.antworten.map((a) => ({ ...a, a: [...a.a] }));
   for (const e of ex) {
+    // 63-03c: alias se veže uz odgovor po šifri (isti odgovor u svakom jeziku); bez šifre po nazivu
     const ziel = normalisieren(e.name);
-    const vorhanden = antworten.find((a) => normalisieren(a.n) === ziel);
+    const vorhanden = (e.kod ? antworten.find((a) => a.k === e.kod) : undefined) ?? antworten.find((a) => normalisieren(a.n) === ziel);
     if (vorhanden) {
       if (!vorhanden.a.includes(e.upis)) vorhanden.a.push(e.upis);
     } else {
-      antworten.push({ n: e.name, a: e.upis !== e.name ? [e.upis] : [], s: SELTEN_NEU });
+      // 63-05: novi odgovor (dauerhaft) nosi šifru dodijeljenu u moderaciji – vožnja je sprema izravno
+      antworten.push({ n: e.name, a: e.upis !== e.name ? [e.upis] : [], s: SELTEN_NEU, ...(e.kod ? { k: e.kod } : {}) });
     }
   }
   return { ...f, antworten };
@@ -305,9 +295,7 @@ function tagMitExtras(t: TagDaten, ex: Extra[], st?: Stats | null): TagDaten {
     }
     return n;
   };
-  const routenfragen: Record<string, Frage> = {};
-  for (const [k, q] of Object.entries(t.tag.routenfragen ?? {})) routenfragen[k] = f(q);
-  return { ...t, tag: { ...t.tag, hin: t.tag.hin.map(f), rueck: t.tag.rueck.map(f), routenfragen } };
+  return { ...t, tag: { ...t.tag, fragen: t.tag.fragen.map(f) } };
 }
 
 // 45-P4 (odluka Kresimira 29. 11. 2026): „konačna rijetkost ne mijenja rezultat … kako je bilo, bilo je“. Vožnja se uvijek boduje
@@ -326,51 +314,22 @@ async function tagLadenVoll(datum: unknown, frisch = false, spiel = "de"): Promi
 }
 
 // ---------- kontekst vožnje (put, faktor, pitanja, polja) ----------
-function hinKontext(t: TagDaten, von: unknown, nach: unknown) {
-  const st = t.tag.stationen;
-  if (typeof von !== "string" || typeof nach !== "string" || !st.includes(von) || !st.includes(nach) || von === nach)
-    throw new Fehler(400, "von_nach_falsch");
+// Sprint 60: Von i cilj dolaze iz plana dana (isti za sve igrače)
+function hinKontext(t: TagDaten) {
   const { R, NETZ, FM } = spielDaten(t.spiel);
-  const pfad = hinPfad(NETZ, t.tag, von, nach);
+  const pfad = tagPfad(NETZ, t.tag);
   return {
-    von,
-    nach,
+    von: t.tag.von,
+    nach: t.tag.ziel,
     pfad,
     faktor: pfad[pfad.length - 1].km / R.ziel_km,
-    fragen: hinFragen(t.tag, pfad, t.tag.routenfragen),
+    fragen: t.tag.fragen,
     folge: feldFolge(NETZ, pfad),
     R,
     NETZ,
     FM,
   };
 }
-
-type HinEnde = Pick<Ende, "radar" | "station" | "km" | "ids">;
-function rueckKontext(t: TagDaten, von: unknown, nach: unknown, hinEnde: HinEnde | null) {
-  const h = hinKontext(t, von, nach);
-  const { R, NETZ, FM } = h;
-  if (R.rueckfahrt === false) throw new Fehler(409, "keine_rueckfahrt_spiel"); // Regio (10b)
-  const rPfad = rueckPfadAus(NETZ, h.pfad, h.von, hinEnde);
-  if (!rPfad || !hinEnde) throw new Fehler(409, "keine_rueckfahrt_heute");
-  return {
-    h,
-    rPfad,
-    hinEnde,
-    faktor: rPfad[rPfad.length - 1].km / R.ziel_km,
-    fragen: rueckFragen(t.tag, rPfad, h.pfad, t.tag.routenfragen),
-    folge: feldFolge(NETZ, rPfad),
-    hinSet: hinSetAus(hinEnde, h.von),
-    R,
-    NETZ,
-    FM,
-  };
-}
-
-const hinEndeAus = (x: unknown): HinEnde | null => {
-  const e = x as HinEnde | null;
-  if (!e || typeof e.station !== "string" || typeof e.km !== "number" || !Array.isArray(e.ids)) return null;
-  return { station: e.station, km: e.km, ids: e.ids.filter((i) => typeof i === "string"), radar: !!e.radar };
-};
 
 // ---------- prepoznavanje jednog odgovora (isto kao Spiel.tsx: senden / vorschlagAntwort) ----------
 type Eingabe = { eingabe?: unknown; ja?: unknown; versuche?: unknown; zeit?: unknown };
@@ -433,6 +392,7 @@ function antwortZeilen(fragen: Frage[], faktor: number, eingaben: Eingabe[], R: 
       raw_answer: roh,
       normalized: normalisieren(roh),
       canonical: a.idx == null ? null : f.antworten[a.idx].n,
+      antwort_kod: a.idx == null ? null : (f.antworten[a.idx].k ?? null), // 63-03e: šifra odgovora izravno (okidač samo zaštita)
       answer_index: a.idx,
       recognition: a.erkennung,
       vehicle: erg.fahrzeug,
@@ -553,7 +513,7 @@ function ergAusZeilen(
 
 // 04b (odluka Kresimira 19. 11. 2026): puni popis priznatih odgovora tek kad je dan zatvoren – da se ne prenosi igračima
 // koji još nisu igrali. Do tada pitanja nose samo vlastiti odgovor na istom mjestu u popisu (ostalo null; igra to
-// podržava kao i u Supabase načinu prije vožnje) i broj odgovora. Zatvoren = nakon zadnje moguće Rückfahrt
+// podržava kao i u Supabase načinu prije vožnje) i broj odgovora. Zatvoren = nakon zadnje moguće vožnje
 // (start do 23:30 + najviše 45 min → 00:15 sljedećeg dana po Europe/Berlin).
 const ABSCHLUSS_MIN = 15;
 function berlinMinute(): number {
@@ -594,14 +554,8 @@ async function fahrtAntwort(t: TagDaten, j: any) {
   const pruef = await pruefungenLaden(j.id);
   const offen = t.datum === heute() && !j.superseded_at; // 04a: kandidat do kraja dana igre
   const voll = tagAbgeschlossen(t.datum); // 04b
-  const hk = hinKontext(t, j.origin, j.destination);
+  const hk = hinKontext(t);
   const hinFertig = Date.parse(j.hin_completed_at);
-  let rueck = null;
-  if (j.rueck_result) {
-    const rk = rueckKontext(t, j.origin, j.destination, hinEndeAus(j.hin_result));
-    const rErg = ergAusZeilen(zeilen as Zeile[], "rueck", rk.fragen, pruef, offen);
-    rueck = { ende: j.rueck_result, erg: rErg, fragen: voll ? rk.fragen : nurEigene(rk.fragen, rErg) };
-  }
   const hErg = ergAusZeilen(zeilen as Zeile[], "hin", hk.fragen, pruef, offen);
   // Test 24. 11. 2026 (odluke Kresimira): udio igrača po odgovoru – dok dan traje samo za vlastiti odgovor (današnje
   // stanje), od ponoći za cijeli popis (konačno); km i % su tada usklađeni
@@ -636,9 +590,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
     nach: j.destination,
     status: j.status,
     hin_fertig: hinFertig,
-    rueck_fenster: testmodus() ? { ab: 0, bis: null } : rueckFenster(hinFertig, hk.R),
     hin: { ende: j.hin_result, erg: hErg, fragen: hFragen },
-    rueck,
     nachberechnet: j.recalculated_at ?? null, // 03b: vrijeme zadnjeg preračuna (obavijest u igri: 03d)
     hin_start: j.hin_result_start ? kurz(j.hin_result_start) : null, // Test 24. 11. 2026: rezultat pri dolasku
     endgueltig: voll, // dan zatvoren (45-P4: bez ponoćnog preračuna; mijenja se samo priznatim vlastitim odgovorom)
@@ -661,7 +613,7 @@ async function eigeneFahrt(uid: string, t: TagDaten) {
 // deno-lint-ignore no-explicit-any
 async function aktionAntwort(b: any) {
   const t = await tagLadenVoll(b.datum, false, spielAus(b));
-  const k = b.richtung === "rueck" ? rueckKontext(t, b.von, b.nach, hinEndeAus(b.hin_ende)) : hinKontext(t, b.von, b.nach);
+  const k = hinKontext(t);
   const frage = k.fragen[Number(b.position) - 1];
   if (!frage) throw new Fehler(400, "frage_fehlt");
   // igra i baza moraju imati isti plan (inače: npm run data → npm run supabase:tage)
@@ -670,7 +622,7 @@ async function aktionAntwort(b: any) {
   if (!eingabe) return { typ: "nichts" };
   const name = (i: number) => frage.antworten[i].n;
   // pogodak: odgovor s rijetkošću (igra iz njega računa vozilo i km kao i lokalno)
-  const richtung = b.richtung === "rueck" ? "rueck" : "hin";
+  const richtung = "hin";
   const treffer = async (idx: number, korrigiert: boolean, grund: string) => {
     const a = frage.antworten[idx];
     const anteil = await anteilLaden(t.offerId, richtung, frage.id, a.n);
@@ -703,12 +655,11 @@ async function aktionAntwort(b: any) {
 // deno-lint-ignore no-explicit-any
 async function aktionHin(uid: string, b: any) {
   if (typeof b.request_id !== "string" || !UUID.test(b.request_id)) throw new Fehler(400, "request_id_fehlt");
-  await spielRechtPruefen(uid, spielAus(b)); // 06b: Regio samo s Aboom/probom
   const t = await tagLadenVoll(b.datum, false, spielAus(b));
-  const k = hinKontext(t, b.von, b.nach);
+  const k = hinKontext(t);
   const eingaben = eingabenAus(b.antworten, k.fragen.length);
   const erg = k.fragen.map((f, i) => ergebnisAus(f, k.faktor, eingaben[i], k.R));
-  const ende = hinEndeBerechnen(summe(erg), { netz: k.NETZ, pfad: k.pfad, folge: k.folge, FM: k.FM, R: k.R, von: k.von });
+  const ende = endeBerechnen(summe(erg), { netz: k.NETZ, pfad: k.pfad, folge: k.folge, FM: k.FM, R: k.R, von: k.von });
   const { data, error } = await admin.rpc("complete_hin", {
     p_owner: uid,
     p: {
@@ -728,53 +679,6 @@ async function aktionHin(uid: string, b: any) {
   return { status: data.status, fahrt: await fahrtAntwort(t, data.journey) };
 }
 
-// deno-lint-ignore no-explicit-any
-async function aktionRueck(uid: string, b: any) {
-  if (typeof b.request_id !== "string" || !UUID.test(b.request_id)) throw new Fehler(400, "request_id_fehlt");
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
-  if (spielDaten(t.spiel).R.rueckfahrt === false) throw new Fehler(409, "keine_rueckfahrt_spiel"); // Regio (10b)
-  const j = await eigeneFahrt(uid, t);
-  if (!j) throw new Fehler(409, "keine_hinfahrt");
-  if (j.rueck_request_id === b.request_id) return { status: "repeat", fahrt: await fahrtAntwort(t, j) };
-  if (j.status !== "hin_completed") return { status: "already_completed", fahrt: await fahrtAntwort(t, j) };
-
-  const jetzt = Date.now();
-  const gestartet = zeit(b.gestartet) ? Date.parse(zeit(b.gestartet)!) : jetzt;
-  if (!testmodus()) {
-    const f = rueckFenster(Date.parse(j.hin_completed_at), R);
-    if (jetzt < f.ab || gestartet < f.ab - 60000) throw new Fehler(409, "rueck_gesperrt");
-    if (gestartet > f.bis || jetzt > f.bis + RUECK_DAUER_MAX_MS) throw new Fehler(409, "rueck_vorbei");
-  }
-  const k = rueckKontext(t, j.origin, j.destination, hinEndeAus(j.hin_result));
-  const eingaben = eingabenAus(b.antworten, k.fragen.length);
-  const erg = k.fragen.map((f, i) => ergebnisAus(f, k.faktor, eingaben[i], k.R));
-  const ende = rueckEndeBerechnen(summe(erg), {
-    netz: k.NETZ,
-    rPfad: k.rPfad,
-    rFolge: k.folge,
-    FM: k.FM,
-    R: k.R,
-    von: k.h.von,
-    hinEnde: k.hinEnde,
-    hinSet: k.hinSet,
-  });
-  const start = new Date(Math.max(gestartet, Date.parse(j.hin_completed_at))).toISOString();
-  const { data, error } = await admin.rpc("complete_rueck", {
-    p_owner: uid,
-    p: {
-      request_id: b.request_id,
-      country: t.spiel, // Sprint 10b
-      game_date: t.datum,
-      started_at: start,
-      rules_version: t.rulesVersion,
-      result: ende,
-      answers: antwortZeilen(k.fragen, k.faktor, eingaben, k.R),
-    },
-  });
-  if (error) throw new Fehler(409, error.message);
-  return { status: data.status, fahrt: await fahrtAntwort(t, data.journey) };
-}
-
 // 06a (odluke Kresimira 20. 11. 2026): detalji vožnje danas i jučer besplatno; starije samo s pravom
 // 06b: pravo = Abo, proba ili staro test-pravo fahrtenbuch_archive (public.recht(…, 'fahrtenbuch'))
 // gestern(): definirano niže (04b) – isto Europe/Berlin
@@ -783,22 +687,6 @@ async function archivPruefen(uid: string, datum: string) {
   const { data, error } = await admin.rpc("recht", { p_user: uid, p_was: "fahrtenbuch" });
   if (error) throw new Fehler(500, error.message);
   if (data !== true) throw new Fehler(403, "archiv_abo");
-}
-
-// 06b (odluke Kresimira 20. 11. 2026): Regio lige samo s Aboom ili probom za tu ligu; glavna igra uvijek
-async function spielRechtPruefen(uid: string, spiel: string) {
-  if (spiel === "de") return;
-  // Test 24. 11. 2026 (odluka Kresimira): Regio liga otvorena samo na dan kad je kolodvor trokuta Bundeslige u njezinoj regiji
-  // datum izričito: PostgREST poziv bez parametara ponekad ne nađe funkciju s p_datum default null („schema cache“)
-  const { data: offen, error: e0 } = await admin.rpc("regio_offen", { p_datum: heute() });
-  if (e0) {
-    // funkcija još nije u bazi (migracija 20261124180000_regio_dreieck.sql) – vožnju ne odbijati; igra ionako zatvara ligu
-    if (e0.code === "PGRST202" || /regio_offen/.test(e0.message)) console.error("regio_offen fehlt:", e0.message);
-    else throw new Fehler(500, e0.message);
-  } else if (!(offen as string[] | null)?.includes(spiel)) throw new Fehler(403, "regio_geschlossen");
-  const { data, error } = await admin.rpc("recht", { p_user: uid, p_was: "spiel", p_spiel: spiel });
-  if (error) throw new Fehler(500, error.message);
-  if (data !== true) throw new Fehler(403, "regio_anmelden");
 }
 
 // 06b: otkaz jednim klikom – igra otvara Paddleovu stranicu otkaza izravno (Kündigungsbutton)
@@ -839,7 +727,7 @@ async function aktionFahrt(uid: string, b: any) {
 // 04a: igrač za pitanje kandidira jedan nepriznati upis (pravila provjerava baza: kandidat_waehlen)
 // deno-lint-ignore no-explicit-any
 async function aktionKandidat(uid: string, b: any) {
-  const richtung = b?.richtung === "hin" || b?.richtung === "rueck" ? b.richtung : null;
+  const richtung = "hin"; // Sprint 60: samo jedna vožnja dnevno
   const position = Number(b?.position);
   const nr = Number(b?.nr);
   if (!richtung || !Number.isInteger(position) || position < 1 || position > 30 || !Number.isInteger(nr) || nr < 0 || nr > 40) {
@@ -872,7 +760,7 @@ async function aktionTagesstand(uid: string, b: any) {
   if (!id) throw new Fehler(404, "tag_fehlt");
   const { data: j, error } = await admin
     .from("journeys")
-    .select("hin_result, rueck_result")
+    .select("hin_result")
     .eq("owner_id", uid)
     .eq("daily_offer_id", id)
     .is("superseded_at", null)
@@ -880,13 +768,12 @@ async function aktionTagesstand(uid: string, b: any) {
   if (error) throw new Fehler(500, error.message);
   const zahl = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 300 ? x : null);
   const hin = j ? zahl(j.hin_result?.proz) : zahl(b.hin);
-  const rueck = j ? zahl(j.rueck_result?.proz) : zahl(b.rueck);
   const { data, error: e2 } = await admin.rpc("tagesstand", {
     p_offer: id,
     p_hin: hin,
     p_hin_radar: j ? !!j.hin_result?.radar : b.hin_radar === true,
-    p_rueck: rueck,
-    p_rueck_radar: j ? !!j.rueck_result?.radar : b.rueck_radar === true,
+    p_rueck: null,
+    p_rueck_radar: false,
   });
   if (e2) throw new Fehler(500, e2.message);
   return { ...data, offiziell: !!j };
@@ -909,8 +796,8 @@ type AntwortZeile = {
 // upis koji polje dobiva pri preračunu:
 // polje koje je bilo pogođeno ostaje; inače (od 04a, odluka Kresimira 19. 11. 2026) samo izabrani kandidat
 // (nr 0 = konačni upis, n = n-ti pokušaj); bez kandidata konačni upis. Redci prije 04a (kandidat_upisi = null):
-// prvi pokušaj koji je sada priznat (odluka 18. 11. 2026). Ako se na tom mjestu sada nalazi drugo pitanje
-// (druga Rückfahrt trasa), polje je prazno.
+// prvi pokušaj koji je sada priznat (odluka 18. 11. 2026). Ako se na tom mjestu sada nalazi drugo pitanje,
+// polje je prazno.
 function eingabeNeu(f: Frage, faktor: number, z: AntwortZeile | undefined, R: Regeln): Eingabe {
   if (!z || z.question_id !== f.id) return {};
   const versuche = (z.attempts ?? []).map((v) => ({ text: v.text, ...(v.zeit ? { zeit: v.zeit } : {}) }));
@@ -956,9 +843,9 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
   const zz = (zeilen ?? []) as AntwortZeile[];
   const finde = (r: "hin" | "rueck", p: number) => zz.find((z) => z.direction === r && z.position === p);
 
-  const hk = hinKontext(t, j.origin, j.destination);
+  const hk = hinKontext(t);
   const hEin = hk.fragen.map((f, i) => eingabeNeu(f, hk.faktor, finde("hin", i + 1), hk.R));
-  const hinEnde = hinEndeBerechnen(summe(hk.fragen.map((f, i) => ergebnisAus(f, hk.faktor, hEin[i], hk.R))), {
+  const hinEnde = endeBerechnen(summe(hk.fragen.map((f, i) => ergebnisAus(f, hk.faktor, hEin[i], hk.R))), {
     netz: hk.NETZ,
     pfad: hk.pfad,
     folge: hk.folge,
@@ -970,32 +857,10 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
     (r) => ({ ...r, direction: "hin" as const })
   );
 
-  // deno-lint-ignore no-explicit-any
-  let rueckEnde: any = null;
-  if (j.rueck_result) {
-    try {
-      const rk = rueckKontext(t, j.origin, j.destination, hinEndeAus(hinEnde));
-      const rEin = rk.fragen.map((f, i) => eingabeNeu(f, rk.faktor, finde("rueck", i + 1), rk.R));
-      rueckEnde = rueckEndeBerechnen(summe(rk.fragen.map((f, i) => ergebnisAus(f, rk.faktor, rEin[i], rk.R))), {
-        netz: rk.NETZ,
-        rPfad: rk.rPfad,
-        rFolge: rk.folge,
-        FM: rk.FM,
-        R: rk.R,
-        von: rk.h.von,
-        hinEnde: rk.hinEnde,
-        hinSet: rk.hinSet,
-      });
-      neu.push(...antwortZeilen(rk.fragen, rk.faktor, rEin, rk.R).map((r) => ({ ...r, direction: "rueck" as const })));
-    } catch (e) {
-      if (!(e instanceof Fehler)) throw e; // nova Hinfahrt nema Rückfahrta (npr. radar) → Rückfahrt bez rezultata
-    }
-  }
-
   const potpis = (xs: { direction: string; position: number; canonical: string | null; vehicle: string | null }[]) =>
     xs.map((z) => `${z.direction}${z.position}:${z.canonical ?? ""}:${z.vehicle ?? ""}`).sort().join("|");
-  const alt = { hin: kurz(j.hin_result), rueck: kurz(j.rueck_result) };
-  const neuK = { hin: kurz(hinEnde), rueck: j.rueck_result ? kurz(rueckEnde) : null };
+  const alt = { hin: kurz(j.hin_result) };
+  const neuK = { hin: kurz(hinEnde) };
   const changed = JSON.stringify(alt) !== JSON.stringify(neuK) || potpis(zz) !== potpis(neu);
 
   const { error: e3 } = await admin.rpc("apply_recalc", {
@@ -1004,12 +869,13 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
       changed,
       calc_version: RECHEN_VERSION,
       hin_result: hinEnde,
-      rueck_result: rueckEnde,
+      rueck_result: null,
       answers: neu.map((r) => ({
         direction: r.direction,
         position: r.position,
         question_id: r.question_id,
         canonical: r.canonical,
+        antwort_kod: r.antwort_kod,
         answer_index: r.answer_index,
         recognition: r.recognition,
         vehicle: r.vehicle,
@@ -1117,7 +983,7 @@ async function aktionCron(geheim: string) {
   const bericht: Record<string, any> = { stunde };
 
   // 1. „Stand“ statistike za danas (ne boduje se); 2. jučer: konačna rijetkost JEDNOM (ponoć) → preračun tog dana (45-P1: naknadno
-  // priznanje više ne preračunava cijeli dan). Sprint 10b: za svako izdanje igre (glavna + Regio) koje ima dan.
+  // priznanje više ne preračunava cijeli dan). Sprint 10b: za svako izdanje igre koje ima dan.
   const gDatum = gestern();
   for (const spiel of Object.keys(ALLE_SPIELDATEN)) {
     // deno-lint-ignore no-explicit-any
@@ -1188,6 +1054,49 @@ async function aktionPreracun(uid: string, aal: string | null, b: any) {
   await adminPruefen(uid, aal);
   const limit = Math.max(1, Math.min(100, Number(b.limit) || 50));
   return await preracunObraditi(limit);
+}
+
+// Sprint 61-03b (odluke Kresimira 4. 12. 2026: sve iz admina, svi podaci u bazi): trase dana iz admina.
+// 61-03c: najprije popuni datume bez trase od Taga 1 do zadnje trase, zatim doda `tage` novih dana (0 = samo rupe); postojeće ostaju.
+// Mreža i pravila iz baze; logika: lib/trassen.ts. Radnja se upisuje u dnevnik admina (admin_protokoll).
+// deno-lint-ignore no-explicit-any
+async function aktionTrassen(uid: string, aal: string | null, b: any) {
+  await adminPruefen(uid, aal);
+  const spiel = typeof b.spiel === "string" && SPIEL_RE.test(b.spiel) ? b.spiel : null;
+  if (!spiel) throw new Fehler(400, "spiel_ungueltig");
+  const tage = Math.max(0, Math.min(800, Math.floor(Number(b.tage) || 0)));
+  const [sp, o, k, t] = await Promise.all([
+    admin.from("spiele").select("start, trasse").eq("id", spiel).maybeSingle(),
+    admin.from("netz_orte").select("id, typ, lat, lon, endpunkt").eq("spiel", spiel).eq("aktiv", true).range(0, 9999),
+    admin.from("netz_kanten").select("a, b, km").eq("spiel", spiel).range(0, 99999),
+    admin.from("tag_trassen").select("datum, tag, von, ziel").eq("spiel", spiel).order("datum").range(0, 99999),
+  ]);
+  for (const r of [sp, o, k, t]) if (r.error) throw new Fehler(500, r.error.message);
+  if (!sp.data) throw new Fehler(404, "spiel_fehlt");
+  if (!o.data?.length || !k.data?.length) throw new Fehler(409, "netz_fehlt");
+  const start = (sp.data.start as string | null) ?? null;
+  const bisher = (t.data ?? []) as { datum: string; tag: number; von: string; ziel: string }[];
+  if (!start && !bisher.length) throw new Fehler(409, "start_fehlt");
+  const tag1 = start ?? bisher[0].datum;
+  const daten = fehlendeDaten(tag1, bisher, tage);
+  const luecken = daten.length - tage;
+  if (!daten.length) return { neu: 0, luecken: 0, von: null, bis: null };
+  const neu = trassenErzeugen({
+    orte: o.data as NetzOrt[],
+    kanten: (k.data as { a: string; b: string; km: number | string }[]).map((x) => ({ ...x, km: Number(x.km) })) as NetzKante[],
+    regeln: sp.data.trasse as TrassenRegeln,
+    bisher,
+    start: tag1,
+    daten,
+    spiel,
+  });
+  for (let i = 0; i < neu.length; i += 200) {
+    const { error } = await admin.from("tag_trassen").insert(neu.slice(i, i + 200).map((x) => ({ spiel, ...x })));
+    if (error) throw new Fehler(500, error.message);
+  }
+  const bis = neu.reduce((m, x) => (x.datum > m ? x.datum : m), "");
+  await admin.from("admin_protokoll").insert({ admin_id: uid, aktion: "strecken_erzeugt", ziel: spiel, daten: { neu: neu.length, luecken, bis } });
+  return { neu: neu.length, luecken, bis };
 }
 
 // Spajanje: igrač dokazuje da posjeduje stari anonimni identitet njegovim (osvježenim) tokenom.
@@ -1298,8 +1207,6 @@ Deno.serve(async (req) => {
         return json(await aktionAntwort(b));
       case "hin":
         return json(await aktionHin(uid, b));
-      case "rueck":
-        return json(await aktionRueck(uid, b));
       case "fahrt":
         return json(await aktionFahrt(uid, b));
       case "zusammenfuehren":
@@ -1316,6 +1223,17 @@ Deno.serve(async (req) => {
         return json(await aktionTagesstand(uid, b));
       case "preracun":
         return json(await aktionPreracun(uid, aal, b));
+      case "trassen":
+        return json(await aktionTrassen(uid, aal, b));
+      case "testdaten":
+        await adminPruefen(uid, aal);
+        // 61-06: kod testnih podataka admin vidi pravi tekst greške (korak + poruka baze) umjesto „serverfehler“
+        try {
+          return json(await testdatenSchritt(admin, uid, b, { spielDaten, heute, fehler: (s, c) => new Fehler(s, c) }));
+        } catch (e) {
+          if (e instanceof Fehler) throw e;
+          throw new Fehler(500, `testdaten ${String(b.schritt)}: ${e instanceof Error ? e.message : String(e)}`);
+        }
       case "abo_verwalten":
         return json(await aktionAboVerwalten(uid));
       default:

@@ -1,15 +1,15 @@
 "use client";
 // Sprint 06b – Wie weit? Abo i proba (odluke Kresimira 20. 11. 2026, A_Doku/AC_Sprint/06_Sprint…, odjeljak 06b):
 // - Abo 3,99 €/mj ili 29,99 €/god preko Paddlea; prije kupnje prijava e-poštom; otkaz jednim klikom
-// - proba bez kartice, jednom po računu – Sprint 37-05 (odluka Kresimira 26. 11. 2026): 7 dana, bez Paddlea i bez izbora Regio lige
-//   (Regio je besplatan uz prijavu); pokazuje preglede kao Abo, inače obični Konto (granice liga i karte bez Aboa)
+// - proba bez kartice, jednom po računu – Sprint 37-05 (odluka Kresimira 26. 11. 2026): 7 dana, bez Paddlea;
+//   pokazuje preglede kao Abo, inače obični Konto (granice liga i karte bez Aboa)
 // - bez lažne hitnosti; kupnja usred probe: igra iskreno kaže da proba završava
 // Ovdje je samo prikaz – prava provjeravaju baza (mein_status, recht) i Edge funkcije.
 import { useCallback, useEffect, useState } from "react";
 import { ABO_EVENT, ABO_PREISE, KAUF_BEREIT, kaufen } from "@/lib/abo";
 import { D, SPIELE, SPIEL_ID, ST } from "@/lib/spieldaten";
 import { fahrgastOeffnen } from "./Konto";
-import { LIGA_EVENT, ligaInfo, regioWiederOffen } from "@/lib/liga";
+import { LIGA_EVENT, ligaInfo } from "@/lib/liga";
 import { Fuss, Kopf } from "./Teile";
 import Karte from "./Karte";
 import { heutigerTag } from "./spiel/allgemein";
@@ -25,10 +25,6 @@ const berlinTag = (ms: number) => {
   return Date.parse(`${d}T12:00:00Z`) / 86400000;
 };
 const tageBis = (iso: string | null | undefined) => (iso ? Math.max(0, Math.round(berlinTag(Date.parse(iso)) - berlinTag(Date.now()))) : 0);
-const regioName = (id: string | null | undefined) => {
-  const s = SPIELE.find((x) => x.id === id);
-  return s ? t("liga.regio_name", { kurz: s.kurz || s.name }) : id ?? "";
-};
 const nbsp = (s: string) => s.replace(/ /g, " "); // „3,99 €“ ne lomi se između broja i valute
 
 export function aboGeaendert() {
@@ -219,56 +215,3 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
   );
 }
 
-// Regio igra bez prava: umjesto igre kratka stranica (server ionako odbija vožnju – 403)
-// Odluka Kresimira 23. 11. 2026: Regio lige su BESPLATNE uz prijavu (e-pošta) – „ako smo besplatni, onda smo besplatni“.
-// Gost vidi poziv na prijavu; prijavljeni ovdje ne dolazi (recht 'spiel' = prijavljen). Abo/proba ostaju za fazu pretplate.
-export function RegioSperre({ status, nav, geschlossen = false }: { status: AboStatus | null; nav: React.ReactNode; geschlossen?: boolean }) {
-  const name = regioName(SPIEL_ID);
-  // Test 24. 11. 2026 (odluka Kresimira): liga je otvorena samo na dan kad trokut Bundeslige prolazi kroz regiju
-  const wieder = geschlossen ? regioWiederOffen(ligaInfo(SPIEL_ID)) : null;
-  const angemeldet = !!status?.angemeldet;
-  // Sprint 31 (F4, odluka Kresimira 24. 11. 2026): gost vidi današnji trokut i kartu regije kao mamac
-  const tag = D.tage[heutigerTag() - 1];
-  return (
-    <main className="seite">
-      <Kopf nav={nav} />
-      {tag && (
-        <div className="karte-rahmen">
-          <Karte netz={D.netz} felder={D.felder} zustand={{}} pfad={null} kamera="ganz" vonIds={tag.stationen} />
-        </div>
-      )}
-      <section className="karte-text">
-        <h1 className="ansicht-titel">{name}</h1>
-        {tag && !geschlossen && (
-          <p>
-            {tx("regio.heute", { stationen: <b key="s">{tag.stationen.map((id) => ST[id]?.name ?? id).join(" · ")}</b> })}
-          </p>
-        )}
-        {geschlossen ? (
-          <p>
-            {t("regio.geschlossen")}
-            {wieder ? (wieder === "morgen" ? t("regio.wieder_morgen") : t("regio.wieder_am", { datum: wieder })) : "."}
-          </p>
-        ) : (
-          <p>{t("regio.kostenlos", { n: D.regeln.fragen_pro_tag ?? 6 })}</p>
-        )}
-        {angemeldet && !geschlossen && <p className="leise">{t("regio.neu_laden_hinweis")}</p>}
-        <div className="zeile">
-          {geschlossen ? null : !angemeldet ? (
-            <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
-              {t("regio.anmelden_mitspielen")}
-            </button>
-          ) : (
-            <button className="knopf haupt" onClick={() => window.location.reload()}>
-              {t("fehler.neu_laden")}
-            </button>
-          )}
-          <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: "de" }))}>
-            {t("spiel.zur_bundesliga")}
-          </button>
-        </div>
-      </section>
-      <Fuss />
-    </main>
-  );
-}

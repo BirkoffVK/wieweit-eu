@@ -11,11 +11,11 @@ import type { Ende } from "@/lib/fahrt";
 import { prozText } from "@/lib/spieldaten";
 import { ergebnisseLaden } from "@/lib/speicher";
 
-import { t, tn, tx } from "@/lib/texte";
-type Richtung = "hin" | "rueck";
-const istHisto = (h: Tagesstand["rueck"]): h is Histogramm => !!h && Array.isArray((h as Histogramm).bins);
+import { t, tx } from "@/lib/texte";
+const istHisto = (h: Tagesstand["hin"]): h is Histogramm => !!h && Array.isArray((h as Histogramm).bins);
 
-export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: Ende | null; rueck: Ende | null }) {
+// Sprint 60: samo jedna vožnja dnevno (bez Rückfahrta)
+export default function Vergleich({ datum, hin }: { datum: string; hin: Ende | null }) {
   const [stand, setStand] = useState<Tagesstand | null>(null);
   // Sprint 28 (C5): vlastiti prosjek ranijih dana (spremljeni rezultati u pregledniku, bez današnjeg)
   const [eigenSchnitt, setEigenSchnitt] = useState<number | null>(null);
@@ -23,13 +23,7 @@ export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: E
     const frueher = Object.values(ergebnisseLaden()).filter((e) => e.datum !== datum && !e.hin?.radar);
     setEigenSchnitt(frueher.length ? frueher.reduce((s, e) => s + e.proz, 0) / frueher.length : null);
   }, [datum]);
-  const [tab, setTab] = useState<Richtung>(rueck ? "rueck" : "hin");
-  const mitRueck = !!rueck;
-  useEffect(() => {
-    if (mitRueck) setTab("rueck");
-  }, [mitRueck]);
-
-  const schluessel = `${datum}|${hin?.proz}|${hin?.radar}|${rueck?.proz}|${rueck?.radar}`;
+  const schluessel = `${datum}|${hin?.proz}|${hin?.radar}`;
   useEffect(() => {
     if (!SERVER_AKTIV || !hin) return;
     let aus = false;
@@ -40,7 +34,6 @@ export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: E
           datum,
           hin: hin.proz,
           hin_radar: !!hin.radar,
-          ...(rueck ? { rueck: rueck.proz, rueck_radar: !!rueck.radar } : {}),
         });
         if (!aus) setStand(s);
       } catch {
@@ -60,8 +53,8 @@ export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: E
 
   if (!SERVER_AKTIV || !hin || !stand) return null;
 
-  const h = tab === "rueck" ? stand.rueck : stand.hin;
-  const mein = tab === "rueck" ? rueck : hin;
+  const h = stand.hin;
+  const mein = hin;
 
   let inhalt: React.ReactNode;
   if (stand.fahrten < stand.min) {
@@ -79,12 +72,7 @@ export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: E
       </p>
     );
   } else if (!istHisto(h)) {
-    inhalt = (
-      <p className="vergleich-titel">
-        {tn("vergleich.erst_rueckfahrten", h?.n ?? 0)}
-        <span className="leise klein block">{t("vergleich.rueck_ab", { n: stand.min })}</span>
-      </p>
-    );
+    inhalt = null;
   } else {
     const andere = Math.max(1, h.n - (stand.offiziell ? 1 : 0));
     const weiter = Math.round((100 * (h.hinter ?? 0)) / andere);
@@ -145,18 +133,6 @@ export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: E
     <section className="kasten vergleich">
       {/* Test 24. 11. 2026 (Kresimir): bez naslova „Im Vergleich“ – rečenica „Weiter als …“ sama kaže što je */}
       <h3 className="sr">{t("vergleich.im_vergleich")}</h3>
-      <div className="vergleich-kopf">
-        {rueck ? (
-          <div className="chips vergleich-tabs">
-            <button className={tab === "hin" ? "an" : ""} onClick={() => setTab("hin")}>
-              {t("vergleich.tab_hin")}
-            </button>
-            <button className={tab === "rueck" ? "an" : ""} onClick={() => setTab("rueck")}>
-              {t("vergleich.tab_rueck")}
-            </button>
-          </div>
-        ) : null}
-      </div>
       {inhalt}
       {/* Sprint 25: broj vožnji samo uz histogram (ispod praga ga već kaže natpis); od 24. 11. u retku legende */}
     </section>

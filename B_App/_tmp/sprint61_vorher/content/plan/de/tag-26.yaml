@@ -1,0 +1,49 @@
+# Tag 26 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Berchtesgaden – Hamburg: 907 km über Bremerhaven
+#   Berchtesgaden – Trier: 746 km über Fulda
+#   Hamburg – Trier: 727 km über Düsseldorf, Kaiserslautern
+format: 2
+tag: 26
+netz: de
+stationen:
+  - berchtesgaden
+  - hamburg
+  - trier
+trassen:
+  berchtesgaden>hamburg:
+    ueber: [bremerhaven]
+    km: 907
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, eisenach, kassel, paderborn, bielefeld, osnabrueck, oldenburg, bremerhaven, hamburg]
+  hamburg>berchtesgaden:
+    ueber: [bremerhaven]
+    km: 907
+    ids: [hamburg, bremerhaven, oldenburg, osnabrueck, bielefeld, paderborn, kassel, eisenach, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>trier:
+    ueber: [fulda]
+    km: 746
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, frankfurt, wiesbaden, koblenz, trier]
+  trier>berchtesgaden:
+    ueber: [fulda]
+    km: 746
+    ids: [trier, koblenz, wiesbaden, frankfurt, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  hamburg>trier:
+    ueber: [duesseldorf, kaiserslautern]
+    km: 727
+    ids: [hamburg, bremen, osnabrueck, muenster, dortmund, essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, kaiserslautern, saarbruecken, trier]
+  trier>hamburg:
+    ueber: [kaiserslautern, duesseldorf]
+    km: 727
+    ids: [trier, saarbruecken, kaiserslautern, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen, dortmund, muenster, osnabrueck, bremen, hamburg]
+hinfahrt:
+  - kat_e01_03_02_07
+  - kat_e01_13_05_08
+  - kat_e01_12_03_02
+  - kat_e01_09_04_08
+  - kat_e01_22_03_01
+  - kat_e01_19_05_03
+  - kat_e01_04_04_05
+  - kat_e01_05_04_02
+routenfrage:
+  ersetzt_platz: 6

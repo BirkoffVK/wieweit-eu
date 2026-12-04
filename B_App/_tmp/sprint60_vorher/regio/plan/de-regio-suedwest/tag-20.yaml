@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 20, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Michelstadt – Freudenstadt: 309 km über Sigmaringen, Villingen-Schwenningen
+#   Michelstadt – Eschwege: 304 km über Wiesbaden, Korbach
+#   Freudenstadt – Eschwege: 380 km über Michelstadt
+format: 2
+tag: 20
+netz: de-regio-suedwest
+stationen:
+  - michelstadt
+  - freudenstadt
+  - eschwege
+trassen:
+  michelstadt>freudenstadt:
+    ueber: [sigmaringen, villingen_schwenningen]
+    km: 309
+    ids: [michelstadt, heilbronn, stuttgart, tuebingen, balingen, sigmaringen, tuttlingen, villingen_schwenningen, rottweil, freudenstadt]
+  freudenstadt>michelstadt:
+    ueber: [villingen_schwenningen, sigmaringen]
+    km: 309
+    ids: [freudenstadt, rottweil, villingen_schwenningen, tuttlingen, sigmaringen, balingen, tuebingen, stuttgart, heilbronn, michelstadt]
+  michelstadt>eschwege:
+    ueber: [wiesbaden, korbach]
+    km: 304
+    ids: [michelstadt, darmstadt, wiesbaden, bad_homburg, giessen, marburg, korbach, kassel, eschwege]
+  eschwege>michelstadt:
+    ueber: [korbach, wiesbaden]
+    km: 304
+    ids: [eschwege, kassel, korbach, marburg, giessen, bad_homburg, wiesbaden, darmstadt, michelstadt]
+  freudenstadt>eschwege:
+    ueber: [michelstadt]
+    km: 380
+    ids: [freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, michelstadt, darmstadt, frankfurt, hanau, fulda, bad_hersfeld, eschwege]
+  eschwege>freudenstadt:
+    ueber: [michelstadt]
+    km: 380
+    ids: [eschwege, bad_hersfeld, fulda, hanau, frankfurt, darmstadt, michelstadt, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt]
+hinfahrt:
+  - kat_suedwest_e90_09_02_09
+  - kat_suedwest_e90_07_02_04
+  - kat_suedwest_e90_14_05_09
+  - kat_suedwest_e90_24_01_09
+  - kat_suedwest_e90_18_05_04
+  - kat_suedwest_e90_02_05_04

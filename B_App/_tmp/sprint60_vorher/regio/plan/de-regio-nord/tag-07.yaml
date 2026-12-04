@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 7, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Leer (Ostfriesland) – Hannover: 308 km über Gifhorn
+#   Leer (Ostfriesland) – Eckernförde: 361 km über Verden (Aller), Bad Oldesloe
+#   Hannover – Eckernförde: 360 km über Nienburg/Weser, Uelzen
+format: 2
+tag: 7
+netz: de-regio-nord
+stationen:
+  - leer
+  - hannover
+  - eckernfoerde
+trassen:
+  leer>hannover:
+    ueber: [gifhorn]
+    km: 308
+    ids: [leer, oldenburg, bremen, verden, soltau, celle, gifhorn, peine, hannover]
+  hannover>leer:
+    ueber: [gifhorn]
+    km: 308
+    ids: [hannover, peine, gifhorn, celle, soltau, verden, bremen, oldenburg, leer]
+  leer>eckernfoerde:
+    ueber: [verden, bad_oldesloe]
+    km: 361
+    ids: [leer, oldenburg, bremen, verden, soltau, hamburg, bad_oldesloe, neumuenster, kiel, eckernfoerde]
+  eckernfoerde>leer:
+    ueber: [bad_oldesloe, verden]
+    km: 361
+    ids: [eckernfoerde, kiel, neumuenster, bad_oldesloe, hamburg, soltau, verden, bremen, oldenburg, leer]
+  hannover>eckernfoerde:
+    ueber: [nienburg_weser, uelzen]
+    km: 360
+    ids: [hannover, nienburg_weser, verden, soltau, uelzen, lueneburg, hamburg, elmshorn, itzehoe, rendsburg, eckernfoerde]
+  eckernfoerde>hannover:
+    ueber: [uelzen, nienburg_weser]
+    km: 360
+    ids: [eckernfoerde, rendsburg, itzehoe, elmshorn, hamburg, lueneburg, uelzen, soltau, verden, nienburg_weser, hannover]
+hinfahrt:
+  - kat_nord_e90_16_02_01
+  - kat_nord_e90_08_05_06
+  - kat_nord_e90_02_04_06
+  - kat_nord_e90_18_04_06
+  - kat_nord_e90_04_04_01
+  - kat_nord_e90_11_05_01

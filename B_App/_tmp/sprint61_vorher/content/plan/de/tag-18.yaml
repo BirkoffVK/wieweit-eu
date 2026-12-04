@@ -1,0 +1,49 @@
+# Tag 18 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Köln – München: 737 km über Passau
+#   Köln – Potsdam: 791 km über Braunschweig, Hamburg
+#   München – Potsdam: 703 km über Ulm, Bamberg
+format: 2
+tag: 18
+netz: de
+stationen:
+  - koeln
+  - muenchen
+  - potsdam
+trassen:
+  koeln>muenchen:
+    ueber: [passau]
+    km: 737
+    ids: [koeln, bonn, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, regensburg, passau, bad_fuessing, muenchen]
+  muenchen>koeln:
+    ueber: [passau]
+    km: 737
+    ids: [muenchen, bad_fuessing, passau, regensburg, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, bonn, koeln]
+  koeln>potsdam:
+    ueber: [braunschweig, hamburg]
+    km: 791
+    ids: [koeln, duesseldorf, essen, dortmund, paderborn, hannover, braunschweig, lueneburg, hamburg, luebeck, schwerin, neuruppin, potsdam]
+  potsdam>koeln:
+    ueber: [hamburg, braunschweig]
+    km: 791
+    ids: [potsdam, neuruppin, schwerin, luebeck, hamburg, lueneburg, braunschweig, hannover, paderborn, dortmund, essen, duesseldorf, koeln]
+  muenchen>potsdam:
+    ueber: [ulm, bamberg]
+    km: 703
+    ids: [muenchen, augsburg, ulm, goeppingen, nuernberg, bamberg, bayreuth, jena, halle, wittenberg, potsdam]
+  potsdam>muenchen:
+    ueber: [bamberg, ulm]
+    km: 703
+    ids: [potsdam, wittenberg, halle, jena, bayreuth, bamberg, nuernberg, goeppingen, ulm, augsburg, muenchen]
+hinfahrt:
+  - pflanzenteile
+  - kat_e01_18_01_10
+  - kat_e01_17_01_09
+  - kat_e01_14_03_05
+  - kat_e01_07_04_09
+  - kat_e01_05_01_03
+  - kat_e01_20_06_07
+  - kat_e01_09_05_02
+routenfrage:
+  ersetzt_platz: 5

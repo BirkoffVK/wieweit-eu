@@ -37,7 +37,7 @@ const quelle = yaml.load(fs.readFileSync(path.join(CONTENT, "erfolge.yaml"), "ut
 // metrike koje računa public.fortschritt_berechnen (37-06)
 const METRIKEN = new Set([
   "fahrten", "ziele", "km", "raketen", "perfekt", "geblitzt", "mitternacht", "fruehaufsteher", "punktlandung", "knapp_daneben",
-  "doppelrakete", "heimspiel", "feiertag", "antworten_anerkannt", "serie_max", "grosser_tag", "regio_ligen", "einsamer_wolf", "seltenste",
+  "doppelrakete", "heimspiel", "feiertag", "antworten_anerkannt", "serie_max", "grosser_tag", "einsamer_wolf", "seltenste",
   "tagesbester", "duelle", "duell_siege", "duell_remis", "duell_perfekt", "duell_serie_max", "duell_elo_max", "aufholjagd",
   "gruppen_gestartet", "gruppensiege", "volle_zehn", "ligen", "ligen_gegruendet", "mitspieler", "liga_tagessiege", "werber",
   "fruehzug", "pendlerzug", "duell_fenster", "flaeche_proz", "bahnhoefe_proz", "laender_ganz",

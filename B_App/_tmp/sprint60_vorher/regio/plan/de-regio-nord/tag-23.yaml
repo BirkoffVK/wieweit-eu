@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 23, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Cloppenburg – Neumünster: 329 km über Diepholz, Lüneburg
+#   Cloppenburg – Peine: 305 km über Leer (Ostfriesland)
+#   Neumünster – Peine: 308 km über Heide
+format: 2
+tag: 23
+netz: de-regio-nord
+stationen:
+  - cloppenburg
+  - neumuenster
+  - peine
+trassen:
+  cloppenburg>neumuenster:
+    ueber: [diepholz, lueneburg]
+    km: 329
+    ids: [cloppenburg, diepholz, nienburg_weser, verden, soltau, lueneburg, hamburg, elmshorn, neumuenster]
+  neumuenster>cloppenburg:
+    ueber: [lueneburg, diepholz]
+    km: 329
+    ids: [neumuenster, elmshorn, hamburg, lueneburg, soltau, verden, nienburg_weser, diepholz, cloppenburg]
+  cloppenburg>peine:
+    ueber: [leer]
+    km: 305
+    ids: [cloppenburg, papenburg, leer, oldenburg, bremen, verden, nienburg_weser, hannover, peine]
+  peine>cloppenburg:
+    ueber: [leer]
+    km: 305
+    ids: [peine, hannover, nienburg_weser, verden, bremen, oldenburg, leer, papenburg, cloppenburg]
+  neumuenster>peine:
+    ueber: [heide]
+    km: 308
+    ids: [neumuenster, rendsburg, heide, itzehoe, elmshorn, hamburg, soltau, celle, peine]
+  peine>neumuenster:
+    ueber: [heide]
+    km: 308
+    ids: [peine, celle, soltau, hamburg, elmshorn, itzehoe, heide, rendsburg, neumuenster]
+hinfahrt:
+  - kat_nord_e90_03_03_06
+  - kat_nord_e90_14_04_01
+  - kat_nord_e90_18_04_01
+  - kat_nord_e90_21_06_01
+  - kat_nord_e90_24_04_01
+  - kat_nord_e90_23_06_01

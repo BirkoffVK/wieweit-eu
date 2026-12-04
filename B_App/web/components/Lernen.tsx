@@ -16,7 +16,6 @@ import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
 import { LinienKarte } from "./lernen/LinienKarte";
-import { RegioFahrtKarte } from "./lernen/RegioFahrtKarte";
 import { KartenFeld } from "./ui/KartenFeld";
 import { lernDatenLaden } from "@/lib/lernenDaten";
 import { LernFahrt } from "./lernen/LernFahrt";
@@ -35,7 +34,9 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   const [stand, setStand] = useState<LernStand>(() => standLaden(ziel));
   const [fahrt, setFahrt] = useState<LernFrage[] | null>(null);
   const [vorFahrt, setVorFahrt] = useState<VorFahrt | null>(null); // stanje prije vožnje (za dolazak: što je novo osvojeno)
-  const [fahrtRichtig, setFahrtRichtig] = useState(0); // položaj vlaka na Regio karti u ovoj vožnji (točno +1, krivo −1)
+  const [fahrtRichtig, setFahrtRichtig] = useState(0); // točni odgovori u ovoj vožnji (točno +1, krivo −1)
+  // 60-10 (odluka Kresimira 4. 12. 2026): prvo izbornik linija (bez karte), zatim otvorena linija (karta: vlak do spremljene točke)
+  const [menu, setMenu] = useState(true);
   const [ankunft, setAnkunft] = useState<{ richtig: number; von: number } | null>(null);
   const [kontrolle, setKontrolle] = useState<{ linie: string; zone: string } | null>(null); // vožnja je Kontrolni kolodvor
   const [kErgebnis, setKErgebnis] = useState<{ linie: string; zone: string; richtig: number; von: number } | null>(null);
@@ -128,6 +129,12 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         stand={stand}
         linie={linie}
         linieSetzen={linieSetzen}
+        menu={menu}
+        oeffnen={(l) => {
+          linieSetzen(l);
+          setMenu(false);
+        }}
+        zurueck={() => setMenu(true)}
         mutter={mutter}
         ziel={ziel}
         zielSetzen={zielSetzen}
@@ -147,24 +154,19 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         }}
       />
     );
-  // raspored kao vožnja u glavnoj igri (1. 12. 2026, Kresimir): karta lijevo / sadržaj desno, na mobitelu mala karta gore;
-  // karta zemlje ciljnog jezika – danas samo Njemačka, zato samo kad učiš njemački i linija ima gradove
+  // 60-10 (odluka Kresimira 4. 12. 2026): karta samo između lekcija – otvorena linija (vlak od početka do spremljene točke) i dolazak
+  // nakon lekcije (vlak od stare do nove točke); izbornik linija i pitanja bez karte. Karta zemlje ciljnog jezika – danas samo Njemačka.
   const kartenStationen = daten && ziel === "de" && linie !== ZAHLEN_LINIE ? daten.stationen.filter((s) => s.linie === linie) : [];
-  // kolodvor igrača na velikoj karti (aktualna stanica linije) – odatle kreće vožnja na Regio karti
-  const fahrtStart = daten && linie !== ZAHLEN_LINIE ? kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)]?.ort.de : undefined;
-  // tijekom vožnje (i na liniji Brojevi) uvijek mala Regio karta kad se uči njemački (karta zemlje ciljnog jezika)
-  const mitKarte = (!!fahrt && ziel === "de") || (kartenStationen.length > 0 && kartenStationen.every((s) => s.ort.de && ORT_NAME[s.ort.de]));
+  const kartenOk = kartenStationen.length > 0 && kartenStationen.every((s) => s.ort.de && ORT_NAME[s.ort.de]);
+  const kartePhase = !daten || fahrt || kErgebnis || !kartenOk ? null : ankunft && vorFahrt ? "ankunft" : !menu ? "linie" : null;
+  const aktStation = kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)] ?? null;
+  const vonIdx = kartePhase === "ankunft" && vorFahrt?.linie === linie ? vorFahrt.zug : 0;
   return (
-    <main className={`${mitKarte ? "seite lernen-seite" : "seite ohne-karte lernen-seite"}${fahrt ? " lernen-faehrt" : ""}`}>
+    <main className={`${kartePhase ? "seite lernen-seite" : "seite ohne-karte lernen-seite"}${fahrt ? " lernen-faehrt" : ""}`}>
       <Kopf nav={nav} />
-      {mitKarte && daten && (
+      {kartePhase && (
         <KartenFeld mini klasse="lernen-karte">
-          {/* tijekom vožnje: Regio karta, vlak ide stanicu naprijed za svaki točan odgovor (odluka Kresimira 2. 12. 2026); inače linija na glavnoj karti */}
-          {fahrt ? (
-            <RegioFahrtKarte startOrt={fahrtStart} schritte={fahrt.length} position={fahrtRichtig} />
-          ) : (
-            <LinienKarte stationen={kartenStationen} stand={stand} akt={kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)] ?? null} farbe={linienFarbe(linie)} />
-          )}
+          <LinienKarte key={`${linie}|${kartePhase}`} stationen={kartenStationen} stand={stand} akt={aktStation} farbe={linienFarbe(linie)} vonIdx={vonIdx} />
         </KartenFeld>
       )}
       <section className="karte-text lernen">

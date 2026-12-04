@@ -30,7 +30,7 @@ const CF_NAME = "Cloudflare Web Analytics"; // texte:ignore – naziv proizvoda
 const SPALTEN: [string, TextKey][] = [
   ["periode", "admin.st_sp_periode"], ["tage", "admin.st_sp_tage"], ["aktive_schnitt", "admin.st_sp_aktive_schnitt"], ["aktive_gesamt", "admin.st_sp_aktive_gesamt"],
   ["neue", "admin.st_sp_neue"], ["gaeste_schnitt", "admin.st_sp_gaeste_schnitt"], ["angemeldet_schnitt", "admin.st_sp_angemeldet_schnitt"], ["fahrten", "admin.st_sp_fahrten"],
-  ["fahrten_rueck", "admin.st_sp_fahrten_rueck"], ["km_schnitt", "admin.st_sp_km_schnitt"], ["proz_schnitt", "admin.st_sp_proz_schnitt"], ["perfekt", "admin.st_sp_perfekt"],
+  ["km_schnitt", "admin.st_sp_km_schnitt"], ["proz_schnitt", "admin.st_sp_proz_schnitt"], ["perfekt", "admin.st_sp_perfekt"],
   ["duell_spieler_schnitt", "admin.st_sp_duell_spieler_schnitt"], ["duelle_neu", "admin.st_sp_duelle_neu"], ["duelle_beendet", "admin.st_sp_duelle_beendet"],
   ["antworten_neu", "admin.st_sp_antworten_neu"], ["moderiert", "admin.st_sp_moderiert"], ["ligen_neu", "admin.st_sp_ligen_neu"], ["liga_beitritte", "admin.st_sp_liga_beitritte"],
 ];

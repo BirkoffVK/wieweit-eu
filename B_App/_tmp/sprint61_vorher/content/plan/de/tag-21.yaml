@@ -1,0 +1,49 @@
+# Tag 21 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Zwickau – Sylt: 829 km über Bamberg, Göttingen
+#   Zwickau – Freiburg im Breisgau: 705 km über Göttingen
+#   Sylt – Freiburg im Breisgau: 967 km über Göttingen, Kaiserslautern
+format: 2
+tag: 21
+netz: de
+stationen:
+  - zwickau
+  - sylt
+  - freiburg
+trassen:
+  zwickau>sylt:
+    ueber: [bamberg, goettingen]
+    km: 829
+    ids: [zwickau, bayreuth, bamberg, eisenach, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>zwickau:
+    ueber: [goettingen, bamberg]
+    km: 829
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, eisenach, bamberg, bayreuth, zwickau]
+  zwickau>freiburg:
+    ueber: [goettingen]
+    km: 705
+    ids: [zwickau, jena, erfurt, eisenach, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  freiburg>zwickau:
+    ueber: [goettingen]
+    km: 705
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, eisenach, erfurt, jena, zwickau]
+  sylt>freiburg:
+    ueber: [goettingen, kaiserslautern]
+    km: 967
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, kaiserslautern, karlsruhe, baden_baden, freiburg]
+  freiburg>sylt:
+    ueber: [kaiserslautern, goettingen]
+    km: 967
+    ids: [freiburg, baden_baden, karlsruhe, kaiserslautern, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+hinfahrt:
+  - kat_e01_05_05_08
+  - kat_e01_06_03_08
+  - kat_e01_23_04_01
+  - kat_e01_24_04_07
+  - kat_e01_19_06_04
+  - kat_e01_04_03_01
+  - kat_e01_08_01_06
+  - kat_e01_22_04_10
+routenfrage:
+  ersetzt_platz: 6

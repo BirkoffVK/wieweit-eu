@@ -1,0 +1,49 @@
+# Tag 16 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Flensburg – Bonn: 753 km über Bremen, Frankfurt am Main
+#   Flensburg – Dresden: 771 km über Bremerhaven
+#   Bonn – Dresden: 726 km über Essen, Cottbus
+format: 2
+tag: 16
+netz: de
+stationen:
+  - flensburg
+  - bonn
+  - dresden
+trassen:
+  flensburg>bonn:
+    ueber: [bremen, frankfurt]
+    km: 753
+    ids: [flensburg, kiel, hamburg, bremen, osnabrueck, bielefeld, paderborn, marburg, frankfurt, wiesbaden, koblenz, bonn]
+  bonn>flensburg:
+    ueber: [frankfurt, bremen]
+    km: 753
+    ids: [bonn, koblenz, wiesbaden, frankfurt, marburg, paderborn, bielefeld, osnabrueck, bremen, hamburg, kiel, flensburg]
+  flensburg>dresden:
+    ueber: [bremerhaven]
+    km: 771
+    ids: [flensburg, kiel, hamburg, bremerhaven, bremen, hannover, braunschweig, magdeburg, halle, leipzig, chemnitz, dresden]
+  dresden>flensburg:
+    ueber: [bremerhaven]
+    km: 771
+    ids: [dresden, chemnitz, leipzig, halle, magdeburg, braunschweig, hannover, bremen, bremerhaven, hamburg, kiel, flensburg]
+  bonn>dresden:
+    ueber: [essen, cottbus]
+    km: 726
+    ids: [bonn, koeln, duesseldorf, essen, dortmund, paderborn, hannover, braunschweig, magdeburg, wittenberg, cottbus, dresden]
+  dresden>bonn:
+    ueber: [cottbus, essen]
+    km: 726
+    ids: [dresden, cottbus, wittenberg, magdeburg, braunschweig, hannover, paderborn, dortmund, essen, duesseldorf, koeln, bonn]
+hinfahrt:
+  - kat_e01_21_01_02
+  - kat_e01_15_04_06
+  - kat_e01_06_05_06
+  - kat_e01_24_03_02
+  - kat_e01_05_01_05
+  - kat_e01_08_06_09
+  - planeten
+  - kat_e01_23_06_03
+routenfrage:
+  ersetzt_platz: 5

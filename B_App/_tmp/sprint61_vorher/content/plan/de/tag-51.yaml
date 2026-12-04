@@ -1,0 +1,49 @@
+# Tag 51 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Kiel – Görlitz: 738 km über Bremerhaven
+#   Kiel – Mainz: 762 km über Heilbronn
+#   Görlitz – Mainz: 718 km über Cottbus, Siegen
+format: 2
+tag: 51
+netz: de
+stationen:
+  - kiel
+  - goerlitz
+  - mainz
+trassen:
+  kiel>goerlitz:
+    ueber: [bremerhaven]
+    km: 738
+    ids: [kiel, hamburg, bremerhaven, bremen, hannover, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
+  goerlitz>kiel:
+    ueber: [bremerhaven]
+    km: 738
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, hannover, bremen, bremerhaven, hamburg, kiel]
+  kiel>mainz:
+    ueber: [heilbronn]
+    km: 762
+    ids: [kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, heidelberg, mannheim, mainz]
+  mainz>kiel:
+    ueber: [heilbronn]
+    km: 762
+    ids: [mainz, mannheim, heidelberg, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel]
+  goerlitz>mainz:
+    ueber: [cottbus, siegen]
+    km: 718
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, koblenz, wiesbaden, mainz]
+  mainz>goerlitz:
+    ueber: [siegen, cottbus]
+    km: 718
+    ids: [mainz, wiesbaden, koblenz, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, wittenberg, cottbus, goerlitz]
+hinfahrt:
+  - kat_e01_22_01_08
+  - kat_e01_18_03_01
+  - kat_e01_17_05_02
+  - kat_e01_07_05_07
+  - kat_e01_04_02_05
+  - kat_e01_01_04_08
+  - kat_e01_08_02_08
+  - kat_e01_14_03_10
+routenfrage:
+  ersetzt_platz: 5

@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 5, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Weiden in der Oberpfalz – Neu-Ulm: 313 km über Straubing
+#   Weiden in der Oberpfalz – Würzburg: 309 km über Regensburg, Ingolstadt
+#   Neu-Ulm – Würzburg: 304 km über Neumarkt in der Oberpfalz
+format: 2
+tag: 5
+netz: de-regio-bayern
+stationen:
+  - weiden
+  - neu_ulm
+  - wuerzburg
+trassen:
+  weiden>neu_ulm:
+    ueber: [straubing]
+    km: 313
+    ids: [weiden, cham, straubing, landshut, freising, augsburg, neu_ulm]
+  neu_ulm>weiden:
+    ueber: [straubing]
+    km: 313
+    ids: [neu_ulm, augsburg, freising, landshut, straubing, cham, weiden]
+  weiden>wuerzburg:
+    ueber: [regensburg, ingolstadt]
+    km: 309
+    ids: [weiden, amberg, regensburg, ingolstadt, eichstaett, gunzenhausen, ansbach, rothenburg, wuerzburg]
+  wuerzburg>weiden:
+    ueber: [ingolstadt, regensburg]
+    km: 309
+    ids: [wuerzburg, rothenburg, ansbach, gunzenhausen, eichstaett, ingolstadt, regensburg, amberg, weiden]
+  neu_ulm>wuerzburg:
+    ueber: [neumarkt]
+    km: 304
+    ids: [neu_ulm, donauwoerth, eichstaett, neumarkt, nuernberg, ansbach, rothenburg, wuerzburg]
+  wuerzburg>neu_ulm:
+    ueber: [neumarkt]
+    km: 304
+    ids: [wuerzburg, rothenburg, ansbach, nuernberg, neumarkt, eichstaett, donauwoerth, neu_ulm]
+hinfahrt:
+  - kat_bayern_e90_24_04_10
+  - kat_bayern_e90_04_01_10
+  - kat_bayern_e90_14_05_10
+  - kat_bayern_e90_11_01_05
+  - kat_bayern_e90_08_03_10
+  - kat_bayern_e90_19_01_05

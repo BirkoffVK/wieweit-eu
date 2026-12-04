@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 18, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Alsfeld – Tuttlingen: 385 km über Balingen
+#   Alsfeld – Heidelberg: 307 km über Bad Mergentheim
+#   Tuttlingen – Heidelberg: 305 km über Michelstadt, Darmstadt
+format: 2
+tag: 18
+netz: de-regio-suedwest
+stationen:
+  - alsfeld
+  - tuttlingen
+  - heidelberg
+trassen:
+  alsfeld>tuttlingen:
+    ueber: [balingen]
+    km: 385
+    ids: [alsfeld, marburg, giessen, bad_homburg, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, rottweil, tuttlingen]
+  tuttlingen>alsfeld:
+    ueber: [balingen]
+    km: 385
+    ids: [tuttlingen, rottweil, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, bad_homburg, giessen, marburg, alsfeld]
+  alsfeld>heidelberg:
+    ueber: [bad_mergentheim]
+    km: 307
+    ids: [alsfeld, fulda, hanau, wertheim, bad_mergentheim, heilbronn, heidelberg]
+  heidelberg>alsfeld:
+    ueber: [bad_mergentheim]
+    km: 307
+    ids: [heidelberg, heilbronn, bad_mergentheim, wertheim, hanau, fulda, alsfeld]
+  tuttlingen>heidelberg:
+    ueber: [michelstadt, darmstadt]
+    km: 305
+    ids: [tuttlingen, rottweil, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, mannheim, heidelberg]
+  heidelberg>tuttlingen:
+    ueber: [darmstadt, michelstadt]
+    km: 305
+    ids: [heidelberg, mannheim, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, rottweil, tuttlingen]
+hinfahrt:
+  - kat_suedwest_e90_09_03_09
+  - kat_suedwest_e90_23_04_09
+  - kat_suedwest_e90_01_05_10
+  - kat_suedwest_e90_20_04_09
+  - kat_suedwest_e90_16_03_09
+  - kat_suedwest_e90_06_05_04

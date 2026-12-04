@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 19, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Karlsruhe – Ravensburg: 302 km über Heidelberg, Schwäbisch Hall
+#   Karlsruhe – Limburg an der Lahn: 314 km über Schwäbisch Hall, Hanau
+#   Ravensburg – Limburg an der Lahn: 382 km über Wertheim, Michelstadt
+format: 2
+tag: 19
+netz: de-regio-suedwest
+stationen:
+  - karlsruhe
+  - ravensburg
+  - limburg
+trassen:
+  karlsruhe>ravensburg:
+    ueber: [heidelberg, schwaebisch_hall]
+    km: 302
+    ids: [karlsruhe, bruchsal, heidelberg, heilbronn, schwaebisch_hall, aalen, heidenheim, ulm, biberach, ravensburg]
+  ravensburg>karlsruhe:
+    ueber: [schwaebisch_hall, heidelberg]
+    km: 302
+    ids: [ravensburg, biberach, ulm, heidenheim, aalen, schwaebisch_hall, heilbronn, heidelberg, bruchsal, karlsruhe]
+  karlsruhe>limburg:
+    ueber: [schwaebisch_hall, hanau]
+    km: 314
+    ids: [karlsruhe, bruchsal, heilbronn, schwaebisch_hall, bad_mergentheim, wertheim, hanau, frankfurt, bad_homburg, limburg]
+  limburg>karlsruhe:
+    ueber: [hanau, schwaebisch_hall]
+    km: 314
+    ids: [limburg, bad_homburg, frankfurt, hanau, wertheim, bad_mergentheim, schwaebisch_hall, heilbronn, bruchsal, karlsruhe]
+  ravensburg>limburg:
+    ueber: [wertheim, michelstadt]
+    km: 382
+    ids: [ravensburg, biberach, ulm, heidenheim, aalen, crailsheim, bad_mergentheim, wertheim, michelstadt, darmstadt, wiesbaden, limburg]
+  limburg>ravensburg:
+    ueber: [michelstadt, wertheim]
+    km: 382
+    ids: [limburg, wiesbaden, darmstadt, michelstadt, wertheim, bad_mergentheim, crailsheim, aalen, heidenheim, ulm, biberach, ravensburg]
+hinfahrt:
+  - kat_suedwest_e90_22_01_04
+  - kat_suedwest_e90_08_04_09
+  - kat_suedwest_e90_14_01_04
+  - kat_suedwest_e90_04_04_09
+  - kat_suedwest_e90_18_04_04
+  - kat_suedwest_e90_01_04_04

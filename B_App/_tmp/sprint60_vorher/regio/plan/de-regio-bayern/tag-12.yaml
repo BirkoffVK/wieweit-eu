@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 12, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Kissingen – Bad Tölz: 352 km über Erlangen
+#   Bad Kissingen – Neumarkt in der Oberpfalz: 304 km über Donauwörth
+#   Bad Tölz – Neumarkt in der Oberpfalz: 304 km über Cham
+format: 2
+tag: 12
+netz: de-regio-bayern
+stationen:
+  - bad_kissingen
+  - bad_toelz
+  - neumarkt
+trassen:
+  bad_kissingen>bad_toelz:
+    ueber: [erlangen]
+    km: 352
+    ids: [bad_kissingen, schweinfurt, bamberg, erlangen, nuernberg, gunzenhausen, noerdlingen, donauwoerth, augsburg, starnberg, bad_toelz]
+  bad_toelz>bad_kissingen:
+    ueber: [erlangen]
+    km: 352
+    ids: [bad_toelz, starnberg, augsburg, donauwoerth, noerdlingen, gunzenhausen, nuernberg, erlangen, bamberg, schweinfurt, bad_kissingen]
+  bad_kissingen>neumarkt:
+    ueber: [donauwoerth]
+    km: 304
+    ids: [bad_kissingen, schweinfurt, wuerzburg, rothenburg, ansbach, gunzenhausen, noerdlingen, donauwoerth, eichstaett, neumarkt]
+  neumarkt>bad_kissingen:
+    ueber: [donauwoerth]
+    km: 304
+    ids: [neumarkt, eichstaett, donauwoerth, noerdlingen, gunzenhausen, ansbach, rothenburg, wuerzburg, schweinfurt, bad_kissingen]
+  bad_toelz>neumarkt:
+    ueber: [cham]
+    km: 304
+    ids: [bad_toelz, starnberg, muenchen, freising, landshut, straubing, cham, amberg, neumarkt]
+  neumarkt>bad_toelz:
+    ueber: [cham]
+    km: 304
+    ids: [neumarkt, amberg, cham, straubing, landshut, freising, muenchen, starnberg, bad_toelz]
+hinfahrt:
+  - kat_bayern_e90_19_04_05
+  - kat_bayern_e90_07_06_05
+  - kat_bayern_e90_01_05_10
+  - kat_bayern_e90_11_03_05
+  - kat_bayern_e90_21_05_05
+  - kat_bayern_e90_24_05_10

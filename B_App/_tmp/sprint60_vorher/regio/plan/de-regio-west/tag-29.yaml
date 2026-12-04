@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 29, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Wuppertal – Bingen am Rhein: 308 km über Düren, Trier
+#   Wuppertal – Detmold: 337 km über Mayen
+#   Bingen am Rhein – Detmold: 354 km über Wuppertal
+format: 2
+tag: 29
+netz: de-regio-west
+stationen:
+  - wuppertal
+  - bingen
+  - detmold
+trassen:
+  wuppertal>bingen:
+    ueber: [dueren, trier]
+    km: 308
+    ids: [wuppertal, koeln, dueren, euskirchen, gerolstein, trier, idar_oberstein, bad_kreuznach, bingen]
+  bingen>wuppertal:
+    ueber: [trier, dueren]
+    km: 308
+    ids: [bingen, bad_kreuznach, idar_oberstein, trier, gerolstein, euskirchen, dueren, koeln, wuppertal]
+  wuppertal>detmold:
+    ueber: [mayen]
+    km: 337
+    ids: [wuppertal, koeln, bonn, mayen, koblenz, siegen, winterberg, brilon, paderborn, detmold]
+  detmold>wuppertal:
+    ueber: [mayen]
+    km: 337
+    ids: [detmold, paderborn, brilon, winterberg, siegen, koblenz, mayen, bonn, koeln, wuppertal]
+  bingen>detmold:
+    ueber: [wuppertal]
+    km: 354
+    ids: [bingen, koblenz, mayen, bonn, koeln, wuppertal, hagen, luedenscheid, soest, lippstadt, paderborn, detmold]
+  detmold>bingen:
+    ueber: [wuppertal]
+    km: 354
+    ids: [detmold, paderborn, lippstadt, soest, luedenscheid, hagen, wuppertal, koeln, bonn, mayen, koblenz, bingen]
+hinfahrt:
+  - kat_west_e90_08_04_03
+  - kat_west_e90_19_01_03
+  - kat_west_e90_13_06_03
+  - kat_west_e90_03_03_08
+  - kat_west_e90_04_05_08
+  - kat_west_e90_01_05_08

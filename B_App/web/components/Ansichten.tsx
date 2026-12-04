@@ -110,9 +110,8 @@ export type FahrtZeile = {
   nach: string;
   proz: number;
   km2: number;
-  km?: number; // 06b: koliko je daleko stigao (Hin + Rück km) – Fahrtenbuch kalendar
+  km?: number; // 06b: koliko je daleko stigao – Fahrtenbuch kalendar
   hin: { proz: number; radar?: boolean };
-  rueck: { proz: number; radar?: boolean; meister?: boolean } | null;
 };
 
 export function FahrtenListe({ liste }: { liste: FahrtZeile[] }) {
@@ -126,15 +125,13 @@ export function FahrtenListe({ liste }: { liste: FahrtZeile[] }) {
             {e.tag ? ` · ${t("spiel.tag_nr", { n: e.tag })}` : ""}
           </span>
           <span className="tl-strecke">
-            {ST[e.von]?.name ?? e.von} ⇄ {ST[e.nach]?.name ?? e.nach}
-            {e.rueck?.meister ? " 🏅" : ""}
+            {ST[e.von]?.name ?? e.von} → {ST[e.nach]?.name ?? e.nach}
           </span>
           <span className="tl-wert">
             <b>{prozText(e.proz)}</b>
           </span>
           <span className="tl-info">
             {t("fahrten.hin", { wert: e.hin.radar ? "📸" : prozText(e.hin.proz) })}
-            {e.rueck ? t("fahrten.rueck", { wert: e.rueck.radar ? "📸" : prozText(e.rueck.proz) }) : ""}
           </span>
         </li>
       ))}
@@ -148,7 +145,6 @@ export function StatistikTeil() {
   const n = liste.length;
   const schnitt = n ? liste.reduce((s, e) => s + e.proz, 0) / n : 0;
   const best = n ? Math.max(...liste.map((e) => e.proz)) : 0;
-  const meister = liste.filter((e) => e.rueck?.meister).length;
   return (
     <>
       <h2 className="abschnitt-titel">{t("stat.deine_bilanz")}</h2>
@@ -157,7 +153,6 @@ export function StatistikTeil() {
         <Kachel wert={streak(liste)} text={t("stat.serie_kurz")} />
         <Kachel wert={prozText(schnitt)} text={t("stat.schnitt_tag")} />
         <Kachel wert={prozText(best)} text={t("stat.bester_tag")} />
-        <Kachel wert={meister} text={t("stat.meister")} />
       </div>
       <h2 className="abschnitt-titel">{t("stat.deine_fahrten")}</h2>
       <FahrtenListe liste={liste} />
@@ -199,8 +194,6 @@ export function RegelnAnsicht({ nav }: { nav: React.ReactNode }) {
           <p>{t("regeln.antworten")}</p>
           <h3>{t("regeln.freundesligen_titel")}</h3>
           <p>{t("regeln.freundesligen")}</p>
-          <h3>{t("regeln.regio_titel")}</h3>
-          <p>{t("regeln.regio")}</p>
           <h3>{t("regeln.duell_titel")}</h3>
           <p>{t("regeln.duell")}</p>
           <h3>{t("regeln.bp_titel")}</h3>

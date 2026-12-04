@@ -64,7 +64,7 @@ export const euro = (v: unknown) => (v === null || v === undefined || v === "" ?
 const tOder = (key: string, ersatz: string) => (textDa(key) ? t(key) : ersatz);
 // naziv vozila iz datoteke jezika (fahrzeug.<id>)
 export const fahrzeugName = (id: string) => tOder(`fahrzeug.${id}`, id);
-// liga: glavna igra = Bundesliga, Regio bez naziva igre na početku
+// liga: de = Bundesliga, ostale igre pod svojim imenom
 export const ligaName = (d: PartnerDaten | null, id: string) => {
   if (id === "de") return t("liga.bundesliga");
   const s = d?.spiele.find((x) => x.id === id);

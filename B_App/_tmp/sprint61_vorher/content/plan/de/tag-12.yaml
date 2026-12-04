@@ -1,0 +1,49 @@
+# Tag 12 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Zwickau – Freiburg im Breisgau: 705 km über Göttingen
+#   Zwickau – Sylt: 720 km über Chemnitz, Hannover
+#   Freiburg im Breisgau – Sylt: 947 km über Lübeck
+format: 2
+tag: 12
+netz: de
+stationen:
+  - zwickau
+  - freiburg
+  - sylt
+trassen:
+  zwickau>freiburg:
+    ueber: [goettingen]
+    km: 705
+    ids: [zwickau, jena, erfurt, eisenach, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  freiburg>zwickau:
+    ueber: [goettingen]
+    km: 705
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, eisenach, erfurt, jena, zwickau]
+  zwickau>sylt:
+    ueber: [chemnitz, hannover]
+    km: 720
+    ids: [zwickau, chemnitz, leipzig, halle, magdeburg, braunschweig, hannover, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>zwickau:
+    ueber: [hannover, chemnitz]
+    km: 720
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, hannover, braunschweig, magdeburg, halle, leipzig, chemnitz, zwickau]
+  freiburg>sylt:
+    ueber: [luebeck]
+    km: 947
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, paderborn, hannover, lueneburg, luebeck, kiel, flensburg, sylt]
+  sylt>freiburg:
+    ueber: [luebeck]
+    km: 947
+    ids: [sylt, flensburg, kiel, luebeck, lueneburg, hannover, paderborn, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+hinfahrt:
+  - kat_e01_04_03_03
+  - kat_e01_10_05_03
+  - kat_e01_06_04_05
+  - kat_e01_19_05_09
+  - kat_e01_02_01_08
+  - kat_e01_24_03_03
+  - kat_e01_09_05_05
+  - kat_e01_17_03_07
+routenfrage:
+  ersetzt_platz: 8

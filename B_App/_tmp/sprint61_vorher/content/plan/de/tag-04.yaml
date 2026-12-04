@@ -1,0 +1,49 @@
+# Tag 4 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Lindau – Dortmund: 767 km über München, Frankfurt am Main
+#   Lindau – Görlitz: 874 km über Göppingen, Frankfurt am Main
+#   Dortmund – Görlitz: 700 km über Würzburg
+format: 2
+tag: 4
+netz: de
+stationen:
+  - lindau
+  - dortmund
+  - goerlitz
+trassen:
+  lindau>dortmund:
+    ueber: [muenchen, frankfurt]
+    km: 767
+    ids: [lindau, fuessen, garmisch, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, frankfurt, marburg, siegen, dortmund]
+  dortmund>lindau:
+    ueber: [frankfurt, muenchen]
+    km: 767
+    ids: [dortmund, siegen, marburg, frankfurt, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, garmisch, fuessen, lindau]
+  lindau>goerlitz:
+    ueber: [goeppingen, frankfurt]
+    km: 874
+    ids: [lindau, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>lindau:
+    ueber: [frankfurt, goeppingen]
+    km: 874
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, lindau]
+  dortmund>goerlitz:
+    ueber: [wuerzburg]
+    km: 700
+    ids: [dortmund, siegen, marburg, fulda, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>dortmund:
+    ueber: [wuerzburg]
+    km: 700
+    ids: [goerlitz, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, fulda, marburg, siegen, dortmund]
+hinfahrt:
+  - kat_e01_12_04_10
+  - kat_e01_11_02_03
+  - kat_e01_21_06_01
+  - schachfiguren
+  - kat_e01_22_02_06
+  - kat_e01_19_01_06
+  - kat_e01_23_02_09
+  - kat_e01_01_02_02
+routenfrage:
+  ersetzt_platz: 2

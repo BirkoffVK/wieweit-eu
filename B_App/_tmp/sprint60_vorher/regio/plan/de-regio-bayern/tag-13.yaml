@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 13, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Ingolstadt – Oberstdorf: 314 km über München, Neu-Ulm
+#   Ingolstadt – Passau: 300 km über Weiden in der Oberpfalz
+#   Oberstdorf – Passau: 383 km über Augsburg, Traunstein
+format: 2
+tag: 13
+netz: de-regio-bayern
+stationen:
+  - ingolstadt
+  - oberstdorf
+  - passau
+trassen:
+  ingolstadt>oberstdorf:
+    ueber: [muenchen, neu_ulm]
+    km: 314
+    ids: [ingolstadt, freising, muenchen, augsburg, neu_ulm, memmingen, kempten, oberstdorf]
+  oberstdorf>ingolstadt:
+    ueber: [neu_ulm, muenchen]
+    km: 314
+    ids: [oberstdorf, kempten, memmingen, neu_ulm, augsburg, muenchen, freising, ingolstadt]
+  ingolstadt>passau:
+    ueber: [weiden]
+    km: 300
+    ids: [ingolstadt, eichstaett, neumarkt, amberg, weiden, cham, zwiesel, passau]
+  passau>ingolstadt:
+    ueber: [weiden]
+    km: 300
+    ids: [passau, zwiesel, cham, weiden, amberg, neumarkt, eichstaett, ingolstadt]
+  oberstdorf>passau:
+    ueber: [augsburg, traunstein]
+    km: 383
+    ids: [oberstdorf, kempten, kaufbeuren, augsburg, muenchen, rosenheim, prien, traunstein, altoetting, bad_fuessing, passau]
+  passau>oberstdorf:
+    ueber: [traunstein, augsburg]
+    km: 383
+    ids: [passau, bad_fuessing, altoetting, traunstein, prien, rosenheim, muenchen, augsburg, kaufbeuren, kempten, oberstdorf]
+hinfahrt:
+  - kat_bayern_e90_14_06_10
+  - kat_bayern_e90_19_02_05
+  - kat_bayern_e90_02_03_10
+  - kat_bayern_e90_09_02_05
+  - kat_bayern_e90_23_03_10
+  - kat_bayern_e90_16_01_10

@@ -1,0 +1,49 @@
+# Tag 7 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Frankfurt (Oder) – Mannheim: 787 km über Bielefeld
+#   Frankfurt (Oder) – Sylt: 737 km über Halle (Saale)
+#   Mannheim – Sylt: 1000 km über Karlsruhe, Trier
+format: 2
+tag: 7
+netz: de
+stationen:
+  - frankfurt_oder
+  - mannheim
+  - sylt
+trassen:
+  frankfurt_oder>mannheim:
+    ueber: [bielefeld]
+    km: 787
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, magdeburg, braunschweig, hannover, bielefeld, paderborn, marburg, frankfurt, wiesbaden, mainz, mannheim]
+  mannheim>frankfurt_oder:
+    ueber: [bielefeld]
+    km: 787
+    ids: [mannheim, mainz, wiesbaden, frankfurt, marburg, paderborn, bielefeld, hannover, braunschweig, magdeburg, wittenberg, potsdam, berlin, frankfurt_oder]
+  frankfurt_oder>sylt:
+    ueber: [halle]
+    km: 737
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, halle, magdeburg, schwerin, luebeck, kiel, flensburg, sylt]
+  sylt>frankfurt_oder:
+    ueber: [halle]
+    km: 737
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, magdeburg, halle, wittenberg, potsdam, berlin, frankfurt_oder]
+  mannheim>sylt:
+    ueber: [karlsruhe, trier]
+    km: 1000
+    ids: [mannheim, heidelberg, karlsruhe, kaiserslautern, saarbruecken, trier, koblenz, siegen, paderborn, hannover, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>mannheim:
+    ueber: [trier, karlsruhe]
+    km: 1000
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, hannover, paderborn, siegen, koblenz, trier, saarbruecken, kaiserslautern, karlsruhe, heidelberg, mannheim]
+hinfahrt:
+  - kat_e01_09_06_08
+  - kat_e01_18_04_04
+  - kat_e01_04_05_05
+  - kat_e01_24_03_07
+  - kat_e01_05_05_03
+  - kat_e01_17_02_09
+  - kat_e01_16_04_01
+  - kat_e01_12_04_01
+routenfrage:
+  ersetzt_platz: 6

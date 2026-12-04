@@ -1,0 +1,49 @@
+# Tag 20 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Essen – Regensburg: 710 km über Trier
+#   Essen – Neubrandenburg: 719 km über Koblenz
+#   Regensburg – Neubrandenburg: 822 km über Marburg
+format: 2
+tag: 20
+netz: de
+stationen:
+  - essen
+  - regensburg
+  - neubrandenburg
+trassen:
+  essen>regensburg:
+    ueber: [trier]
+    km: 710
+    ids: [essen, duesseldorf, aachen, trier, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, regensburg]
+  regensburg>essen:
+    ueber: [trier]
+    km: 710
+    ids: [regensburg, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, trier, aachen, duesseldorf, essen]
+  essen>neubrandenburg:
+    ueber: [koblenz]
+    km: 719
+    ids: [essen, duesseldorf, koeln, bonn, koblenz, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg]
+  neubrandenburg>essen:
+    ueber: [koblenz]
+    km: 719
+    ids: [neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, koblenz, bonn, koeln, duesseldorf, essen]
+  regensburg>neubrandenburg:
+    ueber: [marburg]
+    km: 822
+    ids: [regensburg, nuernberg, bamberg, wuerzburg, fulda, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg]
+  neubrandenburg>regensburg:
+    ueber: [marburg]
+    km: 822
+    ids: [neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, fulda, wuerzburg, bamberg, nuernberg, regensburg]
+hinfahrt:
+  - kat_e01_21_02_09
+  - kat_e01_09_01_07
+  - kat_e01_17_01_08
+  - kat_e01_24_01_10
+  - kat_e01_02_02_03
+  - vier_elemente
+  - kat_e01_18_01_07
+  - kat_e01_06_04_01
+routenfrage:
+  ersetzt_platz: 7

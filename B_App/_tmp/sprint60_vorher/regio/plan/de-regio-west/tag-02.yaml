@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 2, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Kreuznach – Soest: 317 km über Idar-Oberstein, Wuppertal
+#   Bad Kreuznach – Düren: 303 km über Hagen
+#   Soest – Düren: 314 km über Hamm, Koblenz
+format: 2
+tag: 2
+netz: de-regio-west
+stationen:
+  - bad_kreuznach
+  - soest
+  - dueren
+trassen:
+  bad_kreuznach>soest:
+    ueber: [idar_oberstein, wuppertal]
+    km: 317
+    ids: [bad_kreuznach, idar_oberstein, cochem, mayen, bonn, koeln, wuppertal, hagen, luedenscheid, soest]
+  soest>bad_kreuznach:
+    ueber: [wuppertal, idar_oberstein]
+    km: 317
+    ids: [soest, luedenscheid, hagen, wuppertal, koeln, bonn, mayen, cochem, idar_oberstein, bad_kreuznach]
+  bad_kreuznach>dueren:
+    ueber: [hagen]
+    km: 303
+    ids: [bad_kreuznach, bingen, koblenz, siegen, gummersbach, luedenscheid, hagen, wuppertal, koeln, dueren]
+  dueren>bad_kreuznach:
+    ueber: [hagen]
+    km: 303
+    ids: [dueren, koeln, wuppertal, hagen, luedenscheid, gummersbach, siegen, koblenz, bingen, bad_kreuznach]
+  soest>dueren:
+    ueber: [hamm, koblenz]
+    km: 314
+    ids: [soest, hamm, dortmund, hagen, luedenscheid, gummersbach, siegen, koblenz, mayen, euskirchen, dueren]
+  dueren>soest:
+    ueber: [koblenz, hamm]
+    km: 314
+    ids: [dueren, euskirchen, mayen, koblenz, siegen, gummersbach, luedenscheid, hagen, dortmund, hamm, soest]
+hinfahrt:
+  - kat_west_e90_21_04_03
+  - kat_west_e90_02_06_03
+  - kat_west_e90_06_03_08
+  - kat_west_e90_18_04_03
+  - kat_west_e90_08_03_08
+  - kat_west_e90_14_04_03

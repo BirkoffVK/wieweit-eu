@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 16, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Osnabrück – Bremerhaven: 331 km über Verden (Aller), Hamburg
+#   Osnabrück – Goslar: 303 km über Celle, Wolfsburg
+#   Bremerhaven – Goslar: 328 km über Oldenburg, Wolfsburg
+format: 2
+tag: 16
+netz: de-regio-nord
+stationen:
+  - osnabrueck
+  - bremerhaven
+  - goslar
+trassen:
+  osnabrueck>bremerhaven:
+    ueber: [verden, hamburg]
+    km: 331
+    ids: [osnabrueck, diepholz, nienburg_weser, verden, soltau, hamburg, stade, bremerhaven]
+  bremerhaven>osnabrueck:
+    ueber: [hamburg, verden]
+    km: 331
+    ids: [bremerhaven, stade, hamburg, soltau, verden, nienburg_weser, diepholz, osnabrueck]
+  osnabrueck>goslar:
+    ueber: [celle, wolfsburg]
+    km: 303
+    ids: [osnabrueck, diepholz, nienburg_weser, hannover, celle, gifhorn, wolfsburg, braunschweig, salzgitter, goslar]
+  goslar>osnabrueck:
+    ueber: [wolfsburg, celle]
+    km: 303
+    ids: [goslar, salzgitter, braunschweig, wolfsburg, gifhorn, celle, hannover, nienburg_weser, diepholz, osnabrueck]
+  bremerhaven>goslar:
+    ueber: [oldenburg, wolfsburg]
+    km: 328
+    ids: [bremerhaven, oldenburg, bremen, verden, soltau, celle, gifhorn, wolfsburg, braunschweig, salzgitter, goslar]
+  goslar>bremerhaven:
+    ueber: [wolfsburg, oldenburg]
+    km: 328
+    ids: [goslar, salzgitter, braunschweig, wolfsburg, gifhorn, celle, soltau, verden, bremen, oldenburg, bremerhaven]
+hinfahrt:
+  - kat_nord_e90_23_02_06
+  - kat_nord_e90_06_02_06
+  - kat_nord_e90_13_03_01
+  - kat_nord_e90_01_03_02
+  - kat_nord_e90_24_03_06
+  - kat_nord_e90_19_01_06

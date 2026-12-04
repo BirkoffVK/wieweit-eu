@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 23, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Aalen – Frankfurt am Main: 355 km über Freudenstadt
+#   Aalen – Villingen-Schwenningen: 303 km über Sigmaringen, Offenburg
+#   Frankfurt am Main – Villingen-Schwenningen: 306 km über Bad Mergentheim, Heilbronn
+format: 2
+tag: 23
+netz: de-regio-suedwest
+stationen:
+  - aalen
+  - frankfurt
+  - villingen_schwenningen
+trassen:
+  aalen>frankfurt:
+    ueber: [freudenstadt]
+    km: 355
+    ids: [aalen, schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt]
+  frankfurt>aalen:
+    ueber: [freudenstadt]
+    km: 355
+    ids: [frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend, aalen]
+  aalen>villingen_schwenningen:
+    ueber: [sigmaringen, offenburg]
+    km: 303
+    ids: [aalen, heidenheim, ulm, biberach, sigmaringen, balingen, freudenstadt, offenburg, triberg, villingen_schwenningen]
+  villingen_schwenningen>aalen:
+    ueber: [offenburg, sigmaringen]
+    km: 303
+    ids: [villingen_schwenningen, triberg, offenburg, freudenstadt, balingen, sigmaringen, biberach, ulm, heidenheim, aalen]
+  frankfurt>villingen_schwenningen:
+    ueber: [bad_mergentheim, heilbronn]
+    km: 306
+    ids: [frankfurt, hanau, wertheim, bad_mergentheim, heilbronn, stuttgart, tuebingen, balingen, rottweil, villingen_schwenningen]
+  villingen_schwenningen>frankfurt:
+    ueber: [heilbronn, bad_mergentheim]
+    km: 306
+    ids: [villingen_schwenningen, rottweil, balingen, tuebingen, stuttgart, heilbronn, bad_mergentheim, wertheim, hanau, frankfurt]
+hinfahrt:
+  - kat_suedwest_e90_14_02_04
+  - kat_suedwest_e90_18_01_04
+  - kat_suedwest_e90_22_03_09
+  - kat_suedwest_e90_06_04_04
+  - kat_suedwest_e90_21_03_09
+  - kat_suedwest_e90_05_01_09

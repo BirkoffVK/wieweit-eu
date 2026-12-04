@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 25, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Freiburg im Breisgau – Biberach an der Riß: 310 km über Aalen
+#   Freiburg im Breisgau – Frankfurt am Main: 334 km über Balingen, Bruchsal
+#   Biberach an der Riß – Frankfurt am Main: 342 km über Tuttlingen
+format: 2
+tag: 25
+netz: de-regio-suedwest
+stationen:
+  - freiburg
+  - biberach
+  - frankfurt
+trassen:
+  freiburg>biberach:
+    ueber: [aalen]
+    km: 310
+    ids: [freiburg, triberg, freudenstadt, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend, aalen, heidenheim, ulm, biberach]
+  biberach>freiburg:
+    ueber: [aalen]
+    km: 310
+    ids: [biberach, ulm, heidenheim, aalen, schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, freudenstadt, triberg, freiburg]
+  freiburg>frankfurt:
+    ueber: [balingen, bruchsal]
+    km: 334
+    ids: [freiburg, titisee_neustadt, villingen_schwenningen, rottweil, balingen, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt]
+  frankfurt>freiburg:
+    ueber: [bruchsal, balingen]
+    km: 334
+    ids: [frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, balingen, rottweil, villingen_schwenningen, titisee_neustadt, freiburg]
+  biberach>frankfurt:
+    ueber: [tuttlingen]
+    km: 342
+    ids: [biberach, sigmaringen, tuttlingen, rottweil, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt]
+  frankfurt>biberach:
+    ueber: [tuttlingen]
+    km: 342
+    ids: [frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, rottweil, tuttlingen, sigmaringen, biberach]
+hinfahrt:
+  - kat_suedwest_e90_19_05_09
+  - kat_suedwest_e90_09_01_04
+  - kat_suedwest_e90_14_02_09
+  - kat_suedwest_e90_24_05_09
+  - kat_suedwest_e90_03_02_09
+  - kat_suedwest_e90_01_01_10

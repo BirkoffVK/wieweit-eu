@@ -1,0 +1,49 @@
+# Tag 37 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Bremerhaven: 700 km über Jena, Hamburg
+#   Görlitz – Ulm: 734 km über Erfurt, Regensburg
+#   Bremerhaven – Ulm: 718 km über Nürnberg
+format: 2
+tag: 37
+netz: de
+stationen:
+  - goerlitz
+  - bremerhaven
+  - ulm
+trassen:
+  goerlitz>bremerhaven:
+    ueber: [jena, hamburg]
+    km: 700
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, wernigerode, goslar, braunschweig, lueneburg, hamburg, bremerhaven]
+  bremerhaven>goerlitz:
+    ueber: [hamburg, jena]
+    km: 700
+    ids: [bremerhaven, hamburg, lueneburg, braunschweig, goslar, wernigerode, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>ulm:
+    ueber: [erfurt, regensburg]
+    km: 734
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, bamberg, nuernberg, regensburg, ingolstadt, augsburg, ulm]
+  ulm>goerlitz:
+    ueber: [regensburg, erfurt]
+    km: 734
+    ids: [ulm, augsburg, ingolstadt, regensburg, nuernberg, bamberg, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  bremerhaven>ulm:
+    ueber: [nuernberg]
+    km: 718
+    ids: [bremerhaven, oldenburg, osnabrueck, bielefeld, paderborn, kassel, eisenach, bamberg, nuernberg, goeppingen, ulm]
+  ulm>bremerhaven:
+    ueber: [nuernberg]
+    km: 718
+    ids: [ulm, goeppingen, nuernberg, bamberg, eisenach, kassel, paderborn, bielefeld, osnabrueck, oldenburg, bremerhaven]
+hinfahrt:
+  - kat_e01_17_02_02
+  - shakespeare_werke
+  - kat_e01_22_03_09
+  - kat_e01_06_02_05
+  - kat_e01_21_02_10
+  - kat_e01_19_04_04
+  - salatsorten
+  - kat_e01_05_02_06
+routenfrage:
+  ersetzt_platz: 4
