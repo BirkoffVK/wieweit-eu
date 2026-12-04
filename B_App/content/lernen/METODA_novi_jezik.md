@@ -1,6 +1,6 @@
 # Metoda: novi jezik za „Lernen“ (i ostali sadržaj) – Master 0 + Haiku
 
-> Utvrđeno 2. 12. 2026 (pilot europski španjolski, 2 × 100 pojmova). Pravilo „Master 0“: `A_Doku/AC_Sprint/52_Sprint_Mod_Ucenja_Jezika.md` › 10.15.
+> Utvrđeno 2. 12. 2026 (pilot europski španjolski, 2 × 100 pojmova). Pravilo „Master 0“: `A_Doku/AC_Sprint/Done/52_Sprint_Mod_Ucenja_Jezika.md` › 10.15.
 
 ## Načela
 - **Izvor = njemački master + hrvatski i engleski** (isti sadržaj, iste šifre). Tri izvora uklanjaju dvosmislenost, pa prijevod može raditi

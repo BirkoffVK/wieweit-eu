@@ -30,32 +30,4 @@ fs.mkdirSync(path.join(PUB, "daten", "texte-admin"), { recursive: true });
 fs.writeFileSync(path.join(PUB, "daten", "texte-admin", "index.json"), JSON.stringify(["de-DE", ...adminSprachen.map((f) => f.slice(0, -5))]));
 console.log(`admin-app: public/ pripremljen (font, logo, ${sprachen.length + 1} jezik/a igre, ${adminSprachen.length + 1} jezik/a admina)`);
 
-// 45-02d: rezerva Kataloga za Inhalte › Bestand. Pitanja žive u content/katalog (YAML), ne u bazi → sažetak se slaže ovdje, pri pokretanju
-// i buildu admina (isti modul kao plan i build igre: web/scripts/katalog.mjs). Greška ovdje ne smije zaustaviti admin – zapisuje se u datoteku.
-const BESTAND = path.join(PUB, "daten", "bestand.json");
-try {
-  const { katalogLaden } = await import("../../web/scripts/katalog.mjs");
-  const { spieleLaden, hauptVon } = await import("../../web/scripts/spiele.mjs");
-  const CONTENT = path.resolve(HIER, "../content");
-  const { spiele } = spieleLaden(CONTENT);
-  const aus = {};
-  for (const sp of spiele) {
-    const k = sp.art === "regio" ? katalogLaden(CONTENT, sp.regio, hauptVon(spiele, sp)?.id ?? "de") : katalogLaden(CONTENT, null, sp.id);
-    const zaehlen = (liste, f) => liste.reduce((o, x) => ((o[f(x)] = (o[f(x)] ?? 0) + 1), o), {});
-    const je_stufe = zaehlen(k.bereit, (x) => x.k.schwierigkeit ?? "mittel");
-    aus[sp.id] = {
-      gesamt: k.alle.length,
-      status: zaehlen(k.alle, (x) => String(x.k.status ?? "ohne")),
-      reserve: k.bereit.length, // status bereit + freigabe (objavljena pitanja gube freigabe)
-      je_bereich: zaehlen(k.bereit, (x) => x.k.bereich ?? "ohne"),
-      je_stufe,
-      // glavna igra: po vožnji 4 laka, 2 srednja, 1 teško iz Kataloga; Regio: 6 pitanja – gruba procjena
-      reicht_tage: sp.art === "regio" ? Math.floor(k.bereit.length / 6) : Math.min(Math.floor((je_stufe.leicht ?? 0) / 4), Math.floor((je_stufe.mittel ?? 0) / 2), je_stufe.schwer ?? 0),
-    };
-  }
-  fs.writeFileSync(BESTAND, JSON.stringify({ stand: new Date().toISOString(), spiele: aus }));
-  console.log(`admin-app: bestand.json (${Object.keys(aus).length} igara, rezerva ${Object.values(aus).map((x) => x.reserve).join(" / ")})`);
-} catch (e) {
-  fs.writeFileSync(BESTAND, JSON.stringify({ stand: new Date().toISOString(), fehler: String(e?.message ?? e), spiele: {} }));
-  console.warn("admin-app: bestand.json nije složen –", e?.message ?? e);
-}
+// 63-08: rezerva Kataloga (bestand.json iz content/katalog) ukinuta – Inhalte › Bestand čita bazu (admin_bestand). Stara verzija: _arhiva/kod_2026-12-05/.

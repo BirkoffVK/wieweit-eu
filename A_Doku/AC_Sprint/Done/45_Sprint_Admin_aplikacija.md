@@ -175,7 +175,7 @@ Kod admina se gradi posebno i **nikad ne ulazi u paket igre**; stari `B_App/admi
   (mobitel ≤ 899 px), broj otvorenih odgovora uz Inhalte (osvježava se svake minute), kartice grupa.
 - **Heute:** semafor (pg_cron poslovi + plan dana), „Wartet auf dich“ (odgovori s najstarijim i „sigurnim“ prijedlozima, partner ističe ≤ 7 dana, plan < 30 dana –
   dodir vodi na zadatak), „Heute bisher“ (aktivni igrači, vožnje, duelli, odgovori) – sve iz **`admin_heute(p_spiel)`**
-  (migracija `supabase/migrations/20261129130000_sprint45_01a_admin_heute.sql`; samo igre koje admin smije; bez pristupa pg_cronu semafor kaže „kein Zugriff“).
+  (migracija `supabase/migrations/Done/20261129130000_sprint45_01a_admin_heute.sql`; samo igre koje admin smije; bez pristupa pg_cronu semafor kaže „kein Zugriff“).
 - Ostale kartice (Antworten, Regeln, Zahlen, Partner, Spieler, Bestand, System) pokazuju „Kommt mit 45-01b … 45-02 – bis dahin im bisherigen Admin“.
 - **Hilfe** (kratko o svakoj grupi) i **`admin-app/ANLEITUNG.md`** (njemački) – dopunjuju se u svakom podsprintu. `texte-pruefen` pregledava i `admin-app`.
 - `B_App/CLAUDE.md`: `admin-app/` u strukturi.
@@ -184,7 +184,7 @@ Kod admina se gradi posebno i **nikad ne ulazi u paket igre**; stari `B_App/admi
 (za tsc; `package-lock.json` ide u git). Aplikacija nije pokretana.
 
 **Kresimir pokreće:**
-1. **SQL Editor:** `migrations/20261129130000_sprint45_01a_admin_heute.sql`.
+1. **SQL Editor:** `migrations/Done/20261129130000_sprint45_01a_admin_heute.sql`.
 2. `B_App/admin-app/`: `npm run dev` → http://localhost:3001 (`npm install` je već napravljen).
 
 **Kresimir testira:**
@@ -230,7 +230,7 @@ Poluautomatski, **bez API-ja i bez automatike**: svaki paket pitanja ručno se k
 
 ### 45-01b2 – KI-Prüfung kao osnova (Claude Code, 29. 11. 2026) – ✅ kod gotov, čeka SQL
 
-- **Migracija `supabase/migrations/20261129140000_sprint45_01b2_ki_moderation.sql`:** `answer_reviews.vorschlag` dopušta i **`heute`**;
+- **Migracija `supabase/migrations/Done/20261129140000_sprint45_01b2_ki_moderation.sql`:** `answer_reviews.vorschlag` dopušta i **`heute`**;
   `admin_vorschlaege` (prepisana iz 44-06, provjera `admin_review_erlaubt` ostaje) **sigurne** prijedloge primjenjuje odmah za sve četiri vrste:
   alias → alias, falsch → falsch, **heute → heute gültig**, **neu → dauerhaft** (ime = prijedlog KI-ja ili upis), `decided_via = 'llm'`, razlog „Vorschlag LLM: …“.
   Nesigurno ostaje otvoreno s prijedlogom. Povratni oblik isti (`angewendet`, `fuer_dich`, `fehler`, `preracun`).
@@ -246,7 +246,7 @@ Poluautomatski, **bez API-ja i bez automatike**: svaki paket pitanja ručno se k
 **Provjera:** `tsc --noEmit` admin-app ✅ i web ✅; `npm run texte:pruefen` ✅; `texte:admin` ✅; `node --check admin.js` ✅; SQL parser ✅. Nije pokretano.
 
 **Kresimir pokreće:**
-1. **SQL Editor:** `migrations/20261129140000_sprint45_01b2_ki_moderation.sql`.
+1. **SQL Editor:** `migrations/Done/20261129140000_sprint45_01b2_ki_moderation.sql`.
 2. Admin-app samo osvježiti (dev server već radi).
 
 **Kresimir testira:**
@@ -371,9 +371,9 @@ dogovorili uz točnu specifikaciju što nam još ostaje u bazi“. Migracija 45-
 
 | Korak | Datoteke | Što |
 |---|---|---|
-| **P1** | `migrations/20261129160000_sprint45_p1_okidaci_seltenheit.sql`, `functions/fahrt/index.ts` | okidači Erfolga nakon moderacije i preračuna vožnje maknuti; `apply_recalc` = brojač odgovora ±1 za konačan dan; satni posao: konačna rijetkost jučerašnjeg dana JEDNOM, nikad više preračun cijelog dana zbog moderacije |
-| **P2** | `migrations/20261129170000_sprint45_p2_erfolge_nur_dazu.sql`, `functions/fahrt/index.ts` | Erfolgi i Bahnpunkte „samo dodaj“; noćni prolaz samo za zatvoren dan; spajanje računa: jedan puni izračun (Edge) |
-| **P3** | `migrations/20261129180000_sprint45_p3_admin_ki_pakete.sql`, `admin-app` (KiPruefung, AdminApp), `web/components/Fahrscheine.tsx` | admin: brojevi paketa (`admin_ki_pakete`) + redci kliknutog paketa (`admin_ki_paket`), brojač otvorenih brži i svakih 5 min; igra: `fahrscheine_stand` bez intervala 60 s |
+| **P1** | `migrations/Done/20261129160000_sprint45_p1_okidaci_seltenheit.sql`, `functions/fahrt/index.ts` | okidači Erfolga nakon moderacije i preračuna vožnje maknuti; `apply_recalc` = brojač odgovora ±1 za konačan dan; satni posao: konačna rijetkost jučerašnjeg dana JEDNOM, nikad više preračun cijelog dana zbog moderacije |
+| **P2** | `migrations/Done/20261129170000_sprint45_p2_erfolge_nur_dazu.sql`, `functions/fahrt/index.ts` | Erfolgi i Bahnpunkte „samo dodaj“; noćni prolaz samo za zatvoren dan; spajanje računa: jedan puni izračun (Edge) |
+| **P3** | `migrations/Done/20261129180000_sprint45_p3_admin_ki_pakete.sql`, `admin-app` (KiPruefung, AdminApp), `web/components/Fahrscheine.tsx` | admin: brojevi paketa (`admin_ki_pakete`) + redci kliknutog paketa (`admin_ki_paket`), brojač otvorenih brži i svakih 5 min; igra: `fahrscheine_stand` bez intervala 60 s |
 
 #### Specifikacija – što u bazi ostaje i kada se pali
 
@@ -475,7 +475,7 @@ Dodano na zahtjev: polje **„Eingaben pro Prompt“** (10–200, zadano 50, pam
 
 ### 45-01c1 – Betrieb › Regeln: postavke (Claude Code, 29. 11. 2026) – ✅ kod gotov, čeka SQL
 
-- **Migracija `supabase/migrations/20261129190000_sprint45_01c_regeln_standard.sql`:** stupac `fahrschein_einstellungen.standard` (početne vrijednosti
+- **Migracija `supabase/migrations/Done/20261129190000_sprint45_01c_regeln_standard.sql`:** stupac `fahrschein_einstellungen.standard` (početne vrijednosti
   iz 37-05; bez standarda: Paddle price ID i popis testera), `admin_einstellungen()` vraća `standard`, nova **`admin_einstellungen_setzen(p jsonb)`** –
   više postavki odjednom, sve ili ništa, prozor „od–do“ se provjerava nakon svih upisa. Stara `admin_einstellung_setzen` ostaje (stari admin).
 - **`admin-app/components/Regeln.tsx`** (ruta `/betrieb/regeln/`), po maketi: skupine (kostenlose Fahrscheine · Züge · Abo · Paket · Gruppe · Probe ·
@@ -487,7 +487,7 @@ Dodano na zahtjev: polje **„Eingaben pro Prompt“** (10–200, zadano 50, pam
 
 **Provjera:** SQL parser ✅ (7 izjava, 2 funkcije, 29 izraza); `tsc --noEmit` admin-app ✅; `texte:pruefen` ✅. Nije pokretano.
 
-**Kresimir pokreće:** SQL Editor → `migrations/20261129190000_sprint45_01c_regeln_standard.sql`; admin osvježiti.
+**Kresimir pokreće:** SQL Editor → `migrations/Done/20261129190000_sprint45_01c_regeln_standard.sql`; admin osvježiti.
 
 **Kresimir testira:**
 1. Betrieb › Regeln: sve postavke kao u starom adminu (Einstellungen), iste vrijednosti; uz njih „Standard: …“.

@@ -1,5 +1,5 @@
 "use client";
-// Sprint 45-02c2c (pravila: A_Doku/AC_Sprint/45-02c2_Blokada_Brisanje_Pravila.md, odluke Kresimira 29. 11. 2026): igrač vidi vlastitu blokadu.
+// Sprint 45-02c2c (pravila: A_Doku/AC_Sprint/Done/45-02c2_Blokada_Brisanje_Pravila.md, odluke Kresimira 29. 11. 2026): igrač vidi vlastitu blokadu.
 // Baza (meine_sperre) vraća blokadu samo kad je treba javiti: tvrdu uvijek, tihu samo prijavljenom igraču (gostu se ne javlja).
 // Poruka kaže što vrijedi, do kada, zašto i kamo se obratiti. Tvrda blokada zaključava „Abfahrt“ (službena vožnja) i novi duel –
 // baza ih ionako odbija, ovdje se to vidi PRIJE početka. Stanje se čita najviše jednom u 5 minuta (bez intervala).

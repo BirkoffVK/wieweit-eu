@@ -8,7 +8,7 @@ Sažetak je 23. 11. napisan iznova (načela projekta, igra danas, zarada, prijav
 Ovo stanje postoji dvaput: u projektu (`claude/wieweit-stanje.md`) i na disku (`A_Doku/AA_Strategija/wie-weit-stanje.md`)
 – sadržaj je isti. Prethodna verzija (20. 11.): `A_Doku/AA_Strategija/arhive/wie-weit-stanje_2026-11-20.md`.
 **Sprintovi: `A_Doku/AC_Sprint/`** – u korijenu sprintovi koji slijede (**43–51**, nova numeracija 28. 11.) i dokumenti zatvorenog testa (41 testni plan, 42 dnevnik), gotovi u `Done/` (od 28. 11. i 37 … 37-13, 38, 39, 39b, 40), neizvršeni nacrti u `Arhive-Not-Done/`,
-zlatna pravila i prompti za duel-pitanja u `KORIJEN-Sprint-21/`; tablica stanja u `README.md`, redoslijed u `PLAN_sljedeci_sprintovi.md`
+zlatna pravila i prompti za duel-pitanja u `KORIJEN-Sprint-21/`; tablica stanja u `README.md`, završeni sprintovi i stari planovi u `Done/`
 (u projektu `claude/wieweit-sljedeci-sprintovi.md`). Odluke se donose zajedno s Kresimirom („odluka Kresimira, datum“);
 prijedlog Claude nije odluka.
 
@@ -17,7 +17,7 @@ prijedlog Claude nije odluka.
   (`20261129120000_sprint44_09_erfolg_texte.sql`, pa build + deploy). Igra na `/de/` (`/` → zapamćena igra / jezik preglednika), profil s jezikom sučelja i do 3 igre,
   admin s jezikom i igrom, skripte i sadržaj po igri (`spielPfade`, id nove igre `kat_<igra>_e01_…`), Erfolgi po jeziku u bazi. **Odluke Kresimira 29. 11.:**
   tekstovi editora → Sprint 46; **editor ide na web** (ne ovisi o PC-u) i **pitanja dobivaju poseban git** (Sprint 46). Testovi 44 idu s 41/42 na kraju izmjena.
-  Sljedeće: **Sprint 45** (admin aplikacija). Detalji: `AC_Sprint/44_Sprint_Visejezicnost_temelj.md` („Stanje provedbe“, „Sprint 44 – zaključak“).
+  Sljedeće: **Sprint 45** (admin aplikacija). Detalji: `AC_Sprint/Done/44_Sprint_Visejezicnost_temelj.md` („Stanje provedbe“, „Sprint 44 – zaključak“).
 - **28. 11. 2026 (večer) – Sprint 44 (višejezičnost – temelj) u tijeku, Claude Code; kraj dana – nastavak sljedeći put s 44-04.**
   Odluke Kresimira 28. 11.: O1–O5 „sve po prijedlogu“, Elo po igri (O6), **manji podsprintovi 44-01 … 44-09** (SQL nakon svakog), brojila igrača
   po zoni igrača, funkcije duela po igri u Sprintu 47 (stupci već sada); **41/42 (test, dnevnik) čekaju kraj svih izmjena; 43 (Apple) čeka Appleovo
@@ -27,7 +27,7 @@ prijedlog Claude nije odluka.
   kodovi (`db.*`, migracija `20261128100000_…`) – SQL izveden · **44-03a/b** zona i igra iz tablice `spiele` (`standard_spiel()`, `spiel_zone()` …,
   nijedna funkcija više bez upisanog `Europe/Berlin`), stupac igre u duelima (migracije `20261128110000_…`, `…110100_…`) – SQL izveden, provjera OK.
   **Sljedeće: 44-04** adrese `/de/`, `/` po jeziku preglednika, poddomene u Workeru, manifest (Kresimir: `/de/` u Supabase Redirect URLs).
-  Detalji i testne liste: `AC_Sprint/44_Sprint_Visejezicnost_temelj.md`, „Stanje provedbe“. Testovi 44-02/44-03 – na kraju, uz 41/42.
+  Detalji i testne liste: `AC_Sprint/Done/44_Sprint_Visejezicnost_temelj.md`, „Stanje provedbe“. Testovi 44-02/44-03 – na kraju, uz 41/42.
 - **28. 11. 2026 (19:30–19:57) – Supabase Pro i `auth.wieweit.com` – pomaknuto naprijed iz 50/51 (odluka Kresimira 19:25):**
   organizacija `dabrory.games` na **Pro** (25 $ + 19 % PDV = 29,75 $/mj, spend cap uključen; dnevne kopije 7 dana, bez pauziranja);
   dodatak **Custom Domain `auth.wieweit.com`** na `wieweit-dev` (10 $/mj) – Cloudflare: CNAME `auth` → `fjbgvvpywfjjprdkdnxv.supabase.co`

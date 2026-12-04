@@ -147,7 +147,7 @@ Fahrzeuge werden **wochenweise (Montag–Sonntag)** an Partner vergeben. Ein bel
 - **Daten exportieren (JSON):** Kopie aller Daten des Spielers (Auskunft nach DSGVO). Nur auf Anfrage des Kontoinhabers und nur an ihn weitergeben; der Export steht im Protokoll.
 - **Sperre:** Stufe („Still“ = für andere unsichtbar, „Hart“ = kann nicht spielen), Grund aus der Liste, Dauer (7 Tage, 30 Tage, auf Dauer). Bei „Sonstiges“ und auf Dauer ist eine Notiz Pflicht.
   Eine abgelaufene Sperre wirkt von selbst nicht mehr; „Sperre aufheben“ beendet sie sofort. **Wirkung:** „Hart“ – keine offizielle Fahrt, kein neues Duell, keine Gruppen-Herausforderung; der Spieler sieht im Spiel Grund, Dauer und kontakt@wieweit.com. „Still“ – spielt normal, erscheint anderen aber als „Gast-…“ ohne Fahrt und Punkte in den Freundesligen und wird im Duell nicht zugeteilt; angemeldete Spieler sehen einen Hinweis, Gäste nicht. Vorgeschlagene Antworten gesperrter Spieler gehen nicht in die Prüfung.
-  Regeln (wann welche Stufe, Begründung an den Spieler, Beschwerde, Erstattung): `A_Doku/AC_Sprint/45-02c2_Blokada_Brisanje_Pravila.md`.
+  Regeln (wann welche Stufe, Begründung an den Spieler, Beschwerde, Erstattung): `A_Doku/AC_Sprint/Done/45-02c2_Blokada_Brisanje_Pravila.md`.
 - **Konto löschen (ganz unten, endgültig):** nur auf Wunsch des Kontoinhabers (Anfrage von der E-Mail-Adresse des Kontos) oder als letztes Mittel nach einer Sperre.
   „Konto löschen …“ zeigt zuerst, ob ein bezahltes Abo läuft, wie viele Tage nicht genutzt sind und den **Vorschlag für die Erstattung** (Preis × nicht genutzte Tage / Tage der Periode).
   Ablauf bei laufendem Abo: 1. in Paddle kündigen, 2. in Paddle den Betrag erstatten, 3. hier „Abo in Paddle gekündigt“ ankreuzen, Betrag und Paddle-Beleg eintragen,

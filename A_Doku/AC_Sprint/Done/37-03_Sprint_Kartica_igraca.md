@@ -33,7 +33,7 @@ protivnik u otvorenom duelu. (Popis duela i kartica „Jetzt ein Duell?“ i dal
 - `spieler_karte(p_user)` – sve iz tablice 3, server reže po razini i privatnosti.
 - `duell_herausfordern` – bez uvjeta zajedničke lige (liga se upisuje ako postoji); blokada, duel koji već traje i granica ostaju.
 - `duell_rangliste` – redak ima i `user` (za karticu). `duell_profil` (protivnik) – bez teme kad je igrač sakrio statistiku.
-- Migracija: `supabase/migrations/20261125160000_sprint37_03_spieler_karte.sql`.
+- Migracija: `supabase/migrations/Done/20261125160000_sprint37_03_spieler_karte.sql`.
 
 ## 5. Izvan sprinta
 - **37-04 Fahrscheini** (odluke 25. 11. navečer): Abo **300 ili 400 mjesečno** – postavka u bazi, početno 300, „vidjet ćemo kad
@@ -45,7 +45,7 @@ protivnik u otvorenom duelu. (Popis duela i kartica „Jetzt ein Duell?“ i dal
 Uz „Detaljnu statistiku sakrij“ (Fahrgast) i na pločicama kartice gdje pojam nije sam po sebi jasan (S/U/N, Bahnpunkte).
 
 ## 7. Izvedba (25. 11. 2026)
-- **Baza:** `supabase/migrations/20261125160000_sprint37_03_spieler_karte.sql` – stupac `profiles.statistik_privat`,
+- **Baza:** `supabase/migrations/Done/20261125160000_sprint37_03_spieler_karte.sql` – stupac `profiles.statistik_privat`,
   `statistik_privat_einstellen`, `spieler_karte`; izmijenjene `duell_herausfordern` (svima), `duell_rangliste` (+ `user`),
   `duell_profil` (tema skrivena uz privatnost). Sintaksa provjerena parserom (pglast); na bazi nije pokrenuto.
 - **Igra:**

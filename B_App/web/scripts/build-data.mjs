@@ -1,5 +1,5 @@
 // Pretvara YAML iz ../content u podatke igre (Koncept 2: Bahn-Netz). Pokreće se automatski prije dev/build.
-// Izvor istine ostaje YAML; data/*.json se ne uređuje ručno.
+// 63-08: izvor istine je Supabase; ovdje ostaju samo mreža, karta, polja i pravila (prijelaz – vidi Sprint 64); data/*.json se ne uređuje ručno.
 // Sprint 10b – izdanja igre (content/spiele.yaml): gradi se igra iz NEXT_PUBLIC_WIEWEIT_SPIEL (zadano "de"):
 //   data/spiel-voll.json                                    ← odabrana igra (testdaten); Sprint 12: data/spiel.json i
 //   data/karte.json su uvijek GLAVNA igra (ugrađena u preglednik)
@@ -14,7 +14,6 @@ import path from "node:path";
 import * as yaml from "js-yaml";
 import { fileURLToPath } from "node:url";
 import { felderBerechnen } from "./felder.mjs";
-import { katalogLaden } from "./katalog.mjs";
 import { envLokal, hauptSpiele, hauptVon, spielId, spielKonfig, spielPfade, spieleLaden, spieleListe } from "./spiele.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -37,16 +36,6 @@ function katalogGruppen(spielId) {
   return Object.fromEntries(Object.entries(g).map(([k, x]) => [k, x?.bereich ?? null]));
 }
 
-function yamlDateien(dir) {
-  const out = [];
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...yamlDateien(p));
-    else if (e.name.endsWith(".yaml") && !e.name.endsWith(".neu.yaml")) out.push(p);
-  }
-  return out;
-}
-
 // Sve točke (imena za lokalna pitanja), uključujući AT/CH; 44-07: točke svih glavnih igara
 const orte = Object.fromEntries(
   [...new Set([...hauptSpiele(CONTENT).flatMap((h) => spielPfade(CONTENT, h.id).orte)])]
@@ -54,27 +43,8 @@ const orte = Object.fromEntries(
     .flatMap((f) => lies(f).orte ?? [])
     .map((o) => [o.id, o])
 );
-// Kategorije i pitanja s rute
-const frageAus = (k, extra = {}) => ({
-  id: k.id,
-  frage: k.frage,
-  grenzen: k.grenzen || "",
-  typ: k.typ,
-  bereich: k.bereich,
-  ...(k.schwierigkeit ? { schwierigkeit: k.schwierigkeit } : {}),
-  ...extra,
-  antworten: (k.antworten || [])
-    .map((a) => ({ n: a.name, a: a.aliase || [], s: a.seltenheit_start ?? 0.92, ...(a.jackpot ? { j: 1 } : {}) }))
-    .sort((x, y) => x.s - y.s),
-});
-const kategorien = {};
-for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
-  const kat = yaml.load(fs.readFileSync(f, "utf8"));
-  kategorien[kat.id] = kat;
-}
-// Katalog (Sprint 09e): sva uvezena pitanja kao kategorije kat_GG_PP_QQ (plan ih bira samo sa status: bereit)
-// 44-07: Katalog svake glavne igre (de: kat_e01_…, druga: kat_<id>_e01_…)
-for (const h of hauptSpiele(CONTENT)) for (const { k } of katalogLaden(CONTENT, null, h.id).alle) kategorien[k.id] = k;
+// 63-08 (Supabase = jedini izvor istine): Katalog, content/kategorien i plan dana se više ne čitaju – dani i pitanja su u bazi
+// (tag_erstellen → daily_offers; igra ih učitava – lib/server.ts tageLaden). Stara verzija: _arhiva/kod_2026-12-05/build-data.mjs.
 const kleinAlle = JSON.parse(fs.readFileSync(path.join(WEB, "data", "orte_klein.json"), "utf8")).orte;
 // 44-07: tekstovi kolodvora svih glavnih igara (routen/texte_<igra>.yaml)
 const alleTexte = Object.assign({}, ...hauptSpiele(CONTENT).map((h) => spielPfade(CONTENT, h.id).texte).filter((f) => fs.existsSync(path.join(CONTENT, f))).map((f) => lies(f)));
@@ -86,40 +56,6 @@ function bauen(S) {
   const projiziere = (lon, lat) => [+((lon - lon0) * C * k).toFixed(1), +((top - lat) * k).toFixed(1)];
   const kanten = S.kanten;
   const netzIds = new Set(S.orte.map((o) => o.id));
-
-  // Sprint 61-04: dani igre dolaze iz BAZE (tag_erstellen → daily_offers; igra ih učitava – lib/server.ts tageLaden).
-  // content/plan/<igra>/ (format 3) čita se samo ako postoji – lokalni prototip bez servera; inače igra u buildu nema dana.
-  const planDir = path.join(CONTENT, "plan", S.id);
-  const planDateien = fs.existsSync(planDir) ? fs.readdirSync(planDir).filter((f) => /^tag-\d+\.yaml$/.test(f)).sort() : [];
-  const kat = (f, id) => {
-    if (!kategorien[id]) throw new Error(`${S.id}/${f}: nepoznata kategorija ${id}`);
-    return frageAus(kategorien[id]);
-  };
-  const nachbarKante = new Set(kanten.flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
-  // PRIJELAZ do Sprinta 61 (novi generator dana): stari plan (format 2, Tagesdreieck) čita se kao prvi par trokuta, pitanja = hinfahrt
-  const ausDreieck = (plan) => {
-    const [von, ziel] = plan.stationen;
-    return { tag: plan.tag, von, ziel, trasse: plan.trassen[`${von}>${ziel}`], fragen: plan.hinfahrt ?? [] };
-  };
-  const tage = planDateien.map((f) => {
-    const roh = yaml.load(fs.readFileSync(path.join(planDir, f), "utf8"));
-    const plan = roh.format === 3 ? roh : ausDreieck(roh);
-    const ids = plan.trasse?.ids ?? [];
-    const fehler = [];
-    if (!plan.von || !plan.ziel || plan.von === plan.ziel) fehler.push("treba Von i cilj");
-    if (ids[0] !== plan.von || ids[ids.length - 1] !== plan.ziel) fehler.push(`trasa ne ide ${plan.von} → ${plan.ziel}`);
-    for (const id of ids) if (!netzIds.has(id)) fehler.push(`nepoznata stanica ${id}`);
-    for (let i = 1; i < ids.length; i++) if (!nachbarKante.has(ids[i - 1] + "|" + ids[i])) fehler.push(`${ids[i - 1]} – ${ids[i]} nisu susjedi u mreži`);
-    if (fehler.length) throw new Error(`${S.id}/${f}: ${fehler.join("; ")}`);
-    return {
-      tag: plan.tag,
-      format: 3,
-      von: plan.von,
-      ziel: plan.ziel,
-      trasse: { ueber: plan.trasse.ueber || [], km: plan.trasse.km, ids },
-      fragen: plan.fragen.map((id) => kat(f, id)),
-    };
-  });
 
   // Mreža (Netzplan)
   const netzOrte = S.orte.map((o) => {
@@ -167,7 +103,7 @@ function bauen(S) {
     deutschland_km2: F.deutschland_km2,
     klein,
     texte,
-    tage,
+    tage: [], // 63-08: dani su u bazi
   };
   return { spiel, karte, F };
 }
@@ -227,5 +163,4 @@ console.log(SERVER ? "data: Supabase način – spiel.json BEZ popisa odgovora (
 const n = spiel.tage.reduce((s, t) => s + t.fragen.length, 0);
 console.log(`data: ${spiel.tage.length} dana, ${n} pitanja, mreža ${spiel.netz.orte.length} stanica / ${spiel.netz.kanten.length} veza, ${F.felder.length} polja (${F.summe_km2.toLocaleString("de-DE")} km²), ${spiel.klein.length} manjih mjesta, ${Object.keys(spiel.texte).length} tekstova`);
 
-// Sprint 52: podaci za mod učenja jezika (public/daten/lernen.json) – isto što i npm run lernen
-await import("./lernen.mjs");
+// 63-08: lernen.json se više ne slaže pri buildu – Lernen čita bazu; za lokalni razvoj bez baze ručno `npm run lernen`.

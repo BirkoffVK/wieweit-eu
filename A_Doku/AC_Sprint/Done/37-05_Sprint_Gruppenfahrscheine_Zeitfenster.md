@@ -80,7 +80,7 @@ grupni prozori (+1), zaliha 10/5, rok 7 dana, Abo 300/60, paket 2000/600, 5 prot
 - Bahnpunkte/Erfolgi za grupne izazove – nisu dogovoreni (sada ništa).
 
 ## 8. Izvedba (26. 11. 2026)
-**Baza** – `B_App/supabase/migrations/20261126100000_sprint37_05_gruppen_fahrscheine.sql` (idempotentna; lokalno izvedena dvaput nakon
+**Baza** – `B_App/supabase/migrations/Done/20261126100000_sprint37_05_gruppen_fahrscheine.sql` (idempotentna; lokalno izvedena dvaput nakon
 svih migracija i isprobana: dodjela, prozori, grupni izazov s 4 igrača, istek, Abo, proba, zona, admin):
 - `fahrschein_einstellungen` + stupci `typ`, `bereich`, `reihenfolge`, `geaendert`; novi ključevi (početak grupnih, zaliha 5, 4 prozora,
   Abo/paket grupne, grupni izazov, `probe_tage`); `tag_fahrten` = osnova; `tag_duell` se više ne koristi (u adminu skriven).

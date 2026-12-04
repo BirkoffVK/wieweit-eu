@@ -217,7 +217,7 @@ Najprije izgraditi Fahrtenbuch s lažnim/testnim pravom, potvrditi UX i zaštitu
 - Fahrtenbuch najprije **bez naplate** (06a); naplata kao 06b. Pravo za test se upisuje ručno.
 
 ### Što je ugrađeno
-- **Baza** (`supabase/migrations/20261120200000_sprint06a_fahrtenbuch.sql`, idempotentno, lokalno provjereno):
+- **Baza** (`supabase/migrations/Done/20261120200000_sprint06a_fahrtenbuch.sql`, idempotentno, lokalno provjereno):
   - tablica `entitlements` (pravo `fahrtenbuch_archive`, status active/grace/past_due/expired/refunded, razdoblje, izvor
     abo/promo/support/test, polja za 06b); igrač čita samo svoja prava
   - `hat_recht(user, key)`, `archiv_offen(user, datum)` (danas i jučer po `game_today()` = otvoreno), `mein_archiv()`
@@ -314,7 +314,7 @@ Najprije izgraditi Fahrtenbuch s lažnim/testnim pravom, potvrditi UX i zaštitu
 6. Zeitreise
 
 ### Što je ugrađeno (06b, 20. 11. 2026)
-- **Baza** `supabase/migrations/20261120220000_sprint06b_abo.sql` (idempotentno, lokalno provjereno: proba anonimno/bez
+- **Baza** `supabase/migrations/Done/20261120220000_sprint06b_abo.sql` (idempotentno, lokalno provjereno: proba anonimno/bez
   Heimat/domaća liga/dvaput odbijena; webhook dvaput = `doppelt`, stariji = `veraltet`, otkaz → `cancel_at`, canceled →
   zaključano, kupnja završava probu; igrač ne vidi `paddle_events` ni `recht`).
 - **Edge funkcija `paddle`** (webhook, provjera potpisa) i **`fahrt`**: Regio `hin` bez prava → 403; `abo_verwalten`

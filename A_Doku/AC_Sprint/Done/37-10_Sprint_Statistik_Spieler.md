@@ -67,7 +67,7 @@
 4. **Doba dana:** 4 dijela – Morgens 05–10, Mittags 11–16, Abends 17–22, Nachts 23–04 (zona igrača, `profiles.zeitzone`).
 
 ## 8. Izvedba (Claude, 27. 11. 2026)
-- **Baza:** `supabase/migrations/20261127170000_sprint37_10_statistik.sql` – `meine_statistik(p_spiel)` (stable, security definer, samo
+- **Baza:** `supabase/migrations/Done/20261127170000_sprint37_10_statistik.sql` – `meine_statistik(p_spiel)` (stable, security definer, samo
   `auth.uid()`; gost → `{stufe:'gast'}`; Konto → `uebersicht`, `wissen_kurz`, `spiele`, `probe_moeglich`; Abo/proba `recht('premium')` → i
   `kalender` (365 dana), `ligen`, `tageszeit`, `dauer_s`, `beste` (5), `karte_info` (po saveznoj zemlji iz `spiel_felder.bl`, kolodvori,
   česta polazišta / odredišta), `serien` (≥ 3 dana), `blitz`, `verlauf` (tjedno: ti i `daily_summary.hin_proz_avg` istih dana),

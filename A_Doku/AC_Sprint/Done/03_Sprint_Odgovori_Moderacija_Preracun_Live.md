@@ -141,13 +141,13 @@ Vrijede uz odluke od 17. 11. 2026 (README). Gdje se razlikuju od teksta iznad, v
 
 | Korak | Sadržaj | Stanje |
 |---|---|---|
-| 03a | baza: red za pregled, odluke, vrijeme upisa, Entdecker (`B_App/supabase/migrations/20261118170000_sprint03a_moderation.sql`) | ✅ 18. 11. (pokrenuto i testirano: 10 krivih upisa → 10 redaka, `field_hit` točan) |
-| 03b | preračun vožnji na serveru (Edge Function), `confirmed` i vrijeme pokušaja u upisu (`migrations/20261118190000_sprint03b_preracun.sql`, `functions/fahrt/index.ts`, `web/lib/server.ts`, `typen.ts`, `Spiel.tsx`) | ✅ 18. 11. (postavljeno i testirano) |
+| 03a | baza: red za pregled, odluke, vrijeme upisa, Entdecker (`B_App/supabase/migrations/Done/20261118170000_sprint03a_moderation.sql`) | ✅ 18. 11. (pokrenuto i testirano: 10 krivih upisa → 10 redaka, `field_hit` točan) |
+| 03b | preračun vožnji na serveru (Edge Function), `confirmed` i vrijeme pokušaja u upisu (`migrations/Done/20261118190000_sprint03b_preracun.sql`, `functions/fahrt/index.ts`, `web/lib/server.ts`, `typen.ts`, `Spiel.tsx`) | ✅ 18. 11. (postavljeno i testirano) |
 | 03c | admin stranica `admin.wieweit.com` (Cloudflare Access, lozinka + TOTP) – `B_App/admin/` (statična, bez builda; upute u `admin/README.md`) | ✅ 18. 11. lokalno (admin račun, test). **Objava** → posao prije objave, Sprint 08 (odluka Kresimira 18. 11.) |
 | 03d | igra: „Wird geprüft …“, osvježavanje i „Stand: HH:MM“, obavijest o preračunu; **u Fahrtenbuchu dana svaki vlastiti neprepoznati upis sa statusom** (wird geprüft · anerkannt · nicht anerkannt) – zahtjev Kresimira 18. 11. 2026. Datoteke: `functions/fahrt/index.ts` (status upisa u `fahrt`), `web/components/Spiel.tsx`, `web/lib/server.ts`, `typen.ts`, `app/globals.css`. Gumb „Abgelehnte Antworten kopieren“ samo još u lokalnom prototipu | ✅ 18. 11. (Kresimir: „03d je ok“) |
 | 03e | ponoćna rijetkost 00:05, e-poruke 9/12/15/18 h, `daily_summary`, `answer_daily_stats` (migracije `…210000_sprint03e_seltenheit.sql`, `…210100_sprint03e_zeitplan.sql`, `functions/fahrt` aktion cron, `content/regeln.yaml`: `seltenheit_min_fahrten` 50, `seltenheit_k` 100 – logaritamska formula: odluka Kresimira 18. 11. 2026) | ✅ 18. 11. postavljeno (pg_cron svaki sat u :05, ključ u Vaultu i u funkciji); ručno pokretanje 200, e-poruka u 18 h stigla u Zoho. Ponoćni preračun provjeriti 19. 11. |
 | 03f | ~~skripta „Dauerhaft → YAML“~~ → premješteno u **Editor-aplikaciju** (vidi dolje, zaseban posao kasnije) | – |
-| 03g | LLM-pomoć u adminu: 8 fiksnih grupa, „Prompt kopieren“ → odgovor → „Anwenden“ (vidi dolje) – `migrations/20261118230000_sprint03g_llm.sql`, `B_App/admin/` | ✅ 18. 11. (migracija pokrenuta; testirano: prompt → odgovor → Anwenden, falsch/alias odmah, neu i unsicher ostaju s prijedlogom, „Erledigt“ + „zurück“) |
+| 03g | LLM-pomoć u adminu: 8 fiksnih grupa, „Prompt kopieren“ → odgovor → „Anwenden“ (vidi dolje) – `migrations/Done/20261118230000_sprint03g_llm.sql`, `B_App/admin/` | ✅ 18. 11. (migracija pokrenuta; testirano: prompt → odgovor → Anwenden, falsch/alias odmah, neu i unsicher ostaju s prijedlogom, „Erledigt“ + „zurück“) |
 
 Pravilo za pokušaje (odluka Kresimira 18. 11. 2026): ako je polje na kraju ipak pogođeno, naknadno priznat krivi pokušaj
 ne mijenja vožnju (samo Entdecker); ako je polje ostalo prazno, polje dobiva prvi priznati pokušaj po vremenu i vožnja se preračuna.

@@ -28,7 +28,7 @@
 - Zaštita: ograničen broj krivih kodova po satu.
 
 ## Što je ugrađeno (20. 11. 2026)
-- **Baza** `supabase/migrations/20261120240000_sprint13_ligen.sql` (idempotentno, lokalno provjereno):
+- **Baza** `supabase/migrations/Done/20261120240000_sprint13_ligen.sql` (idempotentno, lokalno provjereno):
   tablice `ligen`, `liga_mitglieder`, `einladungen`, `einladung_fehlversuche` (bez izravnog pristupa igrača);
   funkcije `meine_ligen`, `liga_erstellen`, `einladung_info`, `liga_beitreten`, `liga_verlassen`,
   `liga_verwalten` (umbenennen / link_neu / entfernen), `liga_tabelle`, `ligen_merge`; ograničenja `liga_grenzen`;

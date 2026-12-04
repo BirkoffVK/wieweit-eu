@@ -38,18 +38,20 @@ Pročitaj ga prije većih odluka.
 B_App/
   CLAUDE.md
   content/
-    kategorien/   jedna YAML datoteka po kategoriji, u mapi svog područja (geografie/, natur/ …)
     plan/de/      raspored: tag-XX.yaml – **Sprint 60: jedna trasa dana Von → cilj (format 3: von, ziel, trasse, fragen – 8 pitanja iz Kataloga)**;
                   do Sprinta 61 (novi generator: paketi pitanja odvojeno od trasa, raspored od 1. 11. 2026) postoje stari dani format 2 (Tagesdreieck),
                   koje `build-data.mjs` čita kao prvi par trokuta (premosnica)
     spiele.yaml   izdanja igre (Sprint 10b) – samo glavne igre (Sprint 60: Regio lige i karte ukinute, arhiva `_tmp/sprint60_vorher/regio/`); odgovara tablici public.spiele
     katalog/      baza pitanja iz Kataloga (Sprint 09, izdanja Sprint 11): e<NN>/gruppen.yaml + e<NN>/GG/GG.PP.QQ.yaml (pitanje + odgovori s pv_monat); puni je `npm run import` u editor/ iz source-liste/ (Excel od ChatGPT-a = ulaz, ne baza); uređuje se u editoru; u plan idu samo `status: bereit`
     source-liste/ ulazne Excel liste (ChatGPT) – samo čitanje; DE-DE/ = glavna igra
-    routenfragen/ (Sprint 60: lokalno pitanje ukinuto – ne ide u igru) pitanja s rute po točki: <ZEMLJA>/<REGIJA_Ime>/<KRATICA_Ime>/<ŠIFRA>.yaml; šifre u codes.yaml (vidi README.md)
+    duell-master/ izvor duel-pitanja (duell_de_GG.json) – u bazu `npm run supabase:duell` (prvo punjenje, 63-01)
+    lernen/       Lernen: pojmovi, riječi, rečenice, opisi (de/hr/en) – u bazu `npm run supabase:lernen`
+    (arhivirano 5. 12. 2026 u `B_App/_arhiva/content/`: duell-generator/, duell/ (stari YAML tijek + `npm run duell`), routenfragen/, _tmp/,
+     source-liste/DE-R1…R5, routen/_tmp/, PRUEFEN.md, ideen.md, 63-08: kategorien/ – ništa se ne koristi; Excel strukture Kataloga u `A_Doku/AA_Strategija/`)
     routen/       orte*.yaml = točke (DE/AT/CH); netz_de.yaml = željezničke veze (generira tools/netz.py);
                   de_*.yaml = stare fiksne rute iz Koncepta 1 (samo referenca);
                   texte_de.yaml = tekst i lokalni pozdrav po gradu (vrijedi za sve rute)
-  supabase/       baza: migrations/ (SQL), functions/ (Edge Functions) – vidi supabase/README.md
+  supabase/       baza: migrations/ (SQL – samo nove, još neizvedene; izvedene se premještaju u migrations/Done/), functions/ (Edge Functions) – vidi supabase/README.md
   worker/         Cloudflare Worker (Sprint 04f): statična igra (web/out) + stranice Reisen iz baze (/de/reisen/…, sitemap) – vidi worker/README.md
   editor/         urednik sadržaja (Sprint 09; zasad lokalno – odluka Kresimira 29. 11. 2026: u Sprintu 46 na web, pitanja u posebnom gitu): uvoz Excel → content/katalog – vidi editor/README.md
   (admin/)        STARI admin (Sprint 03c, statičan) – 1. 12. 2026 premješten u `_tmp/admin_stari_45-04`, ne koristi se (zamijenio ga admin-app)
@@ -150,7 +152,7 @@ Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje 
 
 8 stalnih područja (`bereich`), svaki dan po jedna kategorija iz svakog:
 `geografie`, `natur`, `essen`, `sport`, `kultur`, `wissenschaft`, `alltag`, `offen`.
-Ideje i varijante: `content/ideen.md`.
+Ideje i varijante: `_arhiva/content/ideen.md` (arhiva).
 **Katalog po područjima (odluka Kresimira 27. 11. 2026, Sprint 37-10b):** 24 grupe → 8 područja, **točno 3 po području** (zalihe ujednačene):
 geografie 01·02·05 · natur 04·20·21 · essen („Essen & Zuhause“) 08·09·11 · sport („Sport & Freizeit“) 15·18·19 · kultur 13·14·24 ·
 wissenschaft 10·16·22 · alltag 06·07·12 · offen 03·17·23; `regional` = pitanja s rute. Izvor: `content/katalog/e01/gruppen.yaml`
@@ -171,7 +173,7 @@ Nakon svake promjene sadržaja: `npm run pruefen` (0 grešaka).
 
 ## Kategorije bez Wikidate (`quelle: "llm"`)
 
-Kurirani i otvoreni popisi (vrste B i C iz `content/ideen.md`) nemaju preglede.
+Kurirani i otvoreni popisi (vrste B i C iz `_arhiva/content/ideen.md`) nemaju preglede.
 Format je isti, ali bez `wikidata`, `artikel`, `pageviews_365` i `pv_score`;
 `seltenheit_start = schaetzung`. Procjena je složena po redoslijedu učestalosti
 (najčešći odgovor prvi) i može se ručno ispraviti po odgovoru.
@@ -281,7 +283,8 @@ Na Windowsu umjesto `python` po potrebi `py`.
 - Nova lista se prije ulaska u bazu čisti ovdje u chatu i prolazi Wikipediju; tek tada `npm run import`.
 - Paketi uzimaju samo `status: bereit` + `freigabe: true` (+ `aktiv`) iz baze; kada je pitanje bilo u igri bilježi `katalog_objave` (61-03).
   Objavljeno pitanje uvoz ne dira. Detalji: `A_Doku/AC_Sprint/Done/11_Izdanja_i_objava.md`.
-- `content/kategorien/` i `content/routenfragen/` = `status: test` (brišu se prije puštanja, ne idu u masovnu obradu).
+- **Supabase je jedini izvor istine (Kresimir 5. 12. 2026, 63-08):** igra, admin i Edge ne čitaju sadržaj iz datoteka; build igre slaže samo mrežu,
+  kartu, polja i pravila (prijelaz – Sprint 64 ih seli u bazu). Što zastari ide u `_arhiva/` (ništa se ne briše). Arhivirani: `kategorien/`, `routenfragen/`.
 - **QA sadržaja (27. 11. 2026):** Excel u `source-liste/DE-DE` je Gemini-pregledana verzija (1440 „Spremno“, odgovori
   `Aktivno`/`Neaktivno`). `Neaktivno` = spojen u alias drugog odgovora ili uljez → **ne ulazi u igru** (filtar u
   `web/scripts/katalog.mjs`), ostaje u YAML-u. `npm run import -- --freigabe` postavlja „Spremno“ + `entwurf` → `bereit`
@@ -374,8 +377,8 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   i tuđi odgovori tek kad su oba gotova; rok 24 h po igraču; Elo za sve duele. Nakon duela: Revanche (`duell_revanche`),
   Teilen, poziv u Freundesligu u igri (`liga_direkt_einladungen`, `duell_liga_einladen`, `liga_einladung_antworten`).
 - Protivnik: član zajedničke Freundeslige (izazov) ili nasumično među online igračima uz potvrdu; otvoreni duel odmah (bez čekanja).
-- Pitanja: `content/duell/<liga>/<paket>.yaml` (uvoz Excel od ChatGPT-a `npm run duell` u editor/), testna u
-  `content/duell/test/`; u bazu `npm run supabase:duell` u web/ (samo ok + freigabe + bez pogrešaka).
+- Pitanja (od 63-01): izvor `content/duell-master/`, u bazi `duell_fragen` / `duell_optionen` / `duell_texte`; prvo punjenje `npm run supabase:duell` u web/.
+  Stari tijek (`content/duell/` + `npm run duell`) arhiviran u `_arhiva/content/` (5. 12. 2026).
 - Baza: migracija 19b, sve preko funkcija `duell_*` (RPC), brojke u `duell_konst()`; rješenje pitanja nikad ne ide u
   preglednik prije odgovora. Detalji: `A_Doku/AC_Sprint/Done/19_Sprint_Duell.md`.
 - Igra (19c): `components/Duell.tsx` u prikazu 👥 Freunde (Ligen.tsx); `useDuellDran` (Spiel.tsx) → broj na Freunde

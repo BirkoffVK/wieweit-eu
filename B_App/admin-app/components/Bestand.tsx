@@ -1,7 +1,7 @@
 "use client";
 // Sprint 45-02d: Inhalte › Bestand – kratak sažetak po igri, samo čitanje. Iz baze (admin_bestand): plan dana, broj duel-pitanja,
-// trajne odluke o odgovorima. 62-01: pitanja po jeziku i grupi → Inhalte › Fragen; generator → Inhalte › Spielplan. Rezerva Kataloga dolazi iz datoteke /daten/bestand.json (scripts/vorbereiten.mjs je slaže iz content/katalog
-// pri pokretanju / buildu admina – zato uz nju stoji vrijeme nastanka). Uređivanje sadržaja ostaje u editoru (Sprint 46).
+// trajne odluke o odgovorima. 62-01: pitanja po jeziku i grupi → Inhalte › Fragen; generator → Inhalte › Spielplan.
+// 63-08 (Supabase = jedini izvor istine): i rezerva Kataloga iz baze (admin_bestand → katalog: spremna pitanja, paketi, slobodni paketi).
 import { useEffect, useState } from "react";
 import { rpc, useAdmin } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
@@ -19,21 +19,17 @@ type SpielBestand = {
   tage_gesamt: number;
   naechste: { datum: string; tag: number; stationen: string[]; status: string }[];
   duell: { bereich: string; aktiv: number; test: number; nie: number }[];
+  katalog: { gesamt: number; bereit: number; je_stufe: Record<string, number>; pakete: number; pakete_frei: number };
 };
 type BestandDaten = { heute: string; spiele: SpielBestand[]; regeln: Record<string, number> };
-// public/daten/bestand.json
-type Katalog = { gesamt: number; status: Record<string, number>; reserve: number; je_bereich: Record<string, number>; je_stufe: Record<string, number>; reicht_tage: number };
-type KatalogDatei = { stand: string; fehler?: string; spiele: Record<string, Katalog> };
 
 const tag = (iso: string | null) => (iso ? fmtDatum(`${iso}T12:00:00Z`, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "–");
-const zeit = (iso: string) => fmtDatum(iso, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const ortName = (id: string) => (textDa(`ort.${id}`) ? t(`ort.${id}` as Parameters<typeof t>[0]) : id);
 const statusName = (s: string) => (textDa(`admin.app_bs_status_${s}`) ? t(`admin.app_bs_status_${s}` as Parameters<typeof t>[0]) : s);
 
 export default function Bestand() {
   const { spiel } = useAdmin();
   const [d, setD] = useState<BestandDaten | null>(null);
-  const [kat, setKat] = useState<KatalogDatei | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
   useEffect(() => {
@@ -46,17 +42,6 @@ export default function Bestand() {
       weg = true;
     };
   }, [spiel]);
-  // rezerva Kataloga: statična datoteka (nema je → odjeljak kaže da nedostaje)
-  useEffect(() => {
-    let weg = false;
-    fetch("/daten/bestand.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((x) => !weg && setKat(x))
-      .catch(() => !weg && setKat(null));
-    return () => {
-      weg = true;
-    };
-  }, []);
 
   return (
     <Gruppe bereich="inhalte">
@@ -70,7 +55,7 @@ export default function Bestand() {
       ) : (
         <>
           {d.spiele.map((s) => {
-            const k = kat?.spiele?.[s.id] ?? null;
+            const k = s.katalog;
             const tageBis = s.plan_bis ? Math.round((Date.parse(`${s.plan_bis}T12:00:00Z`) - Date.parse(`${d.heute}T12:00:00Z`)) / 86_400_000) : -1;
             const duellAktiv = s.duell.reduce((n, x) => n + Number(x.aktiv), 0);
             return (
@@ -91,8 +76,11 @@ export default function Bestand() {
                   </div>
                   <div className="a-kachel">
                     <span className="a-leise">{t("admin.app_bs_katalog")}</span>
-                    <b>{k ? fmtZahl(k.reserve) : "–"}</b>
-                    <span className="a-leise">{k ? t("admin.app_bs_katalog_u", { tage: fmtZahl(k.reicht_tage), gesamt: fmtZahl(k.gesamt) }) : t("admin.app_bs_katalog_fehlt")}</span>
+                    <b className={k.pakete_frei < 14 ? "a-warn" : undefined}>{tn("admin.app_bs_tage", k.pakete_frei)}</b>
+                    <span className="a-leise">
+                      {t("admin.app_bs_katalog_u", { frei: fmtZahl(k.pakete_frei), pakete: fmtZahl(k.pakete), bereit: fmtZahl(k.bereit) })} ·{" "}
+                      {t("admin.app_bs_katalog_stufen", { l: fmtZahl(k.je_stufe.leicht ?? 0), m: fmtZahl(k.je_stufe.mittel ?? 0), s: fmtZahl(k.je_stufe.schwer ?? 0) })}
+                    </span>
                   </div>
                   <div className="a-kachel">
                     <span className="a-leise">{t("admin.app_bs_duell")}</span>
@@ -133,10 +121,7 @@ export default function Bestand() {
             </p>
           </section>
 
-          <p className="a-leise a-klein">
-            {kat ? (kat.fehler ? t("admin.app_bs_katalog_fehler", { text: kat.fehler }) : t("admin.app_bs_katalog_stand", { zeit: zeit(kat.stand) })) : t("admin.app_bs_katalog_fehlt")}{" "}
-            {t("admin.app_bs_hinweis")}
-          </p>
+          <p className="a-leise a-klein">{t("admin.app_bs_hinweis")}</p>
         </>
       )}
     </Gruppe>

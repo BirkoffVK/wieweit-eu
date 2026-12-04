@@ -58,7 +58,7 @@
 2. Vrsta uređaja (mobil / desktop) uz prikaz naslovnice – „ako može, spremimo i taj podatak, super“.
 
 ## 8. Izvedba (Claude, 26. 11. 2026)
-- **Baza:** `supabase/migrations/20261127150000_sprint37_09_partner.sql` (nakon 37-08; lokalno dvaput izvedeno):
+- **Baza:** `supabase/migrations/Done/20261127150000_sprint37_09_partner.sql` (nakon 37-08; lokalno dvaput izvedeno):
   - `sponsor_buchungen` + `preis_woche`, `tkp`, `garantie`, `notiz`, `logo_url`, `abschluss`, `abgeschlossen`; `sponsor_konfig.tkp_standard`.
   - Naslovnica: `partner_start` (igrač, dan, liga, mobil/desktop, sat; briše se s profilom), `statistik_start_tag` (dnevni zbroj, sati),
     `startseite_gesehen(spiel, geraet)` (samo prijavljeni ili gost sa sesijom; admin se ne broji).

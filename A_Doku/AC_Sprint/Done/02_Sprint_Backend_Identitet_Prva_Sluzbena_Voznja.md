@@ -126,7 +126,7 @@ Naplata, konačni Reisen dizajn, glasanje i automatsko objavljivanje stanica. Za
 
 Odluke uz sprint (17. 11.): Cloudflare (statična stranica) + Supabase Frankfurt; **provjera odgovora na serveru** (popisi odgovora ne idu u preglednik); računi na dabrory.games. Projekt `wieweit-dev` (ref `fjbgvvpywfjjprdkdnxv`), anonimna prijava uključena.
 
-**02a – baza ✅ (pokrenuto 17. 11.)** – `B_App/supabase/migrations/20261117170000_sprint02_basis.sql`
+**02a – baza ✅ (pokrenuto 17. 11.)** – `B_App/supabase/migrations/Done/20261117170000_sprint02_basis.sql`
 - Tablice kao u modelu gore: `profiles`, `daily_offers` (javni dan **bez** odgovora), dodatno `daily_offer_content` (puni dan, čita samo server), `journeys`, `journey_answers`, `journey_events` (neizmjenjivo).
 - Odstupanje od modela: redak u `journeys` nastaje tek pri **dovršetku** Hinfahrta (atomski insert uz `unique (owner_id, daily_offer_id)`), nedovršena igra živi u pregledniku – zato nema `get_or_start_journey` ni statusa `in_progress`. Tako je službena uvijek prva dovršena vožnja.
 - RLS: igrač čita samo svoje; javnost samo objavljene dane do danas; upis samo preko funkcija za `service_role`: `upsert_day`, `complete_hin` (official / repeat / other_device), `complete_rueck`.
@@ -151,7 +151,7 @@ Odluke uz sprint (17. 11.): Cloudflare (statična stranica) + Supabase Frankfurt
 - Odluke Kresimira 17. 11.: **prijava samo e-poštom, 6-znamenkastim kodom** (bez lozinke; Google/Apple ne za sada – Apple traži Developer Program, a bez Applea ni Google, da svi igrači budu jednaki); igra ostaje igriva anonimno.
 - Spajanje istog dana: **ranije dovršena vožnja ostaje službena, mlađa ostaje spremljena kao „nicht offiziell“** (`superseded_at`) i ne broji se nigdje. Obične „Nur zum Spaß“ runde se ne spremaju.
 - E-pošta igre (odluka 17. 11.): automatske poruke preko **Scaleway Transactional Email** (Francuska, EU) s poddomene `mail.wieweit.com` (`noreply@mail.wieweit.com`); ljudska pošta `kontakt@wieweit.com` preko **Google Workspace Business Starter** (~6,80 €/mj); ne preko info@dabrory.games.
-- Kod: `migrations/20261117200000_sprint02_konto.sql` (partial unique index, `merge_accounts`), Edge Function `zusammenfuehren`, `web/lib/server.ts` (updateUser → kod; postojeći račun → signInWithOtp + spajanje), `web/components/Konto.tsx` (Mehr + Tagesbilanz), predlošci `supabase/templates/`.
+- Kod: `migrations/Done/20261117200000_sprint02_konto.sql` (partial unique index, `merge_accounts`), Edge Function `zusammenfuehren`, `web/lib/server.ts` (updateUser → kod; postojeći račun → signInWithOtp + spajanje), `web/components/Konto.tsx` (Mehr + Tagesbilanz), predlošci `supabase/templates/`.
 - Odstupanje od plana: nema OAuth-a; dokaz vlasništva starog identiteta je njegov osvježeni token (sprema se lokalno samo dok traje prijava).
 
 - **Postavljanje 18. 11.:** Scaleway (račun info@dabrory.games, projekt `wieweit`, TEM `mail.wieweit.com` Verified – SPF/DKIM/DMARC/MX u Cloudflareu; IAM aplikacija `wieweit-supabase-smtp`, policy samo `TransactionalEmailEmailSmtpCreate`; API ključ istječe 18. 11. 2027.), Supabase custom SMTP + oba predloška, Email OTP length 6, SQL, sync + deploy. Detalji: `B_App/supabase/README.md`.
@@ -165,7 +165,7 @@ Odluke uz sprint (17. 11.): Cloudflare (statična stranica) + Supabase Frankfurt
 3. **Heimat:** zadano **„Zuhause“** bez ikakvih podataka; po želji **Heimatbahnhof** samo s naših stanica i/ili **Ort** iz popisa mjesta s PLZ-om (izvor **GeoNames Postal Codes**, CC BY 4.0). PLZ služi samo za pretragu/razlikovanje; sprema se **samo mjesto i Bundesland**.
 4. **Anonimni** putnik može sve ispuniti; kod prijave na postojeći račun vrijedi profil računa, prazna polja dopune se s uređaja.
 5. **Stranica Fahrgast** (otvara je ikona 👤; Mehr ostaje za pravila, temu i promjene): javno ime, Heimat, bilanca (službene vožnje, Streckenmeister, % Njemačke, geblitzt, niz dana), e-pošta, Abmelden, izvoz podataka, brisanje računa (DSGVO).
-- Izrada: `migrations/20261118130000_sprint02_fahrgast.sql`, Edge Function akcije `profil` i `konto_loeschen` (`_shared/fahrgast.ts` provjera imena, `_shared/orte.ts` popis mjesta), `web/components/Fahrgast.tsx`, `web/lib/server.ts` (profil, vožnje, izvoz, brisanje), `web/lib/regionen.ts`, `web/public/orte/*.json`, `tools/orte_plz.py` (GeoNames DE/AT/CH: 14.576 / 14.185 / 3.965 mjesta). `tsc` i `deno check` prolaze.
+- Izrada: `migrations/Done/20261118130000_sprint02_fahrgast.sql`, Edge Function akcije `profil` i `konto_loeschen` (`_shared/fahrgast.ts` provjera imena, `_shared/orte.ts` popis mjesta), `web/components/Fahrgast.tsx`, `web/lib/server.ts` (profil, vožnje, izvoz, brisanje), `web/lib/regionen.ts`, `web/public/orte/*.json`, `tools/orte_plz.py` (GeoNames DE/AT/CH: 14.576 / 14.185 / 3.965 mjesta). `tsc` i `deno check` prolaze.
 - Poznato: ako anonimni uređaj ima Spitzname, a račun već ima svoj, ime ostaje na starom anonimnom profilu (zauzeto) – riješiti kad bude čišćenje starih anonimnih profila.
 
 **Otvoreno:** uloga moderatora (Sprint 03). Stari `localStorage` se ne prenosi (igrali samo testeri).

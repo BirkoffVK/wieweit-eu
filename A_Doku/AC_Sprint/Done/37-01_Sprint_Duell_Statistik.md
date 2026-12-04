@@ -48,7 +48,7 @@ bez suvišnog teksta**. Što tko vidi ovisi o razini: **Gast**, **prijavljen bez
   Za tuđi profil (kartica protivnika) samo: rang, S/U/N, najjača tema, međusobni omjer – i samo ako ste igrali barem jedan duel.
 - **`duell_rangliste(p_liga)`** – top 10 + vlastiti redak; `p_liga` = Freundesliga (samo za članove).
 - **`meine_duelle`** – Abo dobiva sve završene duele (do 200), ostali kao do sada 30 dana.
-- Migracija: `supabase/migrations/20261125100000_sprint37_01_duell_statistik.sql`.
+- Migracija: `supabase/migrations/Done/20261125100000_sprint37_01_duell_statistik.sql`.
 
 ## 6. Izvan sprinta
 - **Gost i „Duell starten“:** dogovor 24. 11. (izazove šalju samo prijavljeni) usklađuje se u sprintu Fahrscheina – ovdje se ne dira.
@@ -57,7 +57,7 @@ bez suvišnog teksta**. Što tko vidi ovisi o razini: **Gast**, **prijavljen bez
 - Fahrscheini na kartici profila – dolaze s Fahrschein sprintom.
 
 ## 7. Izvedba (25. 11. 2026)
-- **Baza:** `supabase/migrations/20261125100000_sprint37_01_duell_statistik.sql` – `duell_konst` (+ `rangliste_min` 10), pomoćne
+- **Baza:** `supabase/migrations/Done/20261125100000_sprint37_01_duell_statistik.sql` – `duell_konst` (+ `rangliste_min` 10), pomoćne
   `duell_beendete`, `duell_themen_stat` (nisu dostupne igraču), `duell_profil`, `duell_rangliste`, `meine_duelle` (Abo: svi završeni do 200).
   Sintaksa provjerena parserom (pglast); na bazi nije pokrenuto.
 - **Igra:** `web/components/DuellProfil.tsx` (kartica profila, krivulja, traka S/U/N, Statistik, Rangliste, kartica protivnika),

@@ -66,7 +66,7 @@ Duel (19), bodovi i postignuća (20), konačna pravila pretplate, pretraga igra�
 ## 7. Što je ugrađeno (Claude, 22. 11. 2026 – provjereno `tsc` i SQL na lokalnom Postgresu, bez builda i preglednika)
 Kopije izmijenjenih datoteka: `B_App/web/_tmp/sprint18-vorher-2026-11-22/` (`.txt`).
 
-- **Migracija** `supabase/migrations/20261122200000_sprint18_freundesligen.sql` (idempotentna, provjerena dvaput na
+- **Migracija** `supabase/migrations/Done/20261122200000_sprint18_freundesligen.sql` (idempotentna, provjerena dvaput na
   lokalnom Postgresu 16 sa svim migracijama 02–16 i testnim podacima: 3 igrača, 2 lige, blokada, uklanjanje, spajanje):
   - `liga_grenzen`: bez pretplate **3 / 10**, s pretplatom 20 / 50, liga do 100 (L1);
   - `profiles.online_zeigen` (zadano false), `profiles.zuletzt_online`; `online_einstellen(p_an)`, `online_melden()` (L4);

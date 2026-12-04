@@ -71,7 +71,7 @@ provjerava i status `pruefen`): 0 grešaka. Generator: `B_App/tools/ed02.py`.
 
 ### 59-03 — Shema (migracija `…_sprint59_03_katalog.sql`)
 
-**✅ Napisano 4. 12. 2026:** `B_App/supabase/migrations/20261204100000_sprint59_03_katalog.sql` – 7 tablica (`katalog_editionen`, `katalog_gruppen`, `katalog_fragen`
+**✅ Napisano 4. 12. 2026:** `B_App/supabase/migrations/Done/20261204100000_sprint59_03_katalog.sql` – 7 tablica (`katalog_editionen`, `katalog_gruppen`, `katalog_fragen`
 s izračunatim `kat_id`, `katalog_fragen_text`, `katalog_antworten`, `katalog_antworten_text`, `katalog_objave`); RLS: igrači bez prava, admin čita (`is_admin()`),
 piše samo service_role. Provjereno u PGliteu (dvaput zaredom, 7 tablica, RLS uključen). **✅ Kresimir izveo 4. 12. 2026 – 7 tablica, RLS true.**
 Isti obrazac kao Lernen (Sprint 52): ključ = šifra, svaki redak `version`, `aktiv` (false = povučeno), `qa`, `geaendert`; čitanje samo

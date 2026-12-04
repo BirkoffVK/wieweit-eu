@@ -2,7 +2,7 @@
 // Sprint 45-02b: Spieler › Suche – traženje (Spitzname, Gast-broj, e-pošta, ID) i kartica igrača. Samo čitanje (admin_spieler_suche,
 // admin_spieler). Traži se tek na Enter / gumb (ne pri svakom slovu), nikad dva poziva istodobno.
 // 45-02c1: radnje na kartici (dodjela Fahrscheina, uklanjanje Spitznamea) s potvrdom i dnevnikom; adresa ?id=<igrač> otvara karticu izravno.
-// 45-02c2a: blokada (tiha / tvrda, razlog, rok) i izvoz podataka (JSON). Pravila: A_Doku/AC_Sprint/45-02c2_Blokada_Brisanje_Pravila.md.
+// 45-02c2a: blokada (tiha / tvrda, razlog, rok) i izvoz podataka (JSON). Pravila: A_Doku/AC_Sprint/Done/45-02c2_Blokada_Brisanje_Pravila.md.
 // 45-02c2d: brisanje računa (potvrda imenom, kod aktivne pretplate otkaz u Paddleu + iznos i oznaka povrata) – nepovratno.
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";

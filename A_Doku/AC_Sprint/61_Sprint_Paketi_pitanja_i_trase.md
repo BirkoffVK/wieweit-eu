@@ -1,7 +1,7 @@
 # 61 — Sprint: Paketi pitanja i trase dana (od 1. 11. 2026) + testni podaci
 
 > **Stanje:** dogovor 4. 12. 2026 (Kresimir) – izvedba **nakon Sprinta 60**. Plan po koracima napraviti prije početka.
-> Veza: `59_Sprint_Katalog_u_bazi.md` › 3b; ovdje prelaze bivši koraci 59-05 … 59-08 (rijetkost, odabir, sastavljanje dana u bazi) po novom pravilu.
+> Veza: `Done/59_Sprint_Katalog_u_bazi.md` › 3b; ovdje prelaze bivši koraci 59-05 … 59-08 (rijetkost, odabir, sastavljanje dana u bazi) po novom pravilu.
 
 ## Dogovor
 

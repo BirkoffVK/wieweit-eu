@@ -3,7 +3,7 @@
 // (answer_rules.yaml_done_at), da sadržaj u gitu bude potpun i kad se pitanje vrati.
 //
 // Pitanje ↔ datoteka (question_id):
-//   content/kategorien/**/<id>.yaml i content/routenfragen/**/*.yaml  → polje `id` u datoteci
+//   content/kategorien/**/<id>.yaml  → polje `id` u datoteci (routenfragen arhivirana 5. 12. 2026 – _arhiva/content/)
 //   content/katalog/e<NN>/GG/GG.PP.QQ.yaml                           → kat_e<NN>_GG_PP_QQ (izdanja od 20. 11. 2026)
 // Kategorije i pitanja s rute: upis kao TEKST (dodaju se/mijenjaju samo potrebni retci), da format i komentari
 // ostanu točno kakvi jesu (YAML biblioteka bi mijenjala razmake u svih 770 datoteka). Katalog: preko lib/katalog.
@@ -58,7 +58,7 @@ let index = null;
 function dateiIndex() {
   if (index) return index;
   index = new Map(); // question_id → { art, pfad }
-  for (const [art, dir] of [["kategorie", "kategorien"], ["route", "routenfragen"]])
+  for (const [art, dir] of [["kategorie", "kategorien"]])
     for (const p of yamlDateien(path.join(CONTENT, dir))) {
       const m = fs.readFileSync(p, "utf8").match(/^id:\s*["']?([\w-]+)["']?\s*$/m);
       if (m) index.set(m[1], { art, pfad: p });

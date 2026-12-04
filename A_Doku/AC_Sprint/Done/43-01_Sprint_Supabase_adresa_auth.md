@@ -73,7 +73,7 @@ CSP postoji samo u `admin/_headers`. Admin, kao i igra, ima stalan ključ sesije
 
 **Namjerno nedirnuto:**
 - `supabase/functions/fahrt`, `paddle`: `Deno.env.get("SUPABASE_URL")`.
-- `supabase/migrations/20261118210100_sprint03e_zeitplan.sql`: pg_cron zove `…supabase.co/functions/v1/fahrt`. Migracija je izvedena,
+- `supabase/migrations/Done/20261118210100_sprint03e_zeitplan.sql`: pg_cron zove `…supabase.co/functions/v1/fahrt`. Migracija je izvedena,
   poziv ide iz same baze i radi i dalje. **Sprint 51:** u novom projektu postaviti cron s novom adresom (zajedno s Paddle webhookom).
 - `supabase/config.toml`, `supabase/.temp/`, CLI naredbe u README-u: oznaka projekta `fjbgvvpywfjjprdkdnxv`, a ne adresa.
 - `admin/vendor/supabase.js`: biblioteka (popis hostova `*.supabase.co`, a host iz zadane adrese dodaje sama).

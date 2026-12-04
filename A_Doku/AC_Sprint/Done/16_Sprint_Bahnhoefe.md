@@ -107,7 +107,7 @@ pragovi „<5“ (nikad pojedinačni igrač); popisi odgovora ne smiju u javnost
 ## 7. Što je ugrađeno (Claude, 22. 11. 2026 – provjereno samo `tsc`, bez builda i snimki, po dogovoru)
 Kopije svih izmijenjenih datoteka prije sprinta: `B_App/web/_tmp/sprint16-vorher-2026-11-22/`.
 
-- **Migracija** `supabase/migrations/20261122100000_sprint16_bahnhof.sql`: `reisen_konst.top` 5 → 3 (O5, vrijedi i za
+- **Migracija** `supabase/migrations/Done/20261122100000_sprint16_bahnhof.sql`: `reisen_konst.top` 5 → 3 (O5, vrijedi i za
   dnevne stranice); `bahnhof_seite` vraća `befahren` (O6: je li ijedna službena vožnja krenula, stigla, prošla ili stala
   ovdje) i uz svaki dan trokuta `start` / `ziel` (ispod 5 „<5“). Provjereno na lokalnom Postgresu 16 sa svim migracijama
   02–16 i testnim podacima (Bundesliga + Regio Nord, prolaz kroz kolodvor, nevožen kolodvor).

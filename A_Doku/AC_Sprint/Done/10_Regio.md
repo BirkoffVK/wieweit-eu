@@ -97,7 +97,7 @@ Igra izvana izgleda isto. Prava Regio igra (regije, kolodvori, mreža, karta, pi
 
 ## 10a – stanje (19./20. 11. 2026, noću)
 
-- **Migracija** `B_App/supabase/migrations/20261120090000_sprint10a_regio.sql`:
+- **Migracija** `B_App/supabase/migrations/Done/20261120090000_sprint10a_regio.sql`:
   - tablica `spiele` (zasad samo `de`);
   - strani ključ `daily_offers.country → spiele.id`;
   - javne funkcije s `p_spiel default 'de'` (`reisen_tag`, `reisen_archiv`, `reisen_uebersicht`, `bahnhof_seite`, `bahnhof_liste`).

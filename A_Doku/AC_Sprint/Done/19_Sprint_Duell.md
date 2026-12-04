@@ -166,7 +166,7 @@ rang; istekle ponude u `duell_suche`. Rezultat duela javlja se Sprintu 20 (bodov
 - **U bazu idu sa 19b** – ✅ vidi 5c.
 
 ## 5c. 19b ugrađeno (Claude, 23. 11. 2026) – baza duela
-- **Migracija** `supabase/migrations/20261123100000_sprint19b_duell.sql` (idempotentna) + raspored
+- **Migracija** `supabase/migrations/Done/20261123100000_sprint19b_duell.sql` (idempotentna) + raspored
   `20261123100100_sprint19b_duell_zeitplan.sql` (pg_cron svakih 10 min `duell_ablauf()` – izravno u bazi, bez tajnog ključa).
 - **Tablice** (igrači nemaju izravan pristup): `duell_fragen`, `duelle`, `duell_runden` (ponuda 3 područja spremljena,
   izabrano područje, 3 pitanja, redoslijed odgovora isti za oba igrača), `duell_antworten` (vrijeme mjeri server),

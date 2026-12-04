@@ -2,7 +2,7 @@
 
 > **Stanje:** ideja iz razgovora s mobitela (Kresimir, 21. 11. 2026, 12:15–12:22). **Još nije odluka.**
 > **Odgođeno (odluka Kresimira 21. 11. 2026, 12:29):** na pretplatu i opseg besplatnog/plaćenog vraćamo se tek kad su
-> gotovi Reisen, Bahnhöfe, Duell i korisničke lige (`PLAN_sljedeci_sprintovi.md`). Do tada pravila iz 06b ostaju.
+> gotovi Reisen, Bahnhöfe, Duell i korisničke lige (`Done/PLAN_sljedeci_sprintovi.md`). Do tada pravila iz 06b ostaju.
 
 ## Kresimirove misli (njegovim riječima, sažeto)
 1. **Regio-lige preko dnevnog trokuta:** tri kolodvora dnevnog trokuta svaki dan postaviti u područja triju Regio-liga;

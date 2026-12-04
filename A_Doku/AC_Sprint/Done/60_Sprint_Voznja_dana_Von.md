@@ -67,7 +67,7 @@
   i Reisena čita duljinu trase odande – u 61 se prepisuju).
 - Worker `seiten.ts`: karta i popis trasa po parovima kolodvora dana (2 ili 3).
 - Novi tekstovi (de/hr/en): `start.fahrt_tag`, `start.ab`, `start.ziel_geheim`, `start.ziel_geheim_label`, `fahrt.gefahren`.
-- **60-09 SQL napisan** (`supabase/migrations/20261204110000_sprint60_09_alte_daten_loeschen.sql`) – **popis potvrdio Kresimir 4. 12. 2026** (računi, plaćanja, sadržaj i answer_rules ostaju). **✅ Izvedeno 4. 12. 2026** (DELETE umjesto TRUNCATE zbog answer_rules → answer_reviews).
+- **60-09 SQL napisan** (`supabase/migrations/Done/20261204110000_sprint60_09_alte_daten_loeschen.sql`) – **popis potvrdio Kresimir 4. 12. 2026** (računi, plaćanja, sadržaj i answer_rules ostaju). **✅ Izvedeno 4. 12. 2026** (DELETE umjesto TRUNCATE zbog answer_rules → answer_reviews).
 
 **Izvedeno uz paket 1 (Kresimir 4. 12.):** brisanje starih podataka ✅ · migracija `20261204120000_sprint60_stations_zwei.sql` (stations 2–3) ✅ · `supabase:tage -- --alle` ✅.
 

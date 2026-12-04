@@ -95,7 +95,7 @@ Razine Holz → Diamant (I–VIII), Bahnpunkte po razini: I 5 · II 10 · III 20
 4. ~~Ikone~~ – sve gotove 26. 11. (odj. 1). Sljedeće: izvedba 37-06.
 
 ## 4. Izvedba (Claude, 26. 11. 2026)
-**Baza** – `B_App/supabase/migrations/20261127100000_sprint37_06_erfolge.sql` (nakon 37-05; idempotentno; dvaput izvedeno na
+**Baza** – `B_App/supabase/migrations/Done/20261127100000_sprint37_06_erfolge.sql` (nakon 37-05; idempotentno; dvaput izvedeno na
 lokalnom Postgresu 16 s testnim podacima – izračun, razine, Bahnpunkte, zamjena, admin i punjenje provjereni):
 - tablice `erfolg_familien` (41 obitelj iz `content/erfolge.yaml`, upisane u samoj migraciji), `erfolg_stufen_erreicht`, `bahnpunkte_tausch`;
   izvor `gruppe` u `punkte_buchungen`, razlog `tausch` u `fahrscheine`; stari popis (Sprint 20) ostaje u bazi, neaktivan; stare značke ispražnjene;

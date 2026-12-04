@@ -30,7 +30,7 @@
 - U sitemapu (`/de/erfolge/` + svaki Erfolg); cache 1 h. Adresa pod `/de/` kao Reisen i Bahnhöfe (prijedlog Claude – `/erfolge/` je mapa slika igre).
 
 ## 4. Izvedba (Claude, 26. 11. 2026)
-- **Baza:** `supabase/migrations/20261127140000_sprint37_08_proslava_erfolge_seite.sql` – stupci `profiles.erfolge_gesehen`,
+- **Baza:** `supabase/migrations/Done/20261127140000_sprint37_08_proslava_erfolge_seite.sql` – stupci `profiles.erfolge_gesehen`,
   `profiles.proslava_tag` (postojeći igrači: „viđeno do sada“), `erfolge_neu()`, `erfolge_gefeiert(p_bis)`, `erfolge_oeffentlich()`.
   Lokalno dvaput izvedeno; provjereno: nova razina → `feiern`, nakon `erfolge_gefeiert` ništa do sutra, anon smije samo javnu funkciju.
 - **Igra:** `components/Proslava.tsx` (novo, `ProslavaHost` u `Spiel.tsx`), `lib/server.ts` (`erfolgeNeu` – bez stvaranja gosta,

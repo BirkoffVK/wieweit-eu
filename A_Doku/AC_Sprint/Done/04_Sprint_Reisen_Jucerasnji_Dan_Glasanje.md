@@ -191,7 +191,7 @@ Kompletna naplata i sve trajne stranice stanica. Reisen može najprije koristiti
 | 04g – ostaci glasanja | ✅ admin bez gumba „Lustig“, LLM format `ID|art|Antwort|sicher|Grund` (stari s ja/nein se još prihvaća); stupci u bazi ostaju | 19. 11. 2026 |
 | 04h – dokumentacija | ✅ `supabase/README.md` (04a–04c), `admin/README.md`, `worker/README.md`, `B_App/CLAUDE.md`, ovaj dokument; popis za ručni test u odjeljku niže | 19. 11. 2026 |
 
-**04a – datoteke:** `supabase/migrations/20261119100000_sprint04a_kandidat.sql` (okidač prije upisa `journey_answers_kandidat`,
+**04a – datoteke:** `supabase/migrations/Done/20261119100000_sprint04a_kandidat.sql` (okidač prije upisa `journey_answers_kandidat`,
 `kandidat_eintragen`, novo tijelo `answer_entries_from_answer`, `kandidat_waehlen`), `supabase/functions/fahrt/index.ts`
 (akcija `kandidat`, `kandidatur` u odgovoru, `eingabeNeu`), `web/lib/typen.ts` (`Ergebnis.kandidatur`), `web/lib/server.ts`
 (`serverKandidat`), `web/components/Spiel.tsx` (tekst kod neprepoznatog upisa, `Kandidatur` u popisu odgovora), `web/app/globals.css`.
@@ -200,7 +200,7 @@ Kompletna naplata i sve trajne stranice stanica. Reisen može najprije koristiti
 pitanja nose samo vlastiti odgovor + `anzahl_antworten`), `web/lib/typen.ts` (`Frage.nur_eigene`), `web/components/Spiel.tsx`
 (`fuellen`, tekstovi „… nach Mitternacht“, bez pretrage dok popis nije pun). Baza nije mijenjana.
 
-**04c – datoteke:** `supabase/migrations/20261119120000_sprint04c_reisen.sql` (`reisen_konst`, `reisen_offen`, `reisen_zelle`,
+**04c – datoteke:** `supabase/migrations/Done/20261119120000_sprint04c_reisen.sql` (`reisen_konst`, `reisen_offen`, `reisen_zelle`,
 `reisen_histogramm`, `reisen_vergleich`, `tagesstand`, `reisen_fragen`, `reisen_schwerste`, `reisen_tag`, `reisen_archiv`,
 `reisen_uebersicht`), `supabase/functions/fahrt/index.ts` (akcija `tagesstand`), `web/lib/server.ts` (`serverTagesstand`).
 Razlike od plana: histogram se ne sprema u `daily_summary` nego računa uživo (prati preračune); dan je javan od 00:15

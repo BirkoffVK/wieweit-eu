@@ -59,14 +59,14 @@ Uz naslov „Freundesligen“ (bilo), „Zusammen erobert“, „Pobjede dana“
 - **`meine_ligen_heute()`** – po ligi: koliko je članova danas vozilo, je li igrač vozio, njegovo mjesto danas.
 - **`liga_statistik(p_liga)`** – po razini: Konto/Gast tekući mjesec, Abo sve; po članu dani, Ø %, najbolja, pobjede dana, serija i
   najdulja serija; rekord lige. Samo za članove.
-- Nema novih tablica ni stupaca. Migracija: `supabase/migrations/20261125140000_sprint37_02_freunde.sql`.
+- Nema novih tablica ni stupaca. Migracija: `supabase/migrations/Done/20261125140000_sprint37_02_freunde.sql`.
 
 ## 7. Izvan sprinta
 - Karta mjeseca (sva polja lige kroz mjesec) – kasnije, ako bude želje.
 - Mjesto u mjesecu po % (sada po Bahnpunkte, kao mjesečna tablica).
 
 ## 8. Izvedba (25. 11. 2026)
-- **Baza:** `supabase/migrations/20261125140000_sprint37_02_freunde.sql` – `meine_ligen_heute()`, `liga_statistik(p_liga)`.
+- **Baza:** `supabase/migrations/Done/20261125140000_sprint37_02_freunde.sql` – `meine_ligen_heute()`, `liga_statistik(p_liga)`.
   Sintaksa provjerena parserom (pglast); na bazi nije pokrenuto.
 - **Igra:**
   - `web/components/LigaExtras.tsx` (novo): `useLigaTag` (trase i polja dana iz tablice), `LigaKopf` (3 pločice: mjesto

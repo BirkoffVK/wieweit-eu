@@ -20,7 +20,7 @@
    Po ligi; spremljeno na serveru (vrijedi na svim uređajima), najviše 500.
 
 ## 3. Izvedba (Claude, 27. 11. 2026)
-- **Baza:** `supabase/migrations/20261127200000_sprint37_13_favoriten.sql` – tablica `fahrt_favoriten` (RLS bez politika), funkcije
+- **Baza:** `supabase/migrations/Done/20261127200000_sprint37_13_favoriten.sql` – tablica `fahrt_favoriten` (RLS bez politika), funkcije
   `meine_favoriten()` i `favorit_setzen(p_spiel, p_d, p_an)` (samo vlastito, ne budući dan). Lokalno: dvaput pokrenuto, dodaj / ukloni,
   izravan pristup tablici i anon odbijeni.
 - **Igra:** `spiel/allgemein.ts` (`TAG_EVENT`, `tagFahren`, `tagFuerDatum`, `tagWunschNehmen`), `Spiel.tsx` (prijelaz na dan; dan za ligu

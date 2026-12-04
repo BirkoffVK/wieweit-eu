@@ -83,7 +83,7 @@ ovjera IVW/AGOF; statistika za igrača (ostaje kakva jest).
    (možda kasnije dobrovoljno „Dein Bundesland?“).
 
 ## 9. Izvedeno (Claude, 23. 11. 2026)
-**Baza** – `B_App/supabase/migrations/20261124100000_sprint22_statistik.sql`, zatim `20261124100100_sprint22_zeitplan.sql`:
+**Baza** – `B_App/supabase/migrations/Done/20261124100000_sprint22_statistik.sql`, zatim `20261124100100_sprint22_zeitplan.sql`:
 - `statistik_tag (datum, spiel, werte jsonb)` – snimak po danu: `alle` + svaka igra koja taj dan ima ponudu. Tablica je
   zatvorena za igrače (samo funkcije).
 - `statistik_aktiv(von, bis)` – aktivnost (igrač, dan, igra): službena vožnja ili prikazano duel-pitanje (`duell`).

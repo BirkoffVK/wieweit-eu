@@ -196,7 +196,7 @@ isto u njemačkom, pa izraz pojednostaviti).
 - `AENDERUNGEN` (`Ansichten.tsx`): novi unos s datumom izvedbe: „Freundesligen: gründe eine Liga, lade Freunde mit
   einem Link ein und vergleicht jeden Tag eure Fahrt.“ Postojeći unos „Ligen: Bundesliga und die Regio-Ligen …“ ostaje.
 
-**D4. Poruke iz baze** (`supabase/migrations/20261120240000_sprint13_ligen.sql`, njemački tekstovi koje igrač vidi):
+**D4. Poruke iz baze** (`supabase/migrations/Done/20261120240000_sprint13_ligen.sql`, njemački tekstovi koje igrač vidi):
 „Eigene Ligen gründen kannst du …“, „Ohne Abo kannst du N eigene Ligen gründen …“, „Du hast schon N eigene Ligen …“,
 „Du bist schon in N Ligen …“, „Ohne Abo kannst du in N Ligen mitspielen …“, „Das ist keine Liga-Einladung.“,
 „Ältere Tage der Liga gibt es mit dem Abo.“ → s „Freundesliga/Freundesligen“. Migracija je idempotentna: izmijeniti
@@ -319,7 +319,7 @@ okrugle ikone zaglavlja dodirna površina 44 px (vizualno 34 px), `.liga-tage bu
 „Freundesliga gründen“ (tekst „N von M eigenen Freundesligen“).
 
 **Datoteke:** `web/components/` Konto, Fahrgast, Abo, Ligen, Fahrtenbuch, Navi, Ansichten, LigaWahl, Spiel,
-`spiel/Partie`, `spiel/Tagesbilanz`; `web/app/globals.css`; `supabase/migrations/20261120240000_sprint13_ligen.sql`;
+`spiel/Partie`, `spiel/Tagesbilanz`; `web/app/globals.css`; `supabase/migrations/Done/20261120240000_sprint13_ligen.sql`;
 `supabase/functions/fahrt/index.ts`. Kopije prije izmjene: `web/_tmp/sprint15-vorher-2026-11-20/`.
 Pomoćne arhive za Claudeov build (mogu se obrisati): `web/_tmp/sprint15-ux-kopija.tgz`, `web/_tmp/sprint15-functions-kopija.tgz`.
 
@@ -341,7 +341,7 @@ Pomoćne arhive za Claudeov build (mogu se obrisati): `web/_tmp/sprint15-ux-kopi
 
 ## 9. Testna lista za Kresimira (nakon izvedbe)
 
-1. **SQL Editor:** pokreni ponovno `supabase/migrations/20261120240000_sprint13_ligen.sql` (novi tekstovi poruka).
+1. **SQL Editor:** pokreni ponovno `supabase/migrations/Done/20261120240000_sprint13_ligen.sql` (novi tekstovi poruka).
 2. **Deploy** funkcije `fahrt` (poveznica u e-poruci o kraju probe → `?ansicht=fahrgast&bereich=abo`).
 3. Mobitel, gost: 👤 → odmah „Anmelden“ s poljem E-Mail; prijava kodom radi kao prije (i spajanje s postojećim računom).
 4. Prijavljen: Fahrgast počinje s „Konto“; „Abmelden“ → poruka „Abgemeldet ✓ …“, OK, Heute je izbor stanica (ne tvoja Tagesbilanz).

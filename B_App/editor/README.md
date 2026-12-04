@@ -148,7 +148,7 @@ U igri pitanje ima id `kat_GG_PP_QQ`. Početnu rijetkost i težinu računa `web/
 - **Privremena procjena učestalosti iz ranga:** `npm run schaetzung [-- --regio nord]` – `pv_monat = 30 000 · 0,82^mjesto`
   po šifri (_001 = najčešći), `pv_quelle: rang`; uvoz to radi sam za nova pitanja. Pitanja s Wikipedijom (01–06) se ne diraju.
   **Wikipedija ostaje:** `npm run pageviews` kasnije zamjenjuje `rang` (i stari `zufall`) mjerenjem.
-- Ispravci sadržaja i njihovi originali: `content/_tmp/korekture-2026-11-20/` (README s popisom).
+- Ispravci sadržaja i njihovi originali: `_arhiva/content/_tmp/korekture-2026-11-20/` (README s popisom).
 
 ## Izdanja i objava (Sprint 11, 20. 11. 2026)
 

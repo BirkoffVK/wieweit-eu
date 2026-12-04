@@ -8,7 +8,7 @@ tekstovi samo u `web/texte/de-DE.json`, ništa ne brisati – premještanje u `B
 Igra je od danas (27. 11. 2026) online na `https://test.wieweit.com` (Cloudflare Worker `wieweit`, Supabase dev projekt
 `fjbgvvpywfjjprdkdnxv`). Sprint 39 je uveo **Testmodus samo za račune s popisa `testmodus_emails`** (Admin → Einstellungen):
 - baza: `public.bin_tester()` (authenticated; čita e-poštu iz JWT-a, anonimni nikad), `public.ist_tester(uuid)` (service_role),
-  migracija `supabase/migrations/20261127210000_sprint39_testmodus.sql` – izvršena;
+  migracija `supabase/migrations/Done/20261127210000_sprint39_testmodus.sql` – izvršena;
 - igra: `web/lib/testmodus.ts` (živa vrijednost `TESTMODUS` + događaj `wieweit:testmodus`), `useTestmodus()` u
   `web/components/spiel/allgemein.ts`, provjera `testmodusPruefen()` u `web/lib/server.ts` (poziva se u `sitzung()`, u
   `kontoLaden()`, pri `abmelden()` i – od 17:44 – u `sb().auth.onAuthStateChange`); komponente Spiel, Partie, Tagesbilanz,

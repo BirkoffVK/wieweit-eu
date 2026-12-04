@@ -100,11 +100,7 @@ function pruefen(datei, k, art) {
     }
 }
 
-for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
-  const k = yaml.load(fs.readFileSync(f, "utf8"));
-  if (!k || !(k.routen || []).length) continue; // isključene kategorije (routen: [])
-  pruefen(f, k, "kategorie");
-}
+// 63-08: content/kategorien arhivirana (_arhiva/content/) – provjerava se samo Katalog
 // Katalog (Sprint 09e): provjeravaju se pitanja sa status: bereit (ostala se dovršavaju u editoru)
 // 44-07: Katalog svake glavne igre (de: content/katalog, druga: content/katalog-<igra>)
 const KATALOG = { bereit: [], alle: [] }; // zbroj svih glavnih igara za završni ispis
@@ -115,11 +111,6 @@ for (const h of hauptSpiele(CONTENT)) {
   // 59-02: --auch-pruefen provjerava i pitanja u radu (status pruefen, npr. novo izdanje prije objave)
   for (const { datei, k } of AUCH_PRUEFEN ? kat.alle.filter((x) => ["bereit", "pruefen"].includes(x.k.status)) : kat.bereit) pruefen(datei, k, "katalog");
   for (const id of kat.ohneBereich) warnungen.push(`${id}: nema područja (gruppen.yaml ili bereich) – ne ulazi u plan`);
-}
-for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
-  if (f.endsWith(".neu.yaml")) continue;
-  const k = yaml.load(fs.readFileSync(f, "utf8"));
-  if (k && k.code) pruefen(f, k, "route");
 }
 
 // Sprint 16 (O3/O4): slike i činjenice stranica kolodvora – objavljuje se samo freigabe: true

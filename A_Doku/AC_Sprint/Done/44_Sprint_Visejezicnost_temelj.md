@@ -268,7 +268,7 @@ instalacije; `xx` radi (pune zagrade). Regio gumbi u Fahrgastu na mobitelu bez z
 ### 44-02 – poruke iz baze kao kodovi (Claude Code, 28. 11. 2026) – ✅ kod gotov, **čeka SQL**
 
 **Što je napravljeno** (kopije prije izmjene: `B_App/_tmp/44-02_vorher/`):
-- **Migracija `supabase/migrations/20261128100000_sprint44_02_fehler_codes.sql`:** 28 funkcija (duell_* 17, liga_* 6, `einladung_info`, `probe_starten`,
+- **Migracija `supabase/migrations/Done/20261128100000_sprint44_02_fehler_codes.sql`:** 28 funkcija (duell_* 17, liga_* 6, `einladung_info`, `probe_starten`,
   `kandidat_waehlen`, `abzeichen_setzen`, `spieler_blockieren`) prepisano iz zadnje migracije u kojoj su definirane – **mijenjaju se samo poruke**
   (65 zamjena, 56 kodova), sve ostalo je doslovna kopija (provjereno usporedbom redak po redak; `security definer` i ostala zaglavlja ostaju).
   Oblik: `'područje:kod'` (kao `fs:` / `gruppe:` / `bp:` od 37-04), broj u `detail` kao JSON (`{"n": …}`) – npr. `liga:voll`, `duell:zu_viele`.
@@ -284,7 +284,7 @@ instalacije; `xx` radi (pune zagrade). Regio gumbi u Fahrgastu na mobitelu bez z
 
 **Kresimir pokreće (ovim redom):**
 1. `web/`: `npm run build` → `worker/`: `npm run deploy` (igra prvo, jer stara igra bi kodove prikazala kao „liga:voll“).
-2. **SQL Editor:** `migrations/20261128100000_sprint44_02_fehler_codes.sql` (cijela datoteka).
+2. **SQL Editor:** `migrations/Done/20261128100000_sprint44_02_fehler_codes.sql` (cijela datoteka).
 
 **Kresimir testira** (poruke moraju biti iste njemačke rečenice kao prije, nikad „duell:…“ / „liga:…“):
 1. Duell: izazvati sebe preko poveznice (vlastiti `?duell=KOD`) → „Gegen dich selbst …“ ili „Mit diesem Fahrgast ist kein Duell möglich.“
@@ -304,7 +304,7 @@ instalacije; `xx` radi (pune zagrade). Regio gumbi u Fahrgastu na mobitelu bez z
 - Duel po igri: **sada samo stupci (44-03b), funkcije duela u Sprintu 47** (bilješka u `47_Sprint_Weiche_Duell.md`).
 - 44-03 podijeljen na **44-03a** (zona i igra) i **44-03b** (stupci igre u duelima).
 
-**44-03a – `supabase/migrations/20261128110000_sprint44_03a_spiel_zone.sql`:**
+**44-03a – `supabase/migrations/Done/20261128110000_sprint44_03a_spiel_zone.sql`:**
 - Tablica `spiele`: `sprache`, `zeitzone`, `haupt` (Regio → `de`), nazivi „WieWeit? …“.
 - Nove funkcije – **jedino mjesto sa zadanom igrom i zonom:** `standard_spiel()` (prva aktivna glavna igra = `de`), `standard_zone()`, `spiel_zone(igra)`
   (Regio → zona glavne igre), `spiel_haupt(igra)`, `liga_spiel(liga)`, te inačice `game_today(igra)` i `game_date_open(datum, igra)`.
@@ -318,7 +318,7 @@ instalacije; `xx` radi (pune zagrade). Regio gumbi u Fahrgastu na mobitelu bez z
   (`reisen_*`, `bahnhof_*`) i kao zadnja rezerva u `standard_spiel()`.
 - **Ponašanje se ne mijenja** – sve igre su danas `de` / Europe/Berlin.
 
-**44-03b – `supabase/migrations/20261128110100_sprint44_03b_duell_spiel.sql`:** stupac `spiel` u `duelle`, `duell_suche`, `duell_wertung`
+**44-03b – `supabase/migrations/Done/20261128110100_sprint44_03b_duell_spiel.sql`:** stupac `spiel` u `duelle`, `duell_suche`, `duell_wertung`
 (zadano `standard_spiel()`); svi upisi u te tablice imaju popis stupaca (provjereno) – postojeće funkcije rade kao prije.
 
 **Provjera:** parser Postgresa (pglast): 44-03a 41 izjava + 35 PL/pgSQL tijela, 44-03b 7 izjava – bez greške. Kod igre se ne mijenja (bez builda i deploya).
@@ -330,8 +330,8 @@ instalacije; `xx` radi (pune zagrade). Regio gumbi u Fahrgastu na mobitelu bez z
 - Nova Regio igra u bazi mora dobiti `haupt` (redak u `spiele`) – uz 44-07 (skripte, sinkronizacija `spiele.yaml` → baza).
 
 **Kresimir pokreće (SQL Editor, ovim redom):**
-1. `migrations/20261128110000_sprint44_03a_spiel_zone.sql`
-2. `migrations/20261128110100_sprint44_03b_duell_spiel.sql`
+1. `migrations/Done/20261128110000_sprint44_03a_spiel_zone.sql`
+2. `migrations/Done/20261128110100_sprint44_03b_duell_spiel.sql`
 
 Kod igre nije mijenjan – build i deploy nisu potrebni.
 
@@ -396,7 +396,7 @@ Kod igre nije mijenjan – build i deploy nisu potrebni.
 ### 44-05 – profil igrača: jezik sučelja i do 3 igre (Claude Code, 29. 11. 2026) – ✅ kod gotov, **čeka SQL**
 
 **Što je napravljeno** (kopije prije izmjene: `B_App/_tmp/44-05_vorher/`):
-- **Migracija `supabase/migrations/20261129100000_sprint44_05_profil_sprachen.sql`:**
+- **Migracija `supabase/migrations/Done/20261129100000_sprint44_05_profil_sprachen.sql`:**
   - `profiles.ui_sprache` (null = jezik igre, O2; oblik `de-DE`) i `profiles.spiele` (glavne igre igrača redom, 1–3; null = zadana igra).
   - `meine_spiele(user)` – igre igrača (samo postojeće glavne igre), bez izbora zadana igra.
   - `sprachen_einstellen(ui, spiele)` – igrač sprema oboje; baza provjerava (najviše 3, samo postojeće aktivne glavne igre, bez ponavljanja);
@@ -418,7 +418,7 @@ Kod igre nije mijenjan – build i deploy nisu potrebni.
 
 **Kresimir pokreće (ovim redom):**
 1. `web/`: `npm run build` → `worker/`: `npm run deploy` (igra radi i prije migracije – odjeljak „Sprache“ tada javlja grešku pri spremanju).
-2. **SQL Editor:** `migrations/20261129100000_sprint44_05_profil_sprachen.sql`.
+2. **SQL Editor:** `migrations/Done/20261129100000_sprint44_05_profil_sprachen.sql`.
 
 **Kresimir testira:**
 1. Fahrgast → ispod Heimata: „Sprache der Oberfläche“ (Wie das Spiel · Deutsch (Deutschland)) i „Deine Sprachen“: 🇩🇪 Deutsch (Deutschland), bez ✕ i bez „+ Sprache“.
@@ -433,7 +433,7 @@ Kod igre nije mijenjan – build i deploy nisu potrebni.
 ### 44-06 – admin: jezik sučelja i igra koja se administrira (Claude Code, 29. 11. 2026) – ✅ kod gotov, **čeka SQL**
 
 Temelj prema odj. 4 H (uloge, delegiranje i nova admin aplikacija – Sprint 45). Kopije prije izmjene: `B_App/_tmp/44-06_vorher/`.
-- **Migracija `supabase/migrations/20261129110000_sprint44_06_admin_sprache_spiel.sql`:**
+- **Migracija `supabase/migrations/Done/20261129110000_sprint44_06_admin_sprache_spiel.sql`:**
   - `admins.ui_sprache` (null = de-DE) i `admins.spiele` (glavne igre koje admin smije, s Regio ligama; null = sve – Kresimir).
   - `admin_spiel_erlaubt(igra)`, `admin_review_erlaubt(odgovor)`, `admin_ich()` (jezik + igre koje admin smije, s jezikom i zonom),
     `admin_ui_sprache_setzen(jezik)`.
@@ -454,7 +454,7 @@ Temelj prema odj. 4 H (uloge, delegiranje i nova admin aplikacija – Sprint 45)
 Erfolge i Fahrscheine su zajednički za sve igre); ograničenje admina na igre u tim dijelovima i uloge dolaze s novom admin aplikacijom.
 
 **Kresimir pokreće (ovim redom – admin s novim kodom treba novu funkciju):**
-1. **SQL Editor:** `migrations/20261129110000_sprint44_06_admin_sprache_spiel.sql`.
+1. **SQL Editor:** `migrations/Done/20261129110000_sprint44_06_admin_sprache_spiel.sql`.
 2. Admin lokalno: osvježiti stranicu (Ctrl+F5).
 
 **Kresimir testira:**
@@ -520,7 +520,7 @@ tekstovima u datoteci jezika; sada se ne izvlači iz koda koji se ionako prepisu
 ### 44-09 – tekstovi Erfolga po jeziku u bazi (Claude Code, 29. 11. 2026) – ✅ kod gotov, **čeka SQL**
 
 Prema odluci O3 (baza po jeziku – admin ih ionako uređuje). Kopije prije izmjene: `B_App/_tmp/44-09_vorher/`.
-- **Migracija `supabase/migrations/20261129120000_sprint44_09_erfolg_texte.sql`:**
+- **Migracija `supabase/migrations/Done/20261129120000_sprint44_09_erfolg_texte.sql`:**
   - nova tablica **`erfolg_texte`** (familie, sprache, name, text, text_eins, hinweis; prazno = osnova); osnova ostaje u `erfolg_familien` (de-DE).
   - `erfolg_text(familie, jezik, polje)`, `ui_sprache_von(igrač)` (profil, inače jezik prve igre), `erfolg_basis_sprache()` = de-DE.
   - Igrač vidi tekst na **svom jeziku sučelja**: `mein_fortschritt`, `erfolge_neu` (proslava), `fahrt_punkte` (Tagesbilanz), `abzeichen_info` (značke –
@@ -535,7 +535,7 @@ Prema odluci O3 (baza po jeziku – admin ih ionako uređuje). Kopije prije izmj
 (Usput: generator je jednom pročitao vlastiti već kopirani izlaz kao izvor – uhvaćeno, generator sada preskače svoju datoteku; spremljena je ispravna verzija.)
 
 **Kresimir pokreće (ovim redom – Worker i admin trebaju novu funkciju):**
-1. **SQL Editor:** `migrations/20261129120000_sprint44_09_erfolg_texte.sql`.
+1. **SQL Editor:** `migrations/Done/20261129120000_sprint44_09_erfolg_texte.sql`.
 2. `web/`: `npm run build` → `worker/`: `npm run deploy`.
 3. Admin lokalno: osvježiti (Ctrl+F5).
 

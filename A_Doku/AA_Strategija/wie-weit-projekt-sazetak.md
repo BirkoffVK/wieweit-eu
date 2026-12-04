@@ -8,7 +8,7 @@ Freundesligen s prijateljima i Duell.
 
 > Kompaktna verzija koja odgovara današnjem stanju (napisana 23. 11. 2026). Prethodna verzija – stanje 16. 11. 2026, s rutama DE/AT/CH,
 > Hinfahrtom i Rückfahrtom i Reiseberichtom – je u `arhive/wie-weit-projekt-sazetak_2026-11-16.md`.
-> Tekuće stanje i naredbe: `wie-weit-stanje.md` · sprintovi: `../AC_Sprint/` (`README.md`, `PLAN_sljedeci_sprintovi.md`) ·
+> Tekuće stanje i naredbe: `wie-weit-stanje.md` · sprintovi: `../AC_Sprint/` (`README.md`; završeno u `Done/`) ·
 > pravila za rad i detalji igre: `B_App/CLAUDE.md`.
 
 ---
@@ -144,8 +144,8 @@ stanje 25. 11.). Tržište: prvo Njemačka; ostali jezici i države poslije – 
   `begriffe.tsv` s hrvatskim objašnjenjem (`znacenje`) i **engleskim opisom za prevoditelje (`meaning`)** – kao `description` u Flutteru.
 - Brojevi (računi, zapis riječima po pravilima CLDR) i boje (pločica u boji) dolaze posebno. Latinski – Kresimirov prijedlog kao prvi dodatni jezik.
 - **Prije prijevoda na ostale jezike:** 88 šifri „provjeriti“ (hr/de/en se ne slažu) i pravilo za sinonime (324 para „isto kao“); hrvatski provjerava
-  Kresimir, njemački njegova djeca. Prijevod po šifri iz `meaning` + hr/de/en. Grokovi prijevodi (`SPRINT-52-01-Grok/`) odbačeni – neupotrebljivi.
-- Detalji: `../AC_Sprint/52_Sprint_Mod_Ucenja_Jezika.md`.
+  Kresimir, njemački njegova djeca. Prijevod po šifri iz `meaning` + hr/de/en. Grokovi prijevodi (`../AC_Sprint/Arhive-Not-Done/SPRINT-52-01-Grok/`) odbačeni – neupotrebljivi.
+- Detalji: `../AC_Sprint/Done/52_Sprint_Mod_Ucenja_Jezika.md`.
 
 ---
 

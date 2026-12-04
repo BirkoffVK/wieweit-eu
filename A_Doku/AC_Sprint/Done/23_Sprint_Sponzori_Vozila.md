@@ -28,7 +28,7 @@ brojke koje sponzoru dokazuju koliko je puta njegov logo viđen – bez praćenj
 Cijene i ugovori nisu dio ovog sprinta.
 
 ## 3. Izvedeno (Claude, 23. 11. 2026)
-**Baza** – `B_App/supabase/migrations/20261124110000_sprint23_sponsoren.sql` (nakon Sprinta 22; noćni raspored iz 22 vrijedi i ovdje):
+**Baza** – `B_App/supabase/migrations/Done/20261124110000_sprint23_sponsoren.sql` (nakon Sprinta 22; noćni raspored iz 22 vrijedi i ovdje):
 - `sponsor_buchungen` (knjiga zakupa: id, spiel, fahrzeug, name, url, logo + sha256, von, bis, `archiv_ausblenden`,
   `storniert`, `test`) – nikad se ne briše. `sponsor_klicks` (zakup × dan), `sponsor_konfig` (slobodno mjesto, kontakt,
   popis vozila), `statistik_fahrzeug_tag` (prikazi po danu, igri i vozilu – noću uz snimak iz Sprinta 22; povijest od

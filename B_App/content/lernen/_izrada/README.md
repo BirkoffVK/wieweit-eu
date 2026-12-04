@@ -1,7 +1,7 @@
 # Izrada popisa riječi (Sprint 52, 1. 12. 2026)
 
 Kopija radne mape iz scratchpada sesije `bdb28de7` (spremljeno 1. 12. 2026 da ne nestane). Gotovi popisi su mapu više:
-`begriffe.tsv`, `wortliste_hr.tsv`, `wortliste_de.tsv`. Opis i odluke: `A_Doku/AC_Sprint/52_Sprint_Mod_Ucenja_Jezika.md` › 4.5.
+`begriffe.tsv`, `wortliste_hr.tsv`, `wortliste_de.tsv`. Opis i odluke: `A_Doku/AC_Sprint/Done/52_Sprint_Mod_Ucenja_Jezika.md` › 4.5.
 
 ## Skripte
 

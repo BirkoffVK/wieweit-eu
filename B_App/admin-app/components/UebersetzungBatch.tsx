@@ -65,7 +65,7 @@ export default function UebersetzungBatch() {
   const [groesse, setGroesse] = useState<Record<Art, number>>({ katalog_antwort: 150, katalog_frage: 60, duell: 25, lernen: 30 });
   const [claudeModell, setClaudeModell] = useState("claude-haiku-5-5");
   const [openaiModell, setOpenaiModell] = useState("luna");
-  const [maxTokens, setMaxTokens] = useState(8000);
+  const [maxTokens, setMaxTokens] = useState(16000);
   const [laeuft, setLaeuft] = useState(false);
   const [fortschritt, setFortschritt] = useState<string | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
@@ -284,7 +284,7 @@ export default function UebersetzungBatch() {
           </label>
           <label>
             <span>{t("admin.app_ub_max_tokens")}</span>
-            <input className="a-schmal" type="number" min={1000} max={64000} value={maxTokens} onChange={(e) => setMaxTokens(Math.max(1000, Number(e.target.value) || 8000))} />
+            <input className="a-schmal" type="number" min={1000} max={64000} value={maxTokens} onChange={(e) => setMaxTokens(Math.max(1000, Number(e.target.value) || 16000))} />
           </label>
           <div className="a-zeile-rechts">
             <button type="button" className="a-knopf haupt" disabled={!ordner || laeuft || !BATCH_ARTEN.some((a) => arten[a])} onClick={exportieren}>

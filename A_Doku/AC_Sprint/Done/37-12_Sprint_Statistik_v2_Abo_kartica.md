@@ -70,7 +70,7 @@ Prijedlog za razgovor (nije odluka):
 4. Avatari – razgovor kasnije (poseban sprint).
 
 ## 9. Izvedba (Claude, 27. 11. 2026)
-- **Baza:** `supabase/migrations/20261127180000_sprint37_12_statistik_v2.sql` – `meine_statistik` (cijela funkcija iz 37-10 + dopune):
+- **Baza:** `supabase/migrations/Done/20261127180000_sprint37_12_statistik_v2.sql` – `meine_statistik` (cijela funkcija iz 37-10 + dopune):
   `uebersicht.gesamt_km` (i Konto); za Abo/probu `fahrten_mehr` (medijan, najkraća, do cilja), `halt` (11 stupaca: 0–10 % … 90–100 % duljine,
   cilj), `wochentage`, `vergleich` (dani iznad prosjeka svih, dani u najboljih 10 %), `antworten` (gesamt, richtig, erste, versuche,
   einzig = `answer_daily_stats.n = 1`, gleich_schnitt, meiste_km, laengste, schnellste, fehler 5, buchstaben 5), `positionen`;

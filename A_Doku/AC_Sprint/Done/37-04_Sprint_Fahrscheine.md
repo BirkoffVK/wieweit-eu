@@ -39,7 +39,7 @@
   `fahrschein_rueck`; okidač na `duelle` (trošenje pri nastanku duela / ulasku u otvoreni duel, povrat pri odbijanju/isteku).
 - `fahrscheine_stand()` – za igru (stanje, stavke s rokom, današnji +1, smije li se kupiti paket).
 - `paddle_ereignis` – `transaction.completed` s cijenom paketa → paket od 2000 bez roka.
-- Migracija: `supabase/migrations/20261125230000_sprint37_04_fahrscheine.sql`.
+- Migracija: `supabase/migrations/Done/20261125230000_sprint37_04_fahrscheine.sql`.
 
 ## 4. Što treba Kresimir (kad bude prodaja)
 - U Paddleu proizvod „Fahrscheine-Paket 2000“ (jednokratna cijena ~30 €) → price ID u `fahrschein_einstellungen`
@@ -59,7 +59,7 @@ Uz „Fahrscheine“ (što su, kako se dobivaju i troše) i uz „Paket“.
   - izgled (odabir igrača, popis parova, statistika „izazova“).
 
 ## 7. Izvedba
-**Baza** – `supabase/migrations/20261125230000_sprint37_04_fahrscheine.sql`:
+**Baza** – `supabase/migrations/Done/20261125230000_sprint37_04_fahrscheine.sql`:
 - `fahrschein_einstellungen` (postavke), `fahrscheine` (stavke: frei/abo/paket, preostalo, rok), `fahrschein_buchungen` (-1 / +1 po duelu).
 - `fahrscheine_auffuellen(user)` – početnih 5 (jednom), +1 vožnje / +1 duel (jednom na dan; kad je zaliha puna upisuje se 0 –
   „zarađeno“), Abo mjesečno kad nema važećeg mjesečnog (samo pravi Abo, **ne proba**). Poziva se pri pogledu, prije trošenja,

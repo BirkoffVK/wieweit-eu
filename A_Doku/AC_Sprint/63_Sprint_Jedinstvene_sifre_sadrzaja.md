@@ -1,7 +1,7 @@
 # 63 — Sprint: Jedinstvene šifre sadržaja (pitanje i odgovor isti broj u svakom jeziku)
 
 > **Stanje:** dogovor 4. 12. 2026 (Kresimir) – plan po koracima; izvedba korak po korak (SQL i objava: Kresimir).
-> Veza: `62_Sprint_Jezik_sadrzaja_admin.md` (jezik sadržaja), cilj „sve iz admina, svi podaci u bazi“ (Sprint 61).
+> Veza: `Done/62_Sprint_Jezik_sadrzaja_admin.md` (jezik sadržaja), cilj „sve iz admina, svi podaci u bazi“ (Sprint 61).
 
 ## Cilj (Kresimir 4. 12. 2026)
 
@@ -128,3 +128,6 @@ samo „odjeća“ na jeziku. Igra radi sa šiframa – sustav i igra napravljen
 - **63-07a** (kod 5. 12.): `20261205240000_sprint63_07a_status_prijevoda.sql` (`admin_fragen_uebersicht` – Katalog po grupi i s odgovorima;
   `admin_code_info` – jedna šifra na svim jezicima: pitanje + odgovori, duel + 4 opcije, Lernen riječ + rečenice + opis, oznaka KI = qa 'ki').
   Admin: Inhalte › Fragen – stupac „Odgovori s tekstom“ i kartica „Pregled šifre“. Ostatak 63-07: testni podaci iznova (Betrieb › Testdaten) i pregled s Kresimirom.
+- **63-08** (Kresimir 5. 12.: Supabase = jedini izvor istine): `20261205250000_sprint63_08_bestand_iz_baze.sql` (`admin_bestand` + `katalog`: spremna pitanja,
+  težine, paketi, slobodni paketi = dani rezerve). Admin Bestand čita bazu (bez `bestand.json`); build igre više ne čita Katalog, `kategorien/`, plan dana
+  ni `lernen.json` (0,4 s). Arhivirano: `content/kategorien/`, `tools/wikidata_kategorie.py`, stare verzije u `_arhiva/kod_2026-12-05/`. Ostatak → **Sprint 64**.

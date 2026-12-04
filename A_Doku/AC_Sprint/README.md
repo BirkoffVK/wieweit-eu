@@ -6,10 +6,10 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 
 | Mapa | Što je unutra |
 |---|---|
-| korijen `AC_Sprint/` | sprintovi koji slijede (43–51, nova numeracija 28. 11.) i dokumenti zatvorenog testa (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`); ovaj README, `PLAN_sljedeci_sprintovi.md`, `IDEJA_…` |
-| `Done/` | završeni sprintovi: 00 (glavni plan), 01–06, 09–20, 22–32 (25–32 premješteni 25. 11. 2026); 37, 37a, 37-01 … 37-13, 38, 39, 39b, 40 (premješteni 28. 11. 2026 – izvedeni, SQL i deploy gotovi, ostatak testova ide kroz zatvoreni test 41/42) |
+| korijen `AC_Sprint/` | **samo ono što još treba napraviti** (pospremljeno 5. 12. 2026): otvoreni sprintovi (43, 46–51, 56, 57, 61, 63), zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`), `IDEJA_…`, aktualni `NASTAVAK_2026-12-05.md` i ovaj README |
+| `Done/` | završeni sprintovi: 00 (glavni plan), 01–06, 09–20, 22–32 (25–32 premješteni 25. 11. 2026); 37, 37a, 37-01 … 37-13, 38, 39, 39b, 40 (premješteni 28. 11. 2026 – izvedeni, SQL i deploy gotovi, ostatak testova ide kroz zatvoreni test 41/42); 44, 45, 45-02c2, 52 (+ `project_lernmodus_koncept.md`, `sprint_52-01_ostali_jezici_liste.md`), 53, 54, 58, 59, 60, 62, stari `NASTAVAK_…` (2.–4. 12.), `PLAN_Duell_Spil_i_Sifre.md`, `PLAN_Skaliranje.md`, `PLAN_sljedeci_sprintovi.md`, `PROMPT_nastavak_duell_master.md` (premješteni 5. 12. 2026) |
 | `KORIJEN-Sprint-21/` | dokumenti koji vrijede stalno: zlatna pravila UI/UX (`21_Sprint_VAZNO_UI_UX_procjena.md`) i dva prompta za duel-pitanja (`19a_Prompt_V9_…`) |
-| `Arhive-Not-Done/` | neizvršeni nacrti kao izvorni materijal: mapa `Sprint21 - prva kontrola/` (procjena, 87 nalaza, odluke, snimke, stari nacrti 25–31, ChatGPT-ova revizija) te stari 07 i 08 |
+| `Arhive-Not-Done/` | neizvršeni nacrti kao izvorni materijal: mapa `Sprint21 - prva kontrola/` (procjena, 87 nalaza, odluke, snimke, stari nacrti 25–31, ChatGPT-ova revizija) te stari 07 i 08; `SPRINT-52-01-Grok/` (Grokove liste riječi – odbačene) |
 | `_tmp/` | kopije prije izmjena – ništa se ne briše |
 
 **Podsprintovi (odluka Kresimira 25. 11. 2026):** novi posao uz postojeći sprint dobiva broj tog sprinta + „-01“, „-02“ …
@@ -18,31 +18,40 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 ## Sprintovi koji slijede – nova numeracija (odluka Kresimira 28. 11. 2026)
 
 Svi nedovršeni sprintovi prenumerirani po novom redoslijedu; podsprintovi imaju jedinstven broj (npr. 45-01). **Sve izvodi Claude Code u VS Codeu**;
-Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`) **čeka (odluka Kresimira 28. 11. 2026): test i dnevnik rade se kad budu gotove sve izmjene koje slijede (44 …)**. Sljedeći je **Sprint 44**.
+Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`) **čeka (odluka Kresimira 28. 11. 2026): test i dnevnik rade se kad budu gotove sve izmjene koje slijede (44 …)**. Sljedeće: **dovršetak 63** (63-07), zatim **Sprint 47**.
 
-| # | Sprint | Dokument | Prije | Stanje |
-|---|---|---|---|---|
-| 43 | Prijava s Appleom (+ povezivanje računa, podsjetnik ključa) | `43_Sprint_Prijava_Apple.md` | 25-0 dio B | Apple plaćen i upisan 28. 11. – **čeka Appleovo odobrenje (~48 h)**; do tada se ne izvodi |
-| 43-01 | Igra, Worker, admin i skripte na `https://auth.wieweit.com` | `Done/43-01_Sprint_Supabase_adresa_auth.md` | novo | ✅ 28. 11. (20:16) |
-| 44 | Višejezičnost – temelj s jednim jezikom (de-DE); jezik sučelja ≠ igra u igri, adminu i editoru | `44_Sprint_Visejezicnost_temelj.md` | 44 | ✅ **gotov 29. 11.** (svi SQL izvedeni; testovi s 41/42): 44-01 ✅ naziv + jezični paketi + `xx` (build/deploy, testirano) · 44-02 ✅ poruke baze kao kodovi (SQL izveden) · 44-03a/b ✅ zona i igra u bazi, stupci igre u duelima (SQL izveden, provjera OK) · 44-04 ✅ adrese `/de/`, `/` po zapamćenoj igri / jeziku, poddomene-ulazi (deploy, radi) · 44-05 ✅ profil – jezik sučelja, do 3 igre, zastavice (SQL izveden) · 44-06 ✅ admin – jezik i igra, red za pregled po igri (SQL izveden) · 44-07 ✅ skripte i sadržaj po igri (`spielPfade`, `kat_<igra>_…`) · 44-08a ✅ editor: `--spiel`, skripte editora po igri (tekstovi editora → Sprint 46; editor na web + poseban git za pitanja → 46) · 44-09 ✅ tekstovi Erfolga po jeziku u bazi (SQL izveden) · **Sprint 44 kod gotov** – sljedeći 45 (admin aplikacija) – stanje u dokumentu, odj. „Stanje provedbe“ |
-| 45 | Admin aplikacija – 4 grupe (Heute · Inhalte · Spieler · Betrieb), isti izgled kao igra, uputa; **45-01** osnova · **45-02** Spieler/Bestand/System/dnevnik · **45-03** uloge | `45_Sprint_Admin_aplikacija.md` | 45 | dokument 28. 11.; makete prije gradnje |
-| 46 | Editor aplikacija – sve tri vrste pitanja (Katalog, Duell, Weiche), jezici, git za sadržaj | `46_Sprint_Editor_aplikacija.md` | novo | nacrt 28. 11. – razgovor prije izvedbe |
-| 47 | Weiche (duel točno/netočno) + zajednički početak oba duela (9 područja, uvijek asinkrono) | `47_Sprint_Weiche_Duell.md` | 43 | dokument 28. 11., sve odluke donesene |
-| 48 | Test s pravim ljudima i njemački tekstovi | `48_Sprint_Test_s_ljudima_i_njemacki.md` | 33 | – |
-| 49 | Završna UX korekcija i odluka „ide / ne ide“ (ulaz: dnevnik 42) | `49_Sprint_Zavrsna_UX_korekcija.md` | 34 | – |
-| 50 | SEO, privatnost, sigurnost i operativa (+ Google verifikacija; `auth.wieweit.com` ✅ 28. 11.) | `50_Sprint_SEO_Privatnost_Operativa.md` | 35 | – |
-| 51 | Migracija, QA i lansiranje (+ novi projekt; Supabase Pro ✅ 28. 11.) | `51_Sprint_Migracija_QA_Lansiranje.md` | 36 | – |
-| 52 | Mod za učenje jezika (Lernen): 5.814 pojmova de/hr/en u bazi, linije, Kontrolni kolodvor, Brojevi; metoda novih jezika (Haiku) | `52_Sprint_Mod_Ucenja_Jezika.md` | novo – 1. 12. | modul objavljen 1. 12.; sadržaj de/hr/en u Supabaseu 2. 12.; es-ES čeka odluku |
-| 53 | Nadopuna pitanja za vožnje (Katalog e01; duell-master se ne dira) | `53_Sprint_Nadopuna_pitanja_voznji.md` | novo – 1. 12. | u tijeku (čeka kraj Wikipedia dohvata, `npm run pruefen`) |
-| 54 | Prostorna pripadnost pitanja (svijet / kontinent / regija / zemlja) | `54_Sprint_Prostorna_pripadnost_pitanja.md` | novo – 1. 12. | klasifikacija 1.642 pitanja gotova; 23 nova pitanja nakon Wikipedia dohvata |
-| 56 | Sučelje glavne igre po zlatnim pravilima: temelj (varijable, 44 px), zajednički elementi kao u adminu, ekrani, tekst, vizualni pregled | `56_Sprint_Sucelje_zlatna_pravila.md` | novo – 2. 12. | 56-01/02 izvedeni; 56-03, 56-04 dio 1, 56-05a izvedeni 2. 12.; **56-04 dio 2 (kartica, odjeljak, pločice) i 56-05 Lernen/Erfolge izvedeni 3. 12.** – čeka build + deploy; Statistik/Freunde/Duell nakon objave po snimkama |
-| 57 | Karte za Hrvatsku (5 regija, otoci kao pruge, ~81 kolodvor) pa UK – nove glavne igre `hr` i `gb` | `57_Sprint_Karte_Hrvatska_UK.md` | novo – 2. 12. | dokument 2. 12.; nakon 56 |
-| 59 | Katalog pitanja u bazi: ed_01 (pv: fehlt = 1, mehrdeutig – Claudeova procjena) + ed_02 (23 nova pitanja S54), njemački master; rijetkost, odabir i sastavljanje dana u bazi; igra čita bazu | `59_Sprint_Katalog_u_bazi.md` | novo – 3. 12. | **✅ gotov 4. 12.** (59-01 … 59-04: Katalog e01+e02 u bazi, 7 tablica); e02 pv dopuna kasnije |
-| 60 | Vožnja dana „Vozi od“: jedna trasa, jedan smjer, cilj se otkriva na kraju; 8 pitanja iz Kataloga; bez Rückfahrta, regio liga i lokalnog pitanja; brisanje starih podataka | `60_Sprint_Voznja_dana_Von.md` | novo – 4. 12. | dogovor 4. 12.; nakon 59 |
-| 61 | Paketi pitanja (8/dan, jednom u bazu) odvojeni od trasa dana; raspored od 1. 11. 2026; testni podaci ~300 igrača + Kresimirov račun | `61_Sprint_Paketi_pitanja_i_trase.md` | novo – 4. 12. | dogovor 4. 12.; nakon 60 |
-| 62 | Jezik sadržaja: duel-pitanja s jezikom i masterom; admin Inhalte › Fragen (po jeziku i grupama: Duell, Katalog, Lernen) i › Spielplan | `62_Sprint_Jezik_sadrzaja_admin.md` | novo – 4. 12. | 62-01 objavljen 4. 12. |
-| 63 | Jedinstvene šifre sadržaja: pitanje i odgovor isti broj u svakom jeziku (Duel kao Lernen, Katalog po šifri odgovora), dodjela šifre novim odgovorima, prijevod iz admina (prompt) | `63_Sprint_Jedinstvene_sifre_sadrzaja.md` | novo – 4. 12. | plan 4. 12. |
-| 58 | Kraj vožnje otvara Fahrtenbuch (otvoren + pomak na njega) | `58_Sprint_Kraj_voznje_Fahrtenbuch.md` | novo – 2. 12. | ✅ izvedeno 2. 12. (lokalno provjereno; čeka build + deploy) |
+### Otvoreno (korijen mape)
+
+| # | Sprint | Dokument | Stanje |
+|---|---|---|---|
+| 63 | Jedinstvene šifre sadržaja (isti broj pitanja i odgovora u svakom jeziku), dodjela šifri novim odgovorima, prijevod iz admina (Übersetzung › Batch / Einzeln – Katalog, Duel, Lernen) | `63_Sprint_Jedinstvene_sifre_sadrzaja.md` | 63-01 … 63-06d izvedeni 5. 12.; **63-07a** (status prijevoda u Fragen) napisan; ostaje 63-07: testni podaci iznova i pregled |
+| 61 | Paketi pitanja i trase dana u bazi, generator i testni podaci iz admina | `61_Sprint_Paketi_pitanja_i_trase.md` | 61-01 … 61-06 ✅ 4. 12.; ostaje **61-07** – zajednički pregled statistika i ispravci (uz pregled 63-07) |
+| 64 | Supabase kao jedini izvor istine – ostatak datoteka iz builda (pravila, mreža, tekstovi stanica, Worker) | `64_Sprint_Supabase_jedini_izvor.md` | prijedlog 5. 12. – razgovor |
+| 47 | Weiche (duel točno/netočno) + zajednički početak duela (3 područja na startu, igra bez prekida, uvijek asinkrono) | `47_Sprint_Weiche_Duell.md` | sve odluke donesene; **sljedeći nakon 63** |
+| 56 | Sučelje glavne igre po zlatnim pravilima | `56_Sprint_Sucelje_zlatna_pravila.md` | 56-01 … 56-05 izvedeni 2./3. 12.; Statistik / Freunde / Duell po snimkama nakon objave |
+| 57 | Karte za Hrvatsku pa UK – nove glavne igre `hr` i `gb` | `57_Sprint_Karte_Hrvatska_UK.md` | dokument 2. 12. |
+| 46 | Editor aplikacija – sve vrste pitanja, jezici, git za sadržaj | `46_Sprint_Editor_aplikacija.md` | nacrt 28. 11. – razgovor prije izvedbe (dio posla preuzeo admin) |
+| 43 | Prijava s Appleom | `43_Sprint_Prijava_Apple.md` | čeka Appleovo odobrenje |
+| 41 / 42 | Zatvoreni test i dnevnik testa | `41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md` | kad budu gotove izmjene koje slijede |
+| 48 | Test s pravim ljudima i njemački tekstovi | `48_Sprint_Test_s_ljudima_i_njemacki.md` | – |
+| 49 | Završna UX korekcija i odluka „ide / ne ide“ | `49_Sprint_Zavrsna_UX_korekcija.md` | – |
+| 50 | SEO, privatnost, sigurnost i operativa (+ otvorene pravne točke iz 45-02c2) | `50_Sprint_SEO_Privatnost_Operativa.md` | – |
+| 51 | Migracija, QA i lansiranje | `51_Sprint_Migracija_QA_Lansiranje.md` | – |
+
+### Završeno (u `Done/`, premješteno 5. 12. 2026)
+
+| # | Sprint | Dokument | Stanje |
+|---|---|---|---|
+| 43-01 | Igra, Worker, admin i skripte na `https://auth.wieweit.com` | `Done/43-01_Sprint_Supabase_adresa_auth.md` | ✅ 28. 11. |
+| 44 | Višejezičnost – temelj (jezik sučelja ≠ igra) | `Done/44_Sprint_Visejezicnost_temelj.md` | ✅ 29. 11. |
+| 45 | Admin aplikacija (admin.wieweit.com) | `Done/45_Sprint_Admin_aplikacija.md`, `Done/45-02c2_Blokada_Brisanje_Pravila.md` | ✅ objavljen 1. 12.; sitnice (ispis / CSV partnera, `admin_fahrscheine`) kad zatrebaju; pravne točke → 50 |
+| 52 | Mod za učenje jezika (Lernen) | `Done/52_Sprint_Mod_Ucenja_Jezika.md` | ✅ objavljen 1. 12., sadržaj de/hr/en u bazi; novi jezici preko admina (63-06d) |
+| 53 | Nadopuna pitanja za vožnje (Katalog e01) | `Done/53_Sprint_Nadopuna_pitanja_voznji.md` | ✅ ušlo u Katalog u bazi (59) |
+| 54 | Prostorna pripadnost pitanja | `Done/54_Sprint_Prostorna_pripadnost_pitanja.md` | ✅ klasifikacija; 23 nova pitanja = e02 (59-02) |
+| 58 | Kraj vožnje otvara Fahrtenbuch | `Done/58_Sprint_Kraj_voznje_Fahrtenbuch.md` | ✅ 2. 12. |
+| 59 | Katalog pitanja u bazi (e01 + e02) | `Done/59_Sprint_Katalog_u_bazi.md` | ✅ 4. 12. |
+| 60 | Vožnja dana „Vozi od“ | `Done/60_Sprint_Voznja_dana_Von.md` | ✅ 4. 12. (stari podaci obrisani, Regio uklonjen) |
+| 62 | Jezik sadržaja, admin Inhalte › Fragen | `Done/62_Sprint_Jezik_sadrzaja_admin.md` | ✅ 4. 12.; otvoreno prešlo u 63 |
 
 Strateške odluke 28. 11.: `../AA_Strategija/odluke_2026-11-28_jezici_abo_domene_prijava.md`. Stari dokumenti 33–36 i stari 43 (Weiche) su u `_tmp/vor_2026-11-28/`.
 U tablicama niže brojevi 25-0, 33–36, 43 su **stari** (zapis).
@@ -76,8 +85,8 @@ U tablicama niže brojevi 25-0, 33–36, 43 su **stari** (zapis).
 | 37-13 | Ponovna vožnja danas, vožnja starijih dana iz Fahrtenbucha (nur zum Spaß), favoriti dana; tjedni izazov ne (**izvedeno 27. 11., čeka SQL i test**) | `Done/37-13_Sprint_Ponovna_voznja_Favoriti.md` | novo – 27. 11. | – |
 | 38 | Procjena spremnosti za zatvoreni online test (žuto: 6 blokada – plan dana, SQL, poddomena + Worker, Edge Function, e-pošta, ručni prolaz) | `Done/38_Procjena_spremnosti_zatvoreni_test.md` | 27. 11. | – |
 | 40 | Automatsko osvježavanje na novu verziju: provjera `version.json` (povratak u prvi plan, svakih 15 min), tiho osvježavanje samo na sigurnom prikazu, nikad usred vožnje / duela / prijave / plaćanja / uređivanja; bez service workera (**potvrđeno i izvedeno 27. 11., čeka build + deploy i test**) | `Done/40_Sprint_Automatsko_osvjezavanje.md` | novo – 27. 11. (povod 39b) | – |
-| 44 | **Višejezičnost – temelj s jednim jezikom (de-DE)**: jezik sučelja i igra odvojeni od korijena (igra, admin, editor), `/de/`, poddomene kao preusmjeravanje, jezični paketi po odabiru, pseudo-jezik `xx`, poruke iz baze kao kodovi, zona iz igre, skripte po igri(**dokument 28. 11., čeka znak; redoslijed 44 → 45 → 43**) | `44_Sprint_Visejezicnost_temelj.md` | novo – 28. 11. | – |
-| 45 | **Admin aplikacija** – jednostavna i jasna kao igra, struktura po zadacima (Heute, Antworten, Spieler, Inhalte, Partner, Zahlen, Regeln, System), isti izgled kao igra, faze 45a/45b/45c (uloge); makete na odobrenje prije gradnje (**dokument 28. 11., čeka znak**) | `45_Sprint_Admin_aplikacija.md` | novo – 28. 11. | – |
+| 44 | **Višejezičnost – temelj s jednim jezikom (de-DE)**: jezik sučelja i igra odvojeni od korijena (igra, admin, editor), `/de/`, poddomene kao preusmjeravanje, jezični paketi po odabiru, pseudo-jezik `xx`, poruke iz baze kao kodovi, zona iz igre, skripte po igri(**dokument 28. 11., čeka znak; redoslijed 44 → 45 → 43**) | `Done/44_Sprint_Visejezicnost_temelj.md` | novo – 28. 11. | – |
+| 45 | **Admin aplikacija** – jednostavna i jasna kao igra, struktura po zadacima (Heute, Antworten, Spieler, Inhalte, Partner, Zahlen, Regeln, System), isti izgled kao igra, faze 45a/45b/45c (uloge); makete na odobrenje prije gradnje (**dokument 28. 11., čeka znak**) | `Done/45_Sprint_Admin_aplikacija.md` | novo – 28. 11. | – |
 | 43 | **Weiche** – duel točno/netočno (90 s, −5 s za grešku) + zajednički početak oba duela (protivnik → 3 od 9 područja → skretnica Klassisch/Weiche), uvijek asinkrono (**dokument 28. 11., čeka znak; izvodi Claude Code**). Strateške odluke istog dana: `../AA_Strategija/odluke_2026-11-28_jezici_abo_domene_prijava.md` | `43_Sprint_Weiche_Duell.md` | novo – 28. 11. | – |
 | 33 | Test s pravim ljudima i njemački tekstovi | `33_Sprint_Test_s_ljudima_i_njemacki.md` | 21b | – |
 | 34 | Završna UX korekcija i odluka „ide / ne ide“ | `34_Sprint_Zavrsna_UX_korekcija.md` | novo (u ChatGPT-ovoj reviziji: 32) | – |
@@ -160,6 +169,6 @@ Claude prije svakog sprinta mora ponovno pročitati aktualni kod i provjeriti `g
 
 **Kresimir 27. 11. 2026: sve migracije do `20261127150000_sprint37_09_partner.sql` izvršene, deploy `fahrt` i `npm run supabase:duell` (25–32) napravljeni.** Duel-pitanja se još izrađuju (možda i ~40.000); u bazi zasad 52 testna.
 
-Redoslijed i otvorena pitanja: `PLAN_sljedeci_sprintovi.md`; ideja o modelu besplatno + sponzori: `IDEJA_besplatno_sponzori.md`.
+Redoslijed i otvorena pitanja: `Done/PLAN_sljedeci_sprintovi.md`; ideja o modelu besplatno + sponzori: `IDEJA_besplatno_sponzori.md`.
 
 Detalji provedbe su na kraju svakog sprint dokumenta (odjeljak „Stanje provedbe“). Tekuće stanje cijelog projekta: projektni dokument `claude/wieweit-stanje.md` i `B_App/CLAUDE.md`.
