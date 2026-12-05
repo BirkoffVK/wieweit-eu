@@ -117,13 +117,16 @@ def main():
     lib.write_text(
         "// AUTOMATSKI GENERIRANO (python tools/orte_plz.py) – ne uređivati ovdje.\n"
         "// Pokrajine za Fahrgast → Heimat → Ort (DE Bundesland, AT Bundesland, CH Kanton); ključ u bazi „LAND|KOD“.\n"
+        "import { tId } from \"./texte\";\n"
         f"export const REGIONEN: Record<string, Record<string, string>> = {json.dumps(REGIONEN, ensure_ascii=False)};\n"
         "export const LAENDER: Record<string, string> = { DE: \"Deutschland\", AT: \"Österreich\", CH: \"Schweiz\" };\n"
+        "// 65-07a: naziv na jeziku igrača iz tekstova (region.<LAND>_<kod>, land.<LAND>); gornji popisi = rezerva i redoslijed\n"
         "export function regionName(code: string | null | undefined): string {\n"
         "  if (!code) return \"\";\n"
         "  const [land, r] = code.split(\"|\");\n"
-        "  return REGIONEN[land]?.[r] ?? \"\";\n"
-        "}\n",
+        "  return tId(\"region.\", `${land}_${r}`, REGIONEN[land]?.[r] ?? \"\");\n"
+        "}\n"
+        "export const landName = (land: string): string => tId(\"land.\", land, LAENDER[land] ?? land);\n",
         encoding="utf-8")
     print(f"igra: {lib.relative_to(APP)}")
 

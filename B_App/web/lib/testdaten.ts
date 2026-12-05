@@ -104,7 +104,7 @@ export function simuliereFahrt(ctx: FahrtKontext, tag: Tag, rnd: Zufall, owner: 
     const falsch = () => {
       const pool = ctx.falsch(f.id);
       const t = pool[Math.floor(Math.pow(rnd(), 1.8) * pool.length)];
-      return { text: t, grund: "nicht auf der Liste", norm: normalisieren(t), zeit: zeit() }; // texte:ignore
+      return { text: t, grund: "nicht_auf_liste", norm: normalisieren(t), zeit: zeit() }; // 65-07a: kod
     };
     const leer = rnd() < 0.08;
     if (leer) {
@@ -125,7 +125,7 @@ export function simuliereFahrt(ctx: FahrtKontext, tag: Tag, rnd: Zufall, owner: 
       canonical: a ? a.n : null,
       antwort_kod: a?.k ?? null, // 63-03e: šifra odgovora izravno
       answer_index: idx,
-      recognition: a ? "exakt" : "keine Antwort", // texte:ignore
+      recognition: a ? "exakt" : "keine_antwort", // 65-07a: kod
       vehicle: fahrzeug,
       km: Math.round(km * 100) / 100,
       attempts: versuche,

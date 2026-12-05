@@ -7,7 +7,7 @@ import type { Antwort, Ergebnis, Frage, Spieldaten, Tag } from "./typen";
 import type { Ende } from "./fahrt";
 import { D, SPIEL_ID, startPfad } from "./spieldaten";
 
-import { t, textDa } from "./texte";
+import { aktuelleSprache, t, textDa } from "./texte";
 import { testmodusSetzen } from "./testmodus";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
@@ -25,17 +25,25 @@ export const datumFuerTag = (n: number) => new Date(tag1() + (n - 1) * 86400000)
 // Sprint 61-04 (odluka Kresimira 4. 12. 2026: svi podaci u bazi): dani igre iz baze (daily_offers.public_day – bez popisa odgovora;
 // RLS: objavljeni dani do danas). Upisuje ih u podatke lige (D.tage[tag − 1]) – igra ih čita kao i prije iz builda. Jednom po ligi.
 const tageGeladen = new WeakSet<Spieldaten>();
-export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void> {
+export async function tageLaden(spiel: string, daten: Spieldaten, sprache?: string): Promise<void> {
   if (!SERVER_AKTIV || tageGeladen.has(daten)) return;
   await sitzung();
   const { data, error } = await sb().from("daily_offers").select("day_no, public_day").eq("country", spiel).order("day_no");
-  if (error) throw new Error(error.message);
+  if (error) throw dbFehler(error);
   const tage: Tag[] = [];
   // 61-03e: pitanja bez popisa odgovora dobivaju prazan popis (ekran pitanja ga očekuje; popis nikad ne ide u preglednik)
   for (const r of (data ?? []) as { day_no: number; public_day: Tag }[])
     tage[r.day_no - 1] = { ...r.public_day, tag: r.day_no, fragen: (r.public_day.fragen ?? []).map((f) => ({ ...f, antworten: f.antworten ?? [] })) };
   daten.tage = tage;
   tageGeladen.add(daten);
+  // 65-02a: pitanje i granice na jeziku sučelja igrača (po id-u pitanja); bez prijevoda ostaje izvorni tekst
+  const z = (sprache ?? "").slice(0, 2);
+  if (z && z !== (daten.spiel?.sprache ?? "de-DE").slice(0, 2)) {
+    const ids = [...new Set(tage.flatMap((t) => (t?.fragen ?? []).map((f) => f.id)))];
+    const { data: tx } = await sb().rpc("fragen_texte", { p_ids: ids, p_sprache: z });
+    const m = (tx ?? {}) as Record<string, { frage?: string; grenzen?: string }>;
+    for (const t of tage) for (const f of t?.fragen ?? []) if (m[f.id]?.frage) Object.assign(f, { frage: m[f.id].frage, grenzen: m[f.id].grenzen ?? "" });
+  }
 }
 
 let client: SupabaseClient | null = null;
@@ -60,15 +68,29 @@ export function sitzung(): Promise<void> {
   if (!sitzungP)
     sitzungP = (async () => {
       const { data } = await sb().auth.getSession();
-      if (data.session) return void testmodusPruefen(data.session);
+      if (data.session) {
+        void mailSpracheMerken().catch(() => {});
+        return void testmodusPruefen(data.session);
+      }
       const { error } = await sb().auth.signInAnonymously();
       if (error) throw new ServerFehler(t("server.anmeldung_fehlgeschlagen", { grund: error.message }), 0);
       testmodusSetzen(false);
+      void mailSpracheMerken().catch(() => {});
     })().catch((e) => {
       sitzungP = null;
       throw e;
     });
   return sitzungP;
+}
+
+// 65-07b: jezik e-pošte s kodom – Supabase Auth predlošci (supabase/templates/) granaju po user_metadata.sprache (dva slova);
+// upisuje se samo kad se razlikuje od jezika sučelja (promjena jezika iznova učita igru → sitzung)
+async function mailSpracheMerken(): Promise<void> {
+  const sprache = aktuelleSprache().slice(0, 2);
+  const { data } = await sb().auth.getSession();
+  const u = data.session?.user;
+  if (!u || u.user_metadata?.sprache === sprache) return;
+  await sb().auth.updateUser({ data: { sprache } });
 }
 
 // Sprint 39 (odluka Kresimira 27. 11. 2026): Testmodus samo za prijavljene račune s popisa testera (Admin → Einstellungen);
@@ -106,19 +128,29 @@ export class ServerFehler extends Error {
 
 // Sprint 44-02 (odluka Kresimira 28. 11. 2026, O4): baza javlja kod „područje:kod“ (vrijednosti u details kao JSON, npr. {"n": 3}),
 // igra prikazuje tekst iz datoteke jezika. 37-04/05/06 prefiksi (fs, gruppe, bp) imaju svoje skupine, ostali db.<područje>_<kod>.
-// Nepoznat kod ili stari tekst (baza bez migracije 44-02) prikazuje se kako je stigao.
+// (65-01: nepoznat kod ili stari tekst više se ne prikazuje sirov – vidi dbText.)
 const DB_SKUPINE: Record<string, string> = { fs: "fahrscheine.fehler_", gruppe: "gruppe.fehler_", bp: "erfolge.fehler_" };
+// 65-01 (Kresimir 5. 12. 2026: „sve što igra javlja ide kroz switch jezika“): i goli kod (liga_kein_mitglied → db.liga_kein_mitglied);
+// poruka bez teksta u datoteci jezika (stari tekst baze, nepoznat kod) NE prikazuje se sirova nego kao opća poruka na jeziku igrača.
 export function dbText(poruka: string, details?: string | null): string {
-  const m = /^([a-z]+):(\w+)$/.exec(poruka);
-  if (!m) return poruka;
   let werte: Record<string, string | number> | undefined;
   try {
     werte = details ? JSON.parse(details) : undefined;
   } catch {}
-  const k = `${DB_SKUPINE[m[1]] ?? `db.${m[1]}_`}${m[2]}`;
-  return textDa(k) ? t(k, werte) : poruka;
+  const m = /^([a-z]+):(\w+)$/.exec(poruka);
+  const k = m ? `${DB_SKUPINE[m[1]] ?? `db.${m[1]}_`}${m[2]}` : /^[a-z][a-z0-9_]*$/.test(poruka) ? `db.${poruka}` : "";
+  if (k && textDa(k)) return t(k, werte);
+  console.warn("poruka bez teksta:", poruka); // za razvoj; igrač vidi opću poruku
+  return t("fehler.etwas_schiefgelaufen");
 }
 const dbFehler = (e: { message: string; details?: string | null }, status = 400) => new ServerFehler(dbText(e.message, e.details), status);
+// 65-01: greške prijave (Supabase Auth, engleski tekst) → tekst na jeziku igrača po kodu greške (auth.<kod>), inače opća poruka prijave
+function authFehler(e: { message: string; code?: string; status?: number }): ServerFehler {
+  const kod = e.code ?? (/expired|invalid.*token|token.*invalid/i.test(e.message) ? "otp_expired" : /rate limit|too many/i.test(e.message) ? "over_email_send_rate_limit" : "");
+  const k = `auth.${kod}`;
+  if (!kod || !textDa(k)) console.warn("prijava:", e.code, e.message);
+  return new ServerFehler(kod && textDa(k) ? t(k) : t("auth.fehler"), e.status ?? 0);
+}
 
 // Sprint 10a: izdanje igre (spiele.id) – "de" je zadano na serveru. Sprint 12: aktivna liga u trenutku poziva;
 // poziv može navesti i drugu ligu (body.spiel, npr. Fahrtenbuch svih liga).
@@ -127,7 +159,8 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   const spiel = typeof body.spiel === "string" ? body.spiel : SPIEL_ID;
   const { spiel: _s, ...rest } = body;
   void _s;
-  const { data, error } = await sb().functions.invoke("fahrt", { body: spiel === "de" ? rest : { ...rest, spiel } });
+  const tijelo = { ...rest, sprache: aktuelleSprache() }; // 65-02a: jezik sučelja – server vraća dan i prepoznaje odgovore na tom jeziku
+  const { data, error } = await sb().functions.invoke("fahrt", { body: spiel === "de" ? tijelo : { ...tijelo, spiel } });
   if (error) {
     let msg = t("fehler.keine_verbindung");
     let status = 0;
@@ -245,17 +278,18 @@ export async function codeSenden(email: string): Promise<CodeArt> {
   const { data } = await sb().auth.getSession();
   const s = data.session;
   if (s?.user.is_anonymous) {
+    await mailSpracheMerken().catch(() => {}); // 65-07b: kod stiže na jeziku igrača
     const { error } = await sb().auth.updateUser({ email });
     if (!error) return "verbinden";
     const vorhanden = error.code === "email_exists" || /already|registered|exists/i.test(error.message);
-    if (!vorhanden) throw new ServerFehler(error.message, error.status ?? 0);
+    if (!vorhanden) throw authFehler(error);
     // e-pošta već ima račun: zapamti anonimnu sesiju ovog uređaja za spajanje nakon prijave
     try {
       localStorage.setItem(ALT_KEY, JSON.stringify({ refresh_token: s.refresh_token, uid: s.user.id }));
     } catch {}
   }
   const { error } = await sb().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-  if (error) throw new ServerFehler(error.message, error.status ?? 0);
+  if (error) throw authFehler(error);
   return "anmelden";
 }
 
@@ -263,7 +297,8 @@ export async function codeSenden(email: string): Promise<CodeArt> {
 export async function codeBestaetigen(email: string, code: string, art: CodeArt): Promise<{ verschoben: number; nicht_offiziell: number } | null> {
   const token = code.replace(/\s/g, "");
   const { error } = await sb().auth.verifyOtp({ email, token, type: art === "verbinden" ? "email_change" : "email" });
-  if (error) throw new ServerFehler(error.message.includes("expired") ? t("server.code_abgelaufen") : error.message, error.status ?? 0);
+  if (error) throw authFehler(error);
+  void mailSpracheMerken().catch(() => {}); // 65-07b: račun pamti jezik za sljedeći kod
   if (art === "verbinden") return null;
   return zusammenfuehren();
 }
@@ -356,7 +391,7 @@ export async function oauthStarten(anbieter: OAuthAnbieter): Promise<void> {
   const { error } = await sb().auth.signInWithOAuth({ provider: anbieter, options: { redirectTo } });
   if (error) {
     oauthMerken(null);
-    throw new ServerFehler(error.message, error.status ?? 0);
+    throw authFehler(error);
   }
 }
 
@@ -439,7 +474,7 @@ export async function profilLaden(): Promise<Profil | null> {
     .select("*") // Sprint 37-03: i statistik_privat (bez migracije stupca nema – zato *)
     .eq("id", uid)
     .maybeSingle();
-  if (error) throw new ServerFehler(error.message, 0);
+  if (error) throw dbFehler(error, 0); // 65-01: bez sirovog teksta
   if (data) onlineMerken(!!(data as Profil).online_zeigen);
   return (data as Profil | null) ?? null;
 }
@@ -465,7 +500,7 @@ export async function meineFahrten(): Promise<MeineFahrt[]> {
     .from("journeys")
     .select("origin, destination, hin_completed_at, superseded_at, hin_result, daily_offers(game_date, country)")
     .order("hin_completed_at");
-  if (error) throw new ServerFehler(error.message, 0);
+  if (error) throw dbFehler(error, 0);
   // ugniježđeni redak (daily_offers) dolazi kao objekt ili niz
   type Of = { game_date: string; country?: string };
   const angebot = (r: Record<string, unknown>): Of | null => {
@@ -548,7 +583,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
     sb().rpc("daten_export_fortschritt"), // Sprint 20: Bahnpunkte i Erfolge (bez migracije 20: prazno)
   ]);
   const fehler = profil.error ?? fahrten.error ?? ex.error;
-  if (fehler) throw new ServerFehler(fehler.message, 0);
+  if (fehler) throw dbFehler(fehler, 0);
   const x = (ex.data ?? {}) as { antworten?: unknown[]; ereignisse?: unknown[]; rechte?: unknown[]; freundesligen?: unknown[]; blockiert?: unknown[] };
   const antworten = { data: x.antworten ?? [] };
   const ereignisse = { data: x.ereignisse ?? [] };
@@ -1267,6 +1302,6 @@ export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p
 // Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije
 export async function lernRpc<T>(name: "lern_version" | "lern_struktur" | "lern_paket", args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await sb().rpc(name, args);
-  if (error) throw new Error(error.message);
+  if (error) throw dbFehler(error); // 65-01: i ovdje kod → tekst na jeziku igrača
   return data as T;
 }

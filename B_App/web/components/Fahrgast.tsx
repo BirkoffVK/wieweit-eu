@@ -23,7 +23,7 @@ import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
 import { D, SPIEL_ID, prozText } from "@/lib/spieldaten";
 import { L, LIGEN, flagge, ligaLaden, ligaName, meineSpieleSetzen, type Liga } from "@/lib/liga";
-import { LAENDER, REGIONEN, regionName } from "@/lib/regionen";
+import { LAENDER, landName, regionName } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
   anzeigeName,
@@ -566,9 +566,9 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
       <span>{t("fahrgast.ort_freiwillig")}</span>
       <div className="fg-ort">
         <select value={land} disabled={disabled} onChange={(e) => setLand(e.target.value)} aria-label={t("fahrgast.land")}>
-          {Object.entries(LAENDER).map(([k, v]) => (
+          {Object.keys(LAENDER).map((k) => (
             <option key={k} value={k}>
-              {v}
+              {landName(k)}
             </option>
           ))}
         </select>
@@ -590,7 +590,7 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
               >
                 <b>{ort}</b>
                 <span className="leise">
-                  {REGIONEN[land]?.[r]} · {plz.split(" ")[0]}
+                  {regionName(`${land}|${r}`)} · {plz.split(" ")[0]}
                   {plz.includes(" ") ? " …" : ""}
                 </span>
               </button>

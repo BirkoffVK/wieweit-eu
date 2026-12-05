@@ -9,6 +9,8 @@
 //   ista provjera kao pojedinačno (lib/uebersetzung.ts pruefen) → upis pod istim šiframa (admin_uebersetzung_speichern).
 // Pravila prompta: A_Doku/AC_Sprint/63_Sprint_Jedinstvene_sifre_sadrzaja.md.
 // 63-06d: Lernen – vlastiti paket W/S/F (admin_lernen_offen → lernPromptBauen; manifest nosi podatke za provjeru; lernPruefen → admin_lernen_speichern).
+// 64-03c: rečenice kolodvora (admin_netz_offen → netzPromptBauen; pruefen → admin_netz_uebersetzung_speichern).
+// 65-00c: tekstovi sučelja igre / admina (admin_ui_offen → uiPromptBauen; uiPruefen → admin_ui_uebersetzung_speichern; jezik = cijeli kod, npr. hr-HR).
 import { useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
@@ -16,8 +18,8 @@ import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t } from "@web/lib/texte";
 import {
-  BATCH_ARTEN, PAKET, SPEICHER, ZIELE, lernPromptBauen, lernPruefen, lernSpeichernDaten, promptBauen, pruefen, zielName,
-  type Art, type LernPaket, type LernPruef, type Zeile,
+  BATCH_ARTEN, PAKET, SPEICHER, ZIELE, lernPromptBauen, lernPruefen, lernSpeichernDaten, netzPromptBauen, promptBauen, pruefen, uiPromptBauen, uiPruefen, zielName,
+  type Art, type LernPaket, type LernPruef, type NetzPaket, type UiPaket, type UiPruef, type Zeile,
 } from "@/lib/uebersetzung";
 
 // File System Access (Chrome/Edge) – minimalni tipovi
@@ -29,12 +31,12 @@ type OrdnerHandle = {
   getFileHandle: (n: string, o?: { create?: boolean }) => Promise<DateiHandle>;
   values: () => AsyncIterable<DateiHandle | OrdnerHandle>;
 };
-type Manifest = { art: Art; sprache: string; ziel: string; erstellt: string; pakete: { id: string; datei: string; codes: string[]; pruef?: LernPruef }[] };
-type Ergebnis = { id: string; art: Art; sprache: string; gut: Zeile[]; unsicher: Zeile[]; fehlen: number; fremd: number; doppelt: number; leer: number; ungueltig: number };
+type Manifest = { art: Art; sprache: string; ziel: string; erstellt: string; pakete: { id: string; datei: string; codes: string[]; pruef?: LernPruef | UiPruef }[] };
+type Ergebnis = { id: string; art: Art; sprache: string; ziel: string; gut: Zeile[]; unsicher: Zeile[]; fehlen: number; fremd: number; doppelt: number; leer: number; ungueltig: number };
 
 const pad = (n: number) => String(n).padStart(3, "0");
 const paketId = (art: Art, sprache: string, nr: number) => `${art}__${sprache}__${pad(nr)}`;
-const ID_RE = /(katalog_antwort|katalog_frage|duell|lernen)__([a-z]{2})__(\d{3,})/;
+const ID_RE = /(katalog_antwort|katalog_frage|duell|lernen|netz|ui_spiel|ui_admin)__([a-z]{2})__(\d{3,})/;
 
 async function schreiben(ordner: OrdnerHandle, name: string, inhalt: string) {
   const f = await ordner.getFileHandle(name, { create: true });
@@ -61,8 +63,8 @@ export default function UebersetzungBatch() {
     }
   });
   const [ordner, setOrdner] = useState<OrdnerHandle | null>(null);
-  const [arten, setArten] = useState<Record<Art, boolean>>({ katalog_antwort: true, katalog_frage: true, duell: true, lernen: true });
-  const [groesse, setGroesse] = useState<Record<Art, number>>({ katalog_antwort: 150, katalog_frage: 60, duell: 25, lernen: 30 });
+  const [arten, setArten] = useState<Record<Art, boolean>>({ katalog_antwort: true, katalog_frage: true, duell: true, lernen: true, netz: true, ui_spiel: true, ui_admin: false });
+  const [groesse, setGroesse] = useState<Record<Art, number>>({ katalog_antwort: 150, katalog_frage: 60, duell: 25, lernen: 30, netz: PAKET.netz, ui_spiel: PAKET.ui_spiel, ui_admin: PAKET.ui_admin });
   const [claudeModell, setClaudeModell] = useState("claude-haiku-5-5");
   const [openaiModell, setOpenaiModell] = useState("luna");
   const [maxTokens, setMaxTokens] = useState(16000);
@@ -101,12 +103,22 @@ export default function UebersetzungBatch() {
         let nach: string | null = null;
         for (let nr = 1; nr <= 5000; nr++) {
           setFortschritt(t("admin.app_ub_p_export", { art: t(`admin.app_ue_art_${art}` as Parameters<typeof t>[0]), n: nr }));
-          let paket: { text: string; codes: string[]; pruef?: LernPruef };
+          let paket: { text: string; codes: string[]; pruef?: LernPruef | UiPruef };
           if (art === "lernen") {
             const d: LernPaket = await rpc<LernPaket>("admin_lernen_offen", { p_sprache: sprache, p_limit: groesse[art], p_nach: nach });
             if (!d.begriffe.length) break;
             nach = d.begriffe[d.begriffe.length - 1].kod;
             paket = lernPromptBauen(ziel, d);
+          } else if (art === "ui_spiel" || art === "ui_admin") {
+            const d: UiPaket = await rpc<UiPaket>("admin_ui_offen", { p_bereich: art.slice(3), p_sprache: ziel, p_limit: groesse[art], p_nach: nach });
+            if (!d.length) break;
+            nach = d[d.length - 1].code;
+            paket = uiPromptBauen(ziel, d);
+          } else if (art === "netz") {
+            const d: NetzPaket = await rpc<NetzPaket>("admin_netz_offen", { p_sprache: sprache, p_limit: groesse[art], p_nach: nach });
+            if (!d.zeilen.length) break;
+            nach = d.zeilen[d.zeilen.length - 1].code;
+            paket = netzPromptBauen(ziel, d);
           } else {
             const d: { code: string }[] = await rpc<{ code: string }[]>("admin_uebersetzen_offen", { p_art: art, p_sprache: sprache, p_limit: groesse[art], p_nach: nach });
             if (!d.length) break;
@@ -149,7 +161,7 @@ export default function UebersetzungBatch() {
       } catch {
         throw new Error(t("admin.app_ub_kein_ordner", { ordner: `${ordner.name}/${sprache}` }));
       }
-      const manifeste = new Map<string, Manifest["pakete"][number] & { art: Art; sprache: string }>();
+      const manifeste = new Map<string, Manifest["pakete"][number] & { art: Art; sprache: string; ziel: string }>();
       const texte = new Map<string, string>(); // paket → odgovor modela
       const durch = async (o: OrdnerHandle) => {
         for await (const e of o.values()) {
@@ -160,7 +172,7 @@ export default function UebersetzungBatch() {
           const n = e.name;
           if (/^manifest_.+\.json$/.test(n)) {
             const m = JSON.parse(await (await e.getFile()).text()) as Manifest;
-            for (const p of m.pakete) manifeste.set(p.id, { ...p, art: m.art, sprache: m.sprache });
+            for (const p of m.pakete) manifeste.set(p.id, { ...p, art: m.art, sprache: m.sprache, ziel: m.ziel });
           } else if (/\.jsonl$/.test(n) && !/^batch_(claude|openai)_/.test(n)) {
             // rezultati batcha (Claude ili ChatGPT) – ulazne datoteke batch_* preskačemo
             for (const red of (await (await e.getFile()).text()).split(/\r?\n/)) {
@@ -184,9 +196,14 @@ export default function UebersetzungBatch() {
       for (const [id, tx] of texte) {
         const p = manifeste.get(id);
         if (!p) continue;
-        const pr = p.art === "lernen" && p.pruef ? lernPruefen(tx, p.codes, p.pruef) : pruefen(p.art, tx, p.codes);
+        const pr =
+          p.art === "lernen" && p.pruef
+            ? lernPruefen(tx, p.codes, p.pruef as LernPruef)
+            : (p.art === "ui_spiel" || p.art === "ui_admin") && p.pruef
+              ? uiPruefen(tx, p.codes, p.pruef as UiPruef)
+              : pruefen(p.art, tx, p.codes);
         liste.push({
-          id, art: p.art, sprache: p.sprache, gut: pr.gut, unsicher: pr.unsicher,
+          id, art: p.art, sprache: p.sprache, ziel: p.ziel, gut: pr.gut, unsicher: pr.unsicher,
           fehlen: pr.fehlen.length, fremd: pr.fremd.length, doppelt: pr.doppelt.length, leer: pr.leer.length, ungueltig: pr.ungueltig.length,
         });
       }
@@ -213,7 +230,11 @@ export default function UebersetzungBatch() {
         const r =
           e.art === "lernen"
             ? await rpc<{ gespeichert: number }>("admin_lernen_speichern", { p_sprache: e.sprache, ...lernSpeichernDaten(gewaehlt) })
-            : await rpc<{ gespeichert: number }>("admin_uebersetzung_speichern", {
+            : e.art === "ui_spiel" || e.art === "ui_admin"
+              ? await rpc<{ gespeichert: number }>("admin_ui_uebersetzung_speichern", { p_bereich: e.art.slice(3), p_sprache: e.ziel, p_zeilen: gewaehlt.map((z) => z.ui) })
+            : e.art === "netz"
+              ? await rpc<{ gespeichert: number }>("admin_netz_uebersetzung_speichern", { p_sprache: e.sprache, p_zeilen: gewaehlt.map((z) => ({ code: z.code, text: z.text })) })
+              : await rpc<{ gespeichert: number }>("admin_uebersetzung_speichern", {
                 p_art: e.art, p_sprache: e.sprache, p_zeilen: gewaehlt.map((z) => ({ code: z.code, text: z.text, erklaerung: z.erklaerung ?? null })),
               });
         n += r.gespeichert;

@@ -1,11 +1,27 @@
 <!-- Supabase → Authentication → Emails → Templates → „Change Email Address“
      (anonymer Spieler verbindet seine Fahrten mit einer E-Mail)
-     Betreff: Dein Code für Wie weit?: {{ .Token }} -->
+     65-07b: jezik po user_metadata.sprache (igra ga upisuje – lib/server.ts mailSpracheMerken): de / hr / en; ostali jezici engleski.
+     Betreff: supabase/README.md (Sprint 65-07b – predmet s granama po jeziku) -->
+{{ $s := or .Data.sprache "de" }}
 <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1b1b1b">
-  <h2 style="margin: 0 0 12px">Wie weit<span style="color: #f4b41e">?</span></h2>
+  <h2 style="margin: 0 0 12px">WieWeit<span style="color: #f4b41e">?</span></h2>
+  {{ if eq $s "de" }}
   <p>Mit diesem Code verbindest du deine Fahrten mit {{ .NewEmail }}:</p>
   <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
   <p>Gib den Code im Spiel ein. Er ist eine Stunde gültig. Danach siehst du deine Fahrten auf allen Geräten.</p>
   <p style="color: #666">Du hast das nicht angefordert? Dann ignoriere diese E-Mail einfach – ohne Code passiert nichts.</p>
-  <p style="color: #999; font-size: 12px; margin-top: 24px">Wie weit? – ein Spiel von dabrory.games</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · ein Spiel von dabrory.games</p>
+  {{ else if eq $s "hr" }}
+  <p>Ovim kodom povezuješ svoje vožnje s adresom {{ .NewEmail }}:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Upiši kod u igri. Vrijedi jedan sat. Nakon toga svoje vožnje vidiš na svim uređajima.</p>
+  <p style="color: #666">Ako ovo nije tvoj zahtjev, jednostavno zanemari ovu poruku – bez koda se ništa ne događa.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · igra tvrtke dabrory.games</p>
+  {{ else }}
+  <p>With this code you link your journeys to {{ .NewEmail }}:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Enter the code in the game. It is valid for one hour. After that you'll see your journeys on all your devices.</p>
+  <p style="color: #666">Didn't request this? Just ignore this email – nothing happens without the code.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · a game by dabrory.games</p>
+  {{ end }}
 </div>

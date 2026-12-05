@@ -14,7 +14,7 @@ import { adminTexteJs } from "./texte-admin.mjs";
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/tagplan.ts", "lib/trassen.ts", "lib/testdaten.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
-const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "auth.", "moderation.grund_", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 
 function datoteke(dir) {
   const out = [];
@@ -108,13 +108,10 @@ for (const f of fs.readdirSync(adminDir).filter((f) => f.endsWith(".json") && f 
   for (const k of Object.keys(j)) if (!(k in deAdmin) && !k.startsWith("_")) visak.push(`texte-admin/${f}: ${k}`);
 }
 
-// 4) sadržaj: svako vozilo (regeln.yaml) mora imati tekst u de-DE (tekst po id-u)
+// 4) sadržaj: svako vozilo mora imati tekst u de-DE (tekst po id-u). 64-01a: vozila iz pravila zadnjeg builda (izvor: baza, spiel_regeln)
 const sadrzaj = [];
-const CONTENT = path.resolve(WEB, "../content");
-for (const red of fs.readFileSync(path.join(CONTENT, "regeln.yaml"), "utf8").split(/\r?\n/)) {
-  const m = /^\s*(?:- |jackpot: )\{ id: (\w+),.*\bname:/.exec(red);
-  if (m && /ab_seltenheit|^jackpot/.test(red) && !(`fahrzeug.${m[1]}` in de)) sadrzaj.push(`regeln.yaml: fahrzeug.${m[1]}`);
-}
+const R = JSON.parse(fs.readFileSync(path.join(WEB, "data", "spiel.json"), "utf8")).regeln;
+for (const f of [...R.fahrzeuge, R.jackpot]) if (!(`fahrzeug.${f.id}` in de)) sadrzaj.push(`pravila (baza): fahrzeug.${f.id}`);
 // Erfolge (37-06): nazivi i tekstovi žive u bazi (admin → Erfolge), ne u datoteci jezika
 
 console.log(`Tekstova u de-DE.json: ${Object.keys(deIgra).length} igra + ${Object.keys(deAdmin).length} admin`);

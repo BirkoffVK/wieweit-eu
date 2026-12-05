@@ -11,6 +11,7 @@ const REITER: Record<"inhalte" | "spieler" | "betrieb" | "uebersetzung", { href:
     { href: "/inhalte/fragen/", text: "admin.app_fragen" }, // 62-01: sadržaj po jeziku i grupama
     { href: "/inhalte/spielplan/", text: "admin.app_spielplan" }, // 62-01: generator izdvojen iz Bestanda
     { href: "/inhalte/bestand/", text: "admin.app_bestand" },
+    { href: "/inhalte/netz/", text: "admin.app_netz" }, // 64-02c: mreža i postavke igre
   ],
   spieler: [
     { href: "/spieler/", text: "admin.app_suche" },
@@ -20,6 +21,7 @@ const REITER: Record<"inhalte" | "spieler" | "betrieb" | "uebersetzung", { href:
   uebersetzung: [
     { href: "/uebersetzung/", text: "admin.app_ue_batch" },
     { href: "/uebersetzung/einzeln/", text: "admin.app_ue_einzeln" },
+    { href: "/uebersetzung/oberflaeche/", text: "admin.ui_titel" }, // 65-00b: tekstovi sučelja
   ],
   betrieb: [
     { href: "/betrieb/partner/", text: "admin.app_partner" },

@@ -156,8 +156,10 @@ nove verzije `complete_hin` / `complete_rueck`). Edge Function: akcija `zusammen
    sender `noreply@mail.wieweit.com`, ime „Wie weit?“.
    Authentication → Sign In / Providers → Email: **Email OTP length 6**, expiration 3600 s (zadano je bilo 8).
 5. **Supabase → Authentication → Emails → Templates** (vlastiti predlošci rade tek uz custom SMTP):
-   - „Magic Link“ → sadržaj iz `templates/code_anmelden.html`, predmet `Dein Code für Wie weit?: {{ .Token }}`
-   - „Change Email Address“ → `templates/code_verbinden.html`, isti predmet
+   - „Magic Link“ → sadržaj iz `templates/code_anmelden.html`
+   - „Change Email Address“ → `templates/code_verbinden.html`
+   - predmet za oba (65-07b, jezik po `user_metadata.sprache` – igra ga upisuje, `lib/server.ts` `mailSpracheMerken`; de / hr / en, ostali engleski):
+     `{{ $s := or .Data.sprache "de" }}{{ if eq $s "de" }}Dein Code für WieWeit?: {{ .Token }}{{ else if eq $s "hr" }}Tvoj kod za WieWeit?: {{ .Token }}{{ else }}Your WieWeit? code: {{ .Token }}{{ end }}`
 6. Bez koraka 3–5 Supabaseov ugrađeni servis šalje samo članovima tima (Kresimir), 2 poruke na sat, i to s linkom umjesto
    koda (link radi samo ako se otvori u istom pregledniku).
 

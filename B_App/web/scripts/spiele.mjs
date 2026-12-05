@@ -45,14 +45,12 @@ export function spielPfade(CONTENT, id) {
   if (!sp) throw new Error(`nepoznata igra ${id}`);
   const h = hauptVon(spiele, sp)?.id ?? "de";
   const de = h === "de";
-  const regeln = de || !fs.existsSync(path.join(CONTENT, `regeln_${h}.yaml`)) ? "regeln.yaml" : `regeln_${h}.yaml`;
   return {
     haupt: h,
-    orte: de ? ["routen/orte.yaml", "routen/orte_at.yaml", "routen/orte_ch.yaml"] : [`routen/orte_${h}.yaml`], // sve točke te zemlje (jezika)
+    orte: de ? ["routen/orte.yaml"] : [`routen/orte_${h}.yaml`], // 64-00: orte_at / orte_ch arhivirane (nisu se koristile) // sve točke te zemlje (jezika)
     netz: `routen/netz_${sp.id}.yaml`,
     texte: `routen/texte_${h}.yaml`,
     karte: `karte_${sp.id}.json`,
-    regeln,
     katalog: de ? "katalog" : `katalog-${h}`,
     plan: `plan/${sp.id}`,
     duell: `duell/${sp.id}`,
@@ -66,7 +64,6 @@ export function spielKonfig(CONTENT, id) {
   const sp = spiele.find((s) => s.id === id);
   if (!sp) throw new Error(`nepoznata igra ${id}`);
   const P = spielPfade(CONTENT, id); // 44-07
-  const basis = lies(CONTENT, P.regeln);
   return {
     id: sp.id,
     name: sp.name,
@@ -79,7 +76,7 @@ export function spielKonfig(CONTENT, id) {
     orte: lies(CONTENT, P.orte[0]).orte,
     kanten: lies(CONTENT, P.netz).kanten,
     karte: P.karte,
-    regeln: { ...basis, fragen_pro_tag: basis.fragen_pro_tag ?? 8 }, // Sprint 60: 8 pitanja, bez Rückfahrta
+    // 64-01a: pravila više nisu ovdje – build-data ih čita iz baze (spiel_regeln)
     // 44-07: raspon trase dana iz spiele.yaml (dreieck: { min_km, max_km, min_luft }), zadano kao glavna igra de
     dreieck: { minKm: sp.dreieck?.min_km ?? 700, maxKm: sp.dreieck?.max_km ?? 1000, minLuft: sp.dreieck?.min_luft ?? 450 },
     kleinMin: 15000,

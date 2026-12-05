@@ -5,6 +5,7 @@
 // 2. tek gumb „Prompt kopieren“ ispod polja kopira u međuspremnik → zalijepiti u KI; 3. odgovor KI-ja u JEDNO polje → „Anwenden“ (admin_vorschlaege).
 // Nakon „Anwenden“ brojevi se osvježe i polje s promptom se isprazni – ponovni klik na paket složi sljedeći prompt.
 // Sigurne odluke (alias, falsch, heute, neu = dauerhaft) baza primjenjuje odmah; nesigurno ostaje u „Für dich“. Svaki jezik (igra) posebno.
+// 65-04b2: upisi po jeziku upisa – blok po pitanju i jeziku, popis odgovora na jeziku upisa sa šiframa (KI za alias vraća šifru); filtar jezika iz Antworten.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { rpc, type AdminIch } from "@/lib/admin";
 import { LLM_GRENZE, LLM_MAX, LLM_MIN, antwortLesen, paketFragen, paketTitel, paketeBauen, type Frage, type KiZeile, type Liga, type Paket } from "@/lib/antworten";
@@ -18,13 +19,14 @@ type Props = {
   spiel: string;
   ich: AdminIch;
   ligen: Liga[] | null;
+  sprache: string; // 65-04b2: jezik upisa ("" = svi)
   fragenLaden: (z: { id: number }) => Promise<Frage>;
   nachher: () => void;
   preracunen: (n: number) => Promise<string>;
   offenNeu: () => void;
 };
 
-export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, preracunen, offenNeu }: Props) {
+export default function KiPruefung({ spiel, ich, ligen, sprache, fragenLaden, nachher, preracunen, offenNeu }: Props) {
   // jedan jezik po krugu: s više igara treba izabrati igru u zaglavlju
   const igra = spiel ? ich.spiele.find((s) => s.id === spiel) : ich.spiele.length === 1 ? ich.spiele[0] : undefined;
   // paketi te igre
@@ -54,27 +56,37 @@ export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, pr
   const laden = useCallback(async () => {
     if (!igra || !pakete.length) return setOffen(null);
     // 45-P3: samo brojevi po ligi i pitanju (admin_ki_pakete) – ne cijeli red za pregled
-    const d = await rpc<{ spiel: string; pos: number; n: number }[]>("admin_ki_pakete", { p_spiel: igra.id });
+    const d = await rpc<{ spiel: string; pos: number; n: number }[]>("admin_ki_pakete", { p_spiel: igra.id, p_sprache: sprache || null });
     const m = new Map(pakete.map((x) => [x.key, 0]));
     for (const r of d) {
       const x = pakete.find((y) => y.liga.id === r.spiel && r.pos >= y.von && r.pos <= y.bis);
       if (x) m.set(x.key, (m.get(x.key) ?? 0) + r.n);
     }
     setOffen(m);
-  }, [igra, pakete]);
+  }, [igra, pakete, sprache]);
   useEffect(() => {
     laden().catch((e) => setMeldung({ text: e instanceof Error ? e.message : String(e), fehler: true }));
   }, [laden]);
+  // 65-04b2: drugi jezik upisa = drugi upisi – složeni prompt više ne vrijedi
+  useEffect(() => setPrompt(null), [sprache]);
 
   // prompt ide KI-ju, ne adminu: U POTPUNOSTI na jeziku igre (upute, natpisi, datum, naziv jezika) – nikad na jeziku sučelja (odluka Kresimira 29. 11. 2026)
   async function promptBauen(zeilen: KiZeile[], sp: string): Promise<string> {
     const proFrage = new Map<string, { r: KiZeile; upisi: KiZeile[] }>();
     for (const r of zeilen) {
-      const k = `${r.daily_offer_id}|${r.question_id}`;
+      const k = `${r.daily_offer_id}|${r.question_id}|${r.sprache ?? ""}`;
       if (!proFrage.has(k)) proFrage.set(k, { r, upisi: [] });
       proFrage.get(k)!.upisi.push(r);
     }
     await spracheLaden(sp);
+    // naziv jezika upisa na jeziku igre (npr. „Kroatisch“)
+    const sprachIn = (x: string) => {
+      try {
+        return new Intl.DisplayNames([sp], { type: "language" }).of(x) ?? x;
+      } catch {
+        return x;
+      }
+    };
     const datum = (d: string) => new Intl.DateTimeFormat(sp, { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));
     // pitanja paketa učitavaju se usporedno (ne jedno po jedno)
     const bloecke = await Promise.all(
@@ -83,7 +95,11 @@ export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, pr
         return [
           tIn(sp, "admin.p_frage", { id: r.question_id, datum: datum(r.game_date), frage: f.frage || r.question_id }),
           f.grenzen ? tIn(sp, "admin.p_grenzen", { grenzen: f.grenzen }) : null,
-          tIn(sp, "admin.p_liste", { n: (f.antworten || []).length, liste: (f.antworten || []).join("; ") }),
+          r.sprache ? tIn(sp, "admin.p_sprache", { sprache: sprachIn(r.sprache) }) : null,
+          // 65-04b2: „Code: Name“ – KI za alias vraća šifru
+          f.liste
+            ? tIn(sp, "admin.p_liste_kod", { n: f.liste.length, liste: f.liste.map((a) => (a.k ? `${a.k}: ${a.n}` : a.n)).join("; ") })
+            : tIn(sp, "admin.p_liste", { n: (f.antworten || []).length, liste: (f.antworten || []).join("; ") }),
           tIn(sp, "admin.p_eingaben"),
           ...upisi.map((u) => {
             const v = (u.varianten || []).filter((w) => w !== u.sample);
@@ -95,7 +111,7 @@ export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, pr
       }),
     );
     // upute iz datoteke jezika igre (format ID|art|… i riječi alias/neu/heute/falsch/sicher – ne mijenjati u prijevodu)
-    return [...tIn(sp, "admin.llm_prompt", { spiel: sprachName(sp) }).split("\n"), ...bloecke.flatMap((b) => [b, ""])].join("\n");
+    return [...tIn(sp, "admin.llm_prompt_sprache", { spiel: sprachName(sp) }) /* 65-04a: razlog = kod; 65-04b2: jezik upisa, alias = šifra */.split("\n"), ...bloecke.flatMap((b) => [b, ""])].join("\n");
   }
 
   // korak 1: klik na paket složi prompt u polje (najprije upisi s najviše igrača)
@@ -107,7 +123,7 @@ export default function KiPruefung({ spiel, ich, ligen, fragenLaden, nachher, pr
     setMeldung(null);
     try {
       // 45-P3: baza vraća samo retke ovog paketa (najviše `anzahl`, najprije s najviše igrača)
-      const zeilen = await rpc<KiZeile[]>("admin_ki_paket", { p_liga: x.liga.id, p_von: x.von, p_bis: x.bis, p_limit: anzahl });
+      const zeilen = await rpc<KiZeile[]>("admin_ki_paket", { p_liga: x.liga.id, p_von: x.von, p_bis: x.bis, p_limit: anzahl, p_sprache: sprache || null });
       if (!zeilen.length) {
         await laden();
         return setMeldung({ text: t("admin.nichts_offen", { gruppe: paketTitel(x) }) });

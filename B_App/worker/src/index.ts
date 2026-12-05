@@ -13,6 +13,7 @@
 // Cache (caches.default, samo HTML bez osobnih podataka): dan koji se još mijenja 30 min, zamrznut dan 1 dan,
 // početna 10 min, arhiva i sitemap 1 h, 404 2 min. Okvir „Deine Fahrt“ puni preglednik (fahrt.js).
 import daten from "./daten.json";
+import "./orteSprache"; // 64-03d: nazivi i tekstovi kolodvora na jeziku zahtjeva
 import { KLIENT_JS } from "./klient";
 import { stil } from "./stil";
 import {
@@ -173,7 +174,7 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
     // R6: isti dan u ostalim ligama – arhiva toga mjeseca (mali upit) po ligi
     const andere = LIGEN.filter((l) => l.id !== z.liga.id);
     const [t, ...a] = await Promise.all([
-      rpc<TagDaten | null>(env, "reisen_tag", mitSpiel({ p_datum: z.datum }, z.liga.id)),
+      rpc<TagDaten | null>(env, "reisen_tag", mitSpiel({ p_datum: z.datum, p_sprache: aktuelleSprache() }, z.liga.id)), // 65-06: pitanja na jeziku stranice
       ...andere.map((l) => rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({ p_monat: z.datum!.slice(0, 7) }, l.id)).catch(() => [] as ArchivTag[])),
     ]);
     if (!t) return antwort(seiteNichtGefunden(u, pfad, T("worker.tag_kommt")), "text/html", 2 * MIN, 404);

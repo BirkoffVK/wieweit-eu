@@ -2,20 +2,22 @@
 // i provjera odgovora po šiframa. Koriste je Übersetzung › Einzeln (kopiranje u chat) i Übersetzung › Batch (izvoz / povrat datoteka).
 // Pravila prompta: A_Doku/AC_Sprint/63_Sprint_Jedinstvene_sifre_sadrzaja.md › „Pravila prompta za prijevod“.
 // 63-06d: Lernen (vlastiti paket W/S/F prema pilotu es-ES – content/lernen/PROMPT_prijevod_jezika.md) – lernPromptBauen / lernPruefen.
-export type Art = "katalog_antwort" | "katalog_frage" | "duell" | "lernen";
+// 64-03c: rečenice kolodvora (netzPromptBauen; provjera = pruefen) – nazivi mjesta iz popisa naziva ciljnog jezika, pozdrav se ne prevodi.
+// 65-00c: tekstovi sučelja igre / admina (uiPromptBauen / uiPruefen) – zamjene {…} i oblici množine ciljnog jezika.
+export type Art = "katalog_antwort" | "katalog_frage" | "duell" | "lernen" | "netz" | "ui_spiel" | "ui_admin";
 type Texte = Record<string, string>;
 type KatAntwortGruppe = { code: string; frage: Texte | null; antworten: { code: string; texte: Texte | null }[] };
 type KatFrage = { code: string; texte: Record<string, { frage: string; grenzen: string | null }> | null };
 type DuellFrage = { code: string; typ: string; texte: Texte | null; optionen: { code: string; richtig: boolean; texte: Record<string, { text: string; erklaerung: string | null }> | null }[] };
 export type Stand = Record<Art, { gesamt: number; fertig: number }>;
-export type Zeile = { code: string; text: string; erklaerung?: string; unsicher: boolean; lern?: LernZeile };
+export type Zeile = { code: string; text: string; erklaerung?: string; unsicher: boolean; lern?: LernZeile; ui?: { schluessel: string; wert: UiWert } };
 export type Pruefung = { gut: Zeile[]; unsicher: Zeile[]; fehlen: string[]; fremd: string[]; doppelt: string[]; leer: string[]; ungueltig: string[] };
 
 export const ARTEN: Art[] = ["katalog_antwort", "katalog_frage", "duell"]; // Einzeln (kopiranje)
-export const BATCH_ARTEN: Art[] = [...ARTEN, "lernen"];
+export const BATCH_ARTEN: Art[] = [...ARTEN, "lernen", "netz", "ui_spiel", "ui_admin"];
 const QUELLEN = ["de", "hr", "en"]; // master (Kresimir 5. 12.): de + hr + en, koji postoje
 export const ZIELE = ["hr-HR", "en-GB", "es-ES", "fr-FR", "it-IT", "pl-PL", "nl-NL", "pt-PT", "cs-CZ", "sk-SK", "sl-SI", "sr-RS", "bs-BA", "hu-HU", "ro-RO", "bg-BG", "el-GR", "tr-TR", "uk-UA", "sv-SE", "da-DK", "nb-NO", "fi-FI"];
-export const PAKET: Record<Art, number> = { katalog_antwort: 200, katalog_frage: 80, duell: 30, lernen: 30 };
+export const PAKET: Record<Art, number> = { katalog_antwort: 200, katalog_frage: 80, duell: 30, lernen: 30, netz: 40, ui_spiel: 120, ui_admin: 120 };
 export const SPEICHER = "wieweit-admin:uebersetzen-ziel";
 
 const englisch = (code: string, typ: "language" | "region") => {
@@ -83,12 +85,12 @@ export function promptBauen(art: Art, ziel: string, daten: unknown[]): { text: s
     }
   }
   const quellen = QUELLEN.filter((s) => genutzt.has(s)).map((s) => quellName[s]);
-  const aufgabe: Record<Exclude<Art, "lernen">, string> = {
+  const aufgabe: Record<"katalog_antwort" | "katalog_frage" | "duell", string> = {
     katalog_antwort: "Translate each answer (a name or term that players type as an answer to the question above it).",
     katalog_frage: "Translate each quiz question and, if given, its boundaries.",
     duell: "Translate each multiple-choice question, its four answers and the explanation of each answer.",
   };
-  const format: Record<Exclude<Art, "lernen">, string> = {
+  const format: Record<"katalog_antwort" | "katalog_frage" | "duell", string> = {
     katalog_antwort: "<code><TAB><translation><TAB><? or empty>",
     katalog_frage: "<code><TAB><question><TAB><boundaries or empty><TAB><? or empty>",
     duell: "question line: <code><TAB><question><TAB><TAB><? or empty>\nanswer line:   <code><TAB><answer><TAB><explanation><TAB><? or empty>",
@@ -107,11 +109,11 @@ export function promptBauen(art: Art, ziel: string, daten: unknown[]): { text: s
     "You translate content of a quiz game.",
     quellen.length > 1 ? `SOURCE: ${quellen.join(", ")} – the same content in each language; use all of them to understand the exact meaning.` : `SOURCE: ${quellen[0] ?? "German (master)"}`,
     `TARGET: ${zielName(ziel)}`,
-    `TASK: ${aufgabe[art as Exclude<Art, "lernen">]}`,
+    `TASK: ${aufgabe[art as "katalog_antwort" | "katalog_frage" | "duell"]}`,
     "RULES:",
     ...regeln,
     "OUTPUT: only TAB-separated lines, one per code, in the input order, no header, nothing else:",
-    format[art as Exclude<Art, "lernen">],
+    format[art as "katalog_antwort" | "katalog_frage" | "duell"],
     "",
     "INPUT:",
     ...zeilen,
@@ -296,4 +298,126 @@ export function lernSpeichernDaten(zeilen: Zeile[]) {
     (typ === "W" ? d.p_w : typ === "S" ? d.p_s : d.p_f).push(rest);
   }
   return d;
+}
+
+// ---------- rečenice kolodvora (64-03c) ----------
+// admin_netz_offen: zeilen = [{ code: "N:<igra>:<kolodvor>", name, texte: { de, hr?, en? } }], namen = { izvorni naziv: naziv na ciljnom jeziku }
+export type NetzPaket = { zeilen: { code: string; name: string; texte: Texte | null }[]; namen: Record<string, string> };
+
+export function netzPromptBauen(ziel: string, d: NetzPaket): { text: string; codes: string[] } {
+  const z = ziel.slice(0, 2);
+  const mehr = new Set(d.zeilen.flatMap((x) => QUELLEN.filter((s) => s !== z && x.texte?.[s]))).size > 1;
+  const quellen = QUELLEN.filter((s) => d.zeilen.some((x) => s !== z && x.texte?.[s])).map((s) => quellName[s]);
+  // samo nazivi koji se u paketu spominju (manje tokena)
+  const svi = d.zeilen.map((x) => `${x.name} ${Object.values(x.texte ?? {}).join(" ")}`).join(" ");
+  const namen = Object.entries(d.namen).filter(([de]) => svi.includes(de));
+  const text = [
+    "You translate short texts of a quiz game about a train journey. Each text is one or two sentences about a town the train passes through.",
+    quellen.length > 1 ? `SOURCE: ${quellen.join(", ")} – the same text in each language; use all of them to understand the exact meaning.` : `SOURCE: ${quellen[0] ?? "German (master)"}`,
+    `TARGET: ${zielName(ziel)}`,
+    "TASK: Translate each text.",
+    "RULES:",
+    "1. Translate only: same meaning, same tone (light, a little humorous), nothing added, nothing omitted. No alternatives, no comments.",
+    "2. Town and place names: use exactly the names from the NAMES list below. Other names: as a native speaker of the target language would write them; if there is no usual name in that language, keep the original.",
+    "3. Local words in quotation marks or typical regional food and drinks (e.g. Kölsch, Weißwurst, „Moin moin“) stay in the original and may get a very short explanation only if the sentence is otherwise not understandable.",
+    "4. Do not add “start” or “destination” – the game adds that itself.",
+    "5. Output EVERY code. If you are not sure, still give your best translation and put ? in the last column.",
+    ...(namen.length ? ["NAMES (original → target language):", ...namen.map(([de, x]) => `${de} → ${x}`)] : []),
+    "OUTPUT: only TAB-separated lines, one per code, in the input order, no header, nothing else:",
+    "<code><TAB><translation><TAB><? or empty>",
+    "",
+    "INPUT:",
+    ...d.zeilen.map((x) => `${x.code} (${x.name}) | ${quellText(x.texte, z, mehr)}`),
+  ].join("\n");
+  return { text, codes: d.zeilen.map((x) => x.code) };
+}
+
+// ---------- tekstovi sučelja (65-00c) ----------
+// admin_ui_offen: [{ code: "U:<bereich>:<ključ>", quelle: tekst | {one, other …}, hilfe: { "en-GB": …, "hr-HR": … } }]
+export type UiWert = string | Record<string, string>;
+export type UiPaket = { code: string; quelle: UiWert; hilfe: Record<string, UiWert> | null }[];
+// za provjeru pri povratu (manifest): izvor po šifri i oblici množine ciljnog jezika
+export type UiPruef = { quelle: Record<string, UiWert>; formen: string[] };
+
+const pluralFormen = (ziel: string) => {
+  try {
+    return new Intl.PluralRules(ziel).resolvedOptions().pluralCategories as string[];
+  } catch {
+    return ["one", "other"];
+  }
+};
+const FORM_ERKL: Record<string, string> = { zero: "zero", one: "one (singular)", two: "two", few: "few (e.g. 2–4 in Slavic languages)", many: "many", other: "other (all remaining numbers)" };
+const uiFlach = (w: UiWert) => (typeof w === "string" ? w : Object.entries(w).map(([k, v]) => `${k}=${v}`).join(" ‖ "));
+const platzhalter = (w: UiWert) => [...new Set([...uiFlach(w).matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort().join(",");
+
+export function uiPromptBauen(ziel: string, d: UiPaket): { text: string; codes: string[]; pruef: UiPruef } {
+  const formen = pluralFormen(ziel);
+  const codes: string[] = [];
+  const quelle: Record<string, UiWert> = {};
+  const zeilen: string[] = [];
+  for (const x of d) {
+    quelle[x.code] = x.quelle;
+    const hilfe = Object.entries(x.hilfe ?? {}).map(([s, w]) => `${s.slice(0, 2)}: ${uiFlach(w)}`).join(" | ");
+    if (typeof x.quelle === "string") {
+      codes.push(x.code);
+      zeilen.push(`${x.code} | de: ${x.quelle}${hilfe ? ` | ${hilfe}` : ""}`);
+    } else {
+      zeilen.push(`## PLURAL ${x.code} | de: ${uiFlach(x.quelle)}${hilfe ? ` | ${hilfe}` : ""}`);
+      for (const f of formen) {
+        codes.push(`${x.code}#${f}`);
+        zeilen.push(`${x.code}#${f}`);
+      }
+    }
+  }
+  const text = [
+    "You translate the user interface of a mobile quiz game about a train journey (buttons, labels, messages, error messages, tooltips).",
+    "SOURCE: German (master); English and Croatian are given where they exist – use them only to understand the exact meaning.",
+    `TARGET: ${zielName(ziel)}`,
+    "TASK: Translate each text.",
+    "RULES:",
+    "1. Same meaning, nothing added, nothing omitted. No alternatives, no comments.",
+    "2. Keep it as short as the source – many texts are buttons or labels on a small screen.",
+    "3. The game speaks to the player informally (German „du“): use the usual informal, friendly form of the target language.",
+    "4. Placeholders in curly braces like {n}, {name}, {ort} must stay exactly as they are (same names, not translated); you may move them where the target grammar needs them.",
+    "5. Keep emojis, symbols (→ · ✓ …), numbers and the game name „WieWeit?“ unchanged.",
+    `6. Lines marked PLURAL: output one line per form code (${formen.map((f) => FORM_ERKL[f] ?? f).join(", ")}) – the grammatically correct text for numbers of that form in the target language.`,
+    "7. Output EVERY code. If you are not sure, still give your best translation and put ? in the last column.",
+    "OUTPUT: only TAB-separated lines, one per code, in the input order, no header, nothing else:",
+    "<code><TAB><translation><TAB><? or empty>",
+    "",
+    "INPUT:",
+    ...zeilen,
+  ].join("\n");
+  return { text, codes, pruef: { quelle, formen } };
+}
+
+// povrat: oblici množine se slažu u objekt; zamjene {…} moraju biti iste kao u izvoru, množina mora imati "other"
+export function uiPruefen(antwort: string, codes: string[], pruef: UiPruef): Pruefung {
+  const roh = pruefen("katalog_antwort", antwort, codes);
+  const p: Pruefung = { ...roh, gut: [], unsicher: [] };
+  const sammel = new Map<string, { formen: Record<string, string>; unsicher: boolean }>();
+  for (const z of [...roh.gut, ...roh.unsicher]) {
+    const [basis, form] = z.code.split("#");
+    if (!form) {
+      const ok = platzhalter(z.text) === platzhalter(pruef.quelle[basis] ?? "");
+      if (!ok) p.ungueltig.push(basis);
+      else (z.unsicher ? p.unsicher : p.gut).push({ ...z, ui: { schluessel: basis.split(":").slice(2).join(":"), wert: z.text } });
+      continue;
+    }
+    const s = sammel.get(basis) ?? { formen: {}, unsicher: false };
+    s.formen[form] = z.text;
+    s.unsicher ||= z.unsicher;
+    sammel.set(basis, s);
+  }
+  for (const [basis, s] of sammel) {
+    const q = pruef.quelle[basis] ?? "";
+    // zamjene po obliku: svaki oblik mora imati iste zamjene kao izvorni oblik "other"
+    const soll = platzhalter(typeof q === "string" ? q : q.other ?? "");
+    const ok = !!s.formen.other && Object.values(s.formen).every((v) => platzhalter(v) === soll || platzhalter(v) === soll.replace(/(^|,)n(,|$)/, "$1").replace(/^,|,$/g, ""));
+    const text = uiFlach(s.formen);
+    if (!ok) p.ungueltig.push(basis);
+    else (s.unsicher ? p.unsicher : p.gut).push({ code: basis, text, unsicher: s.unsicher, ui: { schluessel: basis.split(":").slice(2).join(":"), wert: s.formen } });
+  }
+  p.fehlen = [...new Set(roh.fehlen.map((c) => c.split("#")[0]))];
+  return p;
 }

@@ -289,3 +289,20 @@ button.a-kachel.a-kachel-an { border-color: var(--teal); box-shadow: inset 0 0 0
 /* 63-07a: Fragen › Šifra – tekstovi po jeziku (prelamanje), oznaka strojnog prijevoda */
 .a-code-tab th, .a-code-tab td { text-align: left; vertical-align: top; white-space: normal; min-width: 150px; }
 .a-ki-marke { margin-left: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--flaeche-2); color: var(--leise); font-size: var(--fs-xs); font-weight: 600; }
+/* 64-01a: Betrieb › Regeln – pravila igre (vozila, traka spremanja u kartici) */
+.a-rg-tab input { font: inherit; color: var(--tinte); width: 90px; padding: 6px 8px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); text-align: right; }
+.a-rg-tab td:nth-child(2) input { width: 130px; text-align: left; }
+.a-rg-tab input.a-rg-emoji { width: 48px; text-align: center; }
+.a-rg-tab input[type="color"] { width: 48px; height: 32px; padding: 2px; }
+.a-rg-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; padding: 10px; border-radius: var(--r-m); background: var(--bg); border: 1px solid var(--linie); }
+.a-regel-wert input.a-nz-text { width: 220px; text-align: left; }
+.a-regel-wert select { font: inherit; color: var(--tinte); padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-nz-textfeld { font: inherit; color: var(--tinte); width: 100%; max-width: 640px; padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); resize: vertical; }
+.a-nz-bild { display: block; max-width: 320px; width: 100%; height: auto; border-radius: var(--r-m); margin: 4px 0 8px; }
+/* 65-00b: Übersetzung › Sučelje */
+.a-ui-zeile { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid var(--linie); }
+.a-ui-zeile:first-child { border-top: 0; }
+.a-ui-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.a-ui-alt { background: var(--gelb, #f4b41e); color: var(--tinte); }
+.a-ui-formen { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.a-ui-formen label { display: flex; flex-direction: column; gap: 2px; color: var(--leise); }

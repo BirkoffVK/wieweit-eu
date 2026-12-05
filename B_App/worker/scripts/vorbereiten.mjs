@@ -2,10 +2,9 @@
 // Pokretanje: `npm run daten` (ili automatski kod `npm run dev` / `npm run deploy`) iz B_App/worker.
 // Ulaz: ../web/data/spiele/de.json (glavna igra) i karte_de.json
 //       (`npm run data` u web/), ../web/app/globals.css (boje teme),
-//       ../content/routen/orte.yaml (savezna zemlja, naslov Wikipedia članka – Sprint 05),
+//       64-02b: savezna zemlja, koordinate i Wikipedia kolodvora iz data/spiele/<igra>.json → orte_info (build ih čita iz baze, netz_orte),
 //       Sprint 16: ../web/data/spiele/*.json (sve lige: koordinate po karti lige, veze, tekstovi), ../web/data/karte_<liga>.json,
-//       ../content/routen/orte_regio.yaml (bivši Regio kolodvori – samo geo podaci; Sprint 60 Regio ukinut), ../content/routen/bahnhof_medien.yaml (slike i činjenice –
-//       samo stavke s freigabe: true; puni tools/bahnhof_medien.py),
+//       64-04a: slike i činjenice iz orte_info (baza → build), slike u Supabase Storageu,
 //       ../web/.env.local (samo NEXT_PUBLIC_SUPABASE_URL i NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY – tajni ključ se ne čita).
 import fs from "node:fs";
 import path from "node:path";
@@ -45,19 +44,15 @@ const box = [Math.floor(Math.min(...xs) - RUB), Math.floor(Math.min(...ys) - RUB
 box[2] = Math.ceil(Math.max(...xs) + RUB) - box[0];
 box[3] = Math.ceil(Math.max(...ys) + RUB) - box[1];
 
-// stanice (Sprint 05): savezna zemlja i Wikipedia iz orte.yaml (polja gradove-države pripisuju susjedima),
+// stanice (Sprint 05): savezna zemlja i Wikipedia (64-02b: iz baze preko builda – orte_info; polja gradove-države pripisuju susjedima),
 // tekst/pozdrav iz igre (texte), površina polja (felder.a), veze u mreži (netz.kanten)
-const orteYaml = fs.readFileSync(path.resolve(W, "../content/routen/orte.yaml"), "utf8");
-const orteInfo = {};
-for (const m of orteYaml.matchAll(/\{ id: (\w+),[^}]*?land: (\w+)[^}]*\}/g)) {
-  const w = m[0].match(/wikipedia: "([^"]+)"/);
-  orteInfo[m[1]] = { land: m[2], ...(w ? { wiki: w[1] } : {}) };
-}
+if (!spiel.orte_info) throw new Error("data/spiele/de.json nema orte_info – pokreni `npm run data` u web/ (SQL 64-02a)");
+const orteInfo = spiel.orte_info;
 const flaeche = Object.fromEntries(spiel.felder.map((f) => [f.id, f.a]));
 const stationen = {};
 for (const o of spiel.netz.orte) {
   const info = orteInfo[o.id];
-  if (!info) throw new Error(`orte.yaml: nema stanice ${o.id}`);
+  if (!info) throw new Error(`orte_info: nema stanice ${o.id}`);
   const t = spiel.texte?.[o.id];
   stationen[o.id] = {
     n: o.name,
@@ -73,38 +68,26 @@ for (const o of spiel.netz.orte) {
 
 // ---------- Sprint 16 (odluke Kresimira 21. 11. 2026): jedna stranica po mjestu za sve lige ----------
 // orte: mjesta svih igara; po ligi koordinate na karti te lige, površina polja i veze
-const regioYaml = fs.readFileSync(path.resolve(W, "../content/routen/orte_regio.yaml"), "utf8");
-const geo = {};
-for (const txt of [orteYaml, regioYaml])
-  for (const m of txt.matchAll(/\{ id: (\w+),[^}]*\}/g)) {
-    const z = m[0];
-    const feld = (k) => z.match(new RegExp(`${k}: "?([^",}]+)"?`))?.[1];
-    geo[m[1]] = {
-      land: feld("land"),
-      lat: Number(feld("lat")),
-      lon: Number(feld("lon")),
-      ...(feld("regio") ? { regio: feld("regio") } : {}),
-      ...(z.match(/wikipedia: "([^"]+)"/) ? { wiki: z.match(/wikipedia: "([^"]+)"/)[1] } : {}),
-    };
-  }
-// slike i činjenice (O3/O4): samo odobreno (freigabe: true)
-const medienPfad = path.resolve(W, "../content/routen/bahnhof_medien.yaml");
+const geo = {}; // 64-02b: punjeno po igri iz orte_info (data/spiele/<igra>.json)
+// slike i činjenice (O3/O4; 64-04a: iz baze preko builda – orte_info): slika u Supabase Storageu (bucket 'bahnhof', samo odobrena),
+// činjenice kao brojevi (stanovnici + datum stanja, nadmorska visina) – rečenicu slaže tekst sučelja na jeziku zahtjeva
+const STORAGE = (() => {
+  const p = path.join(WEB, ".env.local");
+  const z = fs.existsSync(p) ? fs.readFileSync(p, "utf8").match(/^\s*NEXT_PUBLIC_SUPABASE_URL\s*=\s*(.*?)\s*$/m) : null;
+  return `${(z?.[1]?.replace(/^["']|["']$/g, "") || "https://auth.wieweit.com").replace(/\/$/, "")}/storage/v1/object/public/bahnhof/`;
+})();
 const medien = {};
-if (fs.existsSync(medienPfad)) {
-  const { createRequire } = await import("node:module");
-  const yaml = createRequire(path.join(WEB, "package.json"))("js-yaml");
-  const m = yaml.load(fs.readFileSync(medienPfad, "utf8")) ?? {};
-  for (const [id, e] of Object.entries(m.orte ?? {})) {
-    if (!e || e.freigabe !== true) continue;
-    const bild = e.bild && e.bild.datei && e.bild.autor && e.bild.lizenz ? e.bild : null;
-    if (e.bild && !bild) throw new Error(`bahnhof_medien.yaml: ${id} – slika bez autora ili licence`);
+function medienAus(info) {
+  for (const [id, e] of Object.entries(info ?? {})) {
+    if (medien[id] || !(e.bild || e.ew != null || e.hoehe != null)) continue;
     medien[id] = {
-      ...(e.wikipedia ? { wiki: e.wikipedia } : {}),
-      ...(bild ? { bild: { src: `/bahnhof/${id}.jpg`, autor: bild.autor, lizenz: bild.lizenz, lizenz_url: bild.lizenz_url ?? null, seite: bild.seite ?? null } } : {}),
-      fakten: (e.fakten ?? []).filter((f) => f && f.text && f.quelle && f.stand),
+      ...(e.wiki ? { wiki: e.wiki } : {}),
+      ...(e.bild ? { bild: { src: STORAGE + encodeURIComponent(e.bild.datei), autor: e.bild.autor, lizenz: e.bild.lizenz, lizenz_url: e.bild.lizenz_url, seite: e.bild.seite } } : {}),
+      fakten: { ...(e.ew != null ? { ew: e.ew, stand: e.ew_stand } : {}), ...(e.hoehe != null ? { hoehe: e.hoehe } : {}) },
     };
   }
 }
+medienAus(spiel.orte_info);
 const spieleInfo = (spiel.spiele ?? [{ id: "de", name: "WieWeit?", kurz: "WieWeit?", art: "haupt", pfad: "/de/" }]).map((s) => ({
   id: s.id,
   name: s.name,
@@ -138,9 +121,11 @@ for (const s of spieleInfo) {
   karten[s.id] = { w: k.w, h: k.h, box: b, laender: k.laender.map((l) => l.d), seen: (k.seen ?? []).map((x) => (typeof x === "string" ? x : x.d)).filter(Boolean) };
   kantenSpiel[s.id] = sp.netz.kanten.map(([a, c, km]) => [a, c, km]);
   const fl = Object.fromEntries(sp.felder.map((f) => [f.id, f.a]));
+  Object.assign(geo, sp.orte_info ?? {});
+  medienAus(sp.orte_info);
   for (const o of sp.netz.orte) {
     const g = geo[o.id];
-    if (!g) throw new Error(`orte.yaml / orte_regio.yaml: nema mjesta ${o.id}`);
+    if (!g) throw new Error(`orte_info (${s.id}): nema mjesta ${o.id}`);
     const t = sp.texte?.[o.id];
     const md = medien[o.id];
     orte[o.id] ??= {
@@ -156,6 +141,14 @@ for (const s of spieleInfo) {
     orte[o.id].s[s.id] = [o.x, o.y, fl[o.id] ?? null];
   }
 }
+// 64-03d: nazivi kolodvora (egzonimi) i rečenice po jeziku iz builda igre (web/public/daten/orte/<igra>_<jezik>.json, izvor baza netz_texte)
+const orteSprachen = {};
+const ORTE_DIR = path.join(WEB, "public", "daten", "orte");
+if (fs.existsSync(ORTE_DIR))
+  for (const f of fs.readdirSync(ORTE_DIR).filter((x) => /^[a-z]{2}_[a-z]{2}\.json$/.test(x))) {
+    const s = f.slice(3, 5);
+    for (const [id, x] of Object.entries(lesen(path.join(ORTE_DIR, f)))) if (orte[id]) (orteSprachen[s] ??= {})[id] = x;
+  }
 // Sprint 60: slike i činjenice kolodvora kojih više nema ni u jednoj igri (bivše Regio lige) ostaju u yaml-u, ali ne idu u Worker
 for (const id of Object.keys(medien)) if (!orte[id]) delete medien[id];
 
@@ -180,6 +173,7 @@ const daten = {
   // Sprint 16
   spiele: spieleInfo,
   orte,
+  orteSprachen, // 64-03d
   karten,
   kantenSpiel,
   medien,

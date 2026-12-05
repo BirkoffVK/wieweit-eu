@@ -156,7 +156,7 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
 <meta property="og:description" content="${esc(k.beschreibung)}">
 <meta property="og:url" content="${esc(kanon)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${esc(u.origin + (k.bild || "/og.png"))}">${/* Sprint 28 (H1): zadana slika za dijeljenje */ ""}
+<meta property="og:image" content="${esc(k.bild?.startsWith("http") ? k.bild : u.origin + (k.bild || "/og.png"))}">${/* Sprint 28 (H1): zadana slika za dijeljenje */ ""}
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="de-DE" href="${esc(kanon)}">
 <link rel="alternate" hreflang="de-AT" href="${esc(kanon)}">

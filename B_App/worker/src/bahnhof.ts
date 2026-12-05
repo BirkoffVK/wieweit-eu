@@ -15,7 +15,7 @@ type Karte = { w: number; h: number; box: number[]; laender: string[]; seen: str
 type Medien = {
   wiki?: string;
   bild?: { src: string; autor: string; lizenz: string; lizenz_url: string | null; seite: string | null };
-  fakten: { text: string; quelle: string; stand: string }[];
+  fakten: { ew?: number; stand?: string | null; hoehe?: number }; // 64-04a: brojevi (izvor Wikidata), rečenica iz teksta sučelja
 };
 
 const O = daten.orte as unknown as Record<string, Ort>;
@@ -39,24 +39,12 @@ export type BahnhofDaten = {
 };
 export type BahnhofListe = { stationen: Record<string, { trokut: number; zuletzt: string }>; heute: string[] };
 
-export const LAENDER: Record<string, string> = {
-  BW: "Baden-Württemberg",
-  BY: "Bayern",
-  BE: "Berlin",
-  BB: "Brandenburg",
-  HB: "Bremen",
-  HH: "Hamburg",
-  HE: "Hessen",
-  MV: "Mecklenburg-Vorpommern",
-  NI: "Niedersachsen",
-  NW: "Nordrhein-Westfalen",
-  RP: "Rheinland-Pfalz",
-  SL: "Saarland",
-  SN: "Sachsen",
-  ST: "Sachsen-Anhalt",
-  SH: "Schleswig-Holstein",
-  TH: "Thüringen",
-};
+// 65-06: nazivi saveznih zemalja iz tekstova (region.DE_<kod>) – na jeziku stranice; nema teksta → kod
+function landName(k: string): string {
+  const key = `region.DE_${k}` as TextKey;
+  const n = T(key);
+  return n === key ? k : n;
+}
 const TYP: Record<string, TextKey> = { metropole: "bahnhof.typ_metropole", grossstadt: "bahnhof.typ_grossstadt", stadt: "bahnhof.typ_stadt", natur: "bahnhof.typ_natur" };
 const typ = (k: string) => (TYP[k] ? T(TYP[k]) : k);
 
@@ -109,7 +97,7 @@ function karte(id: string, s: SpielInfo): string {
 // ---------- /de/bahnhof/{slug}/ ----------
 export function seiteBahnhof(u: Umgebung, id: string, proLiga: Record<string, BahnhofDaten | null>): string {
   const o = O[id];
-  const land = LAENDER[o.l] ?? o.l;
+  const land = landName(o.l);
   const ligen = ligenVon(id).filter((s) => proLiga[s.id]);
   const md = MEDIEN[id];
   const titel = T("bahnhof.titel", { ort: o.n, land });
@@ -141,20 +129,18 @@ export function seiteBahnhof(u: Umgebung, id: string, proLiga: Record<string, Ba
     .filter((x) => x.a != null)
     .map((x) => `${esc(T("einheit.km2", { n: zahl(x.a!) }))}${ligen.length > 1 ? ` <span class="leise klein">(${esc(ligaName(x.s))})</span>` : ""}`)
     .join(" · ");
-  // Sprint 25 (K3): izvor i datum jednom, sitno ispod tablice (ne uz svaki podatak); visina se ne mijenja – bez „Stand“
-  const quellen = new Set<string>();
-  const ohneStand = new Set<string>();
-  const fakten = (md?.fakten ?? [])
-    .map((f) => {
-      const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.stand);
-      const q = f.quelle.replace(/\s+Q\d+$/, ""); // „Wikidata Q16085“ → „Wikidata“
-      if (/über dem Meer/.test(f.text)) ohneStand.add(q);
-      else quellen.add(`${q}, ${T("bahnhof.stand", { datum: d ? T("datum.tag_monat_jahr", { t: d[3], m: d[2], j: d[1] }) : f.stand })}`);
-      return `<tr><td colspan="2">${esc(f.text)}</td></tr>`;
-    })
-    .join("");
-  for (const q of ohneStand) if (![...quellen].some((x) => x.startsWith(`${q},`))) quellen.add(q);
-  const quellenZeile = quellen.size ? `<p class="leise klein">${esc(T("bahnhof.daten"))} ${[...quellen].map(esc).join(" · ")}</p>` : "";
+  // Sprint 25 (K3): izvor i datum jednom, sitno ispod tablice (ne uz svaki podatak); visina se ne mijenja – bez „Stand“.
+  // 64-04a: činjenice su brojevi – rečenica na jeziku zahtjeva (bahnhof.einwohner / bahnhof.hoehe), izvor Wikidata
+  const fk = md?.fakten ?? {};
+  const d = fk.stand ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(fk.stand) : null;
+  const fakten = [
+    fk.ew != null ? `<tr><td colspan="2">${esc(T("bahnhof.einwohner", { n: zahl(fk.ew) }))}</td></tr>` : "",
+    fk.hoehe != null ? `<tr><td colspan="2">${esc(T("bahnhof.hoehe", { m: zahl(fk.hoehe) }))}</td></tr>` : "",
+  ].join("");
+  const quellenZeile =
+    fk.ew != null || fk.hoehe != null
+      ? `<p class="leise klein">${esc(T("bahnhof.daten"))} ${esc(fk.ew != null && d ? `Wikidata, ${T("bahnhof.stand", { datum: T("datum.tag_monat_jahr", { t: d[3], m: d[2], j: d[1] }) })}` : "Wikidata")}</p>`
+      : "";
   const steckbrief = `<section class="kachel"><h2>${esc(T("bahnhof.steckbrief"))}</h2><table class="tabelle">
 <tr><td>${esc(T("bahnhof.bundesland"))}</td><td>${esc(land)}</td></tr>
 <tr><td>${esc(T("bahnhof.im_spiel"))}</td><td>${ligenVon(id).map((s) => esc(ligaName(s))).join(" · ")}</td></tr>
@@ -252,7 +238,7 @@ ${fragen}`;
     geo: { "@type": "GeoCoordinates", latitude: o.lat, longitude: o.lon },
     address: { "@type": "PostalAddress", addressRegion: land, addressCountry: "DE" },
     sameAs: [wikiUrl(id)],
-    ...(md?.bild ? { image: `${u.origin}${md.bild.src}` } : {}),
+    ...(md?.bild ? { image: md.bild.src.startsWith("http") ? md.bild.src : `${u.origin}${md.bild.src}` } : {}),
   };
   return rahmen(
     u,
@@ -278,7 +264,7 @@ export function seiteBahnhoefe(u: Umgebung, listen: Record<string, BahnhofListe 
   const trokut = (id: string) => SPIELE.reduce((n, s) => n + (listen[s.id]?.stationen[id]?.trokut ?? 0), 0);
   const nachLand = new Map<string, string[]>();
   for (const id of sichtbar) nachLand.set(O[id].l, [...(nachLand.get(O[id].l) ?? []), id]);
-  const laender = [...nachLand.keys()].sort((a, b) => (LAENDER[a] ?? a).localeCompare(LAENDER[b] ?? b, aktuelleSprache()));
+  const laender = [...nachLand.keys()].sort((a, b) => landName(a).localeCompare(landName(b), aktuelleSprache()));
   const abz = (id: string) =>
     `<span class="liga-abz" aria-label="${esc(ligenVon(id).map(ligaName).join(", "))}">${ligenVon(id)
       .map((s) => `<i title="${esc(ligaName(s))}">${kuerzel(s)}</i>`)
@@ -309,7 +295,7 @@ ${heute.length ? `<h2>${esc(T("bahnhof.heute_im_tagesdreieck"))}</h2><ul class="
 <p><label class="bhf-suche"><span class="sr">${esc(T("bahnhof.suchen"))}</span><input type="search" id="bhf-suche" placeholder="${esc(T("bahnhof.suchen"))}" autocomplete="off"></label></p>
 <script>(function(){var f=document.getElementById("bhf-suche");if(!f)return;var n=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss")};f.addEventListener("input",function(){var q=n(f.value.trim());var az=document.querySelector("details.az");if(az&&q)az.open=true;document.querySelectorAll(".bahnhof-liste li").forEach(function(li){li.hidden=!!q&&n(li.textContent||"").indexOf(q)<0});document.querySelectorAll("main h2").forEach(function(h){var ul=h.nextElementSibling;if(ul&&ul.classList&&ul.classList.contains("bahnhof-liste")){h.hidden=!!q&&!ul.querySelector("li:not([hidden])")}})});})();</script>
 <details class="az"><summary>${esc(T("bahnhof.a_bis_z"))}</summary><ul class="bahnhof-liste">${az.map(eintrag).join("")}</ul></details>
-${laender.map((k) => `<h2>${esc(LAENDER[k] ?? k)}</h2><ul class="bahnhof-liste">${nachLand.get(k)!.sort((a, b) => O[a].n.localeCompare(O[b].n, aktuelleSprache())).map(eintrag).join("")}</ul>`).join("")}`;
+${laender.map((k) => `<h2>${esc(landName(k))}</h2><ul class="bahnhof-liste">${nachLand.get(k)!.sort((a, b) => O[a].n.localeCompare(O[b].n, aktuelleSprache())).map(eintrag).join("")}</ul>`).join("")}`;
   return rahmen(
     u,
     {

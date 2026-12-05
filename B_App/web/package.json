@@ -6,12 +6,12 @@
     "build:alle": "node scripts/build-alle.mjs",
     "data": "node scripts/build-data.mjs",
     "lernen": "node scripts/lernen.mjs",
-    "predev": "node scripts/build-data.mjs",
+    "predev": "node scripts/texte-sync.mjs && node scripts/build-data.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/build-data.mjs",
+    "prebuild": "node scripts/texte-sync.mjs && node scripts/build-data.mjs",
     "build": "next build",
     "mobil": "next dev -H 0.0.0.0",
-    "premobil": "node scripts/build-data.mjs",
+    "premobil": "node scripts/texte-sync.mjs && node scripts/build-data.mjs",
     "pruefen": "node scripts/pruefen.mjs",
     "texte:pruefen": "node scripts/texte-pruefen.mjs",
     "texte:admin": "node scripts/texte-admin.mjs",
@@ -21,7 +21,10 @@
     "supabase:sponsoren": "node scripts/supabase-sponsoren.mjs",
     "supabase:lernen": "node scripts/supabase-lernen.mjs",
     "supabase:katalog": "node scripts/supabase-katalog.mjs",
-    "supabase:netz": "node scripts/supabase-netz.mjs"
+    "supabase:netz": "node scripts/supabase-netz.mjs",
+    "supabase:bahnhof": "node scripts/supabase-bahnhof.mjs",
+    "supabase:texte": "node scripts/texte-sync.mjs --import",
+    "texte:sync": "node scripts/texte-sync.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

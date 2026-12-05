@@ -24,8 +24,11 @@ export type Zeile = {
   spieler: number;
   preracun: number;
   first_entered_at: string;
+  sprache?: string; // 65-04b2: jezik upisa
 };
-export type Frage = { frage?: string; grenzen?: string; antworten?: string[]; fehler?: string };
+// 65-04b2: pitanje i popis na jeziku upisa; liste = šifra (k) i naziv (n)
+export type Eintrag = { k?: string; n: string };
+export type Frage = { frage?: string; grenzen?: string; antworten?: string[]; liste?: Eintrag[]; sprache?: string; fehler?: string };
 
 export const STATUS: Record<Art, TextKey> = { pending: "admin.s_offen", heute: "admin.s_heute", dauerhaft: "admin.s_dauerhaft", alias: "admin.v_alias", falsch: "admin.v_falsch" };
 export const VORSCHLAG: Record<string, TextKey> = { alias: "admin.v_alias", neu: "admin.v_neu", heute: "admin.s_heute", falsch: "admin.v_falsch" };
@@ -51,7 +54,7 @@ export type Paket = { key: string; liga: Liga; von: number; bis: number };
 export const paketeBauen = (ligen: Liga[]): Paket[] =>
   ligen.flatMap((l) => [1, 3, 5, 7].map((v) => ({ key: `${l.id}|${v}`, liga: l, von: v, bis: v + 1 })));
 // redak paketa za prompt (admin_ki_paket, 45-P3)
-export type KiZeile = { id: number; daily_offer_id: number; game_date: string; question_id: string; sample: string; varianten: string[] | null; spieler: number; anzahl: number };
+export type KiZeile = { id: number; daily_offer_id: number; game_date: string; question_id: string; sample: string; varianten: string[] | null; spieler: number; anzahl: number; sprache?: string };
 export const paketFragen = (x: Paket) => t("admin.app_fragen", { von: x.von, bis: x.bis });
 export const paketTitel = (x: Paket) => `${x.liga.name} · ${paketFragen(x)}`;
 

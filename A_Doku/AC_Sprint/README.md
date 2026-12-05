@@ -27,6 +27,7 @@ Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Test
 | 63 | Jedinstvene šifre sadržaja (isti broj pitanja i odgovora u svakom jeziku), dodjela šifri novim odgovorima, prijevod iz admina (Übersetzung › Batch / Einzeln – Katalog, Duel, Lernen) | `63_Sprint_Jedinstvene_sifre_sadrzaja.md` | 63-01 … 63-06d izvedeni 5. 12.; **63-07a** (status prijevoda u Fragen) napisan; ostaje 63-07: testni podaci iznova i pregled |
 | 61 | Paketi pitanja i trase dana u bazi, generator i testni podaci iz admina | `61_Sprint_Paketi_pitanja_i_trase.md` | 61-01 … 61-06 ✅ 4. 12.; ostaje **61-07** – zajednički pregled statistika i ispravci (uz pregled 63-07) |
 | 64 | Supabase kao jedini izvor istine – ostatak datoteka iz builda (pravila, mreža, tekstovi stanica, Worker) | `64_Sprint_Supabase_jedini_izvor.md` | prijedlog 5. 12. – razgovor |
+| 65 | Sve na jeziku igrača – vožnja, prepoznavanje odgovora, duel, Worker, greške baze, e-pošta (nalazi provjere 5. 12.) | `65_Sprint_Sve_na_jeziku_igraca.md` | plan 5. 12. – prije prijevoda na hr / en |
 | 47 | Weiche (duel točno/netočno) + zajednički početak duela (3 područja na startu, igra bez prekida, uvijek asinkrono) | `47_Sprint_Weiche_Duell.md` | sve odluke donesene; **sljedeći nakon 63** |
 | 56 | Sučelje glavne igre po zlatnim pravilima | `56_Sprint_Sucelje_zlatna_pravila.md` | 56-01 … 56-05 izvedeni 2./3. 12.; Statistik / Freunde / Duell po snimkama nakon objave |
 | 57 | Karte za Hrvatsku pa UK – nove glavne igre `hr` i `gb` | `57_Sprint_Karte_Hrvatska_UK.md` | dokument 2. 12. |

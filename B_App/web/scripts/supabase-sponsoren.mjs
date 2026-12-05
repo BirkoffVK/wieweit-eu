@@ -33,7 +33,8 @@ function envLaden() {
   return { ...env, ...process.env };
 }
 
-const regeln = yaml.load(fs.readFileSync(path.join(CONTENT, "regeln.yaml"), "utf8"));
+// 64-01a: vozila iz pravila zadnjeg builda (izvor: baza, spiel_regeln)
+const regeln = JSON.parse(fs.readFileSync(path.join(WEB, "data", "spiel.json"), "utf8")).regeln;
 const FAHRZEUGE = [...(regeln.fahrzeuge ?? []).map((f) => f.id), regeln.jackpot?.id].filter(Boolean);
 const spiele = yaml.load(fs.readFileSync(path.join(CONTENT, "spiele.yaml"), "utf8"));
 const SPIELE = new Set((spiele.spiele ?? []).map((s) => s.id));

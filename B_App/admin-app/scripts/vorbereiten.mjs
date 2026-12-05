@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { texteSync } from "../../web/scripts/texte-sync.mjs";
 
 const HIER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WEB = path.resolve(HIER, "../web");
@@ -16,6 +17,9 @@ const kopiraj = (von, nach) => {
 for (const f of fs.readdirSync(path.join(WEB, "public", "fonts")).filter((f) => f.endsWith(".woff2")))
   kopiraj(path.join(WEB, "public", "fonts", f), path.join(PUB, "fonts", f));
 kopiraj(path.join(WEB, "public", "wieweit-logo.svg"), path.join(PUB, "wieweit-logo.svg"));
+
+// 65-00a: tekstovi igre i admina iz baze (ui_texte) – najprije osvježiti zrcalo web/texte*/, pa kopirati
+await texteSync();
 
 // jezici sučelja (44-01): web/lib/texte.ts ih učitava iz /daten/texte/<jezik>.json, popis u index.json
 const sprachen = fs.readdirSync(path.join(WEB, "texte")).filter((f) => f.endsWith(".json") && f !== "de-DE.json");

@@ -5,11 +5,13 @@
 // postavke karata idu odjednom (admin_einstellungen_setzen – sve ili ništa), nakon spremanja „… · Rückgängig“.
 // 45-01c2: u istoj stranici i brojke Bahnpunkte / Stufen / Tausch (fortschritt_konfig, admin_bp_setzen – ista traka) te Erfolgi
 // (RegelnErfolge.tsx). Promjene Erfolga i Bahnpunkte vrijede za buduće događaje (odluka Kresimira 29. 11. 2026).
+// 64-01a: na vrhu pravila igre iz baze (RegelnSpiel.tsx – vozila, vrijeme, cilj, radar; prije content/regeln.yaml), s vlastitim spremanjem.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { ErfolgeKarten, type ErfolgeDaten } from "./RegelnErfolge";
+import { RegelnSpiel } from "./RegelnSpiel";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, tn } from "@web/lib/texte";
 
@@ -165,6 +167,8 @@ export default function Regeln() {
           )}
         </div>
       )}
+
+      <RegelnSpiel />
 
       {!liste && !meldung && <p className="a-leise">{t("allgemein.laedt")}</p>}
       {liste &&

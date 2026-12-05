@@ -8,7 +8,7 @@ import { aboGeaendert } from "./Abo";
 import { statistikOeffnen } from "./Statistik";
 import { ABO_EVENT } from "@/lib/abo";
 import { meinStatus, meineMeldungen, probeStarten, type AboStatus, type Meldung } from "@/lib/server";
-import { t, tn, fmtDatum } from "@/lib/texte";
+import { t, tn, fmtDatum, textDa } from "@/lib/texte";
 
 const datum = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numeric", year: "numeric" });
 const datumKurz = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numeric", timeZone: undefined });
@@ -124,7 +124,8 @@ export function MeldungenKarte() {
               <span className="leise klein meld-info">
                 {m.frage} · {datumKurz(m.d)}
                 {s.cls === "ok" && m.antwort && m.antwort !== m.text ? ` · ${t("meldung.als", { a: m.antwort })}` : ""}
-                {s.cls === "nein" && m.grund ? ` · ${m.grund}` : ""}
+                {/* 65-04a: razlog je kod s popisa → tekst na jeziku igrača (slobodni tekst moderacije se nikad ne prikazuje) */}
+                {s.cls === "nein" && m.grund && textDa(`moderation.grund_${m.grund}`) ? ` · ${t(`moderation.grund_${m.grund}` as Parameters<typeof t>[0])}` : ""}
               </span>
             </li>
           );

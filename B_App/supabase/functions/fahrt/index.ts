@@ -40,28 +40,44 @@ import { PaddleFehler, portalLinks } from "../_shared/paddle.ts";
 import { SPIELDATEN } from "../_shared/spieldaten.ts";
 import { ortPruefen, spitznamePruefen } from "../_shared/fahrgast.ts";
 import type { Ergebnis, Feld, Frage, Netz, Regeln, Tag } from "../_shared/lib/typen.ts";
-import { erkennen, indexBauen, normalisieren } from "../_shared/lib/erkennen.ts";
+import { erkennen, indexBauen, normalisieren, schluessel } from "../_shared/lib/erkennen.ts";
 import { feldFolge, feldMap } from "../_shared/lib/felder.ts";
 import { RECHEN_VERSION, endeBerechnen, kmFuer, summe, tagPfad, testAntwort, zonenDatum } from "../_shared/lib/fahrt.ts";
 import { fehlendeDaten, trassenErzeugen, type NetzKante, type NetzOrt, type TrassenRegeln } from "../_shared/lib/trassen.ts";
 import { testdatenSchritt } from "./testdaten.ts";
 
-// Sprint 10b: pravila, mreža i polja po izdanju igre (SPIELDATEN[spiel] iz web/data/spiele/*.json, npm run supabase:sync)
+// Sprint 10b: mreža i polja po izdanju igre (SPIELDATEN[spiel] iz web/data/spiele/*.json, npm run supabase:sync – do 64-02).
+// 64-01a: pravila iz baze (spiel_regeln, admin Betrieb › Regeln) – učitavaju se na početku svakog zahtjeva (regelnLaden, 60 s cache).
 type SpielDaten = { R: Regeln; NETZ: Netz; FM: ReturnType<typeof feldMap>; STATIONEN: Set<string> };
-const ALLE_SPIELDATEN = SPIELDATEN as unknown as Record<string, { regeln: Regeln; netz: Netz; felder: Feld[] }>;
-const SD_CACHE = new Map<string, SpielDaten>();
+const ALLE_SPIELDATEN = SPIELDATEN as unknown as Record<string, { netz: Netz; felder: Feld[] }>;
+const SD_CACHE = new Map<string, Omit<SpielDaten, "R">>();
 function spielDaten(spiel: string): SpielDaten {
   let d = SD_CACHE.get(spiel);
   if (!d) {
     const roh = ALLE_SPIELDATEN[spiel];
     if (!roh) throw new Fehler(404, "spiel_fehlt");
-    d = { R: roh.regeln, NETZ: roh.netz, FM: feldMap(roh.felder), STATIONEN: new Set(roh.netz.orte.map((o) => o.id)) };
+    d = { NETZ: roh.netz, FM: feldMap(roh.felder), STATIONEN: new Set(roh.netz.orte.map((o) => o.id)) };
     SD_CACHE.set(spiel, d);
   }
-  return d;
+  return { ...d, R: regeln(spiel) };
 }
-// glavna igra: zajednička pravila (vozila, prag „novog“ odgovora), postaje profila
-const R = ALLE_SPIELDATEN.de.regeln;
+let REGELN: { t: number; d: Record<string, Regeln> } | null = null;
+async function regelnLaden(): Promise<void> {
+  if (REGELN && Date.now() - REGELN.t < 60000) return;
+  const { data, error } = await admin.from("spiel_regeln").select("spiel, regeln");
+  if (error || !data?.length) {
+    if (REGELN) return; // baza trenutačno ne odgovara – stara pravila vrijede još jedan krug
+    throw new Fehler(500, error?.message ?? "regeln_fehlen");
+  }
+  REGELN = { t: Date.now(), d: Object.fromEntries(data.map((x) => [x.spiel as string, x.regeln as Regeln])) };
+}
+// igra bez vlastitih pravila vozi po pravilima glavne igre (de)
+function regeln(spiel = "de"): Regeln {
+  const r = REGELN?.d[spiel] ?? REGELN?.d.de;
+  if (!r) throw new Fehler(500, "regeln_fehlen");
+  return r;
+}
+// glavna igra: postaje profila
 const NETZ = ALLE_SPIELDATEN.de.netz;
 // Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): brojevi kao odgovori (km vozila), erkennung-ispis,
 // heute_loeschen – samo za prijavljene račune s popisa `testmodus_emails` (Admin → Einstellungen; baza: ist_tester).
@@ -181,10 +197,10 @@ async function tagLaden(datum: unknown, spiel = "de"): Promise<TagDaten> {
 }
 
 // ---------- odluke moderatora → dopuna popisa dana (Sprint 03b) ----------
-type Extra = { qid: string; neu: boolean; upis: string; name: string; kod?: string | null }; // 63-03c: kod = šifra ciljnog odgovora (alias)
+type Extra = { qid: string; neu: boolean; upis: string; name: string; kod?: string | null; sprache?: string }; // 63-03c: kod = šifra ciljnog odgovora (alias); 65-04b1: jezik upisa
 const EXTRA_CACHE = new Map<number, { t: number; d: Extra[] }>();
 // novi odgovor tijekom dana vrijedi kao vrlo rijedak (Flugzeug); konačnu rijetkost računa ponoćni posao (03e)
-const SELTEN_NEU = R.fahrzeuge.find((f) => f.id === "flugzeug")?.ab_seltenheit ?? 0.9;
+const seltenNeu = () => regeln().fahrzeuge.find((f) => f.id === "flugzeug")?.ab_seltenheit ?? 0.9;
 
 async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
   const c = EXTRA_CACHE.get(offerId);
@@ -192,12 +208,12 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
   const [regeln, tag] = await Promise.all([
     admin
       .from("answer_rules")
-      .select("id, question_id, normalized, kind, display, canonical, antwort_kod")
+      .select("id, question_id, normalized, kind, display, canonical, antwort_kod, sprache")
       .in("kind", ["dauerhaft", "alias"])
       .order("id"),
     admin
       .from("answer_reviews")
-      .select("id, question_id, normalized, status, sample, canonical, antwort_kod")
+      .select("id, question_id, normalized, status, sample, canonical, antwort_kod, sprache")
       .eq("daily_offer_id", offerId)
       .in("status", ["heute", "dauerhaft", "alias"])
       .order("id"),
@@ -207,12 +223,12 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
   const d: Extra[] = [];
   const schon = new Set<string>();
   for (const r of regeln.data ?? []) {
-    schon.add(`${r.question_id}|${r.normalized}`);
-    d.push({ qid: r.question_id, neu: r.kind === "dauerhaft", upis: r.display, name: r.canonical, kod: r.antwort_kod });
+    schon.add(`${r.question_id}|${r.sprache}|${r.normalized}`);
+    d.push({ qid: r.question_id, neu: r.kind === "dauerhaft", upis: r.display, name: r.canonical, kod: r.antwort_kod, sprache: r.sprache });
   }
   for (const r of tag.data ?? []) {
-    if (schon.has(`${r.question_id}|${r.normalized}`)) continue;
-    d.push({ qid: r.question_id, neu: r.status !== "alias", upis: r.sample, name: r.canonical, kod: r.antwort_kod });
+    if (schon.has(`${r.question_id}|${r.sprache}|${r.normalized}`)) continue;
+    d.push({ qid: r.question_id, neu: r.status !== "alias", upis: r.sample, name: r.canonical, kod: r.antwort_kod, sprache: r.sprache });
   }
   EXTRA_CACHE.set(offerId, { t: Date.now(), d });
   return d;
@@ -229,7 +245,7 @@ function frageMitExtras(f: Frage, ex: Extra[]): Frage {
       if (!vorhanden.a.includes(e.upis)) vorhanden.a.push(e.upis);
     } else {
       // 63-05: novi odgovor (dauerhaft) nosi šifru dodijeljenu u moderaciji – vožnja je sprema izravno
-      antworten.push({ n: e.name, a: e.upis !== e.name ? [e.upis] : [], s: SELTEN_NEU, ...(e.kod ? { k: e.kod } : {}) });
+      antworten.push({ n: e.name, a: e.upis !== e.name ? [e.upis] : [], s: seltenNeu(), ...(e.kod ? { k: e.kod } : {}) });
     }
   }
   return { ...f, antworten };
@@ -304,14 +320,78 @@ function tagMitExtras(t: TagDaten, ex: Extra[], st?: Stats | null): TagDaten {
 // Prekidač ostaje radi starog pravila (17. 11. 2026: zatvoren dan = rijetkost iz odgovora igrača + ponoćni preračun svih vožnji).
 const SELTENHEIT_AUS_SPIELERN = false;
 
-async function tagLadenVoll(datum: unknown, frisch = false, spiel = "de"): Promise<TagDaten> {
+async function tagLadenVoll(datum: unknown, frisch = false, spiel = "de", sprache: string | null = null): Promise<TagDaten> {
   const t = await tagLaden(datum, spiel);
   const [ex, st] = await Promise.all([
     extrasLaden(t.offerId, frisch),
     SELTENHEIT_AUS_SPIELERN && t.datum < heute() ? statsLaden(t.offerId, frisch) : null,
   ]);
-  return tagMitExtras(t, ex, st);
+  // 65-04b1: odluke moderacije vrijede na jeziku na kojem su nastale – izvorni jezik na izvornom popisu, jezik igrača na prevedenom
+  const basis = await spielSprache(spiel);
+  const z = sprache && sprache !== basis ? sprache : null;
+  const tb = tagMitExtras(t, ex.filter((e) => (e.sprache ?? basis) === basis), st);
+  if (!z) return mitSprache(tb, basis);
+  const tz = await tagSprache(tb, z);
+  const exZ = ex.filter((e) => e.sprache === z);
+  return mitSprache(exZ.length ? tagMitExtras(tz, exZ, null) : tz, z);
 }
+
+// 65-03a: pitanje nosi jezik svog popisa – prepoznavanje bira modul tog jezika (indexBauen)
+function mitSprache(t: TagDaten, sprache: string): TagDaten {
+  return { ...t, tag: { ...t.tag, fragen: t.tag.fragen.map((f) => ({ ...f, sprache })) } };
+}
+
+// ---------- 65-02a (Kresimir 5. 12. 2026: cijela igra i odgovori na jeziku igrača) ----------
+// Igra šalje jezik sučelja (b.sprache). Dan se prevodi po šiframa (tag_sprache_texte): pitanje, granice, naziv i aliasi odgovora;
+// prepoznavanje radi nad prevedenim popisom, a spremanje i statistika po šifri i IZVORNOM nazivu (Antwort.o) – zajedničko svim jezicima.
+// Odgovor bez prijevoda ostaje izvoran. Indeksi odgovora ostaju isti (isti redoslijed popisa).
+type SprachTexte = { fragen: Record<string, { frage?: string; grenzen?: string }>; antworten: Record<string, { name: string; aliase: string[] | null }> };
+const SPRACH_CACHE = new Map<string, { t: number; d: SprachTexte }>();
+const SPIEL_SPRACHE = new Map<string, string>();
+// deno-lint-ignore no-explicit-any
+function sprachAus(b: any): string | null {
+  const s = typeof b?.sprache === "string" ? b.sprache.slice(0, 2).toLowerCase() : "";
+  return /^[a-z]{2}$/.test(s) ? s : null;
+}
+async function spielSprache(spiel: string): Promise<string> {
+  let s = SPIEL_SPRACHE.get(spiel);
+  if (!s) {
+    const { data } = await admin.from("spiele").select("sprache").eq("id", spiel).maybeSingle();
+    s = String(data?.sprache ?? "de-DE").slice(0, 2);
+    SPIEL_SPRACHE.set(spiel, s);
+  }
+  return s;
+}
+async function tagSprache(t: TagDaten, sprache: string | null): Promise<TagDaten> {
+  if (!sprache || sprache === (await spielSprache(t.spiel))) return t;
+  const ck = `${t.offerId}|${sprache}`;
+  let c = SPRACH_CACHE.get(ck);
+  if (!c || Date.now() - c.t > 5 * 60000) {
+    const { data, error } = await admin.rpc("tag_sprache_texte", { p_offer: t.offerId, p_sprache: sprache });
+    if (error) throw new Fehler(500, error.message);
+    c = { t: Date.now(), d: (data ?? { fragen: {}, antworten: {} }) as SprachTexte };
+    SPRACH_CACHE.set(ck, c);
+  }
+  const x = c.d;
+  return {
+    ...t,
+    tag: {
+      ...t.tag,
+      fragen: t.tag.fragen.map((f) => {
+        const q = x.fragen?.[f.id];
+        return {
+          ...f,
+          ...(q?.frage ? { frage: q.frage, grenzen: q.grenzen ?? "" } : {}),
+          antworten: f.antworten.map((a) => {
+            const y = a.k ? x.antworten?.[a.k] : undefined;
+            return y ? { ...a, o: a.o ?? a.n, n: y.name, a: y.aliase ?? [] } : a;
+          }),
+        };
+      }),
+    },
+  };
+}
+const ursprung = (a: { n: string; o?: string }) => a.o ?? a.n; // izvorni naziv za spremanje i statistiku
 
 // ---------- kontekst vožnje (put, faktor, pitanja, polja) ----------
 // Sprint 60: Von i cilj dolaze iz plana dana (isti za sve igrače)
@@ -336,7 +416,7 @@ type Eingabe = { eingabe?: unknown; ja?: unknown; versuche?: unknown; zeit?: unk
 
 function auswerten(frage: Frage, faktor: number, e: Eingabe, R: Regeln): { idx: number | null; erkennung: string; korrigiert: boolean } {
   const t = text(e?.eingabe);
-  if (!t) return { idx: null, erkennung: "keine Antwort", korrigiert: false };
+  if (!t) return { idx: null, erkennung: "keine_antwort", korrigiert: false }; // 65-07a: kod
   if (testmodus() && /^\d+$/.test(t)) {
     const zahl = parseInt(t, 10);
     if (zahl === 0) return { idx: null, erkennung: "Test 0", korrigiert: false };
@@ -345,20 +425,21 @@ function auswerten(frage: Frage, faktor: number, e: Eingabe, R: Regeln): { idx: 
   }
   const r = erkennen(t, indexBauen(frage));
   if (r.typ === "treffer") return { idx: r.idx, erkennung: r.grund, korrigiert: r.korrigiert };
-  if (r.typ === "vorschlag" && e?.ja === true) return { idx: r.idx, erkennung: `Meinst du – ja (${r.grund})`, korrigiert: true };
+  if (r.typ === "vorschlag" && e?.ja === true) return { idx: r.idx, erkennung: `ja:${r.grund}`, korrigiert: true }; // 65-03a: kod
   return { idx: null, erkennung: r.grund, korrigiert: false };
 }
 
 // krivi pokušaji: stari klijent šalje tekstove, novi { text, zeit }; norm i zeit trebaju redu za pregled (03a)
 type VersuchZeile = { text: string; grund: string; norm: string; zeit?: string };
-function versucheAus(x: unknown): VersuchZeile[] {
+// 65-03d: norm = ključ moderacije po jeziku popisa (pitanje nosi jezik – mitSprache)
+function versucheAus(x: unknown, sprache?: string): VersuchZeile[] {
   return (Array.isArray(x) ? x : [])
     .slice(0, 40)
     .map((v) => {
       const o: { text?: unknown; zeit?: unknown } = v && typeof v === "object" ? (v as { text?: unknown; zeit?: unknown }) : { text: v };
       const t = text(o.text);
       const z = zeit(o.zeit);
-      return t ? { text: t, grund: "nicht auf der Liste", norm: normalisieren(t), ...(z ? { zeit: z } : {}) } : null;
+      return t ? { text: t, grund: "nicht_auf_liste", norm: schluessel(t, sprache), ...(z ? { zeit: z } : {}) } : null;
     })
     .filter((v): v is VersuchZeile => v != null);
 }
@@ -366,7 +447,7 @@ function versucheAus(x: unknown): VersuchZeile[] {
 function ergebnisAus(frage: Frage, faktor: number, e: Eingabe, R: Regeln): Ergebnis {
   const a = auswerten(frage, faktor, e, R);
   const { fahrzeug, km } = kmFuer(a.idx == null ? null : frage.antworten[a.idx], R, faktor);
-  const versuche = versucheAus(e?.versuche);
+  const versuche = versucheAus(e?.versuche, frage.sprache);
   const eingabe = text(e?.eingabe);
   return {
     antwort: a.idx,
@@ -390,8 +471,8 @@ function antwortZeilen(fragen: Frage[], faktor: number, eingaben: Eingabe[], R: 
       position: i + 1,
       question_id: f.id,
       raw_answer: roh,
-      normalized: normalisieren(roh),
-      canonical: a.idx == null ? null : f.antworten[a.idx].n,
+      normalized: schluessel(roh, f.sprache), // 65-03d: ključ po jeziku popisa
+      canonical: a.idx == null ? null : ursprung(f.antworten[a.idx]), // 65-02a: izvorni naziv (statistika zajednička)
       antwort_kod: a.idx == null ? null : (f.antworten[a.idx].k ?? null), // 63-03e: šifra odgovora izravno (okidač samo zaštita)
       answer_index: a.idx,
       recognition: a.erkennung,
@@ -420,6 +501,7 @@ type Zeile = {
   km: number | string;
   attempts: { text: string; grund: string }[];
   canonical: string | null;
+  antwort_kod?: string | null; // 65-02a: odgovor po šifri (popis može biti preveden)
   kandidat_upisi?: { nr: number; text: string }[] | null; // 04a: nepriznati upisi (null = redak prije 04a)
   candidate_no?: number | null;
   candidate_auto?: boolean | null;
@@ -490,7 +572,9 @@ function ergAusZeilen(
   const out: Ergebnis[] = [];
   for (const z of zeilen.filter((x) => x.direction === richtung)) {
     const f = fragen[z.position - 1];
-    const poImenu = z.canonical && f ? f.antworten.findIndex((a) => a.n === z.canonical) : -1;
+    // 65-02a: po šifri, pa po izvornom nazivu (popis može biti preveden)
+    const poKodu = z.antwort_kod && f ? f.antworten.findIndex((a) => a.k === z.antwort_kod) : -1;
+    const poImenu = poKodu >= 0 ? poKodu : z.canonical && f ? f.antworten.findIndex((a) => ursprung(a) === z.canonical) : -1;
     out[z.position - 1] = {
       antwort: poImenu >= 0 ? poImenu : z.answer_index,
       fahrzeug: z.vehicle,
@@ -544,7 +628,7 @@ function nurEigene(fragen: Frage[], erg: Ergebnis[]): Frage[] {
 async function fahrtAntwort(t: TagDaten, j: any) {
   const { data: zeilen, error } = await admin
     .from("journey_answers")
-    .select("direction, position, raw_answer, answer_index, recognition, vehicle, km, attempts, canonical, kandidat_upisi, candidate_no, candidate_auto, km_start, vehicle_start")
+    .select("direction, position, raw_answer, answer_index, recognition, vehicle, km, attempts, canonical, antwort_kod, kandidat_upisi, candidate_no, candidate_auto, km_start, vehicle_start")
     .eq("journey_id", j.id)
     .order("position");
   if (error) throw new Fehler(500, error.message);
@@ -566,7 +650,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
         const antworten = await Promise.all(
           f.antworten.map(async (a) => {
             if (!a) return a;
-            const p = await anteilLaden(t.offerId, "hin", f.id, a.n);
+            const p = await anteilLaden(t.offerId, "hin", f.id, ursprung(a));
             return p == null ? a : { ...a, p };
           })
         );
@@ -579,7 +663,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
       const f = hk.fragen[k];
       const a = e.antwort != null ? f?.antworten[e.antwort] : null;
       if (!f || !a) continue;
-      const p = await anteilLaden(t.offerId, "hin", f.id, a.n);
+      const p = await anteilLaden(t.offerId, "hin", f.id, ursprung(a));
       if (p != null) e.anteil = p;
     }
   }
@@ -612,7 +696,7 @@ async function eigeneFahrt(uid: string, t: TagDaten) {
 // ---------- akcije ----------
 // deno-lint-ignore no-explicit-any
 async function aktionAntwort(b: any) {
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
   const k = hinKontext(t);
   const frage = k.fragen[Number(b.position) - 1];
   if (!frage) throw new Fehler(400, "frage_fehlt");
@@ -625,7 +709,7 @@ async function aktionAntwort(b: any) {
   const richtung = "hin";
   const treffer = async (idx: number, korrigiert: boolean, grund: string) => {
     const a = frage.antworten[idx];
-    const anteil = await anteilLaden(t.offerId, richtung, frage.id, a.n);
+    const anteil = await anteilLaden(t.offerId, richtung, frage.id, ursprung(a));
     return {
       typ: "treffer",
       idx,
@@ -646,7 +730,7 @@ async function aktionAntwort(b: any) {
   const r = erkennen(eingabe, indexBauen(frage));
   const grund = testmodus() ? { grund: r.grund } : {};
   if (r.typ === "treffer") return await treffer(r.idx, r.korrigiert, r.grund);
-  if (r.typ === "vorschlag" && b.ja === true) return await treffer(r.idx, true, `Meinst du – ja (${r.grund})`);
+  if (r.typ === "vorschlag" && b.ja === true) return await treffer(r.idx, true, `ja:${r.grund}`); // 65-03a: kod
   if (r.typ === "vorschlag") return { typ: "vorschlag", idx: r.idx, name: name(r.idx), ...grund };
   if (r.typ === "mehrdeutig") return { typ: "mehrdeutig", idxs: r.idxs, namen: r.idxs.map(name), ...grund };
   return { typ: "nichts", ...grund };
@@ -655,7 +739,7 @@ async function aktionAntwort(b: any) {
 // deno-lint-ignore no-explicit-any
 async function aktionHin(uid: string, b: any) {
   if (typeof b.request_id !== "string" || !UUID.test(b.request_id)) throw new Fehler(400, "request_id_fehlt");
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
   const k = hinKontext(t);
   const eingaben = eingabenAus(b.antworten, k.fragen.length);
   const erg = k.fragen.map((f, i) => ergebnisAus(f, k.faktor, eingaben[i], k.R));
@@ -671,6 +755,7 @@ async function aktionHin(uid: string, b: any) {
       started_at: zeit(b.gestartet),
       calc_version: RECHEN_VERSION,
       rules_version: t.rulesVersion,
+      sprache: sprachAus(b) ?? (await spielSprache(t.spiel)), // 65-04b1: jezik igrača (prijedlozi i pravila po jeziku)
       result: ende,
       answers: antwortZeilen(k.fragen, k.faktor, eingaben, k.R),
     },
@@ -708,7 +793,7 @@ async function aktionAboVerwalten(uid: string) {
 // deno-lint-ignore no-explicit-any
 async function aktionFahrt(uid: string, b: any) {
   if (typeof b?.datum === "string" && DATUM.test(b.datum)) await archivPruefen(uid, b.datum);
-  let t = await tagLadenVoll(b.datum, false, spielAus(b));
+  let t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
   let j = await eigeneFahrt(uid, t);
   if (j) {
     // čeka li vlastita vožnja preračun? (03b) – greška ovdje ne smije spriječiti prikaz vožnje
@@ -717,7 +802,7 @@ async function aktionFahrt(uid: string, b: any) {
       return null;
     });
     if (r?.obradjeno) {
-      t = await tagLadenVoll(b.datum, false, spielAus(b));
+      t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
       j = await eigeneFahrt(uid, t);
     }
   }
@@ -733,7 +818,7 @@ async function aktionKandidat(uid: string, b: any) {
   if (!richtung || !Number.isInteger(position) || position < 1 || position > 30 || !Number.isInteger(nr) || nr < 0 || nr > 40) {
     throw new Fehler(400, "anfrage_ungueltig");
   }
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
   const j = await eigeneFahrt(uid, t);
   if (!j) throw new Fehler(404, "keine_fahrt");
   const { error } = await admin.rpc("kandidat_waehlen", {
@@ -746,7 +831,7 @@ async function aktionKandidat(uid: string, b: any) {
   if (error) throw new Fehler(409, error.message);
   // isti upis je možda već priznat (drugi igrač) → preračun odmah
   await preracunObraditi(5, j.id).catch((e) => console.error(e));
-  const t2 = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t2 = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
   const j2 = (await eigeneFahrt(uid, t2)) ?? j;
   return { fahrt: await fahrtAntwort(t2, j2) };
 }
@@ -803,6 +888,8 @@ function eingabeNeu(f: Frage, faktor: number, z: AntwortZeile | undefined, R: Re
   const versuche = (z.attempts ?? []).map((v) => ({ text: v.text, ...(v.zeit ? { zeit: v.zeit } : {}) }));
   const roh: Eingabe = { eingabe: z.raw_answer, ja: z.confirmed === true, versuche };
   if (z.canonical && auswerten(f, faktor, roh, R).idx != null) return roh;
+  // 65-02a: upis na jeziku igrača (preračun radi nad izvornim popisom) – priznati odgovor ostaje priznat po izvornom nazivu
+  if (z.canonical && f.antworten.some((a) => ursprung(a) === z.canonical)) return { ...roh, eingabe: z.canonical };
   if (z.kandidat_upisi != null) {
     if (z.candidate_no == null || z.candidate_no === 0) return roh;
     const v = z.attempts?.[z.candidate_no - 1];
@@ -834,7 +921,8 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
   if (j.superseded_at) return (await jobPreskociti(jobId, "nicht offiziell"), "skipped");
   if (!datum || datum < gestern()) return (await jobPreskociti(jobId, "Tag abgeschlossen (nur heute und gestern)"), "skipped");
 
-  const t = await tagLadenVoll(datum, true, spiel);
+  // 65-04b/65-03d: preračun na jeziku vožnje – alias priznat na tom jeziku vrijedi samo na prevedenom popisu, prepoznavanje modulom tog jezika
+  const t = await tagLadenVoll(datum, true, spiel, typeof j.sprache === "string" ? j.sprache : null);
   const { data: zeilen, error: e2 } = await admin
     .from("journey_answers")
     .select("direction, position, question_id, raw_answer, canonical, vehicle, attempts, confirmed, kandidat_upisi, candidate_no")
@@ -977,8 +1065,8 @@ async function aktionCron(geheim: string) {
   if (!soll || !gleich(geheim, soll)) throw new Fehler(403, "kein_zugriff");
   const start = Date.now();
   const stunde = berlinStunde();
-  const minF = Number((R as unknown as { seltenheit_min_fahrten?: number }).seltenheit_min_fahrten ?? 50);
-  const k = Number((R as unknown as { seltenheit_k?: number }).seltenheit_k ?? 100);
+  const minF = Number(regeln().seltenheit_min_fahrten ?? 50);
+  const k = Number(regeln().seltenheit_k ?? 100);
   // deno-lint-ignore no-explicit-any
   const bericht: Record<string, any> = { stunde };
 
@@ -1193,6 +1281,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ code: "nur_post", fehler: "nur_post" }, 405);
   try {
+    await regelnLaden(); // 64-01a
     // automatski posao (pg_cron): tajni ključ u zaglavlju umjesto igračevog JWT-a
     const cron = req.headers.get("x-wieweit-cron");
     if (cron !== null) return json(await aktionCron(cron));

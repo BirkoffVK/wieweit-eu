@@ -15,7 +15,7 @@ import { aboGeaendert } from "./Abo";
 import { BereichBaum } from "./BereichBaum";
 import { HAUPT, ligaInfo, ligaLaden, ligaName } from "@/lib/liga";
 import { fahrtenbuchOeffnen } from "./Fahrgast";
-import { REGIONEN } from "@/lib/regionen";
+import { regionName } from "@/lib/regionen";
 import { meineStatistik, probeStarten, type MeineStatistik, type StatTag } from "@/lib/server";
 import { prozText } from "@/lib/spieldaten";
 import { ABO_EVENT } from "@/lib/abo";
@@ -537,7 +537,7 @@ function StatistikTeil() {
               <ul className="st-balken">
                 {s.karte_info.laender.map((l) => (
                   <li key={l.bl}>
-                    <span className="st-b-name">{REGIONEN.DE[l.bl] ?? l.bl}</span>
+                    <span className="st-b-name">{regionName(`DE|${l.bl}`) || l.bl}</span>
                     <span className="st-b-spur" aria-hidden>
                       <i style={{ width: `${Math.max(2, Math.min(100, l.proz))}%` }} />
                     </span>

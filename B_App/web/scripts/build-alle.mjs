@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const opt = { stdio: "inherit", shell: process.platform === "win32", cwd: WEB };
-for (const [cmd, args] of [["node", ["scripts/build-data.mjs"]], ["npx", ["next", "build"]]]) {
+for (const [cmd, args] of [["node", ["scripts/texte-sync.mjs"]], ["node", ["scripts/build-data.mjs"]], ["npx", ["next", "build"]]]) { // 65-00a: tekstovi iz baze
   const r = spawnSync(cmd, args, opt);
   if (r.status !== 0) process.exit(r.status ?? 1);
 }

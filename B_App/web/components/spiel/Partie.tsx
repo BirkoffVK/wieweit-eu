@@ -585,7 +585,7 @@ export default function Partie({
     setErg((alt) => {
       const neu = [...alt];
       const e = neu[i] || { antwort: null, fahrzeug: null, km: 0, versuche: [] };
-      neu[i] = { ...e, versuche: [...e.versuche, { text, grund: "nicht auf der Liste", zeit: new Date().toISOString() }] };
+      neu[i] = { ...e, versuche: [...e.versuche, { text, grund: "nicht_auf_liste" /* 65-07a: kod */, zeit: new Date().toISOString() }] };
       return neu;
     });
   }
@@ -690,7 +690,7 @@ export default function Partie({
       }
       setVorschlagName(null);
     }
-    if (ja) abschliessen(vorschlag, { eingabe: eingabe.trim(), korrigiert: true, erkennung: `Meinst du – ja (${testInfo ?? ""})` /* texte:ignore – interna bilješka prepoznavanja */, ja: true });
+    if (ja) abschliessen(vorschlag, { eingabe: eingabe.trim(), korrigiert: true, erkennung: `ja:${testInfo ?? ""}` /* 65-03a: kod prepoznavanja */, ja: true });
     else {
       versuchMerken(eingabe.trim());
       setMeldung(nichtGefundenText(eingabe.trim()));

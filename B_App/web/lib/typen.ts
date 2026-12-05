@@ -1,5 +1,5 @@
 // p (Test 24. 11. 2026): udio igrača s tim odgovorom (0–1) – sa servera, konačno nakon ponoći
-export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number; k?: string }; // k = šifra odgovora (63-03a, samo puni dan na serveru)
+export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number; k?: string; o?: string }; // k = šifra odgovora (63-03a, samo puni dan na serveru); o = izvorni naziv kad je n prijevod (65-02a)
 
 export type Frage = {
   id: string;
@@ -13,6 +13,7 @@ export type Frage = {
   antworten: Antwort[]; // Supabase način: prazno (ili djelomično) dok server ne vrati rješenja
   anzahl_antworten?: number; // Supabase način: broj odgovora na serveru
   nur_eigene?: boolean; // 04b: dan još nije zatvoren – popis sadrži samo igračev odgovor (puni popis nakon ponoći)
+  sprache?: string; // 65-03a: jezik popisa odgovora (dva slova) – bira modul prepoznavanja; bez njega njemački
   bestes?: { s: number; j?: number }; // 2. 12. 2026: uz nur_eigene – rijetkost najjačeg odgovora (bez imena) za „najviše moguće“ u Fahrtenbuchu
 };
 
@@ -78,7 +79,7 @@ export type Spieldaten = {
   tage: Tag[];
 };
 
-export type Versuch = { text: string; grund: string; zeit?: string }; // zeit: vrijeme upisa (Sprint 03b, red za pregled)
+export type Versuch = { text: string; grund: string; zeit?: string }; // zeit: vrijeme upisa (Sprint 03b, red za pregled); grund = kod (65-07a: nicht_auf_liste)
 
 export type Ergebnis = {
   antwort: number | null; // indeks u frage.antworten, null = ništa

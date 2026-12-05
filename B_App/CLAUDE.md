@@ -41,16 +41,16 @@ B_App/
     plan/de/      raspored: tag-XX.yaml – **Sprint 60: jedna trasa dana Von → cilj (format 3: von, ziel, trasse, fragen – 8 pitanja iz Kataloga)**;
                   do Sprinta 61 (novi generator: paketi pitanja odvojeno od trasa, raspored od 1. 11. 2026) postoje stari dani format 2 (Tagesdreieck),
                   koje `build-data.mjs` čita kao prvi par trokuta (premosnica)
-    spiele.yaml   izdanja igre (Sprint 10b) – samo glavne igre (Sprint 60: Regio lige i karte ukinute, arhiva `_tmp/sprint60_vorher/regio/`); odgovara tablici public.spiele
+    spiele.yaml   ⚠️ NIJE izvor istine (64-02c): igre su u bazi `public.spiele` (admin Inhalte › Netz); datoteku čita još samo editor i skripte prvog punjenja
     katalog/      baza pitanja iz Kataloga (Sprint 09, izdanja Sprint 11): e<NN>/gruppen.yaml + e<NN>/GG/GG.PP.QQ.yaml (pitanje + odgovori s pv_monat); puni je `npm run import` u editor/ iz source-liste/ (Excel od ChatGPT-a = ulaz, ne baza); uređuje se u editoru; u plan idu samo `status: bereit`
     source-liste/ ulazne Excel liste (ChatGPT) – samo čitanje; DE-DE/ = glavna igra
     duell-master/ izvor duel-pitanja (duell_de_GG.json) – u bazu `npm run supabase:duell` (prvo punjenje, 63-01)
     lernen/       Lernen: pojmovi, riječi, rečenice, opisi (de/hr/en) – u bazu `npm run supabase:lernen`
     (arhivirano 5. 12. 2026 u `B_App/_arhiva/content/`: duell-generator/, duell/ (stari YAML tijek + `npm run duell`), routenfragen/, _tmp/,
      source-liste/DE-R1…R5, routen/_tmp/, PRUEFEN.md, ideen.md, 63-08: kategorien/ – ništa se ne koristi; Excel strukture Kataloga u `A_Doku/AA_Strategija/`)
-    routen/       orte*.yaml = točke (DE/AT/CH); netz_de.yaml = željezničke veze (generira tools/netz.py);
-                  de_*.yaml = stare fiksne rute iz Koncepta 1 (samo referenca);
-                  texte_de.yaml = tekst i lokalni pozdrav po gradu (vrijedi za sve rute)
+    routen/       prazno (64-04a): mreža, tekstovi, nazivi po jeziku, slike i činjenice kolodvora žive u bazi / Storageu (admin Inhalte › Netz).
+                  64-02c: mreža (kolodvori, veze) i igre žive u bazi (`netz_orte`, `netz_kanten`, `spiele`) – admin Inhalte › Netz;
+                  `orte.yaml` / `netz_de.yaml` u `_arhiva/`; nova karta: `routen/orte_<igra>.yaml` + `netz_<igra>.yaml` (tools/netz.py) → `npm run supabase:netz`
   supabase/       baza: migrations/ (SQL – samo nove, još neizvedene; izvedene se premještaju u migrations/Done/), functions/ (Edge Functions) – vidi supabase/README.md
   worker/         Cloudflare Worker (Sprint 04f): statična igra (web/out) + stranice Reisen iz baze (/de/reisen/…, sitemap) – vidi worker/README.md
   editor/         urednik sadržaja (Sprint 09; zasad lokalno – odluka Kresimira 29. 11. 2026: u Sprintu 46 na web, pitanja u posebnom gitu): uvoz Excel → content/katalog – vidi editor/README.md
@@ -70,6 +70,10 @@ B_App/
 
 - **Tekst sučelja nikad izravno u kodu (Sprint 37, odluka Kresimira 25. 11. 2026):** svaki tekst koji igrač vidi ide u
   `web/texte/de-DE.json` i čita se preko `t()` / `tn()` / `tx()` (`web/lib/texte.ts`; Worker: `worker/src/texte.ts`, isti JSON).
+  **65-00a: izvor je baza `ui_texte`** – `web/texte*/` su zrcalo (build: `scripts/texte-sync.mjs`). Novi ključ = upis u `de-DE.json`;
+  postojeći tekst (i njemački) mijenja se samo u adminu – nikad ne uređivati postojeće tekstove u datotekama.
+- **Sve što igra kaže, javi ili pokaže ide kroz izbor jezika (Kresimir 5. 12. 2026):** ništa upisano u kod; greške baze kao kod `podrucje:kod`
+  (→ `db.*`), nikad tekst; sadržaj (pitanja, odgovori, duel, kolodvori) na jeziku sučelja igrača; odgovori se provjeravaju na jeziku igrača.
   Server (`fahrt`) šalje kod greške, ne tekst. Pravila i oblik: `web/texte/README.md`. Prije predaje sprinta: `npm run texte:pruefen`.
 - **Jezik sučelja ≠ jezik igre (Sprint 44, odluka Kresimira 28. 11. 2026)** – u igri, adminu i editoru: `ui_sprache` (gumbi, natpisi) i
   `spiel` (karta, pitanja, ljestvica; njezin `sprache` iz `spiele.yaml`), nikad jedno za oboje. Novi jezik sučelja = nova datoteka u
@@ -117,12 +121,13 @@ antworten:
 
 **Jackpot (🚀 Rakete):** svaka kategorija ima točno 2 odgovora s `jackpot: true`. Točni, poznati,
 ali neočekivani ili duhoviti (Quietscheente u kupaonici), ne opskurni. Vrijede više od Flugzeuga
-(km i radar u `regeln.yaml`). Dugi rep popisa ne treba procjenu: bez `schaetzung` dobiva visoku rijetkost.
+(km i radar u pravilima igre – baza `spiel_regeln`). Dugi rep popisa ne treba procjenu: bez `schaetzung` dobiva visoku rijetkost.
 
 ## Pravila igre
 
-Sve brojke (vrijeme, pokušaji, vozila, km, cilj) su u `content/regeln.yaml`. Kod ih čita odande,
-nikad ih ne upisuje ručno. Promjena pravila = promjena te datoteke.
+Sve brojke (vrijeme, vozila, km, cilj, radar, rijetkost) su u bazi, tablica `spiel_regeln` (64-01a; prije `content/regeln.yaml`,
+sada u `_arhiva/`). Mijenjaju se samo u adminu **Betrieb › Regeln** (provjera i dnevnik u bazi). Edge ih čita iz baze (60 s cache),
+build igre ih upisuje u `spiel.json` iz baze. Kod ih nikad ne upisuje ručno.
 
 ## Vožnja dana (Sprint 60, odluke Kresimira 4. 12. 2026)
 
@@ -189,7 +194,12 @@ Prije usporedbe s `name` i `aliase`, i unos i popis prolaze kroz isto:
 
 Regionalni sinonimi (Tomate = Paradeiser, Fahrrad = Velo) idu u `aliase` istog odgovora.
 
-**Prepoznavanje pogrešaka (odluka 17. 11. 2026, kod: `web/lib/erkennen.ts`).** Njemački je težak za pisati,
+**Prepoznavanje po jeziku (65-03a, odluke Kresimira 5. i 6. 12. 2026):** `web/lib/erkennen.ts` je zajednička JEZGRA (razine, kratke riječi,
+udaljenost, „Meinst du?“); pravila jezika su u modulu `web/lib/erkennen/<jezik>.ts` (članovi, dijakritika, kostur, nastavci, zvuk – sučelje
+`erkennen/modul.ts`). Modul se bira po jeziku popisa (`Frage.sprache`, Edge `mitSprache`; bez jezika njemački); jezik bez modula → `allgemein.ts`.
+Novi modul = datoteka + zapis u `MODULE` (erkennen.ts) + u `DATEIEN` (`scripts/supabase-sync.mjs`). Njemački modul se ne mijenja bez provjere
+ključeva `normalized` u bazi. Razlog prepoznavanja je kod (`exakt`, `tippfehler:1`, `ja:<kod>` …), ne tekst. Importi modula s nastavkom `.ts`.
+**Prepoznavanje pogrešaka – njemački modul (odluka 17. 11. 2026, kod: `web/lib/erkennen/de.ts`).** Njemački je težak za pisati,
 pa igra oprašta pogreške. Male pogreške se **prihvaćaju odmah, bez pitanja** (igrač vidi „✓ Gezählt als X –
 du hast „Y“ geschrieben“), ako vode na točno jedan odgovor:
 - umlaut i ß u svakom zapisu: ä = ae = a, ö = oe = o, ü = ue = u, ß = ss = s; razmaci/crtice u složenicama
@@ -214,7 +224,7 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
 ## Bodovanje i ruta (lekcije iz Dokle?)
 
 - **Kontinuirano bodovanje (odluka Kresimira 19. 11. 2026, Sprint 09e, `RECHEN_VERSION = 2`):** km odgovora =
-  trasa × (1,5 % + 11 % × rijetkost) (`km_anteil_min/max` u `regeln.yaml`, `kmFuer` u `web/lib/fahrt.ts`); vozilo je samo
+  trasa × (1,5 % + 11 % × rijetkost) (`km_anteil_min/max` u pravilima – `spiel_regeln`, `kmFuer` u `web/lib/fahrt.ts`); vozilo je samo
   prikaz raspona. Raketa (jackpot) zadržava fiksni km; radar iznad 110 %.
 
 - Rijetkost iz odgovora igrača koristi se tek od minimalnog broja odgovora dana;
@@ -357,9 +367,12 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   Izgled kao igra (isto zaglavlje, navigacija, tema, podnožje – `worker/src/seiten.ts` `rahmen`).
 - Brojke samo za vožene kolodvore (`befahren`), inače „Noch nicht befahren“; dani u trokutu samo za kolodvore trokuta,
   uz dan polasci/dolasci (ispod 5 „<5“); javno **3 najčešća odgovora** (`reisen_konst.top = 3`, migracija 16).
-- Slike i činjenice samo iz `content/routen/bahnhof_medien.yaml` sa `freigabe: true`; slika bez autora i licence se ne
-  objavljuje (`vorbereiten.mjs` i `npm run pruefen` bacaju grešku). Bez slika ljudi.
-- Tekstovi kolodvora: `content/routen/texte_de.yaml` (gruss + text) za sva mjesta svih liga.
+- Slike i činjenice (64-04a): baza `netz_orte` (stanovnici, visina kao brojevi; slika s autorom, licencom i odobrenjem) + Storage `bahnhof`;
+  uređivanje u adminu Inhalte › Netz. Objavljuje se samo odobrena slika s autorom i licencom (provjera u bazi). Bez slika ljudi.
+- Tekstovi kolodvora (gruss + text): baza `netz_texte` po kolodvoru i jeziku (64-03a), uređivanje u adminu Inhalte › Netz.
+- **Naziv i rečenica kolodvora na jeziku igrača (64-03b–d):** egzonimi iz Wikidate (admin Netz), rečenice kroz Übersetzung › Batch; build →
+  `public/daten/orte/<igra>_<jezik>.json`; igra `ortsSpracheLaden` (lib/liga.ts), Worker `src/orteSprache.ts` (getteri po jeziku zahtjeva).
+  Pozdrav ostaje izvoran. Novi prikaz naziva kolodvora uvijek preko `ST[id].name` (igra) / `O[id].n` (Worker) – nikad naziv kopiran u konstantu.
 - Iz igre `components/BahnhofLink.tsx`: redak Von → Nach (prije Abfahrt), Tagesbilanz, Fahrtenbuch – **nikad usred vožnje**.
 - Detalji: `A_Doku/AC_Sprint/Done/16_Sprint_Bahnhoefe.md`.
 

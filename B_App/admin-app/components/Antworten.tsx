@@ -2,18 +2,18 @@
 // Sprint 45-01b (maketa „Antworten“, odobrena 29. 11. 2026) + 45-01b2 (odluka Kresimira 29. 11.: KI je osnova):
 // na vrhu KI-provjera (KiPruefung), ispod „Für dich“ – ručni pregled, JEDAN odgovor po kartici (ono što KI nije sigurno odlučio).
 // Odluke kao u starom adminu (admin_decide: heute / dauerhaft / alias / falsch / pending = zurück), preračun odmah (fahrt → preracun).
+// 65-04b2: moderacija po jeziku upisa – oznaka i filtar jezika, pitanje i popis na jeziku upisa, alias po šifri odgovora.
 // Tipkovnica na računalu: 1–4 odluka, ← / → prethodni / sljedeći, Strg+Z poništi zadnju odluku. Poslije odluke „… · Rückgängig“.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
-import { STATUS, VORSCHLAG, ligaName, ligenBauen, tag, zeit, type Art, type Frage, type Liga, type Zeile } from "@/lib/antworten";
+import { STATUS, VORSCHLAG, ligaName, ligenBauen, tag, zeit, type Art, type Eintrag, type Frage, type Liga, type Zeile } from "@/lib/antworten";
+import { modulFuer } from "@web/lib/erkennen";
 import { Gruppe } from "./Gruppe";
 import KiPruefung from "./KiPruefung";
 import { Tipp } from "./Tipp";
-import { aktuelleZone, t, tn, type TextKey } from "@web/lib/texte";
+import { aktuelleZone, sprachName, t, textDa, tn, type TextKey } from "@web/lib/texte";
 
-// „slično na popisu“: normalizacija kao u igri (umlauti, mala slova) + udaljenost uređivanja
-const norm = (s: string) =>
-  s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+// „slično na popisu“: normalizacija kao u igri – 65-03d: modul jezika upisa (lib/erkennen) – + udaljenost uređivanja
 function abstand(a: string, b: string): number {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -21,7 +21,8 @@ function abstand(a: string, b: string): number {
     for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[a.length][b.length];
 }
-function aehnlich(eingabe: string, liste: string[]): string[] {
+function aehnlich(eingabe: string, liste: string[], sprache?: string): string[] {
+  const norm = modulFuer(sprache ?? null).normalisieren;
   const e = norm(eingabe);
   return liste
     .map((n) => ({ n, d: abstand(e, norm(n)), teil: norm(n).includes(e) || e.includes(norm(n)) }))
@@ -34,12 +35,17 @@ function aehnlich(eingabe: string, liste: string[]): string[] {
 // zadano „ab“: jučer po zoni izabrane igre (GGGG-MM-DD, kao u starom adminu)
 const gesternIso = () => new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZone() }).format(Date.now() - 86_400_000);
 
+// 65-04a: razlozi odbijanja (isti popis kao moderation_grund_ok u bazi)
+const GRUENDE_FALSCH = ["passt_nicht", "grenzen", "sachlich_falsch", "zu_allgemein", "unvollstaendig", "kein_begriff", "unangemessen"];
+
 export default function Antworten() {
   const { spiel, ich, offenNeu } = useAdmin();
   const [status, setStatus] = useState<string>("pending");
   const [ab, setAb] = useState<string>(() => gesternIso());
   const [liga, setLiga] = useState(""); // "" = sve lige izabrane igre
   useEffect(() => setLiga(""), [spiel]);
+  const [sprache, setSprache] = useState(""); // 65-04b2: jezik upisa ("" = svi)
+  const [sprachen, setSprachen] = useState<string[]>([]); // jezici upisa u učitanom redu
   const [liste, setListe] = useState<Zeile[] | null>(null);
   const [i, setI] = useState(0);
   const [fragen, setFragen] = useState<Record<string, Frage>>({});
@@ -47,6 +53,7 @@ export default function Antworten() {
   const [laeuft, setLaeuft] = useState(false);
   const [filterOffen, setFilterOffen] = useState(false);
   const [aliasOffen, setAliasOffen] = useState(false);
+  const [grund, setGrund] = useState("passt_nicht"); // 65-04a
   const [name, setName] = useState("");
   // igre (public.spiele)
   const [ligen, setLigen] = useState<Liga[] | null>(null);
@@ -61,13 +68,14 @@ export default function Antworten() {
     try {
       // „Von KI entschieden“ (45-01b2) = riješeno putem KI-ja – za pregled i „zurück“
       const roh = await rpc<Zeile[]>("admin_queue", { p_status: status === "llm" ? "erledigt" : status || null, p_from: ab || null, p_limit: 300, p_spiel: spiel || null });
-      const d = roh.filter((x) => (status !== "llm" || x.decided_via === "llm") && (!liga || x.spiel === liga));
+      const d = roh.filter((x) => (status !== "llm" || x.decided_via === "llm") && (!liga || x.spiel === liga) && (!sprache || x.sprache === sprache));
+      setSprachen([...new Set(roh.map((x) => x.sprache).filter((x): x is string => !!x))].sort());
       setListe(d);
       setI((x) => Math.min(x, Math.max(d.length - 1, 0)));
     } catch (e) {
       setMeldung({ text: e instanceof Error ? e.message : String(e), fehler: true });
     }
-  }, [status, ab, spiel, liga]);
+  }, [status, ab, spiel, liga, sprache]);
   useEffect(() => {
     setListe(null);
     setI(0);
@@ -79,7 +87,7 @@ export default function Antworten() {
     if (liste && liste.length && i >= liste.length) setI(liste.length - 1);
   }, [liste, i]);
   const r = liste?.[i] ?? null;
-  const fk = r ? `${r.daily_offer_id}|${r.question_id}` : "";
+  const fk = r ? `${r.daily_offer_id}|${r.question_id}|${r.sprache ?? ""}` : ""; // 65-04b2: popis ovisi o jeziku upisa
   const f = r ? fragen[fk] : undefined;
   useEffect(() => {
     if (!r || fragen[fk]) return;
@@ -91,10 +99,13 @@ export default function Antworten() {
   useEffect(() => {
     if (r) setName(r.canonical || (r.status === "pending" && (r.vorschlag === "neu" || r.vorschlag === "heute") && r.vorschlag_antwort) || r.sample);
     setAliasOffen(false);
+    // 65-04a: razlog odbijanja – prijedlog KI-ja ako je valjan kod, inače „passt_nicht“
+    setGrund(r?.vorschlag === "falsch" && r.vorschlag_grund && GRUENDE_FALSCH.includes(r.vorschlag_grund) ? r.vorschlag_grund : "passt_nicht");
   }, [r]);
 
   const antworten = useMemo(() => f?.antworten ?? [], [f]);
-  const slicno = useMemo(() => (r ? aehnlich(r.sample, antworten) : []), [r, antworten]);
+  const eintraege = useMemo<Eintrag[]>(() => f?.liste ?? antworten.map((n) => ({ n })), [f, antworten]);
+  const slicno = useMemo(() => (r ? aehnlich(r.sample, antworten, r.sprache) : []), [r, antworten]);
 
   const preracunen = useCallback(async (n: number): Promise<string> => {
     const { data, error } = await sb().functions.invoke("fahrt", { body: { aktion: "preracun", limit: 100 } });
@@ -103,10 +114,10 @@ export default function Antworten() {
   }, []);
 
   const entscheiden = useCallback(
-    async (zeile: Zeile, art: Art, canonical: string | null, index: number) => {
+    async (zeile: Zeile, art: Art, canonical: string | null, index: number, kod: string | null = null) => {
       setLaeuft(true);
       try {
-        const d = await rpc<{ preracun?: number }>("admin_decide", { p_review: zeile.id, p_action: art, p_canonical: canonical, p_reason: null });
+        const d = await rpc<{ preracun?: number }>("admin_decide", { p_review: zeile.id, p_action: art, p_canonical: canonical, p_reason: null, p_grund: art === "falsch" ? grund : null, p_kod: art === "alias" ? kod : null });
         let text = t("admin.entschieden", { text: zeile.sample, status: t(STATUS[art]) });
         if ((d?.preracun ?? 0) > 0) text += ` ${await preracunen(d.preracun!)}`;
         // u filtru „offen“ odluka miče karticu; inače se kartica osvježi
@@ -192,7 +203,7 @@ export default function Antworten() {
   return (
     <Gruppe bereich="inhalte">
       {/* 45-01b2 (odluka Kresimira 29. 11. 2026): KI-provjera je osnova – na vrhu, uvijek; ručno samo ono što KI nije sigurno odlučio */}
-      <KiPruefung spiel={spiel} ich={ich} ligen={ligen} fragenLaden={(z) => rpc<Frage>("admin_frage", { p_review: z.id })} nachher={laden} preracunen={preracunen} offenNeu={offenNeu} />
+      <KiPruefung spiel={spiel} ich={ich} ligen={ligen} sprache={sprache} fragenLaden={(z) => rpc<Frage>("admin_frage", { p_review: z.id })} nachher={laden} preracunen={preracunen} offenNeu={offenNeu} />
 
       <div className="a-werkzeuge">
         <h2 className="a-zwischentitel">{t(status === "llm" ? "admin.app_von_ki" : "admin.app_fuer_dich")}</h2>
@@ -236,6 +247,19 @@ export default function Antworten() {
               </select>
             </label>
           )}
+          {sprachen.length > 1 && (
+            <label>
+              <span>{t("admin.app_sprache")}</span>
+              <select value={sprache} onChange={(e) => setSprache(e.target.value)}>
+                <option value="">{t("bahnhof.alle")}</option>
+                {sprachen.map((s) => (
+                  <option key={s} value={s}>
+                    {sprachName(s)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label>
             <span>{t("admin.ab_datum")}</span>
             <input type="date" value={ab} onChange={(e) => setAb(e.target.value)} />
@@ -275,6 +299,7 @@ export default function Antworten() {
           <article className="a-karte a-antwort" aria-labelledby="a-h-frage">
             <div className="a-etiketten">
               <span>{ligaName(ligen ?? [], r.spiel)}</span>
+              {r.sprache && <span>{sprachName(r.sprache)}</span>}
               <span>{tag(r.game_date)}</span>
               {r.position ? <span>{t("admin.app_frage_nr", { n: r.position })}</span> : null}
               <span>{r.question_id}</span>
@@ -310,7 +335,9 @@ export default function Antworten() {
                   {r.vorschlag ? `, ${t(r.vorschlag_sicher ? "admin.sicher" : "admin.unsicher")}` : ""})
                 </div>
                 <b>{r.vorschlag ? `${t(VORSCHLAG[r.vorschlag])}${r.vorschlag_antwort && r.vorschlag !== "falsch" ? ` → ${r.vorschlag_antwort}` : ""}` : "–"}</b>
-                {r.vorschlag_grund && <div className="a-leise a-klein">{r.vorschlag_grund}</div>}
+                {r.vorschlag_grund && (
+                  <div className="a-leise a-klein">{textDa(`moderation.grund_${r.vorschlag_grund}`) ? t(`moderation.grund_${r.vorschlag_grund}` as TextKey) : r.vorschlag_grund}</div>
+                )}
               </div>
             </div>
             <label className="a-als">
@@ -321,6 +348,17 @@ export default function Antworten() {
                   <option key={n} value={n} />
                 ))}
               </datalist>
+            </label>
+            {/* 65-04a: razlog odbijanja – izbor s popisa (igrač ga vidi na svom jeziku) */}
+            <label className="a-als">
+              <span className="a-leise a-klein">{t("admin.grund_falsch")}</span>
+              <select value={grund} onChange={(e) => setGrund(e.target.value)}>
+                {GRUENDE_FALSCH.map((g) => (
+                  <option key={g} value={g}>
+                    {t(`moderation.grund_${g}` as TextKey)}
+                  </option>
+                ))}
+              </select>
             </label>
             {r.preracun > 0 && <div className="a-leise a-klein">{tn("admin.n_neu_berechnet", r.preracun)}</div>}
 
@@ -339,7 +377,7 @@ export default function Antworten() {
                 </button>
               ))}
             </div>
-            {aliasOffen && <AliasWahl r={r} antworten={antworten} disabled={laeuft} waehlen={(a) => entscheiden(r, "alias", a, i)} schliessen={() => setAliasOffen(false)} />}
+            {aliasOffen && <AliasWahl r={r} liste={eintraege} disabled={laeuft} waehlen={(a) => entscheiden(r, "alias", a.n, i, a.k ?? null)} schliessen={() => setAliasOffen(false)} />}
             <div className="a-nav-zeile">
               <button type="button" className="a-link-knopf" onClick={() => setI((x) => Math.max(x - 1, 0))} disabled={i === 0}>
                 ← {t("admin.app_zurueck_nav")}
@@ -361,10 +399,10 @@ export default function Antworten() {
   );
 }
 
-// „Alias von …“: postojeći odgovor (pretraga + popis); Enter uzima prvi
-function AliasWahl({ r, antworten, disabled, waehlen, schliessen }: { r: Zeile; antworten: string[]; disabled: boolean; waehlen: (a: string) => void; schliessen: () => void }) {
+// „Alias von …“: postojeći odgovor (pretraga + popis na jeziku upisa); Enter uzima prvi. 65-04b2: izbor nosi šifru odgovora
+function AliasWahl({ r, liste, disabled, waehlen, schliessen }: { r: Zeile; liste: Eintrag[]; disabled: boolean; waehlen: (a: Eintrag) => void; schliessen: () => void }) {
   const [q, setQ] = useState(r.vorschlag === "alias" && r.vorschlag_antwort ? r.vorschlag_antwort : "");
-  const treffer = antworten.filter((n) => !q.trim() || n.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 50);
+  const treffer = liste.filter((a) => !q.trim() || a.n.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 50);
   return (
     <div className="a-alias">
       <span className="a-leise a-klein">{t("admin.tippfehler_von", { text: r.sample })}</span>
@@ -379,9 +417,9 @@ function AliasWahl({ r, antworten, disabled, waehlen, schliessen }: { r: Zeile; 
         }}
       />
       <div className="a-alias-liste">
-        {treffer.map((n) => (
-          <button key={n} type="button" className="a-knopf klein" disabled={disabled} onClick={() => waehlen(n)}>
-            {n}
+        {treffer.map((a) => (
+          <button key={a.k ?? a.n} type="button" className="a-knopf klein" disabled={disabled} onClick={() => waehlen(a)}>
+            {a.n}
           </button>
         ))}
       </div>

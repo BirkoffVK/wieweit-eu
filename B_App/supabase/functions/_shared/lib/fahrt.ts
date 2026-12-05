@@ -57,7 +57,7 @@ export function endeBerechnen(roh: number, o: { netz: Netz; pfad: PfadPunkt[]; f
   return { roh, station: endFeld(o.netz, o.pfad, stop), km: stop, ...wertung(o.folge, stop, o.FM) };
 }
 
-// Testmodus: broj → odgovor s vozilom te duljine (osnovni km iz regeln.yaml ili skalirani km s karte).
+// Testmodus: broj → odgovor s vozilom te duljine (osnovni km iz pravila (baza, spiel_regeln) ili skalirani km s karte).
 // Ako kategorija nema odgovor za to vozilo, uzima se odgovor s najbližim vozilom.
 export function testAntwort(f: Frage, zahl: number, faktor: number, R: Regeln): number | null {
   const alle = [...R.fahrzeuge, R.jackpot];

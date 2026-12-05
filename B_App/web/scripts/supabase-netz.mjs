@@ -1,6 +1,7 @@
 // Sprint 61-03b (odluke Kresimira 4. 12. 2026): prvo punjenje mreže pruga u bazu (netz_orte, netz_kanten) iz content/routen.
 // Nakon toga generator trasa radi iz admina (Inhalte › Bestand › Generator → Edge Function fahrt, radnja „trassen“).
 // Ponovno pokretanje je bezopasno (upsert po igri i šifri); veze kojih više nema u datotekama se brišu.
+// 64-02: od tada je izvor baza (build, Worker i Edge čitaju netz_orte / netz_kanten) – ova skripta služi samo za PRVO punjenje nove karte.
 //
 // Pokretanje (Kresimir, iz B_App/web):
 //   npm run supabase:netz -- --trocken     ← samo pregled
@@ -19,13 +20,17 @@ const S = spielKonfig(CONTENT, SPIEL);
 // prirodna mjesta smiju biti Von / cilj samo iznimno (kao dosad u plan.mjs)
 const NATUR_ENDPUNKT = new Set(["sylt", "ruegen", "zugspitze", "lindau", "berchtesgaden"]);
 
-const orte = S.orte.map((o) => ({
+const orte = S.orte.map((o, i) => ({
   spiel: SPIEL,
   id: o.id,
   name: o.name,
   typ: o.typ,
   lat: o.lat,
   lon: o.lon,
+  land: o.land ?? null, // 64-02a: i podaci za stranice kolodvora i redoslijed (boje polja)
+  einwohner_tsd: o.einwohner_tsd ?? null,
+  wikipedia: o.wikipedia ?? null,
+  reihenfolge: i + 1,
   endpunkt: o.typ !== "natur" || NATUR_ENDPUNKT.has(o.id),
   aktiv: true,
 }));

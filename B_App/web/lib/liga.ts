@@ -13,7 +13,7 @@ import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 
-import { intlSprache, spracheSetzen, t } from "./texte";
+import { PSEUDO, intlSprache, spracheSetzen, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -101,6 +101,29 @@ export function ligaLaden(id: string): Promise<Liga> {
     CACHE.set(id, p);
   }
   return p;
+}
+
+// 64-03d (Kresimir 5. 12. 2026: „sav sadržaj mora moći biti na jeziku igrača“): nazivi kolodvora (egzonimi) i rečenica u oblačiću na
+// jeziku sučelja igrača – public/daten/orte/<igra>_<jezik>.json (build iz baze, netz_texte). Učitava se jednom, prije prvog prikaza igre
+// (promjena jezika sučelja ionako iznova učita igru); mijenjaju se objekti stanica (ST dijeli iste objekte), pa svaki prikaz naziva vidi
+// prijevod. Bez datoteke ili prijevoda ostaje izvorni naziv / tekst. Pozdrav ostaje izvoran.
+const ORTE_GELADEN = new Set<string>();
+export async function ortsSpracheLaden(l: Liga, ui: string): Promise<void> {
+  const z = ui.slice(0, 2);
+  if (!z || ui === PSEUDO || z === (l.info.sprache ?? "de").slice(0, 2) || ORTE_GELADEN.has(l.id)) return;
+  ORTE_GELADEN.add(l.id);
+  try {
+    const r = await fetch(`${BASIS}/daten/orte/${l.id}_${z}.json`);
+    if (!r.ok) return;
+    const d = (await r.json()) as Record<string, { n?: string; t?: string }>;
+    for (const o of l.D.netz.orte) {
+      const x = d[o.id];
+      if (x?.n) o.name = x.n;
+      if (x?.t && l.D.texte[o.id]) l.D.texte[o.id] = { ...l.D.texte[o.id], text: x.t };
+    }
+  } catch {
+    // bez veze: izvorni nazivi
+  }
 }
 
 // zahtjev za promjenu lige (detail = spiele.id) – sluša ga Spiel.tsx (izbornik liga, Mehr)

@@ -1,5 +1,10 @@
 # Tekstovi igre po jeziku (Sprint 37)
 
+> **65-00a (Kresimir 5. 12. 2026): izvor istine je baza (`ui_texte`), ove datoteke su ZRCALO** koje build piše iz baze (`scripts/texte-sync.mjs`,
+> u prebuild / build:alle / admin vorbereiten). **Novi ključ** = upis u `de-DE.json` (build ga jednom prenese u bazu). **Postojeći tekst** – i
+> njemački – mijenja se **samo u adminu** (Übersetzung › Sučelje); promjena u datoteci bi se pri buildu prepisala. Ključ uklonjen iz
+> `de-DE.json` u bazi postaje neaktivan. Isto vrijedi za `web/texte-admin/`. Prvo punjenje: `npm run supabase:texte`.
+
 Odluka Kresimira 25. 11. 2026: **tekst sučelja nikad izravno u kodu.** Komponenta zna samo ključ, tekst je ovdje.
 
 - `de-DE.json` – glavni izvor (svi ključevi). Igra (`web/lib/texte.ts`) i Worker (`worker/src/texte.ts`) čitaju istu datoteku.
@@ -38,7 +43,7 @@ Odluka Kresimira 25. 11. 2026: **tekst sučelja nikad izravno u kodu.** Komponen
 - Posebne skupine: `server.<kod>` (kodovi grešaka servera `fahrt`), `fahrzeug.<id>`, `stufe.<id>`, `erfolg.<id>.name|text`,
   `erfolg_gruppe.<ključ>` (nazivi iz content/ po id-u), `worker.*` / `bahnhof.*` (javne stranice), `klient.*` (skripta u pregledniku na
   stranicama Workera), `admin.*` (admin – `web/texte-admin/<jezik>.json`, admin-app ih kopira pri buildu).
-- **Prompt za KI-moderaciju uvijek na jeziku IGRE, nikad na jeziku sučelja (odluka Kresimira 29. 11. 2026):** `admin.llm_prompt`, `admin.p_frage`,
+- **Prompt za KI-moderaciju uvijek na jeziku IGRE, nikad na jeziku sučelja (odluka Kresimira 29. 11. 2026):** `admin.llm_prompt_kod` (65-04a: razlog = kod s popisa), `admin.p_frage`,
   `admin.p_grenzen`, `admin.p_liste`, `admin.p_eingaben`, `admin.p_spieler`, `admin.auch` admin-app čita preko `tIn(jezikIgre, …)`. Zato ti ključevi
   moraju biti prevedeni u datoteci svakog jezika igre (fr-FR, it-IT …); u datoteci „samo admin“ (`_nur_admin`) se za prompt ne koriste.
   Format odgovora (`ID|art|Antwort|sicher|Grund`) i riječi `alias`, `neu`, `heute`, `falsch`, `sicher`, `unsicher` se **ne prevode**.

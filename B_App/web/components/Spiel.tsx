@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DUELL_EVENT, SERVER_AKTIV, tageLaden, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, startMerken, type Liga } from "@/lib/liga";
+import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
@@ -45,7 +45,7 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
 const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" || a === "statistik" ? ["fahrgast"] : []);
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { PSEUDO, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSpracheSetzen, type TextKey } from "@/lib/texte";
+import { PSEUDO, aktuelleSprache, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -133,7 +133,8 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
     try {
       const l = await ligaLaden(id);
       await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
-      await tageLaden(l.id, l.D).catch(() => {}); // 61-04: dani igre iz baze (bez veze ostaju dani iz builda, ako ih ima)
+      await ortsSpracheLaden(l, uiSprache()); // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja
+      await tageLaden(l.id, l.D, aktuelleSprache()).catch(() => {}); // 61-04: dani igre iz baze; 65-02a: pitanja na jeziku sučelja
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
       setFehler(null);
