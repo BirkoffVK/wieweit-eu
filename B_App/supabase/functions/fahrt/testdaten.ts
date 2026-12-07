@@ -11,8 +11,8 @@ import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import type { Netz, Regeln, Tag } from "../_shared/lib/typen.ts";
 import type { feldMap } from "../_shared/lib/felder.ts";
 import {
-  LIGA_NAMEN, duellBauen, eloSchritt, hashZahl, lokalIso, mischen, pick, profilFuer, simuliereFahrt, spielerEigenschaften, stichprobe, zufall,
-  type DuellFrage, type Wertung,
+  LIGA_NAMEN, duellBauen, eloSchritt, hashZahl, lokalIso, mischen, pick, profilFuer, simuliereFahrt, spielerEigenschaften, stichprobe, testSprache, zufall,
+  type DuellFrage, type FahrtKontext, type Wertung,
 } from "../_shared/lib/testdaten.ts";
 
 type Hilfe = {
@@ -58,6 +58,12 @@ const minuteJetzt = () => {
   const [h, m] = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
   return h * 60 + m;
 };
+
+// 68-03: „i ja“ = admin koji pokreće generiranje + svi testni računi (Admin → Einstellungen → testmodus_emails)
+async function meineKonten(db: SupabaseClient, ich: string): Promise<string[]> {
+  const { data } = await db.rpc("tester_konten");
+  return [...new Set([ich, ...((data ?? []) as string[])])];
+}
 
 // deno-lint-ignore no-explicit-any
 export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, h: Hilfe): Promise<Record<string, unknown>> {
@@ -131,19 +137,37 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
       const tag = inhalt?.full_day as Tag | undefined;
       if (!off || !tag?.fragen?.length || !tag.trasse) return { fahrten: 0, ohne_tag: true };
       const { R, NETZ, FM } = h.spielDaten(SPIEL);
-      // krivi upisi: odgovori drugih pitanja istog dana (6 stalnih po pitanju)
-      const alleNamen = [...new Set(tag.fragen.flatMap((f) => (f.antworten ?? []).filter(Boolean).map((a) => a.n)))];
-      const pools = new Map<string, string[]>();
-      const ctx = {
-        netz: NETZ, FM, R, rulesVersion: off.rules_version as string,
-        falsch: (qid: string) => {
-          if (!pools.has(qid)) {
-            const r = zufall(hashZahl(qid));
-            pools.set(qid, Array.from({ length: 6 }, () => alleNamen[Math.floor(r() * alleNamen.length)]));
-          }
-          return pools.get(qid)!;
-        },
-      };
+      // 68-01: testni igrači po jezicima sadržaja (b.sprachen = [{ sprache, anteil % }], ostatak = jezik igre); igrač upisuje na svom jeziku
+      const { data: sp } = await db.from("spiele").select("sprache").eq("id", SPIEL).maybeSingle();
+      const basis = String(sp?.sprache ?? "de-DE").slice(0, 2);
+      const anteile: [string, number][] = (Array.isArray(b.sprachen) ? b.sprachen : [])
+        .map((x: { sprache?: unknown; anteil?: unknown }) => [String(x?.sprache ?? "").slice(0, 2).toLowerCase(), Number(x?.anteil) / 100] as [string, number])
+        .filter(([l, p]: [string, number]) => /^[a-z]{2}$/.test(l) && l !== basis && p > 0);
+      const ctxFuer = new Map<string, FahrtKontext>();
+      for (const l of [basis, ...anteile.map(([l]) => l)]) {
+        let namen: Record<string, { name: string }> = {};
+        if (l !== basis) {
+          const { data: tx, error: ex } = await db.rpc("tag_sprache_texte", { p_offer: off.id, p_sprache: l });
+          if (ex) throw new Error(`tag_sprache_texte: ${ex.message}`);
+          namen = (tx?.antworten ?? {}) as Record<string, { name: string }>;
+        }
+        const name = (a: { n: string; k?: string }) => (a.k && namen[a.k]?.name) || a.n;
+        // krivi upisi: odgovori drugih pitanja istog dana na jeziku igrača (6 stalnih po pitanju)
+        const alleNamen = [...new Set(tag.fragen.flatMap((f) => (f.antworten ?? []).filter(Boolean).map(name)))];
+        const pools = new Map<string, string[]>();
+        ctxFuer.set(l, {
+          netz: NETZ, FM, R, rulesVersion: off.rules_version as string,
+          sprache: l, name,
+          falsch: (qid: string) => {
+            if (!pools.has(qid)) {
+              const r = zufall(hashZahl(qid));
+              pools.set(qid, Array.from({ length: 6 }, () => alleNamen[Math.floor(r() * alleNamen.length)]));
+            }
+            return pools.get(qid)!;
+          },
+        });
+      }
+      const ctx = (owner: string) => ctxFuer.get(testSprache(owner, anteile, basis)) ?? ctxFuer.get(basis)!;
       const { data: schon } = await db.from("journeys").select("owner_id").eq("daily_offer_id", off.id).is("superseded_at", null).range(0, 9999);
       const besetzt = new Set((schon ?? []).map((j: { owner_id: string }) => j.owner_id));
       const alleTest = await testSpieler(db);
@@ -153,12 +177,15 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
       const rnd = zufall(hashZahl(`tag:${b.datum}:${schonTest}`));
       const spieler = stichprobe(rnd, kandidaten, kandidaten.map((s) => Number(s.aktiv)), Math.max(0, Math.min(anzahl - schonTest, kandidaten.length)));
       const bis = b.datum === heute ? minuteJetzt() - 30 : 22.5 * 60;
-      const fahrten = spieler.map((s) => simuliereFahrt(ctx, tag, rnd, s.user_id, Number(s.neigung), b.datum, bis, uuid)).filter((x) => x !== null);
-      // admin (Kresimir): skoro svaki prošli dan, ako taj dan nije sam vozio
-      if (b.ich === true && b.datum < heute && !besetzt.has(ich)) {
-        const rIch = zufall(hashZahl(`ich:${b.datum}`));
-        if (rIch() < 0.9) {
-          const v = simuliereFahrt(ctx, tag, rIch, ich, 3.2, b.datum, bis, uuid);
+      const fahrten = spieler.map((s) => simuliereFahrt(ctx(s.user_id), tag, rnd, s.user_id, Number(s.neigung), b.datum, bis, uuid)).filter((x) => x !== null);
+      // admin i testni računi (Kresimir): 68-01/68-03 – UVIJEK, svaki prošli dan koji nisu sami vozili, na svom jeziku sučelja
+      if (b.datum < heute) {
+        for (const konto of await meineKonten(db, ich)) {
+          if (besetzt.has(konto)) continue;
+          const { data: pr } = await db.from("profiles").select("ui_sprache").eq("id", konto).maybeSingle();
+          const l = String(pr?.ui_sprache ?? basis).slice(0, 2).toLowerCase();
+          const rIch = zufall(hashZahl(`ich:${b.datum}:${konto}`));
+          const v = simuliereFahrt(ctxFuer.get(l) ?? { ...ctxFuer.get(basis)!, sprache: l }, tag, rIch, konto, 3.2, b.datum, bis, uuid);
           if (v) {
             v.journey.hin_result = { ...(v.journey.hin_result as object), testdaten: true };
             fahrten.push(v);
@@ -337,7 +364,7 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
       const limit = Math.max(1, Math.min(50, Math.floor(Number(b.limit) || 25)));
       const ids = (await testSpieler(db)).map((s) => s.user_id);
       const teil = ids.slice(offset, offset + limit);
-      if (b.ich === true && offset === 0) teil.push(ich);
+      if (b.ich === true && offset === 0) teil.push(...(await meineKonten(db, ich))); // 68-03: i testni računi
       for (const id of teil) {
         const { error } = await db.rpc("fortschritt_berechnen", { p_user: id });
         if (error) throw new Error(`fortschritt_berechnen: ${error.message}`);
@@ -373,10 +400,16 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
       await db.rpc("testdaten_aufraeumen");
       const { data: offers } = await db.from("daily_offers").select("id, game_date").eq("country", SPIEL).lte("game_date", heute).range(0, 999);
       const { R } = h.spielDaten(SPIEL);
-      for (const o of (offers ?? []) as { id: number; game_date: string }[])
+      for (const o of (offers ?? []) as { id: number; game_date: string }[]) {
+        // 68-03: brojači dana iznova iz preostalih vožnji (brisanje ih prije nije umanjivalo)
+        const { error: ez } = await db.rpc("zaehler_neu_aus_fahrten", { p_offer: o.id });
+        if (ez) throw new Error(`zaehler_neu_aus_fahrten: ${ez.message}`);
         await db.rpc("stats_berechnen", { p_offer: o.id, p_min: R.seltenheit_min_fahrten ?? 50, p_k: R.seltenheit_k ?? 100, p_final: o.game_date < heute });
-      const { error: e2 } = await db.rpc("fortschritt_berechnen", { p_user: ich });
-      if (e2) throw new Error(`fortschritt_berechnen: ${e2.message}`);
+      }
+      for (const konto of await meineKonten(db, ich)) {
+        const { error: e2 } = await db.rpc("fortschritt_berechnen", { p_user: konto });
+        if (e2) throw new Error(`fortschritt_berechnen: ${e2.message}`);
+      }
       return { geloescht: 0, rest: 0, fertig: true, meine_fahrten: jt?.length ?? 0, tage: tage.size };
     }
     default:

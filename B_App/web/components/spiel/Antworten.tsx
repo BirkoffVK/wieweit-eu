@@ -7,6 +7,7 @@ import { normalisieren } from "@/lib/erkennen";
 import { fahrzeugFuer } from "@/lib/netz";
 import { kmFuer } from "@/lib/fahrt";
 import { D } from "@/lib/spieldaten";
+import { Tipp } from "../Tipp";
 
 import { t, fmtZahl, tId } from "@/lib/texte";
 // svi valjani odgovori jednog pitanja (vozilo, km na ovoj trasi), igračev označen; pretraga
@@ -36,9 +37,15 @@ export function AntwortListe({
   const fahrzeuge = [...R.fahrzeuge, R.jackpot]
     .map((fz) => ({ fz, n: zeilen.filter((z) => z.f.id === fz.id).length }))
     .filter((x) => x.n > 0);
-  // udio igrača: od ponoći za cijeli popis (konačno), dok dan traje samo za vlastiti odgovor (današnje stanje)
+  // udio igrača po odgovoru (67-03: odmah nakon vožnje, od 20 vožnji pitanja); bez njega vlastiti udio iz vožnje
   const anteil = (z: (typeof zeilen)[number]) => (z.a.p != null ? z.a.p : z.idx === e?.antwort ? e?.anteil : undefined);
   const mitAnteil = zeilen.some((z) => z.a.p != null);
+  // 67-02 (Kresimir 6. 12. 2026): 3 najčešća odgovora – iz odgovora igrača kad ih ima, inače naša procjena (najmanja rijetkost, bez Rakete)
+  const top3 = (
+    mitAnteil
+      ? zeilen.filter((z) => (z.a.p ?? 0) > 0).sort((x, y) => (y.a.p ?? 0) - (x.a.p ?? 0))
+      : zeilen.filter((z) => !z.a.j).sort((x, y) => x.a.s - y.a.s)
+  ).slice(0, 3);
   return (
         <div className="details">
           {e?.kandidatur ? (
@@ -58,6 +65,12 @@ export function AntwortListe({
           {/* Sprint 25 (tekst): „ab Mitternacht“ stoji jednom iznad popisa, ne uz svaki redak */}
           {f.nur_eigene ? null : (
             <>
+              {top3.length > 0 && (
+                <p className="klein aa-top3">
+                  {t(mitAnteil ? "antwort.top3_spieler" : "antwort.top3_schaetzung", { liste: top3.map((z) => z.a.n).join(" · ") })}
+                  <Tipp text={t("tipp.top3")} label={t("tipp.top3_label")} />
+                </p>
+              )}
               {/* Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): filter po vozilu s brojem odgovora */}
               {fahrzeuge.length > 1 && (
                 <div className="chips aa-filter" role="group" aria-label={t("antwort.filter_aria")}>
@@ -79,7 +92,7 @@ export function AntwortListe({
                 </div>
               )}
               <input className="suche" placeholder={t("antwort.suche", { n: zeilen.length })} value={suche} onChange={(ev) => setSuche(ev.target.value)} />
-              {mitAnteil && <p className="leise klein aa-legende">{t("antwort.legende")}</p>}
+              {mitAnteil && <p className="leise klein aa-legende">{t("antwort.legende_stand")}</p>}
             </>
           )}
           <ul className="alle-antworten">

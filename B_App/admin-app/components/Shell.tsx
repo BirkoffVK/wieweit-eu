@@ -9,9 +9,10 @@ import { sprachGruppen, sprachName, t, uiSprache, uiSpracheSetzen, type TextKey 
 
 const pfadNorm = (p: string | null) => (p ?? "/").replace(/\/+$/, "") || "/";
 
-export const GRUPPEN: { key: "heute" | "inhalte" | "spieler" | "betrieb" | "uebersetzung"; href: string; text: TextKey; basis: string }[] = [
+export const GRUPPEN: { key: "heute" | "inhalte" | "editor" | "spieler" | "betrieb" | "uebersetzung"; href: string; text: TextKey; basis: string }[] = [
   { key: "heute", href: "/", text: "admin.app_heute", basis: "/" },
   { key: "inhalte", href: "/inhalte/antworten/", text: "admin.app_inhalte", basis: "/inhalte" },
+  { key: "editor", href: "/editor/katalog/", text: "admin.app_editor", basis: "/editor" }, // 71-02: uređivanje sadržaja po ciljnoj skupini
   { key: "spieler", href: "/spieler/", text: "admin.app_spieler", basis: "/spieler" },
   { key: "uebersetzung", href: "/uebersetzung/", text: "admin.app_uebersetzung", basis: "/uebersetzung" }, // 63-06c
   { key: "betrieb", href: "/betrieb/partner/", text: "admin.app_betrieb", basis: "/betrieb" },
@@ -37,6 +38,13 @@ function Symbol({ art }: { art: string }) {
       <svg {...p}>
         <circle cx="12" cy="8" r="4" />
         <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+      </svg>
+    );
+  if (art === "editor")
+    return (
+      <svg {...p}>
+        <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+        <path d="M14 6l4 4" />
       </svg>
     );
   if (art === "uebersetzung")

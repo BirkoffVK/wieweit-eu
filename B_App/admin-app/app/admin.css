@@ -249,6 +249,13 @@ body { margin: 0; background: var(--bg); color: var(--tinte); }
 .a-tab.a-umbruch td { white-space: normal; overflow-wrap: anywhere; }
 .a-tab.a-umbruch td:first-child { white-space: nowrap; }
 .a-tab tr.a-zeile-fehler td { color: var(--rot, #c0392b); }
+/* 66-01: Übersetzung › Jezici u igri – svi stupci i kvačica vidljivi bez vodoravnog pomicanja */
+.a-tab.a-sprachen th { white-space: normal; vertical-align: bottom; }
+.a-tab.a-sprachen td:first-child { white-space: normal; }
+.a-tab.a-sprachen .a-sp-zusatz { display: block; }
+.a-tab.a-sprachen th:last-child, .a-tab.a-sprachen td:last-child { text-align: center; }
+/* 67-02: Odgovori dana – dugi popisi se pomiču unutar okvira */
+.a-ta-liste { max-height: 420px; overflow-y: auto; }
 
 /* ---------- 45-01d2b: izvještaji partnera (pregled na ekranu, ispis / PDF) ---------- */
 .a-bericht { display: grid; gap: 12px; }
@@ -306,3 +313,14 @@ button.a-kachel.a-kachel-an { border-color: var(--teal); box-shadow: inset 0 0 0
 .a-ui-alt { background: var(--gelb, #f4b41e); color: var(--tinte); }
 .a-ui-formen { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .a-ui-formen label { display: flex; flex-direction: column; gap: 2px; color: var(--leise); }
+
+/* Sprint 71-02: Editor › Katalog – redak popisa otvara pitanje; tablica odgovora s poljima za uređivanje */
+.a-tab tr.a-klickbar { cursor: pointer; }
+.a-tab tr.a-klickbar:hover td { background: var(--bg); }
+.a-ed-tab td { vertical-align: middle; }
+.a-ed-tab input:not([type="checkbox"]), .a-ed-tab select { font: inherit; font-size: var(--fs-s); color: var(--tinte); padding: 4px 8px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); min-width: 0; }
+.a-ed-tab td:nth-child(2) input { width: 16em; }
+.a-ed-tab td:nth-child(3) input { width: 20em; }
+.a-ed-tab input.a-schmal { width: 6em; }
+.a-ed-tab input:disabled, .a-ed-tab select:disabled { opacity: 0.6; }
+.a-ed-skupno { padding: 8px 12px; border-radius: var(--r-m); background: var(--bg); position: sticky; top: 0; z-index: 2; }

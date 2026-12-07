@@ -8,7 +8,7 @@
 //            → prepoznavanje, ništa se ne sprema; pogodak vraća i sam odgovor { n, s, j } (igra ga upiše u svoj popis)
 //   hin      { datum, request_id, gestartet, antworten[] }                            → službena vožnja dana (atomski)
 //   fahrt    { datum }                                                                → vlastita službena vožnja dana ili null
-//            (04b: puni popisi odgovora tek kad je dan zatvoren, do tada samo vlastiti odgovori – nurEigene)
+//            (67-01: puni popisi odgovora s udjelom igrača odmah nakon vožnje; 04b ukinut)
 //   zusammenfuehren { alt_token }  → vožnje starog anonimnog identiteta prelaze na prijavljeni račun (merge_accounts)
 //   profil   { spitzname?, heimat_station?, heimat_ort?, heimat_region? } → Fahrgast spremi (02e); vraća profil
 //   konto_loeschen {}                → briše korisnika i sve njegove vožnje (DSGVO); igra zatim kreće anonimno
@@ -276,26 +276,29 @@ async function statsLaden(offerId: number, frisch = false): Promise<Stats> {
 
 // Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): udio današnjih vožnji s istim odgovorom – iz answer_daily_stats
 // (satni izračun); samo kad pitanje ima barem 20 vožnji, inače igra pokazuje riječ rijetkosti
+// 68-01 (Kresimir 6. 12. 2026): udio među igračima istog jezika sadržaja (answer_daily_stats.sprache, prag 20 po jeziku)
 const ANTEIL_CACHE = new Map<number, { t: number; a: Map<string, number>; n: Map<string, number> }>();
-async function anteilLaden(offerId: number, richtung: string, qid: string, canonical: string): Promise<number | null> {
+async function anteilLaden(offerId: number, richtung: string, qid: string, canonical: string, sprache: string): Promise<number | null> {
   let c = ANTEIL_CACHE.get(offerId);
   if (!c || Date.now() - c.t > 2 * 60000) {
     const { data, error } = await admin
       .from("answer_daily_stats")
-      .select("direction, question_id, canonical, share, n_total")
+      .select("direction, question_id, canonical, sprache, share, n_total")
       .eq("daily_offer_id", offerId);
     if (error) return null;
     const a = new Map<string, number>();
     const n = new Map<string, number>();
     for (const z of data ?? []) {
-      a.set(`${z.direction}|${z.question_id}|${z.canonical}`, Number(z.share));
-      n.set(`${z.direction}|${z.question_id}`, Math.max(n.get(`${z.direction}|${z.question_id}`) ?? 0, Number(z.n_total)));
+      const q = `${z.sprache}|${z.direction}|${z.question_id}`;
+      a.set(`${q}|${z.canonical}`, Number(z.share));
+      n.set(q, Math.max(n.get(q) ?? 0, Number(z.n_total)));
     }
     c = { t: Date.now(), a, n };
     ANTEIL_CACHE.set(offerId, c);
   }
-  if ((c.n.get(`${richtung}|${qid}`) ?? 0) < 20) return null;
-  return c.a.get(`${richtung}|${qid}|${canonical}`) ?? 0;
+  const q = `${sprache}|${richtung}|${qid}`;
+  if ((c.n.get(q) ?? 0) < 20) return null;
+  return c.a.get(`${q}|${canonical}`) ?? 0;
 }
 
 function tagMitExtras(t: TagDaten, ex: Extra[], st?: Stats | null): TagDaten {
@@ -595,10 +598,8 @@ function ergAusZeilen(
   return out;
 }
 
-// 04b (odluka Kresimira 19. 11. 2026): puni popis priznatih odgovora tek kad je dan zatvoren – da se ne prenosi igračima
-// koji još nisu igrali. Do tada pitanja nose samo vlastiti odgovor na istom mjestu u popisu (ostalo null; igra to
-// podržava kao i u Supabase načinu prije vožnje) i broj odgovora. Zatvoren = nakon zadnje moguće vožnje
-// (start do 23:30 + najviše 45 min → 00:15 sljedećeg dana po Europe/Berlin).
+// Dan zatvoren = nakon zadnje moguće vožnje (start do 23:30 + najviše 45 min → 00:15 sljedećeg dana po Europe/Berlin).
+// 04b (puni popis tek nakon zatvaranja, nurEigene) ukinut u 67-01 (Kresimir 6. 12. 2026) – popis je otvoren odmah nakon vožnje.
 const ABSCHLUSS_MIN = 15;
 function berlinMinute(): number {
   const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(
@@ -609,19 +610,6 @@ function berlinMinute(): number {
 function tagAbgeschlossen(datum: string): boolean {
   if (datum < gestern()) return true;
   return datum === gestern() && berlinMinute() >= ABSCHLUSS_MIN;
-}
-function nurEigene(fragen: Frage[], erg: Ergebnis[]): Frage[] {
-  return fragen.map((f, k) => {
-    const eigen = erg[k]?.antwort;
-    return {
-      ...f,
-      antworten: f.antworten.map((a, idx) => (idx === eigen ? a : null)) as unknown as Frage["antworten"],
-      anzahl_antworten: f.antworten.length,
-      nur_eigene: true,
-      // 2. 12. 2026 (Kresimir): Fahrtenbuch uvijek „km / najviše moguće“ – samo rijetkost najjačeg odgovora i Rakete, bez imena
-      bestes: { s: Math.max(0, ...f.antworten.filter((a) => !a.j).map((a) => a.s)), ...(f.antworten.some((a) => a.j) ? { j: 1 } : {}) },
-    };
-  });
 }
 
 // deno-lint-ignore no-explicit-any
@@ -637,36 +625,25 @@ async function fahrtAntwort(t: TagDaten, j: any) {
   if (!zeilen?.length && j.hin_completed_at && t.datum < gestern()) throw new Fehler(410, "details_abgelaufen");
   const pruef = await pruefungenLaden(j.id);
   const offen = t.datum === heute() && !j.superseded_at; // 04a: kandidat do kraja dana igre
-  const voll = tagAbgeschlossen(t.datum); // 04b
+  const voll = tagAbgeschlossen(t.datum); // 45-P4: samo oznaka „endgueltig“
   const hk = hinKontext(t);
   const hinFertig = Date.parse(j.hin_completed_at);
   const hErg = ergAusZeilen(zeilen as Zeile[], "hin", hk.fragen, pruef, offen);
-  // Test 24. 11. 2026 (odluke Kresimira): udio igrača po odgovoru – dok dan traje samo za vlastiti odgovor (današnje
-  // stanje), od ponoći za cijeli popis (konačno); km i % su tada usklađeni
-  let hFragen = voll ? hk.fragen : nurEigene(hk.fragen, hErg);
-  if (voll) {
-    const mit = await Promise.all(
-      hFragen.map(async (f) => {
-        const antworten = await Promise.all(
-          f.antworten.map(async (a) => {
-            if (!a) return a;
-            const p = await anteilLaden(t.offerId, "hin", f.id, ursprung(a));
-            return p == null ? a : { ...a, p };
-          })
-        );
-        return { ...f, antworten };
-      })
-    );
-    hFragen = mit;
-  } else {
-    for (const [k, e] of hErg.entries()) {
-      const f = hk.fragen[k];
-      const a = e.antwort != null ? f?.antworten[e.antwort] : null;
-      if (!f || !a) continue;
-      const p = await anteilLaden(t.offerId, "hin", f.id, ursprung(a));
-      if (p != null) e.anteil = p;
-    }
-  }
+  // 67-01 / 67-03 (Kresimir 6. 12. 2026, 04b ukinut): puni popis priznatih odgovora odmah nakon vožnje, s udjelom igrača
+  // po odgovoru (anteilLaden: od 20 vožnji pitanja, stanje sada; nakon zatvaranja dana konačno); 68-01: među igračima jezika vožnje
+  const sprache = typeof j.sprache === "string" && j.sprache ? j.sprache.slice(0, 2) : await spielSprache(t.spiel);
+  const hFragen = await Promise.all(
+    hk.fragen.map(async (f) => {
+      const antworten = await Promise.all(
+        f.antworten.map(async (a) => {
+          if (!a) return a;
+          const p = await anteilLaden(t.offerId, "hin", f.id, ursprung(a), sprache);
+          return p == null ? a : { ...a, p };
+        })
+      );
+      return { ...f, antworten };
+    })
+  );
   return {
     id: j.id,
     datum: t.datum,
@@ -707,9 +684,10 @@ async function aktionAntwort(b: any) {
   const name = (i: number) => frage.antworten[i].n;
   // pogodak: odgovor s rijetkošću (igra iz njega računa vozilo i km kao i lokalno)
   const richtung = "hin";
+  const sprache = sprachAus(b) ?? (await spielSprache(t.spiel)); // 68-01: isto kao journeys.sprache
   const treffer = async (idx: number, korrigiert: boolean, grund: string) => {
     const a = frage.antworten[idx];
-    const anteil = await anteilLaden(t.offerId, richtung, frage.id, ursprung(a));
+    const anteil = await anteilLaden(t.offerId, richtung, frage.id, ursprung(a), sprache);
     return {
       typ: "treffer",
       idx,

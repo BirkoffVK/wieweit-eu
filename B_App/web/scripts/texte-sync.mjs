@@ -16,6 +16,7 @@ import { envLokal } from "./spiele.mjs";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORDNER = { spiel: path.join(WEB, "texte"), admin: path.join(WEB, "texte-admin") };
+export const MENUE = path.join(WEB, "data", "ui-sprachen-menue.json"); // 66-01: nema datoteke (SQL 66-01 nije izveden) = svi jezici
 
 const lesen = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const dateien = (dir) => fs.readdirSync(dir).filter((f) => /^[a-z]{2}-[A-Z]{2}\.json$/.test(f));
@@ -98,6 +99,11 @@ export async function texteSync({ importieren = false } = {}) {
         for (const k of reihenfolge) if (k in texte) obj[k] = texte[k];
         if (schreiben(path.join(ORDNER[bereich], `${s.code}.json`), obj)) geaendert++;
       }
+    }
+    // 66-01: jezici u izborniku (kvačica u Übersetzung › Jezici u igri) → data/ui-sprachen-menue.json (build igre i Worker)
+    if (ex.sprachen.some((s) => "im_menue" in s)) {
+      const menue = ex.sprachen.filter((s) => s.spiel && s.im_menue).map((s) => s.code);
+      schreiben(MENUE, menue.includes("de-DE") ? menue : ["de-DE", ...menue]);
     }
     console.log(`texte: datoteke iz baze (${ex.sprachen.length} jezika${geaendert ? `, promijenjeno ${geaendert}` : ", bez promjena"})`);
     return true;

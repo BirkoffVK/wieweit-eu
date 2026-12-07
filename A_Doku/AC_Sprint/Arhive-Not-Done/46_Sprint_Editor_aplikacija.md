@@ -1,5 +1,7 @@
 # 46 – Sprint: Editor aplikacija – sva pitanja, svi jezici, tri vrste pitanja
 
+> **7. 12. 2026: zamijenjeno** nacrtom `71_Sprint_Editor_u_adminu.md` (editor u adminu, Supabase, ciljne skupine).
+
 > **Stanje:** **nacrt** (28. 11. 2026) – cilj i poznati zahtjevi; detalje razgovaramo prije izvedbe. Izvodi **Claude Code u VS Codeu**.
 > **Redoslijed (28. 11.):** 43 Apple → 44 višejezičnost → 45 admin → **46 editor (ovaj)** → 47 Weiche (tvrdnje za Weiche generira editor).
 > Vrijede zlatna pravila UI/UX, pravila iz `B_App/CLAUDE.md` i načelo iz Sprinta 44: **jezik sučelja odvojen od igre (jezika sadržaja)**.

@@ -7,7 +7,7 @@ import type { Antwort, Ergebnis, Frage, Spieldaten, Tag } from "./typen";
 import type { Ende } from "./fahrt";
 import { D, SPIEL_ID, startPfad } from "./spieldaten";
 
-import { aktuelleSprache, t, textDa } from "./texte";
+import { aktuelleSprache, inhaltSprache, t, textDa } from "./texte";
 import { testmodusSetzen } from "./testmodus";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
@@ -159,7 +159,7 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   const spiel = typeof body.spiel === "string" ? body.spiel : SPIEL_ID;
   const { spiel: _s, ...rest } = body;
   void _s;
-  const tijelo = { ...rest, sprache: aktuelleSprache() }; // 65-02a: jezik sučelja – server vraća dan i prepoznaje odgovore na tom jeziku
+  const tijelo = { ...rest, sprache: inhaltSprache() }; // 65-02a / 68-05: jezik pitanja – server vraća dan i prepoznaje odgovore na tom jeziku
   const { data, error } = await sb().functions.invoke("fahrt", { body: spiel === "de" ? tijelo : { ...tijelo, spiel } });
   if (error) {
     let msg = t("fehler.keine_verbindung");
@@ -458,6 +458,7 @@ export type Profil = {
   online_zeigen?: boolean; // Sprint 18 (L4): oznaka „online“ za Mitspieler, zadano isključeno
   statistik_privat?: boolean; // Sprint 37-03: detaljna statistika skrivena od drugih
   ui_sprache?: string | null; // 44-05: jezik sučelja (null = jezik igre)
+  inhalt_sprache?: string | null; // 68-05: jezik pitanja (null = kao sučelje)
   spiele?: string[] | null; // 44-05: glavne igre igrača redom, do 3 (null = zadana igra)
 };
 // Sprint 29 (odluka Kresimira 24. 11. 2026): zadano ime „Gast-“ + zadnjih 6 znamenki (u bazi ostaje 8)
@@ -768,6 +769,8 @@ export type SpielerKarteDaten = {
 export const spielerKarte = (user: string) => rpc<SpielerKarteDaten>("spieler_karte", { p_user: user });
 export const statistikPrivatEinstellen = (an: boolean) => rpc<boolean>("statistik_privat_einstellen", { p_an: an });
 // 44-05: jezik sučelja i igre igrača (Fahrgast → Sprache); baza provjerava (najviše 3, samo postojeće glavne igre)
+// 68-05: jezik pitanja u profil (duel, grupe, statistika u bazi ga čitaju preko anzeige_sprache)
+export const inhaltSpracheSpeichern = (sprache: string | null) => rpc<string | null>("inhalt_sprache_setzen", { p_sprache: sprache });
 export const sprachenEinstellen = (ui: string | null, spiele: string[]) =>
   rpc<{ ui_sprache: string | null; spiele: string[] }>("sprachen_einstellen", { p_ui: ui, p_spiele: spiele });
 export const SPIELER_GEAENDERT = "wieweit:spieler-geaendert"; // blokada iz kartice – popis Mitspieler se osvježi

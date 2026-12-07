@@ -181,6 +181,8 @@ const daten = {
   version: Date.now().toString(36),
   domain: spiel.domain ?? "wieweit.com", // 44-04: content/spiele.yaml → domain (poddomene-ulazi)
   texte, // 44-01: jezici sučelja osim ugrađenog de-DE (web/texte/*.json) – src/texte.ts
+  // 66-01: jezici u izborniku zaglavlja (kvačica u Übersetzung › Jezici u igri; web/data/ui-sprachen-menue.json iz builda igre); null = svi
+  menue: fs.existsSync(path.join(WEB, "data", "ui-sprachen-menue.json")) ? JSON.parse(fs.readFileSync(path.join(WEB, "data", "ui-sprachen-menue.json"), "utf8")) : null,
 };
 fs.mkdirSync(path.join(W, "src"), { recursive: true });
 fs.writeFileSync(path.join(W, "src", "daten.json"), JSON.stringify(daten));

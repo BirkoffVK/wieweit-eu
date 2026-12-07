@@ -39,8 +39,10 @@ export function uiAusAnfrage(req: Request): string {
 export const mitUiSprache = <R>(ui: string, f: () => R): R => UI.run(ui, f);
 
 const textSprache = () => UI.getStore() || SPRACHE;
-/** 45-03c: jezici sučelja (de-DE + daten.texte) i jezik ovog zahtjeva – za izbor jezika u zaglavlju. */
-export const sprachenListe = () => Object.keys(SPRACHEN);
+/** 45-03c: jezici sučelja (de-DE + daten.texte) i jezik ovog zahtjeva – za izbor jezika u zaglavlju.
+ *  66-01: samo jezici s kvačicom (Übersetzung › Jezici u igri); ostali i dalje rade za tko ih već ima (kolačić). */
+const MENUE = (daten as { menue?: string[] | null }).menue ?? null;
+export const sprachenListe = () => Object.keys(SPRACHEN).filter((s) => !MENUE || MENUE.includes(s));
 export const uiJetzt = () => textSprache();
 /** 45-03f (odluka Kresimira 1. 12. 2026): izbornik jezika grupiran po jeziku – naslov = naziv jezika na samom tom jeziku
  *  („Deutsch“, „English“, „Español“ …), skupine abecedno po naslovu, unutar skupine redoslijed popisa. */

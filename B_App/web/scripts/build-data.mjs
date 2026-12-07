@@ -17,6 +17,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { felderBerechnen } from "./felder.mjs";
 import { envLokal } from "./spiele.mjs";
+import { MENUE } from "./texte-sync.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..");
@@ -214,7 +215,12 @@ for (const f of fs.readdirSync(TEXTE_ZIEL)) if (f.endsWith(".json")) fs.rmSync(p
 const sprachen = fs.readdirSync(path.join(WEB, "texte")).filter((f) => f.endsWith(".json") && f !== "de-DE.json");
 for (const f of sprachen) fs.copyFileSync(path.join(WEB, "texte", f), path.join(TEXTE_ZIEL, f));
 // 44-05: popis jezika sučelja za izbor u Fahrgastu (de-DE + datoteke iz texte/)
-fs.writeFileSync(path.join(TEXTE_ZIEL, "index.json"), JSON.stringify(["de-DE", ...sprachen.map((f) => f.slice(0, -5))]));
+// 66-01: index.json = samo jezici s kvačicom (Übersetzung › Jezici u igri); alle.json = svi (testeri)
+const alleSprachen = ["de-DE", ...sprachen.map((f) => f.slice(0, -5))];
+const menue = fs.existsSync(MENUE) ? JSON.parse(fs.readFileSync(MENUE, "utf8")) : null;
+fs.writeFileSync(path.join(TEXTE_ZIEL, "index.json"), JSON.stringify(menue ? alleSprachen.filter((s) => menue.includes(s)) : alleSprachen));
+fs.writeFileSync(path.join(TEXTE_ZIEL, "alle.json"), JSON.stringify(alleSprachen));
+if (menue) console.log(`data: izbornik jezika – ${alleSprachen.filter((s) => menue.includes(s)).join(", ")}`);
 if (sprachen.length) console.log(`data: public/daten/texte – ${sprachen.join(", ")}`);
 console.log(`data: public/daten – ${alleGebaut.length} liga za preglednik (${alleGebaut.map((x) => `${x.id}: ${x.b.spiel.tage.length} dana`).join(", ")})`);
 console.log(`data: ugrađena glavna igra (data/spiel.json); spiel-voll.json = ${SPIEL} (${spiel.spiel.name})`);

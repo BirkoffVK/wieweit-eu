@@ -34,6 +34,9 @@ type Props = {
   feldFarben?: Record<string, string>;
   fuellen?: boolean; // ispuni okvir (izreže rubove) umjesto da cijela slika stane – za malu kartu iznad pitanja
   verdeckt?: boolean; // Sprint 60: trasa samo do vlaka (km) – ostatak trase i cilj skriveni do kraja vožnje
+  // 69 (Kresimir 6. 12. 2026): blizak zum za „folgt“ – visina isječka u jedinicama karte, širina po stvarnom obliku okvira
+  // (niska široka karta rezultata); vozilo, a kasnije logo partnera, mora se jasno vidjeti
+  nah?: number;
 };
 
 const SEITE = 3 / 4;
@@ -65,6 +68,7 @@ export default function Karte({
   karte,
   feldFarben,
   verdeckt = false,
+  nah,
 }: Props) {
   const K = karte ?? KARTE;
   const clipId = "de-" + useId().replace(/:/g, "");
@@ -74,14 +78,14 @@ export default function Karte({
   const [seite, setSeite] = useState(3 / 2);
   useEffect(() => {
     const el = svgRef.current;
-    if (!el || kamera !== "dreieck" || typeof ResizeObserver === "undefined") return;
+    if (!el || (kamera !== "dreieck" && !(kamera === "folgt" && nah)) || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(([e]) => {
       const { width, height } = e.contentRect;
       if (width > 0 && height > 0) setSeite((alt) => (Math.abs(alt - width / height) > 0.02 ? width / height : alt));
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [kamera]);
+  }, [kamera, nah]);
   const st = stationMap(netz);
   // Sprint 60: skrivena trasa – samo prijeđeni dio (do položaja vlaka)
   const schnitt = (p: PfadPunkt[]): PfadPunkt[] => {
@@ -105,7 +109,14 @@ export default function Karte({
     kamera === "dreieck"
       ? [...dreieck.flat(), ...linien.flatMap((l) => l.pfad), ...[...vonIds, ...nachIds].map((id) => st[id]).filter(Boolean)]
       : [];
-  if (zoom && pos) viewBox = rahmen(pos.x, pos.y, 250, K);
+  if (zoom && pos && nah) {
+    // 69: isječak istog oblika kao okvir, visine `nah` – pravi blizak zum (vozilo veće)
+    const h = nah, w = nah * seite;
+    const x = Math.max(0, Math.min(K.w - w, pos.x - w / 2));
+    const y = Math.max(0, Math.min(K.h - h, pos.y - h / 2));
+    viewBox = `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+    s = 0.75;
+  } else if (zoom && pos) viewBox = rahmen(pos.x, pos.y, 250, K);
   else if (dreieckPunkte.length) {
     // Test 24. 11. 2026 (zahtjev Kresimira): cijeli trokut u kadru, okvir 3 : 2 (desno mjesto za imena)
     const xs = dreieckPunkte.map((p) => p.x), ys = dreieckPunkte.map((p) => p.y);

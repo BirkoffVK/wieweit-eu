@@ -21,3 +21,4 @@ Premješteno 5. 12. 2026 (Kresimir: pospremanje `content/`) – ništa se ne kor
 | `content/routen/` (64-00) | `orte_at.yaml`, `orte_ch.yaml`, `orte_regio.yaml` (nisu se koristile), stare fiksne rute `de_*.yaml` iz Koncepta 1 |
 | `web-data/` (64-00) | `supabase-tage.json`, `trassen-de.json` – izlazi već arhiviranih skripti |
 | `kod_2026-12-05/` | verzije prije 63-08: `build-data.mjs` (Katalog, kategorije, plan, lernen.json pri buildu), admin `vorbereiten.mjs` i `Bestand.tsx` (rezerva iz datoteke), generirane `bestand.json` i `lernen.json` |
+| `kod_2026-12-07/supabase-katalog.mjs` | stari uvoz Kataloga iz YAML-a (`content/katalog/`) u Supabase, Sprint 59-04 (`npm run supabase:katalog`) – zastario jer je Supabase jedini izvor istine; nakon 71-01b (ključ sa skupinom) ne bi ni radio |

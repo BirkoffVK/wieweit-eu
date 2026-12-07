@@ -295,7 +295,7 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .k-wegweiser div { font-size: var(--fs-xs); line-height: 1.35; }
 .k-wegweiser b { color: var(--leise); font-weight: 500; }
 .suche { width: 100%; margin: 6px 0; padding: 8px 10px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche-2); }
-.alle-antworten { list-style: none; padding: 0; margin: 0; max-height: 320px; overflow-y: auto; border: 1px solid var(--linie); border-radius: var(--r-m); }
+.alle-antworten { list-style: none; padding: 0; margin: 0; max-height: 400px; overflow-y: auto; /* 67-01: ~10 redaka */ border: 1px solid var(--linie); border-radius: var(--r-m); }
 .alle-antworten li { display: grid; grid-template-columns: 1.8rem 1fr auto; align-items: center; padding: 4px 10px; border-bottom: 1px solid var(--linie); }
 .alle-antworten li:nth-child(odd) { background: var(--flaeche-2); }
 .alle-antworten li.deine { background: var(--gelb); color: var(--auf-gelb); font-weight: 600; }
@@ -889,7 +889,11 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .bp-knopf { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: var(--tap); }
 .bp-knopf .bp-pfeil { font-size: var(--fs-xl); color: var(--leise); }
 .bp-text > span { display: block; }
-.fb-kal, .fb-kal-kopf, .fb-tag { max-width: 520px; }
+.fb-kal, .fb-kal-kopf { max-width: 520px; margin-left: auto; margin-right: auto; } /* 68-06: ograničen kalendar je centriran */
+/* 7. 12. 2026 (snimka Kresimira): roditelj ga je stiskao na širinu sadržaja (~240 px) – puna širina do 520 px */
+.fb-kal, .fb-kal-kopf { width: 100%; }
+/* 68-06 (nalaz Kresimira 6. 12. 2026): pregled dana punom širinom – u uskom stupcu reci (km, pitanje, % isto) lomili su se neuredno */
+.fb-tag { max-width: none; }
 
 /* Test 24. 11. 2026: ime (polje + Online u retku), dijalog Konto */
 .fg-name-form { display: flex; flex-direction: column; gap: var(--sp-3); }
@@ -966,6 +970,29 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
   /* Tagesbilanz: karta upola niža i oko trase dana – rezultat vidljiv bez skrolanja */
   .bilanz-karte .karte { aspect-ratio: 3 / 2; max-height: 40dvh; }
 }
+/* 69 (Kresimir 6. 12. 2026): Tagesbilanz na računalu – karta znatno niža (bilo 62dvh); zum na vlak i petlja ostaju */
+@media (min-width: 900px) {
+  .bilanz-karte .karte { max-height: min(22dvh, 220px); }
+}
+/* 69: „Više o danu“, Putni dnevnik i „Otkrij trasu“ stalno otvoreni – naslov kao summary drugih odjeljaka */
+.mehr-titel { margin: 0; padding: 10px 0 0; font-size: inherit; font-weight: 600; }
+/* 68-04: dan u tjednu i datum vožnje – prvi redak kartice rezultata */
+.es-datum { font-weight: 600; color: var(--gelb-text); }
+/* 69: kartica rezultata = tri retka – desno postotak, ispod njega Podijeli i Vozi ponovno */
+.es-rechts2 { display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
+.es-knoepfe-r { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); }
+.es-knoepfe-r .knopf { margin: 0; white-space: nowrap; min-height: 0; padding-top: 6px; padding-bottom: 6px; }
+/* 68-06 (nalaz Kresimira 6. 12. 2026): na mobitelu kartica rezultata u jednom stupcu – gumbi se smiju lomiti, ništa ne gura stranicu u širinu */
+@media (max-width: 599px) {
+  .ergebnis-schild.es-grid { grid-template-columns: minmax(0, 1fr); }
+  .es-rechts2 { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .es-knoepfe-r { justify-content: flex-start; }
+  .es-knoepfe-r .knopf { white-space: normal; }
+  .noch-lust-chips { flex-wrap: wrap; }
+}
+/* 69: Pozovi prijatelje, Natrag na danas i odbrojavanje u jednom niskom retku */
+.noch-lust-chips { align-items: center; margin: 0; }
+.noch-lust-chips .countdown { margin-left: auto; font-size: var(--fs-s); }
 
 /* Test 24. 11. 2026 (Kresimir): rezultat dana – smjer lijevo, postotak desno u istom retku */
 .es-reihe { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }

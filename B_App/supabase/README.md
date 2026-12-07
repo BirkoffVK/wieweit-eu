@@ -158,8 +158,8 @@ nove verzije `complete_hin` / `complete_rueck`). Edge Function: akcija `zusammen
 5. **Supabase → Authentication → Emails → Templates** (vlastiti predlošci rade tek uz custom SMTP):
    - „Magic Link“ → sadržaj iz `templates/code_anmelden.html`
    - „Change Email Address“ → `templates/code_verbinden.html`
-   - predmet za oba (65-07b, jezik po `user_metadata.sprache` – igra ga upisuje, `lib/server.ts` `mailSpracheMerken`; de / hr / en, ostali engleski):
-     `{{ $s := or .Data.sprache "de" }}{{ if eq $s "de" }}Dein Code für WieWeit?: {{ .Token }}{{ else if eq $s "hr" }}Tvoj kod za WieWeit?: {{ .Token }}{{ else }}Your WieWeit? code: {{ .Token }}{{ end }}`
+   - predmet za oba (65-07b, jezik po `user_metadata.sprache` – igra ga upisuje, `lib/server.ts` `mailSpracheMerken`; 31 jezik, ostali engleski; generirano 6. 12. 2026):
+     `{{ $s := or .Data.sprache "de" }}{{ if eq $s "de" }}Dein Code für WieWeit?: {{ .Token }}{{ else if eq $s "hr" }}Tvoj kod za WieWeit?: {{ .Token }}{{ else if eq $s "bg" }}Твоят код за WieWeit?: {{ .Token }}{{ else if eq $s "cs" }}Tvůj kód pro WieWeit?: {{ .Token }}{{ else if eq $s "da" }}Din kode til WieWeit?: {{ .Token }}{{ else if eq $s "el" }}Ο κωδικός σου για το WieWeit?: {{ .Token }}{{ else if eq $s "es" }}Tu código para WieWeit?: {{ .Token }}{{ else if eq $s "et" }}Sinu WieWeit?-i kood: {{ .Token }}{{ else if eq $s "fi" }}Sinun koodisi WieWeit?: {{ .Token }}{{ else if eq $s "fr" }}Ton code pour WieWeit? : {{ .Token }}{{ else if eq $s "ga" }}Do chód do WieWeit?: {{ .Token }}{{ else if eq $s "hu" }}A WieWeit?-kódod: {{ .Token }}{{ else if eq $s "is" }}Kóðinn þinn fyrir WieWeit?: {{ .Token }}{{ else if eq $s "it" }}Il tuo codice per WieWeit?: {{ .Token }}{{ else if eq $s "la" }}Tuum signum pro WieWeit?: {{ .Token }}{{ else if eq $s "lt" }}Tavo WieWeit? kodas: {{ .Token }}{{ else if eq $s "lv" }}Tavs kods WieWeit?: {{ .Token }}{{ else if eq $s "mk" }}Твојот код за WieWeit?: {{ .Token }}{{ else if eq $s "mt" }}Il-kodiċi tiegħek għal WieWeit?: {{ .Token }}{{ else if eq $s "nb" }}Din kode for WieWeit?: {{ .Token }}{{ else if eq $s "nl" }}Jouw code voor WieWeit?: {{ .Token }}{{ else if eq $s "pl" }}Twój kod do WieWeit?: {{ .Token }}{{ else if eq $s "pt" }}O teu código para WieWeit?: {{ .Token }}{{ else if eq $s "ro" }}Codul tău pentru WieWeit?: {{ .Token }}{{ else if eq $s "sk" }}Tvoj kód pre WieWeit?: {{ .Token }}{{ else if eq $s "sl" }}Tvoja koda za WieWeit?: {{ .Token }}{{ else if eq $s "sq" }}Kodi yt për WieWeit?: {{ .Token }}{{ else if eq $s "sr" }}Tvoj kod za WieWeit?: {{ .Token }}{{ else if eq $s "sv" }}Din kod för WieWeit?: {{ .Token }}{{ else if eq $s "tr" }}WieWeit? için kodun: {{ .Token }}{{ else if eq $s "uk" }}Твій код для WieWeit?: {{ .Token }}{{ else }}Your WieWeit? code: {{ .Token }}{{ end }}`
 6. Bez koraka 3–5 Supabaseov ugrađeni servis šalje samo članovima tima (Kresimir), 2 poruke na sat, i to s linkom umjesto
    koda (link radi samo ako se otvori u istom pregledniku).
 
@@ -299,9 +299,13 @@ Migracija `migrations/Done/20261119100000_sprint04a_kandidat.sql` (odluke Kresim
 **Provjera u bazi:** `select direction, position, kandidat_upisi, candidate_no, candidate_auto from journey_answers
 where kandidat_upisi is not null order by candidate_at desc nulls last limit 20;`
 
-## Sprint 04b – puni popis odgovora tek kad je dan zatvoren
+## Sprint 04b – puni popis odgovora tek kad je dan zatvoren (UKINUTO u 67-01, 6. 12. 2026)
 
-Odluka Kresimira 19. 11. 2026 (toč. 10): `fahrt` (i odgovor na `hin`/`rueck`) za dan koji još nije zatvoren vraća pitanja samo s
+**67-01 / 67-03 (Kresimir 6. 12. 2026):** `fahrt` vraća puni popis priznatih odgovora odmah nakon vožnje, s udjelom igrača `p` po odgovoru
+(od 20 vožnji pitanja, `anteilLaden`); `nurEigene` uklonjen, `endgueltig` ostaje oznaka zatvorenog dana. Admin Inhalte › Odgovori dana:
+`admin_antworten_tag(p_datum, p_spiel)` (migracija `Done/20261207100000_sprint67_02_antworten_tag.sql`). Detalji: `A_Doku/AC_Sprint/Done/67_…`.
+
+Staro – odluka Kresimira 19. 11. 2026 (toč. 10): `fahrt` (i odgovor na `hin`/`rueck`) za dan koji još nije zatvoren vraća pitanja samo s
 igračevim odgovorom na istom mjestu u popisu (ostalo `null`) i `anzahl_antworten`, oznaka `nur_eigene`. Zatvoren = od 00:15
 sljedećeg dana (Europe/Berlin; zadnja Rückfahrt: start do 23:30 + najviše 45 min). Baza nije mijenjana.
 **Postavljanje:** samo deploy funkcije `fahrt` (naredba kao kod 04a).

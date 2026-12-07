@@ -4,7 +4,8 @@
 // Radnje (sve u dnevniku admina):
 //   Tage erzeugen     – admin_tage_erzeugen(ab, bis, ersetzen): dan = trasa dana + sljedeći paket; dan s vožnjama se nikad ne mijenja
 //   Strecken          – Edge Function fahrt, radnja „trassen“: najprije rupe od Taga 1, zatim N novih dana (mreža iz baze)
-//   Fragenpakete      – admin_pakete_erzeugen: novi krug (npr. nakon novih pitanja)
+//   Fragenpakete      – 70-03: po ciljnoj skupini – admin_pakete_ersetzen (buduće pakete iznova) / admin_pakete_erzeugen (novi krug);
+//                       izdanja skupine: admin_zielgruppe_izdanja_setzen; pregled: admin_zielgruppen_uebersicht
 //   Tage löschen      – admin_tage_loeschen_info / admin_tage_loeschen: nepovratno (i vožnje na tim danima), potvrda upisom početnog datuma
 // Noću baza sama slaže 30 dana unaprijed (pg_cron wieweit-tage-erzeugen).
 import { useCallback, useEffect, useState } from "react";
@@ -36,6 +37,20 @@ type Pruefung = {
   pakete_frei: number;
 };
 type LoeschInfo = { tage: number; fahrten: number; spieler: number; bestaetigung: string };
+// 70-03: sve ciljne skupine – izabrana skupina određuje izdanja i pakete; igra za dane koristi spiel_zielgruppe
+type Gruppe = {
+  id: string;
+  name: string;
+  sprache: string;
+  aktiv: boolean;
+  izdanja: string[];
+  fragen: number;
+  pakete: number;
+  runden: number;
+  genutzt: number;
+  verfuegbar: { edition: string; name: string; fragen: number }[];
+};
+type ZgUebersicht = { spiel_zielgruppe: string | null; gruppen: Gruppe[] };
 type Meldung = { text: string; fehler?: boolean };
 
 const TAG_MS = 86_400_000;
@@ -48,6 +63,8 @@ const beispiele = (d: string[], n: number) => d.map(kurz).join(", ") + (n > d.le
 export default function Generator({ spiel, geaendert }: { spiel: string; geaendert: () => void }) {
   const [s, setS] = useState<Stand | null>(null);
   const [p, setP] = useState<Pruefung | null>(null);
+  const [zg, setZg] = useState<ZgUebersicht | null>(null);
+  const [zgWahl, setZgWahl] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   // Tage erzeugen
@@ -65,10 +82,16 @@ export default function Generator({ spiel, geaendert }: { spiel: string; geaende
   const [lBestaetigung, setLBestaetigung] = useState("");
 
   const laden = useCallback(() => {
-    Promise.all([rpc<Stand[]>("admin_generator_stand", { p_spiel: spiel }), rpc<Pruefung>("admin_plan_pruefen", { p_spiel: spiel })])
-      .then(([st, pr]) => {
+    Promise.all([
+      rpc<Stand[]>("admin_generator_stand", { p_spiel: spiel }),
+      rpc<Pruefung>("admin_plan_pruefen", { p_spiel: spiel }),
+      rpc<ZgUebersicht>("admin_zielgruppen_uebersicht", { p_spiel: spiel }),
+    ])
+      .then(([st, pr, z]) => {
         setS(st[0] ?? null);
         setP(pr);
+        setZg(z);
+        setZgWahl((x) => x || z.spiel_zielgruppe || z.gruppen[0]?.id || "");
         setAb((x) => x || pr.heute);
         setBis((x) => x || plus(pr.heute, 30));
       })
@@ -118,7 +141,22 @@ export default function Generator({ spiel, geaendert }: { spiel: string; geaende
       const r = data as { neu: number; luecken: number; bis: string | null };
       return r.neu ? t("admin.app_gen_strecken_ergebnis", { n: fmtZahl(r.neu), luecken: fmtZahl(r.luecken), bis: datum(r.bis) }) : t("admin.app_gen_strecken_nichts");
     });
-  const pakete = () => ausfuehren(async () => t("admin.app_gen_pakete_ergebnis", { n: fmtZahl(await rpc<number>("admin_pakete_erzeugen", { p_spiel: spiel })) }));
+  // 70-03: paketi izabrane ciljne skupine – zamjena budućih paketa, novi krug, izdanja (spremaju se odmah)
+  const gruppe = zg?.gruppen.find((g) => g.id === zgWahl) ?? null;
+  const pakete = () =>
+    ausfuehren(async () => t("admin.app_gen_pakete_ergebnis", { n: fmtZahl(await rpc<number>("admin_pakete_erzeugen", { p_spiel: spiel, p_zielgruppe: zgWahl })) }));
+  const izdanjeUmschalten = (ed: string, an: boolean) =>
+    gruppe &&
+    ausfuehren(async () => {
+      const neu = an ? [...gruppe.izdanja, ed].sort() : gruppe.izdanja.filter((x) => x !== ed);
+      await rpc("admin_zielgruppe_izdanja_setzen", { p_zielgruppe: gruppe.id, p_izdanja: neu });
+      return t("admin.app_gen_pk_izdanja_gespeichert");
+    });
+  const paketeErsetzen = () =>
+    ausfuehren(async () => {
+      const r = await rpc<{ neu: number; behalten: number }>("admin_pakete_ersetzen", { p_spiel: spiel, p_zielgruppe: zgWahl });
+      return t("admin.app_gen_pk_ersetzen_ergebnis", { behalten: fmtZahl(r.behalten), n: fmtZahl(r.neu) });
+    });
 
   // brisanje: najprije pregled (koliko dana, vožnji, igrača), zatim potvrda upisom početnog datuma
   function loeschenVorbereiten(von: string, bisD: string) {
@@ -188,6 +226,39 @@ export default function Generator({ spiel, geaendert }: { spiel: string; geaende
         <Tipp text={t("admin.app_gen_hinweis")} label={t("tipp.was_ist", { name: t("admin.app_gen_titel") })} />
       </div>
 
+      {/* 70-03: najprije postavke paketa – ciljna skupina i izdanja iz kojih se slažu paketi */}
+      {zg && gruppe && (
+        <>
+          <h4 className="a-zwischentitel">{t("admin.app_gen_pk_postavke")}</h4>
+          <div className="a-filter">
+            <label>
+              <span>{t("admin.app_gen_pk_skupina")}</span>
+              <select value={zgWahl} onChange={(e) => setZgWahl(e.target.value)}>
+                {zg.gruppen.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {t("admin.app_gen_pk_skupina_opt", { id: g.id, name: g.name, n: fmtZahl(g.fragen) })}
+                    {g.id === zg.spiel_zielgruppe ? " " + t("admin.app_gen_pk_igra") : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="a-stapel">
+              <span className="a-leise a-klein">{t("admin.app_gen_pk_izdanja")}</span>
+              {gruppe.verfuegbar.map((e) => (
+                <label key={e.edition} className="a-zeile">
+                  <input type="checkbox" disabled={laeuft} checked={gruppe.izdanja.includes(e.edition)} onChange={(ev) => izdanjeUmschalten(e.edition, ev.target.checked)} />{" "}
+                  {t("admin.app_gen_pk_izdanje_n", { name: e.name, n: fmtZahl(e.fragen) })}
+                </label>
+              ))}
+            </div>
+          </div>
+          <p className="a-leise a-klein">
+            {gruppe.izdanja.length ? t("admin.app_gen_pk_izdanja_info") : t("admin.app_gen_pk_izdanja_sve")}
+            {gruppe.id !== zg.spiel_zielgruppe ? " " + t("admin.app_gen_pk_andere", { name: zg.gruppen.find((g) => g.id === zg.spiel_zielgruppe)?.name ?? "–" }) : ""}
+          </p>
+        </>
+      )}
+
       <div className="a-kacheln a-kacheln-3">
         <div className="a-kachel">
           <span className="a-leise">{t("admin.app_gen_pruefung")}</span>
@@ -203,9 +274,11 @@ export default function Generator({ spiel, geaendert }: { spiel: string; geaende
           </span>
         </div>
         <div className="a-kachel">
-          <span className="a-leise">{t("admin.app_gen_pakete")}</span>
-          <b>{fmtZahl(p.pakete_frei)}</b>
-          <span className="a-leise">{t("admin.app_gen_pakete_u", { n: fmtZahl(s.pakete), runden: fmtZahl(s.runden), fragen: fmtZahl(s.fragen_bereit) })}</span>
+          <span className="a-leise">{t("admin.app_gen_pk_kachel", { id: gruppe?.id ?? "–" })}</span>
+          <b className={gruppe && gruppe.pakete - gruppe.genutzt < 1 ? "a-warn" : undefined}>{fmtZahl(gruppe ? Math.max(0, gruppe.pakete - gruppe.genutzt) : 0)}</b>
+          <span className="a-leise">
+            {t("admin.app_gen_pk_kachel_u", { n: fmtZahl(gruppe?.pakete ?? 0), runden: fmtZahl(gruppe?.runden ?? 0), fragen: fmtZahl(gruppe?.fragen ?? 0) })}
+          </span>
         </div>
       </div>
 
@@ -228,6 +301,20 @@ export default function Generator({ spiel, geaendert }: { spiel: string; geaende
           ))}
         </div>
       )}
+
+      <h4 className="a-zwischentitel">{t("admin.app_gen_pakete_titel")}</h4>
+      <div className="a-nav-zeile">
+        <span className="a-leise a-klein">{t("admin.app_gen_pk_ersetzen_info")}</span>
+        <button type="button" className="a-knopf haupt" disabled={laeuft || !gruppe?.fragen} onClick={paketeErsetzen}>
+          {t("admin.app_gen_pk_ersetzen_knopf")}
+        </button>
+      </div>
+      <div className="a-nav-zeile">
+        <span className="a-leise a-klein">{t("admin.app_gen_pk_neu_info")}</span>
+        <button type="button" className="a-knopf" disabled={laeuft || !gruppe?.fragen} onClick={pakete}>
+          {t("admin.app_gen_pakete_knopf")}
+        </button>
+      </div>
 
       <h4 className="a-zwischentitel">{t("admin.app_gen_tage_titel")}</h4>
       <div className="a-filter">
@@ -266,14 +353,6 @@ export default function Generator({ spiel, geaendert }: { spiel: string; geaende
         {s.trasse ? t("admin.app_gen_strecken_regeln", { min: fmtZahl(s.trasse.min_km), max: fmtZahl(s.trasse.max_km), luft: fmtZahl(s.trasse.min_luft) }) + " " : ""}
         {t("admin.app_gen_strecken_info")}
       </p>
-
-      <h4 className="a-zwischentitel">{t("admin.app_gen_pakete_titel")}</h4>
-      <div className="a-nav-zeile">
-        <span className="a-leise a-klein">{t("admin.app_gen_pakete_info")}</span>
-        <button type="button" className="a-knopf" disabled={laeuft} onClick={pakete}>
-          {t("admin.app_gen_pakete_knopf")}
-        </button>
-      </div>
 
       <h4 className="a-zwischentitel">{t("admin.app_gen_loeschen_titel")}</h4>
       {!loeschenOffen ? (

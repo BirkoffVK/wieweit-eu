@@ -19,7 +19,9 @@ Pročitaj ga prije većih odluka.
 - **Fahrgast (02e, 18. 11.):** javno ime Spitzname ili `Fahrgast-` + 8 znamenki (skriveni UUID nikad se ne prikazuje,
   pravo ime ne pitamo nikad); Heimat „Zuhause“ / Heimatbahnhof / Ort (bez PLZ-a u bazi). Vidi `supabase/README.md`.
 - **Sprint 04 (19. 11. 2026, `A_Doku/AC_Sprint/Done/04_…`):** po pitanju jedan kandidat za popis (igrač bira nakon vožnje);
-  puni popis odgovora tek kad je dan zatvoren (00:15); „Im Vergleich“ nakon vožnje (od 20 vožnji); navigacija
+  ~~puni popis odgovora tek kad je dan zatvoren (00:15)~~ – **ukinuto u Sprintu 67 (6. 12. 2026): puni popis s km, udjelom igrača (od 20 vožnji)
+  i „3 najčešća“ (igrači ili naša procjena) odmah nakon vožnje; admin Inhalte › Odgovori dana (`admin_antworten_tag`); Sprint 68: sva statistika
+  odgovora po jeziku sadržaja igrača (`journeys.sprache` → `answer_daily_stats.sprache`, `frage_zaehler_sprache`), prag 20 po jeziku**; „Im Vergleich“ nakon vožnje (od 20 vožnji); navigacija
   Heute · Reisen · Karte · Mehr (Statistik na Fahrgast, upute „So funktioniert's“ pod ❓); javne stranice dana i `/de/reisen/`
   slaže Cloudflare Worker (`worker/`) iz funkcija `reisen_*` (pragovi u bazi); „Perle des Tages“ i glasanje otpadaju.
 - **Provjera SQL-a (Claude):** migracije se mogu izvesti na lokalnom Postgresu 16 u kontejneru (`/usr/lib/postgresql/16/bin`,

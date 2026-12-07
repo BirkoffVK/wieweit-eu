@@ -1,6 +1,6 @@
 # „Wie weit?“ – sažetak projekta
 
-*Stanje: 25. 11. 2026 (odjeljak 6 – sadržaj: 1. 12. 2026) · Gewerbe: dabrory.games · Domene: wieweit.com (glavna), wieweit.eu, wieweit.at, wieweit.ch*
+*Stanje: 25. 11. 2026 (odjeljak 6 – sadržaj: 7. 12. 2026) · Gewerbe: dabrory.games · Domene: wieweit.com (glavna), wieweit.eu, wieweit.at, wieweit.ch*
 
 Dnevna web-igra za njemačko govorno područje po uzoru na hrvatsku igru **Dokle?** (dokle.eu). Svaki dan tri kolodvora i osam pitanja;
 točan odgovor koji je dalo manje igrača vozi dalje po karti željezničke mreže. Uz dnevnu vožnju igra ima Regio lige,
@@ -108,6 +108,13 @@ Zlatna pravila UI/UX u cijelosti: `../AC_Sprint/KORIJEN-Sprint-21/21_Sprint_VAZN
 - **Popisi odgovora:** početna rijetkost iz posjećenosti Wikipedije; čišćenje prije uvoza – u bazu idu samo čisti podaci.
 - **Novi točni odgovori** vrijede taj dan; u stalni popis ulaze uz Kresimirovo odobrenje. Tipfeleri i sinonimi su trajni aliasi.
 - **Duel-pitanja:** dva prolaza – Gemini prvi popis, ChatGPT kontrola.
+- **Ciljne skupine (7. 12. 2026):** sadržaj i igre po **jeziku + području** – 12 skupina (de-DE, de-AT, de-CH, hr-HR, sr-RS, bs-BA,
+  hr/sr/bs-DACH = dijaspora, en-GB, en-US, en-AU); svako pitanje i svaki odgovor pripada jednoj skupini (ista šifra može postojati u više skupina
+  kao kopija za prilagodbu). Detalji: `wie-weit-ciljne-skupine-i-ed02.md`.
+- **ed_02 = paket za lansiranje:** 120 temeljito pročišćenih pitanja (24 grupe × 5 = 15 dana × 8) po skupini; ed_01 (~1.500) ostaje bazen.
+  de-DE pripremljen 7. 12. (168 kandidata, izbor 5 od 7 u editoru).
+- **Editor je dio admina** (Sprint 71): Editor › Katalog – tekst, odgovori, aliasi, učestalost A–F, KI-pomoć (prompt → LLM → Primijeni),
+  premještanje u izdanje, kopija u skupinu. Generator slaže pakete po skupini i izdanjima (Sprint 70).
 - **Tim:** Kresimir i Claude; ChatGPT i Gemini za pripremu sadržaja i drugu provjeru.
 
 ---

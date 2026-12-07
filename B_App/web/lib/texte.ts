@@ -73,6 +73,27 @@ export const intlSprache = () => intlCode(FORMAT);
 export const aktuelleZone = () => ZONE;
 /** Jezik sučelja koji je igrač izabrao ("" = jezik igre). */
 export const uiSprache = () => UI;
+// 68-05 (Kresimir 6. 12. 2026): jezik pitanja za cijelu igru (vožnja, dani, duel) – posebno od jezika sučelja; "" = kao sučelje.
+// U pregledniku i u profilu (inhalt_sprache); promjena iznova učita igru (dani i pitanja se učitavaju jednom).
+const INHALT_SPEICHER = "wieweit:inhalt_sprache";
+export function inhaltGewaehlt(): string {
+  try {
+    return localStorage.getItem(INHALT_SPEICHER) ?? "";
+  } catch {
+    return "";
+  }
+}
+/** Jezik na kojem igrač dobiva pitanja i odgovore (izbor ili jezik sučelja). */
+export const inhaltSprache = () => {
+  const g = inhaltGewaehlt();
+  return g && g !== PSEUDO ? g : FORMAT;
+};
+export function inhaltMerken(code: string) {
+  try {
+    if (code) localStorage.setItem(INHALT_SPEICHER, code);
+    else localStorage.removeItem(INHALT_SPEICHER);
+  } catch {}
+}
 // 45-03c: izbor jezika koji još nije u profilu (javne stranice Workera ili neuspjelo spremanje) – igra ga pri učitavanju upiše u profil
 const UI_NEU = "wieweit:ui_neu";
 export function uiNeu(): boolean {

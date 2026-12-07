@@ -44,7 +44,22 @@ export default function Testdaten() {
   const [max, setMax] = useState(200);
   const [ligen, setLigen] = useState(20);
   const [duelle, setDuelle] = useState(600);
-  const [ich, setIch] = useState(true);
+  const ich = true; // 68-01 (Kresimir 6. 12. 2026): admin uvijek dobiva testne vožnje – inače ne vidi statistike
+  // 68-01: jezici sadržaja testnih igrača („hr 30, en 10“ = 30 % hrvatski, 10 % engleski, ostatak jezik igre)
+  const [sprachenText, setSprachenText] = useState("hr 30, en 10");
+  // 68-04 (Kresimir 6. 12. 2026): e-pošta računa u igri koji dobivaju testne vožnje (= testmodus_emails, Pravila › Test)
+  const [tester, setTester] = useState<string | null>(null);
+  const testerGespeichert = useRef<string | null>(null);
+  useEffect(() => {
+    rpc<{ schluessel: string; wert: string }[]>("admin_einstellungen")
+      .then((l) => {
+        const w = l.find((x) => x.schluessel === "testmodus_emails")?.wert ?? "";
+        testerGespeichert.current = w;
+        setTester(w);
+      })
+      .catch(() => setTester(""));
+  }, []);
+  const sprachen = [...sprachenText.toLowerCase().matchAll(/([a-z]{2})\s*(\d{1,3})/g)].map((m) => ({ sprache: m[1], anteil: Math.min(100, Number(m[2])) }));
   const [loeschenFrage, setLoeschenFrage] = useState(false);
 
   const laden = useCallback(() => {
@@ -89,6 +104,11 @@ export default function Testdaten() {
       const schritte = 1 + tage.length + 3;
       let fertigSchritte = 0;
       const melde = (text: string) => setFs({ text, anteil: fertigSchritte / schritte });
+      // 68-04: promijenjena e-pošta testnih računa najprije u postavke (generator je čita iz baze)
+      if (tester != null && tester.trim() !== (testerGespeichert.current ?? "").trim()) {
+        await rpc("admin_einstellungen_setzen", { p: { testmodus_emails: tester.trim() } });
+        testerGespeichert.current = tester.trim();
+      }
       // 1. igrači (po 30 po pozivu)
       for (;;) {
         const r = await schritt<{ gesamt: number; soll: number; fertig: boolean }>({ schritt: "spieler", registriert: reg, gaeste, von, bis });
@@ -101,7 +121,7 @@ export default function Testdaten() {
       for (const [i, d] of tage.entries()) {
         if (stopp.current) return t("admin.app_td_angehalten");
         melde(t("admin.app_td_p_tag", { datum: kurz(d), i: i + 1, n: tage.length }));
-        const r = await schritt<{ fahrten: number }>({ schritt: "tag", datum: d, anzahl: anzahlFuer(d, i, tage.length), ich });
+        const r = await schritt<{ fahrten: number }>({ schritt: "tag", datum: d, anzahl: anzahlFuer(d, i, tage.length), ich, sprachen });
         fahrten += r.fahrten;
         fertigSchritte++;
       }
@@ -222,9 +242,21 @@ export default function Testdaten() {
             <input className="a-schmal" type="number" min={0} max={5000} value={duelle} onChange={(e) => setDuelle(Math.max(0, Math.min(5000, Number(e.target.value) || 0)))} />
           </label>
         </div>
-        <label className="a-zeile">
-          <input type="checkbox" checked={ich} onChange={(e) => setIch(e.target.checked)} /> {t("admin.app_td_ich")}
-        </label>
+        <div className="a-filter">
+          <label>
+            <span>
+              {t("admin.app_td_sprachen")} <Tipp text={t("admin.app_td_sprachen_tipp")} label={t("tipp.was_ist", { name: t("admin.app_td_sprachen") })} />
+            </span>
+            <input value={sprachenText} onChange={(e) => setSprachenText(e.target.value)} placeholder="hr 30, en 10" />
+          </label>
+          <label>
+            <span>
+              {t("admin.app_td_tester")} <Tipp text={t("admin.app_td_tester_tipp")} label={t("tipp.was_ist", { name: t("admin.app_td_tester") })} />
+            </span>
+            <input type="text" inputMode="email" size={40} value={tester ?? ""} disabled={tester == null} onChange={(e) => setTester(e.target.value)} placeholder="ime@primjer.hr" />
+          </label>
+        </div>
+        <p className="a-leise a-klein">{t("admin.app_td_ich_immer")}</p>
         <div className="a-nav-zeile">
           <span className="a-leise a-klein">{t("admin.app_td_erzeugen_info")}</span>
           <button type="button" className="a-knopf haupt" disabled={laeuft || !von || !bis || bis < von || max < min} onClick={erzeugen}>

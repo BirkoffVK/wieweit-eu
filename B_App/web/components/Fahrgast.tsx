@@ -37,6 +37,7 @@ import {
   onlineEinstellen,
   statistikPrivatEinstellen,
   sprachenEinstellen,
+  inhaltSpracheSpeichern,
   zadanoIme,
   meinStatus,
   meineLigen,
@@ -45,7 +46,7 @@ import {
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, inhaltGewaehlt, inhaltMerken, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
 import ThemeSchalter from "./ThemeSchalter";
 import { spracheWaehlen, useSprachListe } from "./SprachKnopf";
 import { mutterspracheGesetzt, mutterspracheSetzen } from "@/lib/lernen";
@@ -284,6 +285,7 @@ function EinstellungenZeile() {
   const liste = useSprachListe();
   const [laeuft, setLaeuft] = useState(false);
   const [mutter, setMutter] = useState(() => mutterspracheGesetzt());
+  const [inhalt, setInhalt] = useState(() => inhaltGewaehlt()); // 68-05: "" = kao sučelje
   const ui = uiSprache() === PSEUDO ? "" : uiSprache();
   return (
     <div className="kasten konto-box fg-einstellungen" id="fg-einstellungen">
@@ -340,15 +342,39 @@ function EinstellungenZeile() {
           </select>
         </label>
       )}
-      <div className="fg-feld">
-        <span>
-          {t("fahrgast.fragen_sprache")}
-          <Tipp text={t("tipp.fragen_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.fragen_sprache") })} />
-        </span>
-        <a className="bahnhof-link" href="#fg-sprache">
-          {flagge(D.spiel?.sprache ?? "de-DE")} {sprachName(D.spiel?.sprache ?? "de-DE")}
-        </a>
-      </div>
+      {/* 68-05 (Kresimir 6. 12. 2026): jezik pitanja za cijelu igru (vožnja, duel, grupe) – kao ostala dva izbornika; smije se mijenjati
+          bilo kada (službena vožnja ostaje na jeziku na kojem je odvožena); profil + preglednik, zatim igra iznova */}
+      {liste.length > 1 && (
+        <label className="fg-feld">
+          <span>
+            {t("fahrgast.fragen_sprache")}
+            <Tipp text={t("tipp.fragen_sprache_wahl")} label={t("tipp.was_ist", { name: t("fahrgast.fragen_sprache") })} />
+          </span>
+          <select
+            value={inhalt}
+            disabled={laeuft}
+            onChange={async (e) => {
+              const neu = e.target.value;
+              setLaeuft(true);
+              setInhalt(neu);
+              await inhaltSpracheSpeichern(neu || null).catch(() => {});
+              inhaltMerken(neu);
+              window.location.reload();
+            }}
+          >
+            <option value="">{t("fahrgast.fragen_wie_ui")}</option>
+            {sprachGruppen(liste).map((g) => (
+              <optgroup key={g.titel} label={g.titel}>
+                {g.sprachen.map((s) => (
+                  <option key={s} value={s}>
+                    {flagge(s)} {sprachName(s)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
       <ThemeSchalter text />
     </div>
   );

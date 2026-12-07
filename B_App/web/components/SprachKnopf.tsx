@@ -9,7 +9,9 @@ import { PSEUDO, aktuelleSprache, sprachGruppen, sprachKurz, sprachName, t, uiNe
 
 const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 
-/** Jezici sučelja (de-DE + datoteke iz web/texte/, popis slaže build-data). */
+/** Jezici sučelja (de-DE + datoteke iz web/texte/, popis slaže build-data).
+ *  66-01: index.json = jezici s kvačicom (Übersetzung › Jezici u igri).
+ *  68-06 (Kresimir 6. 12. 2026): i testeri vide samo jezike s kvačicom – izbornici reagiraju na izbor u adminu (alle.json se više ne koristi). */
 export function useSprachListe(): string[] {
   const [liste, setListe] = useState<string[]>(["de-DE"]);
   useEffect(() => {

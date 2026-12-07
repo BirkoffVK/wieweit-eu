@@ -3,14 +3,15 @@
 > **Pravilo (Kresimir 5. 12. 2026):** Supabase je jedini izvor istine. Igra, admin i Edge funkcija čitaju bazu; što se mijenja, mijenja se u
 > adminu. Datoteke u gitu su samo (a) kod, (b) alati za **prvo punjenje** nove igre / karte, (c) statične slike i obrisi karte.
 > Što zastari ide u `B_App/_arhiva/` (ništa se ne briše). Ovaj dokument se ažurira sa svakim korakom Sprinta 64.
-> **Stanje: 5. 12. 2026 (64-04a).**
+> **Stanje: 7. 12. 2026 (71-04b).**
 
 ## 1. Već u bazi – izvor je Supabase
 
 | Podatak | Gdje u bazi | Kako se mijenja | Tko koristi | Datoteka u gitu (samo prvo punjenje) |
 |---|---|---|---|---|
-| Dani igre (trasa + 8 pitanja) | `daily_offers`, `tag_trassen`, `tag_pakete` | admin Inhalte › Spielplan; noću `wieweit-tage-erzeugen` | igra, Edge, Worker (stranice dana) | – |
-| Katalog pitanja i odgovori | `katalog_fragen`, `katalog_antworten` + `_text` (po jeziku), `katalog_gruppen`, `katalog_stufen` | admin (Antworten, Übersetzung); novi odgovori igrača dobivaju šifru u bazi | igra (preko dana), Edge, admin | `content/katalog/` ⚠️ editor još uređuje ovaj YAML – zastarjelo, odluka u Sprintu 46 |
+| Dani igre (trasa + 8 pitanja) | `daily_offers`, `tag_trassen`, `tag_pakete` (paketi po igri I ciljnoj skupini, 70-01) | admin Inhalte › Spielplan (Postavke paketa: skupina + izdanja · Zamijeni buduće pakete · Novi krug); noću `wieweit-tage-erzeugen` | igra, Edge, Worker (stranice dana) | – |
+| **Ciljne skupine** (jezik + područje, 12; izdanja po skupini) | `zielgruppen` (`izdanja` = koja izdanja generator smije uzeti), `spiele.zielgruppe` | admin Inhalte › Spielplan › Postavke paketa | generator paketa, tag_erstellen (jezik dana), Editor | – (definicije: `A_Doku/AA_Strategija/wie-weit-ciljne-skupine-i-ed02.md`) |
+| Katalog pitanja i odgovori | `katalog_fragen`, `katalog_antworten` + `_text` (po jeziku), `katalog_objave`, `katalog_gruppen`, `katalog_stufen`; svaki redak nosi **ciljnu skupinu** – ključ (izdanje, skupina, šifra), šifra jedinstvena unutar skupine (71-01b), kat_id = `kat_<skupina>_e<izdanje>_<šifra>` | admin **Editor › Katalog** (71-02…04b: tekst, odgovori, aliasi, razine A–F, KI-pomoć, premještanje izdanja, kopija u skupinu), Antworten, Übersetzung; novi odgovori igrača dobivaju šifru u bazi | igra (preko dana), Edge, admin | `content/katalog/` ⚠️ zastarjelo (stari editor i YAML → `_arhiva` u 71-05); uvoz iz YAML-a (`supabase-katalog.mjs`) već u `_arhiva/kod_2026-12-07/`; radne datoteke ed_02 de-DE: `content/klassifikation/de-DE/` |
 | Duel-pitanja | `duell_fragen`, `duell_optionen`, `duell_texte` | admin (Übersetzung) | igra (duel), admin | `content/duell-master/` |
 | Lernen | `lern_begriffe`, `lern_woerter`, `lern_saetze`, `lern_fragen(_text)` | admin (Übersetzung › Batch) | igra (Lernen) | `content/lernen/` |
 | Šifre sadržaja | `inhalt_codes` | automatski (okidači, dodjela novih šifri) | admin (Pregled šifre) | – |
@@ -24,6 +25,7 @@
 | Tekstovi gradova (pozdrav + rečenica u oblačiću, stranice kolodvora) i **nazivi kolodvora po jeziku** (egzonimi) | `netz_texte` (kolodvor × jezik: name, gruss, text, qa); Q-broj u `netz_orte.wikidata` | admin Inhalte › Netz (kolodvor; „Nazivi po jeziku“ s prijedlogom iz Wikidate); prijevod rečenica: Übersetzung › Batch („Tekstovi kolodvora“); prikaz na jeziku igrača: build → `public/daten/orte/<igra>_<jezik>.json` → igra i Worker | build igre → `spiel.json` (jezik igre), Worker (preko builda) | – (`texte_de.yaml` u arhivi) |
 | Slike i činjenice kolodvora (stanovnici, visina) | `netz_orte` (brojevi + podaci slike, odobrenje); slike u Storageu, bucket `bahnhof` | admin Inhalte › Netz → kolodvor | Worker (stranice kolodvora, Reisen) preko builda | – (`bahnhof_medien.yaml` u arhivi; `web/public/bahnhof/` u arhivu nakon `supabase:bahnhof`) |
 | **Tekstovi sučelja igre i admina** (gumbi, poruke, greške, tooltipi; 49 jezika igre, 3 admina) | `ui_texte` (bereich × ključ × jezik, množina, qa, zastarjelo), `ui_sprachen` | novi ključ: kod (`de-DE.json`) → build jednom u bazu; tekst i prijevod: admin Übersetzung › Sučelje (65-00b), Batch (65-00c) | build piše `web/texte*/` (zrcalo) → igra, Worker, admin | `web/texte/`, `web/texte-admin/` = zrcalo, ne uređivati postojeće tekstove |
+| **Jezici u izborniku igre** (koji se jezici nude igraču) | `ui_sprachen.im_menue` | admin Übersetzung › Jezici u igri (66-01: tablica stanja prijevoda + kvačica) | build piše `web/data/ui-sprachen-menue.json` → `public/daten/texte/index.json` (igra; testeri `alle.json`), Worker `daten.menue` | `web/data/ui-sprachen-menue.json` = zrcalo |
 | Grupa Kataloga → područje (statistika) | `katalog_gruppen` (najnovije aktivno izdanje) | admin (Katalog) | build igre → `spiel.json` | `content/katalog/e0x/gruppen.yaml` – build ga više ne čita |
 | Testni podaci | testne tablice / oznake | admin Betrieb › Testdaten | admin | – |
 

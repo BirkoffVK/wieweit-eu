@@ -288,6 +288,7 @@ export default function Partie({
     setServerMeldung(null);
     // igrač je u međuvremenu krenuo dalje: ne prekidati ga
     if (lauf.current.phase !== "start" && lauf.current.phase !== "ende") return;
+    vorher.current = null; // 69: prikazan je službeni rezultat – nema se kamo vraćati
     setErg(f.hin.erg);
     setHinEnde(f.hin.ende);
     const p = f.hin.ende.radar ? 0 : f.hin.ende.km;
@@ -699,7 +700,31 @@ export default function Partie({
     }
   }
 
+  // 69 (Kresimir 6. 12. 2026): ponovnu vožnju (samo za zabavu) mora se moći prekinuti jednim dodirom – rezultat prije nje se pamti
+  const vorher = useRef<{ erg: Ergebnis[]; hinEnde: Ende } | null>(null);
+  function zumErgebnis() {
+    const v = vorher.current;
+    if (!v) return;
+    vorher.current = null;
+    if (SERVER_AKTIV && zust.current.offiziell) setSpeicher("offiziell");
+    spassSetzen(false);
+    setErg(v.erg);
+    setHinEnde(v.hinEnde);
+    const p = v.hinEnde.radar ? 0 : v.hinEnde.km;
+    setPos(p);
+    setPosAnim(p);
+    setI(0);
+    setPhase("ende");
+    speichern({ von: tag.von, nach: tag.ziel, hin: v.erg, hinEnde: v.hinEnde, phase: "ende" });
+  }
+  const abbrechenKnopf = vorher.current ? (
+    <button type="button" className="knopf-pille spass-abbrechen" onClick={zumErgebnis}>
+      {t("spiel.spass_abbrechen")}
+    </button>
+  ) : null;
+
   function nochmal() {
+    if (hinEnde && !vorher.current) vorher.current = { erg, hinEnde }; // pamti se prvi (službeni) rezultat, ne rezultat runde za zabavu
     try {
       localStorage.removeItem(speicherKey(tagNr));
     } catch {}
@@ -778,6 +803,8 @@ export default function Partie({
           {SERVER_AKTIV && offiziell && (
             <p className="speicher-hinweis spass">{t("start.schon_gefahren")}</p>
           )}
+          {/* 69: nakon „Vozi ponovno“ – natrag na rezultat bez vožnje */}
+          {abbrechenKnopf && <p className="speicher-hinweis spass">{abbrechenKnopf}</p>}
           {!heute && (
             <p className="speicher-hinweis spass">
               {t("start.nur_spass_heute")}{" "}
@@ -830,6 +857,7 @@ export default function Partie({
         <p className="wo">
           <span className="etikett">{t("frage.selten_gewinnt")}</span>
           {SERVER_AKTIV && spass && <span className="etikett hell">{t("frage.nur_spass")}</span>}
+          {abbrechenKnopf}
           {t("frage.in_ort", { ort: hier })}
           {frage.code && <span className="etikett hell">{t("frage.frage_zu", { ort: frage.ort })}</span>}
           {TESTMODUS && !frage.code && frage.schwierigkeit && <span className="etikett hell">{t("test.schwierigkeit", { s: frage.schwierigkeit })}</span>}
@@ -916,6 +944,8 @@ export default function Partie({
     return (
       <main className="seite fahrt-seite">
         {kopf}
+        {/* 69: ponovna vožnja se može prekinuti i između pitanja */}
+        {abbrechenKnopf && <p className="wo">{abbrechenKnopf}</p>}
         {/* Test 24. 11. 2026 (odluka Kresimira, po uzoru na dokle.eu): velika karta s vožnjom, ispod kartica rezultata */}
         <KartenRahmen
           pfad={pfad}
@@ -1002,6 +1032,7 @@ export default function Partie({
       zustand={zustand}
       klein={klein}
       nochmal={nochmal}
+      zurueck={vorher.current ? zumErgebnis : undefined}
       wechsleTag={wechsleTag}
       nav={nav}
       aktiv={aktiv}

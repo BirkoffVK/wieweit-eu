@@ -1,6 +1,6 @@
 <!-- Supabase → Authentication → Emails → Templates → „Magic Link“
-     65-07b: jezik po user_metadata.sprache (igra ga upisuje – lib/server.ts mailSpracheMerken): de / hr / en; ostali jezici engleski.
-     Betreff: supabase/README.md (Sprint 65-07b – predmet s granama po jeziku) -->
+     65-07b: jezik po user_metadata.sprache (igra ga upisuje – lib/server.ts mailSpracheMerken); 31 jezika, ostali engleski.
+     Generirano iz prijevoda sučelja (6. 12. 2026). Betreff: supabase/README.md (predmet s granama po jeziku) -->
 {{ $s := or .Data.sprache "de" }}
 <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1b1b1b">
   <h2 style="margin: 0 0 12px">WieWeit<span style="color: #f4b41e">?</span></h2>
@@ -16,6 +16,180 @@
   <p>Upiši kod u igri. Vrijedi jedan sat.</p>
   <p style="color: #666">Ako kod nije tvoj zahtjev, jednostavno zanemari ovu poruku – bez koda se ništa ne događa.</p>
   <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · igra tvrtke dabrory.games</p>
+  {{ else if eq $s "bg" }}
+  <p>Твоят код за вход:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Въведи кода в играта. Важи един час.</p>
+  <p style="color: #666">Не си изисквал код? Тогава просто игнорирай този имейл – без код не се случва нищо.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · игра на dabrory.games</p>
+  {{ else if eq $s "cs" }}
+  <p>Tvůj přihlašovací kód:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Zadej kód ve hře. Platí jednu hodinu.</p>
+  <p style="color: #666">Nevyžádal jsi kód? Pak tento e-mail prostě ignoruj – bez kódu se nic nestane.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · hra od dabrory.games</p>
+  {{ else if eq $s "da" }}
+  <p>Din login-kode:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Indtast koden i spillet. Den gælder i én time.</p>
+  <p style="color: #666">Har du ikke bedt om en kode? Så kan du bare ignorere denne e-mail – uden koden sker der ingenting.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · et spil fra dabrory.games</p>
+  {{ else if eq $s "el" }}
+  <p>Ο κωδικός σύνδεσής σου:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Βάλε τον κωδικό στο παιχνίδι. Ισχύει για μία ώρα.</p>
+  <p style="color: #666">Δεν ζήτησες κωδικό; Τότε απλώς αγνόησε αυτό το email – χωρίς κωδικό δεν γίνεται τίποτα.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · ένα παιχνίδι της dabrory.games</p>
+  {{ else if eq $s "es" }}
+  <p>Tu código de acceso:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Introduce el código en el juego. Es válido durante una hora.</p>
+  <p style="color: #666">¿No has pedido ningún código? Entonces ignora este correo: sin el código no pasa nada.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · un juego de dabrory.games</p>
+  {{ else if eq $s "et" }}
+  <p>Sinu sisselogimiskood:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Sisesta kood mängus. See kehtib üks tund.</p>
+  <p style="color: #666">Sa ei küsinud koodi? Siis ignoreeri seda kirja lihtsalt – ilma koodita ei juhtu midagi.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · dabrory.games'i mäng</p>
+  {{ else if eq $s "fi" }}
+  <p>Kirjautumiskoodisi:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Syötä koodi pelissä. Se on voimassa tunnin.</p>
+  <p style="color: #666">Etkö pyytänyt koodia? Jätä tämä viesti silloin huomiotta – ilman koodia ei tapahdu mitään.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · dabrory.games-peli</p>
+  {{ else if eq $s "fr" }}
+  <p>Ton code de connexion :</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Saisis le code dans le jeu. Il est valable une heure.</p>
+  <p style="color: #666">Tu n'as pas demandé de code ? Ignore simplement cet e-mail – sans code, rien ne se passe.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · un jeu de dabrory.games</p>
+  {{ else if eq $s "ga" }}
+  <p>Do chód logála isteach:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Cuir an cód isteach sa chluiche. Tá sé bailí ar feadh uaire an chloig.</p>
+  <p style="color: #666">Níor iarr tú cód? Ansin ná déan aon rud leis an ríomhphost seo – gan an cód ní tarlaíonn aon rud.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · cluiche le dabrory.games</p>
+  {{ else if eq $s "hu" }}
+  <p>A bejelentkezési kódod:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Add meg a kódot a játékban. Egy óráig érvényes.</p>
+  <p style="color: #666">Nem kértél kódot? Akkor egyszerűen hagyd figyelmen kívül ezt az e-mailt – kód nélkül nem történik semmi.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Kvíz · a dabrory.games játéka</p>
+  {{ else if eq $s "is" }}
+  <p>Innskráningarkóðinn þinn:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Sláðu kóðann inn í leiknum. Hann gildir í eina klukkustund.</p>
+  <p style="color: #666">Baðstu ekki um kóða? Þá getur þú einfaldlega hunsað þennan tölvupóst – án kóðans gerist ekkert.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · leikur frá dabrory.games</p>
+  {{ else if eq $s "it" }}
+  <p>Il tuo codice di accesso:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Inserisci il codice nel gioco. Vale per un’ora.</p>
+  <p style="color: #666">Non hai richiesto un codice? Allora ignora questa email – senza codice non succede nulla.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · un gioco di dabrory.games</p>
+  {{ else if eq $s "la" }}
+  <p>Tuum signum ingressus:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Signum in ludo insere. Una hora valet.</p>
+  <p style="color: #666">Signum non petisti? Hunc nuntium neglege – sine signo nihil fit.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · ludus a dabrory.games</p>
+  {{ else if eq $s "lt" }}
+  <p>Tavo prisijungimo kodas:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Įvesk kodą žaidime. Jis galioja vieną valandą.</p>
+  <p style="color: #666">Neprašei kodo? Tada tiesiog ignoruok šį laišką – be kodo nieko neįvyks.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · žaidimas iš dabrory.games</p>
+  {{ else if eq $s "lv" }}
+  <p>Tavs pieteikšanās kods:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Ievadi kodu spēlē. Tas ir derīgs vienu stundu.</p>
+  <p style="color: #666">Vai tu nepieprasīji kodu? Tad vienkārši ignorē šo e-pastu – bez koda nekas nenotiek.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · spēle no dabrory.games</p>
+  {{ else if eq $s "mk" }}
+  <p>Твојот код за најава:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Внеси го кодот во играта. Важи еден час.</p>
+  <p style="color: #666">Не побара код? Едноставно занемари ја оваа порака – без кодот ништо не се случува.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · игра од dabrory.games</p>
+  {{ else if eq $s "mt" }}
+  <p>Il-kodiċi tiegħek għall-login:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Daħħal il-kodiċi fil-logħba. Huwa validu għal siegħa.</p>
+  <p style="color: #666">Ma talbitx kodiċi? Allura injora sempliċement dan l-email – mingħajr kodiċi ma jiġri xejn.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · logħba ta' dabrory.games</p>
+  {{ else if eq $s "nb" }}
+  <p>Din innloggingskode:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Skriv inn koden i spillet. Den er gyldig i én time.</p>
+  <p style="color: #666">Ba du ikke om en kode? Da kan du bare ignorere denne e-posten – uten koden skjer ingenting.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · et spill fra dabrory.games</p>
+  {{ else if eq $s "nl" }}
+  <p>Jouw inlogcode:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Voer de code in het spel in. Hij is één uur geldig.</p>
+  <p style="color: #666">Heb je geen code aangevraagd? Negeer deze e-mail dan gewoon – zonder code gebeurt er niets.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · een spel van dabrory.games</p>
+  {{ else if eq $s "pl" }}
+  <p>Twój kod logowania:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Wpisz kod w grze. Jest ważny przez godzinę.</p>
+  <p style="color: #666">Nie prosiłeś o kod? Po prostu zignoruj tę wiadomość – bez kodu nic się nie stanie.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · gra firmy dabrory.games</p>
+  {{ else if eq $s "pt" }}
+  <p>O teu código de início de sessão:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Introduz o código no jogo. É válido durante uma hora.</p>
+  <p style="color: #666">Não pediste nenhum código? Então ignora simplesmente este e-mail – sem o código, nada acontece.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · um jogo de dabrory.games</p>
+  {{ else if eq $s "ro" }}
+  <p>Codul tău de conectare:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Introdu codul în joc. Este valabil o oră.</p>
+  <p style="color: #666">Nu ai cerut un cod? Atunci ignoră pur și simplu acest e-mail – fără cod nu se întâmplă nimic.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · un joc de dabrory.games</p>
+  {{ else if eq $s "sk" }}
+  <p>Tvoj prihlasovací kód:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Zadaj kód v hre. Platí jednu hodinu.</p>
+  <p style="color: #666">Nevyžiadal si kód? Jednoducho ignoruj tento e-mail – bez kódu sa nič nestane.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · hra od dabrory.games</p>
+  {{ else if eq $s "sl" }}
+  <p>Tvoja koda za prijavo:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Vnesi kodo v igri. Velja eno uro.</p>
+  <p style="color: #666">Nisi zahteval kode? Potem preprosto prezri to e-poštno sporočilo – brez kode se ne zgodi nič.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · igra dabrory.games</p>
+  {{ else if eq $s "sq" }}
+  <p>Kodi yt i hyrjes:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Fut kodin në lojë. Vlen për një orë.</p>
+  <p style="color: #666">Nuk kërkove kod? Thjesht injoro këtë e-mail – pa kodin nuk ndodh asgjë.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · një lojë nga dabrory.games</p>
+  {{ else if eq $s "sr" }}
+  <p>Tvoj kod za prijavu:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Unesi kod u igri. Važi jedan sat.</p>
+  <p style="color: #666">Nisi tražio kod? Onda jednostavno zanemari ovu poruku – bez koda se ništa ne dešava.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Kviz · igra dabrory.games</p>
+  {{ else if eq $s "sv" }}
+  <p>Din inloggningskod:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Ange koden i spelet. Den gäller i en timme.</p>
+  <p style="color: #666">Har du inte begärt någon kod? Då kan du bara ignorera det här mejlet – utan koden händer ingenting.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · ett spel från dabrory.games</p>
+  {{ else if eq $s "tr" }}
+  <p>Giriş kodun:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Kodu oyuna gir. Bir saat geçerlidir.</p>
+  <p style="color: #666">Kod istemedin mi? O zaman bu e-postayı yok say – kod girilmezse hiçbir şey olmaz.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · dabrory.games tarafından bir oyun</p>
+  {{ else if eq $s "uk" }}
+  <p>Твій код для входу:</p>
+  <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>
+  <p>Введи код у грі. Він дійсний одну годину.</p>
+  <p style="color: #666">Ти не запитував код? Тоді просто проігноруй цей лист – без коду нічого не станеться.</p>
+  <p style="color: #999; font-size: 12px; margin-top: 24px">WieWeit? – Quiz · гра від dabrory.games</p>
   {{ else }}
   <p>Your sign-in code:</p>
   <p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 8px 0 16px">{{ .Token }}</p>

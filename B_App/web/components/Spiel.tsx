@@ -45,7 +45,7 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
 const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" || a === "statistik" ? ["fahrgast"] : []);
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { PSEUDO, aktuelleSprache, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
+import { PSEUDO, inhaltGewaehlt, inhaltMerken, inhaltSprache, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -63,6 +63,13 @@ function useProfilSprachen() {
       .then((p) => {
         if (!p) return;
         meineSpieleSetzen(p.spiele);
+        // 68-05: jezik pitanja izabran na drugom uređaju – profil vrijedi; igra se iznova učita (dani na novom jeziku)
+        const inhalt = p.inhalt_sprache ?? "";
+        if (inhalt !== inhaltGewaehlt()) {
+          inhaltMerken(inhalt);
+          window.location.reload();
+          return;
+        }
         const lokal = uiGespeichert();
         if (lokal === PSEUDO) return;
         const ui = p.ui_sprache ?? "";
@@ -134,7 +141,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
       const l = await ligaLaden(id);
       await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
       await ortsSpracheLaden(l, uiSprache()); // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja
-      await tageLaden(l.id, l.D, aktuelleSprache()).catch(() => {}); // 61-04: dani igre iz baze; 65-02a: pitanja na jeziku sučelja
+      await tageLaden(l.id, l.D, inhaltSprache()).catch(() => {}); // 61-04: dani igre iz baze; 65-02a / 68-05: pitanja na jeziku pitanja
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
       setFehler(null);

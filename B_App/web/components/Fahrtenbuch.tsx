@@ -80,7 +80,7 @@ const duellErgebnis = (e: DuellTag["ergebnis"]) => (e === "sieg" ? t("fahrtenbuc
 const tagSpielen = (spiel: string, d: string) => tagFahren(spiel, d, L.id, ligaInfo(spiel)?.start, LIGA_EVENT);
 function TagFahrenKnopf({ spiel, d }: { spiel: string; d: string }) {
   return (
-    <button className="knopf klein fb-fahren" onClick={() => tagSpielen(spiel, d)}>
+    <button className="knopf haupt klein fb-fahren" onClick={() => tagSpielen(spiel, d)}>
       {t("fahrtenbuch.tag_fahren")}
     </button>
   );
@@ -299,9 +299,9 @@ function TagFahrt({ e, offen, mitLiga, heute }: { e: FahrtbuchZeile; offen: bool
         <br />
         <span className="leise klein">{e.hin.radar ? t("fahrtenbuch.geblitzt") : `${kmKurz(e.km ?? 0)} · ${prozText(e.proz)} · ${km2Text(e.km2)}`}</span>
       </p>
-      <Detail datum={e.datum} spiel={e.spiel} liga={liga} />
-      {/* 37-13: stariji dan ponovno „nur zum Spaß“ (danas: gumb na kraju Tagesbilanza) */}
+      {/* 37-13: stariji dan ponovno „nur zum Spaß“; 68-04 (Kresimir 6. 12. 2026): žuto, iznad prve stanice */}
       {e.datum < heute && <TagFahrenKnopf spiel={e.spiel} d={e.datum} />}
+      <Detail datum={e.datum} spiel={e.spiel} liga={liga} />
     </>
   );
 }

@@ -2,7 +2,7 @@
 // Izvor istine za server (supabase:sync → Edge Function fahrt, radnja „testdaten“). Računa istom logikom kao prava igra
 // (fahrt.ts: trasa dana, km po odgovoru, kraj vožnje; felder.ts: polja; erkennen.ts: normalizacija upisa).
 // Ponovljivo: slučajnost iz sjemena (datum, igrač). Bez Rückfahrta i bez lokalnih pitanja (Sprint 60).
-import type { Frage, Netz, Regeln, Tag } from "./typen";
+import type { Antwort, Frage, Netz, Regeln, Tag } from "./typen";
 import { RECHEN_VERSION, endeBerechnen, kmFuer, summe, tagPfad } from "./fahrt";
 import { feldFolge, type feldMap } from "./felder";
 import { normalisieren } from "./erkennen";
@@ -81,8 +81,25 @@ export function profilFuer(nr: string, gast: boolean, orte: string[], vergeben: 
   return p;
 }
 
+// 68-01: jezik sadržaja testnog igrača – stalan po igraču (sjeme = id); anteile = [[jezik, udio 0–1]], ostatak = jezik igre
+export function testSprache(owner: string, anteile: [string, number][], basis: string): string {
+  const x = zufall(hashZahl(`sprache:${owner}`))();
+  let s = 0;
+  for (const [l, p] of anteile) if (x < (s += p)) return l;
+  return basis;
+}
+
 // ---------- jedna vožnja ----------
-export type FahrtKontext = { netz: Netz; FM: ReturnType<typeof feldMap>; R: Regeln; rulesVersion: string; falsch: (qid: string) => string[] };
+// 68-01: sprache = jezik sadržaja testnog igrača (journeys.sprache); name = kako igrač tog jezika upiše odgovor (prijevod po šifri, inače izvorno)
+export type FahrtKontext = {
+  netz: Netz;
+  FM: ReturnType<typeof feldMap>;
+  R: Regeln;
+  rulesVersion: string;
+  falsch: (qid: string) => string[];
+  sprache?: string;
+  name?: (a: Antwort) => string;
+};
 export type SimFahrt = {
   journey: Record<string, unknown>;
   antworten: Record<string, unknown>[];
@@ -115,13 +132,14 @@ export function simuliereFahrt(ctx: FahrtKontext, tag: Tag, rnd: Zufall, owner: 
     if (!leer && f.antworten?.length) idx = gewichtet(rnd, f.antworten.map((a) => Math.exp(-neigung * (a?.s ?? 0.5)) + (a?.j ? 0.004 : 0)));
     const a = idx == null ? null : f.antworten[idx];
     const { fahrzeug, km } = kmFuer(a, ctx.R, faktor);
+    const upis = a ? (ctx.name?.(a) ?? a.n) : "";
     zeilen.push({
       journey_id: id,
       direction: "hin",
       position: k + 1,
       question_id: f.id,
-      raw_answer: a ? a.n : "",
-      normalized: a ? normalisieren(a.n) : "",
+      raw_answer: upis,
+      normalized: upis ? normalisieren(upis) : "",
       canonical: a ? a.n : null,
       antwort_kod: a?.k ?? null, // 63-03e: šifra odgovora izravno
       answer_index: idx,
@@ -148,6 +166,7 @@ export function simuliereFahrt(ctx: FahrtKontext, tag: Tag, rnd: Zufall, owner: 
       calc_version: RECHEN_VERSION,
       hin_result: ende,
       hin_request_id: uuid(),
+      ...(ctx.sprache ? { sprache: ctx.sprache } : {}), // 68-01
     },
     antworten: zeilen,
   };
