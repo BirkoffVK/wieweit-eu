@@ -24,7 +24,7 @@ import {
   type LernStation,
   type Sprache,
 } from "@/lib/lernen";
-import { ORT_NAME, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
+import { ortName as ortNameDe, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
 import { WortListe } from "./WortListe";
 import { ZahlenStrecke } from "./ZahlenStrecke";
 
@@ -70,7 +70,7 @@ export function Uebersicht({
   const akt = aktuelleStation(daten, stand, linie);
   const zAkt = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? null;
   const gesperrt = istZahlen ? !!zAkt && zAkt.nr > PROBE_STATIONEN && !abo : !!akt && !offen(akt);
-  const ortName = (s: LernStation) => (ziel === "de" && s.ort.de ? ORT_NAME[s.ort.de] : undefined);
+  const ortName = (s: LernStation) => (ziel === "de" && s.ort.de ? ortNameDe(s.ort.de) : undefined);
   const zonen = [...new Set(stationen.map((s) => s.zone))];
   const aktZone = akt?.zone ?? zonen[0];
   const zoneAuf = (zone: string) => (zone === aktZone) !== offeneZonen.has(zone);

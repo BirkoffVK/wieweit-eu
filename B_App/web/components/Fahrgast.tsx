@@ -23,7 +23,7 @@ import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
 import { D, SPIEL_ID, landProzText, prozText } from "@/lib/spieldaten";
 import { L, LIGEN, flagge, ligaLaden, ligaName, meineSpieleSetzen, type Liga } from "@/lib/liga";
-import { LAENDER, landName, regionName } from "@/lib/regionen";
+import { heimatLaden, laender, laenderLaden, landName, regionName, type OrtEintrag } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
   anzeigeName,
@@ -37,10 +37,6 @@ import {
   onlineEinstellen,
   statistikPrivatEinstellen,
   sprachenEinstellen,
-  inhaltSpracheSpeichern,
-  inhaltGruppe,
-  zielgruppenLaden,
-  type Zielgruppe,
   zadanoIme,
   meinStatus,
   meineLigen,
@@ -49,7 +45,7 @@ import {
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, inhaltGewaehlt, inhaltMerken, intlSprache, spielSprache, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, spielSprache, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
 import ThemeSchalter from "./ThemeSchalter";
 import KlangSchalter from "./KlangSchalter";
 import { spracheWaehlen, useSprachListe } from "./SprachKnopf";
@@ -290,20 +286,9 @@ function EinstellungenZeile() {
   const liste = useSprachListe();
   const [laeuft, setLaeuft] = useState(false);
   const [mutter, setMutter] = useState(() => mutterspracheGesetzt());
-  const [inhalt, setInhalt] = useState(() => inhaltGewaehlt()); // 68-05: "" = kao sučelje; 75-01: "" = automatski (uređaj)
-  // 75-01 (Kresimir 9. 12. 2026): jezik pitanja = ciljna skupina (hr-HR, hr-DACH, de-DE …) – isti izbornik, popis = aktivne skupine
-  const [gruppen, setGruppen] = useState<Zielgruppe[]>([]);
-  useEffect(() => {
-    zielgruppenLaden()
-      .then(setGruppen)
-      .catch(() => {});
-  }, []);
-  const gruppeName = (id: string) => gruppen.find((g) => g.id === id)?.name ?? id;
-  const flaggeZg = (id: string) => (/^[a-z]{2}-[A-Z]{2}$/.test(id) ? flagge(id) : "🌍"); // texte:ignore (znak) – dijaspora (DACH) bez jedne zastave
   const ui = uiSprache() === PSEUDO ? "" : uiSprache();
   // 72-05: zadane opcije kažu koji je to jezik („Wie die Oberfläche (Hrvatski)“) – bez kruga „kao sučelje / kao igra“
   const wieUi = `${t("fahrgast.mutter_wie_ui")} (${sprachName(aktuelleSprache())})`;
-  const wieUiFragen = `${t("fahrgast.fragen_wie_ui")} (${inhaltGruppe() ? gruppeName(inhaltGruppe()) : sprachName(aktuelleSprache())})`;
   const wieSpiel = `${t("fahrgast.ui_wie_spiel")} · ${sprachName(spielSprache())}`; // 73-03: bez dvostrukih zagrada („Wie das Spiel (Deutsch (Deutschland))“)
   const uiFeld = liste.length > 1 && (
     <label className="fg-feld">
@@ -368,36 +353,7 @@ function EinstellungenZeile() {
           </select>
         </label>
       )}
-      {/* 68-05 (Kresimir 6. 12. 2026): jezik pitanja za cijelu igru (vožnja, duel, grupe) – kao ostala dva izbornika; smije se mijenjati
-          bilo kada (službena vožnja ostaje na jeziku na kojem je odvožena); profil + preglednik, zatim igra iznova */}
-      {liste.length > 1 && (
-        <label className="fg-feld">
-          <span>
-            {t("fahrgast.fragen_sprache")}
-            <Tipp text={t("tipp.fragen_sprache_wahl")} label={t("tipp.was_ist", { name: t("fahrgast.fragen_sprache") })} />
-          </span>
-          <select
-            value={inhalt}
-            disabled={laeuft}
-            onChange={async (e) => {
-              const neu = e.target.value;
-              setLaeuft(true);
-              setInhalt(neu);
-              await inhaltSpracheSpeichern(neu || null).catch(() => {});
-              inhaltMerken(neu);
-              window.location.reload();
-            }}
-          >
-            <option value="">{wieUiFragen}</option>
-            {gruppen.map((g) => (
-              <option key={g.id} value={g.id}>
-                {flaggeZg(g.id)} {g.name}
-              </option>
-            ))}
-            {inhalt && !gruppen.some((g) => g.id === inhalt) && <option value={inhalt}>{inhalt}</option>}
-          </select>
-        </label>
-      )}
+      {/* 77-08 (Kresimir 10. 12. 2026): jezik pitanja nije zaseban izbor – dolazi iz igre (karta + jezik pitanja), igre se biraju u „Meine Spiele“ */}
         </details>
       )}
     </div>
@@ -416,16 +372,8 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
   const gewaehlt = (profil.spiele ?? []).map((id) => haupt.find((s) => s.id === id)).filter((s): s is (typeof haupt)[number] => !!s);
   const meine = gewaehlt.length ? gewaehlt : haupt.slice(0, 1);
   const weitere = haupt.filter((s) => !meine.includes(s));
-  // 72-06 (odluka Kresimira 8. 12. 2026): izvorni naziv (44-05) + naziv na jeziku sučelja, kad se razlikuje – „Deutsch (Deutschland) · njemački“
-  const name = (s: { sprache?: string }) => {
-    const code = s.sprache ?? "de-DE";
-    const izvorni = sprachName(code);
-    let lokal = "";
-    try {
-      lokal = new Intl.DisplayNames([intlSprache()], { type: "language" }).of(code.slice(0, 2)) ?? "";
-    } catch {}
-    return lokal && !izvorni.toLowerCase().startsWith(lokal.toLowerCase()) ? `${izvorni} · ${lokal}` : izvorni;
-  };
+  // 77-08 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja – „Hrvatska · hrvatski“ (lib/liga.ts ligaName)
+  const name = (s: (typeof haupt)[number]) => ligaName(s);
 
   async function speichern(ui: string | null, spiele: string[]) {
     setLaeuft(true);
@@ -563,8 +511,7 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
   );
 }
 
-// popis mjesta (GeoNames, public/orte/*.json) učitava se tek kad igrač počne tražiti; ključevi za pretragu unaprijed
-type OrtEintrag = [string, string, string]; // [Ort, Region, „PLZ PLZ …“]
+// popis mjesta (GeoNames → baza heimat_orte, Worker /daten/heimat/<LAND>.json – 78-00k) učitava se tek kad igrač počne tražiti; ključevi za pretragu unaprijed
 type OrtSuchEintrag = { e: OrtEintrag; a: string; b: string; plz: string[] };
 const ORT_CACHE: Record<string, OrtSuchEintrag[]> = {};
 const schluessel = (s: string, umlautE: boolean) =>
@@ -586,15 +533,27 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
   const [laden, setLaden] = useState(false);
   const [fehler, setFehler] = useState(false);
 
+  // 78-00k: popis država iz baze (nova zemlja bez builda)
+  useEffect(() => {
+    let aktiv = true;
+    laenderLaden().then((l) => {
+      if (!aktiv) return;
+      setGeladen((n) => n + 1);
+      setLand((x) => (l.includes(x) ? x : (l[0] ?? x)));
+    });
+    return () => {
+      aktiv = false;
+    };
+  }, []);
+
   useEffect(() => {
     if (!q.trim() || ORT_CACHE[land]) return;
     let aktiv = true;
     setLaden(true);
     setFehler(false);
-    fetch(`/orte/${land.toLowerCase()}.json`)
-      .then((r) => r.json())
-      .then((d: { orte: OrtEintrag[] }) => {
-        ORT_CACHE[land] = d.orte.map((e) => ({ e, a: schluessel(e[0], false), b: schluessel(e[0], true), plz: e[2].split(" ") }));
+    heimatLaden(land) // 78-00k: iz baze preko Workera
+      .then((orte) => {
+        ORT_CACHE[land] = orte.map((e) => ({ e, a: schluessel(e[0], false), b: schluessel(e[0], true), plz: e[2].split(" ") }));
         if (aktiv) setGeladen((n) => n + 1);
       })
       .catch(() => aktiv && setFehler(true))
@@ -625,7 +584,7 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
       <span>{t("fahrgast.ort_freiwillig")}</span>
       <div className="fg-ort">
         <select value={land} disabled={disabled} onChange={(e) => setLand(e.target.value)} aria-label={t("fahrgast.land")}>
-          {Object.keys(LAENDER).map((k) => (
+          {laender().map((k) => (
             <option key={k} value={k}>
               {landName(k)}
             </option>

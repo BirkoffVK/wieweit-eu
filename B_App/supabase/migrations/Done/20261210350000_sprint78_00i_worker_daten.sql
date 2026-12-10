@@ -1,0 +1,97 @@
+-- Sprint 78-00i (10. 12. 2026): Worker (stranice Reisen, kolodvori, Erfolgi, sitemap, ulaz u igru) bez ugrađenih podataka sadržaja.
+-- Dosad je worker/scripts/vorbereiten.mjs iz builda igre pisao src/daten.json (igre, kolodvori, obrisi, veze, slike, nazivi po jeziku, vozila);
+-- sada Worker na početku zahtjeva čita worker_daten() (javni ključ) i drži ga u memoriji / Cache API-ju po verziji područja karte, igre, regeln.
+-- Oblik = dosadašnji daten.json (spiele, orte, medien, orteSprachen, kantenSpiel, fahrzeuge, jackpot, domain) uz razlike:
+--   karten       po KARTI (ne po igri) – Worker ih pripisuje igrama (više igara na istoj karti ne udvostručuje obris)
+--   medien.bild  `datei` umjesto `src` – Worker slaže javnu adresu Storagea (bucket 'bahnhof') iz SUPABASE_URL
+--   bahnhof_basis { '<karta malim>': bahnhof_pfad } aktivnih karata (adresa stranica kolodvora, dosad tvrdo u sprachpfad.ts)
+-- Kolodvori = objavljena mreža karte (karta_geometrie, ista kao igra i Edge); činjenice i nazivi iz netz_orte (tekuće).
+-- Sigurnost: samo aktivne igre i karte, samo ODOBRENE slike (bild_freigabe); nema odgovora, zakupa ni tekstova admina.
+begin;
+
+create or replace function public.worker_daten()
+returns jsonb
+language sql stable security definer set search_path = '' as $$
+  with sp as (  -- aktivne igre (redoslijed iz admina; prva = zadana igra Workera)
+    select x ->> 'id' as id, x ->> 'karta' as karta, t.nr
+      from jsonb_array_elements(public.igre_liste()) with ordinality t(x, nr)
+  ),
+  ka as (  -- karte aktivnih igara s objavljenom mrežom
+    select k.kod, k.jezik, k.obris, g.netz, g.felder
+      from public.karte k join public.karta_geometrie g on g.karta = k.kod
+     where k.aktiv and k.kod in (select karta from sp)
+  ),
+  st as (  -- kolodvori objavljene mreže + činjenice iz netz_orte
+    select ka.kod as karta, ka.jezik, n.id, (o ->> 'x')::numeric as x, (o ->> 'y')::numeric as y, n.name, n.typ, n.land, n.lat, n.lon,
+           n.wikipedia, n.wikidata, n.einwohner, n.einwohner_stand, n.hoehe_m,
+           n.bild_datei, n.bild_autor, n.bild_lizenz, n.bild_lizenz_url, n.bild_seite, n.bild_freigabe
+      from ka cross join lateral jsonb_array_elements(ka.netz -> 'orte') o
+      join public.netz_orte n on n.karta = ka.kod and n.id = o ->> 'id'
+  ),
+  fl as (  -- površina polja kolodvora
+    select ka.kod as karta, f ->> 'id' as id, f -> 'a' as a from ka cross join lateral jsonb_array_elements(ka.felder) f
+  ),
+  box as (  -- okvir karte = obris zemlje + rub 12 (isto kao dosadašnji vorbereiten.mjs: parni brojevi puta = x, neparni = y)
+    select b.kod, floor(min(b.v) filter (where b.nr % 2 = 1) - 12) as x0, floor(min(b.v) filter (where b.nr % 2 = 0) - 12) as y0,
+           ceil(max(b.v) filter (where b.nr % 2 = 1) + 12) as x1, ceil(max(b.v) filter (where b.nr % 2 = 0) + 12) as y1
+      from (select ka.kod, m.t[1]::numeric as v, m.nr
+              from ka cross join lateral jsonb_array_elements(ka.obris -> 'laender') l
+              cross join lateral regexp_matches(l ->> 'd', '-?\d+(?:\.\d+)?', 'g') with ordinality m(t, nr)) b
+     group by b.kod
+  )
+  select jsonb_build_object(
+    'spiele', public.igre_liste(),
+    'domain', coalesce((select i.domain from public.igre i join sp on sp.id = i.kod order by sp.nr limit 1), 'wieweit.com'),
+    'bahnhof_basis', coalesce((select jsonb_object_agg(lower(k.kod), k.bahnhof_pfad) from public.karte k
+                                where k.aktiv and nullif(k.bahnhof_pfad, '') is not null), '{}'::jsonb),
+    -- mjesta svih igara: s = { <igra>: [x, y, površina polja] }; tx/g = tekst i pozdrav na jeziku karte
+    'orte', coalesce((select jsonb_object_agg(st.id,
+               jsonb_strip_nulls(jsonb_build_object('n', st.name, 't', st.typ, 'lat', st.lat, 'lon', st.lon,
+                                                    'w', nullif(st.wikipedia, ''), 'q', nullif(st.wikidata, '')))
+               || jsonb_build_object('l', st.land,
+                    's', (select jsonb_object_agg(sp.id, jsonb_build_array(st.x, st.y, fl.a))
+                            from sp left join fl on fl.karta = st.karta and fl.id = st.id where sp.karta = st.karta))
+               || coalesce((select jsonb_build_object('tx', x.text, 'g', x.gruss) from public.netz_texte x
+                             where x.karta = st.karta and x.ort = st.id and x.sprache = st.jezik
+                               and (coalesce(x.gruss, '') <> '' or coalesce(x.text, '') <> '')), '{}'::jsonb))
+             from st), '{}'::jsonb),
+    -- slike (samo odobrene) i činjenice (stanovnici + datum, visina) – rečenicu slaže tekst sučelja
+    'medien', coalesce((select jsonb_object_agg(st.id,
+               jsonb_strip_nulls(jsonb_build_object('wiki', nullif(st.wikipedia, '')))
+               || case when st.bild_freigabe and nullif(st.bild_datei, '') is not null
+                       then jsonb_build_object('bild', jsonb_build_object('datei', st.bild_datei, 'autor', st.bild_autor, 'lizenz', st.bild_lizenz,
+                                                                          'lizenz_url', st.bild_lizenz_url, 'seite', st.bild_seite))
+                       else '{}'::jsonb end
+               || jsonb_build_object('fakten',
+                    case when st.einwohner is not null then jsonb_build_object('ew', st.einwohner, 'stand', st.einwohner_stand) else '{}'::jsonb end
+                    || case when st.hoehe_m is not null then jsonb_build_object('hoehe', st.hoehe_m) else '{}'::jsonb end))
+             from st
+            where (st.bild_freigabe and nullif(st.bild_datei, '') is not null) or st.einwohner is not null or st.hoehe_m is not null), '{}'::jsonb),
+    -- nazivi (egzonimi) i rečenice po jeziku igrača: { <jezik 2 slova>: { <kolodvor>: { n?, t? } } }
+    'orteSprachen', coalesce((select jsonb_object_agg(j.sprache, j.d) from (
+               select x.sprache, jsonb_object_agg(x.ort, jsonb_strip_nulls(jsonb_build_object('n', nullif(x.name, ''), 't', nullif(x.text, '')))) as d
+                 from public.netz_texte x join st on st.karta = x.karta and st.id = x.ort
+                where nullif(x.name, '') is not null or nullif(x.text, '') is not null
+                group by x.sprache) j), '{}'::jsonb),
+    'kantenSpiel', coalesce((select jsonb_object_agg(sp.id, coalesce(ka.netz -> 'kanten', '[]'::jsonb)) from sp join ka on ka.kod = sp.karta), '{}'::jsonb),
+    -- obris po karti: w, h, okvir, putovi zemlje i jezera
+    'karten', coalesce((select jsonb_object_agg(ka.kod, jsonb_build_object(
+               'w', ka.obris -> 'w', 'h', ka.obris -> 'h',
+               'box', jsonb_build_array(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0),
+               'laender', coalesce(jsonb_path_query_array(ka.obris, '$.laender[*].d'), '[]'::jsonb),
+               'seen', coalesce((select jsonb_agg(case jsonb_typeof(s) when 'string' then s else s -> 'd' end)
+                                   from jsonb_array_elements(coalesce(ka.obris -> 'seen', '[]'::jsonb)) s
+                                  where nullif(case jsonb_typeof(s) when 'string' then s #>> '{}' else s ->> 'd' end, '') is not null), '[]'::jsonb)))
+             from ka join box on box.kod = ka.kod where ka.obris is not null), '{}'::jsonb),
+    -- vozila i raketa zadane igre (prikaz na Reisen, „Deine Fahrt“)
+    'fahrzeuge', coalesce((select jsonb_agg(jsonb_build_object('id', f ->> 'id', 'e', f ->> 'emoji', 'ab', coalesce((f ->> 'ab_seltenheit')::numeric, 0)) order by t.nr)
+                             from public.spiel_regeln r cross join lateral jsonb_array_elements(r.regeln -> 'fahrzeuge') with ordinality t(f, nr)
+                            where r.spiel = (select id from sp order by nr limit 1)), '[]'::jsonb),
+    'jackpot', (select jsonb_build_object('id', r.regeln -> 'jackpot' ->> 'id', 'e', r.regeln -> 'jackpot' ->> 'emoji')
+                  from public.spiel_regeln r where r.spiel = (select id from sp order by nr limit 1) and r.regeln ? 'jackpot')
+  );
+$$;
+
+grant execute on function public.worker_daten() to anon, authenticated;
+
+commit;

@@ -14,6 +14,7 @@ import { ErfolgeKarten, type ErfolgeDaten } from "./RegelnErfolge";
 import { RegelnSpiel } from "./RegelnSpiel";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, tn } from "@web/lib/texte";
+import { SpitznameSperre } from "./SpitznameSperre";
 
 type Einst = {
   schluessel: string;
@@ -28,7 +29,8 @@ type Einst = {
 type Zeile = { key: string; name: string; text: string; wert: string; typ: Einst["typ"] | "dezimal"; standard: string | null; geaendert: string | null };
 
 // redoslijed skupina kao u maketi (nazivi: admin.es_bereich_<ključ>)
-const BEREICHE = ["frei", "fenster", "abo", "paket", "gruppe", "probe", "test"];
+// 78-01: „betrieb“ – e-poruka o odgovorima (prag, vrijeme)
+const BEREICHE = ["frei", "fenster", "abo", "paket", "gruppe", "probe", "test", "betrieb"];
 // brojke Bahnpunkte redom kao u starom adminu (opisi: admin.eb_h_<ključ>)
 const BP = ["fahrt_km_teiler", "ziel", "serie_7", "rakete", "antwort_anerkannt", "duell_sieg", "duell_remis", "duell_niederlage",
   "liga_tagessieg", "gruppe_gespielt", "gruppe_sieg", "gruppe_min_fertig", "gruppe_max_tag", "min_fahrten_tag",
@@ -182,6 +184,7 @@ export default function Regeln() {
             </section>
           );
         })}
+      {liste && <SpitznameSperre />}
 
       {erfolge && (
         <>

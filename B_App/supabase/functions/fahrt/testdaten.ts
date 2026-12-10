@@ -21,7 +21,6 @@ type Hilfe = {
   fehler: (status: number, code: string) => Error;
 };
 const DOMAIN = "testdaten.wieweit.invalid";
-const SPIEL = "de";
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const pad = (n: number) => String(n).padStart(3, "0");
 const plus = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -68,6 +67,14 @@ async function meineKonten(db: SupabaseClient, ich: string): Promise<string[]> {
 // deno-lint-ignore no-explicit-any
 export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, h: Hilfe): Promise<Record<string, unknown>> {
   const heute = h.heute();
+  // 77-07: testni podaci za izabranu igru (b.igra), inače prvu aktivnu; mreža po karti igre, pitanja na jeziku igre
+  const { data: igre, error: eIg } = await db.from("igre").select("kod, karta, jezik, aktiv, jezici(ui_sprache)").order("reihenfolge").order("nr");
+  if (eIg) throw new Error(eIg.message);
+  // deno-lint-ignore no-explicit-any
+  const IG = ((igre ?? []) as any[]).find((x) => x.kod === b.igra) ?? ((igre ?? []) as any[]).find((x) => x.aktiv);
+  if (!IG) throw h.fehler(404, "spiel_fehlt");
+  const SPIEL: string = IG.kod;
+  const JEZIK: string = IG.jezik;
   switch (b.schritt) {
     // ---------- igrači ----------
     case "spieler": {
@@ -81,7 +88,7 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
         ...Array.from({ length: gast }, (_, i) => ({ nr: `g${pad(i + 1)}`, gast: true })),
       ];
       const fehlt = soll.filter((s) => !da.has(s.nr)).slice(0, 30);
-      const { data: orteD } = await db.from("netz_orte").select("id").eq("spiel", SPIEL).range(0, 999);
+      const { data: orteD } = await db.from("netz_orte").select("id").eq("karta", IG.karta).range(0, 999);
       const orte = (orteD ?? []).map((o: { id: string }) => o.id);
       const vergeben = new Set<string>();
       const neueGaeste: string[] = [];
@@ -123,12 +130,13 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
 
     // ---------- vožnje jednog dana ----------
     case "tag": {
-      if (!DATUM.test(b.datum) || b.datum > heute) throw h.fehler(400, "zeitraum");
+      // 77-09 (Kresimir 10. 12. 2026): i budući dani – testni podaci za raspon koji tek dolazi (statistika dana se zaključuje kad dan prođe)
+      if (!DATUM.test(b.datum)) throw h.fehler(400, "zeitraum");
       const anzahl = Math.max(0, Math.min(2000, Math.floor(Number(b.anzahl) || 0)));
       const { data: off, error } = await db
         .from("daily_offers")
-        .select("id, rules_version, daily_offer_content(full_day)")
-        .eq("country", SPIEL)
+        .select("id, rules_version, ruta, paket, daily_offer_content(full_day)")
+        .eq("igra", SPIEL)
         .eq("game_date", b.datum)
         .eq("status", "published")
         .maybeSingle();
@@ -138,8 +146,7 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
       if (!off || !tag?.fragen?.length || !tag.trasse) return { fahrten: 0, ohne_tag: true };
       const { R, NETZ, FM } = h.spielDaten(SPIEL);
       // 68-01: testni igrači po jezicima sadržaja (b.sprachen = [{ sprache, anteil % }], ostatak = jezik igre); igrač upisuje na svom jeziku
-      const { data: sp } = await db.from("spiele").select("sprache").eq("id", SPIEL).maybeSingle();
-      const basis = String(sp?.sprache ?? "de-DE").slice(0, 2);
+      const basis = String(IG.jezici?.ui_sprache ?? JEZIK).slice(0, 2); // jezik pitanja igre (at / ch → de)
       const anteile: [string, number][] = (Array.isArray(b.sprachen) ? b.sprachen : [])
         .map((x: { sprache?: unknown; anteil?: unknown }) => [String(x?.sprache ?? "").slice(0, 2).toLowerCase(), Number(x?.anteil) / 100] as [string, number])
         .filter(([l, p]: [string, number]) => /^[a-z]{2}$/.test(l) && l !== basis && p > 0);
@@ -192,7 +199,8 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
           }
         }
       }
-      await inBloecken(db, "journeys", fahrten.map((v) => ({ ...v.journey, daily_offer_id: off.id })), 200);
+      // 77-06: vožnja pamti igru, rutu, paket i jezik
+      await inBloecken(db, "journeys", fahrten.map((v) => ({ ...v.journey, daily_offer_id: off.id, igra: SPIEL, ruta: off.ruta, paket: off.paket, jezik: JEZIK })), 200);
       await inBloecken(db, "journey_answers", fahrten.flatMap((v) => v.antworten), 1000);
       const { error: e3 } = await db.rpc("stats_berechnen", {
         p_offer: off.id, p_min: R.seltenheit_min_fahrten ?? 50, p_k: R.seltenheit_k ?? 100, p_final: b.datum < heute,
@@ -246,7 +254,7 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
     // ---------- dueli ----------
     case "duelle": {
       if (!DATUM.test(b.von) || !DATUM.test(b.bis) || b.bis < b.von) throw h.fehler(400, "zeitraum");
-      const datumi = tageVon(b.von, b.bis < heute ? b.bis : plus(heute, -1));
+      const datumi = tageVon(b.von, b.bis); // 77-09: i budući dani
       if (datumi.length < 2) return { neu: 0 };
       const alle = await testSpieler(db);
       if (alle.length < 2) return { neu: 0 };
@@ -398,7 +406,7 @@ export async function testdatenSchritt(db: SupabaseClient, ich: string, b: any, 
       for (let i = 0; i < (jt ?? []).length; i += 200) await db.from("journeys").delete().in("id", jt!.slice(i, i + 200).map((j: { id: string }) => j.id));
       await db.from("duell_fragen").delete().eq("paket", "testdaten");
       await db.rpc("testdaten_aufraeumen");
-      const { data: offers } = await db.from("daily_offers").select("id, game_date").eq("country", SPIEL).lte("game_date", heute).range(0, 999);
+      const { data: offers } = await db.from("daily_offers").select("id, game_date").eq("igra", SPIEL).range(0, 999); // 77-09: i budući dani (testni podaci smiju biti u budućnosti)
       const { R } = h.spielDaten(SPIEL);
       for (const o of (offers ?? []) as { id: number; game_date: string }[]) {
         // 68-03: brojači dana iznova iz preostalih vožnji (brisanje ih prije nije umanjivalo)

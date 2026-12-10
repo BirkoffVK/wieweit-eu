@@ -1,9 +1,10 @@
 // HTML stranica Reisen (Sprint 04f, odluke Kresimira 19. 11. 2026, toč. 2–6, 13, 16 u A_Doku/AC_Sprint/04_…).
 // Podaci dolaze iz baze (reisen_tag / reisen_uebersicht / reisen_archiv – pragovi su već primijenjeni u bazi).
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
-import daten from "./daten.json";
+import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
 import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
-import { BAHNHOF_BASIS, bahnhofBasis } from "./sprachpfad";
+import { bahnhofBasis, kartaVon } from "./sprachpfad";
+import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
 
 export type Zelle = number | string;
 export type Histo = { n: number; radar: number; avg: number | null; max: number | null; bins: number[] };
@@ -59,35 +60,36 @@ export type Uebersicht = {
 export type Umgebung = { origin: string; supabaseUrl: string; publishableKey: string; indexieren: boolean; analyticsToken?: string };
 
 // 44-04: igra je na putanji jezika (/de/) – zaglavlje i sitemap vode izravno onamo (ne preko „/“)
-const START = ((daten as { spiele?: { art: string; pfad: string }[] }).spiele ?? []).find((s) => s.art === "haupt")?.pfad ?? "/de/";
-const ST = daten.stationen as Record<string, { n: string; x: number; y: number }>;
+// 78-00i: sadržaj iz baze (src/inhalt.ts) – funkcije umjesto konstanti (mijenja se u radu, bez deploya)
+const start = () => hauptSpiel()?.pfad ?? "/de/";
 // Sprint 16: sva mjesta svih liga (poveznice na stranice kolodvora)
-const ORTE = daten.orte as unknown as Record<string, { n: string }>;
+const ORTE = () => sadrzaj().orte;
 
 // Sprint 17 (odluke Kresimira 22. 11. 2026, A_Doku/AC_Sprint/17_Sprint_Reisen.md): Reisen za sve lige.
 // R1 (iz 10a): Bundesliga /de/reisen/… (Sprint 60: Regio lige ukinute); R2: javno za sve; R3/R7: isti pragovi i indeks.
 export type Liga = { id: string; name: string; kurz: string; art: string; pfad: string; zeitzone?: string };
 // 57-09: dan igre po zoni karte (spiele.zeitzone, Admin › Mreža) – „danas“, „jučer“ i „privremeno“ na Reisen
 export const ligaZone = (s: Liga) => s.zeitzone || aktuelleZone();
-export const LIGEN = daten.spiele as Liga[];
-export const HAUPT = LIGEN.find((s) => s.art === "haupt") ?? LIGEN[0];
+export const ligen = (): Liga[] => spiele();
+// prazna igra samo dok sadržaj još nije učitan (baza nikad nije odgovorila)
+export const haupt = (): Liga => hauptSpiel() ?? { id: "", name: "", kurz: "", art: "haupt", pfad: "/de/" };
 export const reisenBasis = (s: Liga) => `${s.pfad}reisen/`;
 // 73-04: jedna liga bez imena – lige se razlikuju samo po jeziku (kao web/lib/liga.ts ligaName)
 export const ligaTitel = (s: Liga & { sprache?: string }) => sprachName(s.sprache ?? "de-DE");
 type OrtVoll = { n: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
-const OV = daten.orte as unknown as Record<string, OrtVoll>;
-const KARTEN = daten.karten as unknown as Record<string, { w: number; h: number; box: number[] }>;
-const MEDIEN = daten.medien as unknown as Record<string, { bild?: { src: string } }>;
+const OV = () => sadrzaj().orte as Record<string, OrtVoll>;
+const KARTEN = () => sadrzaj().karten;
+const MEDIEN = () => sadrzaj().medien;
 
 export const esc = (t: unknown) =>
   String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
-export const name = (id: string) => ST[id]?.n ?? ORTE[id]?.n ?? id;
+export const name = (id: string) => ORTE()[id]?.n ?? id;
 export const zahl = (n: number) => n.toLocaleString(aktuelleSprache());
 const proz = (x: number | null | undefined) => (x == null ? "–" : T("allgemein.prozent", { n: Math.round(x) }));
 export const zelle = (z: Zelle | undefined) => (typeof z === "number" ? zahl(z) : esc(z ?? "–"));
 // 05c: poveznica na stranicu stanice (slug = ID s „-“)
 export const slug = (id: string) => id.replace(/_/g, "-");
-export const bahnhofLink = (id: string) => (ORTE[id] ? `<a href="${bahnhofBasis()}${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
+export const bahnhofLink = (id: string) => (ORTE()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
 
 export function datumLang(iso: string) {
   return new Intl.DateTimeFormat(intlSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
@@ -123,22 +125,16 @@ function sprachKnopf(): string {
       .join("");
   return `<label class="sprach-knopf" title="${esc(T("fahrgast.ui_sprache"))}"><span aria-hidden="true">${anzeige} <span class="sprach-pfeil">▾</span></span><select id="sprache" aria-label="${esc(T("fahrgast.ui_sprache"))}">${optionen}</select></label>`;
 }
-const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;var B=${JSON.stringify(BAHNHOF_BASIS)},m=location.pathname.match(/^\\/(de\\/bahnhof|hr\\/kolodvor|en\\/station)\\//);if(m){location.href=(B[(v||"de").slice(0,2)]||B.de)+location.pathname.slice(m[0].length)+location.search;return}location.reload()})})();`;
+const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
 const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}
 var k=document.getElementById("klang");if(k){function z(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus"}catch(e){}k.textContent=an?"\uD83D\uDD0A":"\uD83D\uDD07";k.setAttribute("aria-label",an?${JSON.stringify(T("schalter.ton_aus"))}:${JSON.stringify(T("schalter.ton_an"))});k.title=k.getAttribute("aria-label");k.setAttribute("aria-pressed",an?"true":"false")}z();k.addEventListener("click",function(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus";localStorage.setItem("wieweit:klang",an?"aus":"an")}catch(e){}z()})}})();`;
 
-// 57-08: stranice kolodvora postoje na de / hr / en (sprachpfad.ts) – svaka jezična inačica dobiva svoju adresu; ostale stranice samo de
-const HREFLANG: Record<string, string[]> = { de: ["de-DE", "de-AT", "de-CH", "x-default"], hr: ["hr-HR"], en: ["en-GB", "en-US", "en-AU", "en-CA"] };
+// 77-07 (O3): adresa nosi kartu, jezik je izbor posjetitelja (kolačić) – jedna adresa po stranici, bez jezičnih inačica adrese
+const HREFLANG = ["de-DE", "de-AT", "de-CH", "x-default"];
 function hreflang(u: Umgebung, pfad: string): string {
-  const basis = Object.values(BAHNHOF_BASIS).find((b) => pfad.startsWith(b));
-  const rest = basis ? pfad.slice(basis.length) : "";
-  const adresse = (s: string) => (basis ? `${u.origin}${BAHNHOF_BASIS[s]}${rest}` : `${u.origin}${pfad}`);
-  return Object.entries(HREFLANG)
-    .filter(([s]) => basis || s === "de")
-    .flatMap(([s, codes]) => codes.map((c) => `<link rel="alternate" hreflang="${c}" href="${esc(adresse(s))}">`))
-    .join("\n");
+  return HREFLANG.map((c) => `<link rel="alternate" hreflang="${c}" href="${esc(`${u.origin}${pfad}`)}">`).join("\n");
 }
 
 export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): string {
@@ -148,11 +144,11 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
     ? `<script type="application/json" id="wieweit-cfg">${JSON.stringify({
         url: u.supabaseUrl,
         key: u.publishableKey,
-        st: Object.fromEntries(Object.entries(ORTE).map(([id, o]) => [id, o.n])),
-        fz: Object.fromEntries([...daten.fahrzeuge.map((f) => [f.id, f.e]), [daten.jackpot.id, daten.jackpot.e]]),
-        fs: daten.fahrzeuge.map((f) => [f.ab, f.id]), // 37-11d: prag rijetkosti → vozilo (slika); emoji (fz) samo kao rezerva
-        j: daten.jackpot.id,
-        fn: Object.fromEntries([...daten.fahrzeuge.map((f) => f.id), daten.jackpot.id].map((id) => [id, T(`fahrzeug.${id}` as TextKey)])),
+        st: Object.fromEntries(Object.entries(ORTE()).map(([id, o]) => [id, o.n])),
+        fz: Object.fromEntries([...sadrzaj().fahrzeuge.map((f) => [f.id, f.e]), [sadrzaj().jackpot.id, sadrzaj().jackpot.e]]),
+        fs: sadrzaj().fahrzeuge.map((f) => [f.ab, f.id]), // 37-11d: prag rijetkosti → vozilo (slika); emoji (fz) samo kao rezerva
+        j: sadrzaj().jackpot.id,
+        fn: Object.fromEntries([...sadrzaj().fahrzeuge.map((f) => f.id), sadrzaj().jackpot.id].map((id) => [id, T(`fahrzeug.${id}` as TextKey)])),
         anz: T("sponsor.anzeige"),
         spt: T("sponsor.titel"),
         tx: tGruppe("klient."), // Sprint 37: tekstovi skripte u pregledniku (klient.ts)
@@ -185,17 +181,17 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 </head>
 <body>
 <header class="kopf">
-  <a class="marke" href="${START}" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span class="marke-name">WieWeit<span class="gelb">?</span><span class="marke-quiz"> – Quiz</span></span></a>
+  <a class="marke" href="${start()}" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span class="marke-name">WieWeit<span class="gelb">?</span><span class="marke-quiz"> – Quiz</span></span></a>
   <nav class="navi" aria-label="${esc(T("navi.aria"))}">
-    <a href="${START}"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
-    <a href="${START}?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
-    <a href="${START}?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
+    <a href="${start()}"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
+    <a href="${start()}?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
+    <a href="${start()}?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
     <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V4.5Zm2 1.5v4h8V6H8Z"/><circle cx="9" cy="14.2" r="1.3" fill="var(--gelb)"/><circle cx="15" cy="14.2" r="1.3" fill="var(--gelb)"/><path fill="currentColor" d="M8.2 18.5h2.2L8.6 22H6.4l1.8-3.5Zm5.4 0h2.2l1.8 3.5h-2.2l-1.8-3.5Z"/></svg></span><span class="navi-name">${esc(T("navi.reisen"))}</span></a>
-    <a href="${START}?ansicht=lernen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z"/><path fill="var(--gelb)" d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z"/></svg></span><span class="navi-name">${esc(T("navi.lernen"))}</span></a>
+    <a href="${start()}?ansicht=lernen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z"/><path fill="var(--gelb)" d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z"/></svg></span><span class="navi-name">${esc(T("navi.lernen"))}</span></a>
   </nav>
   <div class="kopf-info">
-    <a class="thema hilfe-knopf" href="${START}?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
-    <a class="thema konto-knopf gast" id="konto-link" href="${START}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>
+    <a class="thema hilfe-knopf" href="${start()}?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
+    <a class="thema konto-knopf gast" id="konto-link" href="${start()}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>
     <button class="thema klang" id="klang" type="button" title="${esc(T("schalter.ton_aus"))}" aria-label="${esc(T("schalter.ton_aus"))}">🔊</button>
     ${sprachKnopf()}
   </div>
@@ -218,13 +214,14 @@ ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/b
 export const kmHinweis = () => T("worker.km_hinweis");
 
 // ---------- karta trokuta (Sprint 17: po ligi – položaji i osnovna karta lige) ----------
-function karte(t: { stationen: string[]; trassen: TagDaten["trassen"] }, liga: Liga = HAUPT): string {
+function karte(t: { stationen: string[]; trassen: TagDaten["trassen"] }, liga: Liga = haupt()): string {
   const tr = t.trassen ?? {};
-  const k = KARTEN[liga.id] ?? { w: daten.w, h: daten.h, box: daten.box };
+  const k = KARTEN()[liga.id];
+  if (!k) return ""; // 78-00i: karta igre još nema obris
   type P = { id: string; x: number; y: number; n: string };
   const pos = (id: string): P | null => {
-    const p = OV[id]?.s[liga.id];
-    return p ? { id, x: p[0], y: p[1], n: OV[id].n } : null;
+    const p = OV()[id]?.s[liga.id];
+    return p ? { id, x: p[0], y: p[1], n: OV()[id].n } : null;
   };
   // Sprint 60: dan ima jednu trasu (2 kolodvora); stari dani s trokutom (3) i dalje rade
   const paare = t.stationen.flatMap((x, i) => t.stationen.slice(i + 1).map((y) => [x, y]));
@@ -247,7 +244,7 @@ function karte(t: { stationen: string[]; trassen: TagDaten["trassen"] }, liga: L
     })
     .join("");
   return `<svg class="tag-karte" viewBox="${k.box.join(" ")}" role="img" aria-label="Karte: ${esc(dreieck(t.stationen))}">
-<image href="/de/reisen/karte-${esc(liga.id)}.svg" x="0" y="0" width="${k.w}" height="${k.h}"/>${pfade}${punkte}${bahnhoefe}</svg>`;
+<image href="/de/reisen/karte-${esc(liga.id)}.svg?v=${esc(sadrzaj().v)}" x="0" y="0" width="${k.w}" height="${k.h}"/>${pfade}${punkte}${bahnhoefe}</svg>`;
 }
 
 // R5 (odluka Kresimira 22. 11. 2026): na stranici dana kratka kartica kolodvora – pozdrav, ime, prva rečenica teksta,
@@ -274,11 +271,11 @@ function ortKarten(stationen: string[]): { html: string; fotos: boolean } {
   let fotos = false;
   const karten = stationen
     .map((id) => {
-      const o = OV[id];
+      const o = OV()[id];
       if (!o) return "";
-      const bild = MEDIEN[id]?.bild;
+      const bild = MEDIEN()[id]?.bild;
       if (bild) fotos = true;
-      return `<a class="ort-karte" href="${bahnhofBasis()}${slug(id)}/">${bild ? `<img src="${esc(bildUrl(bild.src, 480))}" srcset="${esc(bildSrcset(bild.src))}" sizes="(min-width: 900px) 320px, 100vw" alt="" loading="lazy" decoding="async" width="320" height="200">` : ""}<span class="ort-text">${
+      return `<a class="ort-karte" href="${bahnhofBasis(kartaVon(id))}${slug(id)}/">${bild ? `<img src="${esc(bildUrl(bild.src, 480))}" srcset="${esc(bildSrcset(bild.src))}" sizes="(min-width: 900px) 320px, 100vw" alt="" loading="lazy" decoding="async" width="320" height="200">` : ""}<span class="ort-text">${
         o.g ? `<span class="leise klein">${esc(o.g)}</span>` : ""
       }<b>${esc(o.n)}</b>${o.tx ? `<span class="klein">${esc(ersterSatz(o.tx))}</span>` : ""}<span class="klein ort-mehr">${esc(T("worker.zum_bahnhof"))}</span></span></a>`;
     })
@@ -286,12 +283,7 @@ function ortKarten(stationen: string[]): { html: string; fotos: boolean } {
   return { html: `<div class="ort-karten">${karten}</div>`, fotos };
 }
 
-// osnovna karta Njemačke (statično, keširano dugo) – neutralne boje jer <image> ne vidi varijable teme
-export function karteSvg(): string {
-  const l = daten.laender.map((d) => `<path d="${d}"/>`).join("");
-  const s = daten.seen.map((d) => `<path d="${d}"/>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${daten.w} ${daten.h}"><g fill="#8A949A" fill-opacity="0.16" stroke="#8A949A" stroke-opacity="0.55" stroke-width="1.2">${l}</g><g fill="#5AA9C8" fill-opacity="0.35">${s}</g></svg>`;
-}
+// osnovna karta Njemačke (/de/reisen/karte-de.svg): 78-00i – karta zadane igre preko bahnhof.ts karteSvgLiga (obris iz baze)
 
 // ---------- dijelovi ----------
 function histogramm(h: Histo): string {
@@ -341,7 +333,7 @@ function schwersteKarte(f: Frage | null, titel: string): string {
 }
 
 // ---------- stranica dana: /de/reisen/YYYY-MM-DD/ ----------
-export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = HAUPT, amSelbenTag: Liga[] = []): string {
+export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = haupt(), amSelbenTag: Liga[] = []): string {
   const basis = reisenBasis(liga);
   const spielName = T("meta.seitenname");
   const titel = T("worker.tag_titel", { spiel: spielName, datum: datumKurz(t.datum), jahr: t.datum.slice(0, 4), dreieck: dreieck(t.stationen) });
@@ -400,7 +392,7 @@ ${orte.html}
 <p class="leise klein" style="margin-top:12px">${esc(T("worker.oeffentlich_hinweis"))}</p>
 ${selben}
 ${blaettern}`;
-  const bild = t.stationen.map((id) => MEDIEN[id]?.bild?.src).find(Boolean);
+  const bild = t.stationen.map((id) => MEDIEN()[id]?.bild?.src).find(Boolean);
   return rahmen(
     u,
     { titel, beschreibung, pfad: `${basis}${t.datum}/`, index: t.statistik_ok, aktiv: "reisen", jsonld, fotos: orte.fotos, zone: ligaZone(liga), ...(bild ? { bild } : {}) },
@@ -418,7 +410,7 @@ function gesternZone(zone?: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-function tagZeile(t: ArchivTag, liga: Liga = HAUPT): string {
+function tagZeile(t: ArchivTag, liga: Liga = haupt()): string {
   return `<li><a href="${reisenBasis(liga)}${t.datum}/"><span><b>${esc(datumKurz(t.datum))}</b> <span class="leise klein">· ${esc(T("spiel.tag_nr", { n: t.tag }))}</span><br><span class="klein">${esc(
     dreieck(t.stationen)
   )}</span></span><span class="leise klein">${t.fahrten != null ? esc(T("worker.n_fahrten", { n: zahl(t.fahrten) })) : ""}</span></a></li>`;
@@ -426,13 +418,13 @@ function tagZeile(t: ArchivTag, liga: Liga = HAUPT): string {
 
 // pilule lige (kao na /de/bahnhof/) – samo kad ima više igara
 function ligaPillen(aktiv: Liga, ziel: (s: Liga) => string): string {
-  if (LIGEN.length < 2) return "";
-  return `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${LIGEN.map(
+  if (ligen().length < 2) return "";
+  return `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${ligen().map(
     (s) => `<a href="${ziel(s)}" class="${s.id === aktiv.id ? "an" : ""}"${s.id === aktiv.id ? ' aria-current="page"' : ""}>${esc(ligaTitel(s))}</a>`
   ).join("")}</nav>`;
 }
 
-export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT): string {
+export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = haupt()): string {
   const basis = reisenBasis(liga);
   const heute = d.heute
     ? `<section class="kachel"><p class="caps">${esc(T("navi.heute"))} · ${esc(T("spiel.tag_nr", { n: d.heute.tag }))}</p><h1>${esc(T("start.ab", { ort: name(d.heute.stationen[0]) }))}</h1>
@@ -451,7 +443,7 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT):
         .map((m) => `<a href="${basis}archiv/#m-${m.monat}">${esc(monatName(m.monat))}</a> <span class="leise klein">(${m.tage})</span>`)
         .join(" · ")}</p>`
     : "";
-  const bahnhoefe = `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE).length }))} <a href="${bahnhofBasis()}">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
+  const bahnhoefe = `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE()).length }))} <a href="${bahnhofBasis()}">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
   const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p>${ligaPillen(liga, reisenBasis)}${heute}${gestern}${letzte}${monate}${bahnhoefe}${!d.gestern ? `<p class="leise">${esc(T("worker.erste_reise"))}</p>` : ""}`;
   return rahmen(
     u,
@@ -469,7 +461,7 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT):
 }
 
 // ---------- arhiva: /de/reisen/archiv/ ----------
-export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = HAUPT): string {
+export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = haupt()): string {
   const nachMonat = new Map<string, ArchivTag[]>();
   for (const t of tage) nachMonat.set(t.datum.slice(0, 7), [...(nachMonat.get(t.datum.slice(0, 7)) ?? []), t]);
   const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p><h1>${esc(T("worker.archiv"))}</h1>${ligaPillen(liga, (s) => `${reisenBasis(s)}archiv/`)}${
@@ -495,21 +487,21 @@ export function seiteNichtGefunden(u: Umgebung, pfad: string, text: string): str
   return rahmen(
     u,
     { titel: T("worker.nicht_gefunden_titel"), beschreibung: text, pfad, index: false, aktiv: "reisen" },
-    `<h1>${esc(T("worker.reise_gibt_es_nicht"))}</h1><p>${esc(text)}</p><p><a class="knopf" href="/de/reisen/">${esc(T("worker.zu_den_reisen"))}</a> <a class="knopf zweit" href="${START}">${esc(T("worker.heute_spielen"))}</a></p>`
+    `<h1>${esc(T("worker.reise_gibt_es_nicht"))}</h1><p>${esc(text)}</p><p><a class="knopf" href="/de/reisen/">${esc(T("worker.zu_den_reisen"))}</a> <a class="knopf zweit" href="${start()}">${esc(T("worker.heute_spielen"))}</a></p>`
   );
 }
 
 // ---------- sitemap i robots ----------
 export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[] }[], bahnhoefe: { id: string; zuletzt: string }[] = [], weitere: string[] = []): string {
   const urls = [
-    { loc: START, prio: "1.0" }, // 44-04: „/“ je preusmjeravanje
-    ...Object.values(BAHNHOF_BASIS).map((basis) => ({ loc: basis, prio: "0.6" })), // 57-08: popis kolodvora na svakom jeziku
+    { loc: start(), prio: "1.0" }, // 44-04: „/“ je preusmjeravanje
+    ...[...new Set(bahnhoefe.map((b) => kartaVon(b.id)))].map((k) => ({ loc: bahnhofBasis(k), prio: "0.6" })), // 77-07: popis kolodvora po karti
     ...tageProLiga.flatMap(({ liga, tage }) => [
       { loc: reisenBasis(liga), prio: liga.art === "haupt" ? "0.8" : "0.6" },
       { loc: `${reisenBasis(liga)}archiv/`, prio: "0.5" },
       ...tage.filter((t) => t.index).map((t) => ({ loc: `${reisenBasis(liga)}${t.datum}/`, prio: "0.6", lastmod: t.datum })),
     ]),
-    ...bahnhoefe.flatMap((b) => Object.values(BAHNHOF_BASIS).map((basis) => ({ loc: `${basis}${slug(b.id)}/`, prio: "0.7", lastmod: b.zuletzt }))),
+    ...bahnhoefe.map((b) => ({ loc: `${bahnhofBasis(kartaVon(b.id))}${slug(b.id)}/`, prio: "0.7", lastmod: b.zuletzt })), // 77-07: jedna adresa (karta kolodvora)
     ...weitere.map((loc) => ({ loc, prio: "0.5" })), // Sprint 37-08: stranice Erfolga
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

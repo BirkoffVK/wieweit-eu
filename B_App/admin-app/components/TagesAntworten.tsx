@@ -2,7 +2,7 @@
 // Sprint 67-02 (Kresimir 6. 12. 2026): Inhalte › Odgovori dana – za izabrani dan i svako pitanje svi odgovori s popisa s brojem
 // službenih vožnji i udjelom, priznati odgovori izvan popisa i nepriznati upisi igrača (koliko je popis potpun). Baza: admin_antworten_tag.
 import { useEffect, useState } from "react";
-import { rpc } from "@/lib/admin";
+import { rpc, useAdmin } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
@@ -20,8 +20,8 @@ type Frage = {
   falsch: { text: string; anzahl: number }[];
   leer: number;
 };
-// 75-03: + ciljna skupina (pitanja i vožnje samo te skupine; zadano glavna skupina igre) i popis skupina dana
-type Daten = { datum: string; fahrten: number; sprache: string | null; sprachen: { sprache: string; fahrten: number }[]; zielgruppe: string | null; gruppen: { zielgruppe: string; fahrten: number }[]; fragen: Frage[] };
+// 78-01: dan = igra (zaglavlje) + datum – ciljna skupina ukinuta (77-06c, baza je zanemaruje)
+type Daten = { datum: string; fahrten: number; sprache: string | null; sprachen: { sprache: string; fahrten: number }[]; zielgruppe?: string | null; fragen: Frage[] };
 
 const heute = () => new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZone() }).format(Date.now());
 const proz = (x: number | null) => (x == null ? "–" : `${fmtZahl(x * 100, { maximumFractionDigits: x < 0.1 ? 1 : 0 })} %`);
@@ -29,7 +29,7 @@ const proz = (x: number | null) => (x == null ? "–" : `${fmtZahl(x * 100, { ma
 export default function TagesAntworten() {
   const [datum, setDatum] = useState(heute);
   const [sprache, setSprache] = useState(""); // 68-01: jezik sadržaja igrača; "" = svi jezici zajedno
-  const [gruppe, setGruppe] = useState(""); // 75-03: ciljna skupina; "" = glavna skupina igre
+  const { spiel } = useAdmin(); // "" = zadana igra
   const [daten, setDaten] = useState<Daten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
@@ -37,13 +37,13 @@ export default function TagesAntworten() {
     let aus = false;
     setDaten(null);
     setFehler(null);
-    rpc<Daten>("admin_antworten_tag", { p_datum: datum, ...(sprache ? { p_sprache: sprache } : {}), ...(gruppe ? { p_zielgruppe: gruppe } : {}) })
+    rpc<Daten>("admin_antworten_tag", { p_datum: datum, ...(spiel ? { p_spiel: spiel } : {}), ...(sprache ? { p_sprache: sprache } : {}) })
       .then((d) => !aus && setDaten(d))
       .catch((e) => !aus && setFehler(aktionFehler(e)));
     return () => {
       aus = true;
     };
-  }, [datum, sprache, gruppe]);
+  }, [datum, sprache, spiel]);
 
   return (
     <Gruppe bereich="inhalte">
@@ -56,16 +56,6 @@ export default function TagesAntworten() {
         <label>
           <span>{t("admin.ta_datum")}</span>
           <input type="date" value={datum} onChange={(e) => e.target.value && setDatum(e.target.value)} />
-        </label>
-        <label>
-          <span>{t("admin.app_gen_pk_skupina")}</span>
-          <select value={gruppe || daten?.zielgruppe || ""} onChange={(e) => setGruppe(e.target.value)}>
-            {(daten?.gruppen ?? []).map((g) => (
-              <option key={g.zielgruppe} value={g.zielgruppe}>
-                {g.zielgruppe} ({fmtZahl(g.fahrten)})
-              </option>
-            ))}
-          </select>
         </label>
         <label>
           <span>{t("admin.ta_sprache")}</span>

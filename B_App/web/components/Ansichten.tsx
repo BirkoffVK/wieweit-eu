@@ -10,7 +10,7 @@ import { Fuss, Kopf, TestTag } from "./Teile";
 import { anteilDeutschland } from "@/lib/felder";
 import { D, DE_KM2, FM, KARTE, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, prozText } from "@/lib/spieldaten";
 import { ergebnisseLaden, heuteDatum, type TagesErgebnis } from "@/lib/speicher";
-import { SERVER_AKTIV, heuteLoeschen, meineFahrten } from "@/lib/server";
+import { SERVER_AKTIV, heuteLoeschen, meineFahrten, tagAnzeige } from "@/lib/server";
 import { ANSICHT_EVENT } from "./Konto";
 import { PROSLAVA_TEST } from "./Proslava";
 import { heutigerTagFuer, speicherKeyFuer, useTestmodus } from "./spiel/allgemein";
@@ -149,7 +149,7 @@ export function FahrtenListe({ liste }: { liste: FahrtZeile[] }) {
         <li key={`${e.tag ?? ""}-${e.datum}`}>
           <span className="tl-datum">
             {datumText(e.datum)}
-            {e.tag ? ` · ${t("spiel.tag_nr", { n: e.tag })}` : ""}
+            {e.tag ? ` · ${t("spiel.tag_nr", { n: tagAnzeige(e.tag) })}` : ""}
           </span>
           <span className="tl-strecke">
             {ST[e.von]?.name ?? e.von} → {ST[e.nach]?.name ?? e.nach}

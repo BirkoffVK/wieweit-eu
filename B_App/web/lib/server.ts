@@ -1,109 +1,71 @@
 // Veza s Supabaseom (Sprint 02c): anonimna sesija i Edge Function „fahrt“.
 // Prekidač: Supabase način je uključen kad u .env.local postoje NEXT_PUBLIC_SUPABASE_URL i
-// NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, a NEXT_PUBLIC_WIEWEIT_LOKAL nije "1" (isto pravilo u scripts/build-data.mjs).
+// NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, a NEXT_PUBLIC_WIEWEIT_LOKAL nije "1" (78-00h3: build-data.mjs ukinut).
 // U lokalnom načinu igra radi kao prototip (popisi odgovora u pregledniku, ništa se ne šalje).
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Antwort, Ergebnis, Frage, Spieldaten, Tag } from "./typen";
 import type { Ende } from "./fahrt";
 import { D, SPIEL_ID, startPfad } from "./spieldaten";
 
-import { aktuelleSprache, inhaltGewaehlt, inhaltSprache, t, textDa } from "./texte";
+import { aktuelleSprache, t, textDa } from "./texte";
 import { testmodusSetzen } from "./testmodus";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 export const SERVER_AKTIV = !!URL_ && !!KEY && process.env.NEXT_PUBLIC_WIEWEIT_LOKAL !== "1";
 
-// isto kao START_DATUM u Spiel.tsx i scripts/supabase-tage.mjs: Tag 1 = start igre (glavna igra 16. 11. 2026;
-// Sprint 10b: po igri iz content/spiele.yaml)
-// Sprint 12: Tag 1 aktivne lige (ne konstanta modula – liga se mijenja u igri)
+// 77-08 (Kresimir 10. 12. 2026): igra broji dane od prvog datuma u rasporedu (Tag 1 = prvi dan igre, interno); prikazuje se broj iz
+// rasporeda (daily_offers.day_no = igre.prvi_dan_nr + …, npr. 2595) – tagAnzeige. Početak (D.spiel.start) upisuje tageLaden.
 const tag1 = () => {
-  const [j, m, d] = (D.spiel?.start ?? "2026-11-01").split("-").map(Number);
+  const s = D.spiel?.start;
+  if (!s) return Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
+  const [j, m, d] = s.split("-").map(Number);
   return Date.UTC(j, m - 1, d);
 };
 export const datumFuerTag = (n: number) => new Date(tag1() + (n - 1) * 86400000).toISOString().slice(0, 10);
+/** broj dana za prikaz (raspored igre: prvi dan = igre.prvi_dan_nr) */
+export const tagAnzeige = (n: number) => n + (D.spiel?.prvi_dan_nr ?? 1) - 1;
 
-// Sprint 61-04 (odluka Kresimira 4. 12. 2026: svi podaci u bazi): dani igre iz baze (daily_offers.public_day – bez popisa odgovora;
-// RLS: objavljeni dani do danas). Upisuje ih u podatke lige (D.tage[tag − 1]) – igra ih čita kao i prije iz builda. Jednom po ligi.
+// Sprint 61-04 / 77-08: dani igre iz rasporeda (daily_offers po igri, public_day – bez popisa odgovora; RLS: objavljeni dani do danas).
+// Pitanja su već na jeziku igre (paket na jeziku igre) – bez skupina i bez prijevoda. Upisuje ih u podatke igre (D.tage[tag − 1]). Jednom po igri.
 const tageGeladen = new WeakSet<Spieldaten>();
-export async function tageLaden(spiel: string, daten: Spieldaten, sprache?: string): Promise<void> {
+const DAN_MS = 86400000;
+export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void> {
   if (!SERVER_AKTIV || tageGeladen.has(daten)) return;
   await sitzung();
-  const { data, error } = await sb().from("daily_offers").select("day_no, public_day").eq("country", spiel).order("day_no");
+  const [{ data, error }] = await Promise.all([
+    sb().from("daily_offers").select("day_no, game_date, public_day").eq("igra", spiel).order("game_date"),
+    gruppenNamenLaden(daten.spiel?.quelle ?? undefined),
+  ]);
   if (error) throw dbFehler(error);
+  const zeilen = (data ?? []) as { day_no: number; game_date: string; public_day: Tag }[];
+  const start = zeilen[0]?.game_date ?? "";
+  if (daten.spiel) daten.spiel = { ...daten.spiel, start, prvi_dan_nr: zeilen[0]?.day_no ?? daten.spiel.prvi_dan_nr };
   const tage: Tag[] = [];
   // 61-03e: pitanja bez popisa odgovora dobivaju prazan popis (ekran pitanja ga očekuje; popis nikad ne ide u preglednik)
-  for (const r of (data ?? []) as { day_no: number; public_day: Tag }[])
-    tage[r.day_no - 1] = { ...r.public_day, tag: r.day_no, fragen: (r.public_day.fragen ?? []).map((f) => ({ ...f, antworten: f.antworten ?? [] })) };
+  for (const r of zeilen) {
+    const n = Math.round((Date.parse(`${r.game_date}T12:00:00Z`) - Date.parse(`${start}T12:00:00Z`)) / DAN_MS) + 1;
+    tage[n - 1] = { ...r.public_day, tag: n, fragen: (r.public_day.fragen ?? []).map((f) => ({ ...f, antworten: f.antworten ?? [] })) };
+  }
   daten.tage = tage;
   tageGeladen.add(daten);
-  const z = (sprache ?? "").slice(0, 2);
-  // 74-04 / 75-01: dani za koje ciljna skupina igrača ima vlastita pitanja (već na njenom jeziku); Edge bira istu skupinu (zahtjev nosi zielgruppe)
-  // 75-02 (Kresimir 9. 12. 2026: bez zamjene): glavna skupina igre → pitanja dana kakva jesu; ostale → samo njihova pitanja, dan bez njih
-  // ostaje bez pitanja (Spiel.tsx: „za <skupina> danas još nema pitanja“) – nikad prijevod glavne skupine
-  const eigene = new Set<number>();
-  const zg = await inhaltGruppeLaden().catch(() => "");
-  if (zg) {
-    const { data: gr, error: ge } = await sb().rpc("tage_gruppe_zg", { p_spiel: spiel, p_zielgruppe: zg });
-    if (ge) throw dbFehler(ge);
-    const r = (gr ?? { haupt: true, tage: [] }) as { haupt: boolean; tage: { tag: number; fragen: Tag["fragen"] }[] };
-    for (const g of r.tage) {
-      const t = tage[g.tag - 1];
-      if (!t) continue;
-      t.fragen = g.fragen.map((f) => ({ ...f, antworten: f.antworten ?? [] }));
-      eigene.add(g.tag);
-    }
-    if (!r.haupt)
-      for (const t of tage)
-        if (t && !eigene.has(t.tag)) {
-          t.fragen = [];
-          t.ohne_gruppe = zg;
-        }
-    return;
-  }
-  // 65-02a: bez ciljne skupine (lokalni prototip / greška) – pitanje i granice na jeziku pitanja (po id-u pitanja)
-  if (z && z !== (daten.spiel?.sprache ?? "de-DE").slice(0, 2)) {
-    const ids = [...new Set(tage.filter((t) => t && !eigene.has(t.tag)).flatMap((t) => (t?.fragen ?? []).map((f) => f.id)))];
-    const { data: tx } = await sb().rpc("fragen_texte", { p_ids: ids, p_sprache: z });
-    const m = (tx ?? {}) as Record<string, { frage?: string; grenzen?: string }>;
-    for (const t of tage) if (t && !eigene.has(t.tag)) for (const f of t.fragen ?? []) if (m[f.id]?.frage) Object.assign(f, { frage: m[f.id].frage, grenzen: m[f.id].grenzen ?? "" });
-  }
 }
 
-// 75-01 (Kresimir 9. 12. 2026): ciljna skupina igrača za SADRŽAJ – izbor „jezik pitanja“ (Putnik) ili jezik i država uređaja
-// (baza: zielgruppe_waehlen; jezik koji ne nudimo → en-GB). Sučelje se ne dira. Jednom po učitavanju igre.
-let GRUPPE = "";
-export const inhaltGruppe = () => GRUPPE;
-export async function inhaltGruppeLaden(): Promise<string> {
-  if (GRUPPE || !SERVER_AKTIV) return GRUPPE;
-  await sitzung();
-  const geraet = typeof navigator === "undefined" ? [] : [...(navigator.languages ?? []), navigator.language].filter(Boolean);
-  const { data, error } = await sb().rpc("zielgruppe_waehlen", { p_wahl: inhaltGewaehlt() || null, p_geraet: geraet });
-  if (error) throw dbFehler(error);
-  GRUPPE = typeof data === "string" ? data : "";
-  if (GRUPPE) {
-    const [{ data: z }, { data: gn }] = await Promise.all([
-      sb().from("zielgruppen").select("name").eq("id", GRUPPE).maybeSingle(),
-      sb().from("gruppen_namen").select("kod, name").eq("zielgruppe", GRUPPE),
-    ]);
-    GRUPPE_NAME = (z?.name as string | undefined) ?? GRUPPE;
-    GRUPPEN_NAMEN = Object.fromEntries(((gn ?? []) as { kod: string; name: string }[]).map((g) => [g.kod, g.name]));
-    // 75-06a: skupina u profil – baza po njoj bira duel (pitanja i protivnike samo iz iste skupine) i jezik sadržaja
-    void sb().rpc("zielgruppe_merken", { p_zielgruppe: GRUPPE }).then(() => {}, () => {});
-  }
-  return GRUPPE;
-}
-// 75-06: nazivi grupa (teme duela 01–24, podgrupe) za ciljnu skupinu igrača (gruppen_namen) – "" kad skupina nema naziv
+// 75-06 / 77-08: nazivi grupa (teme duela 01–24, podgrupe) za izvor pitanja igre (gruppen_namen) – "" kad izvor nema naziv
 let GRUPPEN_NAMEN: Record<string, string> = {};
+let GRUPPEN_QUELLE = "";
 export const gruppenName = (kod: string) => GRUPPEN_NAMEN[kod] ?? "";
-let GRUPPE_NAME = "";
-export const inhaltGruppeName = () => GRUPPE_NAME || GRUPPE; // 75-02: poruka „za <skupina> danas još nema pitanja“
-export type Zielgruppe = { id: string; name: string; sprache: string; aktiv: boolean };
-// aktivne ciljne skupine (izbornik „jezik pitanja“)
-export async function zielgruppenLaden(): Promise<Zielgruppe[]> {
-  await sitzung();
-  const { data, error } = await sb().from("zielgruppen").select("id, name, sprache, aktiv").eq("aktiv", true).order("sortierung");
-  if (error) throw dbFehler(error);
-  return (data ?? []) as Zielgruppe[];
+async function gruppenNamenLaden(quelle: string | undefined): Promise<void> {
+  if (!quelle || quelle === GRUPPEN_QUELLE) return;
+  const { data } = await sb().from("gruppen_namen").select("kod, name").eq("zielgruppe", quelle);
+  GRUPPEN_QUELLE = quelle;
+  GRUPPEN_NAMEN = Object.fromEntries(((data ?? []) as { kod: string; name: string }[]).map((g) => [g.kod, g.name]));
+}
+// 77-08: izabrana igra u profil (baza po njoj bira jezik duela – spieler_duell_jezik); samo prijavljeni, bez čekanja
+export function igraMerken(igra: string) {
+  if (!SERVER_AKTIV) return;
+  void sb().auth.getSession().then(({ data }) => {
+    if (data.session && !data.session.user.is_anonymous) void sb().rpc("igra_setzen", { p_igra: igra }).then(() => {}, () => {});
+  });
 }
 
 let client: SupabaseClient | null = null;
@@ -212,17 +174,15 @@ function authFehler(e: { message: string; code?: string; status?: number }): Ser
   return new ServerFehler(kod && textDa(k) ? t(k) : t("auth.fehler"), e.status ?? 0);
 }
 
-// Sprint 10a: izdanje igre (spiele.id) – "de" je zadano na serveru. Sprint 12: aktivna liga u trenutku poziva;
-// poziv može navesti i drugu ligu (body.spiel, npr. Fahrtenbuch svih liga).
+// 77-08: igra (šifra igre) u svakom pozivu – aktivna igra u trenutku poziva; poziv može navesti i drugu (body.spiel, npr. Fahrtenbuch svih igara).
 async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   await sitzung();
   const spiel = typeof body.spiel === "string" ? body.spiel : SPIEL_ID;
   const { spiel: _s, ...rest } = body;
   void _s;
-  // 65-02a / 68-05: jezik pitanja – server vraća dan i prepoznaje odgovore na tom jeziku; 75-01: i ciljna skupina (pitanja te skupine)
-  await inhaltGruppeLaden().catch(() => "");
-  const tijelo = { ...rest, sprache: inhaltSprache(), ...(GRUPPE ? { zielgruppe: GRUPPE } : {}) };
-  const { data, error } = await sb().functions.invoke("fahrt", { body: spiel === "de" ? tijelo : { ...tijelo, spiel } });
+  // 77-08: pitanja su na jeziku igre; sprache = jezik upisa igrača (sprema se uz vožnju i moderaciju)
+  const tijelo = { ...rest, sprache: (D.spiel?.sprache ?? aktuelleSprache()).slice(0, 2), igra: spiel };
+  const { data, error } = await sb().functions.invoke("fahrt", { body: tijelo });
   if (error) {
     let msg = t("fehler.keine_verbindung");
     let status = 0;
@@ -520,7 +480,7 @@ export type Profil = {
   online_zeigen?: boolean; // Sprint 18 (L4): oznaka „online“ za Mitspieler, zadano isključeno
   statistik_privat?: boolean; // Sprint 37-03: detaljna statistika skrivena od drugih
   ui_sprache?: string | null; // 44-05: jezik sučelja (null = jezik igre)
-  inhalt_sprache?: string | null; // 68-05: jezik pitanja (null = kao sučelje)
+  igra?: string | null; // 77-08: izabrana igra (Fahrgast)
   spiele?: string[] | null; // 44-05: glavne igre igrača redom, do 3 (null = zadana igra)
 };
 // Sprint 29 (odluka Kresimira 24. 11. 2026): zadano ime „Gast-“ + zadnjih 6 znamenki (u bazi ostaje 8)
@@ -546,7 +506,7 @@ export async function profilLaden(): Promise<Profil | null> {
 export const profilSpeichern = (p: Partial<Omit<Profil, "fahrgast_nr">>) => rufen<Profil>({ aktion: "profil", ...p });
 
 export type MeineFahrt = {
-  spiel: string; // Sprint 12: liga vožnje (daily_offers.country)
+  spiel: string; // Sprint 12 / 77-08: igra vožnje (journeys.igra)
   datum: string;
   origin: string;
   destination: string;
@@ -561,11 +521,11 @@ export async function meineFahrten(): Promise<MeineFahrt[]> {
   await sitzung();
   const { data, error } = await sb()
     .from("journeys")
-    .select("origin, destination, hin_completed_at, superseded_at, hin_result, daily_offers(game_date, country)")
+    .select("origin, destination, hin_completed_at, superseded_at, hin_result, igra, daily_offers(game_date)") // 77-08: vožnja pamti igru
     .order("hin_completed_at");
   if (error) throw dbFehler(error, 0);
   // ugniježđeni redak (daily_offers) dolazi kao objekt ili niz
-  type Of = { game_date: string; country?: string };
+  type Of = { game_date: string };
   const angebot = (r: Record<string, unknown>): Of | null => {
     const d = r.daily_offers as Of | Of[] | null;
     return Array.isArray(d) ? (d[0] ?? null) : d;
@@ -573,7 +533,7 @@ export async function meineFahrten(): Promise<MeineFahrt[]> {
   return (data ?? []).map((r: Record<string, unknown>) => {
     const datum = angebot(r)?.game_date ?? "";
     return {
-      spiel: angebot(r)?.country ?? "de",
+      spiel: (r.igra as string | undefined) ?? SPIEL_ID,
       datum,
       origin: r.origin as string,
       destination: r.destination as string,
@@ -641,7 +601,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
   // koji uvijek vraća sve vlastito (DSGVO)
   const [profil, fahrten, ex, fs] = await Promise.all([
     sb().from("profiles").select("*").maybeSingle(),
-    sb().from("journeys").select("*, daily_offers(game_date, country)").order("hin_completed_at"),
+    sb().from("journeys").select("*, daily_offers(game_date)").order("hin_completed_at"),
     sb().rpc("daten_export"),
     sb().rpc("daten_export_fortschritt"), // Sprint 20: Bahnpunkte i Erfolge (bez migracije 20: prazno)
   ]);
@@ -832,7 +792,6 @@ export const spielerKarte = (user: string) => rpc<SpielerKarteDaten>("spieler_ka
 export const statistikPrivatEinstellen = (an: boolean) => rpc<boolean>("statistik_privat_einstellen", { p_an: an });
 // 44-05: jezik sučelja i igre igrača (Fahrgast → Sprache); baza provjerava (najviše 3, samo postojeće glavne igre)
 // 68-05: jezik pitanja u profil (duel, grupe, statistika u bazi ga čitaju preko anzeige_sprache)
-export const inhaltSpracheSpeichern = (sprache: string | null) => rpc<string | null>("inhalt_sprache_setzen", { p_sprache: sprache });
 export const sprachenEinstellen = (ui: string | null, spiele: string[]) =>
   rpc<{ ui_sprache: string | null; spiele: string[] }>("sprachen_einstellen", { p_ui: ui, p_spiele: spiele });
 export const SPIELER_GEAENDERT = "wieweit:spieler-geaendert"; // blokada iz kartice – popis Mitspieler se osvježi
@@ -1363,7 +1322,7 @@ export async function startseiteGesehen(spiel: string, geraet: "mobil" | "deskto
 export type SponsorDaten = { frei_hinweis: boolean; kontakt_url: string | null; buchungen: SponsorBuchung[] };
 // 75-06d: zakupi ciljne skupine igrača (sponzori se prodaju po skupini)
 export const sponsorenLaden = async (spiel: string) =>
-  rpc<SponsorDaten>("sponsoren", { p_spiel: spiel, p_zielgruppe: (await inhaltGruppeLaden().catch(() => "")) || null });
+  rpc<SponsorDaten>("sponsoren", { p_spiel: spiel }); // 77-08: sponzor po igri
 export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p_id: id });
 
 // Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije

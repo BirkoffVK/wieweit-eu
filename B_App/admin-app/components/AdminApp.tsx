@@ -4,11 +4,16 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { AdminKontext, gemerktesSpiel, rpc, sb, spielMerken, type AdminIch, type AdminStand } from "@/lib/admin";
 import Shell from "./Shell";
-import { adminTexte, PSEUDO, spracheBereit, spracheSetzen, t, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
+import { adminTexte, PSEUDO, spracheBereit, spracheSetzen, t, texteLader, texteNeuLaden, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
 import deAdmin from "@web/texte-admin/de-DE.json";
 
 // 45-03j: tekstovi admina (admin.*) su odvojeni od igre – de-DE ugrađen, en-GB / hr-HR iz /daten/texte-admin/ (vorbereiten.mjs)
 adminTexte(deAdmin);
+// 78-00d (sadržaj bez builda): tekstovi igre i admina iz baze – admina tek nakon prijave (admin_ui_texte vraća null bez admin prava)
+texteLader(
+  async (s) => ((await sb().rpc("ui_texte_sprache", { p_sprache: s })).data ?? null) as Record<string, string> | null,
+  async (s) => ((await sb().rpc("admin_ui_texte", { p_sprache: s })).data ?? null) as Record<string, string> | null,
+);
 
 type Phase =
   | { art: "laedt" }
@@ -67,6 +72,7 @@ export default function AdminApp({ children }: { children: ReactNode }) {
     if (uiGespeichert() !== PSEUDO && ui !== uiGespeichert()) return uiSpracheSetzen(ui);
     const gem = gemerktesSpiel();
     setSpiel(ich.spiele.some((x) => x.id === gem) ? gem : "");
+    await texteNeuLaden().catch(() => {}); // 78-00d: tekstovi admina na izabranom jeziku (prije prijave samo ugrađeni de-DE)
     setMeldung(null);
     setPhase({ art: "bereit", ich, email: s.session.user.email ?? "" });
   }, []);

@@ -9,7 +9,15 @@ export type Ort = { id: string; name: string; endpunkt: boolean; lat: number; lo
 export type Netz = { orte: Ort[]; kanten: [string, string, number][] };
 const CACHE = new Map<string, Promise<Netz>>();
 
-function laden(spiel: string): Promise<Netz> {
+// 77-09: mreža je po KARTI – šifra igre nosi kartu (IG001-K-DE-L-de → DE); karta (DE/HR/GB) ostaje kakva jest
+export const kartaAus = (spielOderKarta: string | null | undefined): string => {
+  const s = spielOderKarta ?? "";
+  const m = /^IG\d{3}-K-([A-Z]{2})-L-/.exec(s);
+  return m ? m[1] : /^[A-Z]{2}$/.test(s) ? s : /^[a-z]{2}$/.test(s) ? s.toUpperCase() : "DE";
+};
+
+function laden(spielOderKarta: string): Promise<Netz> {
+  const spiel = kartaAus(spielOderKarta);
   let p = CACHE.get(spiel);
   if (!p) {
     p = rpc<{ orte: Ort[]; kanten: [string, string, number][] }>("admin_netz", { p_spiel: spiel })
@@ -27,7 +35,7 @@ export function useNetz(spiel: string | null | undefined): Netz {
   const [netz, setNetz] = useState<Netz>({ orte: [], kanten: [] });
   useEffect(() => {
     let aktiv = true;
-    laden(spiel || "de").then((n) => aktiv && setNetz(n));
+    laden(spiel ?? "").then((n) => aktiv && setNetz(n));
     return () => {
       aktiv = false;
     };

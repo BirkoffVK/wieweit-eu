@@ -59,15 +59,15 @@ export default function Heute() {
   const spielName = (id: string) => ich.spiele.find((s) => s.id === id)?.name ?? id;
   const [d, setD] = useState<HeuteDaten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
-  // 73-10: rokovi zalihe (raspored, slobodni paketi) i na „Danas“ – isti izvor kao Sadržaj › Zaliha (admin_bestand)
-  const [best, setBest] = useState<{ heute: string; spiele: { id: string; name: string; aktiv: boolean; plan_bis: string | null; katalog: { pakete_frei: number } }[] } | null>(null);
+  // 73-10 / 78-01: rokovi zalihe (raspored, slobodni paketi, duel) za SVE aktivne igre (admin_bestand bez igre) – kartica Zaliha ukinuta
+  const [best, setBest] = useState<{ heute: string; spiele: { id: string; name: string; aktiv: boolean; plan_bis: string | null; katalog: { pakete_frei: number }; duell: { aktiv: number }[] }[] } | null>(null);
   useEffect(() => {
     let weg = false;
     setD(null);
     rpc<HeuteDaten>("admin_heute", { p_spiel: spiel || null })
       .then((x) => !weg && setD(x))
       .catch((e) => !weg && setFehler(e instanceof Error ? e.message : String(e)));
-    rpc<NonNullable<typeof best>>("admin_bestand", { p_spiel: spiel || null })
+    rpc<NonNullable<typeof best>>("admin_vorrat") // 78: admin_bestand traje > 8 s
       .then((x) => !weg && setBest(x))
       .catch(() => !weg && setBest(null));
     offenNeu();
@@ -79,7 +79,6 @@ export default function Heute() {
   if (fehler) return <p className="a-meldung">{fehler}</p>;
   if (!d) return <p className="a-leise">{t("allgemein.laedt")}</p>;
   const s = semafor(d);
-  const planTage = d.plan_bis ? tageBis(d.heute, d.plan_bis) : null;
   // zahl: broj (odgovori, dani); 0 dana = „heute“
   const zadaci: { href: string; zahl: number; tage?: boolean; farbe: string; titel: string; info: string }[] = [];
   if (d.antworten.offen > 0)
@@ -99,14 +98,18 @@ export default function Heute() {
       titel: t("admin.app_aufgabe_partner", { name: p.name }),
       info: t("admin.app_aufgabe_partner_info", { fahrzeug: t(`fahrzeug.${p.fahrzeug}` as Parameters<typeof t>[0]), spiel: spielName(p.spiel), datum: datum(p.bis) }),
     });
-  if (planTage !== null && planTage < 30)
-    zadaci.push({
-      href: "/inhalte/bestand/",
-      zahl: planTage,
-      farbe: planTage < 14 ? "rot" : "grau",
-      titel: tn("admin.app_aufgabe_plan", planTage),
-      info: t("admin.app_aufgabe_plan_info", { datum: datum(d.plan_bis!) }),
-    });
+  // 78-01: zadatak „raspored“ za svaku aktivnu igru (ne samo izabranu)
+  for (const x of best?.spiele.filter((y) => y.aktiv !== false) ?? []) {
+    const pt = Math.max(x.plan_bis ? tageBis(best!.heute, x.plan_bis) : 0, 0);
+    if (pt < 30)
+      zadaci.push({
+        href: "/inhalte/spielplan/",
+        zahl: pt,
+        farbe: pt < 14 ? "rot" : "grau",
+        titel: tn("admin.app_aufgabe_plan", pt) + (best!.spiele.length > 1 ? ` · ${x.name}` : ""),
+        info: x.plan_bis ? t("admin.app_aufgabe_plan_info", { datum: datum(x.plan_bis) }) : t("admin.app_bs_plan_leer"),
+      });
+  }
 
   return (
     <div className="a-seite">
@@ -160,14 +163,18 @@ export default function Heute() {
                 const planT = x.plan_bis ? tageBis(best.heute, x.plan_bis) : -1;
                 const name = best.spiele.length > 1 ? ` · ${x.name}` : "";
                 return [
-                  <Link key={`${x.id}-p`} href="/inhalte/bestand/" className="a-karte a-kachel">
+                  <Link key={`${x.id}-p`} href="/inhalte/spielplan/" className="a-karte a-kachel">
                     <span className="a-leise">{t("admin.app_bs_plan")}{name}</span>
                     <b className={planT < 14 ? "a-warn" : undefined}>{planT < 0 ? "–" : tn("admin.app_bs_tage", planT)}</b>
                   </Link>,
-                  <Link key={`${x.id}-k`} href="/inhalte/bestand/" className="a-karte a-kachel">
+                  <Link key={`${x.id}-k`} href="/inhalte/pakete/" className="a-karte a-kachel">
                     <span className="a-leise">{t("admin.app_bs_katalog")}{name}</span>
                     <b className={x.katalog.pakete_frei < 14 ? "a-warn" : undefined}>{tn("admin.app_bs_tage", x.katalog.pakete_frei)}</b>
                   </Link>,
+                  <div key={`${x.id}-d`} className="a-karte a-kachel">
+                    <span className="a-leise">{t("admin.app_bs_duell")}{name}</span>
+                    <b>{fmtZahl((x.duell ?? []).reduce((n, y) => n + Number(y.aktiv), 0))}</b>
+                  </div>,
                 ];
               })}
           </div>

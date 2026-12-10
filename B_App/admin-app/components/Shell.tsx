@@ -1,5 +1,5 @@
 "use client";
-// Sprint 45-01a (makete odobrene 29. 11. 2026): ljuska admina – zaglavlje i 4 grupe (Heute · Inhalte · Spieler · Betrieb),
+// Sprint 45-01a (makete odobrene 29. 11. 2026): ljuska admina – zaglavlje i grupe (78-05: 9 grupa po poslovima),
 // na računalu lijevo, na mobitelu dolje (kao navigacija igre). Izbor igre i jezika sučelja odvojeno (44-06) – vidljivo tek kad ih ima više.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,14 +10,79 @@ import { sprachGruppen, sprachName, t, uiSprache, uiSpracheSetzen, type TextKey 
 
 const pfadNorm = (p: string | null) => (p ?? "/").replace(/\/+$/, "") || "/";
 
-export const GRUPPEN: { key: "heute" | "inhalte" | "editor" | "spieler" | "betrieb" | "uebersetzung"; href: string; text: TextKey; basis: string }[] = [
-  { key: "heute", href: "/", text: "admin.app_heute", basis: "/" },
-  { key: "inhalte", href: "/inhalte/antworten/", text: "admin.app_inhalte", basis: "/inhalte" },
-  { key: "editor", href: "/editor/katalog/", text: "admin.app_editor", basis: "/editor" }, // 71-02: uređivanje sadržaja po ciljnoj skupini
-  { key: "spieler", href: "/spieler/", text: "admin.app_spieler", basis: "/spieler" },
-  { key: "uebersetzung", href: "/uebersetzung/", text: "admin.app_uebersetzung", basis: "/uebersetzung" }, // 63-06c
-  { key: "betrieb", href: "/betrieb/partner/", text: "admin.app_betrieb", basis: "/betrieb" },
+// 78-05 (Kresimir 10. 12. 2026: admin po POSLOVIMA, ne po tablicama): 9 grupa s karticama. Adrese stranica ostaju iste (poveznice ne pucaju);
+// grupu određuje adresa (kartica pripada točno jednoj grupi).
+export type GruppeKey = "heute" | "carobnjaci" | "igre" | "sadrzaj" | "karte" | "jezici" | "moderacija" | "igraci" | "rad";
+export type ReiterEintrag = { href: string; text: TextKey };
+export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: TextKey; reiter: ReiterEintrag[] }[] = [
+  { key: "heute", href: "/", text: "admin.app_heute", hilfe: "admin.app_hilfe_heute", reiter: [] },
+  {
+    key: "carobnjaci", href: "/inhalte/start/", text: "admin.nv_carobnjaci", hilfe: "admin.nv_hilfe_carobnjaci",
+    reiter: [
+      { href: "/inhalte/start/", text: "admin.start_tab" }, // Č1 Pokretanje igre
+      { href: "/carobnjaci/karta/", text: "admin.ka_tab" }, // Č2 Nova karta
+      { href: "/carobnjaci/izvor/", text: "admin.iz_tab" }, // Č3 Novi izvor pitanja
+      { href: "/carobnjaci/izdanje/", text: "admin.izn_tab" }, // Č5 Novo izdanje
+      { href: "/carobnjaci/jezik/", text: "admin.js_tab" }, // Č4 Novi jezik sučelja
+      { href: "/inhalte/spielplan/", text: "admin.rsp_tab" }, // Č6 Raspored
+      { href: "/betrieb/testdaten/", text: "admin.app_testdaten" }, // Č8 Testni podaci
+      { href: "/carobnjaci/zakup/", text: "admin.zk_tab" }, // Č9 Novi zakup partnera
+    ],
+  },
+  {
+    key: "igre", href: "/igre/", text: "admin.nv_igre", hilfe: "admin.nv_hilfe_igre",
+    reiter: [
+      { href: "/igre/", text: "admin.igp_tab" }, // kartica igre: stanje svih koraka po igri
+      { href: "/inhalte/igre/", text: "admin.ig_titel" }, // igre, karte, jezici (matični podaci)
+      { href: "/betrieb/partner/", text: "admin.app_partner" }, // zakupi po igri
+    ],
+  },
+  {
+    key: "sadrzaj", href: "/editor/katalog/", text: "admin.nv_sadrzaj", hilfe: "admin.nv_hilfe_sadrzaj",
+    reiter: [
+      { href: "/editor/katalog/", text: "admin.ed_katalog" },
+      { href: "/inhalte/fragen/", text: "admin.app_fragen" },
+      { href: "/inhalte/izdanja/", text: "admin.izd_titel" },
+      { href: "/editor/gruppen/", text: "admin.gr_titel" },
+      { href: "/inhalte/pakete/", text: "admin.pkt_tab" },
+    ],
+  },
+  {
+    key: "karte", href: "/inhalte/netz/", text: "admin.nv_karte", hilfe: "admin.nv_hilfe_karte",
+    reiter: [
+      { href: "/inhalte/netz/", text: "admin.app_netz" },
+      { href: "/inhalte/rute/", text: "admin.app_gen_strecken_titel" },
+    ],
+  },
+  {
+    key: "jezici", href: "/uebersetzung/sprachen/", text: "admin.nv_jezici", hilfe: "admin.nv_hilfe_jezici",
+    reiter: [
+      { href: "/uebersetzung/sprachen/", text: "admin.sp_titel" },
+      { href: "/uebersetzung/oberflaeche/", text: "admin.ui_titel" },
+      { href: "/uebersetzung/", text: "admin.app_ue_batch" },
+      { href: "/uebersetzung/einzeln/", text: "admin.app_ue_einzeln" },
+    ],
+  },
+  {
+    key: "moderacija", href: "/inhalte/antworten/", text: "admin.nv_moderacija", hilfe: "admin.nv_hilfe_moderacija",
+    reiter: [
+      { href: "/inhalte/antworten/", text: "admin.app_antworten" },
+      { href: "/inhalte/tagesantworten/", text: "admin.ta_titel" },
+      { href: "/spieler/namen/", text: "admin.app_namen" },
+    ],
+  },
+  { key: "igraci", href: "/spieler/", text: "admin.app_spieler", hilfe: "admin.app_hilfe_spieler", reiter: [{ href: "/spieler/", text: "admin.app_suche" }] },
+  {
+    key: "rad", href: "/betrieb/zahlen/", text: "admin.app_betrieb", hilfe: "admin.nv_hilfe_rad",
+    reiter: [
+      { href: "/betrieb/zahlen/", text: "admin.app_zahlen" },
+      { href: "/betrieb/regeln/", text: "admin.app_regeln" },
+      { href: "/betrieb/system/", text: "admin.app_system" },
+    ],
+  },
 ];
+/** grupa stranice (po adresi) */
+export const gruppeVon = (pfad: string) => GRUPPEN.find((g) => (g.key === "heute" ? pfad === "/" : g.reiter.some((x) => pfadNorm(x.href) === pfad)));
 
 function Symbol({ art }: { art: string }) {
   const p = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, "aria-hidden": true };
@@ -28,13 +93,38 @@ function Symbol({ art }: { art: string }) {
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
       </svg>
     );
-  if (art === "inhalte")
+  if (art === "carobnjaci")
+    return (
+      <svg {...p}>
+        <path d="M4 20L15 9M13 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z" />
+      </svg>
+    );
+  if (art === "igre")
+    return (
+      <svg {...p}>
+        <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+      </svg>
+    );
+  if (art === "karte")
+    return (
+      <svg {...p}>
+        <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" />
+      </svg>
+    );
+  if (art === "moderacija")
+    return (
+      <svg {...p}>
+        <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
+        <path d="M8.5 12l2.5 2.5 4.5-5" />
+      </svg>
+    );
+  if (art === "sadrzaj")
     return (
       <svg {...p}>
         <path d="M4 5h16M4 12h16M4 19h10" />
       </svg>
     );
-  if (art === "spieler")
+  if (art === "igraci")
     return (
       <svg {...p}>
         <circle cx="12" cy="8" r="4" />
@@ -48,7 +138,7 @@ function Symbol({ art }: { art: string }) {
         <path d="M14 6l4 4" />
       </svg>
     );
-  if (art === "uebersetzung")
+  if (art === "jezici")
     return (
       <svg {...p}>
         <path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3-3 5.5-6 7" />
@@ -56,7 +146,7 @@ function Symbol({ art }: { art: string }) {
       </svg>
     );
   // 72-12: Rad (betrieb) – ključ za vijke; prije zadana ikona slična suncu kod „Danas“
-  if (art === "betrieb")
+  if (art === "rad")
     return (
       <svg {...p}>
         <path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
@@ -82,12 +172,13 @@ export default function Shell({ children }: { children: ReactNode }) {
   const pfad = pfadNorm(usePathname());
   const [sprachen, setSprachen] = useState<string[]>(["de-DE"]);
   useEffect(() => {
-    fetch("/daten/texte-admin/index.json") // 45-03j: samo jezici admina (web/texte-admin/), ne svi jezici igre
-      .then((r) => (r.ok ? r.json() : null))
+    // 45-03j / 78-00d: samo jezici admina, iz baze (bez builda)
+    rpc<string[]>("admin_ui_sprachen")
       .then((j) => Array.isArray(j) && j.length && setSprachen(j))
       .catch(() => {});
   }, []);
-  const aktiv = (basis: string) => (basis === "/" ? pfad === "/" : pfad.startsWith(basis));
+  const gruppe = gruppeVon(pfad)?.key;
+  const aktivHilfe = pfad.startsWith("/hilfe");
   const [menue, setMenue] = useState(false);
   useEffect(() => setMenue(false), [pfad]);
   // 72-08: naslov kartice preglednika (metadata u layoutu nastaje bez tekstova admina → „admin.titel“); stranice grupa ga postavljaju u Gruppe
@@ -162,13 +253,13 @@ export default function Shell({ children }: { children: ReactNode }) {
       <div className="a-rumpf">
         <nav className="a-navi" aria-label={t("admin.app_navi_aria")}>
           {GRUPPEN.map((g) => (
-            <Link key={g.key} href={g.href} className={aktiv(g.basis) ? "a-navi-punkt an" : "a-navi-punkt"} aria-current={aktiv(g.basis) ? "page" : undefined} aria-label={t(g.text)}>
+            <Link key={g.key} href={g.href} className={gruppe === g.key ? "a-navi-punkt an" : "a-navi-punkt"} aria-current={gruppe === g.key ? "page" : undefined} aria-label={t(g.text)}>
               <Symbol art={g.key} />
               <span className="a-navi-text">{t(g.text)}</span>
-              {g.key === "inhalte" && offen ? <span className="a-zahl">{offen}</span> : null}
+              {g.key === "moderacija" && offen ? <span className="a-zahl">{offen}</span> : null}
             </Link>
           ))}
-          <Link href="/hilfe/" className={aktiv("/hilfe") ? "a-navi-punkt a-navi-hilfe an" : "a-navi-punkt a-navi-hilfe"} aria-label={t("admin.app_hilfe")}>
+          <Link href="/hilfe/" className={aktivHilfe ? "a-navi-punkt a-navi-hilfe an" : "a-navi-punkt a-navi-hilfe"} aria-label={t("admin.app_hilfe")}>
             <Symbol art="hilfe" />
             <span className="a-navi-text">{t("admin.app_hilfe")}</span>
           </Link>

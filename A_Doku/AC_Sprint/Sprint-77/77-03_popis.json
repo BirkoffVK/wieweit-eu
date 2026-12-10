@@ -1,0 +1,9255 @@
+{
+ "tablice": [
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "admin_protokoll",
+   "kod": [
+    "admin-app/components/Namen.tsx",
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_netz",
+    "admin_protokoll_liste",
+    "admin_protokoll_schreiben",
+    "admin_regeln",
+    "admin_spieler_loeschen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 1,
+   "t": "admins",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_ich",
+    "admin_loeschen_info",
+    "admin_pending_count",
+    "admin_spiel_erlaubt",
+    "admin_spieler_loeschen",
+    "admin_ui_sprache_setzen",
+    "is_admin",
+    "partner_zaehlt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "aktiv_erst",
+   "kod": [],
+   "fn": [
+    "admin_statistik",
+    "statistik_aktiv_melden",
+    "statistik_tag_aktivzahlen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "aktiv_tag",
+   "kod": [],
+   "fn": [
+    "admin_heute",
+    "admin_spieler",
+    "admin_spieler_suche",
+    "statistik_aktiv_melden",
+    "statistik_tag_aktivzahlen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "answer_daily_stats",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "katalog_kat_id_umschreiben",
+    "meine_fahrt_gleich",
+    "reisen_fragen",
+    "stats_berechnen",
+    "wissen_nacht_fahrt",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 0,
+   "t": "answer_entries",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_ki_paket",
+    "admin_ki_pakete",
+    "admin_queue",
+    "details_loeschen",
+    "fortschritt_berechnen",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "kandidat_eintragen",
+    "meine_meldungen",
+    "meine_statistik",
+    "recalc_enqueue",
+    "recalc_impact",
+    "review_trg_ohne_eintrag",
+    "testdaten_aufraeumen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 40,
+   "n": 0,
+   "t": "answer_reviews",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/_shared/lib/erkennen.ts",
+    "web/lib/erkennen.ts"
+   ],
+   "fn": [
+    "admin_decide",
+    "admin_frage",
+    "admin_heute",
+    "admin_ki_paket",
+    "admin_ki_pakete",
+    "admin_pending_count",
+    "admin_queue",
+    "admin_review_erlaubt",
+    "admin_vorschlaege",
+    "details_loeschen",
+    "fortschritt_berechnen",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "kandidat_eintragen",
+    "kandidat_waehlen",
+    "katalog_kat_id_umschreiben",
+    "meine_meldungen",
+    "review_entscheiden",
+    "review_trg_ohne_eintrag",
+    "statistik_tag_schliessen",
+    "statistik_tag_werte",
+    "stats_berechnen",
+    "testdaten_aufraeumen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 224,
+   "n": 440,
+   "t": "answer_rules",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/_shared/lib/erkennen.ts",
+    "web/lib/erkennen.ts",
+    "web/scripts/katalog.mjs"
+   ],
+   "fn": [
+    "admin_bestand",
+    "admin_frage",
+    "kandidat_eintragen",
+    "katalog_kat_id_umschreiben",
+    "regel_kod",
+    "reisen_fragen",
+    "review_entscheiden"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 40,
+   "n": 0,
+   "t": "bahnhof_land",
+   "kod": [],
+   "fn": [
+    "heimat_regio",
+    "regio_offen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "bahnhof_tag",
+   "kod": [],
+   "fn": [
+    "bahnhof_fahrt",
+    "bahnhof_seite"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "bahnpunkte_tausch",
+   "kod": [],
+   "fn": [
+    "bahnpunkte_tauschen",
+    "daten_export_fortschritt",
+    "fs_getauscht",
+    "mein_fortschritt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "blockiert",
+   "kod": [
+    "admin-app/components/Spieler.tsx",
+    "web/components/Ligen.tsx",
+    "web/components/SpielerKarte.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "admin_spieler",
+    "daten_export",
+    "duell_blockiert",
+    "gruppe_angebot",
+    "gruppe_erstellen",
+    "ligen_merge",
+    "meine_mitspieler",
+    "spieler_blockieren",
+    "spieler_entblocken",
+    "spieler_karte"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "cron_log",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "daily_offer_content",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_frage",
+    "admin_spiel_speichern",
+    "frage_aus_tag",
+    "journey_answers_kod",
+    "katalog_kat_id_umschreiben",
+    "reisen_fragen",
+    "tag_sprache_texte",
+    "upsert_day"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "daily_offer_gruppe",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_gruppen_luecken",
+    "admin_plan_anwenden",
+    "admin_plan_stand",
+    "admin_zielgruppen_bereit",
+    "complete_hin",
+    "pakete_ersetzen",
+    "plan_rechnen",
+    "tag_gruppe_erstellen",
+    "tag_gruppe_speichern",
+    "tag_gruppe_waehlen",
+    "tage_gruppe",
+    "tage_gruppe_zg"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "daily_offer_gruppe_content",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_frage",
+    "reisen_fragen",
+    "tag_gruppe_speichern"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 40,
+   "n": 0,
+   "t": "daily_offers",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "tools/ux_pregled.py",
+    "web/lib/server.ts",
+    "web/scripts/build-data.mjs"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_bestand",
+    "admin_frage",
+    "admin_generator_stand",
+    "admin_gruppen_luecken",
+    "admin_heute",
+    "admin_ki_paket",
+    "admin_ki_pakete",
+    "admin_partner",
+    "admin_pending_count",
+    "admin_plan_anwenden",
+    "admin_plan_pruefen",
+    "admin_plan_stand",
+    "admin_plan_tage",
+    "admin_queue",
+    "admin_review_erlaubt",
+    "admin_spiel_speichern",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_statistik_spiele",
+    "admin_system",
+    "admin_tage_loeschen",
+    "admin_tage_loeschen_info",
+    "admin_testdaten_stand",
+    "admin_trassen_liste",
+    "admin_zielgruppen_bereit",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "bahnhof_liste",
+    "bahnhof_seite",
+    "complete_hin",
+    "details_loeschen",
+    "fahrt_punkte",
+    "fortschritt_berechnen",
+    "fortschritt_fahrt",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "fs_alle_fahrten",
+    "fs_fahrten_fenster",
+    "kandidat_eintragen",
+    "kandidat_waehlen",
+    "katalog_kat_id_umschreiben",
+    "liga_antworten",
+    "liga_statistik",
+    "liga_tabelle",
+    "meine_fahrt_gleich",
+    "meine_ligen_heute",
+    "meine_meldungen",
+    "meine_statistik",
+    "pakete_ersetzen",
+    "partner_fahrt",
+    "plan_rechnen",
+    "recalc_enqueue",
+    "recalc_impact",
+    "recalc_tag",
+    "regio_offen",
+    "reisen_archiv",
+    "reisen_fragen",
+    "reisen_tag",
+    "reisen_uebersicht",
+    "spieler_karte",
+    "statistik_aktiv",
+    "statistik_fahrt",
+    "statistik_fahrzeuge_werte",
+    "statistik_tag_aktivzahlen",
+    "statistik_tag_werte",
+    "tag_erstellen",
+    "tag_gruppe_erstellen",
+    "tag_gruppe_speichern",
+    "tag_gruppe_waehlen",
+    "tage_gruppe",
+    "tage_gruppe_zg",
+    "test_heute_loeschen",
+    "upsert_day",
+    "wissen_fahrt",
+    "wissen_nacht",
+    "wissen_nacht_fahrt",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "daily_summary",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "meine_statistik",
+    "reisen_tag",
+    "stats_berechnen",
+    "summary_fahrt",
+    "wissen_nacht",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "details_geloescht",
+   "kod": [],
+   "fn": [
+    "admin_system",
+    "details_loeschen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 0,
+   "t": "duell_antworten",
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "daten_export",
+    "duell_antwort_intern",
+    "duell_anzahl",
+    "duell_detail",
+    "duell_frage",
+    "duell_merge",
+    "duell_profil",
+    "duell_themen_stat",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fs_duell_aenderung",
+    "fs_duell_fenster",
+    "spieler_karte",
+    "statistik_aktiv",
+    "statistik_tag_werte"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 108336,
+   "n": 85324,
+   "t": "duell_fragen",
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts",
+    "tools/duell_ed01_export.mjs",
+    "web/scripts/supabase-duell.mjs"
+   ],
+   "fn": [
+    "admin_bestand",
+    "admin_duell_izdanje_status_setzen",
+    "admin_fragen_uebersicht",
+    "admin_inhalt_sprachen",
+    "admin_izdanja_pregled",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "duell_antwort_intern",
+    "duell_detail",
+    "duell_frage",
+    "duell_fragen_nur_quelle",
+    "duell_frei",
+    "duell_inhalt",
+    "duell_master_laden",
+    "duell_runde_vorbereiten",
+    "gruppe_angebot",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_erstellen",
+    "gruppe_frage",
+    "liga_gruppen_statistik",
+    "testdaten_duell_fragen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "duell_gesehen",
+   "kod": [],
+   "fn": [
+    "duell_frage",
+    "duell_frei",
+    "duell_merge",
+    "gruppe_erstellen",
+    "gruppe_frage"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 4,
+   "t": "duell_izdanje_status",
+   "kod": [],
+   "fn": [
+    "admin_duell_izdanje_status_setzen",
+    "admin_izdanja_pregled"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 125720,
+   "n": 341296,
+   "t": "duell_optionen",
+   "kod": [
+    "tools/duell_ed01_export.mjs",
+    "web/scripts/supabase-duell.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzung_speichern",
+    "duell_inhalt",
+    "duell_master_laden",
+    "testdaten_duell_fragen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "duell_runden",
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [
+    "duell_antwort_intern",
+    "duell_detail",
+    "duell_frage",
+    "duell_frei",
+    "duell_merge",
+    "duell_runde_vorbereiten",
+    "duell_runde_waehlen",
+    "duell_schritt",
+    "duell_themen_stat"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "duell_suche",
+   "kod": [],
+   "fn": [
+    "duell_ablauf",
+    "duell_bestaetigen",
+    "duell_merge",
+    "duell_suche_beenden",
+    "duell_suchen",
+    "fahrschein_rueck",
+    "fs_reservierung_nutzen",
+    "fs_suche_neu",
+    "meine_duelle"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 274072,
+   "n": 426620,
+   "t": "duell_texte",
+   "kod": [
+    "tools/duell_ed01_export.mjs",
+    "web/scripts/supabase-duell.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_duell_izdanje_status_setzen",
+    "admin_fragen_uebersicht",
+    "admin_inhalt_sprachen",
+    "admin_izdanja_pregled",
+    "admin_sprachen_stand",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "duell_inhalt",
+    "duell_master_laden"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "duell_wertung",
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [
+    "admin_spieler",
+    "admin_spieler_export",
+    "daten_export",
+    "duell_abschliessen",
+    "duell_detail",
+    "duell_merge",
+    "duell_profil",
+    "duell_rangliste",
+    "duell_suchen",
+    "meine_duelle",
+    "spieler_karte",
+    "testdaten_aufraeumen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 64,
+   "n": 0,
+   "t": "duelle",
+   "kod": [
+    "admin-app/components/Heute.tsx",
+    "admin-app/components/Spieler.tsx",
+    "admin-app/components/Testdaten.tsx",
+    "supabase/functions/fahrt/testdaten.ts",
+    "supabase/functions/_shared/lib/testdaten.ts",
+    "web/components/Duell.tsx",
+    "web/components/DuellProfil.tsx",
+    "web/components/Fahrtenbuch.tsx",
+    "web/components/Ligen.tsx",
+    "web/components/spiel/HeuteDuell.tsx",
+    "web/components/SpielerKarte.tsx",
+    "web/lib/server.ts",
+    "web/lib/testdaten.ts",
+    "web/scripts/supabase-erfolge.mjs"
+   ],
+   "fn": [
+    "admin_heute",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_testdaten_stand",
+    "daten_export",
+    "duell_ablauf",
+    "duell_ablehnen",
+    "duell_abschliessen",
+    "duell_aktive",
+    "duell_annehmen",
+    "duell_antwort_intern",
+    "duell_antworten",
+    "duell_beendete",
+    "duell_bestaetigen",
+    "duell_detail",
+    "duell_dran",
+    "duell_einladbare_ligen",
+    "duell_fahrtenbuch",
+    "duell_frage",
+    "duell_frei",
+    "duell_grenze_pruefen",
+    "duell_herausfordern",
+    "duell_liga_einladen",
+    "duell_link_annehmen",
+    "duell_link_code",
+    "duell_link_erstellen",
+    "duell_merge",
+    "duell_offen_erstellen",
+    "duell_profil",
+    "duell_rangliste",
+    "duell_revanche",
+    "duell_runde_vorbereiten",
+    "duell_runde_waehlen",
+    "duell_suche_beenden",
+    "duell_suchen",
+    "erfolge_oeffentlich",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fortschritt_zustand_neu",
+    "mein_fortschritt",
+    "meine_duelle",
+    "spieler_info",
+    "spieler_karte",
+    "st_trg_duelle",
+    "statistik_tag_werte",
+    "testdaten_aufraeumen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "einladung_fehlversuche",
+   "kod": [],
+   "fn": [
+    "einladung_info"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "einladungen",
+   "kod": [],
+   "fn": [
+    "einladung_code",
+    "einladung_info",
+    "liga_beitreten",
+    "liga_besitzer_nachfolge",
+    "liga_einladung_antworten",
+    "liga_erstellen",
+    "liga_verwalten",
+    "meine_ligen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 40,
+   "n": 0,
+   "t": "entitlements",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/paddle/index.ts"
+   ],
+   "fn": [
+    "admin_loeschen_info",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_spieler_loeschen",
+    "daten_export",
+    "entitlements_merge",
+    "fahrscheine_auffuellen",
+    "mein_status",
+    "meine_statistik",
+    "paddle_ereignis",
+    "probe_starten",
+    "rechte_aktiv",
+    "statistik_tag_schliessen",
+    "statistik_tag_werte"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 72,
+   "n": 45,
+   "t": "erfolg_familien",
+   "kod": [],
+   "fn": [
+    "abzeichen_info",
+    "abzeichen_setzen",
+    "admin_erfolg_setzen",
+    "admin_erfolge",
+    "admin_sprachen_stand",
+    "admin_ui_offen",
+    "admin_ui_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "erfolg_text",
+    "erfolge_laden",
+    "erfolge_neu",
+    "erfolge_oeffentlich",
+    "fahrt_punkte",
+    "fortschritt_berechnen",
+    "fs_stufen",
+    "mein_fortschritt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "erfolg_stufen_erreicht",
+   "kod": [],
+   "fn": [
+    "abzeichen_info",
+    "abzeichen_setzen",
+    "admin_erfolge",
+    "admin_spieler_export",
+    "daten_export_fortschritt",
+    "erfolge_neu",
+    "erfolge_oeffentlich",
+    "fahrt_punkte",
+    "fortschritt_berechnen",
+    "fs_stufen",
+    "mein_fortschritt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 64,
+   "n": 90,
+   "t": "erfolg_texte",
+   "kod": [
+    "admin-app/components/RegelnErfolge.tsx"
+   ],
+   "fn": [
+    "admin_erfolg_setzen",
+    "admin_erfolge",
+    "admin_sprachen_stand",
+    "admin_ui_offen",
+    "admin_ui_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "erfolg_text"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "erfolge",
+   "kod": [
+    "admin-app/components/Regeln.tsx",
+    "admin-app/components/RegelnErfolge.tsx",
+    "admin-app/components/SprachenImSpiel.tsx",
+    "admin-app/components/ZielgruppenBereit.tsx",
+    "admin-app/lib/uebersetzung.ts",
+    "web/components/Erfolge.tsx",
+    "web/components/Fahrgast.tsx",
+    "web/components/Konto.tsx",
+    "web/components/Ligen.tsx",
+    "web/components/Navi.tsx",
+    "web/components/Proslava.tsx",
+    "web/components/Spiel.tsx",
+    "web/lib/server.ts",
+    "web/scripts/supabase-erfolge.mjs",
+    "web/scripts/texte-pruefen.mjs",
+    "worker/src/erfolge.ts",
+    "worker/src/index.ts"
+   ],
+   "fn": [
+    "admin_spieler_export",
+    "admin_sprachen_stand",
+    "admin_ui_offen",
+    "admin_ui_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "daten_export_fortschritt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "erfolge_erreicht",
+   "kod": [],
+   "fn": [
+    "daten_export_fortschritt",
+    "test_heute_loeschen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "erstattungen",
+   "kod": [],
+   "fn": [
+    "admin_erstattung_erledigen",
+    "admin_erstattungen",
+    "admin_spieler_loeschen",
+    "erstattung_trg_abo"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 0,
+   "t": "fahrschein_buchungen",
+   "kod": [],
+   "fn": [
+    "admin_fahrscheine",
+    "fahrschein_abbuchen",
+    "fahrschein_buchung_rueck",
+    "fahrschein_rueck",
+    "fahrscheine_stand",
+    "fs_gruppe_abbuchen",
+    "fs_reservierung_nutzen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 34,
+   "t": "fahrschein_einstellungen",
+   "kod": [],
+   "fn": [
+    "admin_einstellungen",
+    "admin_einstellungen_setzen",
+    "fs_text",
+    "fs_wert",
+    "tester_email",
+    "tester_konten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 64,
+   "n": 0,
+   "t": "fahrscheine",
+   "kod": [
+    "admin-app/components/Protokoll.tsx",
+    "admin-app/components/Spieler.tsx",
+    "web/components/Fahrgast.tsx",
+    "web/components/Fahrscheine.tsx",
+    "web/components/Gruppe.tsx",
+    "web/lib/server.ts",
+    "web/lib/texte.ts",
+    "web/scripts/texte-pruefen.mjs"
+   ],
+   "fn": [
+    "admin_fahrscheine",
+    "admin_fahrscheine_geben",
+    "admin_loeschen_info",
+    "admin_spieler",
+    "admin_spieler_export",
+    "bahnpunkte_tauschen",
+    "fahrschein_abbuchen",
+    "fahrschein_buchung_rueck",
+    "fahrscheine_auffuellen",
+    "fahrscheine_stand",
+    "fortschritt_berechnen",
+    "fs_frei_bestand",
+    "fs_gruppe_abbuchen",
+    "gruppe_angebot",
+    "paddle_ereignis",
+    "testdaten_fahrschein"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "fahrt_favoriten",
+   "kod": [],
+   "fn": [
+    "favorit_setzen",
+    "meine_favoriten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "fahrt_histogramm",
+   "kod": [],
+   "fn": [
+    "apply_recalc",
+    "fahrt_hist_aendern",
+    "meine_statistik",
+    "reisen_fahrten",
+    "reisen_histogramm",
+    "reisen_tag",
+    "reisen_vergleich",
+    "stats_berechnen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "fahrt_merkmale",
+   "kod": [],
+   "fn": [
+    "fahrt_merkmale_setzen",
+    "fortschritt_berechnen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "fortschritt_fehler",
+   "kod": [],
+   "fn": [
+    "admin_system",
+    "fortschritt_sicher",
+    "fortschritt_teil",
+    "fs_fehler"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "fortschritt_gezaehlt",
+   "kod": [],
+   "fn": [
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 1,
+   "t": "fortschritt_konfig",
+   "kod": [
+    "admin-app/components/Regeln.tsx"
+   ],
+   "fn": [
+    "admin_bp_setzen",
+    "admin_erfolge",
+    "bahnpunkte_tauschen",
+    "erfolge_laden",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fortschritt_fahrt",
+    "fortschritt_gruppe_ende",
+    "fortschritt_gruppe_spieler",
+    "fortschritt_nacht",
+    "fs_stufe",
+    "fs_stufe_ab",
+    "mein_fortschritt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "fortschritt_stand",
+   "kod": [],
+   "fn": [
+    "admin_erfolge",
+    "admin_spieler",
+    "erfolge_oeffentlich",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fortschritt_fahrt",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "fs_liga_werte",
+    "fs_plus",
+    "fs_stufen",
+    "mein_fortschritt",
+    "statistik_tag_schliessen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "fortschritt_tag_fertig",
+   "kod": [],
+   "fn": [
+    "admin_system",
+    "fortschritt_nacht"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "frage_zaehler",
+   "kod": [],
+   "fn": [
+    "admin_heute",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "bahnhof_seite",
+    "katalog_kat_id_umschreiben",
+    "reisen_fragen",
+    "stats_berechnen",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "frage_zaehler_sprache",
+   "kod": [],
+   "fn": [
+    "admin_antworten_tag",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "katalog_kat_id_umschreiben",
+    "stats_berechnen",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "gruppen_antworten",
+   "kod": [],
+   "fn": [
+    "fortschritt_berechnen",
+    "fortschritt_gruppe_spieler",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_frage",
+    "katalog_kat_id_umschreiben",
+    "liga_gruppen_statistik"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "gruppen_duelle",
+   "kod": [],
+   "fn": [
+    "admin_fahrscheine",
+    "fortschritt_berechnen",
+    "fortschritt_gruppe_spieler",
+    "gruppe_ablauf",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_dran",
+    "gruppe_ende_pruefen",
+    "gruppe_erstellen",
+    "gruppe_frage",
+    "gruppe_merge",
+    "liga_gruppen",
+    "liga_gruppen_statistik"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 128,
+   "n": 504,
+   "t": "gruppen_namen",
+   "kod": [
+    "admin-app/components/Gruppen.tsx",
+    "admin-app/components/ZielgruppenBereit.tsx",
+    "web/components/Duell.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "admin_ed_optionen",
+    "admin_gruppe_name_setzen",
+    "admin_gruppen_namen",
+    "admin_zielgruppen_bereit"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "gruppen_teilnehmer",
+   "kod": [],
+   "fn": [
+    "admin_fahrscheine",
+    "fortschritt_berechnen",
+    "fortschritt_gruppe_ende",
+    "fortschritt_gruppe_spieler",
+    "fs_duell_fenster",
+    "fs_trg_gruppe",
+    "gruppe_ablauf",
+    "gruppe_ablehnen",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_dran",
+    "gruppe_ende_pruefen",
+    "gruppe_erstellen",
+    "gruppe_frage",
+    "gruppe_merge",
+    "liga_gruppen",
+    "liga_gruppen_statistik"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 127304,
+   "n": 580246,
+   "t": "inhalt_codes",
+   "kod": [],
+   "fn": [
+    "admin_code_info",
+    "inhalt_code_registrieren"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 168,
+   "t": "inhalt_gruppen",
+   "kod": [],
+   "fn": [
+    "admin_ed_optionen",
+    "admin_gruppen_namen",
+    "admin_zielgruppen_bereit"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "journey_answers",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "supabase/functions/_shared/lib/erkennen.ts",
+    "web/components/Fahrtenbuch.tsx",
+    "web/lib/erkennen.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_ed_entfernen",
+    "admin_spieler_export",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "complete_hin",
+    "daten_export",
+    "details_loeschen",
+    "fahrt_merkmale_setzen",
+    "fortschritt_berechnen",
+    "fortschritt_fahrt",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "kandidat_eintragen",
+    "kandidat_waehlen",
+    "katalog_kat_id_umschreiben",
+    "liga_antworten",
+    "meine_fahrt_gleich",
+    "partner_fahrt",
+    "statistik_fahrt",
+    "statistik_fahrzeuge_werte",
+    "statistik_tag_werte",
+    "wissen_fahrt",
+    "wissen_nacht_fahrt",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "journey_events",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "apply_recalc",
+    "complete_hin",
+    "daten_export",
+    "journey_events_immutable",
+    "kandidat_waehlen",
+    "merge_accounts"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 48,
+   "n": 0,
+   "t": "journeys",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "supabase/functions/_shared/lib/testdaten.ts",
+    "tools/ux_pregled.py",
+    "web/components/Fahrtenbuch.tsx",
+    "web/lib/server.ts",
+    "web/lib/testdaten.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_ki_paket",
+    "admin_partner",
+    "admin_plan_anwenden",
+    "admin_plan_pruefen",
+    "admin_queue",
+    "admin_spiel_speichern",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_tage_loeschen",
+    "admin_tage_loeschen_info",
+    "admin_testdaten_stand",
+    "admin_trassen_liste",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "bahnhof_fahrt_werte",
+    "complete_hin",
+    "daten_export",
+    "details_loeschen",
+    "fahrt_hist_fahrt",
+    "fahrt_punkte",
+    "fortschritt_berechnen",
+    "fortschritt_fahrt",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "fs_alle_fahrten",
+    "fs_fahrten_fenster",
+    "fs_trg_answers",
+    "journey_answers_kod",
+    "kandidat_eintragen",
+    "kandidat_waehlen",
+    "liga_antworten",
+    "liga_statistik",
+    "liga_tabelle",
+    "meine_fahrt_gleich",
+    "meine_ligen_heute",
+    "meine_meldungen",
+    "meine_statistik",
+    "merge_accounts",
+    "partner_fahrt",
+    "plan_rechnen",
+    "recalc_enqueue",
+    "recalc_impact",
+    "recalc_tag",
+    "spieler_karte",
+    "statistik_aktiv",
+    "statistik_fahrt",
+    "statistik_fahrzeuge_werte",
+    "statistik_tag_werte",
+    "stats_berechnen",
+    "summary_fahrt",
+    "tag_erstellen",
+    "tag_gruppe_erstellen",
+    "test_heute_loeschen",
+    "upsert_day",
+    "wissen_fahrt",
+    "wissen_nacht",
+    "wissen_nacht_fahrt",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 47520,
+   "n": 178512,
+   "t": "katalog_antworten",
+   "kod": [],
+   "fn": [
+    "admin_code_info",
+    "admin_ed_antwort_aktiv",
+    "admin_ed_antwort_neu",
+    "admin_ed_antwort_speichern",
+    "admin_ed_frage",
+    "admin_ed_fragen",
+    "admin_ed_kopieren",
+    "admin_fragen_uebersicht",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "katalog_antwort_kod",
+    "katalog_antwort_neu",
+    "katalog_izdanja_zahlen",
+    "katalog_kod_der_frage",
+    "katalog_zielgruppe_setzen",
+    "tag_fragen_bauen"
+   ],
+   "vw": [
+    "katalog_fragen_spiel",
+    "katalog_antworten_spiel"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 242280,
+   "n": 527899,
+   "t": "katalog_antworten_text",
+   "kod": [],
+   "fn": [
+    "admin_code_info",
+    "admin_ed_antwort_neu",
+    "admin_ed_antwort_speichern",
+    "admin_ed_frage",
+    "admin_ed_fragen",
+    "admin_ed_kopieren",
+    "admin_fragen_uebersicht",
+    "admin_sprachen_stand",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "katalog_antwort_kod",
+    "katalog_antwort_neu",
+    "katalog_antwort_text",
+    "katalog_izdanja_zahlen",
+    "katalog_zielgruppe_setzen",
+    "tag_fragen_bauen",
+    "tag_sprache_texte"
+   ],
+   "vw": [
+    "katalog_fragen_spiel",
+    "katalog_antworten_spiel"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 2,
+   "t": "katalog_editionen",
+   "kod": [],
+   "fn": [
+    "admin_ed_optionen",
+    "admin_ed_umziehen",
+    "admin_izdanja_pregled",
+    "admin_plan_stand",
+    "spiel_daten_lesen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 1296,
+   "n": 2334,
+   "t": "katalog_fragen",
+   "kod": [],
+   "fn": [
+    "admin_bestand",
+    "admin_ed_antwort_neu",
+    "admin_ed_entfernen",
+    "admin_ed_frage",
+    "admin_ed_frage_speichern",
+    "admin_ed_fragen",
+    "admin_ed_freigabe",
+    "admin_ed_kopieren",
+    "admin_ed_optionen",
+    "admin_ed_umziehen",
+    "admin_fragen_uebersicht",
+    "admin_generator_stand",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "fragen_texte",
+    "katalog_antwort_kod",
+    "katalog_antwort_neu",
+    "katalog_antwort_text",
+    "katalog_frage_text",
+    "katalog_izdanja_zahlen",
+    "katalog_kod_der_frage",
+    "katalog_zielgruppe_setzen",
+    "tag_fragen_bauen",
+    "tag_gruppe_speichern",
+    "tag_sprache_texte"
+   ],
+   "vw": [
+    "katalog_fragen_spiel"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 2576,
+   "n": 6997,
+   "t": "katalog_fragen_text",
+   "kod": [],
+   "fn": [
+    "admin_code_info",
+    "admin_ed_frage",
+    "admin_ed_frage_speichern",
+    "admin_ed_fragen",
+    "admin_ed_kopieren",
+    "admin_fragen_uebersicht",
+    "admin_inhalt_sprachen",
+    "admin_sprachen_stand",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "fragen_texte",
+    "katalog_frage_text",
+    "katalog_izdanja_zahlen",
+    "tag_fragen_bauen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 104,
+   "n": 336,
+   "t": "katalog_gruppen",
+   "kod": [
+    "supabase/functions/_shared/lib/typen.ts",
+    "web/components/DuellProfil.tsx",
+    "web/lib/typen.ts",
+    "web/scripts/build-data.mjs"
+   ],
+   "fn": [
+    "admin_fragen_uebersicht",
+    "spiel_daten_lesen",
+    "tag_fragen_bauen"
+   ],
+   "vw": [
+    "katalog_fragen_spiel"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 4,
+   "t": "katalog_izdanje_status",
+   "kod": [],
+   "fn": [
+    "admin_izdanja_pregled",
+    "admin_izdanje_status_setzen",
+    "admin_plan_stand",
+    "admin_zielgruppen_bereit",
+    "plan_rechnen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "katalog_objave",
+   "kod": [
+    "admin-app/components/Izdanja.tsx"
+   ],
+   "fn": [
+    "admin_ed_entfernen",
+    "admin_plan_anwenden",
+    "admin_plan_stand",
+    "katalog_izdanja_zahlen",
+    "tag_gruppe_speichern"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 488,
+   "n": 1998,
+   "t": "katalog_stufen",
+   "kod": [],
+   "fn": [
+    "admin_bestand",
+    "admin_ed_frage",
+    "admin_ed_fragen",
+    "katalog_kat_id_umschreiben",
+    "katalog_stufen_aktualisieren",
+    "tag_fragen_bauen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 2608,
+   "n": 5814,
+   "t": "lern_begriffe",
+   "kod": [
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "admin_fragen_uebersicht",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "admin_uebersetzen_stand",
+    "lern_struktur",
+    "lern_version"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 1168,
+   "n": 5507,
+   "t": "lern_fragen",
+   "kod": [
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_fragen_uebersicht",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "lern_paket",
+    "lern_paket_basis",
+    "lern_struktur",
+    "lern_version"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 3048,
+   "n": 16521,
+   "t": "lern_fragen_text",
+   "kod": [
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_fragen_uebersicht",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "lern_paket",
+    "lern_paket_basis",
+    "lern_saetze",
+    "lern_version"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 22200,
+   "n": 34806,
+   "t": "lern_saetze",
+   "kod": [
+    "web/lib/lernenDaten.ts",
+    "web/lib/server.ts",
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_fragen_uebersicht",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "lern_paket",
+    "lern_paket_basis",
+    "lern_saetze",
+    "lern_version"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 336,
+   "n": 308,
+   "t": "lern_stationen",
+   "kod": [
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "lern_saetze",
+    "lern_struktur",
+    "lern_version"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 6880,
+   "n": 17412,
+   "t": "lern_woerter",
+   "kod": [
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_fragen_uebersicht",
+    "admin_inhalt_sprachen",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "admin_uebersetzen_stand",
+    "admin_zielgruppen_bereit",
+    "lern_paket",
+    "lern_paket_basis",
+    "lern_saetze",
+    "lern_version"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 0,
+   "t": "liga_direkt_einladungen",
+   "kod": [],
+   "fn": [
+    "duell_einladbare_ligen",
+    "duell_liga_einladen",
+    "duell_merge",
+    "liga_einladung_antworten",
+    "meine_liga_einladungen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "liga_mitglieder",
+   "kod": [
+    "admin-app/components/Zahlen.tsx",
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [
+    "admin_namen",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_statistik",
+    "daten_export",
+    "duell_einladbare_ligen",
+    "duell_herausfordern",
+    "duell_liga_einladen",
+    "duell_rangliste",
+    "einladung_info",
+    "fortschritt_berechnen",
+    "fortschritt_nacht",
+    "fs_liga_werte",
+    "gruppe_angebot",
+    "gruppe_erstellen",
+    "liga_antworten",
+    "liga_beitreten",
+    "liga_besitzer_nachfolge",
+    "liga_erstellen",
+    "liga_gruppen",
+    "liga_gruppen_statistik",
+    "liga_monat",
+    "liga_statistik",
+    "liga_tabelle",
+    "liga_verlassen",
+    "liga_verwalten",
+    "ligen_merge",
+    "meine_liga_einladungen",
+    "meine_ligen",
+    "meine_ligen_heute",
+    "meine_mitspieler",
+    "spieler_info",
+    "spieler_karte",
+    "statistik_tag_schliessen",
+    "statistik_tag_werte"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "ligen",
+   "kod": [
+    "admin-app/components/Antworten.tsx",
+    "admin-app/components/KiPruefung.tsx",
+    "admin-app/components/Namen.tsx",
+    "admin-app/components/Spieler.tsx",
+    "admin-app/components/Testdaten.tsx",
+    "admin-app/components/Zahlen.tsx",
+    "admin-app/lib/antworten.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "tools/ux_pregled.py",
+    "web/components/Duell.tsx",
+    "web/components/DuellProfil.tsx",
+    "web/components/Fahrgast.tsx",
+    "web/components/Fahrtenbuch.tsx",
+    "web/components/LigaExtras.tsx",
+    "web/components/Ligen.tsx",
+    "web/components/Navi.tsx",
+    "web/components/spiel/Tagesbilanz.tsx",
+    "web/components/Spiel.tsx",
+    "web/components/SpielerKarte.tsx",
+    "web/components/Statistik.tsx",
+    "web/lib/server.ts",
+    "web/scripts/supabase-erfolge.mjs",
+    "worker/src/bahnhof.ts",
+    "worker/src/index.ts",
+    "worker/src/seiten.ts",
+    "worker/src/stil.ts"
+   ],
+   "fn": [
+    "admin_liga_umbenennen",
+    "admin_namen",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_testdaten_stand",
+    "daten_export",
+    "duell_detail",
+    "duell_einladbare_ligen",
+    "duell_herausfordern",
+    "duell_liga_einladen",
+    "duell_rangliste",
+    "einladung_info",
+    "fortschritt_berechnen",
+    "fortschritt_nacht",
+    "fs_liga_werte",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_frage",
+    "liga_antworten",
+    "liga_beitreten",
+    "liga_besitzer_nachfolge",
+    "liga_erstellen",
+    "liga_spiel",
+    "liga_statistik",
+    "liga_tabelle",
+    "liga_verwalten",
+    "ligen_merge",
+    "meine_duelle",
+    "meine_liga_einladungen",
+    "meine_ligen",
+    "meine_ligen_heute",
+    "meine_mitspieler",
+    "meine_statistik",
+    "spieler_karte",
+    "statistik_tag_schliessen",
+    "statistik_tag_werte"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "moderation_events",
+   "kod": [],
+   "fn": [
+    "review_entscheiden"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 120,
+   "n": 350,
+   "t": "netz_kanten",
+   "kod": [
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/Rute.tsx",
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/_shared/lib/trassen.ts",
+    "web/lib/trassen.ts",
+    "web/scripts/supabase-netz.mjs"
+   ],
+   "fn": [
+    "admin_generator_stand",
+    "admin_netz",
+    "admin_netz_kante_speichern",
+    "spiel_daten_lesen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 160,
+   "n": 255,
+   "t": "netz_orte",
+   "kod": [
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/Rute.tsx",
+    "admin-app/lib/orte.ts",
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "supabase/functions/_shared/lib/trassen.ts",
+    "web/lib/trassen.ts",
+    "web/scripts/build-data.mjs",
+    "web/scripts/supabase-bahnhof.mjs",
+    "web/scripts/supabase-netz.mjs"
+   ],
+   "fn": [
+    "admin_generator_stand",
+    "admin_netz",
+    "admin_netz_kante_speichern",
+    "admin_netz_namen_speichern",
+    "admin_netz_offen",
+    "admin_netz_ort_speichern",
+    "admin_netz_text_speichern",
+    "admin_netz_uebersetzung_speichern",
+    "admin_spiel_speichern",
+    "admin_trassen_liste",
+    "admin_uebersetzen_stand",
+    "admin_zielgruppen_bereit",
+    "spiel_daten_lesen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 216,
+   "n": 765,
+   "t": "netz_texte",
+   "kod": [
+    "web/lib/liga.ts",
+    "web/scripts/build-data.mjs"
+   ],
+   "fn": [
+    "admin_netz",
+    "admin_netz_namen_speichern",
+    "admin_netz_offen",
+    "admin_netz_text_speichern",
+    "admin_netz_uebersetzung_speichern",
+    "admin_sprachen_stand",
+    "admin_uebersetzen_stand",
+    "admin_zielgruppen_bereit",
+    "spiel_daten_lesen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "paddle_events",
+   "kod": [],
+   "fn": [
+    "paddle_ereignis"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "partner_spieler",
+   "kod": [],
+   "fn": [
+    "partner_bericht",
+    "partner_fahrt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "partner_start",
+   "kod": [],
+   "fn": [
+    "admin_partner",
+    "partner_bericht",
+    "startseite_gesehen",
+    "statistik_start_werte"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 304,
+   "n": 1,
+   "t": "profiles",
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "supabase/functions/_shared/fahrgast.ts",
+    "tools/ux_pregled.py",
+    "web/components/Proslava.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "abzeichen_info",
+    "abzeichen_setzen",
+    "admin_fahrscheine_geben",
+    "admin_loeschen_info",
+    "admin_namen",
+    "admin_sperre_setzen",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_spieler_loeschen",
+    "admin_spieler_suche",
+    "admin_spitzname_entfernen",
+    "anzeige_name",
+    "anzeige_sprache",
+    "bahnhof_seite",
+    "daten_export_fortschritt",
+    "duell_herausfordern",
+    "duell_profil",
+    "erfolge_gefeiert",
+    "erfolge_neu",
+    "fortschritt_alle",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fortschritt_fahrt",
+    "fortschritt_gruppe_spieler",
+    "fortschritt_teil",
+    "fs_zone",
+    "handle_new_user",
+    "heimat_regio",
+    "inhalt_sprache_setzen",
+    "mein_fortschritt",
+    "mein_status",
+    "meine_mitspieler",
+    "meine_spiele",
+    "meine_statistik",
+    "merge_accounts",
+    "neue_fahrgast_nr",
+    "online_einstellen",
+    "online_melden",
+    "paddle_ereignis",
+    "spieler_blockieren",
+    "spieler_karte",
+    "spieler_zielgruppe",
+    "sprachen_einstellen",
+    "startseite_gesehen",
+    "statistik_privat_einstellen",
+    "ui_sprache_von",
+    "zeitzone_melden",
+    "zielgruppe_merken"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "punkte_buchungen",
+   "kod": [],
+   "fn": [
+    "admin_spieler_export",
+    "daten_export_fortschritt",
+    "fahrt_punkte",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fortschritt_fahrt",
+    "fortschritt_gruppe_ende",
+    "fortschritt_gruppe_spieler",
+    "fortschritt_nacht",
+    "fs_stufen",
+    "mein_fortschritt",
+    "meine_statistik"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "punkte_monat",
+   "kod": [],
+   "fn": [
+    "liga_monat",
+    "meine_ligen_heute",
+    "punkte_zaehler_aendern"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "punkte_stand",
+   "kod": [],
+   "fn": [
+    "admin_spieler",
+    "fs_summe",
+    "punkte_zaehler_aendern"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 0,
+   "t": "recalc_jobs",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_system",
+    "apply_recalc",
+    "claim_recalc_jobs",
+    "kandidat_eintragen",
+    "recalc_enqueue",
+    "recalc_tag"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 1,
+   "t": "server_geheimnisse",
+   "kod": [
+    "worker/src/index.ts"
+   ],
+   "fn": [
+    "admin_system",
+    "zeitzone_melden"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 72,
+   "n": 191,
+   "t": "spiel_felder",
+   "kod": [],
+   "fn": [
+    "erfolge_laden",
+    "fortschritt_berechnen",
+    "fortschritt_fahrt",
+    "meine_statistik"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 1,
+   "t": "spiel_regeln",
+   "kod": [
+    "admin-app/components/RegelnSpiel.tsx",
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/_shared/lib/fahrt.ts",
+    "web/lib/fahrt.ts",
+    "web/scripts/spiele.mjs",
+    "web/scripts/supabase-sponsoren.mjs",
+    "web/scripts/supabase-sync.mjs",
+    "web/scripts/texte-pruefen.mjs"
+   ],
+   "fn": [
+    "admin_regeln",
+    "admin_regeln_speichern",
+    "spiel_regeln_lesen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 0,
+   "t": "spiel_zielgruppen",
+   "kod": [],
+   "fn": [
+    "admin_gruppen_luecken",
+    "admin_netz",
+    "admin_plan_anwenden",
+    "admin_spiel_speichern",
+    "tag_erstellen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 3,
+   "t": "spiele",
+   "kod": [
+    "admin-app/components/AdminApp.tsx",
+    "admin-app/components/Antworten.tsx",
+    "admin-app/components/Bestand.tsx",
+    "admin-app/components/Heute.tsx",
+    "admin-app/components/Izdanja.tsx",
+    "admin-app/components/KiPruefung.tsx",
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/Partner.tsx",
+    "admin-app/components/PartnerBericht.tsx",
+    "admin-app/components/RegelnSpiel.tsx",
+    "admin-app/components/Rute.tsx",
+    "admin-app/components/Shell.tsx",
+    "admin-app/components/Spieler.tsx",
+    "admin-app/components/Spielplan.tsx",
+    "admin-app/components/Zahlen.tsx",
+    "admin-app/lib/admin.tsx",
+    "admin-app/lib/antworten.ts",
+    "admin-app/lib/partner.ts",
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts",
+    "supabase/functions/_shared/lib/trassen.ts",
+    "supabase/functions/_shared/lib/typen.ts",
+    "supabase/functions/_shared/spieldaten.ts",
+    "tools/netz.py",
+    "tools/ux_pregled.py",
+    "web/components/Fahrgast.tsx",
+    "web/components/Fahrtenbuch.tsx",
+    "web/components/Gruppe.tsx",
+    "web/components/LigaExtras.tsx",
+    "web/components/Ligen.tsx",
+    "web/components/spiel/allgemein.ts",
+    "web/components/Spiel.tsx",
+    "web/components/SprachKnopf.tsx",
+    "web/components/Statistik.tsx",
+    "web/lib/liga.ts",
+    "web/lib/server.ts",
+    "web/lib/texte.ts",
+    "web/lib/trassen.ts",
+    "web/lib/typen.ts",
+    "web/scripts/build-data.mjs",
+    "web/scripts/pruefen.mjs",
+    "web/scripts/spiele.mjs",
+    "web/scripts/supabase-bahnhof.mjs",
+    "web/scripts/supabase-duell.mjs",
+    "web/scripts/supabase-erfolge.mjs",
+    "web/scripts/supabase-netz.mjs",
+    "web/scripts/supabase-sponsoren.mjs",
+    "web/scripts/supabase-sync.mjs",
+    "web/scripts/texte-sync.mjs",
+    "worker/src/bahnhof.ts",
+    "worker/src/index.ts",
+    "worker/src/seiten.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_bestand",
+    "admin_generator_stand",
+    "admin_gruppen_luecken",
+    "admin_ich",
+    "admin_izdanja_pregled",
+    "admin_ki_pakete",
+    "admin_ligen",
+    "admin_netz",
+    "admin_netz_offen",
+    "admin_netz_ort_speichern",
+    "admin_partner",
+    "admin_partner_speichern",
+    "admin_pending_count",
+    "admin_plan_pruefen",
+    "admin_plan_stand",
+    "admin_plan_tage",
+    "admin_regeln",
+    "admin_spiel_erlaubt",
+    "admin_spiel_neu",
+    "admin_spiel_speichern",
+    "admin_spieler",
+    "admin_statistik",
+    "admin_statistik_spiele",
+    "admin_trassen_liste",
+    "admin_uebersetzen_stand",
+    "admin_zielgruppen_bereit",
+    "complete_hin",
+    "erfolge_laden",
+    "fortschritt_berechnen",
+    "fortschritt_fahrt",
+    "haupt_zielgruppe",
+    "heimat_regio",
+    "liga_gruppen_statistik",
+    "liga_statistik",
+    "liga_tabelle",
+    "mein_status",
+    "meine_ligen_heute",
+    "meine_spiele",
+    "meine_statistik",
+    "pakete_ersetzen",
+    "pakete_erzeugen",
+    "partner_bericht",
+    "plan_rechnen",
+    "recht",
+    "regio_offen",
+    "reisen_fragen",
+    "spiel_daten_lesen",
+    "spiel_haupt",
+    "spiel_sprache",
+    "spiel_zone",
+    "sprachen_einstellen",
+    "standard_spiel",
+    "standard_zone",
+    "startseite_gesehen",
+    "tag_erstellen",
+    "tag_gruppe_erstellen",
+    "tag_gruppe_waehlen",
+    "tage_gruppe_zg",
+    "ui_sprache_von"
+   ],
+   "vw": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "spieler_sperre",
+   "kod": [],
+   "fn": [
+    "admin_sperre",
+    "admin_sperre_aufheben",
+    "admin_sperre_setzen",
+    "admin_spieler_export",
+    "meine_sperre",
+    "sperre_stufe"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "spieler_wissen",
+   "kod": [],
+   "fn": [
+    "admin_spieler",
+    "admin_spieler_export",
+    "katalog_kat_id_umschreiben",
+    "meine_statistik",
+    "wissen_fahrt",
+    "wissen_nacht_fahrt"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "sponsor_buchungen",
+   "kod": [],
+   "fn": [
+    "admin_heute",
+    "admin_partner",
+    "admin_partner_speichern",
+    "admin_partner_storno",
+    "partner_abschliessen",
+    "partner_bericht",
+    "partner_fahrt",
+    "sponsor_klick",
+    "sponsoren",
+    "sponsoren_laden"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "sponsor_klicks",
+   "kod": [],
+   "fn": [
+    "partner_bericht",
+    "sponsor_klick"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 1,
+   "t": "sponsor_konfig",
+   "kod": [],
+   "fn": [
+    "admin_partner",
+    "admin_partner_konfig",
+    "sponsoren",
+    "sponsoren_laden"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "statistik_fahrzeug_tag",
+   "kod": [],
+   "fn": [
+    "admin_partner",
+    "partner_bericht",
+    "statistik_fahrzeuge_berechnen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "statistik_start_tag",
+   "kod": [],
+   "fn": [
+    "admin_partner",
+    "partner_bericht",
+    "statistik_fahrzeuge_berechnen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "statistik_tag",
+   "kod": [],
+   "fn": [
+    "admin_heute",
+    "admin_statistik",
+    "admin_system",
+    "statistik_fahrt",
+    "statistik_plus",
+    "statistik_tag_aktivzahlen",
+    "statistik_tag_schliessen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "tag_pakete",
+   "kod": [],
+   "fn": [
+    "admin_bestand",
+    "admin_ed_entfernen",
+    "admin_generator_stand",
+    "admin_plan_anwenden",
+    "admin_plan_pruefen",
+    "katalog_kat_id_umschreiben",
+    "pakete_ersetzen",
+    "pakete_erzeugen",
+    "tag_erstellen",
+    "tag_gruppe_erstellen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 16,
+   "n": 0,
+   "t": "tag_trassen",
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_generator_stand",
+    "admin_plan_anwenden",
+    "admin_plan_pruefen",
+    "admin_plan_stand",
+    "admin_spiel_speichern",
+    "admin_trassen_liste",
+    "pakete_ersetzen",
+    "plan_rechnen",
+    "tag_erstellen"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 24,
+   "n": 0,
+   "t": "testdaten_spieler",
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [
+    "admin_testdaten_stand",
+    "testdaten_fahrschein"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 64,
+   "n": 49,
+   "t": "ui_sprachen",
+   "kod": [],
+   "fn": [
+    "admin_sprache_menue_setzen",
+    "admin_sprachen_stand",
+    "admin_ui_stand",
+    "admin_ui_text_speichern",
+    "admin_ui_texte",
+    "admin_ui_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "erfolg_text",
+    "ui_texte_export",
+    "ui_texte_import"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 11904,
+   "n": 55436,
+   "t": "ui_texte",
+   "kod": [
+    "web/scripts/texte-sync.mjs"
+   ],
+   "fn": [
+    "admin_sprachen_stand",
+    "admin_ui_offen",
+    "admin_ui_stand",
+    "admin_ui_text_speichern",
+    "admin_ui_texte",
+    "admin_ui_uebersetzung_speichern",
+    "admin_zielgruppen_bereit",
+    "ui_texte_export",
+    "ui_texte_import",
+    "ui_texte_sync"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 8,
+   "n": 0,
+   "t": "wissen_tag_fertig",
+   "kod": [],
+   "fn": [
+    "admin_system",
+    "wissen_nacht"
+   ],
+   "vw": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "kb": 32,
+   "n": 12,
+   "t": "zielgruppen",
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx",
+    "admin-app/components/Gruppen.tsx",
+    "admin-app/components/Izdanja.tsx",
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/Partner.tsx",
+    "admin-app/components/SpielNeu.tsx",
+    "admin-app/components/ZielgruppenBereit.tsx",
+    "supabase/functions/fahrt/index.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "admin_duell_izdanje_status_setzen",
+    "admin_ed_antwort_neu",
+    "admin_ed_antwort_speichern",
+    "admin_ed_frage",
+    "admin_ed_frage_speichern",
+    "admin_ed_fragen",
+    "admin_ed_kopieren",
+    "admin_ed_optionen",
+    "admin_gruppen_luecken",
+    "admin_izdanja_pregled",
+    "admin_partner_speichern",
+    "admin_plan_anwenden",
+    "admin_plan_stand",
+    "admin_spiel_neu",
+    "admin_spiel_speichern",
+    "admin_zielgruppen_bereit",
+    "anzeige_sprache",
+    "inhalt_sprache_setzen",
+    "katalog_antwort_text",
+    "katalog_izdanja_zahlen",
+    "pakete_erzeugen",
+    "plan_rechnen",
+    "reisen_fragen",
+    "tag_erstellen",
+    "tag_gruppe_erstellen",
+    "tag_gruppe_waehlen",
+    "zielgruppe_merken",
+    "zielgruppe_waehlen"
+   ],
+   "vw": [
+    "katalog_fragen_spiel"
+   ],
+   "cron": false,
+   "nitko": false
+  }
+ ],
+ "funkcije": [
+  {
+   "f": "abzeichen_info",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "spieler_info",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "abzeichen_setzen",
+   "inacice": [
+    "p_liste text[]"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_antworten_tag",
+   "inacice": [
+    "p_datum date, p_spiel text, p_sprache text, p_zielgruppe text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/TagesAntworten.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_bestand",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Bestand.tsx",
+    "admin-app/components/Heute.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_bp_setzen",
+   "inacice": [
+    "p_schluessel text, p_wert numeric"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Regeln.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_code_info",
+   "inacice": [
+    "p_code text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Fragen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_decide",
+   "inacice": [
+    "p_review bigint, p_action text, p_canonical text, p_reason text, p_grund text, p_kod text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Antworten.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_duell_izdanje_status_setzen",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_status text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Izdanja.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_antwort_aktiv",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_code text, p_aktiv boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx",
+    "admin-app/components/EditorKi.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_antwort_neu",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_frage_code text, p_name text, p_aliase text[], p_pv integer, p_quelle text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx",
+    "admin-app/components/EditorKi.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_antwort_speichern",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_code text, p_name text, p_aliase text[], p_pv integer, p_quelle text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx",
+    "admin-app/components/EditorKi.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_entfernen",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_codes text[]"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_frage",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_code text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_frage_speichern",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_code text, p_frage text, p_grenzen text, p_geltung text, p_art text, p_freigabe boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_fragen",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_gruppe text, p_suche text, p_status text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_freigabe",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_codes text[], p_freigabe boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_kopieren",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_codes text[], p_ziel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_optionen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx",
+    "admin-app/components/Gruppen.tsx",
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/Partner.tsx",
+    "admin-app/components/SpielNeu.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ed_umziehen",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_codes text[], p_ziel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/EditorKatalog.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_einstellungen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Regeln.tsx",
+    "admin-app/components/Testdaten.tsx"
+   ],
+   "fn": [
+    "admin_einstellungen_setzen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_einstellungen_setzen",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Regeln.tsx",
+    "admin-app/components/Testdaten.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_erfolg_setzen",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/RegelnErfolge.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_erfolge",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Regeln.tsx",
+    "admin-app/components/RegelnErfolge.tsx"
+   ],
+   "fn": [
+    "admin_bp_setzen",
+    "admin_erfolg_setzen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_erstattung_erledigen",
+   "inacice": [
+    "p_id bigint, p_betrag_cent integer, p_ref text, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Erstattungen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_erstattungen",
+   "inacice": [
+    "p_alle boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Erstattungen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_fahrscheine",
+   "inacice": [
+    "p_von date, p_bis date"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Zahlen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_fahrscheine_geben",
+   "inacice": [
+    "p_user uuid, p_menge integer, p_gruppe boolean, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_frage",
+   "inacice": [
+    "p_review bigint"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Antworten.tsx",
+    "admin-app/lib/antworten.ts"
+   ],
+   "fn": [
+    "admin_vorschlaege"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_fragen_uebersicht",
+   "inacice": [
+    "p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Fragen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_generator_stand",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Generator.tsx",
+    "admin-app/components/Rute.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_gruppe_name_setzen",
+   "inacice": [
+    "p_zielgruppe text, p_kod text, p_name text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Gruppen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_gruppen_luecken",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Generator.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_gruppen_namen",
+   "inacice": [
+    "p_zielgruppe text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Gruppen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_heute",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Heute.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ich",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/AdminApp.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_inhalt_sprachen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Fragen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_izdanja_pregled",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Izdanja.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_izdanje_status_setzen",
+   "inacice": [
+    "p_zielgruppe text, p_edition text, p_status text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Izdanja.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ki_paket",
+   "inacice": [
+    "p_liga text, p_von integer, p_bis integer, p_limit integer, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/KiPruefung.tsx",
+    "admin-app/lib/antworten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ki_pakete",
+   "inacice": [
+    "p_spiel text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/KiPruefung.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_lernen_offen",
+   "inacice": [
+    "p_sprache text, p_limit integer, p_nach text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UebersetzungBatch.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_lernen_speichern",
+   "inacice": [
+    "p_sprache text, p_w jsonb, p_s jsonb, p_f jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UebersetzungBatch.tsx",
+    "admin-app/lib/uebersetzung.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_liga_umbenennen",
+   "inacice": [
+    "p_liga uuid, p_name text, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Namen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ligen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Antworten.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_loeschen_info",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_namen",
+   "inacice": [
+    "p_limit integer"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Namen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/RutenKarte.tsx",
+    "admin-app/lib/orte.ts"
+   ],
+   "fn": [
+    "admin_netz_kante_speichern",
+    "admin_netz_namen_speichern",
+    "admin_netz_ort_speichern",
+    "admin_netz_text_speichern",
+    "admin_spiel_speichern"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz_kante_speichern",
+   "inacice": [
+    "p_spiel text, p_a text, p_b text, p_km numeric"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Netz.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz_namen_speichern",
+   "inacice": [
+    "p_spiel text, p_sprache text, p_namen jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Netz.tsx",
+    "admin-app/components/NetzNamen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz_offen",
+   "inacice": [
+    "p_sprache text, p_limit integer, p_nach text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UebersetzungBatch.tsx",
+    "admin-app/lib/uebersetzung.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz_ort_speichern",
+   "inacice": [
+    "p_spiel text, p_ort jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Netz.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz_text_speichern",
+   "inacice": [
+    "p_spiel text, p_ort text, p_sprache text, p_gruss text, p_text text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Netz.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_netz_uebersetzung_speichern",
+   "inacice": [
+    "p_sprache text, p_zeilen jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UebersetzungBatch.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_partner",
+   "inacice": [
+    "p_von date, p_wochen integer"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Partner.tsx",
+    "admin-app/components/PartnerBericht.tsx",
+    "admin-app/lib/partner.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_partner_bericht",
+   "inacice": [
+    "p_id text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/PartnerBericht.tsx",
+    "admin-app/lib/partner.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_partner_konfig",
+   "inacice": [
+    "p_tkp numeric"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Partner.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_partner_speichern",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Partner.tsx",
+    "admin-app/lib/partner.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_partner_storno",
+   "inacice": [
+    "p_id text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Partner.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_pending_count",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/AdminApp.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_plan_anwenden",
+   "inacice": [
+    "p_spiel text, p_zielgruppe text, p_izdanja text[], p_ab date, p_tage integer"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/PlanPitanja.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_plan_pruefen",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Generator.tsx",
+    "admin-app/components/Rute.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_plan_stand",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/PlanPitanja.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_plan_tage",
+   "inacice": [
+    "p_spiel text, p_zielgruppe text, p_von date, p_bis date"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/PlanPitanja.tsx"
+   ],
+   "fn": [
+    "admin_plan_anwenden"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_plan_vorschau",
+   "inacice": [
+    "p_spiel text, p_zielgruppe text, p_izdanja text[], p_ab date, p_tage integer"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/PlanPitanja.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_protokoll_liste",
+   "inacice": [
+    "p_user uuid, p_limit integer"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Protokoll.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_protokoll_schreiben",
+   "inacice": [
+    "p_aktion text, p_user uuid, p_ziel text, p_daten jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_duell_izdanje_status_setzen",
+    "admin_ed_antwort_aktiv",
+    "admin_ed_antwort_neu",
+    "admin_ed_antwort_speichern",
+    "admin_ed_entfernen",
+    "admin_ed_frage_speichern",
+    "admin_ed_freigabe",
+    "admin_ed_kopieren",
+    "admin_ed_umziehen",
+    "admin_erstattung_erledigen",
+    "admin_fahrscheine_geben",
+    "admin_gruppe_name_setzen",
+    "admin_izdanje_status_setzen",
+    "admin_lernen_speichern",
+    "admin_liga_umbenennen",
+    "admin_netz_kante_speichern",
+    "admin_netz_namen_speichern",
+    "admin_netz_ort_speichern",
+    "admin_netz_text_speichern",
+    "admin_netz_uebersetzung_speichern",
+    "admin_plan_anwenden",
+    "admin_regeln_speichern",
+    "admin_sperre_aufheben",
+    "admin_sperre_setzen",
+    "admin_spiel_neu",
+    "admin_spiel_speichern",
+    "admin_spieler_export",
+    "admin_spieler_loeschen",
+    "admin_spitzname_entfernen",
+    "admin_sprache_menue_setzen",
+    "admin_tage_erzeugen",
+    "admin_tage_loeschen",
+    "admin_uebersetzung_speichern",
+    "admin_ui_text_speichern",
+    "admin_ui_uebersetzung_speichern"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_queue",
+   "inacice": [
+    "p_status text, p_from date, p_limit integer, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Antworten.tsx",
+    "admin-app/lib/antworten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_regeln",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/RegelnSpiel.tsx"
+   ],
+   "fn": [
+    "admin_regeln_speichern"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_regeln_speichern",
+   "inacice": [
+    "p_spiel text, p_regeln jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/RegelnSpiel.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_review_erlaubt",
+   "inacice": [
+    "p_review bigint"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_decide",
+    "admin_frage",
+    "admin_vorschlaege"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_sperre",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_sperre_aufheben",
+   "inacice": [
+    "p_user uuid, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_sperre_setzen",
+   "inacice": [
+    "p_user uuid, p_stufe text, p_grund text, p_tage integer, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spiel_erlaubt",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/lib/admin.tsx"
+   ],
+   "fn": [
+    "admin_bestand",
+    "admin_generator_stand",
+    "admin_gruppen_luecken",
+    "admin_heute",
+    "admin_ki_paket",
+    "admin_ki_pakete",
+    "admin_ligen",
+    "admin_plan_anwenden",
+    "admin_plan_pruefen",
+    "admin_plan_stand",
+    "admin_plan_tage",
+    "admin_plan_vorschau",
+    "admin_queue",
+    "admin_review_erlaubt",
+    "admin_statistik_spiele",
+    "admin_tage_erzeugen",
+    "admin_tage_loeschen",
+    "admin_tage_loeschen_info",
+    "admin_trassen_liste"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spiel_neu",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/SpielNeu.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spiel_speichern",
+   "inacice": [
+    "p_spiel text, p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Netz.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spieler",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spieler_export",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spieler_loeschen",
+   "inacice": [
+    "p_user uuid, p_bestaetigung text, p_grund text, p_abo_gekuendigt boolean, p_erstattung_cent integer, p_ref text, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spieler_suche",
+   "inacice": [
+    "p_text text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_spitzname_entfernen",
+   "inacice": [
+    "p_user uuid, p_notiz text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Namen.tsx",
+    "admin-app/components/Spieler.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_sprache_menue_setzen",
+   "inacice": [
+    "p_code text, p_an boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/SprachenImSpiel.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_sprachen_stand",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/SprachenImSpiel.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_statistik",
+   "inacice": [
+    "p_von date, p_bis date, p_gruppe text, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Zahlen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_statistik_spiele",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Zahlen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_system",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/System.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_tage_erzeugen",
+   "inacice": [
+    "p_spiel text, p_ab date, p_bis date, p_ersetzen boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Generator.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_tage_loeschen",
+   "inacice": [
+    "p_spiel text, p_ab date, p_bis date, p_bestaetigung text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Generator.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_tage_loeschen_info",
+   "inacice": [
+    "p_spiel text, p_ab date, p_bis date"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Generator.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_testdaten_stand",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Testdaten.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_trassen_liste",
+   "inacice": [
+    "p_spiel text, p_ab date, p_tage integer"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Rute.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_uebersetzen_offen",
+   "inacice": [
+    "p_art text, p_sprache text, p_limit integer, p_nach text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Uebersetzen.tsx",
+    "admin-app/components/UebersetzungBatch.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_uebersetzen_stand",
+   "inacice": [
+    "p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Uebersetzen.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_uebersetzung_speichern",
+   "inacice": [
+    "p_art text, p_sprache text, p_zeilen jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Uebersetzen.tsx",
+    "admin-app/components/UebersetzungBatch.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ui_offen",
+   "inacice": [
+    "p_bereich text, p_sprache text, p_limit integer, p_nach text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UebersetzungBatch.tsx",
+    "admin-app/lib/uebersetzung.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ui_sprache_setzen",
+   "inacice": [
+    "p_ui text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Shell.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ui_stand",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UiTexte.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ui_text_speichern",
+   "inacice": [
+    "p_bereich text, p_schluessel text, p_sprache text, p_wert jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UiTexte.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ui_texte",
+   "inacice": [
+    "p_bereich text, p_sprache text, p_filter text, p_suche text, p_limit integer, p_nach text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UiTexte.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_ui_uebersetzung_speichern",
+   "inacice": [
+    "p_bereich text, p_sprache text, p_zeilen jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/UebersetzungBatch.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_vorschlaege",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/KiPruefung.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "admin_zielgruppen_bereit",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/ZielgruppenBereit.tsx"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "andenken_anzahl",
+   "inacice": [
+    "p_prag numeric, p_wert numeric, p_erreicht boolean"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_berechnen",
+    "fs_stufen",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "answer_daily_stats_kod",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "answer_daily_stats"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "answer_entries_from_answer",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journey_answers"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "antwort_zaehler_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers",
+    "stats_berechnen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "anzeige_name",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_fahrscheine_geben",
+    "admin_namen",
+    "admin_sperre_aufheben",
+    "admin_sperre_setzen",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_spieler_suche",
+    "admin_spitzname_entfernen",
+    "daten_export",
+    "duell_detail",
+    "duell_fahrtenbuch",
+    "duell_profil",
+    "duell_rangliste",
+    "duell_suchen",
+    "einladung_info",
+    "gruppe_angebot",
+    "gruppe_detail",
+    "liga_gruppen",
+    "liga_gruppen_statistik",
+    "liga_monat",
+    "liga_statistik",
+    "liga_tabelle",
+    "meine_duelle",
+    "meine_liga_einladungen",
+    "meine_ligen",
+    "meine_ligen_heute",
+    "meine_mitspieler",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "anzeige_sprache",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "duell_antwort_intern",
+    "duell_detail",
+    "duell_frage",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_frage",
+    "liga_antworten",
+    "meine_meldungen",
+    "meine_statistik"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "apply_recalc",
+   "inacice": [
+    "p_job bigint, p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "archiv_offen",
+   "inacice": [
+    "p_user uuid, p_datum date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": true
+  },
+  {
+   "f": "bahnhof_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "bahnhof_fahrt_werte",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnhof_fahrt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "bahnhof_liste",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "bahnhof_seite",
+   "inacice": [
+    "p_id text, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "bahnpunkte_tauschen",
+   "inacice": [
+    "p_art text, p_anzahl integer"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "bin_tester",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/spiel/allgemein.ts",
+    "web/lib/server.ts",
+    "web/lib/testmodus.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "claim_recalc_jobs",
+   "inacice": [
+    "p_limit integer, p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "complete_hin",
+   "inacice": [
+    "p_owner uuid, p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "daten_export",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "daten_export_fortschritt",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "details_loeschen",
+   "inacice": [
+    "p_max integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "f": "duell_ablauf",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_annehmen",
+    "duell_bestaetigen",
+    "duell_detail",
+    "duell_frage",
+    "duell_herausfordern",
+    "duell_link_annehmen",
+    "duell_link_erstellen",
+    "duell_offen_erstellen",
+    "duell_revanche",
+    "duell_runde_waehlen",
+    "duell_suchen",
+    "meine_duelle"
+   ],
+   "okidac": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "f": "duell_ablehnen",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_abschliessen",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antwort_intern"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_aktive",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_grenzen",
+    "duell_suchen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_annehmen",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_antwort_intern",
+   "inacice": [
+    "p_duell uuid, p_uid uuid, p_nr integer, p_pos integer, p_antwort integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antworten",
+    "duell_frage"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_antworten",
+   "inacice": [
+    "p_duell uuid, p_runde integer, p_pos integer, p_antwort integer"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "daten_export",
+    "duell_antwort_intern",
+    "duell_anzahl",
+    "duell_detail",
+    "duell_frage",
+    "duell_merge",
+    "duell_profil",
+    "duell_themen_stat",
+    "fortschritt_berechnen",
+    "fortschritt_duell",
+    "fs_duell_aenderung",
+    "fs_duell_fenster",
+    "spieler_karte",
+    "statistik_aktiv",
+    "statistik_tag_werte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_anzahl",
+   "inacice": [
+    "p_duell uuid, p_nr integer, p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antwort_intern",
+    "duell_detail",
+    "duell_schritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_beendete",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_profil",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_bestaetigen",
+   "inacice": [
+    "p_duell uuid, p_ja boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_blockiert",
+   "inacice": [
+    "p_a uuid, p_b uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_herausfordern",
+    "duell_liga_einladen",
+    "duell_link_annehmen",
+    "duell_revanche",
+    "duell_suchen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_detail",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "duell_annehmen",
+    "duell_frage"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_dran",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_einladbare_ligen",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_eroeffner",
+   "inacice": [
+    "d duelle, p_nr integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_detail"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_fahrtenbuch",
+   "inacice": [
+    "p_von date, p_bis date"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_frage",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "admin_code_info",
+    "duell_runde_waehlen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_frage_passt",
+   "inacice": [
+    "p_frage_zg text, p_duell_zg text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_frei",
+    "duell_runde_vorbereiten",
+    "gruppe_angebot",
+    "gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_fragen_nur_quelle",
+   "inacice": [
+    "p_quelle text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/supabase-duell.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_frei",
+   "inacice": [
+    "p_duell uuid, p_bereich text, p_stufe integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_runde_vorbereiten",
+    "duell_runde_waehlen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_gegner",
+   "inacice": [
+    "d duelle, p_uid uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antwort_intern",
+    "duell_beendete",
+    "duell_detail",
+    "duell_einladbare_ligen",
+    "duell_liga_einladen",
+    "duell_merge",
+    "duell_revanche",
+    "duell_suchen",
+    "meine_duelle"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_grenze_pruefen",
+   "inacice": [
+    "p_user uuid, p_ohne uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_annehmen",
+    "duell_herausfordern",
+    "duell_link_annehmen",
+    "duell_link_erstellen",
+    "duell_offen_erstellen",
+    "duell_revanche",
+    "duell_suchen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_grenzen",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_grenze_pruefen",
+    "duell_suchen",
+    "meine_duelle"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_herausfordern",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_inhalt",
+   "inacice": [
+    "p_id text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antwort_intern",
+    "duell_detail",
+    "duell_frage",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_frage"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_konst",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/_shared/lib/testdaten.ts",
+    "web/components/Duell.tsx",
+    "web/lib/testdaten.ts"
+   ],
+   "fn": [
+    "duell_abschliessen",
+    "duell_annehmen",
+    "duell_antwort_intern",
+    "duell_bestaetigen",
+    "duell_detail",
+    "duell_dran",
+    "duell_frage",
+    "duell_frei",
+    "duell_grenzen",
+    "duell_herausfordern",
+    "duell_link_annehmen",
+    "duell_link_erstellen",
+    "duell_offen_erstellen",
+    "duell_profil",
+    "duell_rangliste",
+    "duell_revanche",
+    "duell_suchen",
+    "duell_uid",
+    "gruppe_antwort_intern",
+    "gruppe_erstellen",
+    "gruppe_frage",
+    "meine_duelle",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_liga_einladen",
+   "inacice": [
+    "p_duell uuid, p_liga uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_link_annehmen",
+   "inacice": [
+    "p_code text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_link_code",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_link_erstellen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_master_laden",
+   "inacice": [
+    "p_fragen jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/supabase-duell.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_merge",
+   "inacice": [
+    "p_alt uuid, p_neu uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "ligen_merge"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_offen_erstellen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Duell.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_profil",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/DuellProfil.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_rangliste",
+   "inacice": [
+    "p_liga uuid, p_suche text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/DuellProfil.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_revanche",
+   "inacice": [
+    "p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_runde_vorbereiten",
+   "inacice": [
+    "p_duell uuid, p_nr integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antwort_intern",
+    "duell_bestaetigen",
+    "duell_detail",
+    "duell_herausfordern",
+    "duell_link_erstellen",
+    "duell_offen_erstellen",
+    "duell_revanche",
+    "duell_runde_waehlen",
+    "duell_suchen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_runde_waehlen",
+   "inacice": [
+    "p_duell uuid, p_bereich text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_schritt",
+   "inacice": [
+    "d duelle, p_uid uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_antworten",
+    "duell_detail",
+    "duell_frage",
+    "duell_runde_waehlen",
+    "meine_duelle"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_suche_beenden",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "duell_link_erstellen",
+    "duell_offen_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_suchen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_themen_stat",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_profil",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_uid",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_ablehnen",
+    "duell_annehmen",
+    "duell_antworten",
+    "duell_bestaetigen",
+    "duell_detail",
+    "duell_einladbare_ligen",
+    "duell_frage",
+    "duell_herausfordern",
+    "duell_liga_einladen",
+    "duell_link_annehmen",
+    "duell_link_code",
+    "duell_link_erstellen",
+    "duell_offen_erstellen",
+    "duell_profil",
+    "duell_rangliste",
+    "duell_revanche",
+    "duell_runde_waehlen",
+    "duell_suche_beenden",
+    "duell_suchen",
+    "gruppe_ablehnen",
+    "gruppe_antworten",
+    "gruppe_detail",
+    "gruppe_frage",
+    "liga_gruppen",
+    "liga_gruppen_statistik",
+    "meine_duelle"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "duell_zielgruppe_pruefen",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "einladung_code",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "liga_erstellen",
+    "liga_verwalten"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "einladung_info",
+   "inacice": [
+    "p_code text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "liga_beitreten"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "entitlements_merge",
+   "inacice": [
+    "p_alt uuid, p_neu uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erfolg_basis_sprache",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_erfolg_setzen",
+    "erfolge_oeffentlich",
+    "ui_sprache_von"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erfolg_text",
+   "inacice": [
+    "p_familie text, p_sprache text, p_feld text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "abzeichen_info",
+    "admin_erfolg_setzen",
+    "erfolge_neu",
+    "erfolge_oeffentlich",
+    "fahrt_punkte",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erfolge_gefeiert",
+   "inacice": [
+    "p_bis timestamp with time zone"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Proslava.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erfolge_laden",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/supabase-erfolge.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erfolge_neu",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Proslava.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erfolge_oeffentlich",
+   "inacice": [
+    "p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/erfolge.ts",
+    "worker/src/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erstattung_trg_abo",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "entitlements"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "erstattung_vorschlag",
+   "inacice": [
+    "p_plan text, p_bis timestamp with time zone"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_loeschen_info",
+    "admin_spieler_loeschen",
+    "erstattung_trg_abo"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrschein_abbuchen",
+   "inacice": [
+    "p_user uuid, p_duell uuid, p_streng boolean"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_duell_neu",
+    "fs_suche_neu"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrschein_buchung_rueck",
+   "inacice": [
+    "p_buchung uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fahrschein_rueck",
+    "fs_suche_ende"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrschein_rueck",
+   "inacice": [
+    "p_duell uuid, p_ausser uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Duell.tsx"
+   ],
+   "fn": [
+    "fs_duell_aenderung"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrscheine_auffuellen",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnpunkte_tauschen",
+    "fahrschein_abbuchen",
+    "fahrscheine_stand",
+    "fs_gruppe_abbuchen",
+    "fs_nach_antwort",
+    "fs_nach_fahrt",
+    "fs_nach_gruppe"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrscheine_stand",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Fahrscheine.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrt_hist_aendern",
+   "inacice": [
+    "p_offer bigint, p_dir text, p_result jsonb, p_delta integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "apply_recalc",
+    "fahrt_hist_fahrt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrt_hist_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrt_merkmale_setzen",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrt_punkte",
+   "inacice": [
+    "p_spiel text, p_datum date"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fahrt_sprache",
+   "inacice": [
+    "p_sprache text, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_antworten_tag",
+    "antwort_zaehler_fahrt",
+    "apply_recalc",
+    "meine_fahrt_gleich",
+    "wissen_nacht_fahrt",
+    "zaehler_neu_aus_fahrten"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "favorit_setzen",
+   "inacice": [
+    "p_spiel text, p_d date, p_an boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_alle",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/supabase-erfolge.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_berechnen",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts",
+    "web/components/Erfolge.tsx",
+    "web/scripts/supabase-erfolge.mjs"
+   ],
+   "fn": [
+    "fortschritt_sicher",
+    "test_heute_loeschen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_duell",
+   "inacice": [
+    "p_duell uuid, p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_duelle"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_gruppe_ende",
+   "inacice": [
+    "p_gruppe uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_gruppe"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_gruppe_spieler",
+   "inacice": [
+    "p_gruppe uuid, p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_gruppe"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_nacht",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_sicher",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "fortschritt_alle",
+    "fortschritt_teil"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_teil",
+   "inacice": [
+    "p_ab integer, p_anzahl integer"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/supabase-erfolge.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fortschritt_zustand_neu",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_sicher"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "frage_aus_tag",
+   "inacice": [
+    "p_offer bigint, p_question text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "reisen_fragen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fragen_texte",
+   "inacice": [
+    "p_ids text[], p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "admin_frage",
+    "tag_sprache_texte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_abo",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Zahlen.tsx"
+   ],
+   "fn": [
+    "fahrscheine_stand"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_alle_fahrten",
+   "inacice": [
+    "p_user uuid, p_datum date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fahrscheine_auffuellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_duell_aenderung",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_duell_fenster",
+   "inacice": [
+    "p_user uuid, p_fenster text, p_tz text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fahrscheine_auffuellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_duell_neu",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [
+    "duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_fahrten_fenster",
+   "inacice": [
+    "p_user uuid, p_datum date, p_tz text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fahrscheine_auffuellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_fehler",
+   "inacice": [
+    "p_user uuid, p_wo text, p_text text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "erstattung_trg_abo",
+    "fortschritt_gruppe_ende",
+    "fortschritt_nacht",
+    "fs_trg_answers",
+    "fs_trg_duelle",
+    "fs_trg_fenster",
+    "fs_trg_gruppe",
+    "fs_trg_liga",
+    "punkte_trg_zaehler",
+    "review_trg_ohne_eintrag",
+    "st_trg_duell_antwort",
+    "st_trg_duelle",
+    "wissen_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_frei_bestand",
+   "inacice": [
+    "p_user uuid",
+    "p_user uuid, p_gruppe boolean"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnpunkte_tauschen",
+    "fahrscheine_auffuellen",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_getauscht",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_guthaben",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_gruppe_abbuchen",
+   "inacice": [
+    "p_user uuid, p_gruppe uuid, p_anzahl integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_guthaben",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_spieler",
+    "bahnpunkte_tauschen",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_im_fenster",
+   "inacice": [
+    "p_ts timestamp with time zone, p_tz text, p_fenster text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_duell_fenster",
+    "fs_fahrten_fenster"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_liga_werte",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_fahrt",
+    "fs_trg_liga"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_nach_antwort",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duell_antworten"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_nach_fahrt",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journeys"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_nach_gruppe",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "gruppen_teilnehmer"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_plus",
+   "inacice": [
+    "p_user uuid, p_spiel text, p_delta jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_duell",
+    "fortschritt_fahrt",
+    "fortschritt_gruppe_ende",
+    "fortschritt_gruppe_spieler",
+    "fs_trg_fenster"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_reservierung_nutzen",
+   "inacice": [
+    "p_user uuid, p_duell uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_duell_neu"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_stufe",
+   "inacice": [
+    "p_summe integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_spieler",
+    "fahrt_punkte",
+    "liga_monat",
+    "mein_fortschritt",
+    "spieler_info",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_stufe_ab",
+   "inacice": [
+    "p_nr integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_erfolge",
+    "fs_stufe"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_stufen",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_duell",
+    "fortschritt_fahrt",
+    "fortschritt_gruppe_ende",
+    "fortschritt_gruppe_spieler",
+    "fortschritt_nacht",
+    "fs_trg_fenster",
+    "fs_trg_liga"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_suche_ende",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duell_suche"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_suche_neu",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duell_suche"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_summe",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_spieler",
+    "fahrt_punkte",
+    "fs_guthaben",
+    "liga_monat",
+    "mein_fortschritt",
+    "spieler_info",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_text",
+   "inacice": [
+    "p_schluessel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_einstellungen_setzen",
+    "fahrscheine_stand",
+    "fs_im_fenster",
+    "paddle_ereignis"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_trg_answers",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journey_answers"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_trg_duelle",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_trg_fenster",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "fahrscheine"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_trg_gruppe",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "gruppen_teilnehmer",
+    "gruppen_duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_trg_liga",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "liga_mitglieder"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_wert",
+   "inacice": [
+    "p_schluessel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_fahrscheine_geben",
+    "bahnpunkte_tauschen",
+    "erstattung_vorschlag",
+    "fahrschein_buchung_rueck",
+    "fahrscheine_auffuellen",
+    "fahrscheine_stand",
+    "fs_fahrten_fenster",
+    "gruppe_angebot",
+    "gruppe_antwort_intern",
+    "gruppe_erstellen",
+    "mein_fortschritt",
+    "paddle_ereignis",
+    "probe_starten"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "fs_zone",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_fahrtenbuch",
+    "fahrscheine_auffuellen",
+    "fahrscheine_stand",
+    "fortschritt_berechnen",
+    "fortschritt_gruppe_spieler",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "game_date_open",
+   "inacice": [
+    "p_date date",
+    "p_date date, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "complete_hin",
+    "reisen_offen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "game_today",
+   "inacice": [
+    "p_spiel text",
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_bestand",
+    "admin_gruppen_luecken",
+    "admin_heute",
+    "admin_partner",
+    "admin_partner_speichern",
+    "admin_partner_storno",
+    "admin_plan_pruefen",
+    "admin_plan_stand",
+    "admin_spiel_neu",
+    "admin_statistik",
+    "admin_system",
+    "admin_testdaten_stand",
+    "archiv_offen",
+    "bahnhof_liste",
+    "bahnhof_seite",
+    "details_loeschen",
+    "erfolge_gefeiert",
+    "erfolge_neu",
+    "fahrscheine_auffuellen",
+    "fahrscheine_stand",
+    "favorit_setzen",
+    "fortschritt_berechnen",
+    "fortschritt_nacht",
+    "fortschritt_zustand_neu",
+    "game_date_open",
+    "kandidat_eintragen",
+    "kandidat_waehlen",
+    "liga_antworten",
+    "liga_monat",
+    "liga_statistik",
+    "liga_tabelle",
+    "meine_ligen_heute",
+    "meine_meldungen",
+    "meine_statistik",
+    "partner_abschliessen",
+    "partner_bericht",
+    "plan_rechnen",
+    "recalc_enqueue",
+    "recalc_impact",
+    "recalc_tag",
+    "reisen_offen",
+    "reisen_tag",
+    "reisen_uebersicht",
+    "spieler_karte",
+    "sponsor_klick",
+    "sponsoren",
+    "sponsoren_laden",
+    "startseite_gesehen",
+    "statistik_fahrzeuge_berechnen",
+    "statistik_nacht",
+    "tage_erzeugen",
+    "tage_gruppe",
+    "tage_gruppe_zg",
+    "wissen_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_ablauf",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "gruppe_dran",
+    "gruppe_frage",
+    "liga_gruppen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_ablehnen",
+   "inacice": [
+    "p_gruppe uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_angebot",
+   "inacice": [
+    "p_liga uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_antwort_intern",
+   "inacice": [
+    "p_gruppe uuid, p_uid uuid, p_pos integer, p_antwort integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "gruppe_antworten",
+    "gruppe_frage"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_antworten",
+   "inacice": [
+    "p_gruppe uuid, p_pos integer, p_antwort integer"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_detail",
+   "inacice": [
+    "p_gruppe uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "gruppe_frage"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_dran",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_ende_pruefen",
+   "inacice": [
+    "p_gruppe uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "gruppe_ablauf",
+    "gruppe_ablehnen",
+    "gruppe_antwort_intern"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_erstellen",
+   "inacice": [
+    "p_liga uuid, p_gegner uuid[], p_themen text[]"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_frage",
+   "inacice": [
+    "p_gruppe uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "gruppe_merge",
+   "inacice": [
+    "p_alt uuid, p_neu uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "ligen_merge"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "handle_new_user",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": true
+  },
+  {
+   "f": "haupt_zielgruppe",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_duell_izdanje_status_setzen",
+    "admin_izdanja_pregled",
+    "admin_partner",
+    "admin_partner_speichern",
+    "duell_frage_passt",
+    "partner_fahrt",
+    "spieler_zielgruppe",
+    "sponsoren"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "heimat_regio",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "tools/ux_pregled.py",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "mein_status"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "inhalt_code_registrieren",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "katalog_fragen",
+    "katalog_antworten",
+    "duell_fragen",
+    "duell_optionen",
+    "lern_begriffe",
+    "lern_fragen",
+    "lern_saetze"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "inhalt_sprache_setzen",
+   "inacice": [
+    "p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "is_admin",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/AdminApp.tsx",
+    "admin-app/lib/admin.tsx",
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_antworten_tag",
+    "admin_bestand",
+    "admin_bp_setzen",
+    "admin_code_info",
+    "admin_decide",
+    "admin_duell_izdanje_status_setzen",
+    "admin_ed_antwort_aktiv",
+    "admin_ed_antwort_neu",
+    "admin_ed_antwort_speichern",
+    "admin_ed_entfernen",
+    "admin_ed_frage",
+    "admin_ed_frage_speichern",
+    "admin_ed_fragen",
+    "admin_ed_freigabe",
+    "admin_ed_kopieren",
+    "admin_ed_optionen",
+    "admin_ed_umziehen",
+    "admin_einstellungen",
+    "admin_einstellungen_setzen",
+    "admin_erfolg_setzen",
+    "admin_erfolge",
+    "admin_erstattung_erledigen",
+    "admin_erstattungen",
+    "admin_fahrscheine",
+    "admin_fahrscheine_geben",
+    "admin_frage",
+    "admin_fragen_uebersicht",
+    "admin_generator_stand",
+    "admin_gruppe_name_setzen",
+    "admin_gruppen_luecken",
+    "admin_gruppen_namen",
+    "admin_heute",
+    "admin_ich",
+    "admin_inhalt_sprachen",
+    "admin_izdanja_pregled",
+    "admin_izdanje_status_setzen",
+    "admin_ki_paket",
+    "admin_ki_pakete",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "admin_liga_umbenennen",
+    "admin_ligen",
+    "admin_loeschen_info",
+    "admin_namen",
+    "admin_netz",
+    "admin_netz_kante_speichern",
+    "admin_netz_namen_speichern",
+    "admin_netz_offen",
+    "admin_netz_ort_speichern",
+    "admin_netz_text_speichern",
+    "admin_netz_uebersetzung_speichern",
+    "admin_partner",
+    "admin_partner_bericht",
+    "admin_partner_konfig",
+    "admin_partner_speichern",
+    "admin_partner_storno",
+    "admin_pending_count",
+    "admin_plan_anwenden",
+    "admin_plan_pruefen",
+    "admin_plan_stand",
+    "admin_plan_tage",
+    "admin_plan_vorschau",
+    "admin_protokoll_liste",
+    "admin_queue",
+    "admin_regeln",
+    "admin_regeln_speichern",
+    "admin_sperre",
+    "admin_sperre_aufheben",
+    "admin_sperre_setzen",
+    "admin_spiel_erlaubt",
+    "admin_spiel_neu",
+    "admin_spiel_speichern",
+    "admin_spieler",
+    "admin_spieler_export",
+    "admin_spieler_loeschen",
+    "admin_spieler_suche",
+    "admin_spitzname_entfernen",
+    "admin_sprache_menue_setzen",
+    "admin_sprachen_stand",
+    "admin_statistik",
+    "admin_statistik_spiele",
+    "admin_system",
+    "admin_tage_erzeugen",
+    "admin_tage_loeschen",
+    "admin_tage_loeschen_info",
+    "admin_testdaten_stand",
+    "admin_trassen_liste",
+    "admin_uebersetzen_offen",
+    "admin_uebersetzen_stand",
+    "admin_uebersetzung_speichern",
+    "admin_ui_offen",
+    "admin_ui_sprache_setzen",
+    "admin_ui_stand",
+    "admin_ui_text_speichern",
+    "admin_ui_texte",
+    "admin_ui_uebersetzung_speichern",
+    "admin_vorschlaege",
+    "admin_zielgruppen_bereit"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ist_angemeldet",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnpunkte_tauschen",
+    "duell_dran",
+    "duell_einladbare_ligen",
+    "duell_herausfordern",
+    "duell_liga_einladen",
+    "duell_profil",
+    "duell_rangliste",
+    "duell_revanche",
+    "duell_uid",
+    "fahrschein_abbuchen",
+    "fahrscheine_auffuellen",
+    "fahrscheine_stand",
+    "gruppe_angebot",
+    "gruppe_erstellen",
+    "liga_antworten",
+    "liga_besitzer_nachfolge",
+    "liga_erstellen",
+    "liga_tabelle",
+    "mein_fortschritt",
+    "meine_ligen",
+    "meine_mitspieler",
+    "meine_sperre",
+    "meine_statistik",
+    "probe_starten",
+    "recht",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ist_tester",
+   "inacice": [
+    "p_uid uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "admin_spieler",
+    "bin_tester"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "journey_answers_kandidat",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journey_answers"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "journey_answers_kod",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journey_answers"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "journey_answers_start_werte",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journey_answers"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "journey_events_immutable",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journey_events"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "journeys_start_werte",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journeys"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "jsonb_plus",
+   "inacice": [
+    "p_a jsonb, p_b jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "meine_statistik",
+    "wissen_fahrt",
+    "wissen_nacht_fahrt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "kandidat_eintragen",
+   "inacice": [
+    "p_journey uuid, p_direction direction, p_position smallint"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "answer_entries_from_answer",
+    "kandidat_waehlen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "kandidat_waehlen",
+   "inacice": [
+    "p_owner uuid, p_journey uuid, p_direction text, p_position smallint, p_nr smallint"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_antwort_kod",
+   "inacice": [
+    "p_question text, p_name text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "answer_daily_stats_kod",
+    "journey_answers_kod",
+    "katalog_antwort_neu",
+    "regel_kod"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_antwort_neu",
+   "inacice": [
+    "p_question text, p_name text, p_upis text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "regel_kod"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_antwort_text",
+   "inacice": [
+    "p_kod text, p_sprache text, p_question text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_frage",
+    "liga_antworten",
+    "meine_meldungen",
+    "reisen_fragen",
+    "wissen_eintrag_sprache"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_frage_text",
+   "inacice": [
+    "p_question text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "meine_meldungen",
+    "wissen_eintrag_sprache"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_izdanja_zahlen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_izdanja_pregled",
+    "admin_izdanje_status_setzen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_kat_id_umschreiben",
+   "inacice": [
+    "p_alt text, p_neu text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_ed_umziehen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_kod_der_frage",
+   "inacice": [
+    "p_question text, p_kod text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "regel_kod"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_stufen_aktualisieren",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_ed_entfernen",
+    "admin_ed_umziehen",
+    "admin_plan_anwenden",
+    "pakete_ersetzen",
+    "tag_erstellen",
+    "tag_gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "katalog_zielgruppe_setzen",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "katalog_antworten",
+    "katalog_antworten_text",
+    "katalog_fragen_text",
+    "katalog_objave"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "lern_paket",
+   "inacice": [
+    "p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "lern_paket_basis",
+   "inacice": [
+    "p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/lernenDaten.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "lern_saetze",
+   "inacice": [
+    "p_sprache text, p_linie text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/lernenDaten.ts",
+    "web/lib/server.ts",
+    "web/scripts/supabase-lernen.mjs"
+   ],
+   "fn": [
+    "admin_code_info",
+    "admin_fragen_uebersicht",
+    "admin_lernen_offen",
+    "admin_lernen_speichern",
+    "lern_paket",
+    "lern_paket_basis",
+    "lern_version"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "lern_struktur",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/lernenDaten.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "lern_version",
+   "inacice": [
+    "p_sprachen text[]"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/lernenDaten.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_antworten",
+   "inacice": [
+    "p_liga uuid, p_user uuid, p_datum date, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_beitreten",
+   "inacice": [
+    "p_code text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "liga_einladung_antworten"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_besitzer_nachfolge",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "liga_mitglieder"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_einladung_antworten",
+   "inacice": [
+    "p_id uuid, p_ja boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_erstellen",
+   "inacice": [
+    "p_name text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_grenzen",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "einladung_info",
+    "liga_beitreten",
+    "liga_erstellen",
+    "meine_ligen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_gruppen",
+   "inacice": [
+    "p_liga uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Gruppe.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_gruppen_statistik",
+   "inacice": [
+    "p_liga uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_monat",
+   "inacice": [
+    "p_liga uuid, p_monat date"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Erfolge.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_spiel",
+   "inacice": [
+    "p_liga uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_berechnen",
+    "fortschritt_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_statistik",
+   "inacice": [
+    "p_liga uuid, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_tabelle",
+   "inacice": [
+    "p_liga uuid, p_datum date, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_verlassen",
+   "inacice": [
+    "p_liga uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "liga_verwalten",
+   "inacice": [
+    "p_liga uuid, p_aktion text, p_wert text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ligen_merge",
+   "inacice": [
+    "p_alt uuid, p_neu uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "mein_archiv",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "tools/ux_pregled.py",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "mein_fortschritt",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Erfolge.tsx",
+    "web/components/Proslava.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "mein_status",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "tools/ux_pregled.py",
+    "web/components/Abo.tsx",
+    "web/components/Gruppe.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "gruppe_detail",
+    "liga_gruppen",
+    "probe_starten"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_duelle",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Duell.tsx",
+    "web/components/spiel/HeuteDuell.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_fahrt_gleich",
+   "inacice": [
+    "p_datum date, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_favoriten",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_liga_einladungen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_ligen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "tools/ux_pregled.py",
+    "web/components/Ligen.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_ligen_heute",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_meldungen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_mitspieler",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Ligen.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_sperre",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Sperre.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_spiele",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Fahrgast.tsx"
+   ],
+   "fn": [
+    "fs_alle_fahrten",
+    "fs_fahrten_fenster",
+    "mein_fortschritt",
+    "sprachen_einstellen",
+    "ui_sprache_von"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "meine_statistik",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Statistik.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "wissen_fahrt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "merge_accounts",
+   "inacice": [
+    "p_alt uuid, p_neu uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "moderation_grund_ok",
+   "inacice": [
+    "p_art text, p_kod text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/Antworten.tsx"
+   ],
+   "fn": [
+    "admin_decide",
+    "admin_vorschlaege"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "neue_fahrgast_nr",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "handle_new_user"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "online_einstellen",
+   "inacice": [
+    "p_an boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "online_melden",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "paddle_ereignis",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/paddle/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "pakete_ersetzen",
+   "inacice": [
+    "p_spiel text, p_zielgruppe text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_plan_anwenden"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "pakete_erzeugen",
+   "inacice": [
+    "p_spiel text, p_seed double precision",
+    "p_spiel text, p_zielgruppe text, p_seed double precision"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_plan_anwenden",
+    "pakete_ersetzen",
+    "tag_erstellen",
+    "tag_gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "partner_abschliessen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "partner_bericht",
+   "inacice": [
+    "p_id text"
+   ],
+   "trig": false,
+   "kod": [
+    "admin-app/components/PartnerBericht.tsx"
+   ],
+   "fn": [
+    "admin_partner_bericht",
+    "partner_abschliessen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "partner_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "partner_zaehlt",
+   "inacice": [
+    "p_uid uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_partner",
+    "partner_fahrt",
+    "startseite_gesehen",
+    "statistik_fahrzeuge_werte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "plan_rechnen",
+   "inacice": [
+    "p_spiel text, p_zielgruppe text, p_izdanja text[], p_ab date, p_tage integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_plan_anwenden",
+    "admin_plan_vorschau"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "probe_starten",
+   "inacice": [
+    "p_regio text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "punkte_trg_zaehler",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "punkte_buchungen"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "punkte_zaehler_aendern",
+   "inacice": [
+    "p_user uuid, p_spiel text, p_am timestamp with time zone, p_delta integer"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "punkte_trg_zaehler"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "recalc_enqueue",
+   "inacice": [
+    "p_review bigint, p_reason text"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "review_entscheiden"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "recalc_impact",
+   "inacice": [
+    "p_review bigint"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_queue"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "recalc_tag",
+   "inacice": [
+    "p_offer bigint, p_reason text"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "recht",
+   "inacice": [
+    "p_user uuid, p_was text, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "web/app/datenschutz/page.tsx",
+    "web/app/impressum/page.tsx",
+    "web/components/Abo.tsx",
+    "web/components/Fahrtenbuch.tsx",
+    "web/components/Rechtliches.tsx",
+    "web/components/Teile.tsx",
+    "worker/src/seiten.ts"
+   ],
+   "fn": [
+    "admin_spieler",
+    "archiv_offen",
+    "duell_grenzen",
+    "duell_profil",
+    "liga_antworten",
+    "liga_grenzen",
+    "liga_gruppen",
+    "liga_gruppen_statistik",
+    "liga_statistik",
+    "liga_tabelle",
+    "mein_archiv",
+    "mein_status",
+    "meine_duelle",
+    "meine_statistik",
+    "probe_starten",
+    "regio_offen",
+    "spieler_karte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "rechte_aktiv",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fahrscheine_auffuellen",
+    "fs_abo",
+    "recht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "regel_kod",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "answer_rules",
+    "answer_reviews"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "regio_offen",
+   "inacice": [
+    "p_datum date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_alle_fahrten",
+    "fs_fahrten_fenster",
+    "liga_tabelle",
+    "mein_status",
+    "recht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_archiv",
+   "inacice": [
+    "p_monat text, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/index.ts",
+    "worker/src/seiten.ts"
+   ],
+   "fn": [
+    "reisen_uebersicht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_fahrten",
+   "inacice": [
+    "p_offer bigint"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnhof_seite",
+    "reisen_archiv",
+    "reisen_tag",
+    "tagesstand"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_fragen",
+   "inacice": [
+    "p_offer bigint, p_mit_stat boolean, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnhof_seite",
+    "reisen_tag"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_histogramm",
+   "inacice": [
+    "p_offer bigint, p_dir text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "reisen_tag",
+    "tagesstand"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_konst",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnhof_seite",
+    "reisen_archiv",
+    "reisen_fragen",
+    "reisen_schwerste",
+    "reisen_tag",
+    "reisen_uebersicht",
+    "reisen_zelle",
+    "tagesstand"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_offen",
+   "inacice": [
+    "p_datum date, p_spiel text",
+    "p_datum date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnhof_liste",
+    "bahnhof_seite",
+    "reisen_archiv",
+    "reisen_tag",
+    "reisen_uebersicht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_schwerste",
+   "inacice": [
+    "p_fragen jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "reisen_tag"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_tag",
+   "inacice": [
+    "p_datum date, p_spiel text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/index.ts",
+    "worker/src/seiten.ts"
+   ],
+   "fn": [
+    "reisen_uebersicht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_uebersicht",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/index.ts",
+    "worker/src/seiten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_vergleich",
+   "inacice": [
+    "p_offer bigint, p_dir text, p_proz numeric, p_radar boolean"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "tagesstand"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "reisen_zelle",
+   "inacice": [
+    "p_n bigint"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "bahnhof_seite",
+    "reisen_tag"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "review_entscheiden",
+   "inacice": [
+    "p_review bigint, p_action text, p_canonical text, p_reason text, p_via text, p_actor uuid, p_kod text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_decide",
+    "admin_vorschlaege"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "review_trg_ohne_eintrag",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "answer_entries"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "rls_auto_enable",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": true
+  },
+  {
+   "f": "row_immutable",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "moderation_events"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sperre_stufe",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "anzeige_name",
+    "duell_blockiert",
+    "kandidat_eintragen",
+    "liga_monat",
+    "liga_tabelle",
+    "meine_ligen_heute",
+    "sperre_trg_duell",
+    "sperre_trg_fahrt",
+    "sperre_trg_gruppe"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sperre_trg_duell",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sperre_trg_fahrt",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "journeys"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sperre_trg_gruppe",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "gruppen_duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spiel_daten_lesen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/build-data.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spiel_haupt",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_bestand",
+    "admin_heute",
+    "admin_queue",
+    "admin_spiel_erlaubt",
+    "fs_alle_fahrten",
+    "fs_fahrten_fenster",
+    "liga_antworten",
+    "liga_statistik",
+    "liga_tabelle",
+    "mein_fortschritt",
+    "meine_ligen_heute",
+    "meine_statistik",
+    "spiel_sprache"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spiel_regeln_lesen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "spiel_daten_lesen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spiel_sprache",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_frage",
+    "admin_spiel_neu",
+    "admin_spiel_speichern",
+    "duell_antwort_intern",
+    "duell_detail",
+    "duell_frage",
+    "fahrt_sprache",
+    "gruppe_antwort_intern",
+    "gruppe_detail",
+    "gruppe_frage",
+    "kandidat_eintragen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spiel_zone",
+   "inacice": [
+    "p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fortschritt_berechnen",
+    "fortschritt_fahrt",
+    "fortschritt_nacht",
+    "game_date_open",
+    "game_today",
+    "punkte_zaehler_aendern",
+    "regio_offen",
+    "startseite_gesehen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spieler_blockieren",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spieler_entblocken",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spieler_info",
+   "inacice": [
+    "p_users uuid[]"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spieler_karte",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/SpielerKarte.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "spieler_zielgruppe",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "duell_suchen",
+    "duell_zielgruppe_pruefen",
+    "gruppe_angebot",
+    "gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sponsor_klick",
+   "inacice": [
+    "p_id text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts",
+    "worker/src/klient.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sponsoren",
+   "inacice": [
+    "p_spiel text",
+    "p_spiel text, p_zielgruppe text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/components/Ansichten.tsx",
+    "web/components/FahrzeugBild.tsx",
+    "web/components/LigaExtras.tsx",
+    "web/components/spiel/Tagesbilanz.tsx",
+    "web/components/spiel/Teile.tsx",
+    "web/components/Sponsor.tsx",
+    "web/lib/server.ts",
+    "web/lib/sponsoren.ts",
+    "web/scripts/supabase-sponsoren.mjs",
+    "worker/src/klient.ts"
+   ],
+   "fn": [
+    "sponsoren_laden"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sponsoren_laden",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/supabase-sponsoren.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "sprachen_einstellen",
+   "inacice": [
+    "p_ui text, p_spiele text[]"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "st_trg_duell_antwort",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duell_antworten"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "st_trg_duelle",
+   "inacice": [
+    ""
+   ],
+   "trig": true,
+   "kod": [],
+   "fn": [],
+   "okidac": [
+    "duelle",
+    "duelle"
+   ],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "standard_spiel",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_heute",
+    "complete_hin",
+    "haupt_zielgruppe",
+    "liga_spiel",
+    "meine_fahrt_gleich",
+    "meine_spiele",
+    "meine_statistik",
+    "recht",
+    "spiel_sprache",
+    "spieler_karte",
+    "standard_zone",
+    "upsert_day"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "standard_zone",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_fahrscheine",
+    "admin_heute",
+    "fs_zone",
+    "game_date_open",
+    "game_today",
+    "meine_statistik",
+    "spiel_zone",
+    "st_trg_duell_antwort",
+    "st_trg_duelle",
+    "statistik_aktiv",
+    "statistik_tagesbeginn",
+    "test_heute_loeschen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "startseite_gesehen",
+   "inacice": [
+    "p_spiel text, p_geraet text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_aktiv",
+   "inacice": [
+    "p_von date, p_bis date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_tag_werte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_aktiv_melden",
+   "inacice": [
+    "p_user uuid, p_datum date, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "st_trg_duell_antwort",
+    "statistik_fahrt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_fahrzeuge_berechnen",
+   "inacice": [
+    "p_d date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_fahrzeuge_werte",
+   "inacice": [
+    "p_d date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "partner_bericht",
+    "statistik_fahrzeuge_berechnen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_nacht",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "f": "statistik_plus",
+   "inacice": [
+    "p_datum date, p_spiel text, p_delta jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "st_trg_duelle",
+    "statistik_aktiv_melden",
+    "statistik_fahrt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_privat_einstellen",
+   "inacice": [
+    "p_an boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_start_werte",
+   "inacice": [
+    "p_d date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "partner_bericht",
+    "statistik_fahrzeuge_berechnen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_tag_aktivzahlen",
+   "inacice": [
+    "p_d date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_tag_schliessen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_tag_schliessen",
+   "inacice": [
+    "p_d date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_tag_werte",
+   "inacice": [
+    "p_d date, p_spiel text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_tag_schliessen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "statistik_tagesbeginn",
+   "inacice": [
+    "p_d date"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "statistik_aktiv",
+    "statistik_tag_schliessen",
+    "statistik_tag_werte"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "stats_berechnen",
+   "inacice": [
+    "p_offer bigint, p_min integer, p_k numeric, p_final boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "summary_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers",
+    "stats_berechnen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_erstellen",
+   "inacice": [
+    "p_spiel text, p_datum date, p_ersetzen boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "web/scripts/build-data.mjs"
+   ],
+   "fn": [
+    "admin_plan_tage",
+    "tage_erzeugen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_fragen_bauen",
+   "inacice": [
+    "p_paket text[], p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "tag_erstellen",
+    "tag_gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_fragen_oeffentlich",
+   "inacice": [
+    "p_fragen jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "tag_erstellen",
+    "tag_gruppe_speichern"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_gruppe_erstellen",
+   "inacice": [
+    "p_spiel text, p_datum date, p_zielgruppe text, p_ersetzen boolean"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_plan_tage",
+    "tag_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_gruppe_speichern",
+   "inacice": [
+    "p_offer bigint, p_zielgruppe text, p_runde integer, p_nr integer, p_paket text[], p_fragen jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "tag_erstellen",
+    "tag_gruppe_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_gruppe_waehlen",
+   "inacice": [
+    "p_offer bigint, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [
+    "tage_gruppe"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tag_sprache_texte",
+   "inacice": [
+    "p_offer bigint, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tage_erzeugen",
+   "inacice": [
+    "p_spiel text, p_ab date, p_bis date, p_ersetzen boolean"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "admin_plan_tage",
+    "admin_tage_erzeugen"
+   ],
+   "okidac": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "f": "tage_gruppe",
+   "inacice": [
+    "p_spiel text, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tage_gruppe_zg",
+   "inacice": [
+    "p_spiel text, p_zielgruppe text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tagesstand",
+   "inacice": [
+    "p_offer bigint, p_hin numeric, p_hin_radar boolean, p_rueck numeric, p_rueck_radar boolean"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts",
+    "web/components/Vergleich.tsx",
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "test_heute_loeschen",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "testdaten_als_gast",
+   "inacice": [
+    "p_ids uuid[]"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "testdaten_aufraeumen",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "testdaten_duell_fragen",
+   "inacice": [
+    "p_spiel text, p_pro_thema integer"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "testdaten_fahrschein",
+   "inacice": [
+    "p_users uuid[]"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tester_email",
+   "inacice": [
+    "p_email text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "ist_tester"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "tester_konten",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ui_sprache_von",
+   "inacice": [
+    "p_user uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "abzeichen_info",
+    "anzeige_sprache",
+    "erfolge_neu",
+    "fahrt_punkte",
+    "mein_fortschritt"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ui_texte_export",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/texte-sync.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ui_texte_import",
+   "inacice": [
+    "p_bereich text, p_sprache text, p_basis text, p_texte jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/texte-sync.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "ui_texte_sync",
+   "inacice": [
+    "p_bereich text, p_master jsonb"
+   ],
+   "trig": false,
+   "kod": [
+    "web/scripts/texte-sync.mjs"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "upsert_day",
+   "inacice": [
+    "p jsonb"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "tag_erstellen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "wissen_eintrag_sprache",
+   "inacice": [
+    "p_e jsonb, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "wissen_sprache"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "wissen_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "fs_trg_answers"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "wissen_nacht",
+   "inacice": [
+    ""
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [],
+   "okidac": [],
+   "cron": true,
+   "nitko": false
+  },
+  {
+   "f": "wissen_nacht_fahrt",
+   "inacice": [
+    "p_journey uuid"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "wissen_nacht"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "wissen_sprache",
+   "inacice": [
+    "p_listen jsonb, p_sprache text"
+   ],
+   "trig": false,
+   "kod": [],
+   "fn": [
+    "meine_statistik"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "zaehler_neu_aus_fahrten",
+   "inacice": [
+    "p_offer bigint"
+   ],
+   "trig": false,
+   "kod": [
+    "supabase/functions/fahrt/testdaten.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "zeitzone_melden",
+   "inacice": [
+    "p_zone text, p_geheim text"
+   ],
+   "trig": false,
+   "kod": [
+    "worker/src/index.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "zielgruppe_merken",
+   "inacice": [
+    "p_zielgruppe text"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  },
+  {
+   "f": "zielgruppe_waehlen",
+   "inacice": [
+    "p_wahl text, p_geraet text[]"
+   ],
+   "trig": false,
+   "kod": [
+    "web/lib/server.ts"
+   ],
+   "fn": [
+    "reisen_fragen"
+   ],
+   "okidac": [],
+   "cron": false,
+   "nitko": false
+  }
+ ]
+}

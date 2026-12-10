@@ -4,10 +4,11 @@ import SprachKnopf from "./SprachKnopf";
 import KlangSchalter from "./KlangSchalter";
 import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
+import { tagAnzeige } from "@/lib/server";
 import { useEffect, useState } from "react";
-import { LIGA_EVENT, MEINE_SPIELE_EVENT, flagge, meineSpiele, startPfad } from "@/lib/liga";
+import { LIGA_EVENT, MEINE_SPIELE_EVENT, flagge, ligaName, meineSpiele, startPfad } from "@/lib/liga";
 
-import { sprachName, t } from "@/lib/texte";
+import { t } from "@/lib/texte";
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
 // Logo i naziv vode na „Heute“ (18. 11. 2026, odluka Kresimira) – bez ponovnog učitavanja, igra dana ostaje
 export function Marke() {
@@ -52,7 +53,7 @@ function SpielFlaggen() {
             type="button"
             className={an ? "flagge an" : "flagge"}
             aria-pressed={an}
-            aria-label={t("kopf.spiel_wechseln", { name: sprachName(s.sprache ?? "de-DE") })}
+            aria-label={t("kopf.spiel_wechseln", { name: ligaName(s) })}
             onClick={() => !an && window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }))}
           >
             {flagge(s.sprache)}
@@ -96,7 +97,7 @@ export function TestTag({
       <select value={tagNr} onChange={(e) => wechsleTag(parseInt(e.target.value, 10))}>
         {D.tage.map((t) => (
           <option key={t.tag} value={t.tag}>
-            {t.tag}
+            {tagAnzeige(t.tag)}
           </option>
         ))}
       </select>

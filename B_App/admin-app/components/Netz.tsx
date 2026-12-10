@@ -1,15 +1,16 @@
 "use client";
-// Sprint 64-02c (Kresimir 5. 12. 2026: „sve što app koristi u adminu, bez SQL-a“): Inhalte › Netz – postavke igre, stanice i veze mreže iz baze
-// (spiele, netz_orte, netz_kanten; prije content/spiele.yaml, routen/orte.yaml, netz_de.yaml). Svaku promjenu provjerava baza i upisuje u dnevnik.
+// Sprint 64-02c (Kresimir 5. 12. 2026: „sve što app koristi u adminu, bez SQL-a“): Inhalte › Netz – stanice i veze mreže iz baze
+// (netz_orte, netz_kanten; prije routen/orte.yaml, netz_de.yaml). Svaku promjenu provjerava baza i upisuje u dnevnik.
 // Generator trasa vidi promjenu odmah; karta, polja i stranice kolodvora nakon sljedećeg builda igre i deploya Workera.
-// Dan 1 (start): bira admin (Kresimir 9. 12. 2026); baza prenumerira rute i dane, ne kad igra već ima vožnji.
+// 77-09: mreža pripada KARTI (DE, HR, GB), ne igri – admin_netz i admin_netz_* primaju šifru karte (p_spiel). Postavke igre i karte
+// (naziv, zona, pravila rute, aktivna, Dan 1, izvori pitanja) su u kartici Igre i karte; ovdje samo sažetak karte i poveznica.
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { rpc, sb, useAdmin } from "@/lib/admin";
 import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { NetzNamen } from "./NetzNamen";
-import SpielNeu from "./SpielNeu";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
 
@@ -38,25 +39,20 @@ type Ort = {
   reihenfolge?: number | null;
   geaendert?: string;
 };
-type SpielDaten = {
-  id: string;
-  name: string;
-  kurz: string;
+// 77-09: karta iz admin_netz (prije „spiel“ s postavkama igre)
+type KartaDaten = {
+  kod: string;
+  naziv: string;
   pfad: string;
-  einstieg: string | null;
-  domain: string;
-  start: string | null;
-  sprache: string;
   zeitzone: string;
   trasse: { min_km: number; max_km: number; min_luft: number };
-  // 57-03: zemlja karte, glavna ciljna skupina, aktivna, ostale skupine na ovoj karti
-  land?: string | null;
-  zielgruppe?: string | null;
-  aktiv?: boolean;
-  gruppen?: string[];
+  jezik: string | null; // izvorni jezik karte (tekstovi kolodvora)
+  aktiv: boolean;
+  reihenfolge: number;
+  igre: { kod: string; jezik: string; aktiv: boolean }[];
 };
 type Daten = {
-  spiel: SpielDaten;
+  karta: KartaDaten;
   orte: Ort[];
   kanten: [string, string, number][];
   texte?: Record<string, Record<string, OrtTextDaten>>; // 64-03a: kolodvor → jezik → tekst
@@ -65,6 +61,8 @@ type Daten = {
 
 const TYPEN = ["metropole", "grossstadt", "stadt", "natur"];
 const LEER: Ort = { id: "", name: "", typ: "stadt", lat: 0, lon: 0, land: null, einwohner_tsd: null, wikipedia: null, endpunkt: true, aktiv: true };
+// 77-09: šifra igre IG001-K-DE-L-de → karta DE (oblik šifre provjerava baza, igre_kod_slozen)
+const karteVonIgra = (igra: string) => /-K-([A-Z]{2})-L-/.exec(igra)?.[1] ?? "";
 
 // zračna udaljenost (km) – prijedlog za novu vezu
 function luftKm(a: Ort, b: Ort) {
@@ -74,38 +72,75 @@ function luftKm(a: Ort, b: Ort) {
 }
 
 export default function Netz() {
-  const { ich, spiel } = useAdmin();
-  const spielId = spiel || ich.spiele[0]?.id || "de";
+  const { spiel } = useAdmin();
   const [daten, setDaten] = useState<Daten | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [suche, setSuche] = useState("");
   const [ort, setOrt] = useState<(Ort & { neu?: boolean }) | null>(null);
-  const [sp, setSp] = useState<SpielDaten | null>(null);
   const [nachbar, setNachbar] = useState("");
   const [km, setKm] = useState("");
-  const [zgs, setZgs] = useState<{ id: string; name: string }[]>([]); // 57-03
+  // 77-09: izbor karte; zadano karta igre iz zaglavlja, inače prva karta
+  const [karten, setKarten] = useState<{ kod: string; naziv: string }[]>([]);
+  const [wahl, setWahl] = useState("");
   useEffect(() => {
-    rpc<{ zielgruppen: { id: string; name: string }[] }>("admin_ed_optionen").then((o) => setZgs(o.zielgruppen)).catch(() => {});
+    sb()
+      .from("karte")
+      .select("kod, naziv")
+      .order("reihenfolge")
+      .order("kod")
+      .then(({ data, error }) => {
+        if (error) setMeldung({ text: error.message, fehler: true });
+        else setKarten((data ?? []) as { kod: string; naziv: string }[]);
+      });
   }, []);
+  useEffect(() => setWahl(""), [spiel]); // druga igra u zaglavlju → opet njezina karta
+  // 78-10: karta iz adrese (?karta=AT – iz čarobnjaka Nova karta; karta još nema igru)
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("karta");
+    if (k) setWahl(k.toUpperCase());
+  }, []);
+  const kartaId = wahl || karteVonIgra(spiel) || karten[0]?.kod || "";
 
   useEffect(() => {
+    if (!kartaId) return;
     setDaten(null);
     setOrt(null);
-    rpc<Daten>("admin_netz", { p_spiel: spielId })
-      .then((d) => {
-        setDaten(d);
-        setSp(d.spiel);
-      })
+    rpc<Daten>("admin_netz", { p_spiel: kartaId })
+      .then((d) => setDaten(d))
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
-  }, [spielId]);
+  }, [kartaId]);
+
+  // 78-00f (O-2): stanje objave mreže – polja, kolodvori na karti i manja mjesta računa Edge na „Objavi mrežu“ (bez builda)
+  const [stand, setStand] = useState<{ objavljeno: string | null; aktuell: boolean; obris: boolean; polja: number } | null>(null);
+  const standLaden = () => {
+    if (kartaId) rpc<typeof stand>("admin_karta_stand", { p_karta: kartaId }).then(setStand).catch(() => setStand(null));
+  };
+  useEffect(standLaden, [kartaId, daten]);
+  async function objavi() {
+    setLaeuft(true);
+    try {
+      const { data, error } = await sb().functions.invoke("fahrt", { body: { aktion: "karta_objavi", karta: kartaId } });
+      if (error) {
+        const ctx = (error as { context?: Response }).context;
+        const kod = ctx ? await ctx.json().then((x: { code?: string; fehler?: string }) => x.code ?? x.fehler).catch(() => null) : null;
+        throw new Error(kod === "obris_fehlt" ? t("admin.nz_objava_obris_fehlt") : (kod ?? error.message));
+      }
+      const r = data as { polja: number; flaeche_km2: number; klein: number };
+      setMeldung({ text: t("admin.nz_objava_ok", { polja: fmtZahl(r.polja), km2: fmtZahl(r.flaeche_km2), klein: fmtZahl(r.klein) }) });
+      standLaden();
+    } catch (e) {
+      setMeldung({ text: aktionFehler(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
 
   async function ausfuehren(fn: string, args: Record<string, unknown>, ok: TextKey) {
     setLaeuft(true);
     try {
       const d = await rpc<Daten>(fn, args);
       setDaten(d);
-      setSp(d.spiel);
       setMeldung({ text: t(ok) });
       return d;
     } catch (e) {
@@ -133,142 +168,91 @@ export default function Netz() {
   async function ortSpeichern() {
     if (!ort) return;
     const { neu: _, reihenfolge: __, geaendert: ___, ...p } = ort;
-    const d = await ausfuehren("admin_netz_ort_speichern", { p_spiel: spielId, p_ort: p }, "admin.nz_ort_gespeichert");
+    const d = await ausfuehren("admin_netz_ort_speichern", { p_spiel: kartaId, p_ort: p }, "admin.nz_ort_gespeichert");
     if (d) setOrt({ ...(d.orte.find((o) => o.id === ort.id.trim().toLowerCase()) ?? ort), neu: false });
   }
   const kante = (a: string, b: string, k: number | null) =>
-    ausfuehren("admin_netz_kante_speichern", { p_spiel: spielId, p_a: a, p_b: b, p_km: k }, k == null ? "admin.nz_kante_geloescht" : "admin.nz_kante_gespeichert");
+    ausfuehren("admin_netz_kante_speichern", { p_spiel: kartaId, p_a: a, p_b: b, p_km: k }, k == null ? "admin.nz_kante_geloescht" : "admin.nz_kante_gespeichert");
 
-  if (!daten || !sp) return <Gruppe bereich="inhalte">{meldung ? <div className="a-meldung">{meldung.text}</div> : <p className="a-leise">{t("allgemein.laedt")}</p>}</Gruppe>;
+  const kartaWahl = karten.length > 1 && (
+    <div className="a-filter">
+      <label>
+        {t("admin.nz_karta_wahl")}
+        <select value={kartaId} onChange={(e) => setWahl(e.target.value)}>
+          {karten.map((x) => (
+            <option key={x.kod} value={x.kod}>
+              {x.kod} · {x.naziv}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+
+  if (!daten)
+    return (
+      <Gruppe bereich="inhalte">
+        {kartaWahl}
+        {meldung ? <div className="a-meldung">{meldung.text}</div> : <p className="a-leise">{t("allgemein.laedt")}</p>}
+      </Gruppe>
+    );
 
   const aktiv = daten.orte.filter((o) => o.aktiv).length;
   const zahl = (v: string) => (v.trim() === "" ? NaN : Number(v.replace(",", ".")));
-  const spGeaendert = JSON.stringify(sp) !== JSON.stringify(daten.spiel);
+  const k = daten.karta;
 
   return (
     <Gruppe bereich="inhalte">
       <div className="a-werkzeuge">
-        <h2 className="a-zwischentitel">{t("admin.nz_titel")}</h2>
-        <Tipp text={t("admin.nz_tipp")} label={t("tipp.was_ist", { name: t("admin.nz_titel") })} />
+        <h2 className="a-zwischentitel">{t("admin.nz_titel_karta")}</h2>
+        <Tipp text={t("admin.nz_tipp_karta")} label={t("tipp.was_ist", { name: t("admin.nz_titel_karta") })} />
       </div>
       <p className="a-leise a-klein">{t("admin.nz_hinweis")}</p>
+      {kartaWahl}
       {meldung && (
         <div className={meldung.fehler ? "a-meldung" : "a-toast"} role="status">
           <span>{meldung.text}</span>
         </div>
       )}
 
-      {/* 57-03: nova glavna igra (karta) */}
-      <SpielNeu />
-
-      {/* postavke igre */}
-      <section className="a-karte a-regeln" aria-labelledby="a-h-nz-spiel">
-        <h3 id="a-h-nz-spiel">{t("admin.nz_spiel", { name: daten.spiel.name })}</h3>
-        {(
-          [
-            ["name", sp.name, (v: string) => setSp({ ...sp, name: v })],
-            ["kurz", sp.kurz, (v: string) => setSp({ ...sp, kurz: v })],
-            ["sprache", sp.sprache, (v: string) => setSp({ ...sp, sprache: v })],
-            ["zeitzone", sp.zeitzone, (v: string) => setSp({ ...sp, zeitzone: v })],
-            ["einstieg", sp.einstieg ?? "", (v: string) => setSp({ ...sp, einstieg: v || null })],
-          ] as [string, string, (v: string) => void][]
-        ).map(([k, w, setz]) => (
-          <div key={k} className="a-regel">
-            <label htmlFor={`a-nz-${k}`}>
-              <span>{t(`admin.nz_sp_${k}` as TextKey)}</span>
-            </label>
-            <div className="a-regel-wert">
-              <input id={`a-nz-${k}`} value={w} onChange={(e) => setz(e.target.value)} className="a-nz-text" />
-            </div>
-          </div>
-        ))}
-        {/* 57-03: zemlja karte, glavna skupina, aktivna, skupine na karti */}
-        <div className="a-regel">
-          <label htmlFor="a-nz-land">
-            <span>{t("admin.sn_land")}</span>
-          </label>
-          <div className="a-regel-wert">
-            <input id="a-nz-land" value={sp.land ?? ""} onChange={(e) => setSp({ ...sp, land: e.target.value.toUpperCase() || null })} className="a-nz-text" />
-          </div>
+      {/* 77-09: sažetak karte (samo čitanje) – naziv, zona, pravila rute i aktivna uređuju se u Igre i karte */}
+      <section className="a-karte a-stapel" aria-labelledby="a-h-nz-karta">
+        <div className="a-werkzeuge">
+          <h3 id="a-h-nz-karta" className="a-zwischentitel">
+            <b>{k.kod}</b> · {k.naziv}
+          </h3>
+          <Link href="/inhalte/igre/" className="a-knopf klein">
+            {t("admin.nz_karta_bearbeiten")}
+          </Link>
         </div>
-        <div className="a-regel">
-          <label htmlFor="a-nz-zg">
-            <span>{t("admin.sn_zielgruppe")}</span>
-          </label>
-          <div className="a-regel-wert">
-            <select id="a-nz-zg" value={sp.zielgruppe ?? ""} onChange={(e) => setSp({ ...sp, zielgruppe: e.target.value || null })}>
-              <option value="">–</option>
-              {zgs.map((z) => (
-                <option key={z.id} value={z.id}>
-                  {z.id} · {z.name}
-                </option>
-              ))}
-            </select>
-          </div>
+        <p className="a-klein">
+          {t("admin.nz_karta_info", {
+            zone: k.zeitzone,
+            min: fmtZahl(k.trasse?.min_km ?? 0),
+            max: fmtZahl(k.trasse?.max_km ?? 0),
+            luft: fmtZahl(k.trasse?.min_luft ?? 0),
+            jezik: k.jezik ?? "–",
+          })}{" "}
+          · {t(k.aktiv ? "admin.sn_aktiv_an" : "admin.sn_aktiv_aus")}
+        </p>
+        <p className="a-leise a-klein">{t("admin.nz_karta_igre", { igre: k.igre.length ? k.igre.map((i) => (i.aktiv ? i.kod : `${i.kod} (–)`)).join(", ") : "–" })}</p>
+        {/* 78-00f: objava mreže (polja, kolodvori na karti, manja mjesta) – igra, bodovi i stranice kolodvora vide je bez builda */}
+        <div className="a-werkzeuge">
+          <p className={stand && (!stand.objavljeno || !stand.aktuell) ? "a-meldung" : "a-klein"}>
+            {!stand
+              ? t("allgemein.laedt")
+              : !stand.obris
+                ? t("admin.nz_objava_obris_fehlt")
+                : !stand.objavljeno
+                  ? t("admin.nz_objava_nie")
+                  : stand.aktuell
+                    ? t("admin.nz_objava_aktuell", { datum: zeit(stand.objavljeno), polja: fmtZahl(stand.polja) })
+                    : t("admin.nz_objava_geaendert", { datum: zeit(stand.objavljeno) })}
+          </p>
+          <button type="button" className="a-knopf haupt klein" disabled={laeuft || !stand?.obris} onClick={objavi}>
+            {t("admin.nz_objava_knopf")}
+          </button>
         </div>
-        <div className="a-regel">
-          <label>
-            <span>{t("admin.sn_gruppen")}</span>
-            <span className="a-leise a-klein">{t("admin.sn_gruppen_hinweis")}</span>
-          </label>
-          <div className="a-regel-wert a-stapel">
-            {zgs.filter((z) => z.id !== sp.zielgruppe).map((z) => (
-              <label key={z.id} className="a-zeile">
-                <input type="checkbox" checked={(sp.gruppen ?? []).includes(z.id)} onChange={(e) => setSp({ ...sp, gruppen: e.target.checked ? [...(sp.gruppen ?? []), z.id].sort() : (sp.gruppen ?? []).filter((x) => x !== z.id) })} /> {z.id}
-              </label>
-            ))}
-          </div>
-        </div>
-        <div className="a-regel">
-          <label htmlFor="a-nz-aktiv">
-            <span>{t("admin.sn_aktiv")}</span>
-            <span className="a-leise a-klein">{t("admin.sn_aktiv_hinweis")}</span>
-          </label>
-          <div className="a-regel-wert">
-            {/* 57-10 (Kresimir 9. 12. 2026: „kako je malo ovo da je aktivna u igri“): veliki prekidač s tekstom umjesto kvadratića */}
-            <button id="a-nz-aktiv" type="button" role="switch" aria-checked={!!sp.aktiv} className={`a-aktiv-schalter${sp.aktiv ? " an" : ""}`} onClick={() => setSp({ ...sp, aktiv: !sp.aktiv })}>
-              <span className="a-aktiv-knopf" aria-hidden="true" />
-              {t(sp.aktiv ? "admin.sn_aktiv_an" : "admin.sn_aktiv_aus")}
-            </button>
-          </div>
-        </div>
-        {(["min_km", "max_km", "min_luft"] as const).map((k) => (
-          <div key={k} className="a-regel">
-            <label htmlFor={`a-nz-${k}`}>
-              <span>{t(`admin.nz_sp_${k}`)}</span>
-            </label>
-            <div className="a-regel-wert">
-              <input id={`a-nz-${k}`} type="number" step={10} value={String(sp.trasse[k] ?? "")} onChange={(e) => setSp({ ...sp, trasse: { ...sp.trasse, [k]: zahl(e.target.value) } })} />
-            </div>
-          </div>
-        ))}
-        <div className="a-regel">
-          <label htmlFor="a-nz-start">
-            <span>{t("admin.nz_sp_start")}</span>
-            <span className="a-leise a-klein">{t("admin.nz_sp_start_fest")}</span>
-          </label>
-          <div className="a-regel-wert">
-            <input id="a-nz-start" type="date" value={sp.start ?? ""} onChange={(e) => setSp({ ...sp, start: e.target.value || null })} />
-          </div>
-        </div>
-        <p className="a-leise a-klein">{t("admin.nz_sp_adresse", { pfad: sp.pfad, domain: sp.domain })}</p>
-        {spGeaendert && (
-          <div className="a-regeln-knoepfe">
-            <button type="button" className="a-knopf" onClick={() => setSp(daten.spiel)} disabled={laeuft}>
-              {t("admin.app_verwerfen")}
-            </button>
-            <button
-              type="button"
-              className="a-knopf haupt"
-              disabled={laeuft}
-              onClick={() =>
-                ausfuehren("admin_spiel_speichern", { p_spiel: spielId, p: { name: sp.name, kurz: sp.kurz, sprache: sp.sprache, zeitzone: sp.zeitzone, einstieg: sp.einstieg, trasse: sp.trasse, land: sp.land, zielgruppe: sp.zielgruppe, aktiv: sp.aktiv, gruppen: sp.gruppen ?? [], start: sp.start } }, "admin.nz_spiel_gespeichert")
-              }
-            >
-              {t("admin.es_speichern")}
-            </button>
-          </div>
-        )}
       </section>
 
       {/* stanice */}
@@ -328,7 +312,7 @@ export default function Netz() {
         orte={daten.orte}
         texte={daten.texte ?? {}}
         laeuft={laeuft}
-        speichern={(sprache, namen) => ausfuehren("admin_netz_namen_speichern", { p_spiel: spielId, p_sprache: sprache, p_namen: namen }, "admin.nz_namen_gespeichert")}
+        speichern={(sprache, namen) => ausfuehren("admin_netz_namen_speichern", { p_spiel: kartaId, p_sprache: sprache, p_namen: namen }, "admin.nz_namen_gespeichert")}
       />
 
       {/* uređivanje jedne stanice */}
@@ -419,14 +403,14 @@ export default function Netz() {
             <OrtText
               key={ort.id}
               texte={daten.texte?.[ort.id] ?? {}}
-              basis={daten.spiel.sprache.slice(0, 2)}
+              basis={(k.jezik ?? "de").slice(0, 2)}
               ortName={ort.name}
               laeuft={laeuft}
               speichern={async (sprache, gruss, text, name) => {
                 if (name !== undefined)
-                  await ausfuehren("admin_netz_namen_speichern", { p_spiel: spielId, p_sprache: sprache, p_namen: { [ort.id]: name } }, "admin.nz_text_gespeichert");
+                  await ausfuehren("admin_netz_namen_speichern", { p_spiel: kartaId, p_sprache: sprache, p_namen: { [ort.id]: name } }, "admin.nz_text_gespeichert");
                 if (gruss !== undefined)
-                  await ausfuehren("admin_netz_text_speichern", { p_spiel: spielId, p_ort: ort.id, p_sprache: sprache, p_gruss: gruss, p_text: text }, "admin.nz_text_gespeichert");
+                  await ausfuehren("admin_netz_text_speichern", { p_spiel: kartaId, p_ort: ort.id, p_sprache: sprache, p_gruss: gruss, p_text: text }, "admin.nz_text_gespeichert");
               }}
             />
           )}

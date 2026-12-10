@@ -3,15 +3,17 @@
 // promijeni (ligaSetzen), igra se iznova složi (Spiel.tsx: key = liga), pa svaka komponenta pri iscrtavanju vidi novu ligu.
 // Pravilo: podatke lige čitati samo PRI ISCRTAVANJU ili u funkciji – nikad u konstanti na razini modula.
 //
-// Glavna igra (Bundesliga) je ugrađena (data/spiel.json, data/karte.json – brzo prvo otvaranje); ostale glavne igre (npr. hr, Sprint 57)
-// učitavaju se tek kad ih igrač odabere (public/daten/<id>.json, karte_<id>.json – build-data). Sprint 60: Regio lige ukinute.
+// 78-00h2 (Kresimir 10. 12. 2026: sav sadržaj u bazi, build samo za kod): u igri više nema ugrađenih podataka. Popis igara, podaci igre
+// i obris karte dolaze iz Workera (/daten/igre.json, /daten/igra/<igra>.json, /daten/karta/<KARTA>.json – slaže ih baza). Ulaz
+// (Spiel.tsx, app/page.tsx) prije prvog prikaza čeka igrenLaden() (popis igara + glavna igra HAUPT = prva igra popisa); do tada su
+// HAUPT, LIGEN, L, D … prazni. Kopija na uređaju (R1): zadnji popis i podaci igara u localStorageu s verzijom sadržaja
+// (/daten/verzija.json) – ponovno otvaranje odmah iz kopije, provjera verzije i osvježavanje u pozadini.
 // Kasnije (06b odluke): privatna liga = tablica nad Bundesligom (art "privat", basis "de"), dvoboj = vlastiti način igre
 // s vlastitim pitanjima – oba dolaze kao nove vrste u LigaInfo, ne kao nova izvedba igre.
-import deDaten from "@/data/spiel.json";
-import deKarte from "@/data/karte.json";
 import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
+import { landName } from "./regionen";
 
 import { PSEUDO, intlSprache, spracheSetzen, sprachName, t } from "./texte";
 type Pfad = { name: string; d: string };
@@ -25,7 +27,7 @@ export type KarteDaten = {
 };
 
 export type Liga = {
-  id: string; // spiele.id: "de" …
+  id: string; // šifra igre: "IG001-K-DE-L-de" …
   info: SpielInfo;
   D: Spieldaten;
   karte: KarteDaten;
@@ -47,9 +49,15 @@ function bauen(D: Spieldaten, karte: KarteDaten): Liga {
   };
 }
 
-export const HAUPT: Liga = bauen(deDaten as unknown as Spieldaten, deKarte as unknown as KarteDaten);
-// sve lige (popis iz content/spiele.yaml, ugrađen u glavnu igru)
-export const LIGEN: SpielInfo[] = HAUPT.D.spiele?.length ? HAUPT.D.spiele : [HAUPT.info];
+// 78-00h2: prazna igra dok podaci nisu učitani (ulaz ionako čeka igrenLaden – ovo samo štiti od pada pri slučajnom ranom čitanju)
+const LEER: Liga = bauen(
+  { generiert: "", regeln: { fahrzeuge: [] }, netz: { orte: [], kanten: [] }, felder: [], deutschland_km2: 0, klein: [], texte: {}, tage: [] } as unknown as Spieldaten,
+  { w: 0, h: 0, laender: [], nachbarn: [], seen: [] }
+);
+
+// glavna igra (prva u popisu igara) i sve igre – 78-00h2: žive vrijednosti, postavlja ih igrenLaden()
+export let HAUPT: Liga = LEER;
+export let LIGEN: SpielInfo[] = [];
 
 // ---------- žive vrijednosti aktivne lige ----------
 export let L: Liga = HAUPT;
@@ -61,7 +69,6 @@ export let KARTE: KarteDaten = HAUPT.karte;
 export let SPIEL_ID = HAUPT.id;
 // ključevi u pregledniku po ligi (glavna igra ostaje "wieweit:de:…" – stari spremljeni dani ostaju)
 export let SPEICHER_PREFIX = `wieweit:${HAUPT.id}:`;
-spracheSetzen(HAUPT.info.sprache, HAUPT.info.zeitzone); // Sprint 37
 
 export function ligaSetzen(l: Liga) {
   L = l;
@@ -75,27 +82,114 @@ export function ligaSetzen(l: Liga) {
   spracheSetzen(l.info.sprache, l.info.zeitzone); // Sprint 37: jezik i zona aktivne igre
 }
 
-// ---------- učitavanje ----------
-const CACHE = new Map<string, Promise<Liga>>([[HAUPT.id, Promise.resolve(HAUPT)]]);
+// ---------- učitavanje (78-00h2: iz Workera, s kopijom na uređaju) ----------
 const BASIS = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
+const KOPIJA = "wieweit:daten:"; // + igre | igra:<igra> | karta:<KARTA>
+// područja sadržaja (inhalt_verzija) o kojima ovisi pojedina adresa – isto kao ključ predmemorije u Workeru (worker/src/daten.ts)
+const B_IGRE = ["igre", "karte"];
+const B_IGRA = ["igre", "karte", "regeln"];
+const B_KARTA = ["karte"];
+
+type Verzije = Record<string, number>;
+let VERZIJE: Promise<Verzije | null> | null = null;
+// verzije sadržaja – jednom po otvaranju (bez veze ili starog Workera: null = vrijedi kopija / adresa bez ?v=)
+function verzijeLaden(): Promise<Verzije | null> {
+  VERZIJE ??= fetch(`${BASIS}/daten/verzija.json`) // Worker: max-age 30 s
+    .then((r) => (r.ok ? (r.json() as Promise<Verzije>) : null))
+    .catch(() => null);
+  return VERZIJE;
+}
+const verzijaZa = (v: Verzije | null, bereiche: string[]) => (v ? bereiche.map((b) => v[b] ?? 0).join(".") : "");
+
+function kopijaLesen<T>(kljuc: string): { v: string; d: T } | null {
+  try {
+    const s = localStorage.getItem(KOPIJA + kljuc);
+    return s ? (JSON.parse(s) as { v: string; d: T }) : null;
+  } catch {
+    return null; // privatni način, pun spremnik, oštećen zapis
+  }
+}
+function kopijaSchreiben(kljuc: string, v: string, d: unknown) {
+  try {
+    localStorage.setItem(KOPIJA + kljuc, JSON.stringify({ v, d }));
+  } catch {
+    // privatni način / pun spremnik – igra radi i bez kopije
+  }
+}
+
+// ?v=<verzija> u adresi: preglednik ne smije dati staru kopiju iz svoje predmemorije kad se sadržaj promijeni
+async function holen<T>(datei: string, v: string): Promise<T> {
+  const r = await fetch(`${BASIS}/daten/${datei}${v ? `?v=${v}` : ""}`);
+  if (!r.ok) throw new Error(t("liga.laden_fehler", { status: r.status }));
+  return (await r.json()) as T;
+}
+
+// kopija na uređaju odmah (provjera verzije i osvježavanje u pozadini – nova verzija vrijedi od sljedećeg otvaranja);
+// bez kopije: verzija pa podaci. Kopija se uvijek čita iznova (JSON.parse) – igra smije mijenjati objekte (nazivi, dani).
+async function datenHolen<T>(datei: string, kljuc: string, bereiche: string[]): Promise<T> {
+  const alt = typeof window === "undefined" ? null : kopijaLesen<T>(kljuc);
+  const frisch = async (): Promise<T> => {
+    const v = verzijaZa(await verzijeLaden(), bereiche);
+    if (alt && v && alt.v === v) return alt.d;
+    const d = await holen<T>(datei, v);
+    kopijaSchreiben(kljuc, v, d);
+    return d;
+  };
+  if (alt) {
+    frisch().catch(() => {});
+    return alt.d;
+  }
+  return frisch();
+}
+
+let LISTE: Promise<void> | null = null;
+/** 78-00h2: samo popis igara (LIGEN) – dovoljno za ligaAusUrl / ligaInfo; igra se onda učitava usporedo s glavnom (igrenLaden). */
+export function igrenListeLaden(): Promise<void> {
+  LISTE ??= (async () => {
+    const liste = await datenHolen<SpielInfo[]>("igre.json", "igre", B_IGRE);
+    if (!Array.isArray(liste) || !liste.length) throw new Error(t("liga.laden_fehler", { status: 404 }));
+    LIGEN = liste;
+  })();
+  LISTE.catch(() => {
+    LISTE = null; // sljedeći pokušaj ponovno učitava
+  });
+  return LISTE;
+}
+
+let START: Promise<void> | null = null;
+/** 78-00h2: popis igara i glavna igra (HAUPT) iz Workera – ulaz u igru ga čeka prije prvog prikaza. */
+export function igrenLaden(): Promise<void> {
+  START ??= (async () => {
+    await igrenListeLaden();
+    const h = await ligaLaden(LIGEN[0].id);
+    HAUPT = h;
+    if (L === LEER) ligaSetzen(h);
+  })();
+  START.catch(() => {
+    START = null; // sljedeći pokušaj ponovno učitava
+  });
+  return START;
+}
+
+const CACHE = new Map<string, Promise<Liga>>();
 
 export function ligaInfo(id: string): SpielInfo | undefined {
   return LIGEN.find((s) => s.id === id);
 }
 
-
 export function ligaLaden(id: string): Promise<Liga> {
   let p = CACHE.get(id);
   if (!p) {
-    if (!ligaInfo(id)) return Promise.reject(new Error(t("liga.gibt_es_nicht", { id })));
+    const info = ligaInfo(id);
+    if (!info) return Promise.reject(new Error(t("liga.gibt_es_nicht", { id })));
     p = (async () => {
-      const holen = async (datei: string) => {
-        const r = await fetch(`${BASIS}/daten/${datei}`);
-        if (!r.ok) throw new Error(t("liga.laden_fehler", { status: r.status }));
-        return r.json();
-      };
-      const [d, k] = await Promise.all([holen(`${id}.json`), holen(`karte_${id}.json`)]);
-      return bauen(d as Spieldaten, k as KarteDaten);
+      // 78-00h2: karta igre iz popisa (spiel.karta); podaci i obris paralelno
+      const karta = info.karta ?? "";
+      const [d, k] = await Promise.all([
+        datenHolen<Spieldaten>(`igra/${id}.json`, `igra:${id}`, B_IGRA),
+        datenHolen<KarteDaten>(`karta/${karta}.json`, `karta:${karta}`, B_KARTA),
+      ]);
+      return bauen(d, k);
     })();
     p.catch(() => CACHE.delete(id)); // sljedeći pokušaj ponovno učitava
     CACHE.set(id, p);
@@ -104,7 +198,7 @@ export function ligaLaden(id: string): Promise<Liga> {
 }
 
 // 64-03d (Kresimir 5. 12. 2026: „sav sadržaj mora moći biti na jeziku igrača“): nazivi kolodvora (egzonimi) i rečenica u oblačiću na
-// jeziku sučelja igrača – public/daten/orte/<igra>_<jezik>.json (build iz baze, netz_texte). Učitava se jednom, prije prvog prikaza igre
+// jeziku sučelja igrača – 78-00h2: Worker /daten/orte/<igra>_<jezik>.json (iz baze, netz_texte). Učitava se jednom, prije prvog prikaza igre
 // (promjena jezika sučelja ionako iznova učita igru); mijenjaju se objekti stanica (ST dijeli iste objekte), pa svaki prikaz naziva vidi
 // prijevod. Bez datoteke ili prijevoda ostaje izvorni naziv / tekst. Pozdrav ostaje izvoran.
 const ORTE_GELADEN = new Set<string>();
@@ -113,16 +207,14 @@ export async function ortsSpracheLaden(l: Liga, ui: string): Promise<void> {
   if (!z || ui === PSEUDO || z === (l.info.sprache ?? "de").slice(0, 2) || ORTE_GELADEN.has(l.id)) return;
   ORTE_GELADEN.add(l.id);
   try {
-    const r = await fetch(`${BASIS}/daten/orte/${l.id}_${z}.json`);
-    if (!r.ok) return;
-    const d = (await r.json()) as Record<string, { n?: string; t?: string }>;
+    const d = await holen<Record<string, { n?: string; t?: string }>>(`orte/${l.id}_${z}.json`, verzijaZa(await verzijeLaden(), B_KARTA));
     for (const o of l.D.netz.orte) {
       const x = d[o.id];
       if (x?.n) o.name = x.n;
       if (x?.t && l.D.texte[o.id]) l.D.texte[o.id] = { ...l.D.texte[o.id], text: x.t };
     }
   } catch {
-    // bez veze: izvorni nazivi
+    // bez veze / bez prijevoda: izvorni nazivi
   }
 }
 
@@ -131,15 +223,22 @@ export const LIGA_EVENT = "wieweit:liga";
 
 // kratki naziv za izbornik i zaglavlje – 73-04 (odluka Kresimira 8. 12. 2026): jedna liga bez imena (nema više „Bundesliga“ / „Regio-Liga“);
 // gdje se lige moraju razlikovati, razlikuju se po jeziku i jezičnoj varijanti
-export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : sprachName(s.sprache ?? "de-DE"));
+// 77-08 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja – naziv „Hrvatska · hrvatski“ (karta na jeziku sučelja; jezik bez zemlje,
+// varijante at / ch s punim nazivom „Deutsch (Österreich)“)
+export const ligaName = (s: SpielInfo | undefined) => {
+  if (!s) return "";
+  const sprache = s.sprache ?? "de-DE";
+  const jezik = s.jezik === "at" || s.jezik === "ch" ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
+  return s.karta ? `${landName(s.karta)} · ${jezik}` : sprachName(sprache);
+};
 
-// liga iz adrese: ?liga=<id>; inače glavna igra
+// liga iz adrese: ?liga=<id>; inače glavna igra – 78-00h2: radi za svaku putanju karte iz popisa igara (/at/ …), tek nakon igrenListeLaden()
 // 57-05: igra i iz putanje (/hr/, /gb/ …) – prije samo ?liga=<id>; nepoznata putanja = glavna igra
 export function ligaAusUrl(pfad: string, suche: string): string {
   const id = new URLSearchParams(suche).get("liga");
   if (id && ligaInfo(id)) return id;
   const seg = pfad.split("/").filter(Boolean)[0];
-  return (seg && LIGEN.find((s) => s.art === "haupt" && s.pfad.split("/").filter(Boolean)[0] === seg)?.id) || HAUPT.id;
+  return (seg && LIGEN.find((s) => s.art === "haupt" && s.pfad.split("/").filter(Boolean)[0] === seg)?.id) || LIGEN[0]?.id || HAUPT.id; // 78-00h2: zadano prva igra popisa (HAUPT se možda još učitava)
 }
 
 // 44-04 (odluka Kresimira 28. 11. 2026, O1): svaka glavna igra na putanji svog jezika (/de/ …). Putanja igre aktivne lige

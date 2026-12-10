@@ -6,7 +6,7 @@ import { ZAHLEN_LINIE } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { t, tn } from "@/lib/texte";
 import { SAVLADANO, savladano, type LernDaten, type LernStand, type Sprache } from "@/lib/lernen";
-import { ORT_NAME, stationenDer, istFertig, KONFETTI, type VorFahrt } from "./konstanten";
+import { ortName, stationenDer, istFertig, KONFETTI, type VorFahrt } from "./konstanten";
 
 // dolazak: vlak se vozi po maloj traci do aktualne stanice; nova osvojena stanica = konfeti, zvuk i (njemački) pozdrav grada
 export function LernAnkunft({
@@ -31,7 +31,7 @@ export function LernAnkunft({
   const aktIdx = Math.min(stand.zug?.[vor.linie] ?? 0, liste.length - 1);
   const vorwaerts = aktIdx > vonIdx;
   const name = (s?: { ort?: string; nr: number }) =>
-    s && ziel === "de" && s.ort && ORT_NAME[s.ort] ? ORT_NAME[s.ort] : s ? t("lernen.station", { n: s.nr }) : "";
+    s && ziel === "de" && s.ort && ortName(s.ort) ? ortName(s.ort) : s ? t("lernen.station", { n: s.nr }) : "";
   const gefeiert = neu[neu.length - 1];
   const gruss = gefeiert && ziel === "de" && gefeiert.ort ? HAUPT.D.texte[gefeiert.ort] : undefined;
   const proz = Math.round((ergebnis.richtig / Math.max(1, ergebnis.von)) * 100);

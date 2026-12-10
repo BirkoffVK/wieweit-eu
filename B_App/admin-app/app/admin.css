@@ -475,3 +475,19 @@ a.a-kachel { color: inherit; text-decoration: none; } /* 73-10: pločice-povezni
 .a-aktiv-schalter.an .a-aktiv-knopf { background: var(--uspjeh); }
 .a-aktiv-schalter.an .a-aktiv-knopf::after { transform: translateX(22px); }
 .a-aktiv-schalter:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+/* 78-00j: slika Erfolga / vozila iz Storagea (BildHochladen) */
+.a-bild-hoch { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.a-bild-hoch img { object-fit: contain; }
+.a-bild-fehler { color: var(--gefahr); }
+/* 78-00k: zabranjene riječi u nadimku */
+.a-sperre h4 { margin: 12px 0 4px; }
+.a-sperre-woerter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+/* 78-02: okvir čarobnjaka (Carobnjak.tsx) – prijeđeni korak se može otvoriti */
+.a-schritt-knopf { all: unset; cursor: pointer; }
+.a-schritt-knopf:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: var(--r-pill); }
+.a-schritte li:has(.a-schritt-knopf):hover { border-color: var(--tinte); }
+/* 78-05: 9 grupa – na mobitelu traka se pomiče vodoravno */
+@media (max-width: 899px) {
+  .a-navi { overflow-x: auto; scrollbar-width: none; }
+  .a-navi-punkt { flex: 0 0 72px; }
+}

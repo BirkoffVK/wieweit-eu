@@ -1,15 +1,15 @@
 "use client";
 // Igra – ljuska (Sprint 12, odluke Kresimira 20. 11. 2026): jedna aplikacija za sve lige.
-//   Spiel        – učitava aktivnu ligu (Bundesliga ugrađena, ostale glavne igre iz public/daten/) i na promjenu lige iznova složi igru
+//   Spiel        – učitava aktivnu ligu (78-00h2: popis igara i podaci igre iz Workera /daten/*, ništa ugrađeno) i na promjenu lige iznova složi igru
 //   SpielAnsicht – prikazi (Heute · Karte · Mehr · Fahrgast · Regeln), dan igre
 //   igra dana    – components/spiel/ (Partie, Tagesbilanz, Antworten, Teile, allgemein)
 // Adresa: /de/ = Bundesliga (Sprint 60: Regio lige ukinute, Worker stare /de/regio/… šalje na /de/); promjena lige
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, tageLaden, inhaltGruppeName, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { HAUPT, LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
@@ -49,7 +49,7 @@ const strukturPfad = (a: Ansicht, wurzel: Ansicht): Ansicht[] =>
 const standardPfad = (a: Ansicht): Ansicht[] => strukturPfad(a, "heute");
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { PSEUDO, inhaltGewaehlt, inhaltMerken, inhaltSprache, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
+import { PSEUDO, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -67,13 +67,6 @@ function useProfilSprachen() {
       .then((p) => {
         if (!p) return;
         meineSpieleSetzen(p.spiele);
-        // 68-05: jezik pitanja izabran na drugom uređaju – profil vrijedi; igra se iznova učita (dani na novom jeziku)
-        const inhalt = p.inhalt_sprache ?? "";
-        if (inhalt !== inhaltGewaehlt()) {
-          inhaltMerken(inhalt);
-          window.location.reload();
-          return;
-        }
         const lokal = uiGespeichert();
         if (lokal === PSEUDO) return;
         const ui = p.ui_sprache ?? "";
@@ -140,14 +133,19 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
   const [liga, setLiga] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
-  const wechseln = useCallback(async (id: string, adresse: boolean) => {
+  // 78-00h2: id null = igra iz adrese, "" = glavna igra (HAUPT) – oboje tek nakon popisa igara iz Workera
+  const wechseln = useCallback(async (id: string | null, adresse: boolean) => {
     try {
-      const l = await ligaLaden(id);
+      // 78-00h2: popis igara, pa usporedo izabrana igra i glavna igra (HAUPT) – obje prije prvog prikaza
+      await igrenListeLaden();
+      const ziel = id === null ? ligaAusUrl(window.location.pathname, window.location.search) : id || LIGEN[0]?.id || "";
+      const [l] = await Promise.all([ligaLaden(ziel), igrenLaden()]);
       await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
       await ortsSpracheLaden(l, uiSprache()); // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja
-      await tageLaden(l.id, l.D, inhaltSprache()).catch(() => {}); // 61-04: dani igre iz baze; 65-02a / 68-05: pitanja na jeziku pitanja
+      await tageLaden(l.id, l.D).catch(() => {}); // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
+      igraMerken(l.id); // 77-08: igra u profil (jezik duela)
       setFehler(null);
       setLiga(l.id);
       if (adresse) adresseSetzen(l);
@@ -158,7 +156,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
   }, []);
 
   useEffect(() => {
-    wechseln(startLiga ?? ligaAusUrl(window.location.pathname, window.location.search), false);
+    wechseln(startLiga ?? null, false);
     // prekinuto spajanje računa (prijava na postojeći račun): ponoviti, pa učitati vožnje računa
     if (SERVER_AKTIV)
       zusammenfuehren()
@@ -170,7 +168,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         .catch(() => {});
     const f = (e: Event) => wechseln((e as CustomEvent<string>).detail, true);
     // natrag/naprijed u pregledniku: liga iz adrese
-    const zurueck = () => wechseln(ligaAusUrl(window.location.pathname, window.location.search), false);
+    const zurueck = () => wechseln(null, false);
     window.addEventListener(LIGA_EVENT, f);
     window.addEventListener("popstate", zurueck);
     return () => {
@@ -187,7 +185,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         </header>
         <section className="karte-text">
           <p className="meldung">{fehler}</p>
-          <button className="knopf" onClick={() => wechseln(HAUPT.id, true)}>
+          <button className="knopf" onClick={() => wechseln("", true)}>
             {t("spiel.zur_bundesliga")}
           </button>
         </section>
@@ -380,12 +378,9 @@ function SpielAnsicht() {
       <main className="seite ohne-karte">
         <Kopf nav={nav} />
         <section className="karte-text">
-          <h1 className="ansicht-titel">{t("spiel.tag_nr", { n: tagNr })}</h1>
+          <h1 className="ansicht-titel">{t("spiel.tag_nr", { n: tagAnzeige(tagNr) })}</h1>
           <p>
-            {/* 75-02: ciljna skupina igrača nema pitanja za ovaj dan – prepoznata skupina, bez zamjene */}
-            {D.tage[tagNr - 1]?.ohne_gruppe
-              ? t("spiel.keine_fragen_gruppe", { gruppe: inhaltGruppeName() })
-              : D.tage[tagNr - 1]
+            {D.tage[tagNr - 1]
                 ? t("spiel.fahrplan_ungueltig", { fehler: planFehler })
                 : t("spiel.kein_fahrplan")}{" "}
             {D.tage.length ? t("spiel.vorbereitet_tage", { n: D.tage.length }) : ""}

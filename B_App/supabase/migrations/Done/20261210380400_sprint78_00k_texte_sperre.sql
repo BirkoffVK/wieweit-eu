@@ -1,0 +1,27 @@
+-- 78-00k: tekstovi admina za zabranjene riječi u nadimku
+insert into public.ui_texte (schluessel, sprache, bereich, wert, qa) values
+('admin.nk_titel', 'de-DE', 'admin', to_jsonb('Spitznamen – gesperrte Wörter'::text), 'quelle'),
+('admin.nk_hinweis', 'de-DE', 'admin', to_jsonb('Geprüft wird der vereinfachte Spitzname (Kleinbuchstaben, Umlaute → ae/oe/ue, Ziffern als Buchstaben). Nur a–z und 0–9. Gilt nach spätestens 1 Minute.'::text), 'quelle'),
+('admin.nk_art_reserviert', 'de-DE', 'admin', to_jsonb('Reserviert – am Anfang des Namens (offizielle Rollen)'::text), 'quelle'),
+('admin.nk_art_irgendwo', 'de-DE', 'admin', to_jsonb('Überall im Namen (auch zusammengeschrieben)'::text), 'quelle'),
+('admin.nk_art_anfang', 'de-DE', 'admin', to_jsonb('Nur am Wortanfang'::text), 'quelle'),
+('admin.nk_dodaj', 'de-DE', 'admin', to_jsonb('Hinzufügen'::text), 'quelle'),
+('admin.nk_weg', 'de-DE', 'admin', to_jsonb('Entfernen'::text), 'quelle'),
+('admin.nk_fehler_sperre_wort', 'de-DE', 'admin', to_jsonb('Nur a–z und 0–9, 2–30 Zeichen'::text), 'quelle'),
+('admin.nk_titel', 'en-GB', 'admin', to_jsonb('Nicknames – blocked words'::text), 'import'),
+('admin.nk_hinweis', 'en-GB', 'admin', to_jsonb('The simplified nickname is checked (lower case, umlauts → ae/oe/ue, digits as letters). Only a–z and 0–9. Applies within 1 minute.'::text), 'import'),
+('admin.nk_art_reserviert', 'en-GB', 'admin', to_jsonb('Reserved – at the start of the name (official roles)'::text), 'import'),
+('admin.nk_art_irgendwo', 'en-GB', 'admin', to_jsonb('Anywhere in the name (also joined)'::text), 'import'),
+('admin.nk_art_anfang', 'en-GB', 'admin', to_jsonb('Only at the start of a word'::text), 'import'),
+('admin.nk_dodaj', 'en-GB', 'admin', to_jsonb('Add'::text), 'import'),
+('admin.nk_weg', 'en-GB', 'admin', to_jsonb('Remove'::text), 'import'),
+('admin.nk_fehler_sperre_wort', 'en-GB', 'admin', to_jsonb('Only a–z and 0–9, 2–30 characters'::text), 'import'),
+('admin.nk_titel', 'hr-HR', 'admin', to_jsonb('Nadimci – zabranjene riječi'::text), 'import'),
+('admin.nk_hinweis', 'hr-HR', 'admin', to_jsonb('Provjerava se pojednostavljeni nadimak (mala slova, umlauti → ae/oe/ue, brojke kao slova). Samo a–z i 0–9. Vrijedi najkasnije za 1 minutu.'::text), 'import'),
+('admin.nk_art_reserviert', 'hr-HR', 'admin', to_jsonb('Rezervirano – na početku imena (službene uloge)'::text), 'import'),
+('admin.nk_art_irgendwo', 'hr-HR', 'admin', to_jsonb('Bilo gdje u imenu (i spojeno)'::text), 'import'),
+('admin.nk_art_anfang', 'hr-HR', 'admin', to_jsonb('Samo na početku riječi'::text), 'import'),
+('admin.nk_dodaj', 'hr-HR', 'admin', to_jsonb('Dodaj'::text), 'import'),
+('admin.nk_weg', 'hr-HR', 'admin', to_jsonb('Ukloni'::text), 'import'),
+('admin.nk_fehler_sperre_wort', 'hr-HR', 'admin', to_jsonb('Samo a–z i 0–9, 2–30 znakova'::text), 'import')
+on conflict do nothing;

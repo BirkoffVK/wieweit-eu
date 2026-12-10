@@ -19,7 +19,7 @@ export const KLIENT_JS = `(function () {
   var kompakt = el.hasAttribute("data-kompakt");
   var link = el.getAttribute("data-link") || "";
   // Sprint 17: igra dana – fahrt vraća vožnju te igre
-  var spiel = el.getAttribute("data-spiel") || "de";
+  var spiel = el.getAttribute("data-spiel") || ""; // 77-07: šifra igre (stranica je uvijek postavlja)
   function T(k, v) {
     var s = (cfg.tx && cfg.tx["klient." + k]) || k;
     if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);
@@ -39,14 +39,14 @@ export const KLIENT_JS = `(function () {
   // 37-11d (odluka Kresimira 27. 11. 2026): vozila kao u igri (components/FahrzeugBild.tsx) – slika iz Blendera
   // (/fahrzeuge/<id>.webp); uz vlastiti odgovor prodano vozilo = logo partnera u krugu + „Anzeige“ (zakupi: public.sponsoren,
   // po datumu dana – kao lib/sponsoren.ts). Slika ili logo koji se ne učita → slika vozila / emoji.
-  var BILDER = { zu_fuss: 1, fahrrad: 1, bus: 1, auto: 1, zug: 1, schnellzug: 1, flugzeug: 1, rakete: 1 };
+  // 78-00j: bez popisa – slika svakog vozila iz Storagea (Worker /fahrzeuge/<id>.webp); nema slike → emoji
   var sp = null;
   function zakup(id) {
     var l = (sp && sp.buchungen) || [];
     for (var i = 0; i < l.length; i++) if (l[i].fahrzeug === id && l[i].von <= datum && datum <= l[i].bis) return l[i];
     return null;
   }
-  function logoUrl(b) { return b.logo_url || "/sponsoren/" + encodeURIComponent(b.logo); }
+  function logoUrl(b) { return b.logo_url || ""; } // 78-00a: logo samo iz Storagea
   function spTitel(b) { return esc((cfg.spt || "").split("{name}").join(b.name)); }
   function bild(id, gr, mitLogo) {
     if (!id) return "";
@@ -54,7 +54,6 @@ export const KLIENT_JS = `(function () {
     var b = mitLogo ? zakup(id) : null;
     if (b) return '<span class="fz-logo" data-fz="' + esc(id) + '" data-gr="' + gr + '" style="width:' + gr + "px;height:" + gr + 'px" title="' + spTitel(b) + '"><img src="' + esc(logoUrl(b)) + '" alt="' + n + " · " + esc(b.name) + '"></span>';
     var e = (cfg.fz && cfg.fz[id]) || "";
-    if (!BILDER[id]) return e;
     return '<img class="fz-bild" data-e="' + esc(e) + '" src="/fahrzeuge/' + id + '.webp" alt="' + n + '" title="' + n + '" width="' + gr + '" height="' + gr + '">';
   }
   function marke(id) {

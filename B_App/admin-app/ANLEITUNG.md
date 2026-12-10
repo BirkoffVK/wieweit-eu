@@ -1,7 +1,7 @@
 # WieWeit? – Admin · Anleitung
 
-Kurz und für jeden verständlich. Wird mit jedem Teil der neuen Admin-App ergänzt (Sprint 45).
-Stand: 45-02d (Rahmen, Anmeldung, Heute, Antworten mit KI-Prüfung, Regeln mit Erfolgen, Zahlen, Partner mit Berichten, System, Spieler mit Aktionen und Protokoll).
+Kurz und für jeden verständlich. Wird mit jedem Teil der Admin-App ergänzt.
+Stand: Sprint 78 (10. 12. 2026) – Bereiche nach Arbeiten, Assistenten für jede größere Arbeit, alle Inhalte in der Datenbank (kein Build für Inhalte).
 
 ## Anmelden
 
@@ -12,27 +12,54 @@ Stand: 45-02d (Rahmen, Anmeldung, Heute, Antworten mit KI-Prüfung, Regeln mit E
 
 **Abmelden** oben rechts. Das **?** oben rechts öffnet die Hilfe.
 
-## Die vier Bereiche
+## Die neun Bereiche
 
-Am Computer links, auf dem Handy unten – überall gleich.
+Am Computer links, auf dem Handy unten (zum Wischen) – überall gleich. Die Adressen der Seiten sind dieselben wie früher.
 
 | Bereich | Wofür |
 |---|---|
-| **Heute** | Was heute zu tun ist und ob das System läuft. Jede Aufgabe führt direkt dorthin. |
-| **Inhalte** | Antworten der Spieler prüfen (eine nach der anderen); sehen, wie lange Fragen und Spielplan reichen. |
-| **Spieler** | Spieler finden, Fahrscheine schenken, sperren, Daten exportieren oder löschen; gemeldete Namen ändern. |
-| **Betrieb** | Partner und Fahrzeuge, Zahlen, alle Regeln und Einstellungen, System und Protokoll. |
+| **Heute** | Was heute zu tun ist und ob das System läuft – für alle aktiven Spiele. Jede Aufgabe führt direkt dorthin. |
+| **Assistenten** | Größere Arbeiten Schritt für Schritt: Spiel starten, neue Karte, neue Fragenquelle, neue Ausgabe, neue Oberflächensprache, Spielplan, Testdaten, neue Partner-Buchung. |
+| **Spiele** | Alle Spiele mit dem Stand jedes Schritts; Spiele, Karten und Sprachen; Partner je Spiel. |
+| **Inhalte** | Fragen und Antworten (Editor), Übersicht je Sprache, Ausgaben je Fragenquelle, Gruppennamen, Fragenpakete. |
+| **Karten** | Netz je Karte (Bahnhöfe, Verbindungen, Texte, Bilder, „Netz veröffentlichen“) und Strecken. |
+| **Sprachen** | Sprachen im Spiel, Oberflächentexte, Übersetzung. |
+| **Moderation** | Antworten der Spieler prüfen, Antworten des Tages, neue Namen und Ligen. |
+| **Spieler** | Spieler finden, Fahrscheine schenken, sperren, Daten exportieren oder löschen. |
+| **Betrieb** | Zahlen, alle Regeln und Einstellungen, System und Protokoll. |
 
-Ein **ⓘ** neben einer Überschrift erklärt die Seite in einem Satz.
+Ein **ⓘ** neben einer Überschrift erklärt die Seite in einem Satz. **Inhalte brauchen keinen Build:** alles, was hier gespeichert wird,
+sehen Spiel und Bahnhofsseiten nach spätestens einer Minute.
 
 ## Heute
 
-- **Ampel:** grün = alles läuft · gelb = bald etwas tun (z. B. Spielplan reicht keine 14 Tage mehr, ein Nachtjob lief länger nicht) ·
+- **Ampel:** grün = alles läuft · gelb = bald etwas tun (z. B. Spielplan reicht keine 14 Tage mehr, ein Job lief länger nicht) ·
   rot = jetzt nachsehen (ein Job ist fehlgeschlagen oder der Spielplan reicht keine 3 Tage).
-- **Wartet auf dich:** offene Antworten, Partner, deren Fahrzeug in den nächsten 7 Tagen endet, Spielplan unter 30 Tagen. Klick = zur Aufgabe.
+- **Wartet auf dich:** offene Antworten, Partner, deren Fahrzeug in den nächsten 7 Tagen endet, Spielplan unter 30 Tagen – **je aktivem Spiel**. Klick = zur Aufgabe.
+- **Vorrat** je aktivem Spiel: Spielplan, freie Pakete, Duell-Fragen.
 - **Heute bisher:** aktive Spieler, Fahrten, Duelle, Antworten – live.
 
-## Inhalte › Antworten
+## Assistenten
+
+Jeder Assistent zeigt oben die Schritte mit ihrem Stand aus der Datenbank: ✅ erledigt · ⚠️ fehlt · ⏳ wartet auf Veröffentlichung.
+Man kann jederzeit aufhören – der Schritt steht in der Adresse, beim nächsten Öffnen sieht man, wo man stehen geblieben ist. Fertige Schritte lassen sich anklicken.
+
+| Assistent | Schritte |
+|---|---|
+| **Spiel starten** | Spiel (vorhandenes oder neu: Karte + Sprache) · Karte · Fragen und Duell · Regeln (eigene oder von einem anderen Spiel übernehmen) · Zeitraum · Strecken · Pakete · Einstellungen und aktivieren · Übersicht → Start · Ergebnis |
+| **Neue Karte** | Grunddaten · Umriss (Natural Earth – alle Länder des Zielmarkts liegen bereit) · Bahnhöfe und Verbindungen · Namen je Sprache · Bahnhofstexte · Bilder · Streckenregeln · **Netz veröffentlichen** · aktivieren |
+| **Neue Fragenquelle** | Quelle (z. B. en-US) · Ausgangsquelle · Geografie (Fragen fremder Länder weglassen) · Kopie · Übersetzung (macht Claude im Chat) · Gruppennamen · Freigabe · Ausgabe fertig · ins Spiel |
+| **Neue Ausgabe** | Quelle und Ausgabe · Fragen · Antworten · Gruppennamen · Varianten · Freigabe · fertig · Spiele umstellen · neue Paketrunde · Spielplan ab Datum ersetzen |
+| **Neue Oberflächensprache** | Sprache · Stand (Oberfläche, Erfolge, Bahnhöfe je Karte) · Übersetzung · Prüfung (fehlende Texte, Platzhalter) · Bahnhofsnamen aus Wikidata für alle Karten · ins Sprachmenü |
+| **Spielplan** | je Spiel: Zeitraum · Übersicht · Ergebnis; fehlen Strecken oder Pakete, lassen sie sich direkt zusammenstellen; „Künftige Tage löschen“ (nur Tage ohne Fahrten, frühestens morgen). Ohne gewähltes Spiel oben: **alle aktiven Spiele bis zum selben Datum**. |
+| **Testdaten** | Spiel · Zeitraum (auch künftige Tage) · alle Parameter · Übersicht → Start · Ergebnis; darunter Löschen |
+| **Neue Buchung** | Spiel · Fahrzeug · freie Wochen · Partner mit Logo · Preis/TKP/Garantie · Übersicht → speichern |
+
+## Spiele › Übersicht
+
+Jedes Spiel mit Kacheln für jeden Schritt (Karte, Fragen und Duell, Regeln, Strecken, Pakete, Spielplan, Einstellungen, aktiv). Ein Klick öffnet den Schritt im Assistenten „Spiel starten“.
+
+## Moderation › Antworten
 
 Antworten, die das Spiel nicht erkannt hat. **Zuerst prüft die KI, du nur den Rest.**
 
@@ -64,17 +91,6 @@ Was die KI entschieden hat, zeigt der Filter **Von KI entschieden** – dort mit
 - **Rückgängig** in der Meldung oder **Strg+Z** macht die letzte Entscheidung rückgängig. **← / →** blättern.
 - **Filter:** offen / erledigt / von KI entschieden / nach Entscheidung / alle, Liga (Bundesliga oder eine Regio-Liga), ab Datum. Bei erledigten Antworten: **zurück** = wieder offen.
 
-## Inhalte › Bestand
-
-Nur Anzeige: wie viel Inhalt je Spiel vorhanden ist. Bearbeitet wird im Editor.
-
-- **Spielplan reicht noch:** Tage ab morgen, die schon veröffentlicht sind (rot unter 14 Tagen), dazu Entwürfe. Darunter die nächsten zehn Tage mit Tagesdreieck und Status.
-- **Katalog: bereit für den Plan:** Fragen mit Status „bereit“ und Freigabe, die noch in keinem Tag stecken; „reicht für etwa … Tage“ ist eine grobe Schätzung
-  (Bundesliga: 4 leichte, 2 mittlere, 1 schwere Frage je Fahrt). Je Bereich stehen die knappsten zuerst – dort zuerst nachlegen.
-  Diese Übersicht kommt aus den Dateien in `content/katalog` und wird beim Start des Admin (`npm run dev`) bzw. beim Build erzeugt – unten steht, von wann sie ist.
-- **Duell-Fragen:** aktive Fragen je Bereich, wie viele davon noch nie gespielt wurden, Testfragen.
-- **Dauerhafte Entscheidungen zu Antworten:** wie viele Antworten dauerhaft anerkannt, als Alias oder als falsch festgelegt sind.
-
 ## Spiel und Sprache
 
 Gibt es mehrere Spiele (Sprachen) oder mehrere Sprachen der Oberfläche, erscheinen oben zwei Auswahlfelder:
@@ -96,7 +112,9 @@ Alle Einstellungen des Spiels, in Gruppen: kostenlose Fahrscheine, Züge (Zeitfe
   - *Erfolge* nach Gruppen: **Bearbeiten** öffnet Name, Text, Schwellen (Holz → Diamant, genau 8 Zahlen aufsteigend; Andenken: 1) und Bahnpunkte je Stufe,
     *geheim* und *aktiv*. Nach dem Speichern: **Rückgängig** in der Meldung.
   - Änderungen gelten für **künftige** Fahrten und Duelle – Erreichtes bleibt. Die ganze Datenbank wird nie neu berechnet.
-  - Texte der Erfolge in anderen Sprachen: vorerst im bisherigen Admin.
+  - Bild eines Erfolgs und eines Fahrzeugs: **Bild hochladen** (WebP, höchstens 512 KB) – gilt ohne Build, im Spiel spätestens nach einer Stunde.
+- **Betrieb – E-Mail an den Admin:** ab wie vielen offenen Antworten und ab welcher Uhrzeit die E-Mail kommt – höchstens eine pro Tag, mit Zahl je Spiel.
+- **Spitznamen – gesperrte Wörter:** reserviert (Anfang des Namens), überall, nur am Wortanfang; geprüft wird der vereinfachte Name. Gilt nach spätestens einer Minute.
 
 ## Betrieb › Zahlen
 
@@ -108,14 +126,14 @@ Die Statistik: nur Summen, nie einzelne Spieler.
   *Aktiv* = an dem Tag eine Fahrt oder eine Duell-Frage.
 - **Diagramm** (aktive Spieler), **Verlauf** (Tabelle je Tag / Woche / Monat), **Spiele im Zeitraum**, **Fahrscheine** (Bestand und pro Tag).
 - **CSV (Excel)** lädt die Tabelle herunter, **Drucken** macht daraus ein PDF.
-- **Heute zählt live mit** (jede Fahrt, jedes Duell erhöht die Zahlen sofort). In der Nacht (00:35 Uhr) wird der Tag abgeschlossen – erst dann stehen
+- **Heute zählt live mit** (jede Fahrt, jedes Duell erhöht die Zahlen sofort). Ein stündlicher Job schließt den Tag ab, sobald in jedem aktiven Spiel Mitternacht (Zeitzone der Karte) vorbei ist – erst dann stehen
   Wochen- und Monatsaktive, Rückkehr, Serien, Ligen und Abos fest; tagsüber zeigen diese Kacheln den Stand des letzten abgeschlossenen Tages.
 - Nach Woche / Monat gruppiert: „Aktive gesamt“ = Wochen- bzw. Monatsaktive am letzten Tag (Monat = die letzten 30 Tage).
   „Spiele im Zeitraum“: Spieler = Durchschnitt pro Tag.
 - Alte Tage werden nicht neu berechnet – die Zahlen stehen fest.
 - Besuche (Besucher, Länder, Geräte) stehen in Cloudflare Web Analytics.
 
-## Betrieb › Partner
+## Spiele › Partner
 
 Fahrzeuge werden **wochenweise (Montag–Sonntag)** an Partner vergeben. Ein belegtes Fahrzeug zeigt im Spiel das Logo des Partners statt unseres Bildes.
 
@@ -154,7 +172,7 @@ Fahrzeuge werden **wochenweise (Montag–Sonntag)** an Partner vergeben. Ein bel
   4. zur Bestätigung den angezeigten Namen eintippen, 5. „Endgültig löschen“. Das eigene Konto und Admin-Konten lassen sich hier nicht löschen.
   Im Protokoll bleibt nur „Konto gelöscht“ mit Anlass und Erstattung – ohne Namen; frühere Einträge zu diesem Spieler werden anonymisiert.
 
-## Spieler › Namen & Ligen
+## Moderation › Namen & Ligen
 
 Die 100 neuesten Freundesligen und die 100 neuesten Spitznamen zum Durchsehen.
 - **Liga „Umbenennen“:** neuer Name (3–40 Zeichen); die Mitglieder sehen ihn sofort.
@@ -169,7 +187,7 @@ Nur Anzeige – hier wird nichts geändert. Die Seite lädt beim Öffnen und mit
 - **Neuberechnung wartet:** Fahrten, deren Ergebnis nach einer anerkannten eigenen Antwort neu berechnet wird. Normal: 0 oder wenige, die älteste nicht älter als eine Stunde.
 - **Zählfehler:** Fehler beim Mitzählen (Erfolge, Statistik, Zähler). Sie halten keine Fahrt auf, sollten aber 0 bleiben – steht hier etwas, den Text an Claude geben.
 - **Geplante Jobs:** jeder Job mit Zeitplan (UTC), letztem Lauf, Dauer und Status. Rot = fehlgeschlagen. Die Dauer der Nachtjobs zeigt früh, wenn etwas zu schwer wird.
-- **Nachtläufe:** wann Erfolge, Zahlen, Spieler-Statistik und das Löschen der Einzelheiten (älter als 15 Tage) zuletzt erledigt wurden.
+- **Tagesabschluss** (stündlich, je Spiel nach Mitternacht in der Zone der Karte; verlängert den Spielplan 15 Tage im Voraus): wann Erfolge, Zahlen, Spieler-Statistik und das Löschen der Einzelheiten (älter als 15 Tage) zuletzt erledigt wurden.
 - **Server-Schlüssel:** nur ob hinterlegt, nie der Wert.
 - **Erstattungen:** löscht ein Spieler sein Konto selbst, solange ein bezahltes Abo läuft, erscheint hier der anteilige Betrag als „offen“. In Paddle erstatten (Kunde und Abo stehen in der Zeile),
   dann Betrag und Paddle-Beleg eintragen und „Erledigt“. Die Preise für den Vorschlag stehen unter Regeln › Abo (in Cent).
@@ -177,4 +195,4 @@ Nur Anzeige – hier wird nichts geändert. Die Seite lädt beim Öffnen und mit
 
 ## Noch im bisherigen Admin
 
-Nichts mehr – alle Bereiche sind in der neuen Admin-App. Der bisherige Admin bleibt bis zur Veröffentlichung zum Vergleich.
+Nichts mehr – alle Bereiche sind in der Admin-App.

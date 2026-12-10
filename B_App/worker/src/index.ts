@@ -7,18 +7,20 @@
 //   /de/reisen/stil.css, fahrt.js, karte-<igra>.svg   statično iz Workera (zajedničko za sve igre)
 //   /de/bahnhof/                svih 81 stanica (bahnhof_liste) – Sprint 05c
 //   /de/bahnhof/{slug}/         stranica stanice (bahnhof_seite; slug = ID s „-“, nepoznat → 404)
-//   /hr/kolodvor/…, /en/station/…   57-08: iste stranice na hrvatskom i engleskom (sprachpfad.ts)
+//   /de/bahnhof/…, /hr/kolodvor/…, /gb/station/…   77-07: stranice kolodvora na adresi karte, jezik iz kolačića (sprachpfad.ts); /en/station/… → adresa karte
 //   /de/erfolge/, /de/erfolge/<id>/   javna stranica Erfolga (Sprint 37-08; erfolge_oeffentlich – zbirno, bez podataka o igraču)
 //   /sitemap.xml, /robots.txt
+//   /<karta>/                  78-00i: ljuska igre za aktivnu igru bez statične stranice (nova karta iz admina) – isti index kao /de/
+// 78-00i: sadržaj (igre, kolodvori, obrisi, slike, vozila, adrese kolodvora) iz baze – src/inhalt.ts (worker_daten, po verziji); daten.json samo CSS i verzija koda
 // Baza: javni ključ (sb_publishable_…), samo funkcije reisen_* (zbirni podaci, pragovi u bazi). Tajni ključ nikad.
 // Cache (caches.default, samo HTML bez osobnih podataka): dan koji se još mijenja 30 min, zamrznut dan 1 dan,
 // početna 10 min, arhiva i sitemap 1 h, 404 2 min. Okvir „Deine Fahrt“ puni preglednik (fahrt.js).
-import daten from "./daten.json";
-import "./orteSprache"; // 64-03d: nazivi i tekstovi kolodvora na jeziku zahtjeva
+import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
+import { datenAntwort, verzija } from "./daten"; // 78-00b: sadržaj iz baze bez builda
+import { hauptSpiel, hauptSpiele, inhalt, inhaltVorbereiten, spiele } from "./inhalt"; // 78-00i
 import { KLIENT_JS } from "./klient";
 import { stil } from "./stil";
 import {
-  SPIELE,
   bahnhoefeFuerSitemap,
   istBahnhof,
   karteSvgLiga,
@@ -29,8 +31,7 @@ import {
   type BahnhofListe,
 } from "./bahnhof";
 import {
-  LIGEN,
-  karteSvg,
+  ligen,
   robots,
   seiteArchiv,
   seiteNichtGefunden,
@@ -43,8 +44,8 @@ import {
   type Uebersicht,
   type Umgebung,
 } from "./seiten";
-import { t as T, aktuelleSprache, mitUiSprache, uiAusAnfrage } from "./texte";
-import { BAHNHOF_BASIS, BAHNHOF_PFAD, bahnhofUmleitung, basisSprache, uiFuerBahnhof } from "./sprachpfad";
+import { t as T, aktuelleSprache, mitUiSprache, texteVorbereiten, uiAusAnfrage } from "./texte";
+import { bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitKarta, uiFuerBahnhof } from "./sprachpfad";
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
 export interface Env {
@@ -80,11 +81,27 @@ async function zoneMelden(req: Request, env: Env): Promise<Response> {
 const TAG = /^(\/[a-z]{2}\/)reisen\/(\d{4}-\d{2}-\d{2})(\/?)$/;
 const REISEN = /^(\/[a-z]{2}\/)reisen(\/archiv)?(\/?)$/;
 const ERFOLG = /^\/de\/erfolge\/([a-z0-9_]{2,40})(\/?)$/; // Sprint 37-08
+// 78-00j: slike sadržaja (rub i „geheim“ ostaju datoteke igre – dizajn, ne sadržaj)
+const BILD = /^\/(erfolge|fahrzeuge)\/([a-z0-9_-]{1,60})\.webp$/;
+async function bildAusStorage(env: Env, ctx: ExecutionContext, bucket: string, ime: string): Promise<Response> {
+  const kljuc = new Request(`${env.SUPABASE_URL}/storage/v1/object/public/${bucket}/${ime}.webp`);
+  const cache = caches.default;
+  const stari = await cache.match(kljuc);
+  if (stari) return stari;
+  const r = await fetch(kljuc);
+  if (!r.ok) return new Response("not found", { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
+  // sat vremena: zamijenjena slika u adminu vidi se najkasnije za sat
+  const odgovor = new Response(r.body, {
+    headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" },
+  });
+  ctx.waitUntil(cache.put(kljuc, odgovor.clone()));
+  return odgovor;
+}
 // Sprint 60: stare adrese Reisen bivših Regio liga (/de/regio/<ime>/reisen/[archiv/|JJJJ-MM-TT/]) – 301 na /de/reisen/
 const REGIO_REISEN = /^\/de\/regio\/([a-z]+)\/reisen(?:\/(archiv|\d{4}-\d{2}-\d{2}))?(\/?)$/;
 // Reisen stranica (sve lige): liga + vrsta (početna, arhiva, dan)
 type ReisenZiel = { liga: Liga; art: "start" | "archiv" | "tag"; datum?: string };
-const ligaVonPfad = (praefix: string) => LIGEN.find((l) => l.art === "haupt" && l.pfad === praefix);
+const ligaVonPfad = (praefix: string) => ligen().find((l) => l.art === "haupt" && l.pfad === praefix);
 function reisenZiel(pfad: string): ReisenZiel | null {
   const r = pfad.match(REISEN);
   const rl = r && r[3] ? ligaVonPfad(r[1]) : undefined;
@@ -96,9 +113,9 @@ function reisenZiel(pfad: string): ReisenZiel | null {
 }
 // Sprint 60: ostale stare adrese bivših Regio liga – 301 na /de/
 const REGIO = /^\/de\/regio(\/|$)/;
-const SPIEL = "de";
-// p_spiel ide u bazu samo za igre osim "de" (zadano u funkcijama baze)
-const mitSpiel = (args: Record<string, unknown>, spiel = SPIEL) => (spiel === "de" ? args : { ...args, p_spiel: spiel });
+// 77-07: zadana igra = prva igra (šifra IG001-K-DE-L-de); p_spiel (šifra igre) uvijek ide u bazu
+// 78-00i: prva aktivna igra iz baze (redoslijed u adminu)
+const mitSpiel = (args: Record<string, unknown>, spiel = spiele()[0]?.id ?? "") => ({ ...args, p_spiel: spiel });
 const MIN = 60;
 const STUNDE = 60 * MIN;
 
@@ -133,23 +150,24 @@ async function rpc<T>(env: Env, fn: string, args: Record<string, unknown> = {}):
 
 // Sprint 16 (O2): popisi kolodvora svih igara; liga bez podataka (npr. prije migracije) → null
 async function alleListen(env: Env): Promise<Record<string, BahnhofListe | null>> {
-  const r = await Promise.all(SPIELE.map((s) => rpc<BahnhofListe>(env, "bahnhof_liste", mitSpiel({}, s.id)).catch(() => null)));
-  return Object.fromEntries(SPIELE.map((s, i) => [s.id, r[i]]));
+  const sp = spiele();
+  const r = await Promise.all(sp.map((s) => rpc<BahnhofListe>(env, "bahnhof_liste", mitSpiel({}, s.id)).catch(() => null)));
+  return Object.fromEntries(sp.map((s, i) => [s.id, r[i]]));
 }
 
 async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: string | null): Promise<Response> {
   if (pfad === "/robots.txt") return antwort(robots(u), "text/plain", STUNDE);
   if (pfad === "/sitemap.xml") {
     const [tage, listen, erf] = await Promise.all([
-      Promise.all(LIGEN.map((l) => rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({}, l.id)).catch(() => [] as ArchivTag[]))),
+      Promise.all(ligen().map((l) => rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({}, l.id)).catch(() => [] as ArchivTag[]))),
       alleListen(env),
       rpc<ErfolgeOeff>(env, "erfolge_oeffentlich").catch(() => null),
     ]);
     const erfolgUrls = erf ? ["/de/erfolge/", ...erf.familien.map((f) => erfolgPfad(f.id))] : [];
-    return antwort(sitemap(u, LIGEN.map((liga, i) => ({ liga, tage: tage[i] })), bahnhoefeFuerSitemap(listen), erfolgUrls), "application/xml", STUNDE);
+    return antwort(sitemap(u, ligen().map((liga, i) => ({ liga, tage: tage[i] })), bahnhoefeFuerSitemap(listen), erfolgUrls), "application/xml", STUNDE);
   }
-  // 57-08: popis i stranice kolodvora na adresi jezika (/de/bahnhof/, /hr/kolodvor/, /en/station/)
-  const b = pfad.match(BAHNHOF_PFAD);
+  // 77-07: popis i stranice kolodvora na adresi karte (/de/bahnhof/, /hr/kolodvor/, /gb/station/)
+  const b = pfad.match(bahnhofPfad());
   if (b && !b[2]) return antwort(seiteBahnhoefe(u, await alleListen(env), liga), "text/html", STUNDE);
   // Sprint 37-08: javna stranica Erfolga (zbirni podaci; udio igrača se mijenja polako – 1 h)
   // 44-09: tekstovi Erfolga na jeziku stranice (jezik sučelja iz kolačića, inače jezik igre)
@@ -178,7 +196,7 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   if (z?.art === "archiv") return antwort(seiteArchiv(u, await rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({}, z.liga.id)), z.liga), "text/html", STUNDE);
   if (z?.art === "tag" && z.datum) {
     // R6: isti dan u ostalim ligama – arhiva toga mjeseca (mali upit) po ligi
-    const andere = LIGEN.filter((l) => l.id !== z.liga.id);
+    const andere = ligen().filter((l) => l.id !== z.liga.id);
     const [t, ...a] = await Promise.all([
       rpc<TagDaten | null>(env, "reisen_tag", mitSpiel({ p_datum: z.datum, p_sprache: aktuelleSprache() }, z.liga.id)), // 65-06: pitanja na jeziku stranice
       ...andere.map((l) => rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({ p_monat: z.datum!.slice(0, 7) }, l.id)).catch(() => [] as ArchivTag[])),
@@ -192,20 +210,21 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
 
 // ---------- 44-04 (odluke Kresimira 28. 11. 2026, O1/O5): ulaz u igru ----------
 // Glavne igre su na putanji jezika (/de/ …). „/“ i poddomene-ulazi dolaze ovamo prije statičnih datoteka (wrangler.jsonc run_worker_first).
-const DOMAIN = (daten as { domain?: string }).domain ?? "wieweit.com";
-const HAUPTSPIELE = SPIELE.filter((s) => s.art === "haupt");
+// 78-00i: domena i igre iz baze (inhalt.ts) – funkcije, ne konstante
+const domain = () => inhalt().domain;
 const NIE_UMLEITEN = new Set(["test", "admin", "auth", "mail", "www"]);
 /** <einstieg>.wieweit.com (npr. kakodaleko.wieweit.com) → putanja igre; samo igre koje postoje (O5), ostalo se ne dira. */
 function einstieg(host: string): string | null {
-  if (!host.endsWith(`.${DOMAIN}`)) return null;
-  const sub = host.slice(0, -DOMAIN.length - 1);
+  const d = domain();
+  if (!host.endsWith(`.${d}`)) return null;
+  const sub = host.slice(0, -d.length - 1);
   if (sub.includes(".") || NIE_UMLEITEN.has(sub)) return null;
-  return HAUPTSPIELE.find((s) => s.einstieg === sub)?.pfad ?? null;
+  return hauptSpiele().find((s) => s.einstieg === sub)?.pfad ?? null;
 }
 /** „/“ → zapamćena igra (kolačić wieweit_start, postavlja igra) > jezik preglednika > prva glavna igra. */
 function startPfad(req: Request): string {
   const m = /(?:^|;\s*)wieweit_start=([a-z-]+)/.exec(req.headers.get("Cookie") ?? "");
-  const gemerkt = m ? HAUPTSPIELE.find((s) => s.pfad === `/${m[1]}/`) : undefined;
+  const gemerkt = m ? hauptSpiele().find((s) => s.pfad === `/${m[1]}/`) : undefined;
   if (gemerkt) return gemerkt.pfad;
   const wunsch = (req.headers.get("Accept-Language") ?? "")
     .split(",")
@@ -218,23 +237,32 @@ function startPfad(req: Request): string {
     .sort((a, b) => b.q - a.q);
   for (const { tag } of wunsch) {
     const s =
-      HAUPTSPIELE.find((h) => h.sprache?.toLowerCase() === tag) ??
-      HAUPTSPIELE.find((h) => h.sprache?.toLowerCase().split("-")[0] === tag.split("-")[0]);
+      hauptSpiele().find((h) => h.sprache?.toLowerCase() === tag) ??
+      hauptSpiele().find((h) => h.sprache?.toLowerCase().split("-")[0] === tag.split("-")[0]);
     if (s) return s.pfad;
   }
-  return HAUPTSPIELE[0]?.pfad ?? "/de/";
+  return hauptSpiele()[0]?.pfad ?? "/de/";
 }
 const umleiten = (ziel: string) =>
   new Response(null, { status: 302, headers: { Location: ziel, "Cache-Control": "no-store", Vary: "Cookie, Accept-Language" } });
 
 export default {
   // 44-01: jezik sučelja iz kolačića vrijedi za cijeli zahtjev (i nakon await)
-  // 57-08: stranica kolodvora je na jeziku svoje adrese (sprachpfad.ts); kolačić ostaje za preusmjeravanje na adresu jezika posjetitelja
-  fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  // 77-07 (O3): adresa nosi kartu (sprachpfad.ts); stranica kolodvora na jeziku sučelja posjetitelja, bez kolačića na jeziku karte
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(req.url);
+    const pfad = url.pathname;
+    // 78-00i: sadržaj iz baze (po verziji) – posrednik /daten/* i /api/zone ga ne trebaju
+    const ohneInhalt = pfad.startsWith("/daten/") || pfad === "/api/zone";
+    await Promise.all([
+      texteVorbereiten(env).catch(() => {}), // 78-00d: popis jezika i tekstovi iz baze (po verziji)
+      ohneInhalt ? null : inhaltVorbereiten(env, url.origin).catch((e) => console.error("inhalt", e)),
+    ]);
     const keks = uiAusAnfrage(req);
-    const bp = new URL(req.url).pathname.match(BAHNHOF_PFAD);
-    const ui = bp ? uiFuerBahnhof(basisSprache(`/${bp[1]}/`), keks) : keks;
-    return mitUiSprache(ui, () => anfrage(req, env, ctx, ui, keks));
+    const karta = kartaAusPfad(pfad);
+    const ui = bahnhofPfad().test(pfad) ? uiFuerBahnhof(karta, keks) : keks;
+    await texteVorbereiten(env, ui).catch(() => {});
+    return mitUiSprache(ui, () => mitKarta(karta, () => anfrage(req, env, ctx, ui, keks)));
   },
 } satisfies ExportedHandler<Env>;
 
@@ -243,22 +271,26 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     const pfad = url.pathname;
     if (pfad === "/api/zone" && req.method === "POST") return zoneMelden(req, env); // Sprint 37-05
     if (req.method !== "GET" && req.method !== "HEAD") return env.ASSETS.fetch(req);
+    // 78-00j: ikone Erfolga i slike vozila iz Storagea (bucketi erfolge / fahrzeuge, upis u adminu) – ista adresa kao dosadašnje datoteke igre
+    const bild = pfad.match(BILD);
+    if (bild) return bildAusStorage(env, ctx, bild[1], bild[2]);
     // 44-04: poddomena-ulaz → glavna domena i putanja igre; „/“ → igra jezika (upit ostaje: ?duell=, ?einladung=, ?ansicht=, prijava)
     const ulaz = einstieg(url.hostname);
-    if (ulaz) return umleiten(`https://${DOMAIN}${ulaz}${url.search}`);
+    if (ulaz) return umleiten(`https://${domain()}${ulaz}${url.search}`);
     if (pfad === "/") return umleiten(`${url.origin}${startPfad(req)}${url.search}`);
 
     // kanonski oblik s kosom crtom na kraju (kao igra: trailingSlash)
     const rs = pfad.match(REISEN);
     if ((rs && !rs[3] && ligaVonPfad(rs[1])) || pfad === "/de/erfolge") return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
-    // stanica: posjetitelj s jezikom de / hr / en ide na adresu svog jezika (57-08); kanonski slug (mala slova, „-“, kosa crta na kraju)
-    const bh = pfad.match(BAHNHOF_PFAD);
+    // stanica (77-07): adresa karte kolodvora (stara /en/station/… i kolodvor na tuđoj karti → adresa njegove karte);
+    // kanonski slug (mala slova, „-“, kosa crta na kraju)
+    const bh = pfad.match(bahnhofPfad());
     if (bh) {
       const basis = `/${bh[1]}/`;
       const kanon = bh[2] ? `${bh[2].toLowerCase().replace(/_/g, "-")}/` : "";
-      const drugi = bahnhofUmleitung(basisSprache(basis), keks);
-      if (drugi) return umleiten(`${url.origin}${drugi}${kanon}${url.search}`);
-      if (bh[2] ? kanon !== `${bh[2]}/` || !bh[3] : !pfad.endsWith("/")) return Response.redirect(`${url.origin}${basis}${kanon}${url.search}`, 301);
+      const ziel = bh[2] ? bahnhofBasis(kartaVon(kanon.slice(0, -1).replace(/-/g, "_"))) : (basisKarta(basis) ? basis : bahnhofBasis());
+      if (ziel !== basis || (bh[2] ? kanon !== `${bh[2]}/` || !bh[3] : !pfad.endsWith("/")))
+        return Response.redirect(`${url.origin}${ziel}${kanon}${url.search}`, 301);
     }
     const ef = pfad.match(ERFOLG);
     if (ef && !ef[2]) return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
@@ -269,16 +301,36 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     if (rr) return Response.redirect(`${url.origin}/de/reisen/${rr[2] ? `${rr[2]}/` : ""}`, 301);
     if (REGIO.test(pfad)) return Response.redirect(`${url.origin}/de/`, 301);
 
+    // 78-00b: sadržaj iz baze bez builda (/daten/verzija.json, posrednik /daten/* – src/daten.ts)
+    if (pfad.startsWith("/daten/")) {
+      const d = await datenAntwort(req, env, ctx, pfad).catch((e) => {
+        console.error("daten", pfad, e);
+        return new Response(JSON.stringify({ fehler: "daten" }), { status: 503, headers: { "Content-Type": "application/json" } });
+      });
+      if (d) return d;
+    }
+
     // statično iz Workera
     if (pfad === "/de/reisen/stil.css") return antwort(stil(daten.cssVars, (daten as { kopfCss?: string }).kopfCss ?? ""), "text/css", 24 * STUNDE);
     if (pfad === "/de/reisen/fahrt.js") return antwort(KLIENT_JS, "text/javascript", STUNDE);
-    if (pfad === "/de/reisen/karte-de.svg") return antwort(karteSvg(), "image/svg+xml", 7 * 24 * STUNDE);
+    // 78-00i: osnovna karta zadane igre (obris iz baze); ?v= verzija sadržaja u adresi slike (bahnhof.ts, seiten.ts)
+    const hauptSvg = pfad === "/de/reisen/karte-de.svg" ? karteSvgLiga(hauptSpiel()?.id ?? "") : null;
+    if (hauptSvg) return antwort(hauptSvg, "image/svg+xml", 7 * 24 * STUNDE);
     // 57-05: osnovna karta ostalih igara (karte-hr.svg, karte-gb.svg …) – na stranicama kolodvora i Reisen
-    const ks = pfad.match(/^\/de\/reisen\/karte-([a-z0-9_]{2,20})\.svg$/);
+    const ks = pfad.match(/^\/de\/reisen\/karte-([A-Za-z0-9_-]{2,30})\.svg$/); // 77-07: šifra igre (IG001-K-DE-L-de)
     const ksSvg = ks ? karteSvgLiga(ks[1]) : null;
     if (ksSvg) return antwort(ksSvg, "image/svg+xml", 7 * 24 * STUNDE);
 
-    const istSeite = HAUPTSPIELE.some((s) => pfad.startsWith(`${s.pfad}reisen/`)) || pfad.startsWith("/de/reisen/") || BAHNHOF_PFAD.test(pfad) || pfad.startsWith("/de/erfolge/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
+    // 78-00i: ljuska igre za aktivnu igru čija putanja nema statičnu stranicu (npr. nova karta /at/) – isti index kao /de/,
+    // igra sama čita kartu iz adrese; statične /de/, /hr/, /gb/ ovamo ni ne dolaze (assets imaju prednost)
+    const ljuska = hauptSpiele().find((s) => pfad === s.pfad || `${pfad}/` === s.pfad);
+    if (ljuska) {
+      if (pfad !== ljuska.pfad) return Response.redirect(`${url.origin}${ljuska.pfad}${url.search}`, 301);
+      const r = await env.ASSETS.fetch(new Request(`${url.origin}/de/`, { method: "GET" }));
+      return new Response(r.body, { status: r.ok ? 200 : r.status, headers: r.headers });
+    }
+
+    const istSeite = hauptSpiele().some((s) => pfad.startsWith(`${s.pfad}reisen/`)) || pfad.startsWith("/de/reisen/") || bahnhofPfad().test(pfad) || pfad.startsWith("/de/erfolge/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
     if (!istSeite) {
       // nije datoteka igre (inače bi je assets već poslao): 404 stranica igre
       const r = await env.ASSETS.fetch(new Request(`${url.origin}/404.html`));
@@ -294,16 +346,18 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     };
     // Sprint 16: filtar popisa kolodvora po ligi (?liga=<id>) – samo poznate lige, dio ključa cachea
     const ligaParam = url.searchParams.get("liga");
-    const liga = Object.values(BAHNHOF_BASIS).includes(pfad) && ligaParam && SPIELE.some((s) => s.id === ligaParam) ? ligaParam : null;
+    const liga = basisKarta(pfad) && ligaParam && spiele().some((s) => s.id === ligaParam) ? ligaParam : null;
     const cache = caches.default;
     // Sprint 40c: verzija objave u ključu – svaki deploy počinje s praznim cacheom
     // 44-01: drugi jezik sučelja (kolačić) = druga stranica u cacheu
-    const kljuc = new Request(`${url.origin}${pfad}?v=${daten.version}${liga ? `&liga=${liga}` : ""}${ui ? `&ui=${encodeURIComponent(ui)}` : ""}`, { method: "GET" });
+    // 78-00i: i verzija sadržaja (karte.igre.regeln + tekstovi + Erfolgi) – promjena u adminu ne ostaje iza starog cachea
+    const iv = `${inhalt().v}.${await verzija(env, "texte").catch(() => 0)}.${await verzija(env, "erfolge").catch(() => 0)}`;
+    const kljuc = new Request(`${url.origin}${pfad}?v=${daten.version}&i=${iv}${liga ? `&liga=${liga}` : ""}${ui ? `&ui=${encodeURIComponent(ui)}` : ""}`, { method: "GET" });
     const pogodak = await cache.match(kljuc);
     if (pogodak) return fuerBrowser(pogodak);
     try {
       const r = await seite(req, env, u, pfad, liga);
-      ctx.waitUntil(cache.put(kljuc, r.clone()));
+      if (inhalt().v) ctx.waitUntil(cache.put(kljuc, r.clone())); // 78-00i: bez učitanog sadržaja (baza nije odgovorila) – ne pamti
       return fuerBrowser(r);
     } catch (e) {
       console.error("reisen", pfad, e);

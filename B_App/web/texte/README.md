@@ -1,5 +1,10 @@
 # Tekstovi igre po jeziku (Sprint 37)
 
+> **78-00l (Kresimir 10. 12. 2026: sadržaj bez builda): u repozitoriju je samo `de-DE.json`** (ovdje i u `web/texte-admin/`) – ugrađena
+> rezerva igre, Workera i admina i mjesto za NOVE ključeve. Svi jezici (i njemački tekst) žive u bazi (`ui_texte`) i uređuju se u adminu
+> (Übersetzung › Sučelje); igra i Worker ih čitaju preko `/daten/texte/<jezik>.json`, admin preko `admin_ui_texte`. Ostale datoteke jezika
+> su u `B_App/_arhiva/kod_2026-12-10/web/texte*/` (stanje 10. 12.). Odlomci niže opisuju povijest.
+
 > **65-00a (Kresimir 5. 12. 2026): izvor istine je baza (`ui_texte`), ove datoteke su ZRCALO** koje build piše iz baze (`scripts/texte-sync.mjs`,
 > u prebuild / build:alle / admin vorbereiten). **Novi ključ** = upis u `de-DE.json` (build ga jednom prenese u bazu). **Postojeći tekst** – i
 > njemački – mijenja se **samo u adminu** (Übersetzung › Sučelje); promjena u datoteci bi se pri buildu prepisala. Ključ uklonjen iz

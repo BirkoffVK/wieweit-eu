@@ -2,7 +2,8 @@
 // Pri svakom buildu (igra: prebuild / build:alle; admin: vorbereiten):
 //   1. novi ključevi iz koda (web/texte/de-DE.json, web/texte-admin/de-DE.json) → baza (ui_texte_sync; postojeći tekst se NE prepisuje,
 //      ključ kojeg u kodu više nema → neaktivan)
-//   2. sve iz baze → web/texte/<jezik>.json i web/texte-admin/<jezik>.json (ui_texte_export) – igra, Worker i admin ih čitaju kao i dosad.
+//   2. njemački iz baze → web/texte/de-DE.json i web/texte-admin/de-DE.json (ugrađena rezerva igre, Workera i admina). 78-00l: ostali jezici
+//      se više ne zrcale – igra, Worker i admin ih čitaju iz baze (/daten/texte/<jezik>.json, admin_ui_texte); stare kopije u _arhiva/.
 // PRAVILO: novi ključ = upis u de-DE.json; postojeći tekst (i njemački) mijenja se SAMO u adminu (Übersetzung › Sučelje) – promjena u
 // datoteci bi se pri sljedećem buildu prepisala iz baze.
 // Bez veze s bazom (ili bez tajnog ključa) datoteke ostaju kakve jesu, uz upozorenje.
@@ -12,11 +13,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { envLokal } from "./spiele.mjs";
+import { envLokal } from "./env.mjs";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORDNER = { spiel: path.join(WEB, "texte"), admin: path.join(WEB, "texte-admin") };
-export const MENUE = path.join(WEB, "data", "ui-sprachen-menue.json"); // 66-01: nema datoteke (SQL 66-01 nije izveden) = svi jezici
 
 const lesen = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const dateien = (dir) => fs.readdirSync(dir).filter((f) => /^[a-z]{2}-[A-Z]{2}\.json$/.test(f));
@@ -85,7 +85,7 @@ export async function texteSync({ importieren = false } = {}) {
             await rpc(env, "ui_texte_import", { p_bereich: bereich, p_sprache: f.slice(0, -5), p_basis: typeof _basis === "string" ? _basis : null, p_texte: nur });
         }
     }
-    // 2. baza → datoteke (zrcalo)
+    // 2. baza → de-DE (zrcalo ugrađene rezerve)
     const ex = await rpc(env, "ui_texte_export", {});
     if (!ex?.spiel?.["de-DE"]) throw new Error("baza nema njemački izvor – pokreni najprije `npm run supabase:texte`");
     let geaendert = 0;
@@ -93,19 +93,15 @@ export async function texteSync({ importieren = false } = {}) {
       const reihenfolge = Object.keys(ex[bereich]["de-DE"] ?? {});
       const pos = Object.fromEntries(Object.keys(master[bereich]).map((k, i) => [k, i]));
       reihenfolge.sort((a, b) => (pos[a] ?? 1e9) - (pos[b] ?? 1e9) || a.localeCompare(b));
-      for (const s of ex.sprachen.filter((x) => x[bereich] || ex[bereich][x.code])) {
+      for (const s of ex.sprachen.filter((x) => x.code === "de-DE")) {
         const texte = ex[bereich][s.code] ?? {};
         const obj = s.basis ? { _basis: s.basis } : {};
         for (const k of reihenfolge) if (k in texte) obj[k] = texte[k];
         if (schreiben(path.join(ORDNER[bereich], `${s.code}.json`), obj)) geaendert++;
       }
     }
-    // 66-01: jezici u izborniku (kvačica u Übersetzung › Jezici u igri) → data/ui-sprachen-menue.json (build igre i Worker)
-    if (ex.sprachen.some((s) => "im_menue" in s)) {
-      const menue = ex.sprachen.filter((s) => s.spiel && s.im_menue).map((s) => s.code);
-      schreiben(MENUE, menue.includes("de-DE") ? menue : ["de-DE", ...menue]);
-    }
-    console.log(`texte: datoteke iz baze (${ex.sprachen.length} jezika${geaendert ? `, promijenjeno ${geaendert}` : ", bez promjena"})`);
+    // 78-00h3: izbornik jezika više se ne piše u data/ui-sprachen-menue.json – igra i Worker ga čitaju iz baze (/daten/texte/index.json, 78-00c/d)
+    console.log(`texte: de-DE iz baze (${ex.sprachen.length} jezika u bazi${geaendert ? `, promijenjeno ${geaendert}` : ", bez promjena"})`);
     return true;
   } catch (e) {
     console.warn(`texte: baza ne odgovara (${e.message}) – tekstovi iz postojećih datoteka (zrcalo)`);

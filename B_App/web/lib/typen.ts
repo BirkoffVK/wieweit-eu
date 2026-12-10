@@ -59,12 +59,14 @@ export type Tag = {
   ziel: string;
   trasse: Trasse;
   fragen: Frage[];
-  ohne_gruppe?: string; // 75-02: ciljna skupina igrača za ovaj dan nema pitanja (igra pokazuje poruku, bez zamjene)
 };
 
 // Sprint 10b: izdanje igre (content/spiele.yaml)
 // sprache/zeitzone: Sprint 37 (jezik sučelja i pitanja, zona domicilne države) – stari podaci bez polja: de-DE, Europe/Berlin
-export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[]; sprache?: string; zeitzone?: string };
+export type SpielInfo = {
+  id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[]; sprache?: string; zeitzone?: string;
+  karta?: string; jezik?: string; prvi_dan_nr?: number; quelle?: string | null; // 77-07: igra = karta + jezik pitanja; broj prvog dana; izvor pitanja
+};
 
 export type Spieldaten = {
   generiert: string;

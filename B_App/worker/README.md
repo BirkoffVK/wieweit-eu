@@ -30,8 +30,9 @@ cd B_App/web    && npm run build      # igra u web/out (prije toga zaustaviti np
 cd ../worker    && npm run dev        # podaci + .dev.vars, zatim wrangler dev → http://localhost:8787
 ```
 
-- `npm run dev` piše `src/daten.json` (stanice s tekstom, zemljom i Wikipedijom iz `content/routen/orte.yaml`, veze, karta, vozila, boje teme iz igre) i `.dev.vars` (samo javni ključ) – oboje
-  je u `.gitignore`. Nakon promjene karte/stanica u igri: ponovo `npm run dev`.
+- `npm run dev` piše `src/daten.json` (78-00i: samo boje teme / CSS zaglavlja iz igre i verzija objave) i `.dev.vars` (samo javni ključ) – oboje
+  je u `.gitignore`. Igre, kolodvori, obrisi, veze, slike, vozila i adrese kolodvora čitaju se iz baze (`worker_daten`, `src/inhalt.ts`) –
+  promjena u adminu vidljiva bez deploya (≤ 30 s, verzija područja karte / igre / regeln).
 - Igra radi na `http://localhost:8787/`, Reisen na `http://localhost:8787/de/reisen/`. Za mobitel u kućnoj mreži:
   `npx wrangler dev --ip 0.0.0.0` nakon `npm run daten`.
 - Lokalni cache zadržava stranice (npr. 1 dan za zamrznut dan): nakon promjene podataka zaustaviti `wrangler dev` i obrisati

@@ -5,7 +5,7 @@
 // - Jezik sučelja bira igrač (uiSpracheSetzen; prazno = jezik igre). Pamti se u pregledniku i u kolačiću `wieweit_ui`
 //   (Worker po njemu slaže javne stranice na istom jeziku).
 // - de-DE je ugrađen (osnova i rezerva za ključ koji nedostaje); ostali jezici se učitavaju po odabiru iz /daten/texte/<jezik>.json
-//   (build-data kopira web/texte/*.json) – novi jezik = nova datoteka, bez izmjene koda.
+//   (78-00c: Worker iz baze, ui_texte) – novi jezik = upis u bazi (admin), bez izmjene koda.
 // - de-AT i de-CH sadrže samo razlike – što nema, uzima se iz de-DE (BASIS); druga datoteka „samo razlika“ to piše u `_basis`.
 // - Pseudo-jezik `xx` (samo Testmodus): svaki tekst u [zagradama], slaže se iz jezika igre – nikad se ne uređuje ručno.
 //   Što je na ekranu bez zagrada, nije izvučeno u datoteku jezika.
@@ -120,6 +120,16 @@ export function uiGespeichert(): string {
 }
 
 // ---------- učitavanje jezika po odabiru (44-01) ----------
+// 78-00d: umjesto adrese (/daten/…) može se zadati učitavač iz baze – admin: tekstovi igre (ui_texte_sprache) i admina (admin_ui_texte, samo prijavljen)
+type Lader = (s: string) => Promise<Record<string, Wert> | null>;
+let TEXTE_LADER: Lader | null = null;
+let ZUSATZ_LADER: Lader | null = null;
+export function texteLader(spiel: Lader, zusatz?: Lader) {
+  TEXTE_LADER = spiel;
+  ZUSATZ_LADER = zusatz ?? null;
+}
+const holen = (url: string): Promise<Record<string, Wert> | null> =>
+  fetch(url).then((r) => (r.ok ? (r.json() as Promise<Record<string, Wert>>) : null));
 const LADEN = new Map<string, Promise<void>>();
 /** Učita datoteku jezika (i njezinu osnovu). Bez datoteke vrijedi osnova (de-AT/de-CH) ili de-DE. */
 export function spracheLaden(s?: string): Promise<void> {
@@ -127,23 +137,48 @@ export function spracheLaden(s?: string): Promise<void> {
   let p = LADEN.get(s);
   if (!p) {
     p = (async () => {
-      const [r, z] = await Promise.all([
-        fetch(`${BASISPFAD}/daten/texte/${s}.json`),
-        ZUSATZ ? fetch(`${BASISPFAD}/daten/${ZUSATZ}/${s}.json`).catch(() => null) : null,
+      const [d, z] = await Promise.all([
+        TEXTE_LADER ? TEXTE_LADER(s) : holen(`${BASISPFAD}/daten/texte/${s}.json`),
+        (ZUSATZ_LADER ? ZUSATZ_LADER(s) : ZUSATZ ? holen(`${BASISPFAD}/daten/${ZUSATZ}/${s}.json`) : Promise.resolve(null)).catch(() => null),
       ]);
-      if (!r.ok) return;
-      const { _basis, ...rest } = (await r.json()) as Record<string, Wert>;
+      if (!d) return;
+      const { _basis, ...rest } = d;
       if (typeof _basis === "string" && _basis !== s) {
         BASIS[s] = _basis;
         await spracheLaden(_basis);
       }
-      SPRACHEN[s] = z?.ok ? { ...rest, ...((await z.json()) as Record<string, Wert>) } : rest; // dodatni paket postoji samo za neke jezike
+      const { _basis: _zb, ...zr } = z ?? {};
+      void _zb;
+      SPRACHEN[s] = z ? { ...rest, ...zr } : rest; // dodatni paket postoji samo za neke jezike
     })().catch(() => {
       LADEN.delete(s); // sljedeći pokušaj ponovno učitava
     });
     LADEN.set(s, p);
   }
   return p;
+}
+
+// 78-00c: i njemački iz baze (Worker /daten/texte/de-DE.json) – izmjena u adminu vidljiva bez builda; ugrađeni de-DE ostaje rezerva
+let DE_FRISCH: Promise<void> | null = null;
+function deFrisch(): Promise<void> {
+  DE_FRISCH ??= Promise.all([
+    TEXTE_LADER ? TEXTE_LADER("de-DE") : holen(`${BASISPFAD}/daten/texte/de-DE.json`),
+    ZUSATZ_LADER ? ZUSATZ_LADER("de-DE").catch(() => null) : Promise.resolve(null),
+  ])
+    .then(([d, z]) => {
+      const { _basis, ...rest } = { ...(d ?? {}), ...(z ?? {}) };
+      void _basis;
+      SPRACHEN["de-DE"] = { ...SPRACHEN["de-DE"], ...rest };
+    })
+    .catch(() => {});
+  return DE_FRISCH;
+}
+/** 78-00d: tekstovi iznova (admin nakon prijave – tekstovi admina tek tada smiju iz baze). */
+export async function texteNeuLaden(): Promise<void> {
+  LADEN.clear();
+  for (const k of Object.keys(SPRACHEN)) if (k !== "de-DE") delete SPRACHEN[k];
+  DE_FRISCH = null;
+  await spracheBereit(SPIEL_SPRACHE);
 }
 
 /** Pri pokretanju igre: izabrani jezik sučelja iz preglednika + jezik igre (učitani prije prvog prikaza). */
@@ -153,7 +188,7 @@ export async function spracheBereit(spielSprache?: string): Promise<void> {
   } catch {
     UI = "";
   }
-  await Promise.all([spracheLaden(UI), spracheLaden(spielSprache)]);
+  await Promise.all([spracheLaden(UI), spracheLaden(spielSprache), deFrisch()]);
   neuBerechnen();
   // 73-03: statični export ima naslov na njemačkom (layout pri buildu) – naslov kartice preglednika na jeziku sučelja
   if (typeof document !== "undefined") document.title = t("meta.titel");

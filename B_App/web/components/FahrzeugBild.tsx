@@ -1,6 +1,6 @@
 "use client";
 // Vizualni identitet (odluke Kresimira 26. 11. 2026): vozila u odgovorima kao 3D ikone iz Blendera (A_Doku/AB_Art/blender/,
-// web/public/fahrzeuge/<id>.webp) umjesto emojija. Tekst za dijeljenje i karta ostaju s emojijima.
+// 78-00j: Storage bucket „fahrzeuge“, Worker /fahrzeuge/<id>.webp – novo vozilo bez builda) umjesto emojija. Tekst za dijeljenje i karta ostaju s emojijima.
 // Nepoznato vozilo ili slika koja se ne učita → emoji kao prije.
 // Odluka Kresimira 26. 11. 2026 (19:25): vozila se prodaju po razdobljima (tjednima) – kad je vozilo toga dana prodano, umjesto
 // naše ikone stoji LOGO PARTNERA (isti krug, ista veličina). Zato uz spiel + datum komponenta sama traži zakup (sponsoren).
@@ -9,8 +9,6 @@ import { useState } from "react";
 import type { Fahrzeug } from "@/lib/typen";
 import { logoUrl, sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import { t, tId } from "@/lib/texte";
-
-const BILDER = new Set(["zu_fuss", "fahrrad", "bus", "auto", "zug", "schnellzug", "flugzeug", "rakete"]);
 
 export function FahrzeugBild({
   f,
@@ -38,7 +36,7 @@ export function FahrzeugBild({
         <img src={logoUrl(b)} alt={`${name} · ${b.name}`} onError={() => setLogoFehler(true)} />
       </span>
     );
-  if (fehler || !BILDER.has(f.id))
+  if (fehler)
     return (
       <span className="fz-emoji" role="img" aria-label={name} title={titel ? name : undefined}>
         {f.emoji}

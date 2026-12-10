@@ -7,7 +7,7 @@ import { ligaAnzeige } from "./antworten";
 export type Buchung = {
   id: string;
   spiel: string;
-  zielgruppe?: string | null; // 75-06d: zakup po ciljnoj skupini
+  zielgruppe?: string | null; // 75-06d; od 77-06c uvijek null (zakup po igri)
   fahrzeug: string;
   name: string;
   url: string | null;

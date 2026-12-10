@@ -9,6 +9,7 @@ import { zeit } from "@/lib/antworten";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { t, tn, type TextKey } from "@web/lib/texte";
+import { BildHochladen } from "./BildHochladen";
 
 type Fahrzeug = { id: string; name: string; emoji: string; ab_seltenheit?: number; km: number; farbe: string };
 type Regeln = Record<string, unknown> & { fahrzeuge: Fahrzeug[]; jackpot: Fahrzeug };
@@ -127,6 +128,7 @@ function SpielKarte(p: {
     <tr key={f.id}>
       <td>
         <input className="a-rg-emoji" value={f.emoji} onChange={(e) => setz("emoji", e.target.value)} aria-label={t("admin.rg_fz_emoji")} />
+        <BildHochladen bucket="fahrzeuge" ime={f.id} groesse={28} />
       </td>
       <td>
         <input value={f.name} onChange={(e) => setz("name", e.target.value)} aria-label={t("admin.rg_fz_name")} />

@@ -1,16 +1,17 @@
 """Popis mjesta s PLZ-om za Fahrgast → Heimat → Ort (Sprint 02e, odluka Kresimira 18. 11. 2026).
 
-Izvor: GeoNames Postal Codes (CC BY 4.0, www.geonames.org) – DE, AT, CH.
-Ulaz:  tools/.cache/geonames/{DE,AT,CH}/{DE,AT,CH}.txt  (Kresimir skida s download.geonames.org/export/zip/)
-Izlaz: web/public/orte/{de,at,ch}.json           – igra (učitava se tek kad igrač traži Ort)
-       supabase/functions/_shared/orte.ts         – server provjerava da Ort postoji
-       web/lib/regionen.ts                        – imena pokrajina u igri
+Izvor: GeoNames Postal Codes (CC BY 4.0, www.geonames.org).
+Ulaz:  tools/.cache/geonames/<LAND>/<LAND>.txt  (skida se s download.geonames.org/export/zip/)
+Izlaz (78-00k, Kresimir 10. 12. 2026: sadržaj bez builda): SQL za bazu – heimat_regionen + heimat_orte
+       supabase/migrations/<vrijeme>_heimat_<land>_<n>.sql (≤ 7.000 mjesta po datoteci; izvodi se i premješta u Done/).
+       Igra (Worker /daten/heimat/<LAND>.json) i Edge (provjera mjesta) čitaju bazu – bez builda i deploya.
+Pokrajine: nazivi iz REGIONEN (DE, AT, CH – njemački); za ostale zemlje iz GeoNamesa (stupac admin name1, izvorni jezik).
 PLZ služi samo za pretragu i razlikovanje istoimenih mjesta; sprema se samo mjesto + pokrajina.
-Pokretanje (iz B_App): python tools/orte_plz.py
+Pokretanje (iz B_App): python tools/orte_plz.py HR GB   (bez argumenata: DE AT CH)
 """
-import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
@@ -42,6 +43,10 @@ REGIONEN = {
 }
 
 
+# pokrajine zemalja izvan REGIONEN – iz GeoNamesa (popunjava lesen)
+NAMEN: dict[str, dict[str, str]] = {}
+
+
 def sieht_aus_wie_ort(name: str) -> bool:
     if SPERRE.search(name) or re.search(r"[0-9&+\"/@]", name) or len(name) > 40:
         return False
@@ -61,7 +66,9 @@ def lesen(land: str):
         if len(f) < 12:
             continue
         plz, name, region, genau = f[1].strip(), f[2].strip(), f[4].strip(), f[11].strip()
-        if region not in REGIONEN[land] or not name or not plz:
+        if land not in REGIONEN and region and f[3].strip():
+            NAMEN.setdefault(land, {}).setdefault(region, f[3].strip())
+        if region not in (REGIONEN.get(land) or NAMEN.get(land, {})) or not name or not plz:
             continue
         name = re.sub(r"\s+\d+$", "", name)  # CH: „Aarau 1“ (poštanski ured) → Aarau
         zeilen.append((plz, name, region, genau))
@@ -92,43 +99,35 @@ def verarbeiten(land: str):
     return liste, verworfen
 
 
+def q(s: str) -> str:
+    return "'" + s.replace("'", "''") + "'"
+
+
 def main():
-    schluessel = []
-    for land in ("DE", "AT", "CH"):
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows konzola
+    laender = [a.upper() for a in sys.argv[1:]] or ["DE", "AT", "CH"]
+    stempel = datetime.now().strftime("%Y%m%d%H%M%S")
+    mig = APP / "supabase" / "migrations"
+    nl = "\n"
+    for land in laender:
         liste, verworfen = verarbeiten(land)
-        ziel = APP / "web" / "public" / "orte" / f"{land.lower()}.json"
-        ziel.write_text(
-            json.dumps(
-                {"quelle": "GeoNames Postal Codes (CC BY 4.0), www.geonames.org", "land": land, "regionen": REGIONEN[land],
-                 "orte": liste},
-                ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8")
-        schluessel += [f"{land}|{r}|{n}" for n, r, _ in liste]
-        print(f"{land}: {len(liste)} mjesta, odbačeno redaka {verworfen} → {ziel.relative_to(APP)} ({ziel.stat().st_size // 1024} KB)")
-    ts = APP / "supabase" / "functions" / "_shared" / "orte.ts"
-    ts.write_text(
-        "// AUTOMATSKI GENERIRANO (python tools/orte_plz.py) iz GeoNames Postal Codes (CC BY 4.0) – ne uređivati ovdje.\n"
-        "// Ključ: LAND|REGION|Ort – server provjerava da izabrani Ort postoji.\n"
-        f"export const REGIONEN: Record<string, Record<string, string>> = {json.dumps(REGIONEN, ensure_ascii=False)};\n"
-        f"export const ORTE = new Set<string>({json.dumps(schluessel, ensure_ascii=False)});\n",
-        encoding="utf-8")
-    print(f"server: {len(schluessel)} ključeva → {ts.relative_to(APP)} ({ts.stat().st_size // 1024} KB)")
-    lib = APP / "web" / "lib" / "regionen.ts"
-    lib.write_text(
-        "// AUTOMATSKI GENERIRANO (python tools/orte_plz.py) – ne uređivati ovdje.\n"
-        "// Pokrajine za Fahrgast → Heimat → Ort (DE Bundesland, AT Bundesland, CH Kanton); ključ u bazi „LAND|KOD“.\n"
-        "import { tId } from \"./texte\";\n"
-        f"export const REGIONEN: Record<string, Record<string, string>> = {json.dumps(REGIONEN, ensure_ascii=False)};\n"
-        "export const LAENDER: Record<string, string> = { DE: \"Deutschland\", AT: \"Österreich\", CH: \"Schweiz\" };\n"
-        "// 65-07a: naziv na jeziku igrača iz tekstova (region.<LAND>_<kod>, land.<LAND>); gornji popisi = rezerva i redoslijed\n"
-        "export function regionName(code: string | null | undefined): string {\n"
-        "  if (!code) return \"\";\n"
-        "  const [land, r] = code.split(\"|\");\n"
-        "  return tId(\"region.\", `${land}_${r}`, REGIONEN[land]?.[r] ?? \"\");\n"
-        "}\n"
-        "export const landName = (land: string): string => tId(\"land.\", land, LAENDER[land] ?? land);\n",
-        encoding="utf-8")
-    print(f"igra: {lib.relative_to(APP)}")
+        regionen = REGIONEN.get(land) or NAMEN.get(land, {})
+        reg = ("," + nl).join(f"({q(land)}, {q(k)}, {q(v)})" for k, v in regionen.items())
+        teile = [liste[i:i + 7000] for i in range(0, len(liste), 7000)] or [[]]
+        for n, teil in enumerate(teile, 1):
+            sql = f"-- tools/orte_plz.py: zavičaj {land} (GeoNames Postal Codes, CC BY 4.0), dio {n}/{len(teile)}{nl}begin;{nl}"
+            if n == 1:
+                sql += (f"insert into public.heimat_regionen (land, kod, naziv) values{nl}{reg}{nl}"
+                        f"on conflict (land, kod) do update set naziv = excluded.naziv;{nl}")
+            if teil:
+                orte = ("," + nl).join(f"({q(land)}, {q(r)}, {q(o)}, {q(p)})" for o, r, p in teil)
+                sql += (f"insert into public.heimat_orte (land, region, name, plz) values{nl}{orte}{nl}"
+                        f"on conflict (land, region, name) do update set plz = excluded.plz;{nl}")
+            sql += f"commit;{nl}"
+            ziel = mig / f"{stempel}_heimat_{land.lower()}_{n}.sql"
+            ziel.write_text(sql, encoding="utf-8")
+            print(f"{land}: {len(teil)} mjesta → {ziel.relative_to(APP)} ({ziel.stat().st_size // 1024} KB)")
+        print(f"{land}: ukupno {len(liste)} mjesta, {len(regionen)} pokrajina, odbačeno redaka {verworfen}")
 
 
 if __name__ == "__main__":

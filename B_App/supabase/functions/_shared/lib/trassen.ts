@@ -1,17 +1,17 @@
 // AUTOMATSKI KOPIRANO iz web/lib/ (npm run supabase:sync) – ne uređivati ovdje.
-// Sprint 61-03b (odluke Kresimira 4. 12. 2026): generator trasa dana – jedna vožnja Von → cilj po danu, uvijek jedan smjer.
-// Izvor istine za server (supabase:sync → Edge Function fahrt, radnja „trassen“ iz admina). Mreža i pravila dolaze iz baze
-// (netz_orte, netz_kanten, spiele.trasse). Pravila kao dosad (plan.mjs / trassen.mjs): krivudava trasa preko 1–2 usputna grada,
+// Sprint 61-03b (odluke Kresimira 4. 12. 2026): generator ruta – jedna vožnja Von → cilj, uvijek jedan smjer.
+// Izvor istine za server (supabase:sync → Edge Function fahrt, radnja „rute“ iz admina). Mreža i pravila dolaze iz baze
+// (netz_orte, netz_kanten, karte.trasse). Pravila kao dosad (plan.mjs / trassen.mjs): krivudava trasa preko 1–2 usputna grada,
 // min_km–max_km kroz mrežu, Von i cilj barem min_luft km zračno, nijedna stanica dvaput, okret najviše 120°,
 // zaobilaznost po mogućnosti ≤ 1,45 × najkraći put. Von ravnomjerno po kolodvorima, isti Von ne unutar 7 dana; cilj ne jučerašnji.
-// 61-03c: generira trase za zadane datume (rupe u planu i nove dane na kraju). Postojeće trase se ne diraju; brojanje korištenja
-// iz svih postojećih; isti Von ne unutar 7 dana PRIJE ni POSLIJE datuma, cilj ne isti kao dan prije ili poslije.
+// 77-05 (Kresimir 10. 12. 2026): ruta nema datum – generator slaže `anzahl` novih ruta karte iza postojećih (redoslijed šifri).
+// Razmak je način miješanja, ne kontrola: isti Von ne među 7 susjednih ruta u nizu, cilj ne isti kao kod prethodne; korištenje iz svih postojećih.
 
 export type NetzOrt = { id: string; typ: string; lat: number; lon: number; endpunkt: boolean };
 export type NetzKante = { a: string; b: string; km: number };
 export type TrassenRegeln = { min_km: number; max_km: number; min_luft: number };
 export type Trasse = { ueber: string[]; km: number; ids: string[] };
-export type TagTrasse = { datum: string; tag: number; von: string; ziel: string; trasse: Trasse };
+export type Ruta = { von: string; ziel: string; trasse: Trasse };
 
 const MAX_KNICK = 120;
 const MAX_UMWEG = 1.45;
@@ -28,37 +28,19 @@ function rng(seed: number) {
   };
 }
 const seedAus = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 2166136261);
-const datumPlus = (iso: string, n: number) => {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-};
-
-// datumi za koje treba trasa: rupe od Taga 1 do zadnje postojeće trase + `dazu` novih dana nakon nje
-export function fehlendeDaten(start: string, bisher: { datum: string }[], dazu: number): string[] {
-  const da = new Set(bisher.map((b) => b.datum));
-  const letzte = bisher.reduce((m, b) => (b.datum > m ? b.datum : m), datumPlus(start, -1));
-  const out: string[] = [];
-  for (let d = start; d <= letzte; d = datumPlus(d, 1)) if (!da.has(d)) out.push(d);
-  for (let i = 1; i <= dazu; i++) out.push(datumPlus(letzte, i));
-  return out;
-}
-export const tagNummer = (start: string, datum: string) => Math.round((Date.parse(`${datum}T12:00:00Z`) - Date.parse(`${start}T12:00:00Z`)) / 86_400_000) + 1;
-
-export function trassenErzeugen(opt: {
+export function rutenErzeugen(opt: {
   orte: NetzOrt[];
   kanten: NetzKante[];
   regeln: TrassenRegeln;
-  bisher: { datum: string; von: string; ziel: string }[];
-  start: string;
-  daten: string[];
-  spiel: string;
-  // 74-06d (Kresimir 9. 12. 2026, razina B): ruta jednog dana iz admina – izabrano polazište i/ili cilj (izbor admina ne podliježe
-  // pravilu „isti Von ne unutar 7 dana“ ni „cilj ne kao susjedni dan“; km, zračna linija, kut i bez ponavljanja vrijede); seed = drugi prijedlog
+  bisher: { von: string; ziel: string }[]; // postojeće rute karte redom (po šifri)
+  anzahl: number;
+  karta: string;
+  // 74-06d: ručna ruta iz admina – izabrano polazište i/ili cilj (izbor admina ne podliježe razmaku; km, zračna linija, kut i bez ponavljanja
+  // vrijede); seed = drugi prijedlog
   wunschVon?: string;
   wunschZiel?: string;
   seed?: string;
-}): TagTrasse[] {
+}): Ruta[] {
   const { orte: liste, kanten, regeln, bisher } = opt;
   const orte = Object.fromEntries(liste.map((o) => [o.id, o]));
   const ids = Object.keys(orte);
@@ -124,10 +106,10 @@ export function trassenErzeugen(opt: {
     if (b.von in einsatzVon) einsatzVon[b.von]++;
     if (b.ziel in einsatzZiel) einsatzZiel[b.ziel]++;
   }
-  // plan po datumu (postojeći + novi, puni se usput) – susjedi za pravila Von / cilj
-  const plan = new Map(bisher.map((b) => [b.datum, { von: b.von, ziel: b.ziel }]));
-  // ponovljivo: sjeme iz igre i prvog datuma
-  const rand = rng(seedAus(`${opt.spiel}|${opt.daten[0] ?? opt.start}${opt.seed ? "|" + opt.seed : ""}`));
+  // niz ruta (postojeće + nove, puni se usput) – susjedi za razmak Von / cilj
+  const niz = bisher.map((b) => ({ von: b.von, ziel: b.ziel }));
+  // ponovljivo: sjeme iz karte i broja postojećih ruta
+  const rand = rng(seedAus(`${opt.karta}|${bisher.length}${opt.seed ? "|" + opt.seed : ""}`));
   const { wunschVon, wunschZiel } = opt;
   if (wunschVon && !alle[wunschVon]) throw new Error(`unbekannt ${wunschVon}`);
   if (wunschZiel && !alle[wunschZiel]) throw new Error(`unbekannt ${wunschZiel}`);
@@ -160,16 +142,11 @@ export function trassenErzeugen(opt: {
     return { ueber: t.ueber, km: t.km, ids: t.ids };
   };
 
-  const neu: TagTrasse[] = [];
-  for (const datum of [...opt.daten].sort()) {
-    const tag = tagNummer(opt.start, datum);
-    const nahVon = new Set<string>();
-    for (let i = -SPERRE_VON; i <= SPERRE_VON; i++) {
-      const x = i ? plan.get(datumPlus(datum, i)) : undefined;
-      if (x) nahVon.add(x.von);
-    }
-    const nachbarZiel = new Set([plan.get(datumPlus(datum, -1))?.ziel, plan.get(datumPlus(datum, 1))?.ziel].filter(Boolean) as string[]);
-    let gewaehlt: TagTrasse | null = null;
+  const neu: Ruta[] = [];
+  for (let n = 0; n < opt.anzahl; n++) {
+    const nahVon = new Set(niz.slice(-SPERRE_VON).map((x) => x.von));
+    const nachbarZiel = new Set(niz.slice(-1).map((x) => x.ziel));
+    let gewaehlt: Ruta | null = null;
     // 74-06d: oba izabrana → jedan pokušaj (trasse() sam isproba 500 kombinacija usputnih gradova)
     const versuche = wunschVon && wunschZiel ? 1 : 4000;
     for (let p = 0; p < versuche && !gewaehlt; p++) {
@@ -182,12 +159,12 @@ export function trassenErzeugen(opt: {
         .sort((x, y) => einsatzZiel[x] - einsatzZiel[y])[0];
       if (!ziel) continue;
       const t = trasse(von, ziel);
-      if (t) gewaehlt = { datum, tag, von, ziel, trasse: t };
+      if (t) gewaehlt = { von, ziel, trasse: t };
     }
-    if (!gewaehlt) throw new Error(`keine Strecke ${regeln.min_km}–${regeln.max_km} km für ${datum}`);
+    if (!gewaehlt) throw new Error(`keine Strecke ${regeln.min_km}–${regeln.max_km} km`);
     einsatzVon[gewaehlt.von]++;
     einsatzZiel[gewaehlt.ziel]++;
-    plan.set(datum, { von: gewaehlt.von, ziel: gewaehlt.ziel });
+    niz.push({ von: gewaehlt.von, ziel: gewaehlt.ziel });
     neu.push(gewaehlt);
   }
   return neu;

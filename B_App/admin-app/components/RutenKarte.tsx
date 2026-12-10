@@ -1,49 +1,52 @@
 "use client";
-// Sprint 74-06e (Kresimir 9. 12. 2026: „promijeni otvori prozor sa kartom gdje se može kliknuti na start i cilj“): prozor promjene rute
-// jednog dana. Karta = obris igre (web/data/karte_<igra>.json, Natural Earth – stalna geometrija) + kolodvori i veze iz baze (admin_netz),
-// projekcija kao build igre (build-data.mjs). Prvi klik = polazište, drugi = cilj (treći počinje iznova); ispod isti izbor iz popisa.
-// Prijedlog / Drugi prijedlog / Spremi rutu zove roditelj (Rute.tsx → Edge fahrt trasse_aendern); prijedlog se iscrta na karti.
+// Sprint 74-06e (Kresimir 9. 12. 2026: „promijeni otvori prozor sa kartom gdje se može kliknuti na start i cilj“): prozor s kartom rute.
+// Karta = obris karte (78-00e: karte.obris u bazi – bez builda za novu kartu) + kolodvori i veze iz baze
+// (admin_netz(karta)), projekcija kao build igre (build-data.mjs). Prvi klik = polazište, drugi = cilj (treći počinje iznova); ispod isti izbor.
+// 77-09: rute bez datuma – „Nova ruta“ (Rute.tsx → Edge fahrt ruta_neu: prijedlog / spremanje) ili samo prikaz postojeće rute (bez vorschlagen).
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Netz } from "@/lib/orte";
+import { sb } from "@/lib/admin";
 import { fmtZahl, t } from "@web/lib/texte";
 
-export type Vorschlag = { von: string; ziel: string; trasse: { ids: string[]; km: number } };
-export type Aendern = { datum: string; von: string; ziel: string; seed: string; alt: string[]; vorschlag: Vorschlag | null };
+export type Vorschlag = { von: string; ziel: string; trasse: { ueber?: string[]; ids: string[]; km: number } };
+export type RutenWahl = { von: string; ziel: string; seed: string; alt: string[]; vorschlag: Vorschlag | null };
 
 type Pfad = { d: string };
 type KarteDaten = { w: number; h: number; proj: { lon0: number; lat0: number; top: number; k: number }; laender: Pfad[]; nachbarn: Pfad[]; seen: Pfad[] };
-// 57-05: karte svih glavnih igara (obris + regije; kolodvori i veze iz baze)
-const KARTEN: Record<string, () => Promise<{ default: unknown }>> = {
-  de: () => import("@web/data/karte_de.json"),
-  hr: () => import("@web/data/karte_hr.json"),
-  gb: () => import("@web/data/karte_gb.json"),
-};
 
 const FARBE_VON = "#2e7d32";
 const FARBE_ZIEL = "#c0392b";
 
 export default function RutenKarte(props: {
-  spiel: string;
+  karta: string; // 'DE' | 'HR' | 'GB'
   netz: Netz;
-  a: Aendern;
-  datumText: string;
+  a: RutenWahl;
+  titel: string;
   laeuft: boolean;
   fehler: string | null;
   ort: (id: string) => string;
-  setA: (a: Aendern) => void;
-  vorschlagen: (a: Aendern) => void;
-  speichern: (a: Aendern) => void;
+  // bez vorschlagen = samo prikaz rute (77-09: klik na rutu u popisu)
+  setA?: (a: RutenWahl) => void;
+  vorschlagen?: (a: RutenWahl) => void;
+  speichern?: (a: RutenWahl) => void;
   schliessen: () => void;
 }) {
-  const { spiel, netz, a, laeuft, ort, setA } = props;
+  const { karta, netz, a, laeuft, ort } = props;
+  const nurAnsicht = !props.vorschlagen;
+  const setA = (x: RutenWahl) => props.setA?.(x);
   const ref = useRef<HTMLDialogElement>(null);
   const [karte, setKarte] = useState<KarteDaten | null>(null);
+  const [ohneObris, setOhneObris] = useState(false);
   useEffect(() => {
     if (ref.current && !ref.current.open) ref.current.showModal();
-    KARTEN[spiel]?.()
-      .then((m) => setKarte(m.default as KarteDaten))
-      .catch(() => setKarte(null));
-  }, [spiel]);
+    // 78-00e: obris iz baze; karta bez obrisa – izbor ostaje kroz popis ispod
+    void sb()
+      .from("karte")
+      .select("obris")
+      .eq("kod", karta.toUpperCase())
+      .maybeSingle()
+      .then(({ data }) => (data?.obris ? setKarte(data.obris as KarteDaten) : setOhneObris(true)), () => setOhneObris(true));
+  }, [karta]);
 
   // kolodvori na karti (projekcija kao web/scripts/build-data.mjs)
   const xy = useMemo(() => {
@@ -56,6 +59,7 @@ export default function RutenKarte(props: {
   const route = a.vorschlag?.trasse.ids ?? a.alt;
   const naRuti = new Set(route);
   const klik = (id: string) => {
+    if (nurAnsicht) return;
     if (!a.von || (a.von && a.ziel)) setA({ ...a, von: id, ziel: "", vorschlag: null });
     else if (id === a.von) setA({ ...a, von: "", vorschlag: null });
     else setA({ ...a, ziel: id, vorschlag: null });
@@ -67,12 +71,12 @@ export default function RutenKarte(props: {
     <dialog ref={ref} className="a-dialog a-karte-dialog" aria-modal="true" onCancel={(e) => (e.preventDefault(), props.schliessen())}>
       <div className="a-stapel">
         <div className="a-werkzeuge">
-          <h3 className="a-zwischentitel">{t("admin.rt_karte_titel", { datum: props.datumText })}</h3>
+          <h3 className="a-zwischentitel">{props.titel}</h3>
         </div>
-        <p className="a-leise a-klein">{t("admin.rt_karte_hinweis")}</p>
+        {!nurAnsicht && <p className="a-leise a-klein">{t("admin.rt_karte_hinweis")}</p>}
 
         {karte ? (
-          <svg className="a-rk" viewBox={`0 0 ${karte.w} ${karte.h}`} role="img" aria-label={t("admin.rt_karte_titel", { datum: props.datumText })}>
+          <svg className="a-rk" viewBox={`0 0 ${karte.w} ${karte.h}`} role="img" aria-label={props.titel}>
             {karte.nachbarn.map((p, i) => (
               <path key={`n${i}`} d={p.d} className="a-rk-nachbar" />
             ))}
@@ -105,26 +109,39 @@ export default function RutenKarte(props: {
               );
             })}
           </svg>
+        ) : ohneObris ? (
+          <p className="a-leise a-klein">{t("admin.rt_ohne_obris")}</p>
         ) : (
           <p className="a-leise">{t("allgemein.laedt")}</p>
         )}
 
-        <div className="a-filter">
-          {(["von", "ziel"] as const).map((feld) => (
-            <label key={feld}>
-              <span style={{ color: feld === "von" ? FARBE_VON : FARBE_ZIEL }}>{t(feld === "von" ? "admin.rt_von" : "admin.rt_ziel")}</span>
-              <select value={a[feld]} onChange={(e) => setA({ ...a, [feld]: e.target.value, vorschlag: null })}>
-                <option value="">{t("admin.rt_egal")}</option>
-                {sortiert.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ))}
-        </div>
-        <p className="a-leise a-klein">{t("admin.rt_aendern_hinweis")}</p>
+        {nurAnsicht ? (
+          <p className="a-leise a-klein">
+            <b>
+              {ort(a.von)} → {ort(a.ziel)}
+            </b>{" "}
+            · {a.alt.map(ort).join(" · ")}
+          </p>
+        ) : (
+          <>
+            <div className="a-filter">
+              {(["von", "ziel"] as const).map((feld) => (
+                <label key={feld}>
+                  <span style={{ color: feld === "von" ? FARBE_VON : FARBE_ZIEL }}>{t(feld === "von" ? "admin.rt_von" : "admin.rt_ziel")}</span>
+                  <select value={a[feld]} onChange={(e) => setA({ ...a, [feld]: e.target.value, vorschlag: null })}>
+                    <option value="">{t("admin.rt_egal")}</option>
+                    {sortiert.map((o) => (
+                      <option key={o.id} value={o.id}>
+                        {o.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+            </div>
+            <p className="a-leise a-klein">{t("admin.rt_neu_hinweis")}</p>
+          </>
+        )}
         {props.fehler && <p className="a-meldung">{props.fehler}</p>}
         {a.vorschlag && (
           <div className="a-hinweisbox">
@@ -139,19 +156,19 @@ export default function RutenKarte(props: {
         )}
         <div className="a-zeile a-dialog-knoepfe">
           <button type="button" className="a-knopf" disabled={laeuft} onClick={props.schliessen}>
-            {t("allgemein.abbrechen")}
+            {t(nurAnsicht ? "allgemein.schliessen" : "allgemein.abbrechen")}
           </button>
-          {a.vorschlag ? (
+          {nurAnsicht ? null : a.vorschlag ? (
             <>
-              <button type="button" className="a-knopf" disabled={laeuft} onClick={() => props.vorschlagen({ ...a, seed: String(Date.now() % 100000) })}>
+              <button type="button" className="a-knopf" disabled={laeuft} onClick={() => props.vorschlagen?.({ ...a, seed: String(Date.now() % 100000) })}>
                 {t("admin.rt_anderer")}
               </button>
-              <button type="button" className="a-knopf haupt" disabled={laeuft} onClick={() => props.speichern(a)}>
+              <button type="button" className="a-knopf haupt" disabled={laeuft} onClick={() => props.speichern?.(a)}>
                 {t("admin.rt_speichern")}
               </button>
             </>
           ) : (
-            <button type="button" className="a-knopf haupt" disabled={laeuft} onClick={() => props.vorschlagen({ ...a, seed: "" })}>
+            <button type="button" className="a-knopf haupt" disabled={laeuft} onClick={() => props.vorschlagen?.({ ...a, seed: "" })}>
               {t("admin.rt_vorschlag")}
             </button>
           )}

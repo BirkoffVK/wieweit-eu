@@ -3,16 +3,7 @@
 // Ista uputa kao dokument: admin-app/ANLEITUNG.md.
 import Link from "next/link";
 import { GRUPPEN } from "./Shell";
-import { t, type TextKey } from "@web/lib/texte";
-
-const OPIS: Record<string, TextKey> = {
-  heute: "admin.app_hilfe_heute",
-  inhalte: "admin.app_hilfe_inhalte",
-  editor: "admin.app_hilfe_editor", // 71-02
-  spieler: "admin.app_hilfe_spieler",
-  uebersetzung: "admin.app_hilfe_uebersetzung", // 63-06c
-  betrieb: "admin.app_hilfe_betrieb",
-};
+import { t } from "@web/lib/texte";
 
 export default function Hilfe() {
   return (
@@ -26,7 +17,7 @@ export default function Hilfe() {
           <h2 id={`a-h-${g.key}`}>
             <Link href={g.href}>{t(g.text)}</Link>
           </h2>
-          <p>{t(OPIS[g.key])}</p>
+          <p>{t(g.hilfe)}</p>
         </section>
       ))}
     </div>

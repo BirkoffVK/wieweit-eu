@@ -9,12 +9,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { adminTexteJs } from "./texte-admin.mjs";
+import { envLokal } from "./env.mjs";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/tagplan.ts", "lib/trassen.ts", "lib/testdaten.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
+const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/tagplan.ts", "lib/trassen.ts", "lib/testdaten.ts"]);
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
-const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "auth.", "moderation.grund_", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "auth.", "moderation.grund_", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_", "admin.nk_art_", "admin.nk_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 
 function datoteke(dir) {
   const out = [];
@@ -78,16 +78,7 @@ if (fs.existsSync(WORKER))
   for (const f of fs.readdirSync(WORKER).filter((f) => f.endsWith(".ts")))
     for (const m of fs.readFileSync(path.join(WORKER, f), "utf8").matchAll(/\b(?:T|Tn)\(\s*"([a-z0-9_.]+)"|"([a-z][a-z0-9_]*\.[a-z0-9_.]+)"/g)) koristeni.add(m[1] ?? m[2]);
 
-// admin (statična stranica): ključevi u admin/*.js (T("…") / Tn("…")) i index.html (data-t…="…"); admin/texte.js mora biti svjež
-const ADMIN = path.resolve(WEB, "../admin");
-let adminZastario = false;
-if (fs.existsSync(ADMIN)) {
-  for (const f of fs.readdirSync(ADMIN).filter((f) => /\.(js|html)$/.test(f) && f !== "texte.js"))
-    for (const m of fs.readFileSync(path.join(ADMIN, f), "utf8").matchAll(/\b(?:T|Tn)\(\s*"([a-z0-9_.]+)"|data-t(?:-[a-z-]+)?="([a-z0-9_.]+)"|"(admin\.[a-z0-9_.]+)"/g))
-      koristeni.add(m[1] ?? m[2] ?? m[3]);
-  const p = path.join(ADMIN, "texte.js");
-  adminZastario = !fs.existsSync(p) || fs.readFileSync(p, "utf8") !== adminTexteJs();
-}
+// 78-00l: stari statični admin (B_App/admin, texte-admin.mjs) uklonjen – provjera admin/texte.js više ne postoji
 
 const texteDir = path.join(WEB, "texte");
 const adminDir = path.join(WEB, "texte-admin"); // 45-03j: ključevi admin.* odvojeni od igre
@@ -108,17 +99,35 @@ for (const f of fs.readdirSync(adminDir).filter((f) => f.endsWith(".json") && f 
   for (const k of Object.keys(j)) if (!(k in deAdmin) && !k.startsWith("_")) visak.push(`texte-admin/${f}: ${k}`);
 }
 
-// 4) sadržaj: svako vozilo mora imati tekst u de-DE (tekst po id-u). 64-01a: vozila iz pravila zadnjeg builda (izvor: baza, spiel_regeln)
+// 4) sadržaj: svako vozilo mora imati tekst u de-DE (tekst po id-u). 64-01a: vozila iz pravila (izvor: baza, spiel_regeln)
+// 78-00h3: data/spiel.json više nema – pravila izravno iz baze (javni RPC igre_liste + igra_daten, kao Worker); bez veze provjera se preskače
 const sadrzaj = [];
-const R = JSON.parse(fs.readFileSync(path.join(WEB, "data", "spiel.json"), "utf8")).regeln;
-for (const f of [...R.fahrzeuge, R.jackpot]) if (!(`fahrzeug.${f.id}` in de)) sadrzaj.push(`pravila (baza): fahrzeug.${f.id}`);
+const R = await (async () => {
+  try {
+    const env = envLokal(WEB);
+    const rpc = async (fn, args = {}) => {
+      const r = await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+        method: "POST",
+        headers: { apikey: env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(args),
+      });
+      if (!r.ok) throw new Error(`${fn}: HTTP ${r.status}`);
+      return r.json();
+    };
+    const igre = await rpc("igre_liste");
+    return (await rpc("igra_daten", { p_igra: igre[0].id })).regeln;
+  } catch (e) {
+    console.warn(`texte: pravila iz baze nisu dostupna (${e.message}) – provjera vozila preskočena`);
+    return null;
+  }
+})();
+if (R) for (const f of [...R.fahrzeuge, R.jackpot]) if (!(`fahrzeug.${f.id}` in de)) sadrzaj.push(`pravila (baza): fahrzeug.${f.id}`);
 // Erfolge (37-06): nazivi i tekstovi žive u bazi (admin → Erfolge), ne u datoteci jezika
 
 console.log(`Tekstova u de-DE.json: ${Object.keys(deIgra).length} igra + ${Object.keys(deAdmin).length} admin`);
 if (nalazi.length) console.log(`\nMoguć tekst u kodu (${nalazi.length}):\n  ` + nalazi.join("\n  "));
 if (nekoristeni.length) console.log(`\nNekorišteni ključevi (${nekoristeni.length}):\n  ` + nekoristeni.join("\n  "));
 if (sadrzaj.length) console.log(`\nSadržaj bez teksta u de-DE (${sadrzaj.length}) – dodati u texte/de-DE.json:\n  ` + sadrzaj.join("\n  "));
-if (adminZastario) console.log("\nadmin/texte.js je zastario – pokreni npm run texte:admin");
 if (visak.length) console.log(`\nKljučevi kojih nema u de-DE (${visak.length}):\n  ` + visak.join("\n  "));
-if (!nalazi.length && !nekoristeni.length && !visak.length && !sadrzaj.length && !adminZastario) console.log("Sve u redu.");
-process.exitCode = nalazi.length || visak.length || sadrzaj.length || adminZastario ? 1 : 0;
+if (!nalazi.length && !nekoristeni.length && !visak.length && !sadrzaj.length) console.log("Sve u redu.");
+process.exitCode = nalazi.length || visak.length || sadrzaj.length ? 1 : 0;

@@ -1,0 +1,393 @@
+"use client";
+// Sprint 78-10 (Č2 Nova karta, npr. AT, CH, RS, BA …): stanje iz baze (admin_karta_spremnost). Prvo punjenje kolodvora (Wikidata) i dalje radi
+// Claude u chatu – čarobnjak pokazuje što je stiglo i što nedostaje.
+// 1 osnovno (šifra, naziv, zona, jezik karte, adresa stranica kolodvora → admin_karta_speichern) · 2 obris (Natural Earth iz obrisi_zemalja →
+// admin_karta_obris_iz_zemlje, ili učitavanje u Igre i karte) · 3 kolodvori i veze (povezanost) · 4 nazivi po jeziku · 5 tekstovi kolodvora ·
+// 6 slike · 7 pravila rute i rute · 8 objava mreže (Edge karta_objavi – polja, bez builda) · 9 pregled i aktiviranje.
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { rpc, sb } from "@/lib/admin";
+import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
+import { frage } from "./Dialog";
+import { Gruppe } from "./Gruppe";
+import { aktionFehler } from "./Protokoll";
+import { Tipp } from "./Tipp";
+import { fmtDatum, fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
+
+type St = { stanje: "gotovo" | "nedostaje" | "ceka" };
+type Sp = {
+  karta: string;
+  naziv: string;
+  zona: string | null;
+  jezik: string;
+  aktiv: boolean;
+  osnovno: St;
+  mreza: St & { kolodvori: number; veze: number; nepovezani: number; izvan_mreze: number; bez_q: number };
+  objava: St & { objavljeno: string | null; aktuell: boolean; polja: number };
+  obris: St;
+  jezici: Record<string, { nazivi: number; tekstovi: number }>;
+  tekstovi: St;
+  slike: St & { odobrene: number; kolodvori: number };
+  trasa: St & { pravila: { min_km?: number; max_km?: number; min_luft?: number } | null };
+  rute: St & { n: number };
+};
+type Obris = { land: string; iso3: string; naziv: string; regije: number; kb: number };
+
+const SCHRITTE: TextKey[] = ["admin.ka_s_osnovno", "admin.ka_s_obris", "admin.ka_s_mreza", "admin.js_s_nazivi", "admin.js_k_tekstovi", "admin.ka_s_slike", "admin.ka_s_rute", "admin.ka_s_objava", "admin.ka_s_aktiv"];
+const znak = (x: KorakStanje) => (x === "gotovo" ? "✅" : x === "nedostaje" ? "⚠️" : x === "ceka" ? "⏳" : "");
+const fehlerText = (e: unknown) => {
+  const m = (e instanceof Error ? e.message : String(e)).replace(/^.*?karta:(\w+).*$/, "$1");
+  const k: string = `admin.ka_fehler_${m}`;
+  return textDa(k) ? t(k) : aktionFehler(e);
+};
+
+export default function Karta() {
+  const [korak, setKorak] = useKorak(SCHRITTE.length);
+  const [karten, setKarten] = useState<{ kod: string; naziv: string; aktiv: boolean }[]>([]);
+  const [jezici, setJezici] = useState<{ kod: string; naziv: string }[]>([]);
+  const [obrisi, setObrisi] = useState<Obris[]>([]);
+  const [karta, setKarta] = useState("");
+  const [sp, setSp] = useState<Sp | null>(null);
+  const [neu, setNeu] = useState({ kod: "", naziv: "", zona: "", jezik: "", pfad: "" });
+  const [obrisLand, setObrisLand] = useState("");
+  const [trasa, setTrasa] = useState<{ min_km: string; max_km: string; min_luft: string } | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
+
+  const grund = useCallback(async () => {
+    const [k, j, o] = await Promise.all([
+      sb().from("karte").select("kod, naziv, aktiv").order("reihenfolge").order("kod"),
+      sb().from("jezici").select("kod, naziv").order("reihenfolge"),
+      rpc<Obris[]>("admin_obrisi_zemalja"),
+    ]);
+    if (k.error) throw new Error(k.error.message);
+    if (j.error) throw new Error(j.error.message);
+    setKarten((k.data ?? []) as { kod: string; naziv: string; aktiv: boolean }[]);
+    setJezici((j.data ?? []) as { kod: string; naziv: string }[]);
+    setObrisi(o ?? []);
+  }, []);
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("karta");
+    if (k) setKarta(k.toUpperCase());
+    grund().catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
+  }, [grund]);
+  const spLaden = useCallback(async (k: string) => setSp(await rpc<Sp>("admin_karta_spremnost", { p_karta: k })), []);
+  useEffect(() => {
+    if (!karta) return;
+    setSp(null);
+    setTrasa(null);
+    setObrisLand(karta);
+    spLaden(karta).catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
+  }, [karta, spLaden]);
+  const s = sp?.karta === karta ? sp : null;
+  const tr = trasa ?? { min_km: String(s?.trasa.pravila?.min_km ?? ""), max_km: String(s?.trasa.pravila?.max_km ?? ""), min_luft: String(s?.trasa.pravila?.min_luft ?? "") };
+
+  async function radnja(f: () => Promise<string>) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const text = await f();
+      await grund();
+      if (karta) await spLaden(karta);
+      setMeldung({ text });
+    } catch (e) {
+      setMeldung({ text: fehlerText(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  const kartaNeu = () =>
+    radnja(async () => {
+      const kod = neu.kod.trim().toUpperCase();
+      await rpc("admin_karta_speichern", {
+        p_karta: kod,
+        p: { naziv: neu.naziv.trim(), zeitzone: neu.zona.trim() || null, jezik: neu.jezik, bahnhof_pfad: neu.pfad.trim() || null, aktiv: false },
+      });
+      setKarta(kod);
+      setNeu({ kod: "", naziv: "", zona: "", jezik: "", pfad: "" });
+      return t("admin.ka_neu_ok", { kod });
+    });
+  const obrisPreuzmi = async () => {
+    if (s?.obris.stanje === "gotovo" && !(await frage(t("admin.ka_obris_frage"), t("admin.ka_obris_knopf")))) return;
+    await radnja(async () => {
+      await rpc("admin_karta_obris_iz_zemlje", { p_karta: karta, p_land: obrisLand });
+      return t("admin.ka_obris_ok", { land: obrisLand });
+    });
+  };
+  const trasaSpremi = () =>
+    radnja(async () => {
+      await rpc("admin_karta_speichern", { p_karta: karta, p: { trasse: { min_km: Number(tr.min_km), max_km: Number(tr.max_km), min_luft: Number(tr.min_luft) } } });
+      setTrasa(null);
+      return t("admin.ka_trasa_ok");
+    });
+  const objavi = () =>
+    radnja(async () => {
+      const { error } = await sb().functions.invoke("fahrt", { body: { aktion: "karta_objavi", karta } });
+      if (error) throw new Error(error.message);
+      return t("admin.ka_objava_ok");
+    });
+  const aktiv = (an: boolean) =>
+    radnja(async () => {
+      await rpc("admin_karta_speichern", { p_karta: karta, p: { aktiv: an } });
+      return t(an ? "admin.ka_aktiv_an" : "admin.ka_aktiv_aus");
+    });
+
+  const jezikList = s ? Object.entries(s.jezici) : [];
+  const stanja: KorakStanje[] = s
+    ? [s.osnovno.stanje, s.obris.stanje, s.mreza.stanje, null, s.tekstovi.stanje, s.slike.stanje, s.trasa.stanje === "gotovo" && s.rute.stanje === "gotovo" ? "gotovo" : "nedostaje", s.objava.stanje, s.aktiv ? "gotovo" : "nedostaje"]
+    : [];
+  const netz = `/inhalte/netz/?karta=${encodeURIComponent(karta)}`;
+  const trasaOk = Number(tr.min_km) > 0 && Number(tr.max_km) > Number(tr.min_km) && Number(tr.min_luft) > 0;
+
+  return (
+    <Gruppe>
+      <div className="a-werkzeuge">
+        <h2 className="a-zwischentitel">{t("admin.ka_titel")}</h2>
+        <Tipp text={t("admin.ka_tipp")} label={t("tipp.was_ist", { name: t("admin.ka_titel") })} />
+      </div>
+      {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
+      <Carobnjak
+        koraci={SCHRITTE.map((k, i) => ({ naslov: t(k), stanje: stanja[i] ?? null }))}
+        korak={korak}
+        setKorak={setKorak}
+        slobodno={!!s}
+        laeuft={laeuft}
+        izbor={korak > 1 && s ? <span><b>{t("admin.td_izabrano")}:</b> {s.karta} · {s.naziv} · {s.jezik} · {s.zona ?? "–"}</span> : undefined}
+        dalje={{ ok: korak === 1 ? !!s : true }}
+      >
+        {/* 1 – osnovno */}
+        {korak === 1 && (
+          <>
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.ig_f_karta")}</span>
+                <select value={karta} onChange={(e) => setKarta(e.target.value)}>
+                  <option value="">–</option>
+                  {karten.map((k) => (
+                    <option key={k.kod} value={k.kod}>
+                      {k.kod} · {k.naziv}
+                      {k.aktiv ? "" : ` (${t("admin.start_inaktiv")})`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <h4 className="a-zwischentitel">{t("admin.ka_neu_titel")}</h4>
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.ka_f_kod")}</span>
+                <input className="a-schmal" maxLength={2} value={neu.kod} placeholder="AT" onChange={(e) => setNeu({ ...neu, kod: e.target.value.toUpperCase() })} />
+              </label>
+              <label>
+                <span>{t("admin.ig_f_naziv")}</span>
+                <input value={neu.naziv} placeholder="Österreich" onChange={(e) => setNeu({ ...neu, naziv: e.target.value })} />
+              </label>
+              <label>
+                <span>{t("admin.ka_f_zona")}</span>
+                <input value={neu.zona} placeholder="Europe/Vienna" onChange={(e) => setNeu({ ...neu, zona: e.target.value })} />
+              </label>
+              <label>
+                <span>{t("admin.ka_f_jezik")}</span>
+                <select value={neu.jezik} onChange={(e) => setNeu({ ...neu, jezik: e.target.value })}>
+                  <option value="">–</option>
+                  {jezici.map((j) => (
+                    <option key={j.kod} value={j.kod}>
+                      {j.kod} · {j.naziv}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>{t("admin.ka_f_pfad")}</span>
+                <input value={neu.pfad} placeholder="/at/bahnhof/" onChange={(e) => setNeu({ ...neu, pfad: e.target.value })} />
+              </label>
+              <div className="a-zeile-rechts">
+                <button
+                  type="button"
+                  className="a-knopf"
+                  disabled={laeuft || !/^[A-Z]{2}$/.test(neu.kod) || !neu.jezik || karten.some((k) => k.kod === neu.kod)}
+                  onClick={kartaNeu}
+                >
+                  {t("admin.ka_neu_knopf")}
+                </button>
+              </div>
+            </div>
+            <p className="a-leise a-klein">{t("admin.ka_neu_h")}</p>
+          </>
+        )}
+
+        {korak > 1 && !s && <p className="a-leise">{t("allgemein.laedt")}</p>}
+
+        {/* 2 – obris */}
+        {korak === 2 && s && (
+          <>
+            <ul className="a-klein">
+              <li>{znak(s.obris.stanje)} {t(s.obris.stanje === "gotovo" ? "admin.ka_obris_ima" : "admin.ka_obris_nema")}</li>
+            </ul>
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.ka_obris_land")}</span>
+                <select value={obrisLand} onChange={(e) => setObrisLand(e.target.value)}>
+                  <option value="">–</option>
+                  {obrisi.map((o) => (
+                    <option key={o.land} value={o.land}>
+                      {o.land} · {o.naziv} · {t("admin.ka_obris_regije", { n: fmtZahl(o.regije) })}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="a-zeile-rechts">
+                <button type="button" className="a-knopf" disabled={laeuft || !obrisi.some((o) => o.land === obrisLand)} onClick={obrisPreuzmi}>
+                  {t("admin.ka_obris_knopf")}
+                </button>
+              </div>
+            </div>
+            <p className="a-leise a-klein">{t("admin.ka_obris_h")}</p>
+          </>
+        )}
+
+        {/* 3 – kolodvori i veze */}
+        {korak === 3 && s && (
+          <>
+            <ul className="a-stapel a-klein">
+              <li>{znak(s.mreza.stanje)} {t("admin.ka_mreza", { orte: fmtZahl(s.mreza.kolodvori), kanten: fmtZahl(s.mreza.veze) })}</li>
+              {s.mreza.nepovezani > 0 && <li>⚠️ {t("admin.ka_nepovezani", { n: fmtZahl(s.mreza.nepovezani) })}</li>}
+              {s.mreza.izvan_mreze > 0 && <li>⚠️ {t("admin.ka_izvan", { n: fmtZahl(s.mreza.izvan_mreze) })}</li>}
+              {s.mreza.bez_q > 0 && <li>{t("admin.ka_bez_q", { n: fmtZahl(s.mreza.bez_q) })}</li>}
+            </ul>
+            <p className="a-hinweisbox">{t("admin.ka_mreza_h", { karta })}</p>
+            <Link className="a-knopf klein" href={netz}>
+              {t("admin.app_netz")}
+            </Link>
+          </>
+        )}
+
+        {/* 4 – nazivi po jeziku */}
+        {korak === 4 && s && (
+          <>
+            <ul className="a-stapel a-klein">
+              {jezikList.map(([j, x]) => (
+                <li key={j}>
+                  <b>{j}</b>: {j === s.jezik ? t("admin.js_k_izvorni") : t("admin.ka_nazivi", { n: fmtZahl(x.nazivi), von: fmtZahl(s.mreza.kolodvori) })}
+                </li>
+              ))}
+            </ul>
+            <p className="a-leise a-klein">{t("admin.js_k_info")}</p>
+            <div className="a-zeile">
+              <Link className="a-knopf klein" href={netz}>
+                {t("admin.app_netz")}
+              </Link>
+              <Link className="a-knopf klein" href="/carobnjaci/jezik/">
+                {t("admin.js_tab")}
+              </Link>
+            </div>
+          </>
+        )}
+
+        {/* 5 – tekstovi kolodvora */}
+        {korak === 5 && s && (
+          <>
+            <ul className="a-stapel a-klein">
+              {jezikList.map(([j, x]) => (
+                <li key={j}>
+                  {znak(x.tekstovi >= s.mreza.kolodvori && s.mreza.kolodvori > 0 ? "gotovo" : "nedostaje")} <b>{j}</b>: {fmtZahl(x.tekstovi)} / {fmtZahl(s.mreza.kolodvori)}
+                </li>
+              ))}
+            </ul>
+            <p className="a-hinweisbox">{t("admin.ka_tekstovi_h", { jezik: s.jezik })}</p>
+            <div className="a-zeile">
+              <Link className="a-knopf klein" href={netz}>
+                {t("admin.app_netz")}
+              </Link>
+              <Link className="a-knopf klein" href="/uebersetzung/">
+                {t("admin.app_ue_batch")}
+              </Link>
+            </div>
+          </>
+        )}
+
+        {/* 6 – slike */}
+        {korak === 6 && s && (
+          <>
+            <ul className="a-klein">
+              <li>{znak(s.slike.stanje)} {t("admin.ka_slike", { n: fmtZahl(s.slike.odobrene), von: fmtZahl(s.slike.kolodvori) })}</li>
+            </ul>
+            <Link className="a-knopf klein" href={netz}>
+              {t("admin.app_netz")}
+            </Link>
+          </>
+        )}
+
+        {/* 7 – pravila rute i rute */}
+        {korak === 7 && s && (
+          <>
+            <div className="a-filter">
+              {(["min_km", "max_km", "min_luft"] as const).map((k) => (
+                <label key={k}>
+                  <span>{t(`admin.ka_t_${k}`)}</span>
+                  <input className="a-schmal" inputMode="numeric" value={tr[k]} onChange={(e) => setTrasa({ ...tr, [k]: e.target.value.replace(/\D/g, "") })} />
+                </label>
+              ))}
+              <div className="a-zeile-rechts">
+                <button type="button" className="a-knopf" disabled={laeuft || !trasa || !trasaOk} onClick={trasaSpremi}>
+                  {t("allgemein.speichern")}
+                </button>
+              </div>
+            </div>
+            <ul className="a-klein">
+              <li>{znak(s.trasa.stanje)} {t("admin.start_k_trasa")}</li>
+              <li>{znak(s.rute.stanje)} {t("admin.ka_rute", { n: fmtZahl(s.rute.n) })}</li>
+            </ul>
+            <p className="a-leise a-klein">{t("admin.ka_rute_h")}</p>
+            <Link className="a-knopf klein" href="/inhalte/rute/">
+              {t("admin.app_gen_strecken_titel")}
+            </Link>
+          </>
+        )}
+
+        {/* 8 – objava mreže */}
+        {korak === 8 && s && (
+          <>
+            <ul className="a-klein">
+              <li>
+                {znak(s.objava.stanje)}{" "}
+                {s.objava.objavljeno
+                  ? t("admin.ka_objava_stand", { datum: fmtDatum(s.objava.objavljeno, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }), polja: fmtZahl(s.objava.polja) })
+                  : t("admin.ka_objava_nie")}
+              </li>
+            </ul>
+            {s.objava.stanje === "ceka" && <p className="a-hinweisbox">{t("admin.start_k_ceka")}</p>}
+            <div className="a-zeile-rechts">
+              <button type="button" className="a-knopf" disabled={laeuft || s.obris.stanje !== "gotovo" || s.mreza.kolodvori < 2} onClick={objavi}>
+                {t("admin.ka_objava_knopf")}
+              </button>
+            </div>
+            <p className="a-leise a-klein">{t("admin.ka_objava_h")}</p>
+          </>
+        )}
+
+        {/* 9 – pregled i aktiviranje */}
+        {korak === 9 && s && (
+          <>
+            <ul className="a-stapel a-klein">
+              {SCHRITTE.slice(0, 8).map((k, i) => (
+                <li key={k}>
+                  {znak(stanja[i]) || "–"} {t(k)}
+                </li>
+              ))}
+            </ul>
+            <div className="a-zeile">
+              <button type="button" className={s.aktiv ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={() => aktiv(!s.aktiv)}>
+                {t(s.aktiv ? "admin.ka_aktiv_aus_knopf" : "admin.ka_aktiv_an_knopf")}
+              </button>
+              <Link className="a-knopf klein" href="/inhalte/start/">
+                {t("admin.iz_igra_nova")}
+              </Link>
+            </div>
+            <p className="a-leise a-klein">{t("admin.ka_aktiv_h")}</p>
+          </>
+        )}
+      </Carobnjak>
+    </Gruppe>
+  );
+}

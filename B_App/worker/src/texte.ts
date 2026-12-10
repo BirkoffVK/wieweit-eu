@@ -5,7 +5,7 @@
 // istovremeni zahtjevi u istom Workeru ne miješaju jezike). `xx` = pseudo-jezik: svaki tekst u [zagradama].
 import { AsyncLocalStorage } from "node:async_hooks";
 import deDE from "../../web/texte/de-DE.json";
-import daten from "./daten.json";
+import { rpcFuer, verzija, type DatenEnv } from "./daten";
 
 type Mnozina = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 type Wert = string | Mnozina;
@@ -15,11 +15,50 @@ export type TextKey = keyof typeof deDE;
 export const PSEUDO = "xx";
 const SPRACHEN: Record<string, Record<string, Wert>> = { "de-DE": deDE as Record<string, Wert> };
 const BASIS: Record<string, string> = { "de-AT": "de-DE", "de-CH": "de-DE" };
-for (const [s, { _basis, ...j }] of Object.entries(((daten as { texte?: Record<string, Record<string, Wert>> }).texte ?? {}))) {
-  if (typeof _basis === "string" && _basis !== s) BASIS[s] = _basis;
-  SPRACHEN[s] = j;
+// 78-00d (Kresimir 10. 12. 2026: sadržaj bez builda): jezici i tekstovi iz baze (ui_sprachen_menue, ui_texte_sprache), po verziji „texte“
+// (okidači 78-00b) – izmjena u adminu vidljiva bez deploya Workera; ugrađeni de-DE ostaje rezerva kad baza ne odgovara
+let TEXTE_V = -1;
+let ALLE: string[] = [];
+let MENUE: string[] | null = null;
+const GELADEN = new Map<string, Promise<void>>();
+const bekannt = (s: string) => !!(SPRACHEN[s] || BASIS[s] || ALLE.includes(s));
+async function jezikLaden(env: DatenEnv, s: string): Promise<void> {
+  if (!s || s === PSEUDO) return;
+  let p = GELADEN.get(s);
+  if (!p) {
+    p = (async () => {
+      const d = await rpcFuer(env)<Record<string, Wert> | null>("ui_texte_sprache", { p_sprache: s });
+      if (!d) return;
+      const { _basis, ...j } = d;
+      if (typeof _basis === "string" && _basis !== s) {
+        BASIS[s] = _basis;
+        await jezikLaden(env, _basis);
+      }
+      SPRACHEN[s] = s === "de-DE" ? { ...(deDE as Record<string, Wert>), ...j } : j;
+    })().catch(() => {
+      GELADEN.delete(s);
+    });
+    GELADEN.set(s, p);
+  }
+  return p;
 }
-const bekannt = (s: string) => !!(SPRACHEN[s] || BASIS[s]);
+/** Prije obrade zahtjeva: popis jezika i de-DE (nova verzija → sve iznova), zatim jezik sučelja ovog zahtjeva. */
+export async function texteVorbereiten(env: DatenEnv, ui = ""): Promise<void> {
+  const v = await verzija(env, "texte").catch(() => TEXTE_V);
+  if (v !== TEXTE_V) {
+    const m = await rpcFuer(env)<{ index: string[]; alle: string[] }>("ui_sprachen_menue").catch(() => null);
+    if (m) {
+      for (const k of Object.keys(SPRACHEN)) if (k !== "de-DE") delete SPRACHEN[k];
+      SPRACHEN["de-DE"] = deDE as Record<string, Wert>;
+      GELADEN.clear();
+      ALLE = m.alle;
+      MENUE = m.index;
+      TEXTE_V = v;
+    }
+    await jezikLaden(env, "de-DE");
+  }
+  await jezikLaden(env, ui);
+}
 
 let SPRACHE = "de-DE"; // jezik igre (zadano za sve zahtjeve)
 let ZONE = "Europe/Berlin";
@@ -41,8 +80,7 @@ export const mitUiSprache = <R>(ui: string, f: () => R): R => UI.run(ui, f);
 const textSprache = () => UI.getStore() || SPRACHE;
 /** 45-03c: jezici sučelja (de-DE + daten.texte) i jezik ovog zahtjeva – za izbor jezika u zaglavlju.
  *  66-01: samo jezici s kvačicom (Übersetzung › Jezici u igri); ostali i dalje rade za tko ih već ima (kolačić). */
-const MENUE = (daten as { menue?: string[] | null }).menue ?? null;
-export const sprachenListe = () => Object.keys(SPRACHEN).filter((s) => !MENUE || MENUE.includes(s));
+export const sprachenListe = () => (MENUE ?? Object.keys(SPRACHEN)).filter((s) => s === "de-DE" || bekannt(s));
 export const uiJetzt = () => textSprache();
 /** 45-03f (odluka Kresimira 1. 12. 2026): izbornik jezika grupiran po jeziku – naslov = naziv jezika na samom tom jeziku
  *  („Deutsch“, „English“, „Español“ …), skupine abecedno po naslovu, unutar skupine redoslijed popisa. */

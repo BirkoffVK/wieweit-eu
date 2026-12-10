@@ -7,6 +7,22 @@ Glavna domena: **wieweit.com** (.eu, .at i .ch preusmjeravaju na nju).
 Cijeli koncept, odluke i otvorena pitanja: `../A_Doku/AA_Strategija/wie-weit-projekt-sazetak.md`.
 Pročitaj ga prije većih odluka.
 
+## Sadržaj bez builda (Sprint 78-00, 10. 12. 2026) – vrijedi ispred starijih odlomaka niže
+
+**Sav sadržaj je u bazi (Supabase) i uređuje se u adminu; build i deploy samo za promjenu KODA.** U gitu su samo kod i alati.
+- Igra: podaci igre, obris karte, nazivi kolodvora po jeziku, zavičaj – iz Workera `/daten/*` (`igre.json`, `igra/<igra>.json`,
+  `karta/<KARTA>.json`, `orte/<igra>_<jezik>.json`, `heimat/<LAND>.json`, `texte/<jezik>.json`, `verzija.json`); `lib/liga.ts` drži kopiju na
+  uređaju po verziji. Nema `web/data/`, `public/daten/`, `build-data.mjs`, `npm run data`.
+- Worker: stranice (Reisen, kolodvori, Erfolgi, sitemap, ljuska igre za svaku aktivnu kartu) iz `worker_daten()` (`src/inhalt.ts`); `daten.json`
+  nosi samo CSS. Slike Erfolga i vozila: Storage `erfolge` / `fahrzeuge`, Worker ih poslužuje na `/erfolge/<ikona>.webp`, `/fahrzeuge/<id>.webp`.
+- Edge `fahrt`: mreža i polja iz `karta_geometrie` (admin › Netz › „Objavi mrežu“), zavičaj i zabranjene riječi iz baze.
+- Tekstovi: baza `ui_texte`; u repozitoriju samo `web/texte/de-DE.json` i `web/texte-admin/de-DE.json` (ugrađena rezerva + novi ključevi;
+  build ih registrira i osvježava iz baze). Novi tekst admina: ključ u `texte-admin/de-DE.json` + upis u `ui_texte` (de/en/hr).
+- Promjene `inhalt_verzija` (okidači na tablicama sadržaja) prazne predmemoriju Workera i kopiju igre; igrač vidi promjenu za ≤ 60 s.
+- Zavičaj nove zemlje: `python tools/orte_plz.py <LAND>` → SQL u `supabase/migrations/` → izvesti.
+- Stari kod, YAML, generirani podaci: `B_App/_arhiva/kod_2026-12-10/`; veliki izvozi (duel/katalog ed_01, slike, stari podaci): `../_arhiva/` (nije u gitu).
+- Popis i stanje: `../A_Doku/AC_Sprint/Sprint-78/78-00_Sadrzaj_bez_builda_popis.md`.
+
 ## Trenutna faza
 
 **Prototip njemačke rute (DE).** Cilj: provjeriti s obitelji i prijateljima je li igra zabavna.
@@ -29,7 +45,7 @@ Pročitaj ga prije većih odluka.
 - Lige i plaćanje (Paddle) kasnije.
 - **Logika igre bez DOM-a je zajednička s serverom:** `web/lib/erkennen.ts`, `felder.ts`, `netz.ts`, `fahrt.ts`, `typen.ts`
   kopiraju se u `supabase/functions/_shared/lib/` (`npm run supabase:sync`). Nakon promjene u tim datotekama ili u
-  pravilima/mreži: `npm run data` → `npm run supabase:sync` → deploy funkcije (vidi `supabase/README.md`).
+  karta.ts: `npm run supabase:sync` → deploy funkcije (78-00: pravila i mreža su u bazi – bez builda).
   U `lib/` samo relativni importi (bez `@/`). Tijek vožnje (trasa dana, pitanja, Endstation) je u `lib/fahrt.ts`.
 - Logiku bodovanja i provjere odgovora drži u jednom modulu bez ovisnosti o DOM-u,
   jer kasnije prelazi na server (Edge Functions).
@@ -344,7 +360,7 @@ Na Windowsu umjesto `python` po potrebi `py`.
 - Aktivna liga: `web/lib/liga.ts` (žive vrijednosti, `ligaLaden`/`ligaSetzen`, `LIGA_EVENT`). Podatke lige čitati pri
   iscrtavanju ili u funkciji – **nikad u konstanti na razini modula**. Promjena lige iznova složi igru (`key = liga`).
 - Igra dana je u `web/components/spiel/` (Partie, Tagesbilanz, Antworten, Teile, allgemein); `components/Spiel.tsx` je ljuska.
-- Podaci liga za preglednik: `public/daten/` (build-data, generirano); u igru je ugrađena samo glavna igra.
+- Podaci liga za preglednik: Worker `/daten/igra/<igra>.json` iz baze (78-00h); u igru nije ugrađena nijedna igra.
 - Jedan build (`npm run build` = `build:alle`). Detalji: `A_Doku/AC_Sprint/Done/12_Jedna_aplikacija_lige.md`.
 
 ## Privatne lige i pozivnice (Sprint 13, odluke Kresimira 20. 11. 2026)

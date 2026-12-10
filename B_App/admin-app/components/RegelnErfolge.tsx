@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { rpc } from "@/lib/admin";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
+import { BildHochladen } from "./BildHochladen";
 
 export type Familie = {
   id: string;
@@ -21,6 +22,7 @@ export type Familie = {
   punkte: number[];
   geheim: boolean;
   aktiv: boolean;
+  ikona?: string | null; // 78-00j: slika u Storageu (bucket erfolge) – bez upisa = šifra obitelji
   erreicht: Record<string, number> | null;
 };
 export type ErfolgeDaten = {
@@ -95,6 +97,7 @@ export function ErfolgeKarten({ daten, setDaten, melden }: { daten: ErfolgeDaten
                         {f.aktiv ? "" : ` · ${t("admin.app_inaktiv")}`}
                       </span>
                       <div className="a-klein">{f.text}</div>
+                      <BildHochladen bucket="erfolge" ime={f.ikona || f.id} />
                       <div className="a-leise a-klein">
                         {t("admin.ef_col_stufen")}: {(f.stufen ?? []).join(" · ")} — {t("admin.ef_col_punkte")}: {(f.punkte ?? []).join(" · ")}
                       </div>

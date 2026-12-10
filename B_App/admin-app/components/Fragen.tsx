@@ -19,7 +19,7 @@ type CodeInfo = { code: string; art: string; zeilen: CodeZeile[] };
 type LernZeile = { linie: string; begriffe: number; woerter: number; saetze: number; beschreibungen: number };
 type Uebersicht = { sprache: string; duell: DuellZeile[]; katalog: KatalogZeile[]; lernen: LernZeile[] };
 
-const MASTER = "de";
+const MASTER = "de"; // zadani jezik pregleda
 const SPEICHER = "wieweit-admin:inhalt-sprache";
 const bereichName = (b: string | null) => (b && textDa(`duell.bereich_${b}`) ? t(`duell.bereich_${b}` as Parameters<typeof t>[0]) : (b ?? "–"));
 const linieName = (l: string) => (textDa(`lernen.linie_${l}`) ? t(`lernen.linie_${l}` as Parameters<typeof t>[0]) : l);
@@ -92,7 +92,8 @@ export default function Fragen() {
     return { reihen: [...reihen.values()], sprachen: [...sp].sort((a, b) => rang(a) - rang(b) || a.localeCompare(b)), editionen };
   }, [info]);
 
-  const master = sprache === MASTER;
+  // 78-01 (Kresimir 10. 12. 2026: Master 0 ukinut): svaki jezik ima vlastiti sadržaj – brojke bez usporedbe s njemačkim
+  const master = true;
   return (
     <Gruppe bereich="inhalte">
       <div className="a-werkzeuge">
@@ -106,7 +107,6 @@ export default function Fragen() {
           {sprachen.map((s) => (
             <button key={s.sprache} type="button" role="tab" aria-selected={s.sprache === sprache} className={s.sprache === sprache ? "a-reiter-punkt an" : "a-reiter-punkt"} onClick={() => setSprache(s.sprache)}>
               {spracheName(s.sprache)}
-              {s.sprache === MASTER ? ` · ${t("admin.app_fr_master")}` : ""}
             </button>
           ))}
         </div>

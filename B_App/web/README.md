@@ -1,6 +1,8 @@
 # Wie weit? – web (prototip, Koncept 2: Bahn-Netz)
 
-Statična Next.js igra. Sadržaj dolazi iz `../content` (YAML); prije `dev` i `build` skripta ga pretvara u `data/spiel.json`.
+Statična Next.js igra. 78-00h2/h3 (10. 12. 2026): u igri nema ugrađenih podataka – popis igara, podaci igre, obris karte i nazivi kolodvora
+dolaze iz Workera (`/daten/igre.json`, `/daten/igra/<igra>.json`, `/daten/karta/<KARTA>.json`, `/daten/orte/…`), koji ih slaže iz baze;
+build (`prebuild`) samo registrira nove ključeve tekstova (`scripts/texte-sync.mjs`). `npm run dev` bez Workera ne može učitati igru.
 
 ## Pokretanje kod kuće
 
@@ -23,11 +25,11 @@ Dan za test: izbornik „Testmodus · Tag“ na startu ili `?tag=1…7` u adresi
 | `npm run dev` | lokalni server s automatskim osvježavanjem |
 | `npm run build` | statične datoteke u `out/` (za Cloudflare Pages) |
 | `npm run plan` | generira dane u `content/plan/de/` (Tagesdreieck: 3 stanice, 3 para, 8 + 8 pitanja) dok sadržaj dopušta, najviše 40; ispiše sažetak trokuta (postojeće ne dira; `-- --ueberschreiben` za sve) |
-| `npm run data` | samo YAML → `data/spiel.json` (igra iz `NEXT_PUBLIC_WIEWEIT_SPIEL`, zadano `de`) + `data/spiele/<id>.json` za sve igre (Sprint 10b) |
+| ~~`npm run data`~~ | 78-00h3: ukinut (`build-data.mjs`, `felder.mjs` u `_arhiva/kod_2026-12-10/`) – podatke igre slaže baza, Worker ih poslužuje |
 | `npm run plan:regio` | plan Regio igara u `content/plan/de-regio-*/` (6 pitanja iz `content/katalog-regio/`, samo Hinfahrt); `-- --spiel nord`, `-- --ueberschreiben`, `-- --opce` (test s posuđenim općim pitanjima) |
 | `npm run regio -- nord mobil` | Regio igra lokalno (`ost`, `west`, `suedwest`, `bayern`; umjesto `mobil` i `build`, `data`) |
 | `npm run build:alle` | za objavu: glavna igra u `out/` + spremne Regio igre u `out/de/regio/<ime>/` (basePath); `-- --test` i s testnim danima |
-| `npm run pruefen` | provjera sadržaja (kolizije odgovora, duplikati, duljina popisa) istim prepoznavanjem kao igra |
+| ~~`npm run pruefen`~~ | 78-00a: u `_arhiva/kod_2026-12-10/` (čitao je stari YAML katalog; sadržaj je u bazi) |
 | `npm run supabase:tage` | šalje dane iz `data/spiele/<igra>.json` u Supabase (`-- --spiel nord` za Regio; testne dane samo s `--test`) (javni dio bez odgovora + puni dan za server); `-- --trocken` samo pregled, `--alle` i prošli dani, `--entwurf` skica. Treba `.env.local` (vidi `../supabase/README.md`) |
 | `npm run supabase:sync` | kopira `lib/` (prepoznavanje, polja, tijek vožnje) i pravila/mrežu u `../supabase/functions/_shared/` za Edge Function; pokrenuti nakon svake promjene u `lib/` ili pravilima, pa deploy |
 

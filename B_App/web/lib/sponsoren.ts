@@ -7,9 +7,8 @@ import { SERVER_AKTIV, sponsorenLaden, sponsorKlickMelden, type SponsorDaten, ty
 
 export type { SponsorDaten, SponsorBuchung };
 
-const BASIS = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
-// 37-09: logo iz admina leži u Supabase Storageu (logo_url); stari / testni zakupi u web/public/sponsoren/
-export const logoUrl = (b: SponsorBuchung) => b.logo_url || `${BASIS}/sponsoren/${encodeURIComponent(b.logo)}`;
+// 37-09 / 78-00a: logo leži samo u Supabase Storageu (logo_url, upload u adminu) – bez rezerve u web/public/sponsoren/
+export const logoUrl = (b: SponsorBuchung) => b.logo_url || "";
 
 // jedan upit po ligi i otvaranju stranice (zakupa je malo; mijenjaju se najviše jednom mjesečno)
 const CACHE = new Map<string, Promise<SponsorDaten | null>>();

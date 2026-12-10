@@ -32,7 +32,8 @@ export function statistikOeffnen(abschnitt?: StatAbschnitt, spiel?: string | nul
 const zahl = (n: number | null | undefined) => fmtZahl(Math.round(n ?? 0));
 const datumKurz = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numeric", timeZone: undefined });
 const spielName = (s: string) => ligaName(ligaInfo(s)) || s;
-const FAHRZEUGE = [...HAUPT.D.regeln.fahrzeuge, HAUPT.D.regeln.jackpot];
+// 78-00h2: pravila iz Workera – čitaju se pri iscrtavanju, ne pri učitavanju modula
+const fahrzeuge = () => [...HAUPT.D.regeln.fahrzeuge, HAUPT.D.regeln.jackpot];
 // 75-06: naziv teme iz naziva grupa skupine igrača (Duell.tsx bereichName)
 const bereichName = (b: string | null | undefined) => (b && BEREICH[b] ? `${BEREICH[b].emoji} ${duellBereichName(b)}` : (b ?? ""));
 // 37-12b: datum i Tag N uz rekord
@@ -256,7 +257,7 @@ function StatistikTeil() {
             <KlappTitel titel={t("stat2.fahrzeuge")} auf={!!auf.fahrzeuge} umschalten={() => klapp("fahrzeuge")} />
             {auf.fahrzeuge && (
             <div className="st-fahrzeuge">
-              {FAHRZEUGE.map((f) => {
+              {fahrzeuge().map((f) => {
                 const n = s.wissen?.fahrzeuge[f.id] ?? 0;
                 const summe = Object.values(s.wissen?.fahrzeuge ?? {}).reduce((a, b) => a + b, 0);
                 return (

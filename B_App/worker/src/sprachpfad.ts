@@ -1,29 +1,53 @@
-// Sprint 57-08 (Kresimir 9. 12. 2026: „trebaju nam i /hr/ kolodvori stranica i /en/ …“): stranice kolodvora po jeziku – adresa nosi jezik.
-//   /de/bahnhof/…  njemački (i jezici bez vlastite adrese – oni i dalje po kolačiću wieweit_ui)
-//   /hr/kolodvor/… hrvatski   /en/station/… engleski
-// Tko što gleda ostaje kao dosad (jezik sučelja iz kolačića): posjetitelj s kolačićem de/hr/en na tuđoj adresi ide na adresu svog jezika;
-// bez kolačića (npr. tražilica) stranica je na jeziku adrese. Varijanta jezika (de-AT, en-US …) ostaje iz kolačića.
-import { PSEUDO, uiJetzt } from "./texte";
+// Sprint 77-07 (Kresimir 10. 12. 2026, odluka O3): adresa stranice kolodvora nosi KARTU kolodvora – ne jezik.
+//   /de/bahnhof/…  kolodvori karte DE   /hr/kolodvor/… karte HR   /gb/station/… karte GB
+// Stranica je na jeziku sučelja posjetitelja (kolačić wieweit_ui); bez kolačića (npr. tražilica) na jeziku karte. Tko želi drugu
+// kombinaciju (karta HR, sučelje en) – može. Stara adresa /en/station/… (57-08: adresa po jeziku) vodi na adresu karte kolodvora.
+// Karta zahtjeva (popis kolodvora, poveznice „Bahnhöfe“) = prvi dio adrese (/hr/…), inače karta zadane igre.
+// 78-00i: adrese po karti iz baze (karte.bahnhof_pfad aktivnih karata, worker_daten → inhalt().bahnhofBasis) – nova karta bez izmjene koda.
+import { AsyncLocalStorage } from "node:async_hooks";
+import { hauptSpiel, inhalt, spiele } from "./inhalt";
 
-export const BAHNHOF_BASIS: Record<string, string> = { de: "/de/bahnhof/", hr: "/hr/kolodvor/", en: "/en/station/" };
-const STANDARD: Record<string, string> = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
-export const BAHNHOF_PFAD = /^\/(de\/bahnhof|hr\/kolodvor|en\/station)(?:\/(?:([A-Za-z0-9_-]{2,40})(\/?))?)?$/;
+/** adrese stranica kolodvora po karti (karta malim → /<…>/) */
+export const bahnhofBasen = (): Record<string, string> => inhalt().bahnhofBasis;
 
-const familie = (ui: string) => (ui && ui !== PSEUDO ? ui.slice(0, 2) : "");
-/** adresa popisa kolodvora na jeziku ove stranice */
-export const bahnhofBasis = (ui = uiJetzt()) => BAHNHOF_BASIS[familie(ui)] ?? BAHNHOF_BASIS.de;
-/** jezik (de / hr / en) adrese kolodvora */
-export const basisSprache = (basis: string) => basis.split("/")[1];
-
-/** jezik sučelja za stranicu kolodvora: kolačić iste obitelji jezika ostaje (de-AT …), inače jezik adrese; jezici bez vlastite adrese na /de/ po kolačiću */
-export function uiFuerBahnhof(sprache: string, ui: string): string {
-  const f = familie(ui);
-  if (f === sprache) return ui;
-  if (sprache === "de" && f && !BAHNHOF_BASIS[f]) return ui;
-  return STANDARD[sprache];
+// regularni izraz adrese kolodvora složen iz adresa karata (+ stara /en/station/ za preusmjeravanje); iznova samo kad se adrese promijene
+let PFAD_QUELLE: Record<string, string> | null = null;
+let PFAD_RE = /^$/;
+/** /<adresa karte>[/<slug>[/]] – m[1] = adresa bez kosih crta, m[2] = slug, m[3] = kosa crta na kraju */
+export function bahnhofPfad(): RegExp {
+  const b = bahnhofBasen();
+  if (b !== PFAD_QUELLE) {
+    const teile = [...new Set([...Object.values(b).map((p) => p.replace(/^\/|\/$/g, "")), "en/station"])]
+      .filter(Boolean)
+      .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    PFAD_RE = new RegExp(`^\\/(${teile.join("|")})(?:\\/(?:([A-Za-z0-9_-]{2,40})(\\/?))?)?$`);
+    PFAD_QUELLE = b;
+  }
+  return PFAD_RE;
 }
-/** posjetitelj s kolačićem de / hr / en na adresi drugog jezika → adresa njegova jezika (null = ostaje) */
-export function bahnhofUmleitung(sprache: string, ui: string): string | null {
-  const f = familie(ui);
-  return f && f !== sprache && BAHNHOF_BASIS[f] ? BAHNHOF_BASIS[f] : null;
-}
+
+const standardKarta = () => (hauptSpiel()?.karta ?? "DE").toLowerCase();
+// jezik sučelja karte = jezik prve igre te karte (DE → de-DE, HR → hr-HR, GB → en-GB)
+const kartaUi = (karta: string) => spiele().find((s) => s.karta?.toLowerCase() === karta)?.sprache;
+
+/** karta (de / hr / gb …) kolodvora – iz igara u kojima je kolodvor */
+export const kartaVon = (id: string): string => (spiele().find((s) => inhalt().orte[id]?.s[s.id])?.karta ?? standardKarta()).toLowerCase();
+/** karta iz adrese (prvi dio putanje), inače karta zadane igre */
+export const kartaAusPfad = (pfad: string): string => {
+  const k = pfad.split("/")[1] ?? "";
+  return bahnhofBasen()[k] || spiele().some((s) => s.karta?.toLowerCase() === k) ? k : standardKarta();
+};
+
+const KARTA = new AsyncLocalStorage<string>(); // karta ovog zahtjeva
+export const mitKarta = <R>(karta: string, f: () => R): R => KARTA.run(karta, f);
+export const aktuelleKarta = (): string => KARTA.getStore() ?? standardKarta();
+
+/** adresa popisa kolodvora karte (zadano: karta ovog zahtjeva) */
+export const bahnhofBasis = (karta = aktuelleKarta()) => {
+  const b = bahnhofBasen();
+  return b[karta] ?? b[standardKarta()] ?? "/de/bahnhof/";
+};
+/** karta adrese kolodvora (de / hr / gb …); stara jezična adresa /en/station/ → null */
+export const basisKarta = (basis: string): string | null => Object.entries(bahnhofBasen()).find(([, p]) => p === basis)?.[0] ?? null;
+/** jezik sučelja stranice kolodvora: kolačić posjetitelja, inače jezik karte */
+export const uiFuerBahnhof = (karta: string, ui: string): string => ui || kartaUi(karta) || "de-DE";

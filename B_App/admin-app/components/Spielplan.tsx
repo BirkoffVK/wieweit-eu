@@ -1,24 +1,23 @@
 "use client";
-// Sprint 62-01 (odluka Kresimira 4. 12. 2026: admin pregledniji): Inhalte › Spielplan – generator dana po glavnoj igri (components/Generator.tsx),
-// izdvojen iz Bestanda. Izabrana igra u zaglavlju → samo ona; inače sve igre koje admin smije.
-import { useState } from "react";
+// Sprint 62-01 (odluka Kresimira 4. 12. 2026: admin pregledniji): Inhalte › Spielplan – izdvojen iz Bestanda.
+// 77-09: kartica Raspored (components/Raspored.tsx) – po igri: stanje, čarobnjak „Složi raspored“, tablica po danima.
+// Plan pitanja (PlanPitanja.tsx) i Generator (Generator.tsx) više se ne koriste (stari model: skupine, tag_trassen, tag_pakete).
+// Izabrana igra u zaglavlju → samo ona; inače sve igre koje admin smije, a iznad njih 78-06: sve aktivne igre do istog datuma (RasporedSve).
 import { useAdmin } from "@/lib/admin";
-import Generator from "./Generator";
 import { Gruppe } from "./Gruppe";
-import PlanPitanja from "./PlanPitanja";
+import Raspored from "./Raspored";
+import RasporedSve from "./RasporedSve";
 
 export default function Spielplan() {
   const { ich, spiel } = useAdmin();
-  const [, setNeu] = useState(0);
   const spiele = spiel ? ich.spiele.filter((s) => s.id === spiel) : ich.spiele;
   return (
     <Gruppe bereich="inhalte">
+      {spiele.length > 1 && <RasporedSve />}
       {spiele.map((s) => (
         <div key={s.id} className="a-stapel">
           {spiele.length > 1 && <h2 className="a-zwischentitel">{s.name}</h2>}
-          {/* 74-05: najprije čarobnjak Plan pitanja (svakodnevni posao), ispod stari generator (rute, dani, brisanje) */}
-          <PlanPitanja spiel={s.id} geaendert={() => setNeu((n) => n + 1)} />
-          <Generator spiel={s.id} geaendert={() => setNeu((n) => n + 1)} />
+          <Raspored igra={s.id} />
         </div>
       ))}
     </Gruppe>

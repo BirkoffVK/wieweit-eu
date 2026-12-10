@@ -11,7 +11,7 @@ import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlenFahrt } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { aktuelleSprache, t } from "@/lib/texte";
 import { LERN_SPRACHEN, PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
-import { ZIEL_KLJUC, LINIE_KLJUC, ORT_NAME, zahlAntwort, linienFarbe, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
+import { ZIEL_KLJUC, LINIE_KLJUC, ortName, zahlAntwort, linienFarbe, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
 import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
@@ -177,7 +177,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   // 60-10 (odluka Kresimira 4. 12. 2026): karta samo između lekcija – otvorena linija (vlak od početka do spremljene točke) i dolazak
   // nakon lekcije (vlak od stare do nove točke); izbornik linija i pitanja bez karte. Karta zemlje ciljnog jezika – danas samo Njemačka.
   const kartenStationen = daten && ziel === "de" && linie !== ZAHLEN_LINIE ? daten.stationen.filter((s) => s.linie === linie) : [];
-  const kartenOk = kartenStationen.length > 0 && kartenStationen.every((s) => s.ort.de && ORT_NAME[s.ort.de]);
+  const kartenOk = kartenStationen.length > 0 && kartenStationen.every((s) => s.ort.de && ortName(s.ort.de));
   const kartePhase = !daten || fahrt || kErgebnis || !kartenOk ? null : ankunft && vorFahrt ? "ankunft" : !menu ? "linie" : null;
   const aktStation = kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)] ?? null;
   const vonIdx = kartePhase === "ankunft" && vorFahrt?.linie === linie ? vorFahrt.zug : 0;

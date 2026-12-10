@@ -1,22 +1,31 @@
 // Fahrgast (Sprint 02e, odluke Kresimira 18. 11. 2026): provjera Spitznamea i mjesta na serveru.
 // Pravo ime ne pitamo nikad; bez Spitznamea javno ime je „Fahrgast-“ + 8 znamenki (profiles.fahrgast_nr).
 // Ova datoteka se uređuje ovdje (nije kopija iz web/lib).
-import { ORTE, REGIONEN } from "./orte.ts";
+// 78-00k (Kresimir 10. 12. 2026: sadržaj bez builda): zabranjene riječi (spitzname_sperre) i mjesta zavičaja (heimat_orte) iz baze –
+// dopuna u bazi djeluje bez deploya Edgea (popis riječi 60 s cache).
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 export const SPITZNAME_MIN = 3;
 export const SPITZNAME_MAX = 20;
 
 // rezervirano (zamjena za službene uloge) i grube riječi; provjera na normaliziranom tekstu (umlauti → ae/oe/ue,
-// brojke kao slova: 0→o, 1→i, 3→e, 4→a, 5→s, 7→t). Popisi se mogu dopunjavati.
-const RESERVIERT = ["fahrgast", "wieweit", "dabrory", "admin", "moderator", "support", "kontakt", "offiziell", "system"];
-// bilo gdje u imenu (i spojeno preko razmaka/točaka)
-const SPERRE_IRGENDWO = [
-  "fick", "fuck", "fotze", "wichs", "schlampe", "schwuchtel", "missgeburt", "nutte", "hitler", "siegheil",
-  "heilhitler", "ss88", "hh88", "kanake", "nigg", "zigeuner", "kinderf", "paedo", "vagina", "muschi", "pussy", "kokain",
-];
-// samo na početku riječi – inače bi blokirali Marschall, Churer, Torpedo …
-const SPERRE_ANFANG = ["arsch", "hure", "pedo", "neger", "spast", "nazi", "porn", "penis", "titten", "bitch", "cunt", "whore", "retard"];
-// namjerno NE: „sieg“, „heil“, „jude“, „sex“, „dick“ – blokirali bi Siegen, Heilbronn, Judenburg, Sexten, Dickens
+// brojke kao slova: 0→o, 1→i, 3→e, 4→a, 5→s, 7→t). Popisi u bazi (spitzname_sperre): reserviert (početak imena),
+// irgendwo (bilo gdje, i spojeno), anfang (samo početak riječi – inače bi blokirali Marschall, Churer, Torpedo …).
+// Namjerno NE: „sieg“, „heil“, „jude“, „sex“, „dick“ – blokirali bi Siegen, Heilbronn, Judenburg, Sexten, Dickens.
+type Sperre = { reserviert: string[]; irgendwo: string[]; anfang: string[] };
+let SPERRE: { t: number; d: Sperre } | null = null;
+async function sperreLaden(db: SupabaseClient): Promise<Sperre> {
+  if (SPERRE && Date.now() - SPERRE.t < 60000) return SPERRE.d;
+  const { data, error } = await db.from("spitzname_sperre").select("wort, art");
+  if (error) {
+    if (SPERRE) return SPERRE.d;
+    throw new Error(error.message);
+  }
+  const d: Sperre = { reserviert: [], irgendwo: [], anfang: [] };
+  for (const r of (data ?? []) as { wort: string; art: keyof Sperre }[]) d[r.art]?.push(r.wort);
+  SPERRE = { t: Date.now(), d };
+  return d;
+}
 
 function normal(s: string): string {
   return s
@@ -35,7 +44,7 @@ export class FgFehler extends Error {
 }
 
 // vraća očišćeni Spitzname, null (= natrag na Fahrgast-broj) ili baca kod greške za igrača
-export function spitznamePruefen(roh: unknown): string | null {
+export async function spitznamePruefen(db: SupabaseClient, roh: unknown): Promise<string | null> {
   if (roh == null) return null;
   if (typeof roh !== "string") throw new FgFehler("spitzname_ungueltig");
   const s = roh.normalize("NFC").replace(/\s+/g, " ").trim();
@@ -46,19 +55,22 @@ export function spitznamePruefen(roh: unknown): string | null {
     throw new FgFehler("spitzname_zeichen");
   const n = normal(s);
   const woerter = s.split(/[\s._-]+/).map(normal).filter(Boolean);
-  if (RESERVIERT.some((w) => n.startsWith(w))) throw new FgFehler("spitzname_reserviert");
+  const S = await sperreLaden(db);
+  if (S.reserviert.some((w) => n.startsWith(w))) throw new FgFehler("spitzname_reserviert");
   // Sprint 29: zadano ime je „Gast-123456“ – Spitzname ne smije izgledati tako
   if (/^gast[\s._-]*\d/i.test(s)) throw new FgFehler("spitzname_reserviert");
-  if (SPERRE_IRGENDWO.some((w) => n.includes(w)) || woerter.some((t) => SPERRE_ANFANG.some((w) => t.startsWith(w))))
+  if (S.irgendwo.some((w) => n.includes(w)) || woerter.some((t) => S.anfang.some((w) => t.startsWith(w))))
     throw new FgFehler("spitzname_anderer");
   return s;
 }
 
 // Ort: oba prazna (Zuhause) ili postojeće mjesto iz popisa (GeoNames); region „DE|BW“
-export function ortPruefen(ort: unknown, region: unknown): { ort: string | null; region: string | null } {
+export async function ortPruefen(db: SupabaseClient, ort: unknown, region: unknown): Promise<{ ort: string | null; region: string | null }> {
   if ((ort == null || ort === "") && (region == null || region === "")) return { ort: null, region: null };
   if (typeof ort !== "string" || typeof region !== "string") throw new FgFehler("ort_ungueltig");
   const [land, r] = region.split("|");
-  if (!REGIONEN[land]?.[r] || !ORTE.has(`${land}|${r}|${ort}`)) throw new FgFehler("ort_unbekannt");
+  const { data, error } = await db.from("heimat_orte").select("name").eq("land", land ?? "").eq("region", r ?? "").eq("name", ort).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new FgFehler("ort_unbekannt");
   return { ort, region: `${land}|${r}` };
 }

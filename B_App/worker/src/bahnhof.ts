@@ -5,25 +5,16 @@
 //                         statistika po ligi samo ako je kolodvor vožen (O6), dani u trokutu s poveznicom na dan (O6),
 //                         lokalna pitanja s 3 najčešća odgovora (O5); indeksira se tek nakon prvog trokuta (O8, index iz baze)
 // Napomena na stranici: brojke su iz igre, nisu putnici Deutsche Bahna.
-import daten from "./daten.json";
 import { t as T, aktuelleSprache, sprachName, type TextKey } from "./texte";
-import { BAHNHOF_BASIS, bahnhofBasis } from "./sprachpfad";
+import { aktuelleKarta, bahnhofBasis, kartaVon } from "./sprachpfad";
+import { inhalt as sadrzaj, spiele as SPIELE, type SpielInfo } from "./inhalt";
 import { bildSrcset, bildUrl, kmHinweis, datumKurz, datumLang, esc, frageKarte, rahmen, reisenBasis, slug, zahl, zelle, type Frage, type Umgebung, type Zelle } from "./seiten";
 
-type Ort = { n: string; t: string; l: string; lat: number; lon: number; w?: string; q?: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
-type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; sprache?: string; einstieg?: string; land?: string }; // 44-04: sprache, einstieg; 57-08: land (zemlja karte)
-type Karte = { w: number; h: number; box: number[]; laender: string[]; seen: string[] };
-type Medien = {
-  wiki?: string;
-  bild?: { src: string; autor: string; lizenz: string; lizenz_url: string | null; seite: string | null };
-  fakten: { ew?: number; stand?: string | null; hoehe?: number }; // 64-04a: brojevi (izvor Wikidata), rečenica iz teksta sučelja
-};
-
-const O = daten.orte as unknown as Record<string, Ort>;
-export const SPIELE = daten.spiele as SpielInfo[];
-const KARTEN = daten.karten as unknown as Record<string, Karte>;
-const KANTEN = daten.kantenSpiel as unknown as Record<string, [string, string, number][]>;
-const MEDIEN = daten.medien as unknown as Record<string, Medien>;
+// 78-00i: sadržaj iz baze (src/inhalt.ts) – funkcije umjesto konstanti (mijenja se u radu, bez deploya)
+const O = () => sadrzaj().orte;
+const KARTEN = () => sadrzaj().karten;
+const KANTEN = () => sadrzaj().kantenSpiel;
+const MEDIEN = () => sadrzaj().medien;
 
 export type BahnhofDaten = {
   id: string;
@@ -49,34 +40,34 @@ function landName(k: string): string {
 const TYP: Record<string, TextKey> = { metropole: "bahnhof.typ_metropole", grossstadt: "bahnhof.typ_grossstadt", stadt: "bahnhof.typ_stadt", natur: "bahnhof.typ_natur" };
 const typ = (k: string) => (TYP[k] ? T(TYP[k]) : k);
 
-export const istBahnhof = (id: string) => !!O[id];
+export const istBahnhof = (id: string) => !!O()[id];
 // 73-04 (odluka Kresimira 8. 12. 2026): jedna liga bez imena – gdje se igre razlikuju (više od jedne), razlikuju se po jeziku
 export const ligaName = (s: SpielInfo) => sprachName(s.sprache ?? "de-DE");
 // lige u kojima je mjesto (Bundesliga prva)
-export const ligenVon = (id: string) => SPIELE.filter((s) => O[id]?.s[s.id]);
+export const ligenVon = (id: string) => SPIELE().filter((s) => O()[id]?.s[s.id]);
 const nachbarn = (id: string, spiel: string) =>
-  (KANTEN[spiel] ?? [])
+  (KANTEN()[spiel] ?? [])
     .filter(([a, b]) => a === id || b === id)
     .map(([a, b, km]) => ({ id: a === id ? b : a, km }))
-    .filter((x) => O[x.id])
+    .filter((x) => O()[x.id])
     .sort((x, y) => x.km - y.km);
 // 57-08: Wikipedia na jeziku stranice preko Wikidate (članak na tom jeziku; bez njega Wikidata pokaže stavku); bez Q-broja kao dosad (de)
 const wikiUrl = (id: string) =>
-  O[id].q
-    ? `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${aktuelleSprache().slice(0, 2)}wiki/${O[id].q}`
-    : `https://de.wikipedia.org/wiki/${encodeURIComponent((O[id].w ?? O[id].n).replace(/ /g, "_"))}`;
-const link = (id: string) => (O[id] ? `<a href="${bahnhofBasis()}${slug(id)}/">${esc(O[id].n)}</a>` : esc(id));
+  O()[id].q
+    ? `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${aktuelleSprache().slice(0, 2)}wiki/${O()[id].q}`
+    : `https://de.wikipedia.org/wiki/${encodeURIComponent((O()[id].w ?? O()[id].n).replace(/ /g, "_"))}`;
+const link = (id: string) => (O()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/">${esc(O()[id].n)}</a>` : esc(id));
 // dan: stranica dana lige (/de/reisen/<datum>/)
 const tagLink = (s: SpielInfo, datum: string): string | null => `${reisenBasis(s)}${datum}/`;
 
 // karta lige: cijela mreža blijedo, veze mjesta naglašene, mjesto žuto
 function karte(id: string, s: SpielInfo): string {
-  const k = KARTEN[s.id];
-  const p = O[id].s[s.id];
+  const k = KARTEN()[s.id];
+  const p = O()[id].s[s.id];
   if (!k || !p) return "";
-  const xy = (x: string) => O[x]?.s[s.id];
+  const xy = (x: string) => O()[x]?.s[s.id];
   const nb = new Set(nachbarn(id, s.id).map((x) => x.id));
-  const linien = (KANTEN[s.id] ?? [])
+  const linien = (KANTEN()[s.id] ?? [])
     .filter(([a, b]) => xy(a) && xy(b))
     .map(([a, b]) => {
       const [ax, ay] = xy(a)!;
@@ -84,7 +75,7 @@ function karte(id: string, s: SpielInfo): string {
       return `<line class="${a === id || b === id ? "netz eigen" : "netz"}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
     })
     .join("");
-  const punkte = Object.keys(O)
+  const punkte = Object.keys(O())
     .filter((x) => x !== id && xy(x))
     .map((x) => {
       const [cx, cy] = xy(x)!;
@@ -92,18 +83,18 @@ function karte(id: string, s: SpielInfo): string {
     })
     .join("");
   const links = p[0] > k.box[0] + k.box[2] * 0.62;
-  return `<svg class="tag-karte" viewBox="${k.box.join(" ")}" role="img" aria-label="${esc(O[id].n)}">
-<image href="/de/reisen/karte-${s.id}.svg" x="0" y="0" width="${k.w}" height="${k.h}"/>${linien}${punkte}<circle class="bahnhof" cx="${p[0]}" cy="${p[1]}" r="10"/><text x="${
+  return `<svg class="tag-karte" viewBox="${k.box.join(" ")}" role="img" aria-label="${esc(O()[id].n)}">
+<image href="/de/reisen/karte-${s.id}.svg?v=${esc(sadrzaj().v)}" x="0" y="0" width="${k.w}" height="${k.h}"/>${linien}${punkte}<circle class="bahnhof" cx="${p[0]}" cy="${p[1]}" r="10"/><text x="${
     p[0] + (links ? -15 : 15)
-  }" y="${p[1] + 7}" text-anchor="${links ? "end" : "start"}">${esc(O[id].n)}</text></svg>`;
+  }" y="${p[1] + 7}" text-anchor="${links ? "end" : "start"}">${esc(O()[id].n)}</text></svg>`;
 }
 
 // ---------- /de/bahnhof/{slug}/ ----------
 export function seiteBahnhof(u: Umgebung, id: string, proLiga: Record<string, BahnhofDaten | null>): string {
-  const o = O[id];
+  const o = O()[id];
   const land = landName(o.l);
   const ligen = ligenVon(id).filter((s) => proLiga[s.id]);
-  const md = MEDIEN[id];
+  const md = MEDIEN()[id];
   const titel = T("bahnhof.titel", { ort: o.n, land });
   const beschreibung = T("bahnhof.beschreibung", { ort: o.n, text: o.tx ?? T("bahnhof.typ_in_land", { typ: TYP[o.t] ? typ(o.t) : T("bahnhof.ort"), land }) }).slice(0, 300);
   const erste = ligen.map((s) => proLiga[s.id]!).find(Boolean);
@@ -195,7 +186,7 @@ ${ligenVon(id)
       return `${kopf}<ol class="tage">${d.tage
         .map((t) => {
           // 73-04: trasa dana Von → cilj (prije „mit {andere}“ iz trokuta – prijedlog ispred imena)
-          const strecke = t.stationen.map((x) => O[x]?.n ?? x).join(" → ");
+          const strecke = t.stationen.map((x) => O()[x]?.n ?? x).join(" → ");
           const zahlen = t.start != null || t.ziel != null ? T("bahnhof.ab_hierher", { ab: zelle(t.start), her: zelle(t.ziel) }) : "";
           const inner = `<span><b>${esc(datumKurz(t.datum))}</b> <span class="leise klein">· ${esc(T("spiel.tag_nr", { n: t.tag }))}</span><br><span class="klein">${esc(strecke)}${zahlen /* zelle je već escapiran */}</span></span>`;
           const href = tagLink(s, t.datum);
@@ -221,7 +212,7 @@ ${ligenVon(id)
 
   const kartenHtml = ligen.map((s) => `<section class="kachel">${ligen.length > 1 ? `<p class="caps">${esc(ligaName(s))}</p>` : ""}${karte(id, s)}</section>`).join("");
 
-  const inhalt = `<p class="caps"><a href="${bahnhofBasis()}">${esc(T("worker.bahnhoefe"))}</a> · ${esc(land)}</p>
+  const inhalt = `<p class="caps"><a href="${bahnhofBasis(kartaVon(id))}">${esc(T("worker.bahnhoefe"))}</a> · ${esc(land)}</p>
 <h1>${esc(o.n)}</h1>
 ${o.g ? `<p class="gruss">${esc(T("antwort.zitat", { text: o.g }))}</p>` : ""}
 ${o.tx ? `<p>${esc(o.tx)}</p>` : ""}
@@ -239,7 +230,7 @@ ${fragen}`;
     "@context": "https://schema.org",
     "@type": "Place",
     name: o.n,
-    url: `${u.origin}${bahnhofBasis()}${slug(id)}/`,
+    url: `${u.origin}${bahnhofBasis(kartaVon(id))}${slug(id)}/`,
     ...(o.tx ? { description: o.tx } : {}),
     geo: { "@type": "GeoCoordinates", latitude: o.lat, longitude: o.lon },
     address: { "@type": "PostalAddress", addressRegion: land, addressCountry: ligenVon(id)[0]?.land ?? "DE" },
@@ -251,7 +242,7 @@ ${fragen}`;
     {
       titel,
       beschreibung,
-      pfad: `${bahnhofBasis()}${slug(id)}/`,
+      pfad: `${bahnhofBasis(kartaVon(id))}${slug(id)}/`,
       index: ligen.some((s) => proLiga[s.id]?.index),
       aktiv: "reisen",
       bild: md?.bild ? md.bild.src : undefined,
@@ -264,43 +255,44 @@ ${fragen}`;
 
 // ---------- /de/bahnhof/ ----------
 export function seiteBahnhoefe(u: Umgebung, listen: Record<string, BahnhofListe | null>, filter: string | null): string {
-  const sichtbar = Object.keys(O).filter((id) => !filter || O[id].s[filter]);
+  // 77-07: popis na adresi karte = kolodvori te karte
+  const sichtbar = Object.keys(O()).filter((id) => kartaVon(id) === aktuelleKarta() && (!filter || O()[id].s[filter]));
   const heuteMap = new Map<string, SpielInfo[]>();
-  for (const s of SPIELE) for (const id of listen[s.id]?.heute ?? []) if (O[id]) heuteMap.set(id, [...(heuteMap.get(id) ?? []), s]);
-  const trokut = (id: string) => SPIELE.reduce((n, s) => n + (listen[s.id]?.stationen[id]?.trokut ?? 0), 0);
+  for (const s of SPIELE()) for (const id of listen[s.id]?.heute ?? []) if (O()[id]) heuteMap.set(id, [...(heuteMap.get(id) ?? []), s]);
+  const trokut = (id: string) => SPIELE().reduce((n, s) => n + (listen[s.id]?.stationen[id]?.trokut ?? 0), 0);
   const nachLand = new Map<string, string[]>();
-  for (const id of sichtbar) nachLand.set(O[id].l, [...(nachLand.get(O[id].l) ?? []), id]);
+  for (const id of sichtbar) nachLand.set(O()[id].l, [...(nachLand.get(O()[id].l) ?? []), id]);
   const laender = [...nachLand.keys()].sort((a, b) => landName(a).localeCompare(landName(b), aktuelleSprache()));
   // 73-04: bez oznaka i filtra lige (jedna liga – „Alle 81 / Bundesliga 81“); ?liga=… iz starih poveznica i dalje radi
   const eintrag = (id: string) => {
     const n = trokut(id);
-    return `<li><a href="${bahnhofBasis()}${slug(id)}/">${heuteMap.has(id) ? "🎫 " : ""}${esc(O[id].n)}</a>${n ? ` <span class="leise klein">${esc(T("bahnhof.n_mal_dreieck", { n }))}</span>` : ""}</li>`;
+    return `<li><a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/">${heuteMap.has(id) ? "🎫 " : ""}${esc(O()[id].n)}</a>${n ? ` <span class="leise klein">${esc(T("bahnhof.n_mal_dreieck", { n }))}</span>` : ""}</li>`;
   };
-  const filterLinks = SPIELE.length > 1
+  const filterLinks = SPIELE().length > 1
     ? `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${[
-        `<a href="${bahnhofBasis()}"${!filter ? ' class="an" aria-current="page"' : ""}>${esc(T("bahnhof.alle"))} <span class="leise">${Object.keys(O).length}</span></a>`,
-        ...SPIELE.map(
+        `<a href="${bahnhofBasis()}"${!filter ? ' class="an" aria-current="page"' : ""}>${esc(T("bahnhof.alle"))} <span class="leise">${Object.keys(O()).length}</span></a>`,
+        ...SPIELE().map(
           (s) =>
             `<a href="${bahnhofBasis()}?liga=${esc(s.id)}"${filter === s.id ? ' class="an" aria-current="page"' : ""}>${esc(ligaName(s))} <span class="leise">${
-              Object.values(O).filter((o) => o.s[s.id]).length
+              Object.values(O()).filter((o) => o.s[s.id]).length
             }</span></a>`
         ),
       ].join("")}</nav>`
     : "";
   const heute = [...heuteMap.entries()].filter(([id]) => sichtbar.includes(id));
-  const az = [...sichtbar].sort((a, b) => O[a].n.localeCompare(O[b].n, aktuelleSprache()));
+  const az = [...sichtbar].sort((a, b) => O()[a].n.localeCompare(O()[b].n, aktuelleSprache()));
   const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p><h1>${esc(T("worker.bahnhoefe"))}</h1>
-<p class="leise">${esc(T("bahnhof.liste_intro", { n: sichtbar.length, filter: filter && SPIELE.length > 1 ? ` – ${ligaName(SPIELE.find((s) => s.id === filter)!)}` : "" }))}</p>
+<p class="leise">${esc(T("bahnhof.liste_intro", { n: sichtbar.length, filter: filter && SPIELE().length > 1 ? ` – ${ligaName(SPIELE().find((s) => s.id === filter)!)}` : "" }))}</p>
 ${filterLinks}
 ${/* Sprint 32 (K1, odluka Kresimira 24. 11. 2026): Tagesdreieck po ligi (jedan redak po ligi) + tražilica */ ""}
-${heute.length ? `<h2>${esc(T("bahnhof.heute_im_tagesdreieck"))}</h2><ul class="heute-ligen">${SPIELE.map((s) => {
+${heute.length ? `<h2>${esc(T("bahnhof.heute_im_tagesdreieck"))}</h2><ul class="heute-ligen">${SPIELE().map((s) => {
     const ids = heute.filter(([, ls]) => ls.some((x) => x.id === s.id)).map(([id]) => id);
-    return ids.length ? `<li>${SPIELE.length > 1 ? `<b>${esc(ligaName(s))}</b>: ` : ""}${ids.map(link).join(" · ")}</li>` : "";
+    return ids.length ? `<li>${SPIELE().length > 1 ? `<b>${esc(ligaName(s))}</b>: ` : ""}${ids.map(link).join(" · ")}</li>` : "";
   }).join("")}</ul>` : ""}
 <p><label class="bhf-suche"><span class="sr">${esc(T("bahnhof.suchen"))}</span><input type="search" id="bhf-suche" placeholder="${esc(T("bahnhof.suchen"))}" autocomplete="off"></label></p>
 <script>(function(){var f=document.getElementById("bhf-suche");if(!f)return;var n=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss")};f.addEventListener("input",function(){var q=n(f.value.trim());var az=document.querySelector("details.az");if(az&&q)az.open=true;document.querySelectorAll(".bahnhof-liste li").forEach(function(li){li.hidden=!!q&&n(li.textContent||"").indexOf(q)<0});document.querySelectorAll("main h2").forEach(function(h){var ul=h.nextElementSibling;if(ul&&ul.classList&&ul.classList.contains("bahnhof-liste")){h.hidden=!!q&&!ul.querySelector("li:not([hidden])")}})});})();</script>
 <details class="az"><summary>${esc(T("bahnhof.a_bis_z"))}</summary><ul class="bahnhof-liste">${az.map(eintrag).join("")}</ul></details>
-${laender.map((k) => `<h2>${esc(landName(k))}</h2><ul class="bahnhof-liste">${nachLand.get(k)!.sort((a, b) => O[a].n.localeCompare(O[b].n, aktuelleSprache())).map(eintrag).join("")}</ul>`).join("")}`;
+${laender.map((k) => `<h2>${esc(landName(k))}</h2><ul class="bahnhof-liste">${nachLand.get(k)!.sort((a, b) => O()[a].n.localeCompare(O()[b].n, aktuelleSprache())).map(eintrag).join("")}</ul>`).join("")}`;
   return rahmen(
     u,
     {
@@ -318,14 +310,14 @@ ${laender.map((k) => `<h2>${esc(landName(k))}</h2><ul class="bahnhof-liste">${na
 // sitemap (H, O8): mjesto ide u sitemap kad je bilo u trokutu u bilo kojoj ligi
 export function bahnhoefeFuerSitemap(listen: Record<string, BahnhofListe | null>): { id: string; zuletzt: string }[] {
   const z = new Map<string, string>();
-  for (const s of SPIELE)
-    for (const [id, x] of Object.entries(listen[s.id]?.stationen ?? {})) if (O[id] && (!z.has(id) || x.zuletzt > z.get(id)!)) z.set(id, x.zuletzt);
+  for (const s of SPIELE())
+    for (const [id, x] of Object.entries(listen[s.id]?.stationen ?? {})) if (O()[id] && (!z.has(id) || x.zuletzt > z.get(id)!)) z.set(id, x.zuletzt);
   return [...z.entries()].map(([id, zuletzt]) => ({ id, zuletzt }));
 }
 
 // osnovna karta lige (statično, keširano dugo) – neutralne boje jer <image> ne vidi varijable teme
 export function karteSvgLiga(spiel: string): string | null {
-  const k = KARTEN[spiel];
+  const k = KARTEN()[spiel];
   if (!k) return null;
   const l = k.laender.map((d) => `<path d="${d}"/>`).join("");
   const s = k.seen.map((d) => `<path d="${d}"/>`).join("");

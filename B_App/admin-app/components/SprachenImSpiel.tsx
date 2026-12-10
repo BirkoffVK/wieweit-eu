@@ -1,13 +1,12 @@
 "use client";
 // Sprint 66-01 (Kresimir 6. 12. 2026): Übersetzung › Jezici u igri – koliko je čega prevedeno po jeziku (sučelje, Katalog, duel, kolodvori,
 // Erfolgi) i kvačica na kraju retka: jezik u izborniku sučelja igre i stranica Workera. Kresimir odlučuje sam (bez blokade po postotku).
-// Igrač promjenu vidi nakon sljedećeg builda igre i deploya Workera (build piše web/data/ui-sprachen-menue.json – scripts/texte-sync.mjs).
+// 78-00c/d: igra i Worker izbornik jezika čitaju iz baze (/daten/texte/index.json) – promjena vrijedi bez builda.
 import { useCallback, useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import ZielgruppenBereit from "./ZielgruppenBereit";
 import { fmtZahl, sprachNameIn, t, type TextKey } from "@web/lib/texte";
 
 const SPALTEN = ["ui", "fragen", "antworten", "duell", "netz", "erfolge"] as const;
@@ -66,8 +65,6 @@ export default function SprachenImSpiel() {
           <span>{meldung.text}</span>
         </div>
       )}
-      {/* 75-05: spremnost po ciljnoj skupini (iznad postojeće tablice po kodu sučelja) */}
-      <ZielgruppenBereit />
       <section className="a-karte a-stapel">
         <p className="a-leise a-klein">{t("admin.sp_hinweis")}</p>
         {stand && (

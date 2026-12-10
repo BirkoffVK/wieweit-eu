@@ -11,7 +11,8 @@ export const ZIEL_KLJUC = "wieweit:lernen:ziel";
 
 export const LINIE_KLJUC = "wieweit:lernen:linie";
 
-export const ORT_NAME: Record<string, string> = Object.fromEntries(HAUPT.D.netz.orte.map((o) => [o.id, o.name]));
+// 78-00h2: nazivi kolodvora glavne igre (iz Workera) – funkcija, čita se pri iscrtavanju (prije konstanta na razini modula)
+export const ortName = (id: string): string | undefined => HAUPT.ST[id]?.name;
 
 // boje linija kao na planu S-Bahna (linija = tema)
 export const FARBEN = ["#e2001a", "#0072bc", "#00a651", "#f39200", "#7b2c83", "#c8102e", "#00968f", "#8a6d3b", "#e5007d", "#4d5d6b"];

@@ -4,7 +4,7 @@
 // Ova stranica je rezerva (lokalno `npm run dev`, bez Workera): zapamćena igra, inače prva glavna igra. Upit i # ostaju
 // (?duell=, ?einladung=, ?ansicht=, povratak s prijave).
 import { useEffect } from "react";
-import { LIGEN } from "@/lib/liga";
+import { LIGEN, igrenLaden } from "@/lib/liga";
 import { t } from "@/lib/texte";
 
 function ziel(): string {
@@ -15,7 +15,10 @@ function ziel(): string {
 
 export default function Wurzel() {
   useEffect(() => {
-    window.location.replace(ziel() + window.location.search + window.location.hash);
+    // 78-00h2: popis igara iz Workera (bez veze: /de/)
+    igrenLaden()
+      .catch(() => {})
+      .then(() => window.location.replace(ziel() + window.location.search + window.location.hash));
   }, []);
   return (
     <main className="seite ohne-karte">
