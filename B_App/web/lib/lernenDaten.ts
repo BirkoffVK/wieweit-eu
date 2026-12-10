@@ -13,9 +13,10 @@ type Paket = {
   sprache: string;
   version: string;
   w: Record<string, [string, string, string[]]>; // prikaz, lema, krivi zapisi
-  s: Record<string, [string, string, string, string[]][]>; // satz_id, rečenica, rješenje, oblici distraktora
+  s?: Record<string, [string, string, string, string[]][]>; // satz_id, rečenica, rješenje, oblici distraktora (73-08b: zasebno po liniji)
   b: Record<string, [string, string[] | null]>; // opis, distraktori ako se u ovom jeziku razlikuju
 };
+type Saetze = { sprache: string; linie: string; version: string; s: NonNullable<Paket["s"]> };
 
 // ---------- IndexedDB (jednostavno spremište ključ → vrijednost; greške se gutaju – tada bez predmemorije) ----------
 const DB = "wieweit-lernen";
@@ -68,7 +69,11 @@ async function aufraeumen(behalten: string[]): Promise<void> {
       const st = tx.objectStore("kv");
       const r = st.getAllKeys();
       r.onsuccess = () => {
-        for (const k of r.result as string[]) if (k.startsWith("paket:") && !behalten.includes(k.slice(6))) st.delete(k);
+        // 73-08b: i „basis:<jezik>“ i „saetze:<jezik>:<linija>“; stari „paket:<jezik>“ (cijeli paket s rečenicama) se briše uvijek
+        for (const k of r.result as string[]) {
+          const sp = /^(?:basis|saetze):([^:]+)/.exec(k)?.[1];
+          if (k.startsWith("paket:") || (sp && !behalten.includes(sp))) st.delete(k);
+        }
       };
       tx.oncomplete = () => ok();
       tx.onerror = () => ok();
@@ -86,8 +91,14 @@ async function holen<T extends { version: string }>(key: string, version: string
   return neu;
 }
 
-/** sadržaj za materinji i ciljni jezik – iz baze (s predmemorijom na uređaju) ili, bez baze, iz statične datoteke */
-export async function lernDatenLaden(sprachen: Sprache[]): Promise<LernDaten> {
+// 73-08b: verzije jezika iz zadnjeg lern_version – iste vrijede za rečenice po liniji
+let versionen: Record<string, string> = {};
+
+/** sadržaj za materinji i ciljni jezik – iz baze (s predmemorijom na uređaju) ili, bez baze, iz statične datoteke.
+ * 73-08: `vorab` dobiva samo strukturu (linije i stanice, bez riječi) čim stigne – izbornik linija ne čeka pakete jezika;
+ * paketi se učitavaju istodobno sa strukturom. 73-08b: paket jezika bez rečenica (lern_paket_basis, ~0,9 MB umjesto 2,3 MB) –
+ * rečenice linije učitava lernSaetzeLaden kad se linija otvori. */
+export async function lernDatenLaden(sprachen: Sprache[], vorab?: (d: LernDaten) => void): Promise<LernDaten> {
   const nur = [...new Set(sprachen)];
   if (!SERVER_AKTIV) {
     const r = await fetch("/daten/lernen.json");
@@ -100,10 +111,36 @@ export async function lernDatenLaden(sprachen: Sprache[]): Promise<LernDaten> {
   } catch {
     // bez veze: koristi što je na uređaju
   }
-  const struktur = await holen<Struktur>("struktur", v.struktur, () => lernRpc<Struktur>("lern_struktur"));
-  const pakete = await Promise.all(nur.map((sp) => holen<Paket>(`paket:${sp}`, v.sprachen?.[sp], () => lernRpc<Paket>("lern_paket", { p_sprache: sp }))));
+  const strukturP = holen<Struktur>("struktur", v.struktur, () => lernRpc<Struktur>("lern_struktur"));
+  versionen = v.sprachen ?? {};
+  const paketeP = Promise.all(nur.map((sp) => holen<Paket>(`basis:${sp}`, v.sprachen?.[sp], () => lernRpc<Paket>("lern_paket_basis", { p_sprache: sp }))));
+  const struktur = await strukturP;
+  vorab?.(zusammensetzen(struktur, []));
+  const pakete = await paketeP;
   void aufraeumen(nur);
   return zusammensetzen(struktur, pakete);
+}
+
+/** 73-08b: rečenice linije (vježba „Lücke“) za zadane jezike – upisuju se u pojmove učitanog sadržaja (jednom po liniji i jeziku).
+ * Bez baze (statična datoteka) rečenice su već u sadržaju. */
+const geladen = new WeakMap<LernDaten, Set<string>>();
+export async function lernSaetzeLaden(d: LernDaten, linie: string, sprachen: Sprache[]): Promise<void> {
+  if (!SERVER_AKTIV) return;
+  const fertig = geladen.get(d) ?? new Set<string>();
+  geladen.set(d, fertig);
+  const offen = [...new Set(sprachen)].filter((sp) => !fertig.has(`${sp}:${linie}`));
+  if (!offen.length) return;
+  const nachKod = new Map(d.begriffe.map((b) => [b.kod, b]));
+  await Promise.all(
+    offen.map(async (sp) => {
+      const p = await holen<Saetze>(`saetze:${sp}:${linie}`, versionen[sp], () => lernRpc<Saetze>("lern_saetze", { p_sprache: sp, p_linie: linie }));
+      for (const [kod, liste] of Object.entries(p.s)) {
+        const b = nachKod.get(kod);
+        if (b && liste.length) b.s[sp as Sprache] = liste.map(([, satz, loesung, abl]) => ({ satz, loesung, ablenker: abl ?? [] }));
+      }
+      fertig.add(`${sp}:${linie}`);
+    })
+  );
 }
 
 function zusammensetzen(st: Struktur, pakete: Paket[]): LernDaten {
@@ -113,7 +150,7 @@ function zusammensetzen(st: Struktur, pakete: Paket[]): LernDaten {
       const sp = p.sprache as Sprache;
       const w = p.w[kod];
       if (w) b.w[sp] = { anzeige: w[0], lemma: w[1], falsch: w[2] ?? [] };
-      const s = p.s[kod];
+      const s = p.s?.[kod];
       if (s?.length) b.s[sp] = s.map(([, satz, loesung, abl]) => ({ satz, loesung, ablenker: abl ?? [] }));
       const o = p.b[kod];
       if (o?.[0]) (b.b ??= {})[sp] = { text: o[0], ablenker: o[1] ?? fAbl };

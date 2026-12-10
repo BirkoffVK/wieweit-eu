@@ -6,8 +6,8 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 
 | Mapa | Što je unutra |
 |---|---|
-| korijen `AC_Sprint/` | **samo ono što još treba napraviti** (pospremljeno 7. 12. 2026): otvoreni sprintovi (43, 47–51, 56, 57, 61 – ostaje 61-07, 63 – ostaje 63-07, 65-08 ručni prolaz hr/en, 71 – ostaje 71-05 i deploy admina), mapa `Sprint-72/` (u radu), zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`), `IDEJA_…`, aktualni `NASTAVAK_2026-12-08.md` i ovaj README |
-| `Done/` | završeni sprintovi: 00 (glavni plan), 01–06, 09–20, 22–32 (25–32 premješteni 25. 11. 2026); 37, 37a, 37-01 … 37-13, 38, 39, 39b, 40 (premješteni 28. 11. 2026 – izvedeni, SQL i deploy gotovi, ostatak testova ide kroz zatvoreni test 41/42); 44, 45, 45-02c2, 52 (+ `project_lernmodus_koncept.md`, `sprint_52-01_ostali_jezici_liste.md`), 53, 54, 58, 59, 60, 62, stari `NASTAVAK_…` (2.–4. 12.), `PLAN_Duell_Spil_i_Sifre.md`, `PLAN_Skaliranje.md`, `PLAN_sljedeci_sprintovi.md`, `PROMPT_nastavak_duell_master.md` (premješteni 5. 12. 2026); 64, 65 (bez 65-08), 67, 68, 70, `NASTAVAK_2026-12-05/06` (premješteni 7. 12. 2026) |
+| korijen `AC_Sprint/` | **samo ono što još treba napraviti** (pospremljeno 10. 12. 2026): otvoreni sprintovi (43, 47–51, 56, 57, 61 – ostaje 61-07, 63 – ostaje 63-07, 65-08 ručni prolaz hr/en, 71 – ostaje 71-05), mape `Sprint-72/` i `Sprint-73/` (izvedeno, čeka deploy i provjeru → zatim `Done/`), `Sprint-74/`, `Sprint-75/`, `Sprint-76/` (u radu), zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`), `IDEJA_…`, aktualni `NASTAVAK_2026-12-10.md` i ovaj README |
+| `Done/` | završeni sprintovi: 00 (glavni plan), 01–06, 09–20, 22–32 (25–32 premješteni 25. 11. 2026); 37, 37a, 37-01 … 37-13, 38, 39, 39b, 40 (premješteni 28. 11. 2026 – izvedeni, SQL i deploy gotovi, ostatak testova ide kroz zatvoreni test 41/42); 44, 45, 45-02c2, 52 (+ `project_lernmodus_koncept.md`, `sprint_52-01_ostali_jezici_liste.md`), 53, 54, 58, 59, 60, 62, stari `NASTAVAK_…` (2.–4. 12.), `PLAN_Duell_Spil_i_Sifre.md`, `PLAN_Skaliranje.md`, `PLAN_sljedeci_sprintovi.md`, `PROMPT_nastavak_duell_master.md` (premješteni 5. 12. 2026); 64, 65 (bez 65-08), 67, 68, 70, `NASTAVAK_2026-12-05/06` (premješteni 7. 12. 2026); `NASTAVAK_2026-12-08` (premješten 9. 12. 2026) |
 | `KORIJEN-Sprint-21/` | dokumenti koji vrijede stalno: zlatna pravila UI/UX (`21_Sprint_VAZNO_UI_UX_procjena.md`) i dva prompta za duel-pitanja (`19a_Prompt_V9_…`) |
 | `Arhive-Not-Done/` | neizvršeni nacrti kao izvorni materijal: mapa `Sprint21 - prva kontrola/` (procjena, 87 nalaza, odluke, snimke, stari nacrti 25–31, ChatGPT-ova revizija) te stari 07 i 08; 46 (editor kao lokalni alat – zamijenjen Sprintom 71, 7. 12. 2026); `SPRINT-52-01-Grok/` (Grokove liste riječi – odbačene) |
 | `_tmp/` | kopije prije izmjena – ništa se ne briše |
@@ -18,20 +18,24 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 ## Sprintovi koji slijede – nova numeracija (odluka Kresimira 28. 11. 2026)
 
 Svi nedovršeni sprintovi prenumerirani po novom redoslijedu; podsprintovi imaju jedinstven broj (npr. 45-01). **Sve izvodi Claude Code u VS Codeu**;
-Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`) **čeka (odluka Kresimira 28. 11. 2026): test i dnevnik rade se kad budu gotove sve izmjene koje slijede (44 …)**. Sljedeće: **dovršetak 63** (63-07), zatim **Sprint 47**.
+Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md`) **čeka (odluka Kresimira 28. 11. 2026): test i dnevnik rade se kad budu gotove sve izmjene koje slijede (44 …)**. Aktualni koraci i otvorene odluke: **`NASTAVAK_2026-12-10.md`** (deploy 57-11, 74-07 pokretanje hr-HR, ljestvica po skupini, test UK karte).
 
 ### Otvoreno (korijen mape)
 
 | # | Sprint | Dokument | Stanje |
 |---|---|---|---|
+| 72 | UI/UX pregled igre i admina (7. 12.), ponovljeni pregledi 8. 12., 179 snimki | `Sprint-72/72_Sprint_UI_UX_pregled_test_i_admin.md` | svih 12 podsprintova izvedeno 8. 12., SQL izveden; čeka build/deploy i provjeru → `Done/` |
+| 73 | Ispravci nakon ponovljenog pregleda (73-01 … 73-11) | `Sprint-73/73_Sprint_Ispravci_nakon_pregleda.md` | svih 11 izvedeno 8. 12., SQL izveden; čeka deploy; otvorene odluke u odjeljku „Otvoreno nakon izvedbe“ |
+| 74 | Izdanja i plan igre (status izdanja po skupini, pitanja dana po skupini, čarobnjak Plan pitanja, Rute s kartom) | `Sprint-74/74_Sprint_Izdanja_i_plan_igre.md` | 74-01 … 74-06 izvedeni i deployani 8./9. 12.; ostaje **74-07** pokretanje hr-HR |
+| 75 | Sadržaj po ciljnoj skupini igrača (duel, sponzori, Erfolgi u Batchu) | `Sprint-75/75_Sprint_Sadrzaj_po_ciljnoj_skupini.md` | 75-01 … 75-06 izvedeni 9. 12. – čeka deploy (fahrt, igra, Worker, admin) i test; ostaci 75-06 kasnije |
+| 76 | Prijevod duel-pitanja ed_02 po ciljnoj skupini (Anthropic Batch API: Haiku + Sonnet pregled) – de-AT, de-CH, sr-RS (latinica), bs-BA; engleski kasnije | `Sprint-76/76_Sprint_Prijevod_duela_po_skupini.md` | 76-01 ✅ 9. 12. (47.296 pitanja u bazi, neaktivni, ≈ 27 $); otvoreno 76-02 … 76-11 (hrvatske riječi, geografija/Katalog skupine, uključivanje, uzorak, ćirilica, en-US/CA/AU); **batch samo uz dogovor** |
 | 63 | Jedinstvene šifre sadržaja (isti broj pitanja i odgovora u svakom jeziku), dodjela šifri novim odgovorima, prijevod iz admina (Übersetzung › Batch / Einzeln – Katalog, Duel, Lernen) | `63_Sprint_Jedinstvene_sifre_sadrzaja.md` | 63-01 … 63-06d izvedeni 5. 12.; **63-07a** (status prijevoda u Fragen) napisan; ostaje 63-07: testni podaci iznova i pregled |
 | 61 | Paketi pitanja i trase dana u bazi, generator i testni podaci iz admina | `61_Sprint_Paketi_pitanja_i_trase.md` | 61-01 … 61-06 ✅ 4. 12.; ostaje **61-07** – zajednički pregled statistika i ispravci (uz pregled 63-07) |
-| 64 | Supabase kao jedini izvor istine – ostatak datoteka iz builda (pravila, mreža, tekstovi stanica, Worker) | `64_Sprint_Supabase_jedini_izvor.md` | prijedlog 5. 12. – razgovor |
-| 65 | Sve na jeziku igrača – vožnja, prepoznavanje odgovora, duel, Worker, greške baze, e-pošta (nalazi provjere 5. 12.) | `65_Sprint_Sve_na_jeziku_igraca.md` | plan 5. 12. – prije prijevoda na hr / en |
-| 47 | Weiche (duel točno/netočno) + zajednički početak duela (3 područja na startu, igra bez prekida, uvijek asinkrono) | `47_Sprint_Weiche_Duell.md` | sve odluke donesene; **sljedeći nakon 63** |
+| 71 | Editor u adminu (zamjenjuje nacrt 46) | `71_Sprint_Editor_u_adminu.md` | 71-01 … 71-04b izvedeni 7. 12.; ostaje **71-05** uvoz klasifikacije K1–K6, stari editor u `_arhiva` |
+| 65-08 | Ručni prolaz kroz igru na hr-HR i en-GB (zadnji korak Sprinta 65) | `65-08_Prolaz_hr_en.md` | automatska provjera 6. 12.; ručni prolaz otvoren |
+| 57 | Karte za Hrvatsku pa UK – nove glavne igre `hr` i `gb` | `57_Sprint_Karte_Hrvatska_UK.md` | 57-01 … 57-10 izvedeni 9. 12. – **hr i gb aktivne**, Hrvatska radi u igri; **57-11** čeka deploy (fahrt + admin); test UK karte |
+| 47 | Weiche (duel točno/netočno) + zajednički početak duela (3 područja na startu, igra bez prekida, uvijek asinkrono) | `47_Sprint_Weiche_Duell.md` | sve odluke donesene; čeka znak Kresimira |
 | 56 | Sučelje glavne igre po zlatnim pravilima | `56_Sprint_Sucelje_zlatna_pravila.md` | 56-01 … 56-05 izvedeni 2./3. 12.; Statistik / Freunde / Duell po snimkama nakon objave |
-| 57 | Karte za Hrvatsku pa UK – nove glavne igre `hr` i `gb` | `57_Sprint_Karte_Hrvatska_UK.md` | dokument 2. 12. |
-| 46 | Editor aplikacija – sve vrste pitanja, jezici, git za sadržaj | `46_Sprint_Editor_aplikacija.md` | nacrt 28. 11. – razgovor prije izvedbe (dio posla preuzeo admin) |
 | 43 | Prijava s Appleom | `43_Sprint_Prijava_Apple.md` | čeka Appleovo odobrenje |
 | 41 / 42 | Zatvoreni test i dnevnik testa | `41_Testplan_Zatvoreni_test.md`, `42_Dnevnik_testa.md` | kad budu gotove izmjene koje slijede |
 | 48 | Test s pravim ljudima i njemački tekstovi | `48_Sprint_Test_s_ljudima_i_njemacki.md` | – |
@@ -39,7 +43,7 @@ Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Test
 | 50 | SEO, privatnost, sigurnost i operativa (+ otvorene pravne točke iz 45-02c2) | `50_Sprint_SEO_Privatnost_Operativa.md` | – |
 | 51 | Migracija, QA i lansiranje | `51_Sprint_Migracija_QA_Lansiranje.md` | – |
 
-### Završeno (u `Done/`, premješteno 5. 12. 2026)
+### Završeno (u `Done/`, premješteno 5. i 7. 12. 2026)
 
 | # | Sprint | Dokument | Stanje |
 |---|---|---|---|
@@ -53,6 +57,12 @@ Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Test
 | 59 | Katalog pitanja u bazi (e01 + e02) | `Done/59_Sprint_Katalog_u_bazi.md` | ✅ 4. 12. |
 | 60 | Vožnja dana „Vozi od“ | `Done/60_Sprint_Voznja_dana_Von.md` | ✅ 4. 12. (stari podaci obrisani, Regio uklonjen) |
 | 62 | Jezik sadržaja, admin Inhalte › Fragen | `Done/62_Sprint_Jezik_sadrzaja_admin.md` | ✅ 4. 12.; otvoreno prešlo u 63 |
+| 64 | Supabase kao jedini izvor istine – ostatak datoteka iz builda | `Done/64_Sprint_Supabase_jedini_izvor.md` | ✅ premješten 7. 12. |
+| 65 | Sve na jeziku igrača | `Done/65_Sprint_Sve_na_jeziku_igraca.md` | ✅ premješten 7. 12.; ostaje ručni prolaz `65-08_Prolaz_hr_en.md` (korijen) |
+| 67 | Odgovori otvoreni odmah, 3 najčešća, „Odgovori dana“ u adminu | `Done/67_Sprint_Odgovori_otvoreni.md` | ✅ 6. 12. |
+| 68 | Statistika odgovora po jeziku sadržaja | `Done/68_Sprint_Statistika_po_jeziku.md` | ✅ 6. 12. |
+| 70 | Generator po ciljnoj skupini | `Done/70_Sprint_Generator_zielgruppe.md` | ✅ 7. 12. |
+| 46 | Editor aplikacija (lokalni alat) | `Arhive-Not-Done/46_Sprint_Editor_aplikacija.md` | zamijenjen Sprintom 71 (7. 12.) – u `Arhive-Not-Done/` |
 
 Strateške odluke 28. 11.: `../AA_Strategija/odluke_2026-11-28_jezici_abo_domene_prijava.md`. Stari dokumenti 33–36 i stari 43 (Weiche) su u `_tmp/vor_2026-11-28/`.
 U tablicama niže brojevi 25-0, 33–36, 43 su **stari** (zapis).

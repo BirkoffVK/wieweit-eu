@@ -10,6 +10,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/texte-sync.mjs && node scripts/build-data.mjs",
     "build": "next build",
+    "postbuild": "node scripts/next-segmente.mjs out",
     "mobil": "next dev -H 0.0.0.0",
     "premobil": "node scripts/texte-sync.mjs && node scripts/build-data.mjs",
     "pruefen": "node scripts/pruefen.mjs",

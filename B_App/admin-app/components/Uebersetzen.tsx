@@ -11,9 +11,11 @@ import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { fmtZahl, t, tn } from "@web/lib/texte";
-import { ARTEN, PAKET, SPEICHER, ZIELE, promptBauen, pruefen, zielName, type Art, type Pruefung, type Stand } from "@/lib/uebersetzung";
+import { fmtZahl, sprachNameIn, t, tn } from "@web/lib/texte";
+import { ARTEN, PAKET, SPEICHER, ZIELE, promptBauen, pruefen, type Art, type Pruefung, type Stand } from "@/lib/uebersetzung";
 
+// 73-09: zaokruživanje nadolje na jednu decimalu – „100 %“ samo kad je sve prevedeno (prije 136.208 / 136.294 = „100 %“)
+const prozAbgerundet = (fertig: number, gesamt: number) => `${fmtZahl(Math.floor((1000 * fertig) / gesamt) / 10, { maximumFractionDigits: 1 })} %`;
 
 export default function Uebersetzen() {
   const [ziel, setZiel] = useState<string>(() => {
@@ -105,7 +107,7 @@ export default function Uebersetzen() {
           <select value={ziel} onChange={(e) => (setZiel(e.target.value), setPrompt(null), setPr(null))}>
             {ZIELE.map((z) => (
               <option key={z} value={z}>
-                {zielName(z)}
+                {sprachNameIn(z)} ({z}){/* 73-09: na jeziku admina, kao Batch (zielName ostaje engleski – za prompt) */}
               </option>
             ))}
           </select>
@@ -117,7 +119,7 @@ export default function Uebersetzen() {
           {ARTEN.map((a) => (
             <button key={a} type="button" className={a === art ? "a-kachel a-kachel-an" : "a-kachel"} onClick={() => (setArt(a), setAnzahl(PAKET[a]), setPrompt(null), setPr(null))}>
               <span className="a-leise">{t(`admin.app_ue_art_${a}` as Parameters<typeof t>[0])}</span>
-              <b>{stand[a].gesamt ? `${Math.round((100 * stand[a].fertig) / stand[a].gesamt)} %` : "–"}</b>
+              <b>{stand[a].gesamt ? prozAbgerundet(stand[a].fertig, stand[a].gesamt) : "–"}</b>
               <span className="a-leise">{t("admin.app_ue_fertig", { n: fmtZahl(stand[a].fertig), von: fmtZahl(stand[a].gesamt) })}</span>
             </button>
           ))}

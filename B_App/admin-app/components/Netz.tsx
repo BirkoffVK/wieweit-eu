@@ -2,13 +2,14 @@
 // Sprint 64-02c (Kresimir 5. 12. 2026: „sve što app koristi u adminu, bez SQL-a“): Inhalte › Netz – postavke igre, stanice i veze mreže iz baze
 // (spiele, netz_orte, netz_kanten; prije content/spiele.yaml, routen/orte.yaml, netz_de.yaml). Svaku promjenu provjerava baza i upisuje u dnevnik.
 // Generator trasa vidi promjenu odmah; karta, polja i stranice kolodvora nakon sljedećeg builda igre i deploya Workera.
-// Dan 1 (start) se ne mijenja ovdje: o njemu ovisi broj svakog dana.
+// Dan 1 (start): bira admin (Kresimir 9. 12. 2026); baza prenumerira rute i dane, ne kad igra već ima vožnji.
 import { useEffect, useMemo, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
 import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { NetzNamen } from "./NetzNamen";
+import SpielNeu from "./SpielNeu";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
 
@@ -48,6 +49,11 @@ type SpielDaten = {
   sprache: string;
   zeitzone: string;
   trasse: { min_km: number; max_km: number; min_luft: number };
+  // 57-03: zemlja karte, glavna ciljna skupina, aktivna, ostale skupine na ovoj karti
+  land?: string | null;
+  zielgruppe?: string | null;
+  aktiv?: boolean;
+  gruppen?: string[];
 };
 type Daten = {
   spiel: SpielDaten;
@@ -78,6 +84,10 @@ export default function Netz() {
   const [sp, setSp] = useState<SpielDaten | null>(null);
   const [nachbar, setNachbar] = useState("");
   const [km, setKm] = useState("");
+  const [zgs, setZgs] = useState<{ id: string; name: string }[]>([]); // 57-03
+  useEffect(() => {
+    rpc<{ zielgruppen: { id: string; name: string }[] }>("admin_ed_optionen").then((o) => setZgs(o.zielgruppen)).catch(() => {});
+  }, []);
 
   useEffect(() => {
     setDaten(null);
@@ -148,6 +158,9 @@ export default function Netz() {
         </div>
       )}
 
+      {/* 57-03: nova glavna igra (karta) */}
+      <SpielNeu />
+
       {/* postavke igre */}
       <section className="a-karte a-regeln" aria-labelledby="a-h-nz-spiel">
         <h3 id="a-h-nz-spiel">{t("admin.nz_spiel", { name: daten.spiel.name })}</h3>
@@ -169,6 +182,56 @@ export default function Netz() {
             </div>
           </div>
         ))}
+        {/* 57-03: zemlja karte, glavna skupina, aktivna, skupine na karti */}
+        <div className="a-regel">
+          <label htmlFor="a-nz-land">
+            <span>{t("admin.sn_land")}</span>
+          </label>
+          <div className="a-regel-wert">
+            <input id="a-nz-land" value={sp.land ?? ""} onChange={(e) => setSp({ ...sp, land: e.target.value.toUpperCase() || null })} className="a-nz-text" />
+          </div>
+        </div>
+        <div className="a-regel">
+          <label htmlFor="a-nz-zg">
+            <span>{t("admin.sn_zielgruppe")}</span>
+          </label>
+          <div className="a-regel-wert">
+            <select id="a-nz-zg" value={sp.zielgruppe ?? ""} onChange={(e) => setSp({ ...sp, zielgruppe: e.target.value || null })}>
+              <option value="">–</option>
+              {zgs.map((z) => (
+                <option key={z.id} value={z.id}>
+                  {z.id} · {z.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="a-regel">
+          <label>
+            <span>{t("admin.sn_gruppen")}</span>
+            <span className="a-leise a-klein">{t("admin.sn_gruppen_hinweis")}</span>
+          </label>
+          <div className="a-regel-wert a-stapel">
+            {zgs.filter((z) => z.id !== sp.zielgruppe).map((z) => (
+              <label key={z.id} className="a-zeile">
+                <input type="checkbox" checked={(sp.gruppen ?? []).includes(z.id)} onChange={(e) => setSp({ ...sp, gruppen: e.target.checked ? [...(sp.gruppen ?? []), z.id].sort() : (sp.gruppen ?? []).filter((x) => x !== z.id) })} /> {z.id}
+              </label>
+            ))}
+          </div>
+        </div>
+        <div className="a-regel">
+          <label htmlFor="a-nz-aktiv">
+            <span>{t("admin.sn_aktiv")}</span>
+            <span className="a-leise a-klein">{t("admin.sn_aktiv_hinweis")}</span>
+          </label>
+          <div className="a-regel-wert">
+            {/* 57-10 (Kresimir 9. 12. 2026: „kako je malo ovo da je aktivna u igri“): veliki prekidač s tekstom umjesto kvadratića */}
+            <button id="a-nz-aktiv" type="button" role="switch" aria-checked={!!sp.aktiv} className={`a-aktiv-schalter${sp.aktiv ? " an" : ""}`} onClick={() => setSp({ ...sp, aktiv: !sp.aktiv })}>
+              <span className="a-aktiv-knopf" aria-hidden="true" />
+              {t(sp.aktiv ? "admin.sn_aktiv_an" : "admin.sn_aktiv_aus")}
+            </button>
+          </div>
+        </div>
         {(["min_km", "max_km", "min_luft"] as const).map((k) => (
           <div key={k} className="a-regel">
             <label htmlFor={`a-nz-${k}`}>
@@ -180,11 +243,13 @@ export default function Netz() {
           </div>
         ))}
         <div className="a-regel">
-          <label>
+          <label htmlFor="a-nz-start">
             <span>{t("admin.nz_sp_start")}</span>
             <span className="a-leise a-klein">{t("admin.nz_sp_start_fest")}</span>
           </label>
-          <div className="a-regel-wert">{sp.start ?? "–"}</div>
+          <div className="a-regel-wert">
+            <input id="a-nz-start" type="date" value={sp.start ?? ""} onChange={(e) => setSp({ ...sp, start: e.target.value || null })} />
+          </div>
         </div>
         <p className="a-leise a-klein">{t("admin.nz_sp_adresse", { pfad: sp.pfad, domain: sp.domain })}</p>
         {spGeaendert && (
@@ -197,7 +262,7 @@ export default function Netz() {
               className="a-knopf haupt"
               disabled={laeuft}
               onClick={() =>
-                ausfuehren("admin_spiel_speichern", { p_spiel: spielId, p: { name: sp.name, kurz: sp.kurz, sprache: sp.sprache, zeitzone: sp.zeitzone, einstieg: sp.einstieg, trasse: sp.trasse } }, "admin.nz_spiel_gespeichert")
+                ausfuehren("admin_spiel_speichern", { p_spiel: spielId, p: { name: sp.name, kurz: sp.kurz, sprache: sp.sprache, zeitzone: sp.zeitzone, einstieg: sp.einstieg, trasse: sp.trasse, land: sp.land, zielgruppe: sp.zielgruppe, aktiv: sp.aktiv, gruppen: sp.gruppen ?? [], start: sp.start } }, "admin.nz_spiel_gespeichert")
               }
             >
               {t("admin.es_speichern")}

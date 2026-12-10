@@ -39,9 +39,10 @@ const gesternIso = () => new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZo
 const GRUENDE_FALSCH = ["passt_nicht", "grenzen", "sachlich_falsch", "zu_allgemein", "unvollstaendig", "kein_begriff", "unangemessen"];
 
 export default function Antworten() {
-  const { spiel, ich, offenNeu } = useAdmin();
+  const { spiel, ich, offenNeu, offen: offenGesamt } = useAdmin(); // 72-10: offen = značka u izborniku (sve otvoreno)
   const [status, setStatus] = useState<string>("pending");
-  const [ab, setAb] = useState<string>(() => gesternIso());
+  // 73-09: s „Danas“ (značka = sve otvoreno) dolazi se s ?alle=1 – bez datumskog filtra, da broj i popis budu isti
+  const [ab, setAb] = useState<string>(() => (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("alle") ? "" : gesternIso()));
   const [liga, setLiga] = useState(""); // "" = sve lige izabrane igre
   useEffect(() => setLiga(""), [spiel]);
   const [sprache, setSprache] = useState(""); // 65-04b2: jezik upisa ("" = svi)
@@ -285,7 +286,17 @@ export default function Antworten() {
         <p className="a-leise">{t("allgemein.laedt")}</p>
       ) : !r ? (
         <div className="a-karte">
-          <p>{status === "pending" ? t("admin.nichts_zu_pruefen") : t("admin.keine_eintraege")}</p>
+          {/* 73-09: prazno zbog datumskog filtra, a otvorenih ima – reći koliko i ponuditi sve (prije „Nichts zu prüfen 🎉“ uz značku 994) */}
+          {status === "pending" && ab && (offenGesamt ?? 0) > 0 ? (
+            <>
+              <p>{t("admin.app_keine_neuen_seit", { datum: ab.split("-").reverse().join("."), n: offenGesamt ?? 0 })}</p>
+              <button type="button" className="a-knopf" onClick={() => setAb("")}>
+                {t("admin.app_alle_offenen_zeigen")}
+              </button>
+            </>
+          ) : (
+            <p>{status === "pending" ? t("admin.nichts_zu_pruefen") : t("admin.keine_eintraege")}</p>
+          )}
         </div>
       ) : (
         <>
@@ -293,7 +304,12 @@ export default function Antworten() {
             <div className="a-balken" aria-hidden="true">
               <div style={{ width: `${Math.round(((i + 1) / liste.length) * 100)}%` }} />
             </div>
-            <span className="a-leise">{t("admin.app_von", { i: i + 1, n: liste.length })}</span>
+            {/* 72-10: broj na kartici i značka u izborniku (sve otvoreno) na jednom mjestu, s filtrom */}
+            <span className="a-leise">
+              {t("admin.app_von", { i: i + 1, n: liste.length })}
+              {status === "pending" && offenGesamt != null && offenGesamt !== liste.length ? ` · ${t("admin.app_offen_gesamt", { n: offenGesamt })}` : ""}
+              {ab ? ` · ${t("admin.app_filter_ab", { datum: ab.split("-").reverse().join(".") })}` : ""}
+            </span>
           </div>
 
           <article className="a-karte a-antwort" aria-labelledby="a-h-frage">

@@ -10,7 +10,7 @@ import { Fuss, Kopf, TestTag } from "./Teile";
 import { anteilDeutschland } from "@/lib/felder";
 import { D, DE_KM2, FM, KARTE, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, prozText } from "@/lib/spieldaten";
 import { ergebnisseLaden, heuteDatum, type TagesErgebnis } from "@/lib/speicher";
-import { SERVER_AKTIV, heuteLoeschen } from "@/lib/server";
+import { SERVER_AKTIV, heuteLoeschen, meineFahrten } from "@/lib/server";
 import { ANSICHT_EVENT } from "./Konto";
 import { PROSLAVA_TEST } from "./Proslava";
 import { heutigerTagFuer, speicherKeyFuer, useTestmodus } from "./spiel/allgemein";
@@ -32,9 +32,32 @@ const datumText = (iso: string) => {
 };
 
 // ---------- Karte: osvojena polja kroz sve dane ----------
+// 73-07: u Supabase načinu iz baze (službene vožnje ove lige, kao „Deutschland erobert“ u Statistici – jedini izvor istine);
+// prije su se čitali samo rezultati spremljeni u ovom pregledniku (drugi uređaj ili stariji dani nisu se vidjeli). Lokalno samo bez servera
+// ili kad baza nije dostupna. Vožnje s radarom ne osvajaju polja, ali se broje kao dan.
+function useKartenDaten(): { ids: Set<string>; tage: number } | null {
+  const lokal = useErgebnisse();
+  const [server, setServer] = useState<{ ids: Set<string>; tage: number } | null | "lokal">(SERVER_AKTIV ? null : "lokal");
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    meineFahrten()
+      .then((f) => {
+        const meine = f.filter((x) => x.spiel === SPIEL_ID && !x.superseded_at);
+        setServer({
+          ids: new Set(meine.filter((x) => !x.hin_result?.radar).flatMap((x) => x.hin_result?.ids ?? [])),
+          tage: new Set(meine.map((x) => x.datum)).size,
+        });
+      })
+      .catch(() => setServer("lokal"));
+  }, []);
+  if (server === "lokal") return { ids: new Set(lokal.flatMap((e) => e.felder)), tage: lokal.length };
+  return server;
+}
+
 export function KarteAnsicht({ nav }: { nav: React.ReactNode }) {
-  const liste = useErgebnisse();
-  const ids = new Set(liste.flatMap((e) => e.felder));
+  const daten = useKartenDaten();
+  const ids = daten?.ids ?? new Set<string>();
+  const tage = daten?.tage ?? 0;
   const g = anteilDeutschland(ids, FM, DE_KM2);
   const laender = (KARTE.laender as { name: string; iso?: string }[])
     .map((l) => {
@@ -50,19 +73,23 @@ export function KarteAnsicht({ nav }: { nav: React.ReactNode }) {
       <PfadZeile titel={t("pfad.deine_karte")} nurLeser />
       <div className="karte-rahmen">
         <Karte netz={D.netz} felder={D.felder} zustand={{ hin: ids }} pfad={null} kamera="ganz" />
+        {/* 73-06: legenda – ista boja kao „heute erobert“ u Tagesbilanzu */}
+        <p className="k-legende">
+          <span className="kl-feld hin" aria-hidden /> {t("karte.leg_erobert")}
+        </p>
       </div>
       <section className="karte-text">
         <div className="ergebnis-schild">
           <span className="leise">{t("pfad.deine_karte")}</span>
-          <strong>{t("allgemein.prozent", { n: fmtZahl(g.proz, { maximumFractionDigits: 1 }) })}</strong>
+          <strong>{daten ? t("allgemein.prozent", { n: fmtZahl(g.proz, { maximumFractionDigits: 1 }) }) : "…"}</strong>
           <span>
-            {t("karte.n_von_feldern", { n: g.n, von: D.felder.length })}
+            {daten ? t("karte.n_von_feldern", { n: g.n, von: D.felder.length }) : t("allgemein.laedt")}
           </span>
           <span className="leise">
-            {tn("karte.tage_gespielt", liste.length)}
+            {daten ? tn("karte.tage_gespielt", tage) : " "}
           </span>
         </div>
-        {!liste.length && <p className="leise">{t("karte.noch_keine_fahrt")}</p>}
+        {daten && !tage && <p className="leise">{t("karte.noch_keine_fahrt")}</p>}
         <h2 className="abschnitt-titel">{t("karte.nach_bundesland")}</h2>
         <ul className="land-liste">
           {laender.map((l) => (
@@ -293,12 +320,13 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
               {t(uiSprache() === PSEUDO ? "test.pseudo_aus" : "test.pseudo_an")}
             </button>
             {!loeschen ? (
-              <button className="knopf" onClick={() => setLoeschen(true)}>
+              // 72-05: opasna radnja – crveni obrub; potvrda crvena
+              <button className="knopf gefahr-rand" onClick={() => setLoeschen(true)}>
                 {t("test.alle_loeschen")}
               </button>
             ) : (
               <div className="zeile">
-                <button className="knopf haupt" onClick={allesLoeschen}>
+                <button className="knopf gefahr" onClick={allesLoeschen}>
                   {t("test.ja_alles")}
                 </button>
                 <button className="knopf" onClick={() => setLoeschen(false)}>
@@ -311,7 +339,7 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
                 <>
                   <p className="leise">{t("test.heute_hinweis")}</p>
                   <div className="zeile">
-                    <button className="knopf haupt" onClick={heuteLoeschenJetzt}>
+                    <button className="knopf gefahr" onClick={heuteLoeschenJetzt}>
                       {t("test.ja_heute")}
                     </button>
                     <button className="knopf" onClick={() => setHeute(null)}>
@@ -320,7 +348,7 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
                   </div>
                 </>
               ) : (
-                <button className="knopf" disabled={heute === "laeuft"} onClick={() => setHeute("frage")}>
+                <button className="knopf gefahr-rand" disabled={heute === "laeuft"} onClick={() => setHeute("frage")}>
                   {heute === "laeuft" ? t("test.wird_geloescht") : t("test.heute_loeschen")}
                 </button>
               ))}

@@ -6,8 +6,11 @@
 // 71-03: između pitanja i odgovora KI-pomoć (components/EditorKi.tsx).
 // 71-04a: kvačice u popisu → premjesti u izdanje (npr. 5 od 7 za ed_02) / odobri / ukloni odobrenje.
 // 71-04b: kopiraj u skupinu (bez odobrenja) / ukloni iz skupine (samo kopija koja nikad nije bila u igri ni u paketu).
-import { useCallback, useEffect, useMemo, useState } from "react";
+// 72-09: otvoreno pitanje u adresi (?frage=izdanje:šifra – „natrag“ u pregledniku i izravna poveznica); odgovori se spremaju zajedno
+// („Spremi izmjene (n)“, promijenjeni reci označeni); na mobitelu popis kao kartice.
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { rpc } from "@/lib/admin";
+import { frage } from "./Dialog";
 import EditorKi from "./EditorKi";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
@@ -15,7 +18,8 @@ import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
 
 type Zg = { id: string; name: string; sprache: string; fragen: number; izdanja: { edition: string; fragen: number }[] };
-type Optionen = { zielgruppen: Zg[]; editionen: { edition: string; name: string }[]; gruppen: { kod: string; name: string }[] };
+// 74-09: nazivi grupa po ciljnoj skupini (namen[skupina][kod]); bez naziva = „nedostaje“, nikad njemački
+type Optionen = { zielgruppen: Zg[]; editionen: { edition: string; name: string }[]; gruppen: { kod: string }[]; namen: Record<string, Record<string, string>> };
 type Zeile = {
   edition: string; code: string; gruppe: string; frage: string | null; geltung: string | null; art: string | null;
   freigabe: boolean; aktiv: boolean; antworten: number; inaktiv: number; ohne_pv: number; stufe: string | null;
@@ -29,7 +33,9 @@ type Meldung = { text: string; fehler?: boolean };
 
 // razine učestalosti (dogovor 7. 12. 2026) – pv na mjesečnoj ljestvici kao Wikipedija
 const RAZINE: [string, number][] = [["A", 20000], ["B", 6000], ["C", 2000], ["D", 600], ["E", 150], ["F", 40]];
-const razinaVon = (pv: number | null) => RAZINE.find(([, w]) => w === pv)?.[0] ?? "";
+// 73-10: razina izvedena iz broja (granica = geometrijska sredina susjednih razina), ne samo točna vrijednost – inače svuda „–“
+const razinaVon = (pv: number | null) =>
+  pv == null || !Number.isFinite(pv) ? "" : (RAZINE.find(([, w], i) => i === RAZINE.length - 1 || pv >= Math.sqrt(w * RAZINE[i + 1][1]))?.[0] ?? "");
 const SPEICHER = "wieweit-admin:editor";
 const ALIAS_TRENN = ";";
 
@@ -40,10 +46,24 @@ function fehlerText(e: unknown): string {
 }
 const aliasListe = (s: string) => s.split(ALIAS_TRENN).map((x) => x.trim()).filter(Boolean);
 
+// 72-09: otvoreno pitanje u adresi
+type Offen = { edition: string; code: string };
+function ausUrl(): Offen | null {
+  const p = new URLSearchParams(window.location.search).get("frage");
+  if (!p) return null;
+  const i = p.indexOf(":");
+  return i > 0 ? { edition: p.slice(0, i), code: p.slice(i + 1) } : null;
+}
+
 type Filter = { zg: string; edition: string; gruppe: string; status: string; suche: string };
 function filterLaden(): Filter {
   try {
-    return { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "", ...JSON.parse(localStorage.getItem(SPEICHER) ?? "{}") };
+    const f: Filter = { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "", ...JSON.parse(localStorage.getItem(SPEICHER) ?? "{}") };
+    // 74-02: poveznica iz Inhalte › Izdanja (?zg=…&ed=…) – skupina i izdanje, ostali filtri prazni
+    const u = new URLSearchParams(window.location.search);
+    const zg = u.get("zg");
+    if (zg) return { zg, edition: u.get("ed") ?? "", gruppe: "", status: "", suche: "" };
+    return f;
   } catch {
     return { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "" };
   }
@@ -54,7 +74,7 @@ export default function EditorKatalog() {
   const [f, setF] = useState<Filter>(filterLaden);
   const [suche, setSuche] = useState(f.suche);
   const [zeilen, setZeilen] = useState<Zeile[] | null>(null);
-  const [offen, setOffen] = useState<{ edition: string; code: string } | null>(null);
+  const [offen, setOffen] = useState<Offen | null>(null);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [auswahl, setAuswahl] = useState<Set<string>>(new Set());
   const [ziel, setZiel] = useState("");
@@ -80,10 +100,38 @@ export default function EditorKatalog() {
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
   }, [f]);
   useEffect(() => listeLaden(), [listeLaden]);
+  // 72-09: pitanje iz adrese pri učitavanju i na „natrag“ / „naprijed“ u pregledniku
+  const listeRef = useRef(listeLaden);
+  listeRef.current = listeLaden;
+  useEffect(() => {
+    setOffen(ausUrl());
+    const pop = () => {
+      const o = ausUrl();
+      setOffen(o);
+      if (!o) listeRef.current();
+    };
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
+  }, []);
+  const oeffnen = (o: Offen) => {
+    window.history.pushState({ edFrage: true }, "", `?frage=${encodeURIComponent(`${o.edition}:${o.code}`)}`);
+    setOffen(o);
+    window.scrollTo({ top: 0 });
+  };
+  const schliessen = () => {
+    if (window.history.state?.edFrage) return window.history.back(); // popstate zatvara i učitava popis
+    window.history.replaceState(null, "", window.location.pathname);
+    setOffen(null);
+    listeLaden();
+  };
 
   const zg = opt?.zielgruppen.find((z) => z.id === f.zg);
-  const setze = (x: Partial<Filter>) => (setOffen(null), setF((alt) => ({ ...alt, ...x })));
-  const gruppeName = (k: string) => opt?.gruppen.find((g) => g.kod === k)?.name ?? k;
+  const setze = (x: Partial<Filter>) => {
+    if (offen) window.history.replaceState(null, "", window.location.pathname);
+    setOffen(null);
+    setF((alt) => ({ ...alt, ...x }));
+  };
+  const gruppeName = (k: string) => opt?.namen?.[f.zg]?.[k] ?? `– ${t("admin.gr_fehlt")} –`;
   const edName = (e: string) => opt?.editionen.find((x) => x.edition === e)?.name ?? e;
 
   // 71-04a: skupne radnje nad označenima (ključ izdanje|šifra; RPC po izdanju)
@@ -96,9 +144,9 @@ export default function EditorKatalog() {
   const alleAn = !!zeilen?.length && zeilen.every((z) => auswahl.has(z.edition + "|" + z.code));
   async function skupno(radnja: "umzug" | "freigabe_an" | "freigabe_aus" | "kopie" | "entfernen") {
     if (!auswahl.size || !zg) return;
-    if (radnja === "umzug" && (!ziel || !window.confirm(t("admin.ed_sk_umzug_frage", { n: auswahl.size, ziel: edName(ziel) })))) return;
-    if (radnja === "kopie" && (!zielZg || !window.confirm(t("admin.ed_sk_kopie_frage", { n: auswahl.size, ziel: zielZg })))) return;
-    if (radnja === "entfernen" && !window.confirm(t("admin.ed_sk_entfernen_frage", { n: auswahl.size, zg: zg.id }))) return;
+    if (radnja === "umzug" && (!ziel || !(await frage(t("admin.ed_sk_umzug_frage", { n: auswahl.size, ziel: edName(ziel) }))))) return;
+    if (radnja === "kopie" && (!zielZg || !(await frage(t("admin.ed_sk_kopie_frage", { n: auswahl.size, ziel: zielZg }))))) return;
+    if (radnja === "entfernen" && !(await frage(t("admin.ed_sk_entfernen_frage", { n: auswahl.size, zg: zg.id })))) return;
     const poIzdanju = new Map<string, string[]>();
     for (const k of auswahl) {
       const [e, c] = k.split("|");
@@ -143,7 +191,8 @@ export default function EditorKatalog() {
           <h2 className="a-zwischentitel">{t("admin.ed_titel")}</h2>
           <Tipp text={t("admin.ed_hinweis")} label={t("tipp.was_ist", { name: t("admin.ed_titel") })} />
         </div>
-        {opt && (
+        {/* 73-10: dok je pitanje otvoreno filtar se ne prikazuje – pitanje počinje na prvom zaslonu („Natrag na popis“ ga vraća) */}
+        {opt && !offen && (
           <form className="a-filter" onSubmit={(e) => (e.preventDefault(), setze({ suche: suche.trim() }))}>
             <label>
               <span>{t("admin.app_gen_pk_skupina")}</span>
@@ -172,7 +221,7 @@ export default function EditorKatalog() {
                 <option value="">{t("admin.ed_sve")}</option>
                 {opt.gruppen.map((g) => (
                   <option key={g.kod} value={g.kod}>
-                    {g.kod} {g.name}
+                    {g.kod} {gruppeName(g.kod)}
                   </option>
                 ))}
               </select>
@@ -207,7 +256,7 @@ export default function EditorKatalog() {
           edition={offen.edition}
           code={offen.code}
           gruppeName={gruppeName}
-          zurueck={() => (setOffen(null), listeLaden())}
+          zurueck={schliessen}
         />
       ) : (
         <section className="a-karte a-stapel">
@@ -265,7 +314,7 @@ export default function EditorKatalog() {
                 </div>
               )}
               <div className="a-tab-scroll">
-                <table className="a-tab a-umbruch">
+                <table className="a-tab a-ed-liste">
                   <thead>
                     <tr>
                       <th>
@@ -277,18 +326,18 @@ export default function EditorKatalog() {
                         />
                       </th>
                       <th>{t("admin.ed_sifra")}</th>
-                      <th className="a-links">{t("admin.ed_pitanje")}</th>
-                      <th>{t("admin.ed_izd")}</th>
-                      <th>{t("admin.ed_tezina")}</th>
+                      <th className="a-ed-frage">{t("admin.ed_pitanje")}</th>
+                      <th className="a-ed-mob-aus">{t("admin.ed_izd")}</th>
+                      <th className="a-ed-mob-aus">{t("admin.ed_tezina")}</th>
                       <th>{t("admin.ed_odgovori")}</th>
                       <th>{t("admin.ed_bez_pv")}</th>
-                      <th>{t("admin.ed_iskljuceni")}</th>
+                      <th className="a-ed-mob-aus">{t("admin.ed_iskljuceni")}</th>
                       <th>{t("admin.ed_odobreno")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {zeilen.map((z) => (
-                      <tr key={z.edition + z.code} className="a-klickbar" onClick={() => setOffen({ edition: z.edition, code: z.code })}>
+                      <tr key={z.edition + z.code} className="a-klickbar" onClick={() => oeffnen({ edition: z.edition, code: z.code })}>
                         <td onClick={(e) => e.stopPropagation()}>
                           <input
                             type="checkbox"
@@ -302,13 +351,14 @@ export default function EditorKatalog() {
                             {z.code}
                           </button>
                         </td>
-                        <td className="a-links">{z.frage ?? <span className="a-leise">{t("admin.ed_ohne_text")}</span>}</td>
-                        <td>{z.edition}</td>
-                        <td>{z.stufe ? t(`admin.ed_stufe_${z.stufe}` as Parameters<typeof t>[0]) : "–"}</td>
-                        <td className={z.antworten < 25 ? "a-warn" : undefined}>{fmtZahl(z.antworten)}</td>
-                        <td className={z.ohne_pv ? "a-warn" : undefined}>{fmtZahl(z.ohne_pv)}</td>
-                        <td>{fmtZahl(z.inaktiv)}</td>
-                        <td>{z.freigabe ? "✓" : "–"}</td>
+                        <td className="a-ed-frage">{z.frage ?? <span className="a-leise">{t("admin.ed_ohne_text")}</span>}</td>
+                        <td className="a-ed-mob-aus">{z.edition}</td>
+                        <td className="a-ed-mob-aus">{z.stufe ? t(`admin.ed_stufe_${z.stufe}` as Parameters<typeof t>[0]) : "–"}</td>
+                        {/* 72-09: na mobitelu kartica – brojevi s natpisom (data-label) */}
+                        <td className={z.antworten < 25 ? "a-warn" : undefined} data-label={t("admin.ed_odgovori")}>{fmtZahl(z.antworten)}</td>
+                        <td className={z.ohne_pv ? "a-warn" : undefined} data-label={t("admin.ed_bez_pv")}>{fmtZahl(z.ohne_pv)}</td>
+                        <td className="a-ed-mob-aus">{fmtZahl(z.inaktiv)}</td>
+                        <td data-label={t("admin.ed_odobreno")}>{z.freigabe ? "✓" : "–"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -330,6 +380,8 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
   const [zeige, setZeige] = useState<"aktiv" | "inaktiv" | "alle">("aktiv");
   const [suche, setSuche] = useState("");
   const [neu, setNeu] = useState({ name: "", aliase: "", razina: "C" });
+  // 72-09: izmjene odgovora (šifra → upis) – spremaju se zajedno; ostaju i kad se popis iznova učita (npr. nakon „Isključi“)
+  const [entwurf, setEntwurf] = useState<Record<string, Werte>>({});
 
   const laden = useCallback(() => {
     rpc<Frage>("admin_ed_frage", { p_zielgruppe: zg.id, p_edition: edition, p_code: code })
@@ -387,6 +439,29 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
     }
     return dup;
   }, [d]);
+
+  // 72-09: promijenjeni odgovori (upis različit od stanja u bazi)
+  const geaendert = (d?.antworten ?? []).filter((a) => a.aktiv && entwurf[a.code] && !gleich(entwurf[a.code], werteVon(a)));
+  const alleSpeichern = () =>
+    tun(async () => {
+      const liste = geaendert;
+      const prazan = liste.find((a) => !entwurf[a.code].name.trim());
+      if (prazan) throw new Error(t("admin.ed_naziv_prazan", { code: prazan.code }));
+      for (const a of liste) {
+        const w = entwurf[a.code];
+        const pv = w.pv.trim() === "" ? null : Math.max(0, Math.round(Number(w.pv) || 0));
+        await rpc("admin_ed_antwort_speichern", {
+          p_zielgruppe: zg.id, p_edition: edition, p_code: a.code, p_name: w.name, p_aliase: aliasListe(w.aliase), p_pv: pv,
+          p_quelle: w.pv !== werteVon(a).pv ? "claude" : a.quelle,
+        });
+        setEntwurf((alt) => {
+          const rest = { ...alt };
+          delete rest[a.code];
+          return rest;
+        });
+      }
+      return t("admin.ed_gespeichert_n", { n: fmtZahl(liste.length) });
+    });
 
   if (!d) return <section className="a-karte">{meldung ? <p className="a-meldung">{meldung.text}</p> : <p className="a-leise">{t("allgemein.laedt")}</p>}</section>;
 
@@ -514,6 +589,17 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
             <input value={suche} onChange={(e) => setSuche(e.target.value)} />
           </label>
         </div>
+        {/* 72-09: jedan gumb za sve izmjene odgovora (prije „Spremi“ u svakom retku) */}
+        {geaendert.length > 0 && (
+          <div className="a-werkzeuge a-ed-skupno">
+            <button type="button" className="a-knopf haupt" disabled={laeuft} onClick={alleSpeichern}>
+              {t("admin.ed_spremi_izmjene", { n: fmtZahl(geaendert.length) })}
+            </button>
+            <button type="button" className="a-link-knopf" disabled={laeuft} onClick={() => setEntwurf({})}>
+              {t("admin.ed_sk_ponisti")}
+            </button>
+          </div>
+        )}
         <div className="a-tab-scroll">
           <table className="a-tab a-links a-ed-tab">
             <thead>
@@ -529,7 +615,17 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
             </thead>
             <tbody>
               {liste.map((a) => (
-                <AntwortZeile key={a.code} a={a} zg={zg.id} edition={edition} dupli={duplikate.has(a.code)} laeuft={laeuft} tun={tun} />
+                <AntwortZeile
+                  key={a.code}
+                  a={a}
+                  w={entwurf[a.code] ?? werteVon(a)}
+                  setW={(w) => setEntwurf((alt) => ({ ...alt, [a.code]: w }))}
+                  zg={zg.id}
+                  edition={edition}
+                  dupli={duplikate.has(a.code)}
+                  laeuft={laeuft}
+                  tun={tun}
+                />
               ))}
             </tbody>
           </table>
@@ -539,38 +635,32 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
   );
 }
 
-function AntwortZeile({ a, zg, edition, dupli, laeuft, tun }: { a: Antwort; zg: string; edition: string; dupli: boolean; laeuft: boolean; tun: (f: () => Promise<string>) => void }) {
-  const start = useMemo(() => ({ name: a.name ?? "", aliase: a.aliase.join(ALIAS_TRENN + " "), pv: a.pv == null ? "" : String(a.pv) }), [a]);
-  const [w, setW] = useState(start);
-  useEffect(() => setW(start), [start]);
-  const geaendert = w.name !== start.name || w.aliase !== start.aliase || w.pv !== start.pv;
-  const speichern = () =>
-    tun(async () => {
-      const pv = w.pv.trim() === "" ? null : Math.max(0, Math.round(Number(w.pv) || 0));
-      await rpc("admin_ed_antwort_speichern", {
-        p_zielgruppe: zg, p_edition: edition, p_code: a.code, p_name: w.name, p_aliase: aliasListe(w.aliase), p_pv: pv,
-        p_quelle: w.pv !== start.pv ? "claude" : a.quelle,
-      });
-      return t("admin.ed_gespeichert_kod", { code: a.code });
-    });
+type Werte = { name: string; aliase: string; pv: string };
+const werteVon = (a: Antwort): Werte => ({ name: a.name ?? "", aliase: a.aliase.join(ALIAS_TRENN + " "), pv: a.pv == null ? "" : String(a.pv) });
+const gleich = (x: Werte, y: Werte) => x.name === y.name && x.aliase === y.aliase && x.pv === y.pv;
+
+function AntwortZeile({
+  a, w, setW, zg, edition, dupli, laeuft, tun,
+}: { a: Antwort; w: Werte; setW: (w: Werte) => void; zg: string; edition: string; dupli: boolean; laeuft: boolean; tun: (f: () => Promise<string>) => void }) {
+  const geaendert = a.aktiv && !gleich(w, werteVon(a));
   const umschalten = () =>
     tun(async () => {
       await rpc("admin_ed_antwort_aktiv", { p_zielgruppe: zg, p_edition: edition, p_code: a.code, p_aktiv: !a.aktiv });
       return t(a.aktiv ? "admin.ed_iskljuceno_kod" : "admin.ed_ukljuceno_kod", { code: a.code });
     });
   return (
-    <tr className={!a.aktiv ? "storniert" : dupli ? "a-zeile-fehler" : undefined}>
+    <tr className={[!a.aktiv ? "storniert" : dupli ? "a-zeile-fehler" : "", geaendert ? "a-ed-geaendert" : ""].join(" ").trim() || undefined}>
       <td>
         {a.code.slice(-3)}
         {a.neu === "editor" || a.neu === "ed02" ? <span className="a-ki-marke">{t("admin.ed_novo")}</span> : null}
       </td>
       <td>
-        <input value={w.name} disabled={!a.aktiv} onChange={(e) => setW({ ...w, name: e.target.value })} />
+        <input value={w.name} disabled={!a.aktiv} onChange={(e) => setW({ ...w, name: e.target.value })} aria-label={t("admin.ed_naziv")} placeholder={t("admin.ed_naziv")} />
       </td>
       <td>
-        <input value={w.aliase} disabled={!a.aktiv} onChange={(e) => setW({ ...w, aliase: e.target.value })} />
+        <input value={w.aliase} disabled={!a.aktiv} onChange={(e) => setW({ ...w, aliase: e.target.value })} aria-label={t("admin.ed_aliasi")} placeholder={t("admin.ed_aliasi")} />
       </td>
-      <td>
+      <td data-label={t("admin.ed_razina")}>
         <select value={razinaVon(w.pv === "" ? null : Number(w.pv))} disabled={!a.aktiv} onChange={(e) => e.target.value && setW({ ...w, pv: String(RAZINE.find(([r]) => r === e.target.value)?.[1]) })}>
           <option value="">–</option>
           {RAZINE.map(([r]) => (
@@ -580,16 +670,11 @@ function AntwortZeile({ a, zg, edition, dupli, laeuft, tun }: { a: Antwort; zg: 
           ))}
         </select>
       </td>
-      <td>
+      <td data-label={t("admin.ed_pv")}>
         <input className="a-schmal" inputMode="numeric" value={w.pv} disabled={!a.aktiv} onChange={(e) => setW({ ...w, pv: e.target.value.replace(/\D/g, "") })} />
       </td>
-      <td className="a-leise">{a.quelle ?? "–"}</td>
-      <td className="a-zeile-rechts">
-        {a.aktiv && (
-          <button type="button" className="a-knopf klein haupt" disabled={laeuft || !geaendert || !w.name.trim()} onClick={speichern}>
-            {t("admin.ed_spremi")}
-          </button>
-        )}
+      <td className="a-leise" data-label={t("admin.ed_izvor")}>{a.quelle ?? "–"}</td>
+      <td>
         <button type="button" className="a-knopf klein" disabled={laeuft} onClick={umschalten}>
           {a.aktiv ? t("admin.ed_iskljuci") : t("admin.ed_ukljuci")}
         </button>

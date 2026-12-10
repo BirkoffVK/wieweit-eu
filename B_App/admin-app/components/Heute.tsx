@@ -59,12 +59,17 @@ export default function Heute() {
   const spielName = (id: string) => ich.spiele.find((s) => s.id === id)?.name ?? id;
   const [d, setD] = useState<HeuteDaten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  // 73-10: rokovi zalihe (raspored, slobodni paketi) i na „Danas“ – isti izvor kao Sadržaj › Zaliha (admin_bestand)
+  const [best, setBest] = useState<{ heute: string; spiele: { id: string; name: string; aktiv: boolean; plan_bis: string | null; katalog: { pakete_frei: number } }[] } | null>(null);
   useEffect(() => {
     let weg = false;
     setD(null);
     rpc<HeuteDaten>("admin_heute", { p_spiel: spiel || null })
       .then((x) => !weg && setD(x))
       .catch((e) => !weg && setFehler(e instanceof Error ? e.message : String(e)));
+    rpc<NonNullable<typeof best>>("admin_bestand", { p_spiel: spiel || null })
+      .then((x) => !weg && setBest(x))
+      .catch(() => !weg && setBest(null));
     offenNeu();
     return () => {
       weg = true;
@@ -79,7 +84,7 @@ export default function Heute() {
   const zadaci: { href: string; zahl: number; tage?: boolean; farbe: string; titel: string; info: string }[] = [];
   if (d.antworten.offen > 0)
     zadaci.push({
-      href: "/inhalte/antworten/",
+      href: "/inhalte/antworten/?alle=1", // 73-09: broj = sve otvoreno → popis bez datumskog filtra
       zahl: d.antworten.offen,
       farbe: "teal",
       titel: t("admin.app_aufgabe_antworten"),
@@ -143,6 +148,31 @@ export default function Heute() {
           ))
         )}
       </section>
+
+      {/* 73-10: dva roka zalihe po igri; ispod 14 dana upozorenje (prag: odluka Kresimira 8. 12. 2026) */}
+      {best && best.spiele.some((x) => x.aktiv !== false) && (
+        <section aria-labelledby="a-h-bestand" className="a-block">
+          <h2 id="a-h-bestand">{t("admin.app_bestand")}</h2>
+          <div className="a-kacheln">
+            {best.spiele
+              .filter((x) => x.aktiv !== false)
+              .flatMap((x) => {
+                const planT = x.plan_bis ? tageBis(best.heute, x.plan_bis) : -1;
+                const name = best.spiele.length > 1 ? ` · ${x.name}` : "";
+                return [
+                  <Link key={`${x.id}-p`} href="/inhalte/bestand/" className="a-karte a-kachel">
+                    <span className="a-leise">{t("admin.app_bs_plan")}{name}</span>
+                    <b className={planT < 14 ? "a-warn" : undefined}>{planT < 0 ? "–" : tn("admin.app_bs_tage", planT)}</b>
+                  </Link>,
+                  <Link key={`${x.id}-k`} href="/inhalte/bestand/" className="a-karte a-kachel">
+                    <span className="a-leise">{t("admin.app_bs_katalog")}{name}</span>
+                    <b className={x.katalog.pakete_frei < 14 ? "a-warn" : undefined}>{tn("admin.app_bs_tage", x.katalog.pakete_frei)}</b>
+                  </Link>,
+                ];
+              })}
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="a-h-zahlen" className="a-block">
         <h2 id="a-h-zahlen">{t("admin.app_heute_bisher")}</h2>

@@ -5,7 +5,7 @@
 // „fahrgast“ otvara ikona 👤, „regeln“ ikona ❓ u zaglavlju; Stammtisch i Statistik su izašli (statistika je na Fahrgast).
 // Sprint 15 (odluka Kresimira 20. 11. 2026): privatne lige = „Freundesligen“; u navigaciji kratko „Freunde“ (prijedlog Claude,
 // potvrdio Kresimir – „Freundesligen“ je predugo za 5 stavki na 360 px); prikaz se i dalje zove „ligen“.
-import { SPIEL_ID } from "@/lib/liga";
+import { SPIEL_ID, ligaInfo, startPfad } from "@/lib/liga";
 import { IconDuell, IconFreunde, IconHeute, IconLernen, IconMehr, IconReisen } from "./Icons";
 
 import { t, tn, type TextKey } from "@/lib/texte";
@@ -14,10 +14,11 @@ export type Ansicht = "heute" | "ligen" | "duell" | "karte" | "mehr" | "fahrgast
 export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr", "fahrgast", "regeln", "erfolge", "statistik", "lernen"];
 
 // lokalno (npm run mobil) nema Workera: NEXT_PUBLIC_WIEWEIT_REISEN_URL može pokazati npr. na `npx wrangler dev`
-export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "/de/reisen/";
+export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "";
 // Sprint 17 (R1): Reisen aktivne lige (Sprint 60: samo glavna igra)
-export function reisenUrl(_spielId: string = SPIEL_ID): string {
-  return REISEN_URL;
+// 57-05: Reisen na putanji igre (/de/reisen/, /hr/reisen/ …)
+export function reisenUrl(spielId: string = SPIEL_ID): string {
+  return REISEN_URL || `${startPfad(ligaInfo(spielId)?.pfad)}reisen/`;
 }
 
 // Sprint 52 (odluka Kresimira 1. 12. 2026): Lernen je dio glavne igre; NEXT_PUBLIC_WIEWEIT_LERNEN=0 ga skriva

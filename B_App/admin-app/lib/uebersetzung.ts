@@ -4,7 +4,7 @@
 // 63-06d: Lernen (vlastiti paket W/S/F prema pilotu es-ES – content/lernen/PROMPT_prijevod_jezika.md) – lernPromptBauen / lernPruefen.
 // 64-03c: rečenice kolodvora (netzPromptBauen; provjera = pruefen) – nazivi mjesta iz popisa naziva ciljnog jezika, pozdrav se ne prevodi.
 // 65-00c: tekstovi sučelja igre / admina (uiPromptBauen / uiPruefen) – zamjene {…} i oblici množine ciljnog jezika.
-export type Art = "katalog_antwort" | "katalog_frage" | "duell" | "lernen" | "netz" | "ui_spiel" | "ui_admin";
+export type Art = "katalog_antwort" | "katalog_frage" | "duell" | "lernen" | "netz" | "ui_spiel" | "ui_admin" | "ui_erfolge"; // 75-06e: Erfolgi kao tekstovi sučelja (admin_ui_offen, područje erfolge)
 type Texte = Record<string, string>;
 type KatAntwortGruppe = { code: string; frage: Texte | null; antworten: { code: string; texte: Texte | null }[] };
 type KatFrage = { code: string; texte: Record<string, { frage: string; grenzen: string | null }> | null };
@@ -14,10 +14,10 @@ export type Zeile = { code: string; text: string; erklaerung?: string; unsicher:
 export type Pruefung = { gut: Zeile[]; unsicher: Zeile[]; fehlen: string[]; fremd: string[]; doppelt: string[]; leer: string[]; ungueltig: string[] };
 
 export const ARTEN: Art[] = ["katalog_antwort", "katalog_frage", "duell"]; // Einzeln (kopiranje)
-export const BATCH_ARTEN: Art[] = [...ARTEN, "lernen", "netz", "ui_spiel", "ui_admin"];
+export const BATCH_ARTEN: Art[] = [...ARTEN, "lernen", "netz", "ui_spiel", "ui_admin", "ui_erfolge"];
 const QUELLEN = ["de", "hr", "en"]; // master (Kresimir 5. 12.): de + hr + en, koji postoje
 export const ZIELE = ["hr-HR", "en-GB", "es-ES", "fr-FR", "it-IT", "pl-PL", "nl-NL", "pt-PT", "cs-CZ", "sk-SK", "sl-SI", "sr-RS", "bs-BA", "hu-HU", "ro-RO", "bg-BG", "el-GR", "tr-TR", "uk-UA", "sv-SE", "da-DK", "nb-NO", "fi-FI"];
-export const PAKET: Record<Art, number> = { katalog_antwort: 200, katalog_frage: 80, duell: 30, lernen: 30, netz: 40, ui_spiel: 120, ui_admin: 120 };
+export const PAKET: Record<Art, number> = { katalog_antwort: 200, katalog_frage: 80, duell: 30, lernen: 30, netz: 40, ui_spiel: 120, ui_admin: 120, ui_erfolge: 120 };
 export const SPEICHER = "wieweit-admin:uebersetzen-ziel";
 
 const englisch = (code: string, typ: "language" | "region") => {

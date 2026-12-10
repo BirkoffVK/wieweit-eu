@@ -102,6 +102,13 @@ export function KartenRahmen(props: {
 // Sprint 26 (B2, odluka Kresimira 24. 11. 2026): „Mit der nächsten Antwort“ zatvoren po zadanom – karta ostaje vidljiva
 export function Wegweiser({ pfad, klein, km, reichweite }: { pfad: PfadPunkt[]; klein: ReturnType<typeof kleinAufPfad>; km: number; reichweite: { faktor: number; ziel: number } }) {
   const [offen, setOffen] = useState(false);
+  // 72-02: Escape zatvara panel
+  useEffect(() => {
+    if (!offen) return;
+    const taste = (e: KeyboardEvent) => e.key === "Escape" && setOffen(false);
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  }, [offen]);
   if (!offen)
     return (
       <button className="k-wegweiser zu" onClick={() => setOffen(true)} aria-expanded={false}>
@@ -201,7 +208,8 @@ export function FragenZaehler({ i, n, erg, fertig, rechts }: { i: number; n: num
         <span className="zaehler-punkte" aria-hidden>
           {Array.from({ length: n }, (_, k) => {
             const f = k < i || (fertig && k === i) ? fahrzeugById(erg[k]?.fahrzeug, R) : null;
-            const cls = k < i || (fertig && k === i) ? "erledigt" : k === i ? "jetzt" : "";
+            // 72-01: preskočeno / bez odgovora (Signalstörung) drukčije od budućeg pitanja
+            const cls = k < i || (fertig && k === i) ? (f ? "erledigt" : "erledigt ohne") : k === i ? "jetzt" : "";
             return <span key={k} className={cls} style={f ? { background: f.farbe, borderColor: f.farbe } : undefined} />;
           })}
         </span>

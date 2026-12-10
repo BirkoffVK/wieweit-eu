@@ -13,6 +13,7 @@ import { Tipp } from "./Tipp";
 import { spracheLaden, sprachName, t, tIn } from "@web/lib/texte";
 
 const ANZAHL_SPEICHER = "wieweit-admin:ki_anzahl";
+const ZU_SPEICHER = "wieweit-admin:ki_zu"; // 72-10
 const KI_TEIL = 20; // redaka odgovora KI-ja po pozivu baze (45-01b2: 150 odjednom prekoračilo vrijeme baze)
 
 type Props = {
@@ -32,6 +33,19 @@ export default function KiPruefung({ spiel, ich, ligen, sprache, fragenLaden, na
   // paketi te igre
   const pakete = useMemo(() => (igra && ligen ? paketeBauen(ligen.filter((l) => l.haupt === igra.id)) : []), [igra, ligen]);
   const [offen, setOffen] = useState<Map<string, number> | null>(null); // paket → broj otvorenih bez KI-prijedloga
+  const [zu, setZu] = useState(() => {
+    try {
+      return localStorage.getItem(ZU_SPEICHER) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const zuSetzen = (x: boolean) => {
+    setZu(x);
+    try {
+      localStorage.setItem(ZU_SPEICHER, x ? "1" : "0");
+    } catch {}
+  };
   const [prompt, setPrompt] = useState<{ key: string; titel: string; text: string } | null>(null);
   const [erstellt, setErstellt] = useState(""); // ključ paketa čiji se prompt upravo slaže
   const [antwort, setAntwort] = useState("");
@@ -196,14 +210,21 @@ export default function KiPruefung({ spiel, ich, ligen, sprache, fragenLaden, na
     }
   }
 
+  // 72-10 (odluka Kresimira 8. 12. 2026): blok ostaje na vrhu, ali se može sklopiti u jedan redak (stanje u pregledniku)
+  const offenSumme = offen ? [...offen.values()].reduce((a, b) => a + b, 0) : null;
   return (
-    <section className="a-karte a-ki" aria-labelledby="a-h-ki">
+    <section className={zu ? "a-karte a-ki a-ki-zu" : "a-karte a-ki"} aria-labelledby="a-h-ki">
       <h2 id="a-h-ki">
         {t("admin.app_ki_titel")}
-        {igra ? <span className="a-leise a-klein">· {sprachName(igra.sprache)}</span> : null}
+        {igra ? <span className="a-leise a-klein a-ki-sprache">· {sprachName(igra.sprache)}</span> : null}
         <Tipp text={t("admin.app_tipp_ki")} label={t("tipp.was_ist", { name: t("admin.app_ki_titel") })} />
+        <span className="a-luecke" />
+        {zu && offenSumme != null && <span className="a-leise a-klein">{t("admin.n_offen", { n: offenSumme })}</span>}
+        <button type="button" className="a-link-knopf a-klein" aria-expanded={!zu} onClick={() => zuSetzen(!zu)}>
+          {zu ? t("admin.app_ki_aufklappen") : t("admin.app_ki_zuklappen")}
+        </button>
       </h2>
-      {!igra ? (
+      {zu ? null : !igra ? (
         <p className="a-leise">{t("admin.app_ki_spiel_waehlen")}</p>
       ) : (
         <>

@@ -1,5 +1,5 @@
 // Sprint 45-01b/b2: zajedničko za moderaciju (ručni pregled i KI-provjera) – tipovi iz admin_queue / admin_frage, nazivi stanja, KI-format.
-import { fmtDatum, t, type TextKey } from "@web/lib/texte";
+import { fmtDatum, sprachNameIn, t, type TextKey } from "@web/lib/texte";
 
 export type Art = "heute" | "dauerhaft" | "alias" | "falsch" | "pending";
 export type Zeile = {
@@ -35,11 +35,15 @@ export const VORSCHLAG: Record<string, TextKey> = { alias: "admin.v_alias", neu:
 export const zeit = (iso: string) => fmtDatum(iso, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 export const tag = (d: string) => fmtDatum(`${d}T12:00:00Z`, { weekday: "short", day: "2-digit", month: "2-digit" });
 
-// Lige (public.spiele): glavne igre (Sprint 60: Regio lige ukinute); de = Bundesliga, ostale pod svojim imenom.
+// Lige (public.spiele): glavne igre (Sprint 60: Regio lige ukinute).
+// 73-09 (odluka Kresimira 8. 12. 2026): jedna liga po jeziku i varijanti, bez imena („Bundesliga“) – prikazuje se jezik igre.
 export type Liga = { id: string; name: string; haupt: string };
-type SpielZeile = { id: string; name: string; art: string; haupt: string | null };
+type SpielZeile = { id: string; name: string; art: string; haupt: string | null; sprache?: string | null };
+// jezik igre: iz baze kad ga funkcija vraća; glavna igra „de“ = de-DE
+export const spielSprache = (id: string, sprache?: string | null) => sprache || (id === "de" ? "de-DE" : id);
+export const ligaAnzeige = (id: string, sprache?: string | null) => sprachNameIn(spielSprache(id, sprache));
 export function ligenBauen(zeilen: SpielZeile[]): Liga[] {
-  return zeilen.map((s) => ({ id: s.id, name: s.id === "de" ? t("liga.bundesliga") : s.name, haupt: s.haupt ?? s.id }));
+  return zeilen.map((s) => ({ id: s.id, name: ligaAnzeige(s.id, s.sprache), haupt: s.haupt ?? s.id }));
 }
 export const ligaName = (ligen: Liga[], id: string) => ligen.find((l) => l.id === id)?.name ?? id;
 
@@ -55,7 +59,8 @@ export const paketeBauen = (ligen: Liga[]): Paket[] =>
   ligen.flatMap((l) => [1, 3, 5, 7].map((v) => ({ key: `${l.id}|${v}`, liga: l, von: v, bis: v + 1 })));
 // redak paketa za prompt (admin_ki_paket, 45-P3)
 export type KiZeile = { id: number; daily_offer_id: number; game_date: string; question_id: string; sample: string; varianten: string[] | null; spieler: number; anzahl: number; sprache?: string };
-export const paketFragen = (x: Paket) => t("admin.app_fragen", { von: x.von, bis: x.bis });
+// 72-10: vlastiti ključ – „admin.app_fragen“ je od 62-01 naziv kartice („Fragen“, bez brojeva) pa su sva 4 paketa bila „Pitanja“
+export const paketFragen = (x: Paket) => t("admin.app_ki_paket_fragen", { von: x.von, bis: x.bis });
 export const paketTitel = (x: Paket) => `${x.liga.name} · ${paketFragen(x)}`;
 
 export function antwortLesen(text: string) {

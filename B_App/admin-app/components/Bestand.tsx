@@ -3,6 +3,7 @@
 // trajne odluke o odgovorima. 62-01: pitanja po jeziku i grupi → Inhalte › Fragen; generator → Inhalte › Spielplan.
 // 63-08 (Supabase = jedini izvor istine): i rezerva Kataloga iz baze (admin_bestand → katalog: spremna pitanja, paketi, slobodni paketi).
 import { useEffect, useState } from "react";
+import { useOrtNamen } from "@/lib/orte";
 import { rpc, useAdmin } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
@@ -24,11 +25,11 @@ type SpielBestand = {
 type BestandDaten = { heute: string; spiele: SpielBestand[]; regeln: Record<string, number> };
 
 const tag = (iso: string | null) => (iso ? fmtDatum(`${iso}T12:00:00Z`, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "–");
-const ortName = (id: string) => (textDa(`ort.${id}`) ? t(`ort.${id}` as Parameters<typeof t>[0]) : id);
 const statusName = (s: string) => (textDa(`admin.app_bs_status_${s}`) ? t(`admin.app_bs_status_${s}` as Parameters<typeof t>[0]) : s);
 
 export default function Bestand() {
   const { spiel } = useAdmin();
+  const ortName = useOrtNamen(spiel); // 72-11: nazivi iz mreže u bazi, ne šifre
   const [d, setD] = useState<BestandDaten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 

@@ -63,11 +63,12 @@ const SPIELE_LISTE = DB.spiele.map((x) => ({
   id: x.id, name: x.name, kurz: x.kurz ?? x.name, art: x.art, pfad: x.pfad,
   ...(x.einstieg ? { einstieg: x.einstieg } : {}),
   start: String(x.start), sprache: x.sprache, zeitzone: x.zeitzone,
+  land: x.land ?? "DE", // 57-08: zemlja karte (Worker: schema.org kolodvora)
 }));
 function spielKonfig(x) {
   const netz = DB.netz?.[x.id];
   if (!netz?.orte?.length) throw new Error(`data: ${x.id}: nema mreže u bazi (netz_orte)`);
-  return { ...SPIELE_LISTE.find((y) => y.id === x.id), orte: netz.orte, kanten: netz.kanten.map(([a, b, km]) => [a, b, Number(km)]), karte: `karte_${x.id}.json`, kleinMin: 15000 };
+  return { ...SPIELE_LISTE.find((y) => y.id === x.id), orte: netz.orte, kanten: netz.kanten.map(([a, b, km]) => [a, b, Number(km)]), karte: `karte_${x.id}.json`, kleinMin: 15000, land: x.land ?? 'DE' }; // 57-05: zemlja karte (putokaz)
 }
 
 // 63-08 (Supabase = jedini izvor istine): Katalog, content/kategorien i plan dana se više ne čitaju – dani i pitanja su u bazi
@@ -91,7 +92,7 @@ function bauen(S) {
   });
   // manja mjesta (putokaz): od S.kleinMin stanovnika (glavna igra 15 000)
   const klein = kleinAlle
-    .filter((o) => o.c === "DE" && o.p >= S.kleinMin && !/Bauerschaft|Siedlung/.test(o.n))
+    .filter((o) => o.c === S.land && o.p >= S.kleinMin && !/Bauerschaft|Siedlung/.test(o.n))
     .map((o) => {
       const [x, y] = projiziere(o.lon, o.lat);
       return { n: o.n, x, y };
@@ -142,6 +143,7 @@ function bauen(S) {
         lat: o.lat,
         lon: o.lon,
         ...(o.wikipedia ? { wiki: o.wikipedia } : {}),
+        ...(o.wikidata ? { wd: o.wikidata } : {}), // 57-08: Wikipedia na jeziku stranice kolodvora (Worker)
         ...(o.einwohner != null ? { ew: o.einwohner, ew_stand: o.einwohner_stand ?? null } : {}),
         ...(o.hoehe_m != null ? { hoehe: o.hoehe_m } : {}),
         ...(o.bild_datei ? { bild: { datei: o.bild_datei, autor: o.bild_autor, lizenz: o.bild_lizenz, lizenz_url: o.bild_lizenz_url ?? null, seite: o.bild_seite ?? null } } : {}),

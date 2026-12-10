@@ -58,6 +58,7 @@ export function spracheSetzen(sprache?: string, zeitzone?: string) {
   neuBerechnen();
 }
 export const aktuelleSprache = () => FORMAT;
+export const spielSprache = () => SPIEL_SPRACHE; // 72-05: jezik igre (zadani jezik sučelja) – za natpis „Kao igra (…)“
 // 45-03e (odluka Kresimira 1. 12. 2026: srpski latinicom): preglednik za „sr-RS“ piše ćirilicom – za Intl (datumi, nazivi) latinica.
 // Oznaka jezika (profil, datoteke, kolačić) ostaje „sr-RS“.
 const INTL: Record<string, string> = { "sr-RS": "sr-Latn-RS", "sr-ME": "sr-Latn-ME" };
@@ -154,6 +155,8 @@ export async function spracheBereit(spielSprache?: string): Promise<void> {
   }
   await Promise.all([spracheLaden(UI), spracheLaden(spielSprache)]);
   neuBerechnen();
+  // 73-03: statični export ima naslov na njemačkom (layout pri buildu) – naslov kartice preglednika na jeziku sučelja
+  if (typeof document !== "undefined") document.title = t("meta.titel");
 }
 
 /** Igrač bira jezik sučelja ("" = jezik igre, "xx" = pseudo-jezik za testere). Igra se iznova učita. */
@@ -238,6 +241,15 @@ export function tx(key: TextKey, teile: Record<string, ReactNode>): ReactNode[] 
 export function sprachName(code: string): string {
   try {
     return NAZIV[code] ?? new Intl.DisplayNames([intlCode(code)], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+// 72-11: naziv jezika NA JEZIKU SUČELJA (admin: „hrvatski (Hrvatska)“ u hrvatskom sučelju) – sprachName je izvorni naziv (izbornik jezika)
+export function sprachNameIn(code: string): string {
+  try {
+    return new Intl.DisplayNames([intlSprache()], { type: "language" }).of(code) ?? code;
   } catch {
     return code;
   }

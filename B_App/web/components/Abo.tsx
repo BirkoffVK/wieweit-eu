@@ -188,7 +188,8 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
           </button>
         )
       ) : aboAktiv ? null : (
-        <button className="knopf gruen" aria-expanded={kauf} onClick={() => setKauf(!kauf)}>
+        // 73-07: gostu je prvo prijava (gore) – „Abo“ samo kao sporedna poveznica, ne velik zeleni gumb
+        <button className={anonym || !st.angemeldet ? "link-knopf abo-link" : "knopf gruen"} aria-expanded={kauf} onClick={() => setKauf(!kauf)}>
           {t("abo.abo")}
         </button>
       )}

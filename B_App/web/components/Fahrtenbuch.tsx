@@ -157,7 +157,7 @@ export default function Fahrtenbuch({ liste, archiv, spiel = L.id }: { liste: Fa
           ‹
         </button>
         <b>
-          {monatName(monat)} <span className="leise klein">· {imMonat}</span>
+          {monatName(monat)} <span className="leise klein">· {tn("stat2.tage_n", imMonat)}</span>{/* 73-07: broj odvoženih dana riječima */}
         </b>
         <button className="knopf klein" disabled={monat >= heute.slice(0, 7)} onClick={() => setMonat(monatPlus(monat, 1))} aria-label={t("fahrtenbuch.monat_weiter")}>
           ›

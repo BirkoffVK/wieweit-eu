@@ -2,10 +2,12 @@
 // Pravila provodi baza (admin_partner_speichern, 37-09): ništa se ne briše, bez preklapanja, započet zakup se ne mijenja (osim imena, linka,
 // kraja, dogovora i bilješke), zaključan zakup (kraj + 2 dana) se ne mijenja.
 import { aktuelleSprache, fmtDatum, fmtZahl, t, textDa } from "@web/lib/texte";
+import { ligaAnzeige } from "./antworten";
 
 export type Buchung = {
   id: string;
   spiel: string;
+  zielgruppe?: string | null; // 75-06d: zakup po ciljnoj skupini
   fahrzeug: string;
   name: string;
   url: string | null;
@@ -28,7 +30,7 @@ export type PartnerDaten = {
   von: string;
   bis: string;
   wochen: string[]; // ponedjeljci prikazanih tjedana
-  spiele: { id: string; name: string }[];
+  spiele: { id: string; name: string; sprache?: string | null }[];
   konfig: { tkp_standard?: number | null; fahrzeuge?: string[] } | null;
   buchungen: Buchung[];
   prognose_fahrt: { spiel: string; fahrzeug: string; anzeigen: number }[];
@@ -64,12 +66,8 @@ export const euro = (v: unknown) => (v === null || v === undefined || v === "" ?
 const tOder = (key: string, ersatz: string) => (textDa(key) ? t(key) : ersatz);
 // naziv vozila iz datoteke jezika (fahrzeug.<id>)
 export const fahrzeugName = (id: string) => tOder(`fahrzeug.${id}`, id);
-// liga: de = Bundesliga, ostale igre pod svojim imenom
-export const ligaName = (d: PartnerDaten | null, id: string) => {
-  if (id === "de") return t("liga.bundesliga");
-  const s = d?.spiele.find((x) => x.id === id);
-  return s ? s.name.replace(/^Wie\s?weit\?\s*/i, "") : id;
-};
+// liga = jezik igre (73-09: jedna liga po jeziku, bez „Bundesliga“)
+export const ligaName = (d: PartnerDaten | null, id: string) => ligaAnzeige(id, d?.spiele.find((x) => x.id === id)?.sprache);
 export const fahrzeuge = (d: PartnerDaten | null) => (d?.konfig?.fahrzeuge?.length ? d.konfig.fahrzeuge : FAHRZEUGE);
 // greška baze „partner:<kod>“ → tekst (admin.pa_fehler_<kod>)
 export function fehlerText(e: unknown): string {

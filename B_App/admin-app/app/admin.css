@@ -231,9 +231,57 @@ body { margin: 0; background: var(--bg); color: var(--tinte); }
 .a-logo-vorschau img { border-radius: 50%; object-fit: contain; background: #fff; border: 1px solid var(--linie); }
 /* ---------- 45-02d: Inhalte › Bestand ---------- */
 .a-kachel b.a-warn { color: var(--rot, #c0392b); }
+.a-tab .a-warn { color: var(--rot, #c0392b); } /* 74-02: Izdanja – otvoreno u prijevodu / odobrenju */
+/* 74-08: Izdanja zbijeno – bez vodoravnog klizanja */
+.a-izd-kopf { margin: 4px 0 0; }
+.a-tab.a-izd-tab th, .a-tab.a-izd-tab td { padding: 5px 6px; }
+.a-izd-status { font: inherit; font-size: var(--fs-s); padding: 2px 4px; }
+/* 74-09: Editor › Grupe */
+.a-gr-haupt td { background: var(--bg); }
+.a-gr-name { width: 100%; min-width: 16ch; font: inherit; padding: 3px 6px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); color: inherit; }
+.a-gr-name.fehlt { border-color: var(--rot, #c0392b); }
+/* 74-05: čarobnjak Plan pitanja – koraci i izbor skupine */
+.a-schritte { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.a-schritte li { padding: 4px 12px; border-radius: var(--r-pill); border: 1px solid var(--linie); background: var(--flaeche); color: var(--leise); font-weight: 600; font-size: var(--fs-s); }
+.a-schritte li.gotov { color: var(--tinte); }
+.a-schritte li.an { background: var(--tinte); border-color: var(--tinte); color: var(--bg); }
+.a-pl-wahl { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linie); border-radius: var(--r-m); cursor: pointer; }
+.a-pl-wahl.an { border-color: var(--tinte); }
+.a-pl-wahl input { margin-top: 4px; }
+.a-pl-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* 74-06: Plan igre – Stanje igre (dvije pločice na Rutama), sklopljeno „Za testove i ispravke“ */
+.a-kacheln-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 599px) { .a-kacheln-2 { grid-template-columns: minmax(0, 1fr); } }
+.a-test { border-top: 1px solid var(--linie); padding-top: 10px; }
+/* 74-06d: Rute po danima – km u jednom retku (do 9999) */
+.a-tab th.a-nw, .a-tab td.a-nw, .a-tab.a-umbruch td.a-nw { white-space: nowrap; min-width: 5ch; }
+/* 74-06e: Rute po danima – ruta bez lomljenja usred riječi, kolodvori uži i manji */
+.a-tab.a-umbruch td.a-rt-strecke { overflow-wrap: normal; min-width: 14ch; }
+.a-tab.a-umbruch td.a-rt-orte { max-width: 36ch; font-size: var(--fs-xs); color: var(--leise); }
+/* 74-06e: prozor s kartom (components/RutenKarte.tsx) */
+.a-karte-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+.a-rk { width: 100%; height: auto; max-height: 58vh; display: block; }
+.a-rk-nachbar { fill: var(--bg); stroke: var(--linie); stroke-width: 1; }
+.a-rk-land { fill: var(--flaeche); stroke: var(--linie); stroke-width: 1; }
+.a-rk-see { fill: #cfe3f2; stroke: none; }
+.a-rk-kante { stroke: var(--linie); stroke-width: 1.5; }
+.a-rk-route { fill: none; stroke: var(--leise); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 6 4; }
+.a-rk-route.neu { stroke: var(--tinte); stroke-dasharray: none; }
+.a-rk-ort { cursor: pointer; }
+.a-rk-ort:hover circle:last-of-type { stroke-width: 3; }
+.a-rk-text { font-size: 15px; font-weight: 700; fill: var(--tinte); paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px; }
+.a-test > summary { cursor: pointer; }
+.a-test[open] > summary { margin-bottom: 10px; }
+/* 74-05: vlastiti dijalog admina (components/Dialog.tsx) umjesto potvrde preglednika */
+.a-dialog { width: min(460px, calc(100vw - 24px)); border: 1px solid var(--linie); border-radius: var(--r-l); padding: 18px; background: var(--flaeche); color: var(--tinte); box-shadow: var(--schatten); }
+.a-dialog::backdrop { background: var(--overlay, rgba(0, 0, 0, 0.45)); }
+.a-dialog-text { margin: 0; white-space: pre-line; }
+.a-dialog-knoepfe { justify-content: flex-end; }
 
 /* ---------- 45-02c2d: nepovratna radnja ---------- */
 .a-knopf.a-gefahr:not(:disabled) { background: var(--rot, #c0392b); border-color: var(--rot, #c0392b); color: #fff; }
+/* 73-09: gumb koji otvara opasnu radnju (Izbriši dane …, Izbriši račun …, Blokiraj) – crveni obrub kao u igri (72-05); puni crveni ostaje za potvrdu */
+.a-knopf.a-gefahr-rand:not(:disabled) { color: var(--gefahr); border-color: var(--gefahr); background: transparent; }
 
 /* ---------- 45-02c: radnje na kartici igrača – dijelovi jedan ispod drugog s razmakom ---------- */
 .a-stapel > * + * { margin-top: 12px; }
@@ -324,3 +372,106 @@ button.a-kachel.a-kachel-an { border-color: var(--teal); box-shadow: inset 0 0 0
 .a-ed-tab input.a-schmal { width: 6em; }
 .a-ed-tab input:disabled, .a-ed-tab select:disabled { opacity: 0.6; }
 .a-ed-skupno { padding: 8px 12px; border-radius: var(--r-m); background: var(--bg); position: sticky; top: 0; z-index: 2; }
+
+/* 72-09: Editor – popis pitanja: pitanje lijevo i najšire, uski stupci bez prelamanja */
+.a-ed-liste th, .a-ed-liste td { white-space: nowrap; }
+.a-tab.a-ed-liste th.a-ed-frage, .a-tab.a-ed-liste td.a-ed-frage { text-align: left; white-space: normal; overflow-wrap: break-word; width: 100%; min-width: 16em; }
+/* tablica odgovora: uža polja, gumb „Isključi“ ne odrezan */
+/* 73-10: naziv i aliasi zauzimaju prazan prostor (prije 12em / 16em – „Rüsselsheim am Main“ odrezan) */
+.a-ed-tab { width: 100%; }
+.a-ed-tab td:nth-child(2) { width: 38%; }
+.a-ed-tab td:nth-child(3) { width: 34%; }
+.a-ed-tab td:nth-child(2) input, .a-ed-tab td:nth-child(3) input { width: 100%; min-width: 12em; box-sizing: border-box; }
+.a-ed-tab td:last-child { text-align: right; }
+.a-tab tr.a-ed-geaendert td { background: color-mix(in srgb, var(--gelb) 14%, transparent); }
+.a-tab tr.a-ed-geaendert td:first-child { box-shadow: inset 3px 0 0 var(--gelb); }
+/* 72-09: mobitel – popis kao kartice (šifra + pitanje + brojevi s natpisom); polja filtra pune širine */
+@media (max-width: 599px) {
+  .a-filter > label, .a-filter > .a-sp-feld { flex: 1 1 100%; min-width: 0; }
+  .a-filter select, .a-filter input { width: 100%; max-width: 100%; min-width: 0; }
+  .a-ed-liste thead { display: none; }
+  .a-ed-liste, .a-ed-liste tbody { display: block; }
+  .a-ed-liste tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--linie); }
+  .a-tab.a-ed-liste td { border: 0; padding: 0; text-align: left; }
+  .a-tab.a-ed-liste td.a-ed-frage { flex: 1 1 100%; order: 3; min-width: 0; width: auto; }
+  .a-ed-liste td[data-label] { order: 4; font-size: var(--fs-xs); }
+  .a-ed-liste td[data-label]::before { content: attr(data-label) " "; color: var(--leise); }
+  .a-ed-liste .a-ed-mob-aus { display: none; }
+}
+
+/* 72-10: Odgovori – AI blok sklopiv; razlog odbijanja kao ostala polja; gumbi odluke se ne režu */
+.a-ki-zu { gap: 0; }
+.a-als select { font: inherit; color: var(--tinte); padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-entscheid { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.a-entscheid-knopf { text-align: center; overflow-wrap: anywhere; }
+
+/* 72-12: izgled i navigacija admina */
+/* zaglavlje na mobitelu u jednom retku: logo · ? · ☰ (igra, jezik, e-pošta i odjava iza ☰); na računalu sve vidljivo */
+.a-nur-mobil, .a-kopf-menue-knopf { display: none; }
+@media (max-width: 899px) {
+  .a-kopf { flex-wrap: wrap; }
+  .a-marke { flex: 1; }
+  .a-nur-mobil, .a-kopf-menue-knopf { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); }
+  .a-kopf-rechts { display: none; flex-basis: 100%; margin-left: 0; padding-top: 6px; border-top: 1px solid var(--linie); }
+  .a-kopf-rechts.offen { display: flex; }
+  .a-kopf-rechts.offen .a-email { display: inline; }
+}
+/* poveznice u stilu sustava (ne zadana plava preglednika) */
+.a-inhalt a:not(.a-knopf):not(.a-reiter-punkt):not(.a-navi-punkt) { color: var(--link); text-underline-offset: 2px; }
+/* polja za datum i izbornici bez vlastitog stila (Odgovori dana, Partneri, Generator, Testni podaci) – isti izgled kao filtri */
+:where(.a-inhalt) :where(input[type="date"], select) { font: inherit; color: var(--tinte); padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); min-height: 40px; }
+/* Partneri: tablica zauzetosti – prvi stupac („Mjesto“ / vozilo) zamrznut pri vodoravnom pomicanju */
+.a-raster th:first-child, .a-raster td:first-child { position: sticky; left: 0; z-index: 1; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie); }
+/* 73-10: kvačica lijevo od natpisa u istom retku (i u stupčastim poljima filtra; prije iznad natpisa, na mobitelu široka 100 %) */
+.a-filter label.a-zeile, .a-filter label:has(> input[type="checkbox"]), .a-als:has(> input[type="checkbox"]) { flex-direction: row; align-items: center; gap: 8px; color: var(--tinte); }
+.a-filter input[type="checkbox"], .a-filter input[type="radio"], .a-zeile > input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; padding: 0; flex: none; margin: 0; }
+/* 73-10: Partneri – 12 tjedana stane na 1280 px (uže ćelije, naziv zakupa skraćen „…“; puni naziv u title), zaglavlja u dva reda */
+.a-raster th, .a-raster td { padding: 4px 4px; }
+.a-raster th { white-space: normal; line-height: 1.25; }
+.a-raster .a-zelle { min-width: 36px; max-width: 62px; padding: 0 2px; }
+.a-raster td:first-child, .a-raster th:first-child { padding-left: 8px; }
+/* 73-10: Jezici u igri – veća kvačica; na mobitelu kartica po jeziku (naziv preko cijele širine, vrijednosti s natpisom u 3 stupca) */
+.a-sprachen input[type="checkbox"] { width: 22px; height: 22px; cursor: pointer; }
+@media (max-width: 699px) {
+  .a-sprachen thead { display: none; }
+  .a-sprachen tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+  .a-sprachen td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  .a-sprachen td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .a-sprachen td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-xs); color: var(--leise); font-weight: 400; }
+}
+a.a-kachel { color: inherit; text-decoration: none; } /* 73-10: pločice-poveznice na Danas */
+/* 73-10: Brojevi – natpis pločice uvijek dva retka visine, pa su brojevi u istom redu poravnati */
+@media (min-width: 700px) { .a-kacheln-viele .a-kachel > .a-leise:first-child { min-height: 2.7em; } }
+/* 73-10: mobitel – odgovor kao kartica: šifra + naziv, aliasi, zatim razina · učestalost · izvor · Isključi (bez vodoravnog pomaka) */
+@media (max-width: 699px) {
+  .a-ed-tab thead { display: none; }
+  .a-ed-tab, .a-ed-tab tbody { display: block; width: 100%; }
+  .a-ed-tab tr { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+  .a-tab.a-ed-tab td { border: 0; padding: 0; text-align: left; width: auto; white-space: normal; }
+  .a-ed-tab td:nth-child(2) { grid-column: 2 / -1; }
+  .a-ed-tab td:nth-child(3) { grid-column: 1 / -1; }
+  .a-ed-tab td:nth-child(2) input, .a-ed-tab td:nth-child(3) input { min-width: 0; }
+  .a-ed-tab td[data-label]::before { content: attr(data-label); display: block; font-size: var(--fs-xs); color: var(--leise); }
+  .a-ed-tab td:nth-child(4) { grid-column: 1 / 2; }
+  .a-ed-tab td:last-child { grid-column: 1 / -1; text-align: right; }
+}
+/* 73-10: mobitel – naslov AI provjere: „AI provjera ⓘ … Sklopi“ u prvom redu, jezik u drugom */
+@media (max-width: 599px) {
+  .a-ki h2 { flex-wrap: wrap; }
+  .a-ki h2 > .a-ki-sprache { order: 10; flex-basis: 100%; }
+}
+/* 73-10: Brojevi na mobitelu – polja filtra sklopljena iza gumba „Filtar“; brzi rasponi (7 / 30 / 90) i izvoz odmah vidljivi */
+.a-z-filter-knopf { display: none; }
+@media (max-width: 599px) {
+  .a-z-filter-knopf { display: inline-flex; align-items: center; }
+  .a-z-filter:not(.auf) > label { display: none; }
+}
+
+/* 57-10: prekidač „Aktivna (u igri)“ – velik i jasan (Mreža › igra) */
+.a-regel-wert .a-aktiv-schalter { display: inline-flex; align-items: center; gap: 12px; min-height: var(--tap); padding: 10px 20px 10px 12px; font: inherit; font-weight: 700; font-size: 1.05rem; color: var(--leise); background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--r-pill); cursor: pointer; }
+.a-aktiv-knopf { position: relative; flex: none; width: 48px; height: 26px; border-radius: 13px; background: var(--linie); transition: background 0.15s; }
+.a-aktiv-knopf::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: transform 0.15s; }
+.a-aktiv-schalter.an { color: var(--uspjeh); border-color: var(--uspjeh); }
+.a-aktiv-schalter.an .a-aktiv-knopf { background: var(--uspjeh); }
+.a-aktiv-schalter.an .a-aktiv-knopf::after { transform: translateX(22px); }
+.a-aktiv-schalter:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }

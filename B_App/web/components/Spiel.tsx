@@ -7,9 +7,9 @@
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, tageLaden, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, tageLaden, inhaltGruppeName, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga } from "@/lib/liga";
+import { HAUPT, LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
@@ -20,7 +20,7 @@ import { Fuss, Kopf, Marke, TestTag } from "./Teile";
 import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
 import { LernenAnsicht } from "./Lernen";
-import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweis, bereichZeigen, hinweisMerken } from "./Konto";
+import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweisTeile, bereichZeigen, hinweisMerken } from "./Konto";
 import Partie from "./spiel/Partie";
 import { DUELL_OEFFNEN, type DuellOeffnen } from "./Duell";
 import { SpielerKarteHost } from "./SpielerKarte";
@@ -42,7 +42,11 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
   lernen: "lernen.titel",
 };
 // stranica otvorena izravno (adresa, Reisen, e-pošta): karta i Erfolge su pod Fahrgast (26. 11. 2026: „Mehr“ više nema)
-const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" || a === "statistik" ? ["fahrgast"] : []);
+// 72-05: i Fahrgast / upute otvoreni izravno imaju put „‹ Heute › …“ (na mobitelu inače bez puta, a u donjoj navigaciji ništa označeno)
+// 73-08: put = mjesto u strukturi (glavna stranica › Fahrgast › podstranica, najviše tri razine), ne povijest kojom je igrač došao
+const strukturPfad = (a: Ansicht, wurzel: Ansicht): Ansicht[] =>
+  a === "karte" || a === "erfolge" || a === "statistik" ? [wurzel, "fahrgast"] : a === "fahrgast" || a === "regeln" || a === "mehr" ? [wurzel] : [];
+const standardPfad = (a: Ansicht): Ansicht[] => strukturPfad(a, "heute");
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
 import { PSEUDO, inhaltGewaehlt, inhaltMerken, inhaltSprache, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
@@ -160,7 +164,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
       zusammenfuehren()
         .then((r) => {
           if (!r) return;
-          hinweisMerken(anmeldeHinweis(r));
+          hinweisMerken(anmeldeHinweisTeile(r));
           window.location.reload();
         })
         .catch(() => {});
@@ -183,7 +187,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         </header>
         <section className="karte-text">
           <p className="meldung">{fehler}</p>
-          <button className="knopf" onClick={() => wechseln("de", true)}>
+          <button className="knopf" onClick={() => wechseln(HAUPT.id, true)}>
             {t("spiel.zur_bundesliga")}
           </button>
         </section>
@@ -280,11 +284,7 @@ function SpielAnsicht() {
     // glavna stranica: bez puta; podstranica: put = dosadašnji put + stranica s koje se dolazi (bez ponavljanja)
     let p: Ansicht[] = [];
     if (neuPfad) p = neuPfad;
-    else if (!OBEN.includes(a)) {
-      const lanac = OBEN.includes(jetzt) ? [jetzt] : a === jetzt ? alt : [...alt, jetzt];
-      const k = lanac.indexOf(a);
-      p = k >= 0 ? lanac.slice(0, k) : lanac;
-    }
+    else if (!OBEN.includes(a)) p = a === jetzt ? alt : strukturPfad(a, OBEN.includes(jetzt) ? jetzt : (alt[0] ?? "heute"));
     setAnsicht(a);
     setPfad(p);
     const q = new URLSearchParams(window.location.search);
@@ -296,15 +296,13 @@ function SpielAnsicht() {
     window.scrollTo(0, 0);
     versionBeiWechsel(); // Sprint 40: nova verzija pri promjeni prikaza (ako ništa nije u tijeku)
   }, []);
-  // korak puta: unutar igre natrag kroz povijest (kao tipka „natrag“), inače (stranica otvorena izravno) zamjena adrese
+  // korak puta: 73-08 – put je struktura, ne povijest, pa se ide na tu stranicu (novi unos u povijesti), a ne n koraka natrag
   const pfadGehen = useCallback(
     (k: number) => {
       const { pfad: p } = stand.current;
       const ziel = p[k];
       if (!ziel) return;
-      const st = window.history.state as { app?: boolean } | null;
-      if (st?.app) window.history.go(-(p.length - k));
-      else ansichtSetzen(ziel, true, p.slice(0, k));
+      ansichtSetzen(ziel, false, p.slice(0, k));
     },
     [ansichtSetzen]
   );
@@ -384,7 +382,12 @@ function SpielAnsicht() {
         <section className="karte-text">
           <h1 className="ansicht-titel">{t("spiel.tag_nr", { n: tagNr })}</h1>
           <p>
-            {D.tage[tagNr - 1] ? t("spiel.fahrplan_ungueltig", { fehler: planFehler }) : t("spiel.kein_fahrplan")}{" "}
+            {/* 75-02: ciljna skupina igrača nema pitanja za ovaj dan – prepoznata skupina, bez zamjene */}
+            {D.tage[tagNr - 1]?.ohne_gruppe
+              ? t("spiel.keine_fragen_gruppe", { gruppe: inhaltGruppeName() })
+              : D.tage[tagNr - 1]
+                ? t("spiel.fahrplan_ungueltig", { fehler: planFehler })
+                : t("spiel.kein_fahrplan")}{" "}
             {D.tage.length ? t("spiel.vorbereitet_tage", { n: D.tage.length }) : ""}
           </p>
           {TESTMODUS && D.tage.length > 0 && <TestTag tagNr={Math.min(Math.max(tagNr, 1), D.tage.length)} wechsleTag={wechsleTag} />}

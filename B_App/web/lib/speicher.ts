@@ -11,7 +11,7 @@ export type TagesErgebnis = {
   hin: Teilwertung;
   km2: number;
   moeglich: number;
-  proz: number; // km2 / moeglich
+  proz: number; // % prijeđene trase po km (73-02; prije km2 / moeglich)
   felder: string[]; // sva osvojena polja dana
 };
 

@@ -60,6 +60,7 @@ export type Tag = {
   ziel: string;
   trasse: Trasse;
   fragen: Frage[];
+  ohne_gruppe?: string; // 75-02: ciljna skupina igrača za ovaj dan nema pitanja (igra pokazuje poruku, bez zamjene)
 };
 
 // Sprint 10b: izdanje igre (content/spiele.yaml)

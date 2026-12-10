@@ -69,8 +69,9 @@ function Einfuehrung({ fertig }: { fertig: () => void }) {
           <span aria-hidden>🗺️</span> {t("intro.p3")}
         </li>
       </ol>
-      <button className="knopf haupt gross" onClick={fertig}>
-        {t("intro.los")}
+      {/* 72-01: uvod samo zatvara – zato „Verstanden“ kao sporedan gumb; glavni ostaje „Abfahrt in X“ */}
+      <button className="knopf" onClick={fertig}>
+        {t("intro.verstanden")}
       </button>
     </section>
   );
@@ -159,6 +160,25 @@ export default function Partie({
       vv?.removeEventListener("resize", nachOben);
     };
   }, [tippt]);
+  // 72-01: preskakanje pitanja traži drugi dodir u roku od 3 s
+  const [skipSicher, setSkipSicher] = useState(false);
+  useEffect(() => setSkipSicher(false), [i]);
+  // 73-05: pitanje bez odgovora – isteklo vrijeme ili preskočeno (samo za poruku nakon pitanja, ne sprema se)
+  const ohneGrund = useRef<Record<number, "zeit" | "skip">>({});
+  // 73-05 (odluka Kresimira 8. 12. 2026): izlaz iz vožnje između pitanja, s potvrdom – ostala pitanja bez odgovora
+  const [beendenFrage, setBeendenFrage] = useState(false);
+  useEffect(() => setBeendenFrage(false), [i]);
+  // 73-05: dok server provjerava vožnju dana, početna se ne prikazuje (rezervirano mjesto) – bez skoka na uvod ili rezultat; najviše 3 s
+  const [startZeigen, setStartZeigen] = useState(!SERVER_AKTIV);
+  useEffect(() => {
+    const t = window.setTimeout(() => setStartZeigen(true), 3000);
+    return () => window.clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (!skipSicher) return;
+    const t = window.setTimeout(() => setSkipSicher(false), 3000);
+    return () => window.clearTimeout(t);
+  }, [skipSicher]);
   const posVor = useRef(0);
   // Test 24. 11. 2026 (odluke Kresimira): bez međuzaslona – nakon odgovora odmah sljedeće pitanje; vozilo vozi na maloj karti
   // za vrijeme čitanja, a ispod karte stoji obavijest o prethodnom odgovoru (rezultat + novi kolodvori)
@@ -171,6 +191,9 @@ export default function Partie({
   const datum = datumFuerTag(tagNr);
   const sperre = useSperre(); // 45-02c2c: vlastita blokada (tvrda zaključava službenu vožnju)
   const [speicher, setSpeicher] = useState<Speicher>(SERVER_AKTIV ? "pruefe" : "lokal");
+  useEffect(() => {
+    if (speicher !== "pruefe") setStartZeigen(true);
+  }, [speicher]);
   const [stand, setStand] = useState<number | null>(null); // 03d: zadnje dohvaćanje službene vožnje („Stand“)
   const [nbNeu, setNbNeu] = useState<string | null>(null); // 03d: preračun koji igrač još nije potvrdio
   const [serverMeldung, setServerMeldung] = useState<string | null>(null);
@@ -467,8 +490,11 @@ export default function Partie({
       setPhase("frage");
       setDeadline(Date.now() + R.zeit_pro_frage_s * 1000);
       setJetzt(Date.now());
-    } else if (phase === "frage" && jetzt >= deadline && deadline > 0) abschliessen(null);
-  }, [jetzt, deadline, phase, R.zeit_pro_frage_s, abschliessen]);
+    } else if (phase === "frage" && jetzt >= deadline && deadline > 0) {
+      ohneGrund.current[i] = "zeit";
+      abschliessen(null);
+    }
+  }, [jetzt, deadline, phase, R.zeit_pro_frage_s, abschliessen, i]);
 
   // Sprint 26 (A4, odluka Kresimira 24. 11. 2026): polje otvoreno već za vrijeme čitanja; 30 s kreće nakon 5 s
   useEffect(() => {
@@ -513,10 +539,16 @@ export default function Partie({
 
   // polja osvojena ovim odgovorom
   const neuJetzt = phase === "fahrt" || phase === "karte" ? neueFelder(hinFolge, posVor.current, posZiel, LEER) : [];
+  // 72-02: pozdrav kolodvora tek kad vlak stvarno prođe kolodvor (polje se osvaja ranije, na granici polja)
+  const angekommen = phase === "karte" ? pfad.filter((p) => p.id && p.id !== sel.von && p.km > posVor.current + 0.01 && p.km <= posZiel + 0.01).map((p) => p.id) : [];
 
   function frageStarten(n: number) {
-    if (n === 0)
+    if (n === 0) {
       klangVorladen(["zu_fuss", "fahrrad", "bus", "auto", "zug", "schnellzug", "flugzeug", "rakete", "signal", "ziel", "radar", "erfolg"]);
+      ohneGrund.current = {};
+    }
+    // 73-05: na dodirnom zaslonu pitanje odmah u izgledu „tipka“ (polje dobiva fokus tek nakon prvog iscrtavanja – bez međustanja)
+    if (window.matchMedia("(pointer: coarse)").matches) setTippt(true);
     setI(n);
     setTestInfo(null);
     setPhase("lesen");
@@ -536,6 +568,22 @@ export default function Partie({
   weiterRef.current = weiter;
   function weiter() {
     if (i + 1 < fragen.length) return frageStarten(i + 1);
+    hinAbschliessen(erg);
+  }
+
+  // 73-05: izlaz iz vožnje nakon potvrde – ostala pitanja bez odgovora (kao preskočena), vožnja se odmah završava i predaje
+  function fahrtBeenden() {
+    if (phase === "fahrt") {
+      setPosAnim(posZiel);
+      setPos(posZiel);
+    }
+    const voll = fragen.map((_, k) => erg[k] ?? { antwort: null, fahrzeug: null, km: 0, versuche: [] });
+    setErg(voll);
+    setBeendenFrage(false);
+    hinAbschliessen(voll);
+  }
+
+  function hinAbschliessen(erg: Ergebnis[]) {
     const e = endeBerechnen(summe(erg), { netz: D.netz, pfad, folge: hinFolge, FM, R, von: sel.von });
     const p = e.radar ? 0 : e.km;
     setHinEnde(e);
@@ -547,10 +595,10 @@ export default function Partie({
     else if (e.station === sel.nach) klang("ziel"); // Sprint 24: stigao na cilj
     speichern({ von: sel.von, nach: sel.nach, hin: erg, hinEnde: e, phase: "ende" });
     ergebnisMerken(e);
-    hinEinreichen(); // i „geblitzt“ se sprema u povijest
+    hinEinreichen(erg); // i „geblitzt“ se sprema u povijest
   }
 
-  function hinEinreichen() {
+  function hinEinreichen(erg: Ergebnis[]) {
     if (!SERVER_AKTIV) return;
     if (zust.current.spass) return setSpeicher("spass");
     einreichen({
@@ -566,6 +614,7 @@ export default function Partie({
 
   // Abfahrt: nakon službene vožnje dana (ili za drugi dan od današnjeg) runda je samo za zabavu
   function hinStarten() {
+    if (!introGesehen) introFertig(); // 72-01: uvod samo prije prve vožnje, i kad ga igrač nije zatvorio
     if (SERVER_AKTIV) {
       const sp = zust.current.offiziell || !heute;
       spassSetzen(sp);
@@ -775,7 +824,7 @@ export default function Partie({
   if (phase === "start") {
     return (
       // 37-11 (odluka Kresimira 27. 11. 2026): početna „čisto i jednako svugdje“ – jedan stupac i na računalu, bez stalne karte lijevo
-      <main className="seite ohne-karte start-seite">
+      <main className={startZeigen ? "seite ohne-karte start-seite" : "seite ohne-karte start-seite start-laedt"} aria-busy={!startZeigen}>
         {kopf}
         {/* Sprint 27 (A1, odluka Kresimira 24. 11. 2026): pri prvom dolasku uvod u 3 koraka */}
         {!introGesehen && <Einfuehrung fertig={introFertig} />}
@@ -871,8 +920,14 @@ export default function Partie({
             erg={erg}
             rechts={
               vorschlag == null ? (
-                <button type="button" className="knopf-pille" disabled={prueft} onClick={() => abschliessen(null)}>
-                  {t("frage.naechste")}
+                // 72-01: „Überspringen“ (ne „Nächste Frage“ – to je natpis za „dalje“ nakon odgovora), drugi dodir potvrđuje
+                <button
+                  type="button"
+                  className={skipSicher ? "knopf-pille skip-sicher" : "knopf-pille"}
+                  disabled={prueft}
+                  onClick={() => (skipSicher ? ((ohneGrund.current[i] = "skip"), abschliessen(null)) : setSkipSicher(true))}
+                >
+                  {skipSicher ? t("frage.ueberspringen_sicher") : t("frage.ueberspringen")}
                 </button>
               ) : null
             }
@@ -886,7 +941,14 @@ export default function Partie({
           )}
           <div className={lesen ? "uhr lesen" : rest < 8 ? "uhr knapp" : "uhr"}>
             <div style={{ width: `${lesen ? 100 : (rest / gesamt) * 100}%` }} />
-            <span>{t("einheit.sekunden", { n: lesen ? R.zeit_pro_frage_s : Math.ceil(rest) })}</span>
+            {/* 72-01: za vrijeme čitanja vidi se kad kreće vrijeme */}
+            <span>{lesen ? t("frage.uhr_startet", { z: R.zeit_pro_frage_s, n: Math.ceil(rest) }) : t("einheit.sekunden", { n: Math.ceil(rest) })}</span>
+            {/* 73-05: tamni tekst na praznom dijelu, svijetli samo preko trake (prije bijelo na svijetlom u zadnjoj sekundi) */}
+            {!lesen && (
+              <span className="uhr-hell" aria-hidden style={{ clipPath: `inset(0 ${100 - (rest / gesamt) * 100}% 0 0)` }}>
+                {t("einheit.sekunden", { n: Math.ceil(rest) })}
+              </span>
+            )}
           </div>
           {vorschlag != null ? (
             <div className="vorschlag" onKeyDown={(e) => e.key === "Escape" && vorschlagAntwort(false)}>
@@ -930,7 +992,7 @@ export default function Partie({
           {meldung && <p className="meldung">{meldung}</p>}
           {TESTMODUS && testInfo && <p className="leise klein">{t("test.erkennung", { info: testInfo })}</p>}
           {ergebnis?.versuche?.length ? <p className="versuche">{t("antwort.abgelehnt", { liste: ergebnis.versuche.map((v) => v.text).join(", ") })}</p> : null}
-          {/* „Nächste Frage“ (odustajanje = Signalstörung) je gore uz brojač; do kraja vremena može se i dalje upisivati */}
+          {/* „Überspringen“ (odustajanje = Signalstörung) je gore uz brojač; do kraja vremena može se i dalje upisivati */}
         </section>
       </main>
     );
@@ -946,6 +1008,30 @@ export default function Partie({
         {kopf}
         {/* 69: ponovna vožnja se može prekinuti i između pitanja */}
         {abbrechenKnopf && <p className="wo">{abbrechenKnopf}</p>}
+        {/* 73-05 (odluka Kresimira 8. 12. 2026): izlaz iz vožnje (i službene) – drugi korak s jasnom posljedicom */}
+        {!abbrechenKnopf && !zuende && !beendenFrage && (
+          <p className="wo">
+            <button type="button" className="knopf-pille spass-abbrechen" onClick={() => setBeendenFrage(true)}>
+              {t("fahrt.beenden")}
+            </button>
+          </p>
+        )}
+        {!abbrechenKnopf && !zuende && beendenFrage && (
+          <section className="kasten beenden-frage" role="alertdialog" aria-labelledby="beenden-text">
+            <p id="beenden-text">
+              {t("fahrt.beenden_frage")}
+              {SERVER_AKTIV && heute && !spass ? ` ${t("fahrt.beenden_offiziell")}` : ""}
+            </p>
+            <div className="zeile">
+              <button type="button" className="knopf gefahr" onClick={fahrtBeenden}>
+                {t("fahrt.beenden_ja")}
+              </button>
+              <button type="button" className="knopf" autoFocus onClick={() => setBeendenFrage(false)}>
+                {t("fahrt.weiterfahren")}
+              </button>
+            </div>
+          </section>
+        )}
         {/* Test 24. 11. 2026 (odluka Kresimira, po uzoru na dokle.eu): velika karta s vožnjom, ispod kartica rezultata */}
         <KartenRahmen
           pfad={pfad}
@@ -957,7 +1043,8 @@ export default function Partie({
           setKamera={setKamera}
           hier={hier}
           // Sprint 60: cilj je skriven do kraja vožnje – na karti samo prijeđeni km
-          schild={posAnim >= L ? t("fahrt.ziel_erreicht_schild") : t("fahrt.gefahren", { km: kmText(posAnim) })}
+          // 73-05: oznaka u jednom retku – uz mjesto samo km
+          schild={posAnim >= L ? t("fahrt.ziel_erreicht_schild") : kmText(posAnim)}
           verdeckt={!hinEnde}
           reichweite={phase === "karte" && i + 1 < fragen.length ? { faktor, ziel: L } : null}
           ich={ich}
@@ -980,8 +1067,10 @@ export default function Partie({
               · <span className="plus">+{kmText(e.km)}</span>
             </p>
           ) : (
+            // 73-05: istek vremena i preskakanje različitim riječima (zvuk ostaje „Signalstörung“)
             <p>
-              <span className="emoji">⚠️</span> {t("fahrt.signalstoerung")}
+              <span className="emoji">{ohneGrund.current[i] === "zeit" ? "⏱️" : "⚠️"}</span>{" "}
+              {e?.antwort == null && ohneGrund.current[i] ? t(ohneGrund.current[i] === "zeit" ? "fahrt.zeit_abgelaufen" : "fahrt.uebersprungen") : t("fahrt.signalstoerung")}
             </p>
           )}
           {/* Sprint 23: sponzor vozila toga dana (vozilo ostaje neutralno) */}
@@ -1001,9 +1090,9 @@ export default function Partie({
               {pos >= L ? t("fahrt.ziel_erreicht") : ""}
             </p>
           )}
-          {phase === "karte" && (neuJetzt.length > 0 || pos >= L) && (
+          {phase === "karte" && (angekommen.length > 0 || pos >= L) && (
             <div className="karte-text">
-              {neuJetzt.map((id) => (
+              {angekommen.map((id) => (
                 <StadtKarte key={id} id={id} name={ST[id].name} />
               ))}
               {pos >= L && <p className="ziel-text">{t("fahrt.ziel_erreicht")}</p>}

@@ -97,6 +97,8 @@ const spieleInfo = (spiel.spiele ?? [{ id: "de", name: "WieWeit?", kurz: "WieWei
   // 44-04: „/“ po jeziku preglednika i poddomene-ulazi (index.ts)
   ...(s.sprache ? { sprache: s.sprache } : {}),
   ...(s.einstieg ? { einstieg: s.einstieg } : {}),
+  ...(s.land ? { land: s.land } : {}), // 57-08: zemlja karte (schema.org na stranici kolodvora)
+  ...(s.zeitzone ? { zeitzone: s.zeitzone } : {}), // 57-09: dan igre po zoni karte (Reisen)
 }));
 const orte = {};
 const karten = {};
@@ -135,6 +137,7 @@ for (const s of spieleInfo) {
       lat: g.lat,
       lon: g.lon,
       ...(g.wiki || md?.wiki ? { w: g.wiki ?? md.wiki } : {}),
+      ...(g.wd ? { q: g.wd } : {}), // 57-08: Q-broj → Wikipedia na jeziku stranice
       s: {},
     };
     if (t && !orte[o.id].tx) Object.assign(orte[o.id], { tx: t.text, g: t.gruss });

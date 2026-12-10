@@ -1,0 +1,91 @@
+# 57-10 (Kresimir 9. 12. 2026: „manje kolodvora, ali razmaknuti barem 30–50 km“): prorijeđeno na najmanje 40 km između kolodvora
+# (ikonska mjesta uvijek ostaju; ostali po veličini). Izbačeno 29: reading, portsmouth, dover, colchester, isle_of_wight, bristol, bournemouth, salisbury, torquay, penzance, coventry, nottingham, derby, worcester, hereford, stratford, bangor, leeds, blackpool, lancaster, durham, chester, perth, stirling, st_andrews, aviemore, lisburn, armagh, coleraine.
+# Izbačeni ostaju u bazi s aktiv = false (tekstovi i Wikidata sačuvani); trajekti i zabranjene veze prema njima uklonjeni.
+# Sprint 57-05 (9. 12. 2026) – NACRT za pregled (Kresimir): kolodvori glavne igre gb (Velika Britanija), prvo punjenje mreže.
+# Izvor istine nakon punjenja je baza (netz_orte / netz_kanten, admin Sadržaj › Mreža) – ova datoteka služi samo za prvo punjenje
+# (tools/netz.py gb → netz_gb.yaml → npm run supabase:netz -- --spiel gb).
+# land = regija (6): SC Scotland · NE North of England · MW Midlands & Wales · SW South West · LS London & South East (s istokom) · NI Northern Ireland
+# Ujedinjeno Kraljevstvo sa Sjevernom Irskom (Kresimir 9. 12.: „trajektom, kako se i putuje – ako je u sastavu Britanije, onda je imamo i u karti“).
+# typ: metropole (London, Birmingham, Manchester, Glasgow) | grossstadt (≥ 100.000) | stadt | natur (turistička / ikonska točka, otoci)
+# einwohner_tsd: zaokruženo (grad), samo za veličinu na karti. wikipedia: naslov na en.wikipedia.org kad se razlikuje od imena.
+# faehren: trajektne linije – ulaze u mrežu kao obične veze (na karti isprekidano).
+
+faehren:
+  - [thurso, kirkwall]            # Scrabster – Stromness (Orkney)
+  - [stranraer, belfast]          # Cairnryan – Belfast
+
+verbotene_verbindungen:         # dopuna nakon prvog izračuna mreže (veze preko mora i ušća bez mosta / trajekta)
+  - [taunton, cardiff]   # Bristolski kanal
+  - [holyhead, newry]   # Irsko more
+  - [oban, giants_causeway]   # more
+  - [skye, ullapool]   # more
+
+orte:
+  # London & South East (s istokom Engleske)
+  - { id: london, name: "London", land: LS, lat: 51.507, lon: -0.128, einwohner_tsd: 8900, typ: metropole }
+  - { id: brighton, name: "Brighton", land: LS, lat: 50.822, lon: -0.137, einwohner_tsd: 290, typ: grossstadt, wikipedia: "Brighton and Hove" }
+  - { id: oxford, name: "Oxford", land: LS, lat: 51.752, lon: -1.258, einwohner_tsd: 160, typ: grossstadt }
+  - { id: southampton, name: "Southampton", land: LS, lat: 50.910, lon: -1.404, einwohner_tsd: 250, typ: grossstadt }
+  - { id: canterbury, name: "Canterbury", land: LS, lat: 51.280, lon: 1.080, einwohner_tsd: 55, typ: stadt }
+  - { id: cambridge, name: "Cambridge", land: LS, lat: 52.205, lon: 0.122, einwohner_tsd: 145, typ: grossstadt }
+  - { id: milton_keynes, name: "Milton Keynes", land: LS, lat: 52.041, lon: -0.759, einwohner_tsd: 230, typ: grossstadt }
+  - { id: norwich, name: "Norwich", land: LS, lat: 52.630, lon: 1.297, einwohner_tsd: 145, typ: grossstadt }
+  - { id: ipswich, name: "Ipswich", land: LS, lat: 52.059, lon: 1.155, einwohner_tsd: 140, typ: grossstadt }
+  - { id: hastings, name: "Hastings", land: LS, lat: 50.854, lon: 0.573, einwohner_tsd: 92, typ: stadt }
+  # South West
+  - { id: bath, name: "Bath", land: SW, lat: 51.381, lon: -2.359, einwohner_tsd: 95, typ: stadt, wikipedia: "Bath, Somerset" }
+  - { id: exeter, name: "Exeter", land: SW, lat: 50.718, lon: -3.534, einwohner_tsd: 130, typ: grossstadt }
+  - { id: plymouth, name: "Plymouth", land: SW, lat: 50.376, lon: -4.143, einwohner_tsd: 265, typ: grossstadt }
+  - { id: stonehenge, name: "Stonehenge", land: SW, lat: 51.179, lon: -1.826, einwohner_tsd: 1, typ: natur }
+  - { id: gloucester, name: "Gloucester", land: SW, lat: 51.864, lon: -2.244, einwohner_tsd: 130, typ: grossstadt }
+  - { id: swindon, name: "Swindon", land: SW, lat: 51.558, lon: -1.782, einwohner_tsd: 185, typ: grossstadt }
+  - { id: taunton, name: "Taunton", land: SW, lat: 51.015, lon: -3.101, einwohner_tsd: 60, typ: stadt }
+  - { id: weymouth, name: "Weymouth", land: SW, lat: 50.614, lon: -2.457, einwohner_tsd: 53, typ: stadt, wikipedia: "Weymouth, Dorset" }
+  - { id: truro, name: "Truro", land: SW, lat: 50.263, lon: -5.051, einwohner_tsd: 19, typ: stadt }
+  # Midlands & Wales
+  - { id: birmingham, name: "Birmingham", land: MW, lat: 52.486, lon: -1.890, einwohner_tsd: 1150, typ: metropole }
+  - { id: leicester, name: "Leicester", land: MW, lat: 52.637, lon: -1.135, einwohner_tsd: 370, typ: grossstadt }
+  - { id: stoke, name: "Stoke-on-Trent", land: MW, lat: 53.003, lon: -2.180, einwohner_tsd: 255, typ: grossstadt }
+  - { id: shrewsbury, name: "Shrewsbury", land: MW, lat: 52.707, lon: -2.754, einwohner_tsd: 75, typ: stadt }
+  - { id: lincoln, name: "Lincoln", land: MW, lat: 53.230, lon: -0.540, einwohner_tsd: 100, typ: grossstadt, wikipedia: "Lincoln, England" }
+  - { id: peterborough, name: "Peterborough", land: LS, lat: 52.573, lon: -0.250, einwohner_tsd: 215, typ: grossstadt }
+  - { id: cardiff, name: "Cardiff", land: MW, lat: 51.481, lon: -3.179, einwohner_tsd: 365, typ: grossstadt }
+  - { id: swansea, name: "Swansea", land: MW, lat: 51.621, lon: -3.944, einwohner_tsd: 245, typ: grossstadt }
+  - { id: aberystwyth, name: "Aberystwyth", land: MW, lat: 52.415, lon: -4.082, einwohner_tsd: 19, typ: stadt }
+  - { id: holyhead, name: "Holyhead", land: MW, lat: 53.309, lon: -4.633, einwohner_tsd: 11, typ: stadt }
+  - { id: snowdonia, name: "Snowdonia (Betws-y-Coed)", land: MW, lat: 53.093, lon: -3.800, einwohner_tsd: 1, typ: natur, wikipedia: "Eryri" }
+  # North of England
+  - { id: manchester, name: "Manchester", land: NE, lat: 53.481, lon: -2.243, einwohner_tsd: 2800, typ: metropole }
+  - { id: liverpool, name: "Liverpool", land: NE, lat: 53.408, lon: -2.991, einwohner_tsd: 500, typ: grossstadt }
+  - { id: sheffield, name: "Sheffield", land: NE, lat: 53.381, lon: -1.470, einwohner_tsd: 580, typ: grossstadt }
+  - { id: newcastle, name: "Newcastle upon Tyne", land: NE, lat: 54.978, lon: -1.618, einwohner_tsd: 300, typ: grossstadt }
+  - { id: york, name: "York", land: NE, lat: 53.960, lon: -1.081, einwohner_tsd: 200, typ: grossstadt }
+  - { id: hull, name: "Hull", land: NE, lat: 53.745, lon: -0.337, einwohner_tsd: 265, typ: grossstadt, wikipedia: "Kingston upon Hull" }
+  - { id: preston, name: "Preston", land: NE, lat: 53.763, lon: -2.703, einwohner_tsd: 150, typ: grossstadt, wikipedia: "Preston, Lancashire" }
+  - { id: carlisle, name: "Carlisle", land: NE, lat: 54.892, lon: -2.934, einwohner_tsd: 75, typ: stadt }
+  - { id: windermere, name: "Windermere (Lake District)", land: NE, lat: 54.380, lon: -2.907, einwohner_tsd: 8, typ: natur, wikipedia: "Windermere, Cumbria" }
+  - { id: middlesbrough, name: "Middlesbrough", land: NE, lat: 54.574, lon: -1.235, einwohner_tsd: 145, typ: grossstadt }
+  - { id: scarborough, name: "Scarborough", land: NE, lat: 54.283, lon: -0.400, einwohner_tsd: 61, typ: natur, wikipedia: "Scarborough, North Yorkshire" }
+  - { id: berwick, name: "Berwick-upon-Tweed", land: NE, lat: 55.771, lon: -2.007, einwohner_tsd: 12, typ: stadt }
+  # Scotland
+  - { id: glasgow, name: "Glasgow", land: SC, lat: 55.864, lon: -4.252, einwohner_tsd: 630, typ: metropole }
+  - { id: edinburgh, name: "Edinburgh", land: SC, lat: 55.953, lon: -3.188, einwohner_tsd: 525, typ: grossstadt }
+  - { id: aberdeen, name: "Aberdeen", land: SC, lat: 57.150, lon: -2.094, einwohner_tsd: 200, typ: grossstadt }
+  - { id: dundee, name: "Dundee", land: SC, lat: 56.462, lon: -2.971, einwohner_tsd: 150, typ: grossstadt }
+  - { id: inverness, name: "Inverness", land: SC, lat: 57.478, lon: -4.225, einwohner_tsd: 47, typ: stadt }
+  - { id: fort_william, name: "Fort William", land: SC, lat: 56.820, lon: -5.105, einwohner_tsd: 10, typ: natur, wikipedia: "Fort William, Highland" }
+  - { id: oban, name: "Oban", land: SC, lat: 56.415, lon: -5.471, einwohner_tsd: 8, typ: natur }
+  - { id: dumfries, name: "Dumfries", land: SC, lat: 55.070, lon: -3.603, einwohner_tsd: 33, typ: stadt }
+  - { id: ayr, name: "Ayr", land: SC, lat: 55.458, lon: -4.629, einwohner_tsd: 46, typ: stadt }
+  - { id: loch_ness, name: "Loch Ness (Fort Augustus)", land: SC, lat: 57.144, lon: -4.680, einwohner_tsd: 1, typ: natur, wikipedia: "Loch Ness" }
+  - { id: skye, name: "Portree (Isle of Skye)", land: SC, lat: 57.413, lon: -6.196, einwohner_tsd: 3, typ: natur, wikipedia: "Portree" }
+  - { id: ullapool, name: "Ullapool", land: SC, lat: 57.895, lon: -5.160, einwohner_tsd: 2, typ: natur }
+  - { id: thurso, name: "Thurso", land: SC, lat: 58.593, lon: -3.522, einwohner_tsd: 8, typ: stadt }
+  - { id: kirkwall, name: "Kirkwall (Orkney)", land: SC, lat: 58.981, lon: -2.960, einwohner_tsd: 10, typ: natur, wikipedia: "Kirkwall" }
+  - { id: stranraer, name: "Stranraer", land: SC, lat: 54.903, lon: -5.024, einwohner_tsd: 10, typ: stadt }
+  # Northern Ireland
+  - { id: belfast, name: "Belfast", land: NI, lat: 54.597, lon: -5.930, einwohner_tsd: 345, typ: grossstadt }
+  - { id: newry, name: "Newry", land: NI, lat: 54.176, lon: -6.338, einwohner_tsd: 27, typ: stadt }
+  - { id: enniskillen, name: "Enniskillen", land: NI, lat: 54.344, lon: -7.632, einwohner_tsd: 14, typ: stadt }
+  - { id: derry, name: "Derry/Londonderry", land: NI, lat: 54.997, lon: -7.309, einwohner_tsd: 85, typ: stadt, wikipedia: "Derry" }
+  - { id: giants_causeway, name: "Giant’s Causeway", land: NI, lat: 55.241, lon: -6.512, einwohner_tsd: 1, typ: natur, wikipedia: "Giant's Causeway" }

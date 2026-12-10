@@ -24,7 +24,8 @@ export function Marke() {
       <img className="marke-logo" src="/wieweit-logo.svg" alt="" width={20} height={25} />
       <span className="marke-name">
         {/* 44-01 (odluka Kresimira 28. 11. 2026): naziv „WieWeit? – Quiz“ svugdje isti; „– Quiz“ samo gdje u zaglavlju ima mjesta (kopf.css) */}
-        WieWeit<span className="gelb">?</span><span className="marke-quiz"> – Quiz</span>{/* texte:ignore – ime igre (marka) */}
+        {/* 73-03: dodatak prati jezik sučelja („– kviz“ na hr) – iz meta.titel („WieWeit? – …“), kao naslov kartice preglednika */}
+        WieWeit<span className="gelb">?</span><span className="marke-quiz">{t("meta.titel").replace(/^WieWeit\?/, "")}</span>{/* texte:ignore – ime igre (marka) */}
       </span>
     </button>
   );

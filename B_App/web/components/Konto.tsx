@@ -6,7 +6,7 @@ import { IconKonto } from "./Icons";
 import { useEffect, useState } from "react";
 import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthRueckkehr, oauthStarten, type CodeArt, type Konto } from "@/lib/server";
 
-import { t, tn, tx } from "@/lib/texte";
+import { t, tn, tx, type TextKey } from "@/lib/texte";
 import { useVersionSperre } from "@/lib/version";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -22,20 +22,32 @@ const GOOGLE_ZEICHEN = `${process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? ""}/anmeld
 // osvježavanja; isto i kad spajanje dovrši Spiel.tsx pri otvaranju igre.
 const HINWEIS_KEY = "wieweit-konto-hinweis";
 
-export function anmeldeHinweis(r: { verschoben: number; nicht_offiziell: number } | null): string {
-  const basis =
-    r && r.verschoben > 0
-      ? t("konto.angemeldet_uebernommen")
-      : t("konto.angemeldet_gespeichert");
+// 72-06: poruka se sprema kao KLJUČEVI (ne gotov tekst) – nakon osvježavanja jezik sučelja može biti drugi (gost na de-DE se prijavi
+// na račun s hr-HR), pa se tekst slaže tek pri prikazu, na jeziku koji tada vrijedi
+export type HinweisTeil = { k: TextKey; n?: number };
+export function anmeldeHinweisTeile(r: { verschoben: number; nicht_offiziell: number } | null): HinweisTeil[] {
+  const teile: HinweisTeil[] = [{ k: r && r.verschoben > 0 ? "konto.angemeldet_uebernommen" : "konto.angemeldet_gespeichert" }];
   const n = r?.nicht_offiziell ?? 0;
-  if (!n) return basis;
-  return `${basis} ${tn("konto.nicht_offiziell", n)}`;
+  if (n) teile.push({ k: "konto.nicht_offiziell", n });
+  return teile;
 }
+const hinweisText = (teile: HinweisTeil[]) => teile.map((x) => (x.n != null ? tn(x.k, x.n) : t(x.k))).join(" ");
+export const anmeldeHinweis = (r: { verschoben: number; nicht_offiziell: number } | null) => hinweisText(anmeldeHinweisTeile(r));
 
-export function hinweisMerken(text: string) {
+export function hinweisMerken(teile: HinweisTeil[]) {
   try {
-    sessionStorage.setItem(HINWEIS_KEY, text);
+    sessionStorage.setItem(HINWEIS_KEY, JSON.stringify(teile));
   } catch {}
+}
+function hinweisLesen(): HinweisTeil[] | null {
+  try {
+    const roh = sessionStorage.getItem(HINWEIS_KEY);
+    if (!roh) return null;
+    const x = JSON.parse(roh);
+    return Array.isArray(x) ? (x as HinweisTeil[]) : null;
+  } catch {
+    return null; // stari zapis (gotov tekst) – ne prikazuje se
+  }
 }
 
 // Ikona računa u zaglavlju (18. 11. 2026, odluka Kresimira): siva = anonimno, zelena kvačica = prijavljen.
@@ -167,35 +179,34 @@ export function KontoKnopf() {
 }
 
 export function KontoHinweis() {
-  const [text, setText] = useState<string | null>(null);
+  const [teile, setTeile] = useState<HinweisTeil[] | null>(null);
   useEffect(() => {
-    try {
-      setText(sessionStorage.getItem(HINWEIS_KEY));
-    } catch {}
+    setTeile(hinweisLesen());
     // Sprint 25-0: povratak s Googlea – poruka u istom prozoru (ostaje do OK)
     if (SERVER_AKTIV)
       oauthRueckkehr()
         .then((stand) => {
-          const txt =
+          const neu: HinweisTeil[] | null =
             stand === "verbunden"
-              ? t("konto.google_verbunden")
+              ? [{ k: "konto.google_verbunden" }]
               : stand === "angemeldet"
-                ? anmeldeHinweis(null)
+                ? anmeldeHinweisTeile(null)
                 : stand === "fehler"
-                  ? t("konto.google_fehler")
+                  ? [{ k: "konto.google_fehler" }]
                   : null;
-          if (!txt) return;
-          hinweisMerken(txt);
-          setText(txt);
+          if (!neu) return;
+          hinweisMerken(neu);
+          setTeile(neu);
         })
         .catch(() => {});
   }, []);
-  if (!text) return null;
+  if (!teile) return null;
+  const text = hinweisText(teile);
   function schliessen() {
     try {
       sessionStorage.removeItem(HINWEIS_KEY);
     } catch {}
-    setText(null);
+    setTeile(null);
   }
   return (
     <div className="konto-hinweis-hg" role="dialog" aria-modal="true" onClick={schliessen}>
@@ -279,7 +290,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
         setFertig(t("konto.email_verbunden"));
       } else {
         // poruka se pokaže nakon osvježavanja (KontoHinweis) i ostaje do OK; igra učitava službene vožnje računa
-        hinweisMerken(anmeldeHinweis(r));
+        hinweisMerken(anmeldeHinweisTeile(r));
         window.location.reload();
       }
       setArt(null);
@@ -314,9 +325,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     try {
       await abmelden();
       kontoSpeicherLeeren();
-      hinweisMerken(
-        t("konto.abgemeldet")
-      );
+      hinweisMerken([{ k: "konto.abgemeldet" }]);
       window.location.href = window.location.pathname;
     } catch (err) {
       setMeldung(err instanceof Error ? err.message : String(err));
@@ -346,6 +355,8 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   if (!offen)
     return (
       <div className="kasten konto-box kompakt">
+        {/* 72-03: kartica ne stoji prazna – rečenica zašto */}
+        <p className="konto-satz leise klein">{t("konto.anmelden_titel")}</p>
         {/* Sprint 25 (tekst, pravilo 1.7): jedan gumb govori oboje */}
         <button className="knopf" onClick={() => setOffen(true)}>
           {t("konto.fahrten_sichern")}

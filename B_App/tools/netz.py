@@ -12,17 +12,25 @@ Regio: kolodvori = orte.yaml sa `land` iz zemalja regije (content/spiele.yaml) +
 zabranjene veze iz obje datoteke; najdulja veza = regio_regeln.netz_max_km u spiele.yaml.
 """
 import math, re, sys
+
+FAEHREN = []  # 57-02: iz lies_orte (zadnja pročitana datoteka)
 from pathlib import Path
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 ROOT = CONTENT / "routen"
-MAX_KM = {"de": 170, "at": 140, "ch": 90}
+MAX_KM = {"de": 170, "at": 140, "ch": 90, "hr": 110, "gb": 150}  # 57-02: hr (gusta mreža, obala), gb (rijetka Škotska)
 
 def lies_orte(datei):
     orte, verboten, modus = [], set(), None
+    global FAEHREN
+    FAEHREN = []
     for line in datei.read_text(encoding="utf-8").splitlines():
         s = line.strip()
         if s.startswith("verbotene_verbindungen:"): modus = "v"; continue
+        if s.startswith("faehren:"): modus = "f"; continue  # 57-02: trajektne linije – uvijek u mreži
+        if modus == "f" and s.startswith("- ["):
+            a, b = [x.strip() for x in s[3:].split("]")[0].split(",")]
+            FAEHREN.append((a, b))
         if s.startswith("orte:"): modus = "o"; continue
         if modus == "v" and s.startswith("- ["):
             a, b = [x.strip() for x in s[3:].split("]")[0].split(",")]
@@ -83,6 +91,12 @@ def bauen(name, orte, verboten, max_km):
                    for o in orte if o["id"] not in (a["id"], b["id"])):
                 continue
             kanten.append((a["id"], b["id"], round(km)))
+    # 57-02: trajekti (orte_<igra>.yaml › faehren) – veza bez obzira na graf i najdulju vezu
+    po_id = {o["id"]: o for o in orte}
+    imam = {frozenset((a, b)) for a, b, _ in kanten}
+    for a, b in FAEHREN:
+        if a not in po_id or b not in po_id: raise SystemExit(f"trajekt {a}–{b}: nepoznata točka")
+        if frozenset((a, b)) not in imam: kanten.append((a, b, round(hav(po_id[a], po_id[b]))))
     # povezanost
     nachbarn = {o["id"]: set() for o in orte}
     for a, b, _ in kanten: nachbarn[a].add(b); nachbarn[b].add(a)

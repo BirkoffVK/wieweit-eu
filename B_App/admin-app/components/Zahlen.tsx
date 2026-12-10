@@ -65,6 +65,7 @@ export default function Zahlen() {
   const [fs, setFs] = useState<Karten | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [filterAuf, setFilterAuf] = useState(false); // 73-10: na mobitelu polja filtra sklopljena (brzi rasponi uvijek vidljivi)
 
   // popis igara i liga za izbor; igra iz zaglavlja je zadana (44-06)
   useEffect(() => {
@@ -154,9 +155,9 @@ export default function Zahlen() {
         ["admin.k7", zahl(k.neue_zeitraum)],
         ["admin.k8", zahl(k.fahrten_zeitraum)],
         alle ? ["admin.k9", zahl(k.duelle_zeitraum)] : null,
-        ["admin.k10", proz(r.d1), t("admin.von_neuen", { n: zahl(r.d1_n) })],
-        ["admin.k11", proz(r.d7), t("admin.von_neuen", { n: zahl(r.d7_n) })],
-        ["admin.k12", proz(r.d30), t("admin.von_neuen", { n: zahl(r.d30_n) })],
+        ["admin.k10", proz(r.d1), r.d1 == null ? t("admin.noch_keine_daten") : t("admin.von_neuen", { n: zahl(r.d1_n) })], // 73-10
+        ["admin.k11", proz(r.d7), r.d7 == null ? t("admin.noch_keine_daten") : t("admin.von_neuen", { n: zahl(r.d7_n) })], // 73-10
+        ["admin.k12", proz(r.d30), r.d30 == null ? t("admin.noch_keine_daten") : t("admin.von_neuen", { n: zahl(r.d30_n) })], // 73-10
         alle ? ["admin.k13", `${zahl(k.serie_7)} / ${zahl(k.serie_30)}`, t("admin.k13_u")] : null,
         alle ? ["admin.k14", zahl(k.ligen_aktiv), t("admin.n_mitglieder", { n: zahl(k.liga_mitglieder) })] : null,
         alle ? ["admin.k15", zahl(k.abo_aktiv)] : null,
@@ -171,7 +172,10 @@ export default function Zahlen() {
         <Tipp text={t("admin.app_tipp_zahlen")} label={t("tipp.was_ist", { name: t("admin.app_zahlen") })} />
       </div>
 
-      <div className="a-karte a-filter a-nicht-drucken">
+      <div className={filterAuf ? "a-karte a-filter a-nicht-drucken a-z-filter auf" : "a-karte a-filter a-nicht-drucken a-z-filter"}>
+        <button type="button" className="a-knopf klein a-z-filter-knopf" aria-expanded={filterAuf} onClick={() => setFilterAuf(!filterAuf)}>
+          {t("admin.app_filter")} {filterAuf ? "▴" : "▾"}
+        </button>
         <label>
           <span>{t("admin.von")}</span>
           <input type="date" min={START} value={von} onChange={(e) => setVon(e.target.value)} />

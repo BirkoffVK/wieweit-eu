@@ -6,11 +6,11 @@ import { fahrzeugFuer, pfadAusIds } from "./netz";
 import { endFeld, flaeche, moeglicheIds, wertung, type Eintritt } from "./felder";
 
 // verzija izračuna (spremljena uz službenu vožnju; povećati kad se pravilo bodovanja promijeni)
-export const RECHEN_VERSION = 2; // 2 = kontinuirano bodovanje (Sprint 09e, 19. 11. 2026)
+export const RECHEN_VERSION = 3; // 2 = kontinuirano bodovanje (Sprint 09e, 19. 11. 2026); 3 = proz po km trase (73-02, 8. 12. 2026)
 export const ZEITZONE = "Europe/Berlin";
 
 // kraj vožnje: km = mjesto zaustavljanja duž vlastite trase; station = polje u kojem je vlak stao (Endstation);
-// km2/moeglich/proz/ids = bodovanje površinom
+// km2/moeglich/ids = osvojena polja (karta, „N Felder erobert“); proz = % prijeđene trase po km (73-02, odluka Kresimira 8. 12. 2026)
 export type Ende = {
   roh: number;
   station: string;
@@ -53,7 +53,7 @@ export function endeBerechnen(roh: number, o: { netz: Netz; pfad: PfadPunkt[]; f
   if (roh > o.R.radar_ab_km * faktor)
     return { roh, station: o.von, km: 0, radar: true, km2: 0, moeglich: flaeche(moeglicheIds(o.folge), o.FM), proz: 0, ids: [] };
   const stop = Math.min(roh, L);
-  return { roh, station: endFeld(o.netz, o.pfad, stop), km: stop, ...wertung(o.folge, stop, o.FM) };
+  return { roh, station: endFeld(o.netz, o.pfad, stop), km: stop, ...wertung(o.folge, stop, o.FM), proz: L ? (100 * stop) / L : 0 };
 }
 
 // Testmodus: broj → odgovor s vozilom te duljine (osnovni km iz pravila (baza, spiel_regeln) ili skalirani km s karte).

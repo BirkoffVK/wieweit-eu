@@ -144,13 +144,14 @@ export function Uebersicht({
               </span>
               <select value={linie} onChange={(e) => linieSetzen(e.target.value)} aria-label={t("lernen.linie_aria")}>
                 <option value={ZAHLEN_LINIE}>
-                  123 · {t("lernen.linie_zahlen")} ({ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length}/{ZAHLEN_STATIONEN.length})
+                  {/* 73-08: oznaka linije (123 / broj) je već u znaku lijevo – u izborniku samo naziv */}
+                  {t("lernen.linie_zahlen")} ({ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length}/{ZAHLEN_STATIONEN.length})
                 </option>
                 {daten.linien.map((l) => {
                   const sl = daten.stationen.filter((s) => s.linie === l.id);
                   return (
                     <option key={l.id} value={l.id}>
-                      {Number(l.id)} · {LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id} ({sl.filter((s) => stationFertig(stand, s)).length}/{sl.length})
+                      {LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id} ({sl.filter((s) => stationFertig(stand, s)).length}/{sl.length})
                     </option>
                   );
                 })}

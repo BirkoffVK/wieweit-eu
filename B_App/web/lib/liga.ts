@@ -13,7 +13,7 @@ import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 
-import { PSEUDO, intlSprache, spracheSetzen, t } from "./texte";
+import { PSEUDO, intlSprache, spracheSetzen, sprachName, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -129,13 +129,17 @@ export async function ortsSpracheLaden(l: Liga, ui: string): Promise<void> {
 // zahtjev za promjenu lige (detail = spiele.id) – sluša ga Spiel.tsx (izbornik liga, Mehr)
 export const LIGA_EVENT = "wieweit:liga";
 
-// kratki naziv za izbornik i zaglavlje
-export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : t("liga.bundesliga"));
+// kratki naziv za izbornik i zaglavlje – 73-04 (odluka Kresimira 8. 12. 2026): jedna liga bez imena (nema više „Bundesliga“ / „Regio-Liga“);
+// gdje se lige moraju razlikovati, razlikuju se po jeziku i jezičnoj varijanti
+export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : sprachName(s.sprache ?? "de-DE"));
 
 // liga iz adrese: ?liga=<id>; inače glavna igra
-export function ligaAusUrl(_pfad: string, suche: string): string {
+// 57-05: igra i iz putanje (/hr/, /gb/ …) – prije samo ?liga=<id>; nepoznata putanja = glavna igra
+export function ligaAusUrl(pfad: string, suche: string): string {
   const id = new URLSearchParams(suche).get("liga");
-  return id && ligaInfo(id) ? id : HAUPT.id;
+  if (id && ligaInfo(id)) return id;
+  const seg = pfad.split("/").filter(Boolean)[0];
+  return (seg && LIGEN.find((s) => s.art === "haupt" && s.pfad.split("/").filter(Boolean)[0] === seg)?.id) || HAUPT.id;
 }
 
 // 44-04 (odluka Kresimira 28. 11. 2026, O1): svaka glavna igra na putanji svog jezika (/de/ …). Putanja igre aktivne lige

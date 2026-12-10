@@ -3,6 +3,7 @@
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json";
 import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
+import { BAHNHOF_BASIS, bahnhofBasis } from "./sprachpfad";
 
 export type Zelle = number | string;
 export type Histo = { n: number; radar: number; avg: number | null; max: number | null; bins: number[] };
@@ -65,11 +66,14 @@ const ORTE = daten.orte as unknown as Record<string, { n: string }>;
 
 // Sprint 17 (odluke Kresimira 22. 11. 2026, A_Doku/AC_Sprint/17_Sprint_Reisen.md): Reisen za sve lige.
 // R1 (iz 10a): Bundesliga /de/reisen/… (Sprint 60: Regio lige ukinute); R2: javno za sve; R3/R7: isti pragovi i indeks.
-export type Liga = { id: string; name: string; kurz: string; art: string; pfad: string };
+export type Liga = { id: string; name: string; kurz: string; art: string; pfad: string; zeitzone?: string };
+// 57-09: dan igre po zoni karte (spiele.zeitzone, Admin › Mreža) – „danas“, „jučer“ i „privremeno“ na Reisen
+export const ligaZone = (s: Liga) => s.zeitzone || aktuelleZone();
 export const LIGEN = daten.spiele as Liga[];
 export const HAUPT = LIGEN.find((s) => s.art === "haupt") ?? LIGEN[0];
 export const reisenBasis = (s: Liga) => `${s.pfad}reisen/`;
-export const ligaTitel = (s: Liga) => (s.id === "de" ? T("liga.bundesliga") : s.name);
+// 73-04: jedna liga bez imena – lige se razlikuju samo po jeziku (kao web/lib/liga.ts ligaName)
+export const ligaTitel = (s: Liga & { sprache?: string }) => sprachName(s.sprache ?? "de-DE");
 type OrtVoll = { n: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
 const OV = daten.orte as unknown as Record<string, OrtVoll>;
 const KARTEN = daten.karten as unknown as Record<string, { w: number; h: number; box: number[] }>;
@@ -83,7 +87,7 @@ const proz = (x: number | null | undefined) => (x == null ? "–" : T("allgemein
 export const zelle = (z: Zelle | undefined) => (typeof z === "number" ? zahl(z) : esc(z ?? "–"));
 // 05c: poveznica na stranicu stanice (slug = ID s „-“)
 export const slug = (id: string) => id.replace(/_/g, "-");
-export const bahnhofLink = (id: string) => (ORTE[id] ? `<a href="/de/bahnhof/${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
+export const bahnhofLink = (id: string) => (ORTE[id] ? `<a href="${bahnhofBasis()}${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
 
 export function datumLang(iso: string) {
   return new Intl.DateTimeFormat(intlSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
@@ -94,13 +98,14 @@ export const datumKurz = (iso: string) =>
   new Intl.DateTimeFormat(intlSprache(), { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 const monatName = (ym: string) =>
   new Intl.DateTimeFormat(intlSprache(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-15T12:00:00Z`));
-const dreieck = (st: string[]) => st.map(name).join(" · ");
-const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" · ");
+// 73-04: dan je jedna trasa Von → cilj (Sprint 60) – nema više „Tagesdreieck“; stari nazivi funkcija ostaju
+const dreieck = (st: string[]) => st.map(name).join(" → ");
+const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" → ");
 
 // ---------- okvir stranice ----------
 // Sprint 16 (O1, odluka Kresimira 21. 11. 2026: stranice izgledaju kao igra): isto zaglavlje (marka, navigacija
 // Heute · Freunde · Duell · Reisen – kao Navi.tsx; ?, Konto, zvuk, jezik – kao Teile.tsx Kopf; 27. 11. 2026), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
-type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean };
+type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean; zone?: string };
 // 45-03c (odluka Kresimira 1. 12. 2026): jezik sučelja u zaglavlju umjesto gumba teme (tema je u igri › Fahrgast) – isti izgled kao
 // web/components/SprachKnopf.tsx. Stranice nemaju vezu s profilom: izbor ide u preglednik i kolačić `wieweit_ui` uz oznaku
 // `wieweit:ui_neu` – igra ga pri sljedećem učitavanju upiše u profil (inače bi ga jezik iz profila pregazio).
@@ -118,11 +123,23 @@ function sprachKnopf(): string {
       .join("");
   return `<label class="sprach-knopf" title="${esc(T("fahrgast.ui_sprache"))}"><span aria-hidden="true">${anzeige} <span class="sprach-pfeil">▾</span></span><select id="sprache" aria-label="${esc(T("fahrgast.ui_sprache"))}">${optionen}</select></label>`;
 }
-const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;location.reload()})})();`;
+const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;var B=${JSON.stringify(BAHNHOF_BASIS)},m=location.pathname.match(/^\\/(de\\/bahnhof|hr\\/kolodvor|en\\/station)\\//);if(m){location.href=(B[(v||"de").slice(0,2)]||B.de)+location.pathname.slice(m[0].length)+location.search;return}location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
 const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}
 var k=document.getElementById("klang");if(k){function z(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus"}catch(e){}k.textContent=an?"\uD83D\uDD0A":"\uD83D\uDD07";k.setAttribute("aria-label",an?${JSON.stringify(T("schalter.ton_aus"))}:${JSON.stringify(T("schalter.ton_an"))});k.title=k.getAttribute("aria-label");k.setAttribute("aria-pressed",an?"true":"false")}z();k.addEventListener("click",function(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus";localStorage.setItem("wieweit:klang",an?"aus":"an")}catch(e){}z()})}})();`;
+
+// 57-08: stranice kolodvora postoje na de / hr / en (sprachpfad.ts) – svaka jezična inačica dobiva svoju adresu; ostale stranice samo de
+const HREFLANG: Record<string, string[]> = { de: ["de-DE", "de-AT", "de-CH", "x-default"], hr: ["hr-HR"], en: ["en-GB", "en-US", "en-AU", "en-CA"] };
+function hreflang(u: Umgebung, pfad: string): string {
+  const basis = Object.values(BAHNHOF_BASIS).find((b) => pfad.startsWith(b));
+  const rest = basis ? pfad.slice(basis.length) : "";
+  const adresse = (s: string) => (basis ? `${u.origin}${BAHNHOF_BASIS[s]}${rest}` : `${u.origin}${pfad}`);
+  return Object.entries(HREFLANG)
+    .filter(([s]) => basis || s === "de")
+    .flatMap(([s, codes]) => codes.map((c) => `<link rel="alternate" hreflang="${c}" href="${esc(adresse(s))}">`))
+    .join("\n");
+}
 
 export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): string {
   const robots = u.indexieren && k.index ? "index, follow" : "noindex, follow";
@@ -140,7 +157,7 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
         spt: T("sponsor.titel"),
         tx: tGruppe("klient."), // Sprint 37: tekstovi skripte u pregledniku (klient.ts)
         sprache: aktuelleSprache(),
-        zone: aktuelleZone(),
+        zone: k.zone ?? aktuelleZone(), // 57-09: zona karte stranice
       }).replace(/</g, "\\u003c")}</script><script src="/de/reisen/fahrt.js?v=${daten.version}" defer></script>`
     : "";
   return `<!DOCTYPE html>
@@ -158,10 +175,7 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
 <meta property="og:type" content="website">
 <meta property="og:image" content="${esc(k.bild?.startsWith("http") ? k.bild : u.origin + (k.bild || "/og.png"))}">${/* Sprint 28 (H1): zadana slika za dijeljenje */ ""}
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="de-DE" href="${esc(kanon)}">
-<link rel="alternate" hreflang="de-AT" href="${esc(kanon)}">
-<link rel="alternate" hreflang="de-CH" href="${esc(kanon)}">
-<link rel="alternate" hreflang="x-default" href="${esc(kanon)}">
+${hreflang(u, k.pfad)}
 ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
@@ -189,7 +203,7 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 <main class="inhalt">
 ${inhalt}
 </main>
-<footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="/de/bahnhof/">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
+<footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="${bahnhofBasis()}">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
 <span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span>
 <span class="fuss-recht"><a href="/impressum/">${esc(T("fuss.impressum"))}</a> · <a href="/datenschutz/">${esc(T("fuss.datenschutz"))}</a></span></footer>
 <script>${spracheJs()}${kontoJs()}</script>
@@ -249,6 +263,13 @@ export function ersterSatz(t: string): string {
   }
   return t;
 }
+// 73-04: fotografije kolodvora su originali (140–250 KB, Storage bez keširanja) – preglednik dobiva smanjenu inačicu
+// (Supabase Storage render/image, širina po zaslonu); src koji nije iz Storagea ostaje kakav jest
+const BREITEN = [480, 800, 1200];
+export const bildUrl = (src: string, w: number) =>
+  src.includes("/storage/v1/object/public/") ? `${src.replace("/storage/v1/object/public/", "/storage/v1/render/image/public/")}?width=${w}&quality=72` : src;
+export const bildSrcset = (src: string) =>
+  src.includes("/storage/v1/object/public/") ? BREITEN.map((w) => `${bildUrl(src, w)} ${w}w`).join(", ") : "";
 function ortKarten(stationen: string[]): { html: string; fotos: boolean } {
   let fotos = false;
   const karten = stationen
@@ -257,7 +278,7 @@ function ortKarten(stationen: string[]): { html: string; fotos: boolean } {
       if (!o) return "";
       const bild = MEDIEN[id]?.bild;
       if (bild) fotos = true;
-      return `<a class="ort-karte" href="/de/bahnhof/${slug(id)}/">${bild ? `<img src="${esc(bild.src)}" alt="" loading="lazy" width="320" height="200">` : ""}<span class="ort-text">${
+      return `<a class="ort-karte" href="${bahnhofBasis()}${slug(id)}/">${bild ? `<img src="${esc(bildUrl(bild.src, 480))}" srcset="${esc(bildSrcset(bild.src))}" sizes="(min-width: 900px) 320px, 100vw" alt="" loading="lazy" decoding="async" width="320" height="200">` : ""}<span class="ort-text">${
         o.g ? `<span class="leise klein">${esc(o.g)}</span>` : ""
       }<b>${esc(o.n)}</b>${o.tx ? `<span class="klein">${esc(ersterSatz(o.tx))}</span>` : ""}<span class="klein ort-mehr">${esc(T("worker.zum_bahnhof"))}</span></span></a>`;
     })
@@ -368,7 +389,7 @@ export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = HAUPT, amSelbenT
   const inhalt = `<p class="caps">${esc(T("navi.reisen"))} · ${esc(T("spiel.tag_nr", { n: t.tag }))}</p>
 <h1>${esc(datumLang(t.datum))}</h1>
 <p class="leise">${esc(T("worker.tag_strecke"))} <b>${dreieckLinks(t.stationen)}</b></p>
-${t.endgueltig ? "" : `<p class="hinweis klein">${esc(T("worker.vorlaeufig"))}</p>`}
+${t.endgueltig || t.datum !== heuteZone(ligaZone(liga)) ? "" : `<p class="hinweis klein">${esc(T("worker.vorlaeufig"))}</p>` /* 73-04: „bis Mitternacht“ samo za tekući dan */}
 ${orte.html}
 <section class="kachel" id="deine-fahrt" data-datum="${t.datum}" data-spiel="${esc(liga.id)}" hidden></section>
 <div class="raster">
@@ -382,15 +403,16 @@ ${blaettern}`;
   const bild = t.stationen.map((id) => MEDIEN[id]?.bild?.src).find(Boolean);
   return rahmen(
     u,
-    { titel, beschreibung, pfad: `${basis}${t.datum}/`, index: t.statistik_ok, aktiv: "reisen", jsonld, fotos: orte.fotos, ...(bild ? { bild } : {}) },
+    { titel, beschreibung, pfad: `${basis}${t.datum}/`, index: t.statistik_ok, aktiv: "reisen", jsonld, fotos: orte.fotos, zone: ligaZone(liga), ...(bild ? { bild } : {}) },
     inhalt,
     true
   );
 }
 
 // ---------- početna: /de/reisen/ ----------
-function gesternBerlin(): string {
-  const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZone() }).format(new Date()); // Sprint 37: zona igre
+const heuteZone = (zone = aktuelleZone()) => new Intl.DateTimeFormat("sv-SE", { timeZone: zone }).format(new Date()); // Sprint 37 / 57-09: zona igre
+function gesternZone(zone?: string): string {
+  const heute = heuteZone(zone);
   const d = new Date(`${heute}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
@@ -418,7 +440,7 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT):
     : "";
   const g = d.gestern;
   const gestern = g
-    ? `<section class="kachel"><p class="caps">${esc(g.datum === gesternBerlin() ? T("worker.gestern_unterwegs") : T("worker.zuletzt_unterwegs"))} · ${esc(T("spiel.tag_nr", { n: g.tag }))}</p><h2 style="margin-top:4px"><a href="${basis}${g.datum}/">${esc(dreieck(g.stationen))}</a></h2>
+    ? `<section class="kachel"><p class="caps">${esc(g.datum === gesternZone(ligaZone(liga)) ? T("worker.gestern_unterwegs") : T("worker.zuletzt_unterwegs"))} · ${esc(T("spiel.tag_nr", { n: g.tag }))}</p><h2 style="margin-top:4px"><a href="${basis}${g.datum}/">${esc(dreieck(g.stationen))}</a></h2>
 <p class="leise">${esc(datumLang(g.datum))}${g.fahrten != null ? ` · ${esc(T("worker.n_offizielle_fahrten", { n: zahl(g.fahrten) }))}` : ""}</p>
 <div id="deine-fahrt" data-datum="${g.datum}" data-spiel="${esc(liga.id)}" data-kompakt data-link="${basis}${g.datum}/" hidden></div>
 <a class="knopf zweit" href="${basis}${g.datum}/">${esc(T("worker.zum_tag"))}</a></section>${schwersteKarte(g.schwerste, T("worker.schwerste_gestern"))}`
@@ -429,7 +451,7 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT):
         .map((m) => `<a href="${basis}archiv/#m-${m.monat}">${esc(monatName(m.monat))}</a> <span class="leise klein">(${m.tage})</span>`)
         .join(" · ")}</p>`
     : "";
-  const bahnhoefe = `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE).length }))} <a href="/de/bahnhof/">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
+  const bahnhoefe = `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE).length }))} <a href="${bahnhofBasis()}">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
   const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p>${ligaPillen(liga, reisenBasis)}${heute}${gestern}${letzte}${monate}${bahnhoefe}${!d.gestern ? `<p class="leise">${esc(T("worker.erste_reise"))}</p>` : ""}`;
   return rahmen(
     u,
@@ -438,6 +460,7 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT):
       beschreibung: T("worker.reisen_beschreibung"),
       pfad: basis,
       index: true,
+      zone: ligaZone(liga),
       aktiv: "reisen",
     },
     inhalt,
@@ -480,13 +503,13 @@ export function seiteNichtGefunden(u: Umgebung, pfad: string, text: string): str
 export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[] }[], bahnhoefe: { id: string; zuletzt: string }[] = [], weitere: string[] = []): string {
   const urls = [
     { loc: START, prio: "1.0" }, // 44-04: „/“ je preusmjeravanje
-    { loc: "/de/bahnhof/", prio: "0.6" },
+    ...Object.values(BAHNHOF_BASIS).map((basis) => ({ loc: basis, prio: "0.6" })), // 57-08: popis kolodvora na svakom jeziku
     ...tageProLiga.flatMap(({ liga, tage }) => [
       { loc: reisenBasis(liga), prio: liga.art === "haupt" ? "0.8" : "0.6" },
       { loc: `${reisenBasis(liga)}archiv/`, prio: "0.5" },
       ...tage.filter((t) => t.index).map((t) => ({ loc: `${reisenBasis(liga)}${t.datum}/`, prio: "0.6", lastmod: t.datum })),
     ]),
-    ...bahnhoefe.map((b) => ({ loc: `/de/bahnhof/${slug(b.id)}/`, prio: "0.7", lastmod: b.zuletzt })),
+    ...bahnhoefe.flatMap((b) => Object.values(BAHNHOF_BASIS).map((basis) => ({ loc: `${basis}${slug(b.id)}/`, prio: "0.7", lastmod: b.zuletzt }))),
     ...weitere.map((loc) => ({ loc, prio: "0.5" })), // Sprint 37-08: stranice Erfolga
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

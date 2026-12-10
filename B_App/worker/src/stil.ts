@@ -5,6 +5,9 @@ export function stil(cssVars: string, kopfCss: string): string {
 @font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-ext-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--tinte); font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.45; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
@@ -147,5 +150,13 @@ section#deine-fahrt h2 { margin: 0 0 6px; }
 .ort-mehr { margin-top: 4px; color: var(--teal-hell); font-weight: 600; }
 .liga-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
 .am-selben { margin-top: 16px; }
+/* 72-07: slika kolodvora dok se učitava – rezervirano mjesto u boji igre (ne prazan sivi okvir), bez skakanja rasporeda */
+.bild img { aspect-ratio: 3 / 2; object-fit: cover; }
+.bild img, .ort-karte img { background: linear-gradient(135deg, color-mix(in srgb, var(--teal-hell) 22%, var(--flaeche-2)), var(--flaeche-2) 70%); }
+/* 73-04: PC – fotografija kolodvora preko cijele širine stupca (prije 640 px i prazan desni dio), niža;
+   kartice kolodvora dana dijele širinu koliko ih ima (dan ima 2 kolodvora – prije prazan treći stupac) */
+.bild img { max-width: none; }
+@media (min-width: 820px) { .bild img { aspect-ratio: 16 / 7; } }
+@media (min-width: 640px) { .ort-karten { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 `;
 }

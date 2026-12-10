@@ -16,7 +16,7 @@ import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { fmtZahl, t } from "@web/lib/texte";
+import { fmtZahl, sprachNameIn, t } from "@web/lib/texte";
 import {
   BATCH_ARTEN, PAKET, SPEICHER, ZIELE, lernPromptBauen, lernPruefen, lernSpeichernDaten, netzPromptBauen, promptBauen, pruefen, uiPromptBauen, uiPruefen, zielName,
   type Art, type LernPaket, type LernPruef, type NetzPaket, type UiPaket, type UiPruef, type Zeile,
@@ -36,7 +36,7 @@ type Ergebnis = { id: string; art: Art; sprache: string; ziel: string; gut: Zeil
 
 const pad = (n: number) => String(n).padStart(3, "0");
 const paketId = (art: Art, sprache: string, nr: number) => `${art}__${sprache}__${pad(nr)}`;
-const ID_RE = /(katalog_antwort|katalog_frage|duell|lernen|netz|ui_spiel|ui_admin)__([a-z]{2})__(\d{3,})/;
+const ID_RE = /(katalog_antwort|katalog_frage|duell|lernen|netz|ui_spiel|ui_admin|ui_erfolge)__([a-z]{2})__(\d{3,})/;
 
 async function schreiben(ordner: OrdnerHandle, name: string, inhalt: string) {
   const f = await ordner.getFileHandle(name, { create: true });
@@ -63,8 +63,8 @@ export default function UebersetzungBatch() {
     }
   });
   const [ordner, setOrdner] = useState<OrdnerHandle | null>(null);
-  const [arten, setArten] = useState<Record<Art, boolean>>({ katalog_antwort: true, katalog_frage: true, duell: true, lernen: true, netz: true, ui_spiel: true, ui_admin: false });
-  const [groesse, setGroesse] = useState<Record<Art, number>>({ katalog_antwort: 150, katalog_frage: 60, duell: 25, lernen: 30, netz: PAKET.netz, ui_spiel: PAKET.ui_spiel, ui_admin: PAKET.ui_admin });
+  const [arten, setArten] = useState<Record<Art, boolean>>({ katalog_antwort: true, katalog_frage: true, duell: true, lernen: true, netz: true, ui_spiel: true, ui_admin: false, ui_erfolge: true });
+  const [groesse, setGroesse] = useState<Record<Art, number>>({ katalog_antwort: 150, katalog_frage: 60, duell: 25, lernen: 30, netz: PAKET.netz, ui_spiel: PAKET.ui_spiel, ui_admin: PAKET.ui_admin, ui_erfolge: PAKET.ui_erfolge });
   const [claudeModell, setClaudeModell] = useState("claude-haiku-5-5");
   const [openaiModell, setOpenaiModell] = useState("luna");
   const [maxTokens, setMaxTokens] = useState(16000);
@@ -109,7 +109,7 @@ export default function UebersetzungBatch() {
             if (!d.begriffe.length) break;
             nach = d.begriffe[d.begriffe.length - 1].kod;
             paket = lernPromptBauen(ziel, d);
-          } else if (art === "ui_spiel" || art === "ui_admin") {
+          } else if (art === "ui_spiel" || art === "ui_admin" || art === "ui_erfolge") {
             const d: UiPaket = await rpc<UiPaket>("admin_ui_offen", { p_bereich: art.slice(3), p_sprache: ziel, p_limit: groesse[art], p_nach: nach });
             if (!d.length) break;
             nach = d[d.length - 1].code;
@@ -199,7 +199,7 @@ export default function UebersetzungBatch() {
         const pr =
           p.art === "lernen" && p.pruef
             ? lernPruefen(tx, p.codes, p.pruef as LernPruef)
-            : (p.art === "ui_spiel" || p.art === "ui_admin") && p.pruef
+            : (p.art === "ui_spiel" || p.art === "ui_admin" || p.art === "ui_erfolge") && p.pruef
               ? uiPruefen(tx, p.codes, p.pruef as UiPruef)
               : pruefen(p.art, tx, p.codes);
         liste.push({
@@ -230,7 +230,7 @@ export default function UebersetzungBatch() {
         const r =
           e.art === "lernen"
             ? await rpc<{ gespeichert: number }>("admin_lernen_speichern", { p_sprache: e.sprache, ...lernSpeichernDaten(gewaehlt) })
-            : e.art === "ui_spiel" || e.art === "ui_admin"
+            : e.art === "ui_spiel" || e.art === "ui_admin" || e.art === "ui_erfolge"
               ? await rpc<{ gespeichert: number }>("admin_ui_uebersetzung_speichern", { p_bereich: e.art.slice(3), p_sprache: e.ziel, p_zeilen: gewaehlt.map((z) => z.ui) })
             : e.art === "netz"
               ? await rpc<{ gespeichert: number }>("admin_netz_uebersetzung_speichern", { p_sprache: e.sprache, p_zeilen: gewaehlt.map((z) => ({ code: z.code, text: z.text })) })
@@ -264,7 +264,8 @@ export default function UebersetzungBatch() {
             <select value={ziel} onChange={(e) => (setZiel(e.target.value), setErgebnisse(null))}>
               {ZIELE.map((z) => (
                 <option key={z} value={z}>
-                  {zielName(z)}
+                  {/* 72-11: na jeziku sučelja (engleski naziv ostaje samo u promptu) */}
+                  {sprachNameIn(z)} ({z})
                 </option>
               ))}
             </select>
@@ -276,7 +277,8 @@ export default function UebersetzungBatch() {
             </button>
           </div>
         </div>
-        {!kannOrdner && <p className="a-meldung">{t("admin.app_ub_browser")}</p>}
+        {/* 72-12: obavijest, ne pogreška – gumb je onemogućen, ovo kaže zašto */}
+        {!kannOrdner && <p className="a-hinweisbox">{t("admin.app_ub_browser")}</p>}
       </section>
 
       {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
@@ -290,7 +292,14 @@ export default function UebersetzungBatch() {
               <span>
                 <input type="checkbox" checked={arten[a]} onChange={(e) => setArten({ ...arten, [a]: e.target.checked })} /> {t(`admin.app_ue_art_${a}` as Parameters<typeof t>[0])}
               </span>
-              <input className="a-schmal" type="number" min={1} max={1000} value={groesse[a]} onChange={(e) => setGroesse({ ...groesse, [a]: Math.max(1, Number(e.target.value) || PAKET[a]) })} />
+              {/* 72-12: polje broja ima vlastito ime (natpis oko njega pripada kvačici) */}
+              <input
+                className="a-schmal"
+                type="number"
+                aria-label={t("admin.app_ub_paket_groesse", { art: t(`admin.app_ue_art_${a}` as Parameters<typeof t>[0]) })}
+                min={1}
+                max={1000}
+                value={groesse[a]} onChange={(e) => setGroesse({ ...groesse, [a]: Math.max(1, Number(e.target.value) || PAKET[a]) })} />
             </label>
           ))}
         </div>

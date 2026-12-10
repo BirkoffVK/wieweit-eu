@@ -17,12 +17,13 @@ import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
 import { LinienKarte } from "./lernen/LinienKarte";
 import { KartenFeld } from "./ui/KartenFeld";
-import { lernDatenLaden } from "@/lib/lernenDaten";
+import { lernDatenLaden, lernSaetzeLaden } from "@/lib/lernenDaten";
 import { LernFahrt } from "./lernen/LernFahrt";
 
 export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   const mutter = mutterAus(mutterspracheGesetzt() || aktuelleSprache()); // materinji jezik iz Fahrgasta (zadano: jezik sučelja)
   const [daten, setDaten] = useState<LernDaten | null>(null);
+  const [voll, setVoll] = useState(false); // 73-08: paketi jezika stigli (do tada samo struktura – izbornik linija)
   const [fehler, setFehler] = useState(false);
   const [ziel, setZiel] = useState<Sprache>(() => {
     try {
@@ -46,9 +47,10 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   useEffect(() => {
     let aktiv = true;
     setDaten(null);
+    setVoll(false);
     setFehler(false);
-    lernDatenLaden([mutter, ziel]).then(
-      (d) => aktiv && setDaten(d),
+    lernDatenLaden([mutter, ziel], (d) => aktiv && setDaten((alt) => alt ?? d)).then(
+      (d) => aktiv && (setDaten(d), setVoll(true)),
       () => aktiv && setFehler(true)
     );
     return () => {
@@ -71,6 +73,12 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
     }
   });
   const linie = linieWahl === ZAHLEN_LINIE || daten?.linien.some((l) => l.id === linieWahl) ? linieWahl! : (daten?.linien[0]?.id ?? "06");
+  // 73-08b: rečenice (vježba „Lücke“) po liniji – učitavaju se pri otvaranju linije; bez veze vožnja radi i bez njih (druge vrste pitanja)
+  const saetzeFuer = (l: string) => (daten ? lernSaetzeLaden(daten, l, [mutter, ziel]).catch(() => {}) : Promise.resolve());
+  useEffect(() => {
+    if (voll && !menu && linie !== ZAHLEN_LINIE) void saetzeFuer(linie);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voll, menu, linie, mutter, ziel]);
   const linieSetzen = (l: string) => {
     setLinieWahl(l);
     try {
@@ -80,7 +88,8 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
 
   let inhalt: React.ReactNode;
   if (fehler) inhalt = <p className="meldung">{t("lernen.laden_fehler")}</p>;
-  else if (!daten) inhalt = <p className="leise">{t("allgemein.laedt")}</p>;
+  // 73-08: izbornik linija već sa strukturom; otvorena linija, vožnja i dolazak čekaju pakete jezika
+  else if (!daten || (!voll && (!menu || fahrt || ankunft || kErgebnis))) inhalt = <p className="leise">{t("allgemein.laedt")}</p>;
   else if (fahrt)
     inhalt = (
       <LernFahrt
@@ -117,6 +126,13 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
           setFahrt(null);
           setFahrtRichtig(0);
         }}
+        // 72-07: izlaz iz vožnje u svakom trenutku – odgovori su već spremljeni, vožnja se ne broji (ni Kontrolni kolodvor)
+        onAbbrechen={() => {
+          setFahrt(null);
+          setFahrtRichtig(0);
+          setKontrolle(null);
+          setVorFahrt(null);
+        }}
       />
     );
   else if (kErgebnis) inhalt = <KontrolleErgebnis {...kErgebnis} weiter={() => setKErgebnis(null)} />;
@@ -140,15 +156,19 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         zielSetzen={zielSetzen}
         offen={offen}
         abo={abo}
-        starten={() => {
+        starten={async () => {
           klang("signal"); // polazak
           setVorFahrt(vorFahrtAus(daten, stand, linie));
-          if (linie !== ZAHLEN_LINIE) return setFahrt(fahrtBauen(daten, stand, linie, mutter, ziel, offen));
+          if (linie !== ZAHLEN_LINIE) {
+            await saetzeFuer(linie); // 73-08b: rečenice linije (obično već učitane pri otvaranju linije)
+            return setFahrt(fahrtBauen(daten, stand, linie, mutter, ziel, offen));
+          }
           const s = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? ZAHLEN_STATIONEN[ZAHLEN_STATIONEN.length - 1];
           setFahrt(zahlenFahrt(s, ziel));
         }}
-        kontrolleStarten={(zone) => {
+        kontrolleStarten={async (zone) => {
           klang("signal");
+          await saetzeFuer(linie);
           setKontrolle({ linie, zone });
           setFahrt(kontrolleBauen(daten, linie, zone, mutter, ziel));
         }}

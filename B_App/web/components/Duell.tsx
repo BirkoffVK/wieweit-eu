@@ -49,6 +49,7 @@ import {
   type DuellSuche,
   type EinladbareLigen,
   type MeineDuelle,
+  gruppenName,
 } from "@/lib/server";
 
 import { t, tn, tx, type TextKey } from "@/lib/texte";
@@ -95,7 +96,10 @@ export const BEREICH: Record<string, { emoji: string; name: TextKey }> = {
   regional: { emoji: "📍", name: "duell.bereich_regional" },
   ...THEMEN,
 };
-export const bereichText = (b: DuellBereich | null | undefined) => (b ? `${BEREICH[b]?.emoji ?? ""} ${BEREICH[b] ? t(BEREICH[b].name) : b}` : "");
+// 75-06 (Kresimir 9. 12. 2026: nazivi grupa po ciljnoj skupini): tema (šifra grupe 01–24) → naziv grupe skupine igrača (gruppen_namen);
+// ako ga skupina još nema – tekst sučelja; područja (geografie …) i dalje tekst sučelja
+export const bereichName = (b: string) => (/^\d\d$/.test(b) && gruppenName(b)) || (BEREICH[b] ? t(BEREICH[b].name) : b);
+export const bereichText = (b: DuellBereich | null | undefined) => (b ? `${BEREICH[b]?.emoji ?? ""} ${bereichName(b)}` : "");
 
 // preostalo vrijeme roka (24 h) kratko: „noch 5 Std.“ / „noch 20 Min.“
 export function fristText(frist: string | null): string {
@@ -172,7 +176,16 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
       <button className={x.dran ? "dran" : !aktiv(x) && x.status !== "beendet" ? "grau" : ""} onClick={() => oeffnen(x.id)}>
         <span className="duell-liste-name">
           {/* Sprint 25 (N7): završen ili odbijen duel bez protivnika = protivnik je obrisao profil */}
-          <b>{x.gegner ? x.gegner.name : x.status === "beendet" || x.status === "abgelehnt" ? t("duell.geloeschter_fahrgast") : t("duell.offenes_duell")}</b>
+          {/* 73-08: bez protivnika – naslov kaže je li se još traži ili nitko nije došao (prije oba „Offenes Duell“) */}
+          <b>
+            {x.gegner
+              ? x.gegner.name
+              : x.status === "beendet" || x.status === "abgelehnt"
+                ? t("duell.geloeschter_fahrgast")
+                : aktiv(x)
+                  ? t("duell.gegner_gesucht")
+                  : t("duell.ohne_gegner")}
+          </b>
           <span className="leise klein">{zeileStatus(x)}</span>
         </span>
         <span aria-hidden>›</span>
@@ -198,7 +211,8 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
       ) : (
         <>
           <ProfilKarte p={profil} rating={d.wertung.rating} s={d.wertung.siege} r={d.wertung.remis} n={d.wertung.niederlagen} />
-          <FahrscheinZeile st={fs.st} laden={fs.laden} />
+          {/* 72-04: gostu napomenu zamjenjuje gumb „mit Konto“ */}
+          {fs.st?.angemeldet !== false && <FahrscheinZeile st={fs.st} laden={fs.laden} />}
           <SperreHinweis sperre={sperre} />
           {suche && !hart ? (
             <DuellSucheBox
@@ -213,25 +227,42 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
             />
           ) : (
             <>
-              <div className="zeile">
-                {/* Sprint 30 (E1, odluka Kresimira 23. 11. 2026): jedan gumb – protivnika sustav nađe sam */}
-                <button className="knopf haupt" onClick={() => setSuche(true)} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)}>
-                  {t("duell.starten")}
-                </button>
-                {/* Sprint 28 (E3): izazov prijatelju poveznicom */}
-                <FreundHerausfordern oeffnen={oeffnen} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)} />
-              </div>
+              {fs.st && !fs.st.angemeldet ? (
+                // 72-04: gost – gumb sam kaže da treba račun i otvara prijavu (ne dva onemogućena gumba sa sitnim tekstom)
+                <div className="zeile">
+                  <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
+                    {t("duell.starten_mit_konto")}
+                  </button>
+                </div>
+              ) : (
+                <div className="zeile">
+                  {/* Sprint 30 (E1, odluka Kresimira 23. 11. 2026): jedan gumb – protivnika sustav nađe sam */}
+                  <button className="knopf haupt" onClick={() => setSuche(true)} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)}>
+                    {t("duell.starten")}
+                  </button>
+                  {/* Sprint 28 (E3): izazov prijatelju poveznicom */}
+                  <FreundHerausfordern oeffnen={oeffnen} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)} />
+                </div>
+              )}
+              {/* 73-08: cijena prije pokretanja (rezervacija se vraća ako duel ne počne – fahrschein_rueck) */}
+              {fs.st?.angemeldet && <p className="leise klein">{t("duell.kosten_hinweis")}</p>}
               {/* Sprint 25 (tekst): granica tek kad je dosegnuta */}
               {d.grenzen.aktiv >= d.grenzen.gleichzeitig && <p className="leise klein">{t("duell.max_laufen", { n: d.grenzen.gleichzeitig })}</p>}
             </>
           )}
           {profil && (
-            <div className="duell-tabs" role="tablist" aria-label={t("navi.duell")}>
-              {(["duelle", "statistik", "rangliste"] as const).map((k) => (
-                <button key={k} role="tab" id={`dt-${k}`} aria-selected={tab === k} aria-controls="dt-inhalt" className={tab === k ? "an" : ""} onClick={() => (k === "statistik" ? statistikOeffnen("duell") : setTab(k))}>
-                  {t(k === "duelle" ? "duell.tab_duelle" : k === "statistik" ? "duell.tab_statistik" : "duell.tab_rangliste")}
-                </button>
-              ))}
+            <div className="duell-tabs-zeile">
+              {/* 72-04: kartice mijenjaju sadržaj na mjestu – „Statistik“ vodi na drugu stranicu, pa je poveznica izvan trake */}
+              <div className="duell-tabs" role="tablist" aria-label={t("navi.duell")}>
+                {(["duelle", "rangliste"] as const).map((k) => (
+                  <button key={k} role="tab" id={`dt-${k}`} aria-selected={tab === k} aria-controls="dt-inhalt" className={tab === k ? "an" : ""} onClick={() => setTab(k)}>
+                    {t(k === "duelle" ? "duell.tab_duelle" : "duell.tab_rangliste")}
+                  </button>
+                ))}
+              </div>
+              <button className="link-knopf" onClick={() => statistikOeffnen("duell")}>
+                {t("duell.tab_statistik")} ›
+              </button>
             </div>
           )}
           <div id="dt-inhalt" role={profil ? "tabpanel" : undefined} aria-labelledby={profil ? `dt-${tab}` : undefined}>
@@ -257,7 +288,10 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
                       </button>
                     )}
                   </>
-                ) : null;
+                ) : (
+                  // 72-04: prazno stanje kaže što dalje
+                  <p className="leise">{t("duell.liste_leer")}</p>
+                );
               })()
             )}
           </div>
@@ -577,12 +611,12 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
             ) : s.schritt === "waehlen" ? (
               <>
                 <p>
-                  <b>{t("duell.runde_von", { r: s.runde })}</b>
+                  <b>{t("duell.runde_von", { r: s.runde })}</b> · {t("duell.gebiet_waehlen")}
                 </p>
                 <div className="duell-gebiete">
                   {s.angebot.map((b) => (
                     <button key={b} className="knopf" disabled={laeuft} onClick={() => aktion(async () => naechste(await duellRundeWaehlen(id, b)))}>
-                      <span aria-hidden>{BEREICH[b]?.emoji}</span> {BEREICH[b] ? t(BEREICH[b].name) : b}
+                      <span aria-hidden>{BEREICH[b]?.emoji}</span> {bereichName(b)}
                     </button>
                   ))}
                 </div>

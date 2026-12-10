@@ -12,6 +12,7 @@ import {
   spielerEntblocken,
   spielerKarte,
   type SpielerKarteDaten,
+  gruppenName,
 } from "@/lib/server";
 import { HAUPT } from "@/lib/liga";
 import { StufeMarke } from "./Erfolge";
@@ -42,6 +43,7 @@ export function SpielerName({ user, name, children }: { user: string; name: stri
 
 const station = (id: string | null | undefined) => (id ? (HAUPT.ST[id]?.name ?? id) : "");
 function themaName(b: string): string {
+  if (/^\d\d$/.test(b) && gruppenName(b)) return gruppenName(b); // 75-06: naziv grupe skupine igrača
   const k1 = `duell.thema_${b}`;
   const k2 = `duell.bereich_${b}`;
   return textDa(k1) ? t(k1) : textDa(k2) ? t(k2) : b;

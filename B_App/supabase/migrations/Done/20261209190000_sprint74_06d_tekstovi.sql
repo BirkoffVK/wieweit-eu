@@ -1,0 +1,50 @@
+-- Sprint 74-06d (9. 12. 2026): tekstovi admina – promjena rute jednog dana (Rute po danima). de / hr / en; zrcalo usklađeno.
+begin;
+insert into public.ui_texte as t (bereich, schluessel, sprache, wert, qa, veraltet, geaendert)
+select 'admin', v.k, v.s, to_jsonb(v.w), case when v.s = 'de-DE' then 'quelle' else 'ki' end, false, now()
+  from (values
+    ('admin.rt_aendern', 'de-DE', 'Ändern'),
+    ('admin.rt_aendern', 'hr-HR', 'Promijeni'),
+    ('admin.rt_aendern', 'en-GB', 'Change'),
+    ('admin.rt_von', 'de-DE', 'Start'),
+    ('admin.rt_von', 'hr-HR', 'Polazište'),
+    ('admin.rt_von', 'en-GB', 'Start'),
+    ('admin.rt_ziel', 'de-DE', 'Ziel'),
+    ('admin.rt_ziel', 'hr-HR', 'Cilj'),
+    ('admin.rt_ziel', 'en-GB', 'Destination'),
+    ('admin.rt_egal', 'de-DE', '– beliebig –'),
+    ('admin.rt_egal', 'hr-HR', '– bilo koji –'),
+    ('admin.rt_egal', 'en-GB', '– any –'),
+    ('admin.rt_vorschlag', 'de-DE', 'Vorschlag'),
+    ('admin.rt_vorschlag', 'hr-HR', 'Prijedlog'),
+    ('admin.rt_vorschlag', 'en-GB', 'Suggestion'),
+    ('admin.rt_anderer', 'de-DE', 'Anderer Vorschlag'),
+    ('admin.rt_anderer', 'hr-HR', 'Drugi prijedlog'),
+    ('admin.rt_anderer', 'en-GB', 'Another suggestion'),
+    ('admin.rt_speichern', 'de-DE', 'Strecke speichern'),
+    ('admin.rt_speichern', 'hr-HR', 'Spremi rutu'),
+    ('admin.rt_speichern', 'en-GB', 'Save route'),
+    ('admin.rt_gespeichert', 'de-DE', 'Strecke für {datum} gespeichert: {von} → {ziel}.'),
+    ('admin.rt_gespeichert', 'hr-HR', 'Ruta za {datum} spremljena: {von} → {ziel}.'),
+    ('admin.rt_gespeichert', 'en-GB', 'Route for {datum} saved: {von} → {ziel}.'),
+    ('admin.rt_aendern_hinweis', 'de-DE', 'Start und Ziel wählen (oder beliebig lassen) – der Generator sucht eine Strecke nach den Regeln. Nur Tage ohne Fahrten; die Fragen des Tages bleiben gleich.'),
+    ('admin.rt_aendern_hinweis', 'hr-HR', 'Izaberi polazište i cilj (ili ostavi „bilo koji“) – generator traži rutu po pravilima. Samo dani bez vožnji; pitanja dana ostaju ista.'),
+    ('admin.rt_aendern_hinweis', 'en-GB', 'Choose start and destination (or leave “any”) – the generator looks for a route by the rules. Only days without journeys; the day’s questions stay the same.'),
+    ('admin.rt_fehler_keine_strecke', 'de-DE', 'Zwischen diesen Bahnhöfen gibt es keine Strecke nach den Regeln – andere wählen.'),
+    ('admin.rt_fehler_keine_strecke', 'hr-HR', 'Između ovih kolodvora nema rute po pravilima – izaberi druge.'),
+    ('admin.rt_fehler_keine_strecke', 'en-GB', 'There is no route by the rules between these stations – choose others.'),
+    ('admin.rt_fehler_luft_kurz', 'de-DE', 'Start und Ziel liegen zu nah beieinander (Luftlinie).'),
+    ('admin.rt_fehler_luft_kurz', 'hr-HR', 'Polazište i cilj su preblizu (zračna linija).'),
+    ('admin.rt_fehler_luft_kurz', 'en-GB', 'Start and destination are too close (as the crow flies).'),
+    ('admin.rt_fehler_gesperrt', 'de-DE', 'An diesem Tag wurde schon gefahren – die Strecke bleibt.'),
+    ('admin.rt_fehler_gesperrt', 'hr-HR', 'Na taj dan se već vozilo – ruta ostaje.'),
+    ('admin.rt_fehler_gesperrt', 'en-GB', 'Journeys have already been made on this day – the route stays.'),
+    ('admin.rt_fehler_vergangen', 'de-DE', 'Vergangene Tage lassen sich nicht ändern.'),
+    ('admin.rt_fehler_vergangen', 'hr-HR', 'Prošli dani se ne mogu mijenjati.'),
+    ('admin.rt_fehler_vergangen', 'en-GB', 'Past days cannot be changed.'),
+    ('admin.app_pk_strecke_geaendert', 'de-DE', 'Strecke geändert'),
+    ('admin.app_pk_strecke_geaendert', 'hr-HR', 'Ruta promijenjena'),
+    ('admin.app_pk_strecke_geaendert', 'en-GB', 'Route changed')
+  ) as v(k, s, w)
+on conflict (bereich, schluessel, sprache) do update set wert = excluded.wert, veraltet = false, geaendert = now();
+commit;

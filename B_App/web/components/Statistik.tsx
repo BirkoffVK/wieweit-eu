@@ -9,7 +9,7 @@ import { PfadZeile } from "./Pfad";
 import { Tipp } from "./Tipp";
 import { Kachel } from "./ui/Kachel";
 import { ChipLeiste, StatistikTab, useDuellProfil } from "./DuellProfil";
-import { BEREICH, bereichText } from "./Duell";
+import { BEREICH, bereichName as duellBereichName, bereichText } from "./Duell";
 import { FahrzeugBild } from "./FahrzeugBild";
 import { aboGeaendert } from "./Abo";
 import { BereichBaum } from "./BereichBaum";
@@ -17,7 +17,7 @@ import { HAUPT, ligaInfo, ligaLaden, ligaName } from "@/lib/liga";
 import { fahrtenbuchOeffnen } from "./Fahrgast";
 import { regionName } from "@/lib/regionen";
 import { meineStatistik, probeStarten, type MeineStatistik, type StatTag } from "@/lib/server";
-import { prozText } from "@/lib/spieldaten";
+import { landProzText, prozText } from "@/lib/spieldaten";
 import { ABO_EVENT } from "@/lib/abo";
 import { t, tn, fmtDatum, fmtZahl, type TextKey } from "@/lib/texte";
 
@@ -33,7 +33,8 @@ const zahl = (n: number | null | undefined) => fmtZahl(Math.round(n ?? 0));
 const datumKurz = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numeric", timeZone: undefined });
 const spielName = (s: string) => ligaName(ligaInfo(s)) || s;
 const FAHRZEUGE = [...HAUPT.D.regeln.fahrzeuge, HAUPT.D.regeln.jackpot];
-const bereichName = (b: string | null | undefined) => (b && BEREICH[b] ? `${BEREICH[b].emoji} ${t(BEREICH[b].name)}` : (b ?? ""));
+// 75-06: naziv teme iz naziva grupa skupine igrača (Duell.tsx bereichName)
+const bereichName = (b: string | null | undefined) => (b && BEREICH[b] ? `${BEREICH[b].emoji} ${duellBereichName(b)}` : (b ?? ""));
 // 37-12b: datum i Tag N uz rekord
 const tagText = (x: StatTag | null | undefined) => (x ? t("stat2.datum_tag", { d: datumKurz(x.d), n: x.nr }) : undefined);
 const TEASER: Record<Exclude<StatAbschnitt, "uebersicht" | "duell">, TextKey> = {
@@ -172,7 +173,7 @@ function StatistikTeil() {
           <Kachel wert={t("einheit.km", { n: zahl(u.gesamt_km) })} text={t("stat2.gesamt_km_kachel")} onClick={() => springe("fahrten")} />
           <Kachel wert={t("einheit.km", { n: zahl(u.weiteste) })} text={t("stat.weiteste_fahrt")} unter={tagText(u.weiteste_d)} onClick={() => springe("beste")} />
           <Kachel
-            wert={prozText(u.erobert)}
+            wert={landProzText(u.erobert)}
             text={t("stat.land_erobert")}
             onClick={() => springe("karte")}
           />
@@ -189,7 +190,7 @@ function StatistikTeil() {
       </section>
 
       {/* H – Wissen (Konto: samo jače / slabije područje) */}
-      <Abschnitt id="wissen" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.wissen} umschalten={() => klapp("wissen")}>
+      <Abschnitt id="wissen" zahl={s.wissen ? zahl(s.wissen.gesamt) : undefined} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.wissen} umschalten={() => klapp("wissen")}>
         {(s.wissen_kurz.stark || s.wissen_kurz.schwach) && (
           <p className="st-kurz">
             {s.wissen_kurz.stark && <span>{t("stat2.stark", { b: bereichName(s.wissen_kurz.stark) })}</span>}
@@ -290,7 +291,7 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* 37-12 – odgovori: pogodak, iz prve, originalnost, zanimljivosti, promašaji, početna slova */}
-      <Abschnitt id="antworten" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.antworten} umschalten={() => klapp("antworten")}>
+      <Abschnitt id="antworten" zahl={s.antworten ? zahl(s.antworten.gesamt) : undefined} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.antworten} umschalten={() => klapp("antworten")}>
         {voll && s.antworten && s.antworten.gesamt > 0 && (
           <>
             <div className="kacheln st-mini">
@@ -402,7 +403,7 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* G – tijek i usporedba sa svima */}
-      <Abschnitt id="verlauf" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.verlauf} umschalten={() => klapp("verlauf")}>
+      <Abschnitt id="verlauf" zahl={s.uebersicht.fahrten ? prozText(s.uebersicht.schnitt) : undefined} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.verlauf} umschalten={() => klapp("verlauf")}>
         {voll && (
           <>
             {s.besser_als != null && (
@@ -439,7 +440,7 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* B – vožnje */}
-      <Abschnitt id="fahrten" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.fahrten} umschalten={() => klapp("fahrten")}>
+      <Abschnitt id="fahrten" zahl={zahl(s.uebersicht.fahrten)} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.fahrten} umschalten={() => klapp("fahrten")}>
         {voll && (
           <>
             <Kalender tage={s.kalender ?? []} />
@@ -501,7 +502,7 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* C – najboljih 5 */}
-      <Abschnitt id="beste" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.beste} umschalten={() => klapp("beste")}>
+      <Abschnitt id="beste" zahl={s.uebersicht.fahrten ? prozText(s.uebersicht.bester) : undefined} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.beste} umschalten={() => klapp("beste")}>
         {voll &&
           ((s.beste?.length ?? 0) ? (
             <ol className="st-liste">
@@ -527,17 +528,17 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* D – karta */}
-      <Abschnitt id="karte" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.karte} umschalten={() => klapp("karte")}>
+      <Abschnitt id="karte" zahl={landProzText(s.uebersicht.erobert)} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.karte} umschalten={() => klapp("karte")}>
         {voll && s.karte_info && (
           <>
             <p className="st-gross">
-              {prozText(s.karte_info.proz)} · {t("stat2.bahnhoefe", { n: zahl(s.karte_info.bahnhoefe), von: zahl(s.karte_info.bahnhoefe_alle) })}
+              {landProzText(s.karte_info.proz)} · {t("stat2.bahnhoefe", { n: zahl(s.karte_info.bahnhoefe), von: zahl(s.karte_info.bahnhoefe_alle) })}
             </p>
             {s.karte_info.laender.length > 0 && (
               <ul className="st-balken">
                 {s.karte_info.laender.map((l) => (
                   <li key={l.bl}>
-                    <span className="st-b-name">{regionName(`DE|${l.bl}`) || l.bl}</span>
+                    <span className="st-b-name">{regionName(l.bl.includes("-") ? l.bl.replace("-", "|") : `${HAUPT.info.id.toUpperCase()}|${l.bl}`) || l.bl}</span>
                     <span className="st-b-spur" aria-hidden>
                       <i style={{ width: `${Math.max(2, Math.min(100, l.proz))}%` }} />
                     </span>
@@ -558,7 +559,7 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* E – nizovi */}
-      <Abschnitt id="serien" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.serien} umschalten={() => klapp("serien")}>
+      <Abschnitt id="serien" zahl={s.uebersicht.laengste ? tn("stat2.tage_n", s.uebersicht.laengste) : undefined} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.serien} umschalten={() => klapp("serien")}>
         {voll &&
           ((s.serien?.length ?? 0) ? (
             <ul className="st-liste kompakt">
@@ -577,7 +578,7 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* F – radar */}
-      <Abschnitt id="blitz" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.blitz} umschalten={() => klapp("blitz")}>
+      <Abschnitt id="blitz" zahl={zahl(s.uebersicht.geblitzt)} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.blitz} umschalten={() => klapp("blitz")}>
         {voll &&
           ((s.blitz?.length ?? 0) ? (
             <ul className="st-liste kompakt">
@@ -685,20 +686,22 @@ function DuellAbschnitt({ auf, umschalten }: { auf: boolean; umschalten: () => v
   const p = useDuellProfil(true);
   return (
     <section id="st-duell" className="st-abschnitt">
-      <KlappTitel h2 titel={t(TITEL.duell)} auf={auf} umschalten={umschalten} />
+      <KlappTitel h2 titel={t(TITEL.duell)} auf={auf} umschalten={umschalten} zahl={p?.wertung ? zahl(p.wertung.rating) : undefined} />
       {auf && <StatistikTab p={p} themaText={bereichText} />}
     </section>
   );
 }
 
 // 13:57: naslov na sklapanje (h2 = poglavlje, h3 = dio poglavlja); ⓘ ostaje izvan gumba
-function KlappTitel({ titel, auf, umschalten, tipp, id, h2 = false }: { titel: string; auf: boolean; umschalten: () => void; tipp?: React.ReactNode; id?: string; h2?: boolean }) {
+// 73-07: zahl = sažetak uz naslov poglavlja (npr. „Fahrten · 33“), vidi se i kad je sklopljeno
+function KlappTitel({ titel, auf, umschalten, tipp, id, h2 = false, zahl }: { titel: string; auf: boolean; umschalten: () => void; tipp?: React.ReactNode; id?: string; h2?: boolean; zahl?: string }) {
   const knopf = (
     <button type="button" className="st-klapp" aria-expanded={auf} onClick={umschalten}>
       <span className="st-klapp-pfeil" aria-hidden>
         ▸
       </span>
       {titel}
+      {zahl && <span className="st-klapp-zahl">· {zahl}</span>}
     </button>
   );
   return h2 ? (
@@ -723,9 +726,11 @@ function Abschnitt({
   neu,
   auf,
   umschalten,
+  zahl,
   children,
 }: {
   id: Exclude<StatAbschnitt, "uebersicht" | "duell">;
+  zahl?: string;
   voll: boolean;
   probe: boolean;
   neu: () => void;
@@ -750,7 +755,7 @@ function Abschnitt({
   }
   return (
     <section id={`st-${id}`} className="st-abschnitt">
-      {voll ? <KlappTitel h2 titel={t(TITEL[id])} auf={auf} umschalten={umschalten} /> : <h2 className="st-titel">{t(TITEL[id])}</h2>}
+      {voll ? <KlappTitel h2 titel={t(TITEL[id])} auf={auf} umschalten={umschalten} zahl={zahl} /> : <h2 className="st-titel">{t(TITEL[id])}</h2>}
       {(!voll || auf) && children}
       {!voll && (
         <div className="st-zu">

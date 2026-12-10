@@ -9,7 +9,7 @@ import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { fmtZahl, t, textDa } from "@web/lib/texte";
+import { fmtZahl, sprachNameIn, t, textDa } from "@web/lib/texte";
 
 type Sprache = { sprache: string; duell: number; katalog: number; lernen: number };
 type DuellZeile = { gruppe: string; name: string; bereich: string | null; aktiv: number; nie: number; leicht: number; mittel: number; schwer: number; master: number };
@@ -23,13 +23,10 @@ const MASTER = "de";
 const SPEICHER = "wieweit-admin:inhalt-sprache";
 const bereichName = (b: string | null) => (b && textDa(`duell.bereich_${b}`) ? t(`duell.bereich_${b}` as Parameters<typeof t>[0]) : (b ?? "–"));
 const linieName = (l: string) => (textDa(`lernen.linie_${l}`) ? t(`lernen.linie_${l}` as Parameters<typeof t>[0]) : l);
+// 72-11: jezik sučelja admina (prije lang dokumenta = jezik builda, pa „Englisch“ i u hrvatskom sučelju)
 function spracheName(code: string): string {
-  try {
-    const n = new Intl.DisplayNames([typeof document !== "undefined" ? document.documentElement.lang || "de" : "de"], { type: "language" }).of(code);
-    return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
-  } catch {
-    return code;
-  }
+  const n = sprachNameIn(code);
+  return n.charAt(0).toUpperCase() + n.slice(1);
 }
 const summe = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((s, x) => s + f(x), 0);
 // udio prijevoda prema masteru (za jezik koji nije master)
@@ -292,7 +289,7 @@ export default function Fragen() {
                                 {z ? (
                                   <>
                                     {z.text}
-                                    {z.qa === "ki" && <span className="a-ki-marke">KI</span>}
+                                    {z.qa === "ki" && <span className="a-ki-marke">{t("admin.ki_marke")}</span>}
                                     {z.zusatz && (
                                       <>
                                         <br />

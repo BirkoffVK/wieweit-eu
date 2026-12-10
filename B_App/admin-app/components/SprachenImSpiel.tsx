@@ -7,17 +7,25 @@ import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { fmtZahl, sprachName, t, type TextKey } from "@web/lib/texte";
+import ZielgruppenBereit from "./ZielgruppenBereit";
+import { fmtZahl, sprachNameIn, t, type TextKey } from "@web/lib/texte";
 
 const SPALTEN = ["ui", "fragen", "antworten", "duell", "netz", "erfolge"] as const;
 type Spalte = (typeof SPALTEN)[number];
 type Zeile = { code: string; basis: string | null; im_menue: boolean } & Record<Spalte, number>;
 type Stand = { gesamt: Record<Spalte, number>; sprachen: Zeile[] };
 
-function Zelle(p: { n: number; gesamt: number }) {
+// 73-10: varijanta bez vlastitih redaka nasljeđuje osnovu – „↳ de-DE“ umjesto zbunjujućeg „0 %“; l = naziv stupca (kartica na mobitelu)
+function Zelle(p: { n: number; gesamt: number; basis: string | null; l: string }) {
   const pro = p.gesamt ? Math.floor((p.n / p.gesamt) * 100) : 0;
+  if (p.basis && p.n === 0 && p.gesamt)
+    return (
+      <td data-l={p.l} title={t("admin.sp_basis", { basis: p.basis })} className="a-leise">
+        ↳ {p.basis}
+      </td>
+    );
   return (
-    <td title={`${fmtZahl(p.n)} / ${fmtZahl(p.gesamt)}`} className={pro >= 100 ? undefined : "a-leise"}>
+    <td data-l={p.l} title={`${fmtZahl(p.n)} / ${fmtZahl(p.gesamt)}`} className={pro >= 100 ? undefined : "a-leise"}>
       {p.gesamt ? `${Math.min(pro, 100)} %` : "–"}
     </td>
   );
@@ -40,7 +48,7 @@ export default function SprachenImSpiel() {
     try {
       await rpc("admin_sprache_menue_setzen", { p_code: z.code, p_an: an });
       setStand((s) => s && { ...s, sprachen: s.sprachen.map((x) => (x.code === z.code ? { ...x, im_menue: an } : x)) });
-      setMeldung({ text: t(an ? "admin.sp_an" : "admin.sp_aus", { sprache: `${sprachName(z.code)} (${z.code})` }) });
+      setMeldung({ text: t(an ? "admin.sp_an" : "admin.sp_aus", { sprache: `${sprachNameIn(z.code)} (${z.code})` }) });
     } catch (e) {
       setMeldung({ text: aktionFehler(e), fehler: true });
     }
@@ -58,6 +66,8 @@ export default function SprachenImSpiel() {
           <span>{meldung.text}</span>
         </div>
       )}
+      {/* 75-05: spremnost po ciljnoj skupini (iznad postojeće tablice po kodu sučelja) */}
+      <ZielgruppenBereit />
       <section className="a-karte a-stapel">
         <p className="a-leise a-klein">{t("admin.sp_hinweis")}</p>
         {stand && (
@@ -78,16 +88,17 @@ export default function SprachenImSpiel() {
                 {stand.sprachen.map((z) => (
                   <tr key={z.code}>
                     <td>
-                      {sprachName(z.code)}
+                      {/* 72-11: naziv na jeziku sučelja admina */}
+                      {sprachNameIn(z.code)}
                       <span className="a-sp-zusatz a-leise a-klein">
                         {z.code}
                         {z.basis && ` · ${t("admin.sp_basis", { basis: z.basis })}`}
                       </span>
                     </td>
                     {SPALTEN.map((s) => (
-                      <Zelle key={s} n={z[s]} gesamt={stand.gesamt[s]} />
+                      <Zelle key={s} n={z[s]} gesamt={stand.gesamt[s]} basis={z.basis} l={t(`admin.sp_${s}` as TextKey)} />
                     ))}
-                    <td>
+                    <td data-l={t("admin.sp_menue")}>
                       <input
                         type="checkbox"
                         checked={z.im_menue}

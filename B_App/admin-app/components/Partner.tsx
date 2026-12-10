@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { LOGO_MAX, LOGO_TYPEN, euro, fahrzeugName, fahrzeuge, fehlerText, kw, ligaName, montag, prognose, status, tagKurz, tagPlus, tagText, vereinbarung, wochenZahl, zahl } from "@/lib/partner";
 import type { Buchung, PartnerDaten } from "@/lib/partner";
+import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import { BerichtAnsicht, Mediadaten, alleCsv, berichtCsv, berichtLaden } from "./PartnerBericht";
 import type { Bericht, BerichtArt } from "./PartnerBericht";
@@ -22,6 +23,12 @@ export default function Partner() {
   const [wochen, setWochen] = useState(12);
   const [tkp, setTkp] = useState("");
   const [form, setForm] = useState<Entwurf | null>(null);
+  // 75-06d (Kresimir 9. 12. 2026): sponzori se prodaju po ciljnoj skupini – raspored, popis i novi zakup za izabranu skupinu
+  const [zg, setZg] = useState("de-DE");
+  const [zgs, setZgs] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    rpc<{ zielgruppen: { id: string; name: string }[] }>("admin_ed_optionen").then((o) => setZgs(o.zielgruppen)).catch(() => {});
+  }, []);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   // 45-01d2b: otvoren izvještaj (pregled na ekranu; ostatak stranice se tada ne ispisuje)
   const [ansicht, setAnsicht] = useState<{ art: BerichtArt; r: Bericht } | { art: "mediadaten" } | null>(null);
@@ -72,11 +79,11 @@ export default function Partner() {
     setForm({
       id: null, spiel: "de", fahrzeug: "zug", von: montag(heuteIso(7)), bis: "", wochen: 1, name: "", url: "", preis_woche: null,
       tkp: d?.konfig?.tkp_standard ?? null, garantie: null, notiz: "", logo: null, logo_url: null, test: false, storniert: false, begonnen: false,
-      abgeschlossen: null, archiv_ausblenden: false, ...vor,
+      abgeschlossen: null, archiv_ausblenden: false, zielgruppe: zg, ...vor,
     });
   const bearbeiten = (b: Buchung) => setForm({ ...b, wochen: wochenZahl(b) });
 
-  const aktiv = d?.buchungen.filter((b) => !b.storniert) ?? [];
+  const aktiv = d?.buchungen.filter((b) => !b.storniert && (b.zielgruppe ?? "de-DE") === zg) ?? [];
   const liste = d ? [...d.buchungen].sort((a, b) => (a.von < b.von ? 1 : -1)) : [];
 
   return (
@@ -119,7 +126,7 @@ export default function Partner() {
         <label>
           <span>{t("admin.pa_tkp_standard")}</span>
           <span className="a-zeile">
-            <input type="number" min={0} step={0.5} value={tkp} onChange={(e) => setTkp(e.target.value)} className="a-schmal" />
+            <input type="number" min={0} step={0.5} value={tkp} onChange={(e) => setTkp(e.target.value)} className="a-schmal" placeholder="–" />{/* 73-10: prazno = u bazi još nije postavljeno */}
             <button type="button" className="a-knopf klein" onClick={tkpSpeichern}>
               {t("admin.pa_speichern")}
             </button>
@@ -161,6 +168,18 @@ export default function Partner() {
         <>
           <section className="a-karte">
             <h3 className="a-zwischentitel">{t("admin.app_partner_plan")}</h3>
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.app_gen_pk_skupina")}</span>
+                <select value={zg} onChange={(e) => setZg(e.target.value)}>
+                  {zgs.map((z) => (
+                    <option key={z.id} value={z.id}>
+                      {z.id} · {z.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
             <div className="a-tab-scroll">
               <table className="a-tab a-raster">
                 <thead>
@@ -222,7 +241,7 @@ export default function Partner() {
           <section className="a-karte">
             <h3 className="a-zwischentitel">{t("admin.app_partner_liste")}</h3>
             <div className="a-tab-scroll">
-              <table className="a-tab a-links">
+              <table className="a-tab a-links a-umbruch">{/* 73-10: reci se lome – bez vodoravnog klizača na 1280 px */}
                 <thead>
                   <tr>
                     <th>{t("admin.pa_partner")}</th>
@@ -330,7 +349,7 @@ function Formular({ d, b, schliessen, fertig, fehler }: { d: PartnerDaten; b: En
       }
       const id = await rpc<string>("admin_partner_speichern", {
         p: {
-          id: b.id, spiel: x.spiel, fahrzeug: x.fahrzeug, name: x.name, url: x.url, von: mo, bis: so, preis_woche: x.preis, tkp: x.tkp, garantie: x.garantie,
+          id: b.id, spiel: x.spiel, zielgruppe: b.zielgruppe ?? "de-DE", fahrzeug: x.fahrzeug, name: x.name, url: x.url, von: mo, bis: so, preis_woche: x.preis, tkp: x.tkp, garantie: x.garantie,
           notiz: x.notiz, archiv_ausblenden: x.archiv, ...(fest ? {} : { logo, logo_url: logoUrl }),
         },
       });
@@ -343,7 +362,7 @@ function Formular({ d, b, schliessen, fertig, fehler }: { d: PartnerDaten; b: En
   }
 
   async function storno() {
-    if (!b.id || !window.confirm(t("admin.pa_storno_frage", { name: b.name }))) return;
+    if (!b.id || !(await frage(t("admin.pa_storno_frage", { name: b.name })))) return;
     try {
       await rpc("admin_partner_storno", { p_id: b.id });
       fertig(t("admin.pa_storniert"));

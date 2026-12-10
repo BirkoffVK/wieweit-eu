@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { rpc, useAdmin } from "@/lib/admin";
+import { DialogWurzel } from "./Dialog";
 import { sprachGruppen, sprachName, t, uiSprache, uiSpracheSetzen, type TextKey } from "@web/lib/texte";
 
 const pfadNorm = (p: string | null) => (p ?? "/").replace(/\/+$/, "") || "/";
@@ -54,6 +55,13 @@ function Symbol({ art }: { art: string }) {
         <path d="M13 21l4-9 4 9M14.5 18h5" />
       </svg>
     );
+  // 72-12: Rad (betrieb) – ključ za vijke; prije zadana ikona slična suncu kod „Danas“
+  if (art === "betrieb")
+    return (
+      <svg {...p}>
+        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
+      </svg>
+    );
   if (art === "hilfe")
     return (
       <svg {...p}>
@@ -80,6 +88,13 @@ export default function Shell({ children }: { children: ReactNode }) {
       .catch(() => {});
   }, []);
   const aktiv = (basis: string) => (basis === "/" ? pfad === "/" : pfad.startsWith(basis));
+  const [menue, setMenue] = useState(false);
+  useEffect(() => setMenue(false), [pfad]);
+  // 72-08: naslov kartice preglednika (metadata u layoutu nastaje bez tekstova admina → „admin.titel“); stranice grupa ga postavljaju u Gruppe
+  useEffect(() => {
+    if (pfad === "/") document.title = `${t("admin.app_heute")} · ${t("admin.titel")}`;
+    else if (pfad.startsWith("/hilfe")) document.title = `${t("admin.app_hilfe")} · ${t("admin.titel")}`;
+  }, [pfad]);
 
   async function spracheWaehlen(v: string) {
     await rpc("admin_ui_sprache_setzen", { p_ui: v === "de-DE" ? null : v }).catch(() => {});
@@ -97,7 +112,14 @@ export default function Shell({ children }: { children: ReactNode }) {
           </span>
           <span className="a-marke-admin">{t("admin.admin")}</span>
         </Link>
-        <div className="a-kopf-rechts">
+        {/* 72-12: na mobitelu igra, jezik i odjava iza jednog gumba (zaglavlje u jednom retku); na računalu uvijek vidljivi */}
+        <Link href="/hilfe/" className="a-knopf klein a-nur-mobil" aria-label={t("admin.app_hilfe")} title={t("admin.app_hilfe")}>
+          ?
+        </Link>
+        <button type="button" className="a-knopf klein a-kopf-menue-knopf" aria-expanded={menue} aria-controls="a-kopf-rechts" aria-label={t("admin.app_menue")} onClick={() => setMenue((m) => !m)}>
+          ☰
+        </button>
+        <div id="a-kopf-rechts" className={menue ? "a-kopf-rechts offen" : "a-kopf-rechts"}>
           {ich.spiele.length > 1 && (
             <label className="a-wahl">
               <span>{t("admin.app_spiel")}</span>
@@ -127,7 +149,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               </select>
             </label>
           )}
-          <Link href="/hilfe/" className="a-knopf klein" aria-label={t("admin.app_hilfe")} title={t("admin.app_hilfe")}>
+          <Link href="/hilfe/" className="a-knopf klein a-nur-computer" aria-label={t("admin.app_hilfe")} title={t("admin.app_hilfe")}>
             ?
           </Link>
           <span className="a-leise a-email">{email}</span>
@@ -140,19 +162,20 @@ export default function Shell({ children }: { children: ReactNode }) {
       <div className="a-rumpf">
         <nav className="a-navi" aria-label={t("admin.app_navi_aria")}>
           {GRUPPEN.map((g) => (
-            <Link key={g.key} href={g.href} className={aktiv(g.basis) ? "a-navi-punkt an" : "a-navi-punkt"} aria-current={aktiv(g.basis) ? "page" : undefined}>
+            <Link key={g.key} href={g.href} className={aktiv(g.basis) ? "a-navi-punkt an" : "a-navi-punkt"} aria-current={aktiv(g.basis) ? "page" : undefined} aria-label={t(g.text)}>
               <Symbol art={g.key} />
               <span className="a-navi-text">{t(g.text)}</span>
               {g.key === "inhalte" && offen ? <span className="a-zahl">{offen}</span> : null}
             </Link>
           ))}
-          <Link href="/hilfe/" className={aktiv("/hilfe") ? "a-navi-punkt a-navi-hilfe an" : "a-navi-punkt a-navi-hilfe"}>
+          <Link href="/hilfe/" className={aktiv("/hilfe") ? "a-navi-punkt a-navi-hilfe an" : "a-navi-punkt a-navi-hilfe"} aria-label={t("admin.app_hilfe")}>
             <Symbol art="hilfe" />
             <span className="a-navi-text">{t("admin.app_hilfe")}</span>
           </Link>
         </nav>
         <main className="a-inhalt">{children}</main>
       </div>
+      <DialogWurzel />
     </div>
   );
 }

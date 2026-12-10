@@ -23,6 +23,8 @@
 //   preracun { limit? }              → (Sprint 03b) obradi red za preračun; samo admin (admins + prijava s TOTP, aal2)
 //   testdaten { schritt, … }         → (Sprint 61-06) admin: testni podaci korak po korak (vidi testdaten.ts)
 //   trassen { spiel, tage }          → (Sprint 61-03b/c) admin: popuni rupe u trasama od Taga 1, zatim N novih dana (mreža iz netz_orte / netz_kanten)
+//   trasse_aendern { spiel, datum, von?, ziel?, seed?, speichern } → (74-06d) admin: ruta jednog dana (prijedlog / spremanje)
+//   trassen_ersetzen { spiel, ab } → (57-11) admin: nove rute od dana ab po trenutnim pravilima (dani s vožnjama ostaju)
 //   cron {}                          → (Sprint 03e) samo pg_cron, zaglavlje x-wieweit-cron = WIEWEIT_CRON_SECRET:
 //                                      statistika i konačna rijetkost, preračun, e-poruka za moderaciju
 // antworten[i] = { eingabe: string|null, ja?: boolean (prihvaćen „Meinst du?“),
@@ -71,6 +73,19 @@ async function regelnLaden(): Promise<void> {
   }
   REGELN = { t: Date.now(), d: Object.fromEntries(data.map((x) => [x.spiel as string, x.regeln as Regeln])) };
 }
+// 57-09 (Kresimir 9. 12. 2026): vremenska zona svake igre iz baze (spiele.zeitzone, Admin › Mreža) – dan igre, „jučer“ i zatvaranje
+// dana po zoni karte (gb: Europe/London). Bez retka: Europe/Berlin.
+let ZONEN: { t: number; d: Record<string, string> } | null = null;
+async function zonenLaden(): Promise<void> {
+  if (ZONEN && Date.now() - ZONEN.t < 60000) return;
+  const { data, error } = await admin.from("spiele").select("id, zeitzone");
+  if (error || !data?.length) {
+    if (ZONEN) return;
+    throw new Fehler(500, error?.message ?? "zonen_fehlen");
+  }
+  ZONEN = { t: Date.now(), d: Object.fromEntries(data.filter((x) => x.zeitzone).map((x) => [x.id as string, x.zeitzone as string])) };
+}
+const zone = (spiel = "de") => ZONEN?.d[spiel] ?? "Europe/Berlin";
 // igra bez vlastitih pravila vozi po pravilima glavne igre (de)
 function regeln(spiel = "de"): Regeln {
   const r = REGELN?.d[spiel] ?? REGELN?.d.de;
@@ -133,7 +148,7 @@ const fehlerJson = (e: { message: string; status: number; werte?: Record<string,
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
-const heute = () => zonenDatum(Date.now());
+const heute = (spiel = "de") => zonenDatum(Date.now(), zone(spiel)); // 57-09: dan po zoni igre
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 
 // Sprint 10a (odluke Kresimira 19. 11. 2026): izdanje igre = daily_offers.country = spiele.id – "de" (glavna igra),
@@ -172,12 +187,13 @@ async function adminPruefen(uid: string, aal: string | null) {
 
 // ---------- dan (kratka predmemorija u funkciji) ----------
 type TagVoll = Tag;
-type TagDaten = { offerId: number; datum: string; rulesVersion: string; tag: TagVoll; spiel: string };
+// 74-04: gruppe = ciljna skupina čija su pitanja u danu (null = glavna skupina igre, pitanja iz full_day)
+type TagDaten = { offerId: number; datum: string; rulesVersion: string; tag: TagVoll; spiel: string; gruppe: string | null };
 const CACHE = new Map<string, { t: number; d: TagDaten }>();
 
 async function tagLaden(datum: unknown, spiel = "de"): Promise<TagDaten> {
   if (typeof datum !== "string" || !DATUM.test(datum)) throw new Fehler(400, "datum_fehlt");
-  if (datum > heute()) throw new Fehler(404, "tag_nicht_frei");
+  if (datum > heute(spiel)) throw new Fehler(404, "tag_nicht_frei");
   const ck = `${spiel}|${datum}`;
   const c = CACHE.get(ck);
   if (c && Date.now() - c.t < 5 * 60000) return c.d;
@@ -191,9 +207,73 @@ async function tagLaden(datum: unknown, spiel = "de"): Promise<TagDaten> {
   if (!data || data.status === "draft") throw new Fehler(404, "kein_fahrplan");
   const inhalt = Array.isArray(data.daily_offer_content) ? data.daily_offer_content[0] : data.daily_offer_content;
   if (!inhalt?.full_day) throw new Fehler(500, "tagesinhalt_fehlt");
-  const d: TagDaten = { offerId: data.id, datum, rulesVersion: data.rules_version, tag: inhalt.full_day as TagVoll, spiel };
+  const d: TagDaten = { offerId: data.id, datum, rulesVersion: data.rules_version, tag: inhalt.full_day as TagVoll, spiel, gruppe: null };
   CACHE.set(ck, { t: Date.now(), d });
   return d;
+}
+
+// ---------- 74-04: pitanja dana po ciljnoj skupini (daily_offer_gruppe) ----------
+// Skupina igrača: jezik sadržaja → prva skupina tog jezika s vlastitim pitanjima toga dana (baza: tag_gruppe_waehlen – isto pravilo kao
+// tage_gruppe u igri). Nema li je → glavna skupina s prijevodom (tagSprache), kao dosad. Trasa i ostatak dana uvijek iz daily_offers.
+const GRUPPE_WAHL = new Map<string, { t: number; g: string | null }>();
+const GRUPPE_FRAGEN = new Map<string, { t: number; f: TagVoll["fragen"] }>();
+const GRUPPE_SPRACHE = new Map<string, string>();
+// 75-01: zahtjev nosi ciljnu skupinu igrača (b.zielgruppe) – pitanja TE skupine; bez nje (stara igra) po jeziku kao 74-04
+// deno-lint-ignore no-explicit-any
+const gruppeAus = (b: any): string | null => (typeof b?.zielgruppe === "string" && /^[a-z]{2}-[A-Z]{2,4}$/.test(b.zielgruppe) ? b.zielgruppe : null);
+// stara igra bez zielgruppe u zahtjevu: skupina po jeziku (74-04)
+async function gruppeWaehlen(offerId: number, sprache: string | null): Promise<string | null> {
+  if (!sprache) return null;
+  const ck = `${offerId}|${sprache}`;
+  const c = GRUPPE_WAHL.get(ck);
+  if (c && Date.now() - c.t < 5 * 60000) return c.g;
+  const { data, error } = await admin.rpc("tag_gruppe_waehlen", { p_offer: offerId, p_sprache: sprache });
+  if (error) throw new Fehler(500, error.message);
+  const g = typeof data === "string" && data ? data : null;
+  GRUPPE_WAHL.set(ck, { t: Date.now(), g });
+  return g;
+}
+// 75-01/02: skupina iz zahtjeva – „haupt“ (glavna skupina igre: pitanja iz full_day, bez prijevoda), „da“ (vlastita pitanja toga dana),
+// „fehlt“ (nema pitanja → greška keine_fragen_gruppe; Kresimir 9. 12.: nikad zamjena prijevodom)
+const GRUPPE_STATUS = new Map<string, { t: number; s: "haupt" | "da" | "fehlt" }>();
+async function gruppeStatus(offerId: number, spiel: string, wunsch: string): Promise<"haupt" | "da" | "fehlt"> {
+  const ck = `${offerId}|${wunsch}`;
+  const c = GRUPPE_STATUS.get(ck);
+  if (c && Date.now() - c.t < 5 * 60000) return c.s;
+  const [{ data: sp }, { data: g, error }] = await Promise.all([
+    admin.from("spiele").select("zielgruppe").eq("id", spiel).maybeSingle(),
+    admin.from("daily_offer_gruppe").select("zielgruppe").eq("daily_offer_id", offerId).eq("zielgruppe", wunsch).maybeSingle(),
+  ]);
+  if (error) throw new Fehler(500, error.message);
+  const s = sp?.zielgruppe === wunsch ? "haupt" : g ? "da" : "fehlt";
+  GRUPPE_STATUS.set(ck, { t: Date.now(), s });
+  return s;
+}
+async function gruppeSprache(gruppe: string): Promise<string> {
+  let s = GRUPPE_SPRACHE.get(gruppe);
+  if (!s) {
+    const { data } = await admin.from("zielgruppen").select("sprache").eq("id", gruppe).maybeSingle();
+    s = String(data?.sprache ?? "de").slice(0, 2);
+    GRUPPE_SPRACHE.set(gruppe, s);
+  }
+  return s;
+}
+async function mitGruppe(t: TagDaten, gruppe: string): Promise<TagDaten> {
+  const ck = `${t.offerId}|${gruppe}`;
+  let c = GRUPPE_FRAGEN.get(ck);
+  if (!c || Date.now() - c.t > 5 * 60000) {
+    const { data, error } = await admin
+      .from("daily_offer_gruppe_content")
+      .select("fragen")
+      .eq("daily_offer_id", t.offerId)
+      .eq("zielgruppe", gruppe)
+      .maybeSingle();
+    if (error) throw new Fehler(500, error.message);
+    if (!data?.fragen) throw new Fehler(500, "tagesinhalt_fehlt");
+    c = { t: Date.now(), f: data.fragen as TagVoll["fragen"] };
+    GRUPPE_FRAGEN.set(ck, c);
+  }
+  return { ...t, gruppe, tag: { ...t.tag, fragen: c.f } };
 }
 
 // ---------- odluke moderatora → dopuna popisa dana (Sprint 03b) ----------
@@ -323,15 +403,32 @@ function tagMitExtras(t: TagDaten, ex: Extra[], st?: Stats | null): TagDaten {
 // Prekidač ostaje radi starog pravila (17. 11. 2026: zatvoren dan = rijetkost iz odgovora igrača + ponoćni preračun svih vožnji).
 const SELTENHEIT_AUS_SPIELERN = false;
 
-async function tagLadenVoll(datum: unknown, frisch = false, spiel = "de", sprache: string | null = null): Promise<TagDaten> {
-  const t = await tagLaden(datum, spiel);
+// 74-04: gruppe = undefined → skupina po jeziku (gruppeWaehlen); null → glavna skupina; tekst → ta skupina (postojeća vožnja: journeys.zielgruppe)
+// 75-01: wunsch = ciljna skupina iz zahtjeva (gruppeAus) – vrijedi kad gruppe nije zadana
+async function tagLadenVoll(datum: unknown, frisch = false, spiel = "de", sprache: string | null = null, gruppe?: string | null, wunsch: string | null = null): Promise<TagDaten> {
+  const t0 = await tagLaden(datum, spiel);
+  let g: string | null;
+  let ohnePrijevod = false; // 75-02: glavna skupina iz zahtjeva – pitanja dana kakva jesu
+  if (gruppe !== undefined) g = gruppe;
+  else if (wunsch) {
+    const s = await gruppeStatus(t0.offerId, spiel, wunsch);
+    if (s === "fehlt") throw new Fehler(404, "keine_fragen_gruppe");
+    g = s === "da" ? wunsch : null;
+    ohnePrijevod = s === "haupt";
+  } else g = await gruppeWaehlen(t0.offerId, sprache);
+  const t = g ? await mitGruppe(t0, g) : t0;
   const [ex, st] = await Promise.all([
     extrasLaden(t.offerId, frisch),
-    SELTENHEIT_AUS_SPIELERN && t.datum < heute() ? statsLaden(t.offerId, frisch) : null,
+    SELTENHEIT_AUS_SPIELERN && t.datum < heute(t.spiel) ? statsLaden(t.offerId, frisch) : null,
   ]);
+  // 74-04: pitanja skupine su već na njezinu jeziku – bez prijevoda; odluke moderacije na tom jeziku (id pitanja su po skupini)
+  if (g) {
+    const gs = await gruppeSprache(g);
+    return mitSprache(tagMitExtras(t, ex.filter((e) => (e.sprache ?? gs) === gs), st), gs);
+  }
   // 65-04b1: odluke moderacije vrijede na jeziku na kojem su nastale – izvorni jezik na izvornom popisu, jezik igrača na prevedenom
   const basis = await spielSprache(spiel);
-  const z = sprache && sprache !== basis ? sprache : null;
+  const z = !ohnePrijevod && sprache && sprache !== basis ? sprache : null;
   const tb = tagMitExtras(t, ex.filter((e) => (e.sprache ?? basis) === basis), st);
   if (!z) return mitSprache(tb, basis);
   const tz = await tagSprache(tb, z);
@@ -598,18 +695,18 @@ function ergAusZeilen(
   return out;
 }
 
-// Dan zatvoren = nakon zadnje moguće vožnje (start do 23:30 + najviše 45 min → 00:15 sljedećeg dana po Europe/Berlin).
+// Dan zatvoren = nakon zadnje moguće vožnje (start do 23:30 + najviše 45 min → 00:15 sljedećeg dana po zoni igre, 57-09).
 // 04b (puni popis tek nakon zatvaranja, nurEigene) ukinut u 67-01 (Kresimir 6. 12. 2026) – popis je otvoren odmah nakon vožnje.
 const ABSCHLUSS_MIN = 15;
-function berlinMinute(): number {
-  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(
+function zonenMinute(spiel: string): number {
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: zone(spiel), hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(
     new Date()
   );
   return Number(p.find((x) => x.type === "hour")?.value ?? 0) * 60 + Number(p.find((x) => x.type === "minute")?.value ?? 0);
 }
-function tagAbgeschlossen(datum: string): boolean {
-  if (datum < gestern()) return true;
-  return datum === gestern() && berlinMinute() >= ABSCHLUSS_MIN;
+function tagAbgeschlossen(datum: string, spiel: string): boolean {
+  if (datum < gestern(spiel)) return true;
+  return datum === gestern(spiel) && zonenMinute(spiel) >= ABSCHLUSS_MIN;
 }
 
 // deno-lint-ignore no-explicit-any
@@ -622,10 +719,10 @@ async function fahrtAntwort(t: TagDaten, j: any) {
   if (error) throw new Fehler(500, error.message);
   // 45-K7 (odluka Kresimira 29. 11. 2026): detalji odgovora čuvaju se 15 dana – završena starija vožnja bez redaka ima samo rezultat
   // (kalendar Fahrtenbucha i dalje pokazuje km; ovdje poruka umjesto praznih pitanja)
-  if (!zeilen?.length && j.hin_completed_at && t.datum < gestern()) throw new Fehler(410, "details_abgelaufen");
+  if (!zeilen?.length && j.hin_completed_at && t.datum < gestern(t.spiel)) throw new Fehler(410, "details_abgelaufen");
   const pruef = await pruefungenLaden(j.id);
-  const offen = t.datum === heute() && !j.superseded_at; // 04a: kandidat do kraja dana igre
-  const voll = tagAbgeschlossen(t.datum); // 45-P4: samo oznaka „endgueltig“
+  const offen = t.datum === heute(t.spiel) && !j.superseded_at; // 04a: kandidat do kraja dana igre
+  const voll = tagAbgeschlossen(t.datum, t.spiel); // 45-P4: samo oznaka „endgueltig“
   const hk = hinKontext(t);
   const hinFertig = Date.parse(j.hin_completed_at);
   const hErg = ergAusZeilen(zeilen as Zeile[], "hin", hk.fragen, pruef, offen);
@@ -658,6 +755,12 @@ async function fahrtAntwort(t: TagDaten, j: any) {
   };
 }
 
+// 74-04: postojeća vožnja uvijek s pitanjima svoje skupine (i kad je igrač u međuvremenu promijenio jezik)
+async function tagFuerFahrt(t: TagDaten, j: { zielgruppe?: string | null } | null, sprache: string | null): Promise<TagDaten> {
+  const g = j ? (j.zielgruppe ?? null) : t.gruppe;
+  return g === t.gruppe ? t : await tagLadenVoll(t.datum, false, t.spiel, sprache, g);
+}
+
 async function eigeneFahrt(uid: string, t: TagDaten) {
   const { data, error } = await admin
     .from("journeys")
@@ -673,7 +776,7 @@ async function eigeneFahrt(uid: string, t: TagDaten) {
 // ---------- akcije ----------
 // deno-lint-ignore no-explicit-any
 async function aktionAntwort(b: any) {
-  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), undefined, gruppeAus(b));
   const k = hinKontext(t);
   const frage = k.fragen[Number(b.position) - 1];
   if (!frage) throw new Fehler(400, "frage_fehlt");
@@ -717,7 +820,7 @@ async function aktionAntwort(b: any) {
 // deno-lint-ignore no-explicit-any
 async function aktionHin(uid: string, b: any) {
   if (typeof b.request_id !== "string" || !UUID.test(b.request_id)) throw new Fehler(400, "request_id_fehlt");
-  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), undefined, gruppeAus(b));
   const k = hinKontext(t);
   const eingaben = eingabenAus(b.antworten, k.fragen.length);
   const erg = k.fragen.map((f, i) => ergebnisAus(f, k.faktor, eingaben[i], k.R));
@@ -734,6 +837,7 @@ async function aktionHin(uid: string, b: any) {
       calc_version: RECHEN_VERSION,
       rules_version: t.rulesVersion,
       sprache: sprachAus(b) ?? (await spielSprache(t.spiel)), // 65-04b1: jezik igrača (prijedlozi i pravila po jeziku)
+      zielgruppe: t.gruppe, // 74-04: skupina čija su pitanja odigrana (null = glavna)
       result: ende,
       answers: antwortZeilen(k.fragen, k.faktor, eingaben, k.R),
     },
@@ -744,9 +848,9 @@ async function aktionHin(uid: string, b: any) {
 
 // 06a (odluke Kresimira 20. 11. 2026): detalji vožnje danas i jučer besplatno; starije samo s pravom
 // 06b: pravo = Abo, proba ili staro test-pravo fahrtenbuch_archive (public.recht(…, 'fahrtenbuch'))
-// gestern(): definirano niže (04b) – isto Europe/Berlin
-async function archivPruefen(uid: string, datum: string) {
-  if (datum >= gestern()) return;
+// gestern(): definirano niže (04b) – po zoni igre (57-09)
+async function archivPruefen(uid: string, datum: string, spiel: string) {
+  if (datum >= gestern(spiel)) return;
   const { data, error } = await admin.rpc("recht", { p_user: uid, p_was: "fahrtenbuch" });
   if (error) throw new Fehler(500, error.message);
   if (data !== true) throw new Fehler(403, "archiv_abo");
@@ -770,9 +874,14 @@ async function aktionAboVerwalten(uid: string) {
 
 // deno-lint-ignore no-explicit-any
 async function aktionFahrt(uid: string, b: any) {
-  if (typeof b?.datum === "string" && DATUM.test(b.datum)) await archivPruefen(uid, b.datum);
-  let t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
+  if (typeof b?.datum === "string" && DATUM.test(b.datum)) await archivPruefen(uid, b.datum, spielAus(b));
+  // 75-02: skupina igrača bez pitanja toga dana – odvožena vožnja (Fahrtenbuch) se ipak prikazuje, sa skupinom vožnje (tagFuerFahrt)
+  let t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), undefined, gruppeAus(b)).catch((e) => {
+    if (e instanceof Fehler && e.message === "keine_fragen_gruppe") return tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), null);
+    throw e;
+  });
   let j = await eigeneFahrt(uid, t);
+  t = await tagFuerFahrt(t, j, sprachAus(b));
   if (j) {
     // čeka li vlastita vožnja preračun? (03b) – greška ovdje ne smije spriječiti prikaz vožnje
     const r = await preracunObraditi(5, j.id).catch((e) => {
@@ -780,7 +889,7 @@ async function aktionFahrt(uid: string, b: any) {
       return null;
     });
     if (r?.obradjeno) {
-      t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
+      t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), j.zielgruppe ?? null);
       j = await eigeneFahrt(uid, t);
     }
   }
@@ -796,7 +905,11 @@ async function aktionKandidat(uid: string, b: any) {
   if (!richtung || !Number.isInteger(position) || position < 1 || position > 30 || !Number.isInteger(nr) || nr < 0 || nr > 40) {
     throw new Fehler(400, "anfrage_ungueltig");
   }
-  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
+  // 75-02: kao aktionFahrt – vožnja ostaje dostupna i kad skupina igrača za taj dan nema pitanja
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), undefined, gruppeAus(b)).catch((e) => {
+    if (e instanceof Fehler && e.message === "keine_fragen_gruppe") return tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), null);
+    throw e;
+  });
   const j = await eigeneFahrt(uid, t);
   if (!j) throw new Fehler(404, "keine_fahrt");
   const { error } = await admin.rpc("kandidat_waehlen", {
@@ -809,7 +922,7 @@ async function aktionKandidat(uid: string, b: any) {
   if (error) throw new Fehler(409, error.message);
   // isti upis je možda već priznat (drugi igrač) → preračun odmah
   await preracunObraditi(5, j.id).catch((e) => console.error(e));
-  const t2 = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b));
+  const t2 = await tagLadenVoll(b.datum, false, spielAus(b), sprachAus(b), j.zielgruppe ?? null);
   const j2 = (await eigeneFahrt(uid, t2)) ?? j;
   return { fahrt: await fahrtAntwort(t2, j2) };
 }
@@ -818,7 +931,7 @@ async function aktionKandidat(uid: string, b: any) {
 // deno-lint-ignore no-explicit-any
 async function aktionTagesstand(uid: string, b: any) {
   const datum = typeof b?.datum === "string" && DATUM.test(b.datum) ? b.datum : null;
-  if (!datum || datum > heute()) throw new Fehler(400, "datum_ungueltig");
+  if (!datum || datum > heute(spielAus(b))) throw new Fehler(400, "datum_ungueltig");
   const id = await angebotId(datum, spielAus(b));
   if (!id) throw new Fehler(404, "tag_fehlt");
   const { data: j, error } = await admin
@@ -883,7 +996,7 @@ function eingabeNeu(f: Frage, faktor: number, z: AntwortZeile | undefined, R: Re
 // deno-lint-ignore no-explicit-any
 const kurz = (x: any) =>
   x ? { km: x.km ?? null, km2: x.km2 ?? null, proz: x.proz ?? null, station: x.station ?? null, radar: !!x.radar, meister: !!x.meister } : null;
-const gestern = () => new Date(Date.parse(`${heute()}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
+const gestern = (spiel = "de") => new Date(Date.parse(`${heute(spiel)}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
 
 async function jobPreskociti(jobId: number, razlog: string) {
   await admin.from("recalc_jobs").update({ status: "skipped", done_at: new Date().toISOString(), error: razlog }).eq("id", jobId);
@@ -897,10 +1010,10 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
   const datum: string | undefined = angebot?.game_date;
   const spiel: string = angebot?.country ?? "de";
   if (j.superseded_at) return (await jobPreskociti(jobId, "nicht offiziell"), "skipped");
-  if (!datum || datum < gestern()) return (await jobPreskociti(jobId, "Tag abgeschlossen (nur heute und gestern)"), "skipped");
+  if (!datum || datum < gestern(spiel)) return (await jobPreskociti(jobId, "Tag abgeschlossen (nur heute und gestern)"), "skipped");
 
   // 65-04b/65-03d: preračun na jeziku vožnje – alias priznat na tom jeziku vrijedi samo na prevedenom popisu, prepoznavanje modulom tog jezika
-  const t = await tagLadenVoll(datum, true, spiel, typeof j.sprache === "string" ? j.sprache : null);
+  const t = await tagLadenVoll(datum, true, spiel, typeof j.sprache === "string" ? j.sprache : null, j.zielgruppe ?? null); // 74-04: skupina vožnje
   const { data: zeilen, error: e2 } = await admin
     .from("journey_answers")
     .select("direction, position, question_id, raw_answer, canonical, vehicle, attempts, confirmed, kandidat_upisi, candidate_no")
@@ -919,9 +1032,12 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
     R: hk.R,
     von: hk.von,
   });
-  const neu: (ReturnType<typeof antwortZeilen>[number] & { direction: "hin" | "rueck" })[] = antwortZeilen(hk.fragen, hk.faktor, hEin, hk.R).map(
-    (r) => ({ ...r, direction: "hin" as const })
-  );
+  // 75-03: eingabeNeu za prepoznavanje uzima izvorni naziv (canonical) – igračev upis (raw_answer) ostaje kakav je napisao, nikad izvorni (njemački) naziv
+  const neu: (ReturnType<typeof antwortZeilen>[number] & { direction: "hin" | "rueck" })[] = antwortZeilen(hk.fragen, hk.faktor, hEin, hk.R).map((r) => {
+    const z = finde("hin", r.position);
+    const roh = z && z.canonical && r.raw_answer === z.canonical && z.raw_answer && z.raw_answer !== z.canonical ? z.raw_answer : null;
+    return { ...r, ...(roh ? { raw_answer: roh, normalized: schluessel(roh, hk.fragen[r.position - 1]?.sprache) } : {}), direction: "hin" as const };
+  });
 
   const potpis = (xs: { direction: string; position: number; canonical: string | null; vehicle: string | null }[]) =>
     xs.map((z) => `${z.direction}${z.position}:${z.canonical ?? ""}:${z.vehicle ?? ""}`).sort().join("|");
@@ -1050,11 +1166,11 @@ async function aktionCron(geheim: string) {
 
   // 1. „Stand“ statistike za danas (ne boduje se); 2. jučer: konačna rijetkost JEDNOM (ponoć) → preračun tog dana (45-P1: naknadno
   // priznanje više ne preračunava cijeli dan). Sprint 10b: za svako izdanje igre koje ima dan.
-  const gDatum = gestern();
   for (const spiel of Object.keys(ALLE_SPIELDATEN)) {
+    const gDatum = gestern(spiel); // 57-09: „jučer“ po zoni igre (gb zaključuje sat kasnije)
     // deno-lint-ignore no-explicit-any
     const b: Record<string, any> = spiel === "de" ? bericht : (bericht[spiel] = {});
-    const hId = await angebotId(heute(), spiel);
+    const hId = await angebotId(heute(spiel), spiel);
     if (hId) {
       const { data, error } = await admin.rpc("stats_berechnen", { p_offer: hId, p_min: minF, p_k: k, p_final: false });
       b.heute = error ? error.message : data;
@@ -1147,15 +1263,20 @@ async function aktionTrassen(uid: string, aal: string | null, b: any) {
   const daten = fehlendeDaten(tag1, bisher, tage);
   const luecken = daten.length - tage;
   if (!daten.length) return { neu: 0, luecken: 0, von: null, bis: null };
-  const neu = trassenErzeugen({
-    orte: o.data as NetzOrt[],
-    kanten: (k.data as { a: string; b: string; km: number | string }[]).map((x) => ({ ...x, km: Number(x.km) })) as NetzKante[],
-    regeln: sp.data.trasse as TrassenRegeln,
-    bisher,
-    start: tag1,
-    daten,
-    spiel,
-  });
+  let neu;
+  try {
+    neu = trassenErzeugen({
+      orte: o.data as NetzOrt[],
+      kanten: (k.data as { a: string; b: string; km: number | string }[]).map((x) => ({ ...x, km: Number(x.km) })) as NetzKante[],
+      regeln: sp.data.trasse as TrassenRegeln,
+      bisher,
+      start: tag1,
+      daten,
+      spiel,
+    });
+  } catch {
+    throw new Fehler(409, "regeln_zu_streng"); // 57-11: pravila rute (Mreža) prestroga za ovu mrežu
+  }
   for (let i = 0; i < neu.length; i += 200) {
     const { error } = await admin.from("tag_trassen").insert(neu.slice(i, i + 200).map((x) => ({ spiel, ...x })));
     if (error) throw new Fehler(500, error.message);
@@ -1163,6 +1284,137 @@ async function aktionTrassen(uid: string, aal: string | null, b: any) {
   const bis = neu.reduce((m, x) => (x.datum > m ? x.datum : m), "");
   await admin.from("admin_protokoll").insert({ admin_id: uid, aktion: "strecken_erzeugt", ziel: spiel, daten: { neu: neu.length, luecken, bis } });
   return { neu: neu.length, luecken, bis };
+}
+
+// 57-11 (Kresimir 9. 12. 2026: „promijenio sam (duljinu rute) ali neće“ – postojeće rute ostaju): nove rute od dana `ab` po trenutnim
+// pravilima igre (Mreža). Dani na kojima se već vozilo ostaju; već složeni dani dobivaju novu rutu (tag_erstellen ersetzen – ista pitanja).
+// deno-lint-ignore no-explicit-any
+async function aktionTrassenErsetzen(uid: string, aal: string | null, b: any) {
+  await adminPruefen(uid, aal);
+  const spiel = typeof b.spiel === "string" && SPIEL_RE.test(b.spiel) ? b.spiel : null;
+  if (!spiel) throw new Fehler(400, "spiel_ungueltig");
+  const ab = typeof b.ab === "string" && DATUM.test(b.ab) ? b.ab : null;
+  if (!ab) throw new Fehler(400, "datum_fehlt");
+  if (ab < heute(spiel)) throw new Fehler(409, "vergangen");
+  const [sp, o, k, t, of] = await Promise.all([
+    admin.from("spiele").select("start, trasse").eq("id", spiel).maybeSingle(),
+    admin.from("netz_orte").select("id, typ, lat, lon, endpunkt").eq("spiel", spiel).eq("aktiv", true).range(0, 9999),
+    admin.from("netz_kanten").select("a, b, km").eq("spiel", spiel).range(0, 99999),
+    admin.from("tag_trassen").select("datum, tag, von, ziel").eq("spiel", spiel).order("datum").range(0, 99999),
+    admin.from("daily_offers").select("id, game_date").eq("country", spiel).gte("game_date", ab).range(0, 9999),
+  ]);
+  for (const r of [sp, o, k, t, of]) if (r.error) throw new Fehler(500, r.error.message);
+  if (!sp.data) throw new Fehler(404, "spiel_fehlt");
+  if (!o.data?.length || !k.data?.length) throw new Fehler(409, "netz_fehlt");
+  const angebote = (of.data ?? []) as { id: number; game_date: string }[];
+  const gesperrt = new Set<string>();
+  for (let i = 0; i < angebote.length; i += 200) {
+    const teil = angebote.slice(i, i + 200);
+    const { data: j, error } = await admin.from("journeys").select("daily_offer_id").in("daily_offer_id", teil.map((x) => x.id)).range(0, 99999);
+    if (error) throw new Fehler(500, error.message);
+    const ids = new Set((j ?? []).map((x) => x.daily_offer_id as number));
+    for (const a of teil) if (ids.has(a.id)) gesperrt.add(a.game_date);
+  }
+  const bisher = (t.data ?? []) as { datum: string; tag: number; von: string; ziel: string }[];
+  const daten = bisher.filter((x) => x.datum >= ab && !gesperrt.has(x.datum)).map((x) => x.datum);
+  if (!daten.length) return { neu: 0, tage: 0, gesperrt: gesperrt.size };
+  const set = new Set(daten);
+  let neu;
+  try {
+    neu = trassenErzeugen({
+      orte: o.data as NetzOrt[],
+      kanten: (k.data as { a: string; b: string; km: number | string }[]).map((x) => ({ ...x, km: Number(x.km) })) as NetzKante[],
+      regeln: sp.data.trasse as TrassenRegeln,
+      bisher: bisher.filter((x) => !set.has(x.datum)),
+      start: (sp.data.start as string | null) ?? bisher[0].datum,
+      daten,
+      spiel,
+    });
+  } catch {
+    throw new Fehler(409, "regeln_zu_streng");
+  }
+  for (let i = 0; i < daten.length; i += 200) {
+    const { error } = await admin.from("tag_trassen").delete().eq("spiel", spiel).in("datum", daten.slice(i, i + 200));
+    if (error) throw new Fehler(500, error.message);
+  }
+  for (let i = 0; i < neu.length; i += 200) {
+    const { error } = await admin.from("tag_trassen").insert(neu.slice(i, i + 200).map((x) => ({ spiel, ...x })));
+    if (error) throw new Fehler(500, error.message);
+  }
+  let tage = 0;
+  for (const a of angebote) {
+    if (!set.has(a.game_date)) continue;
+    const { error } = await admin.rpc("tag_erstellen", { p_spiel: spiel, p_datum: a.game_date, p_ersetzen: true });
+    if (error) throw new Fehler(500, error.message);
+    CACHE.delete(`${spiel}|${a.game_date}`);
+    tage++;
+  }
+  await admin.from("admin_protokoll").insert({ admin_id: uid, aktion: "strecken_ersetzt", ziel: spiel, daten: { ab, neu: neu.length, tage, gesperrt: gesperrt.size, regeln: sp.data.trasse } });
+  return { neu: neu.length, tage, gesperrt: gesperrt.size };
+}
+
+// 74-06d (Kresimir 9. 12. 2026, razina B): ruta jednog dana iz admina – izabrano polazište i/ili cilj, generator nađe put po pravilima.
+// speichern = false → samo prijedlog; true → tag_trassen + dan iznova (tag_erstellen: ista pitanja, nova trasa). Samo danas i budući dani
+// bez vožnji (dan s vožnjama ostaje). seed = drugi prijedlog za isti izbor.
+// deno-lint-ignore no-explicit-any
+async function aktionTrasseAendern(uid: string, aal: string | null, b: any) {
+  await adminPruefen(uid, aal);
+  const spiel = typeof b.spiel === "string" && SPIEL_RE.test(b.spiel) ? b.spiel : null;
+  if (!spiel) throw new Fehler(400, "spiel_ungueltig");
+  const datum = typeof b.datum === "string" && DATUM.test(b.datum) ? b.datum : null;
+  if (!datum) throw new Fehler(400, "datum_fehlt");
+  if (datum < heute(spiel)) throw new Fehler(409, "vergangen");
+  const id = (x: unknown) => (typeof x === "string" && /^[a-z0-9_-]{1,60}$/.test(x) ? x : undefined);
+  const [sp, o, k, t, of] = await Promise.all([
+    admin.from("spiele").select("start, trasse").eq("id", spiel).maybeSingle(),
+    admin.from("netz_orte").select("id, typ, lat, lon, endpunkt").eq("spiel", spiel).eq("aktiv", true).range(0, 9999),
+    admin.from("netz_kanten").select("a, b, km").eq("spiel", spiel).range(0, 99999),
+    admin.from("tag_trassen").select("datum, tag, von, ziel").eq("spiel", spiel).order("datum").range(0, 99999),
+    admin.from("daily_offers").select("id").eq("country", spiel).eq("game_date", datum).maybeSingle(),
+  ]);
+  for (const r of [sp, o, k, t, of]) if (r.error) throw new Fehler(500, r.error.message);
+  if (!sp.data) throw new Fehler(404, "spiel_fehlt");
+  const bisher = (t.data ?? []) as { datum: string; tag: number; von: string; ziel: string }[];
+  const alt = bisher.find((x) => x.datum === datum);
+  if (!alt) throw new Fehler(404, "keine_trasse");
+  if (of.data) {
+    const { count, error } = await admin.from("journeys").select("id", { count: "exact", head: true }).eq("daily_offer_id", of.data.id);
+    if (error) throw new Fehler(500, error.message);
+    if (count) throw new Fehler(409, "gesperrt");
+  }
+  let neu;
+  try {
+    [neu] = trassenErzeugen({
+      orte: o.data as NetzOrt[],
+      kanten: (k.data as { a: string; b: string; km: number | string }[]).map((x) => ({ ...x, km: Number(x.km) })) as NetzKante[],
+      regeln: sp.data.trasse as TrassenRegeln,
+      bisher: bisher.filter((x) => x.datum !== datum),
+      start: (sp.data.start as string | null) ?? bisher[0].datum,
+      daten: [datum],
+      spiel,
+      wunschVon: id(b.von),
+      wunschZiel: id(b.ziel),
+      seed: typeof b.seed === "string" ? b.seed.slice(0, 20) : undefined,
+    });
+  } catch (e) {
+    throw new Fehler(409, e instanceof Error && e.message === "luft" ? "luft_kurz" : "keine_strecke");
+  }
+  if (b.speichern !== true) return { vorschau: neu };
+
+  const { error: e1 } = await admin.from("tag_trassen").update({ von: neu.von, ziel: neu.ziel, trasse: neu.trasse }).eq("spiel", spiel).eq("datum", datum);
+  if (e1) throw new Fehler(500, e1.message);
+  let tag: string | null = null;
+  if (of.data) {
+    const { data, error } = await admin.rpc("tag_erstellen", { p_spiel: spiel, p_datum: datum, p_ersetzen: true });
+    if (error) throw new Fehler(500, error.message);
+    tag = data as string;
+    CACHE.delete(`${spiel}|${datum}`);
+  }
+  await admin.from("admin_protokoll").insert({
+    admin_id: uid, aktion: "strecke_geaendert", ziel: spiel,
+    daten: { datum, alt: `${alt.von}>${alt.ziel}`, neu: `${neu.von}>${neu.ziel}`, km: neu.trasse.km, tag },
+  });
+  return { gespeichert: true, trasse: neu, tag };
 }
 
 // Spajanje: igrač dokazuje da posjeduje stari anonimni identitet njegovim (osvježenim) tokenom.
@@ -1259,7 +1511,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ code: "nur_post", fehler: "nur_post" }, 405);
   try {
-    await regelnLaden(); // 64-01a
+    await Promise.all([regelnLaden(), zonenLaden()]); // 64-01a, 57-09
     // automatski posao (pg_cron): tajni ključ u zaglavlju umjesto igračevog JWT-a
     const cron = req.headers.get("x-wieweit-cron");
     if (cron !== null) return json(await aktionCron(cron));
@@ -1292,6 +1544,10 @@ Deno.serve(async (req) => {
         return json(await aktionPreracun(uid, aal, b));
       case "trassen":
         return json(await aktionTrassen(uid, aal, b));
+      case "trassen_ersetzen":
+        return json(await aktionTrassenErsetzen(uid, aal, b));
+      case "trasse_aendern":
+        return json(await aktionTrasseAendern(uid, aal, b));
       case "testdaten":
         await adminPruefen(uid, aal);
         // 61-06: kod testnih podataka admin vidi pravi tekst greške (korak + poruka baze) umjesto „serverfehler“

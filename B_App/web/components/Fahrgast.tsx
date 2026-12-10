@@ -21,7 +21,7 @@ import { AboKarte, MeldungenKarte } from "./FahrgastKarten";
 import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
-import { D, SPIEL_ID, prozText } from "@/lib/spieldaten";
+import { D, SPIEL_ID, landProzText, prozText } from "@/lib/spieldaten";
 import { L, LIGEN, flagge, ligaLaden, ligaName, meineSpieleSetzen, type Liga } from "@/lib/liga";
 import { LAENDER, landName, regionName } from "@/lib/regionen";
 import {
@@ -38,6 +38,9 @@ import {
   statistikPrivatEinstellen,
   sprachenEinstellen,
   inhaltSpracheSpeichern,
+  inhaltGruppe,
+  zielgruppenLaden,
+  type Zielgruppe,
   zadanoIme,
   meinStatus,
   meineLigen,
@@ -46,11 +49,13 @@ import {
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, inhaltGewaehlt, inhaltMerken, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, inhaltGewaehlt, inhaltMerken, intlSprache, spielSprache, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
 import ThemeSchalter from "./ThemeSchalter";
+import KlangSchalter from "./KlangSchalter";
 import { spracheWaehlen, useSprachListe } from "./SprachKnopf";
 import { mutterspracheGesetzt, mutterspracheSetzen } from "@/lib/lernen";
 import { useVersionSperre } from "@/lib/version";
+import { bahnhofPfad } from "./BahnhofLink";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 // Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
 type ProfilTeil = Partial<Omit<Profil, "fahrgast_nr">>;
@@ -285,10 +290,58 @@ function EinstellungenZeile() {
   const liste = useSprachListe();
   const [laeuft, setLaeuft] = useState(false);
   const [mutter, setMutter] = useState(() => mutterspracheGesetzt());
-  const [inhalt, setInhalt] = useState(() => inhaltGewaehlt()); // 68-05: "" = kao sučelje
+  const [inhalt, setInhalt] = useState(() => inhaltGewaehlt()); // 68-05: "" = kao sučelje; 75-01: "" = automatski (uređaj)
+  // 75-01 (Kresimir 9. 12. 2026): jezik pitanja = ciljna skupina (hr-HR, hr-DACH, de-DE …) – isti izbornik, popis = aktivne skupine
+  const [gruppen, setGruppen] = useState<Zielgruppe[]>([]);
+  useEffect(() => {
+    zielgruppenLaden()
+      .then(setGruppen)
+      .catch(() => {});
+  }, []);
+  const gruppeName = (id: string) => gruppen.find((g) => g.id === id)?.name ?? id;
+  const flaggeZg = (id: string) => (/^[a-z]{2}-[A-Z]{2}$/.test(id) ? flagge(id) : "🌍"); // texte:ignore (znak) – dijaspora (DACH) bez jedne zastave
   const ui = uiSprache() === PSEUDO ? "" : uiSprache();
+  // 72-05: zadane opcije kažu koji je to jezik („Wie die Oberfläche (Hrvatski)“) – bez kruga „kao sučelje / kao igra“
+  const wieUi = `${t("fahrgast.mutter_wie_ui")} (${sprachName(aktuelleSprache())})`;
+  const wieUiFragen = `${t("fahrgast.fragen_wie_ui")} (${inhaltGruppe() ? gruppeName(inhaltGruppe()) : sprachName(aktuelleSprache())})`;
+  const wieSpiel = `${t("fahrgast.ui_wie_spiel")} · ${sprachName(spielSprache())}`; // 73-03: bez dvostrukih zagrada („Wie das Spiel (Deutsch (Deutschland))“)
+  const uiFeld = liste.length > 1 && (
+    <label className="fg-feld">
+      <span>
+        {t("fahrgast.ui_sprache")}
+        <Tipp text={t("tipp.ui_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.ui_sprache") })} />
+      </span>
+      <select
+        value={ui}
+        disabled={laeuft}
+        onChange={(e) => {
+          setLaeuft(true);
+          spracheWaehlen(e.target.value);
+        }}
+      >
+        <option value="">{wieSpiel}</option>
+        {sprachGruppen(liste).map((g) => (
+          <optgroup key={g.titel} label={g.titel}>
+            {g.sprachen.map((s) => (
+              <option key={s} value={s}>
+                {flagge(s)} {sprachName(s)}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+  );
   return (
     <div className="kasten konto-box fg-einstellungen" id="fg-einstellungen">
+      {/* 72-05: jedan izbornik jezika na vidiku; materinji jezik (Lernen) i jezik pitanja pod „Weitere Spracheinstellungen“ */}
+      {uiFeld}
+      <ThemeSchalter text />
+      {/* 72-07: na mobitelu (< 400 px) 🔊 nije u zaglavlju – ovdje je uvijek */}
+      <KlangSchalter text />
+      {liste.length > 1 && (
+        <details className="fg-sprache-mehr">
+          <summary>{t("fahrgast.sprache_mehr")}</summary>
       {liste.length > 1 && (
         <label className="fg-feld">
           <span>
@@ -302,39 +355,12 @@ function EinstellungenZeile() {
               setMutter(e.target.value);
             }}
           >
-            <option value="">{t("fahrgast.mutter_wie_ui")}</option>
+            <option value="">{wieUi}</option>
             {sprachGruppen(liste).map((g) => (
               <optgroup key={g.titel} label={g.titel}>
                 {g.sprachen.map((sp) => (
                   <option key={sp} value={sp}>
                     {flagge(sp)} {sprachName(sp)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-      )}
-      {liste.length > 1 && (
-        <label className="fg-feld">
-          <span>
-            {t("fahrgast.ui_sprache")}
-            <Tipp text={t("tipp.ui_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.ui_sprache") })} />
-          </span>
-          <select
-            value={ui}
-            disabled={laeuft}
-            onChange={(e) => {
-              setLaeuft(true);
-              spracheWaehlen(e.target.value);
-            }}
-          >
-            <option value="">{t("fahrgast.ui_wie_spiel")}</option>
-            {sprachGruppen(liste).map((g) => (
-              <optgroup key={g.titel} label={g.titel}>
-                {g.sprachen.map((s) => (
-                  <option key={s} value={s}>
-                    {flagge(s)} {sprachName(s)}
                   </option>
                 ))}
               </optgroup>
@@ -362,20 +388,18 @@ function EinstellungenZeile() {
               window.location.reload();
             }}
           >
-            <option value="">{t("fahrgast.fragen_wie_ui")}</option>
-            {sprachGruppen(liste).map((g) => (
-              <optgroup key={g.titel} label={g.titel}>
-                {g.sprachen.map((s) => (
-                  <option key={s} value={s}>
-                    {flagge(s)} {sprachName(s)}
-                  </option>
-                ))}
-              </optgroup>
+            <option value="">{wieUiFragen}</option>
+            {gruppen.map((g) => (
+              <option key={g.id} value={g.id}>
+                {flaggeZg(g.id)} {g.name}
+              </option>
             ))}
+            {inhalt && !gruppen.some((g) => g.id === inhalt) && <option value={inhalt}>{inhalt}</option>}
           </select>
         </label>
       )}
-      <ThemeSchalter text />
+        </details>
+      )}
     </div>
   );
 }
@@ -392,7 +416,16 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
   const gewaehlt = (profil.spiele ?? []).map((id) => haupt.find((s) => s.id === id)).filter((s): s is (typeof haupt)[number] => !!s);
   const meine = gewaehlt.length ? gewaehlt : haupt.slice(0, 1);
   const weitere = haupt.filter((s) => !meine.includes(s));
-  const name = (s: { sprache?: string }) => sprachName(s.sprache ?? "de-DE");
+  // 72-06 (odluka Kresimira 8. 12. 2026): izvorni naziv (44-05) + naziv na jeziku sučelja, kad se razlikuje – „Deutsch (Deutschland) · njemački“
+  const name = (s: { sprache?: string }) => {
+    const code = s.sprache ?? "de-DE";
+    const izvorni = sprachName(code);
+    let lokal = "";
+    try {
+      lokal = new Intl.DisplayNames([intlSprache()], { type: "language" }).of(code.slice(0, 2)) ?? "";
+    } catch {}
+    return lokal && !izvorni.toLowerCase().startsWith(lokal.toLowerCase()) ? `${izvorni} · ${lokal}` : izvorni;
+  };
 
   async function speichern(ui: string | null, spiele: string[]) {
     setLaeuft(true);
@@ -486,7 +519,7 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
               <>
                 {" · "}
                 {/* 05d: poveznica na stranicu stanice (Worker, /de/bahnhof/…) – odluka Kresimira 19. 11. 2026 */}
-                <a className="klein" href={`/de/bahnhof/${profil.heimat_station.replace(/_/g, "-")}/`}>
+                <a className="klein" href={bahnhofPfad(profil.heimat_station)}>
                   {t("fahrgast.bahnhofsseite")}
                 </a>
               </>
@@ -758,7 +791,7 @@ function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
           <span>{t("stat.weiteste_fahrt")}</span>
         </button>
         <button type="button" className="kachel" onClick={() => statistikOeffnen("karte", liga.id)}>
-          <b>{prozText(b.proz)}</b>
+          <b>{landProzText(b.proz)}</b>
           <span>{t("stat.land_erobert")}</span>
         </button>
         <button type="button" className="kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
@@ -846,7 +879,7 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
         for (const k of Object.keys(localStorage)) if (k.startsWith("wieweit")) localStorage.removeItem(k);
       } catch {}
       // Sprint 25 (N6): gost nije imao račun
-      hinweisMerken(anonym ? t("daten.geloescht_profil") : t("daten.geloescht_konto"));
+      hinweisMerken([{ k: anonym ? "daten.geloescht_profil" : "daten.geloescht_konto" }]);
       window.location.href = "/";
     } catch (e) {
       setMeldung(text(e));
@@ -861,12 +894,15 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
         <button className="knopf" type="button" disabled={laeuft} onClick={herunterladen}>
           {t("daten.herunterladen")}
         </button>
+        {/* 72-05: brisanje odvojeno na dnu dijaloga (crta + razmak) i crvenim obrubom – ne izgleda kao ostali gumbi */}
         {!frage ? (
-          <button className="knopf" type="button" disabled={laeuft} onClick={() => setFrage(true)}>
-            {was} …
-          </button>
+          <div className="fg-daten-gefahr">
+            <button className="knopf gefahr-rand" type="button" disabled={laeuft} onClick={() => setFrage(true)}>
+              {was} …
+            </button>
+          </div>
         ) : (
-          <div className="fg-loeschen">
+          <div className="fg-loeschen fg-daten-gefahr">
             <p>
               {tx(anonym ? "daten.wirklich_profil" : "daten.wirklich_konto", { frage: <b key="f">{t("daten.wirklich_loeschen")}</b> })}
               

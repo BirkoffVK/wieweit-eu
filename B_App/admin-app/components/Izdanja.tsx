@@ -1,0 +1,217 @@
+"use client";
+// Sprint 74-02 (Kresimir 8. 12. 2026): Inhalte › Izdanja – po ciljnoj skupini njezina izdanja na jednom mjestu:
+// status (in_arbeit → fertig → archiv), pitanja, prijevod (tekst pitanja i nazivi aktivnih odgovora na jeziku skupine), odobreno,
+// za koliko dana su dovoljna (8 pitanja po danu) i kada su u igri (katalog_objave). „Izdanje gotovo“ samo kad je sve prevedeno i
+// odobreno (provjera u bazi: admin_izdanje_status_setzen). „U Editoru“ otvara Editor s tom skupinom i izdanjem.
+// 74-08 (Kresimir 9. 12. 2026): dva dijela – VOŽNJA (Fahren / Drive, prije „Katalog“) i DUEL (izdanje × jezik; izdanja po skupini slijede);
+// tablice zbijene da sve stane bez klizanja: odobreno/ukupno u jednom stupcu, status kao izbornik, kraći datumi.
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { rpc } from "@/lib/admin";
+import { frage } from "./Dialog";
+import { Gruppe } from "./Gruppe";
+import { aktionFehler } from "./Protokoll";
+import { Tipp } from "./Tipp";
+import { fmtDatum, fmtZahl, t, textDa, tn } from "@web/lib/texte";
+
+type Status = "in_arbeit" | "fertig" | "archiv";
+type Izdanje = {
+  edition: string; status: Status; fragen: number; inaktiv: number; freigegeben: number;
+  unvollstaendig: number; antworten_ohne_name: number; von: string | null; bis: string | null;
+};
+type Zg = { id: string; name: string; sprache: string; aktiv: boolean; spiele: string[]; izdanja: Izdanje[] };
+type Duell = { zielgruppe: string; edition: string; status: Status; fragen: number; aktiv: number; mit_text: number }; // 75-06b: po skupini
+type Pregled = { heute: string; editionen: { edition: string; name: string }[]; zielgruppen: Zg[]; duell: Duell[] };
+type Meldung = { text: string; fehler?: boolean };
+
+const FRAGEN_PRO_TAG = 8;
+const STATUS: Status[] = ["in_arbeit", "fertig", "archiv"];
+const kurz = (iso: string) => fmtDatum(`${iso}T12:00:00Z`, { day: "2-digit", month: "2-digit", year: "2-digit", timeZone: "UTC" });
+
+function fehlerText(e: unknown): string {
+  const kod = /izdanje:(\w+)/.exec(e instanceof Error ? e.message : String(e))?.[1];
+  return kod && textDa(`admin.izd_fehler_${kod}`) ? t(`admin.izd_fehler_${kod}` as Parameters<typeof t>[0]) : aktionFehler(e);
+}
+
+export default function Izdanja() {
+  const [p, setP] = useState<Pregled | null>(null);
+  const [meldung, setMeldung] = useState<Meldung | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+
+  const laden = useCallback(() => {
+    rpc<Pregled>("admin_izdanja_pregled")
+      .then(setP)
+      .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
+  }, []);
+  useEffect(() => laden(), [laden]);
+
+  const edName = (e: string) => p?.editionen.find((x) => x.edition === e)?.name ?? e;
+  const stName = (s: Status) => t(`admin.izd_st_${s}`);
+
+  async function statusSetzen(zg: Zg, iz: Izdanje, status: Status) {
+    if (status === iz.status) return;
+    if (status === "fertig" && !(await frage(t("admin.izd_frage_fertig", { ed: edName(iz.edition), zg: zg.id }), t("admin.izd_knopf_fertig")))) return laden();
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await rpc("admin_izdanje_status_setzen", { p_zielgruppe: zg.id, p_edition: iz.edition, p_status: status });
+      setMeldung({ text: t("admin.izd_ok", { zg: zg.id, ed: edName(iz.edition), status: stName(status) }) });
+    } catch (e) {
+      setMeldung({ text: fehlerText(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+      laden();
+    }
+  }
+
+  // 75-06b: izdanje duela – gotovo uključuje pitanja u duel skupine (provjera u bazi: tekst na jeziku skupine)
+  async function duellStatus(d: Duell, status: Status) {
+    if (status === d.status) return;
+    if (!(await frage(t(status === "fertig" ? "admin.izd_duell_frage_an" : "admin.izd_duell_frage_aus", { ed: d.edition, zg: d.zielgruppe })))) return laden();
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const r = await rpc<{ promijenjeno: number }>("admin_duell_izdanje_status_setzen", { p_zielgruppe: d.zielgruppe, p_edition: d.edition, p_status: status });
+      setMeldung({ text: t("admin.izd_duell_ok", { zg: d.zielgruppe, ed: d.edition, status: stName(status), n: fmtZahl(r.promijenjeno) }) });
+    } catch (e) {
+      setMeldung({ text: fehlerText(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+      laden();
+    }
+  }
+
+  const mitFragen = p?.zielgruppen.filter((z) => z.izdanja.length) ?? [];
+  const ohneFragen = p?.zielgruppen.filter((z) => !z.izdanja.length) ?? [];
+
+  return (
+    <Gruppe bereich="inhalte">
+      <section className="a-karte a-stapel">
+        <div className="a-werkzeuge">
+          <h2 className="a-zwischentitel">{t("admin.izd_titel")}</h2>
+          <Tipp text={t("admin.izd_hinweis")} label={t("tipp.was_ist", { name: t("admin.izd_titel") })} />
+        </div>
+        <p className="a-leise a-klein">{t("admin.izd_ablauf")}</p>
+        {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
+        {!p && !meldung && <p className="a-leise">{t("allgemein.laedt")}</p>}
+      </section>
+
+      {/* 1 – vožnja: izdanja po ciljnoj skupini */}
+      {p && (
+        <section className="a-karte a-stapel">
+          <h3 className="a-zwischentitel">{t("admin.izd_vozi_titel")}</h3>
+          {!mitFragen.length && <p className="a-leise">{t("admin.izd_leer")}</p>}
+          {mitFragen.map((zg) => (
+            <div key={zg.id} className="a-stapel">
+              <p className="a-izd-kopf">
+                <b>
+                  {zg.id} · {zg.name}
+                </b>{" "}
+                <span className="a-leise a-klein">{zg.spiele.length ? t("admin.izd_spiel", { spiele: zg.spiele.join(", ") }) : t("admin.izd_kein_spiel")}</span>
+              </p>
+              <table className="a-tab a-izd-tab">
+                <thead>
+                  <tr>
+                    <th>{t("admin.izd_ausgabe")}</th>
+                    <th>{t("admin.izd_status")}</th>
+                    <th>{t("admin.izd_freigegeben")}</th>
+                    <th>{t("admin.izd_uebersetzt")}</th>
+                    <th>{t("admin.izd_tage")}</th>
+                    <th>{t("admin.izd_im_spiel")}</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {zg.izdanja.map((iz) => {
+                    const komplett = iz.fragen > 0 && iz.unvollstaendig === 0 && iz.freigegeben === iz.fragen;
+                    return (
+                      <tr key={iz.edition}>
+                        <td>
+                          <b>{edName(iz.edition)}</b>
+                          {iz.status === "fertig" && !komplett && <div className="a-meldung a-klein">{t("admin.izd_warn_fertig")}</div>}
+                        </td>
+                        <td>
+                          <select className="a-izd-status" value={iz.status} disabled={laeuft} onChange={(e) => statusSetzen(zg, iz, e.target.value as Status)}>
+                            {STATUS.map((s) => (
+                              <option key={s} value={s} disabled={s === "fertig" && !komplett && iz.status !== "fertig"}>
+                                {stName(s)}
+                              </option>
+                            ))}
+                          </select>
+                        </td>
+                        <td className={iz.freigegeben < iz.fragen ? "a-warn" : undefined}>
+                          {fmtZahl(iz.freigegeben)} / {fmtZahl(iz.fragen)}
+                          {iz.inaktiv > 0 && <div className="a-leise a-klein">{t("admin.izd_inaktiv", { n: fmtZahl(iz.inaktiv) })}</div>}
+                        </td>
+                        <td>
+                          {iz.unvollstaendig === 0 ? (
+                            "✓"
+                          ) : (
+                            <span className="a-warn" title={iz.antworten_ohne_name > 0 ? t("admin.izd_offen_antw", { n: fmtZahl(iz.antworten_ohne_name) }) : undefined}>
+                              {t("admin.izd_offen", { n: fmtZahl(iz.unvollstaendig) })}
+                            </span>
+                          )}
+                        </td>
+                        <td>{tn("admin.izd_tage_n", Math.floor(iz.fragen / FRAGEN_PRO_TAG))}</td>
+                        <td>{iz.von && iz.bis ? t("admin.izd_von_bis", { von: kurz(iz.von), bis: kurz(iz.bis) }) : "–"}</td>
+                        <td>
+                          <Link href={`/editor/katalog/?zg=${encodeURIComponent(zg.id)}&ed=${encodeURIComponent(iz.edition)}`}>{t("admin.izd_editor")}</Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ))}
+          {ohneFragen.length > 0 && <p className="a-leise a-klein">{t("admin.izd_ohne", { liste: ohneFragen.map((z) => z.id).join(", ") })}</p>}
+        </section>
+      )}
+
+      {/* 2 – duel po ciljnoj skupini (75-06b): gotovo = pitanja uključena u duel te skupine; u pripremi / arhiva = isključena */}
+      {p && (
+        <section className="a-karte a-stapel">
+          <h3 className="a-zwischentitel">{t("admin.izd_duell_titel")}</h3>
+          <p className="a-leise a-klein">{t("admin.izd_duell_hinweis")}</p>
+          <table className="a-tab a-izd-tab">
+            <thead>
+              <tr>
+                <th>{t("admin.app_gen_pk_skupina")}</th>
+                <th>{t("admin.izd_ausgabe")}</th>
+                <th>{t("admin.izd_status")}</th>
+                <th>{t("admin.izd_fragen")}</th>
+                <th>{t("admin.izd_aktiv")}</th>
+                <th>{t("admin.izd_uebersetzt")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.duell.map((d) => {
+                const komplett = d.fragen > 0 && d.mit_text >= d.fragen;
+                return (
+                  <tr key={d.zielgruppe + d.edition}>
+                    <td>
+                      <b>{d.zielgruppe}</b>
+                    </td>
+                    <td>{d.edition}</td>
+                    <td>
+                      <select className="a-izd-status" value={d.status} disabled={laeuft} onChange={(e) => duellStatus(d, e.target.value as Status)}>
+                        {STATUS.map((s) => (
+                          <option key={s} value={s} disabled={s === "fertig" && !komplett && d.status !== "fertig"}>
+                            {stName(s)}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td>{fmtZahl(d.fragen)}</td>
+                    <td className={d.status === "fertig" && d.aktiv < d.fragen ? "a-warn" : undefined}>{fmtZahl(d.aktiv)}</td>
+                    <td className={komplett ? undefined : "a-warn"}>{komplett ? "✓" : t("admin.izd_offen", { n: fmtZahl(d.fragen - d.mit_text) })}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      )}
+    </Gruppe>
+  );
+}

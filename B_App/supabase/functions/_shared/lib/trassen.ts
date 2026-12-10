@@ -53,6 +53,11 @@ export function trassenErzeugen(opt: {
   start: string;
   daten: string[];
   spiel: string;
+  // 74-06d (Kresimir 9. 12. 2026, razina B): ruta jednog dana iz admina – izabrano polazište i/ili cilj (izbor admina ne podliježe
+  // pravilu „isti Von ne unutar 7 dana“ ni „cilj ne kao susjedni dan“; km, zračna linija, kut i bez ponavljanja vrijede); seed = drugi prijedlog
+  wunschVon?: string;
+  wunschZiel?: string;
+  seed?: string;
 }): TagTrasse[] {
   const { orte: liste, kanten, regeln, bisher } = opt;
   const orte = Object.fromEntries(liste.map((o) => [o.id, o]));
@@ -122,7 +127,11 @@ export function trassenErzeugen(opt: {
   // plan po datumu (postojeći + novi, puni se usput) – susjedi za pravila Von / cilj
   const plan = new Map(bisher.map((b) => [b.datum, { von: b.von, ziel: b.ziel }]));
   // ponovljivo: sjeme iz igre i prvog datuma
-  const rand = rng(seedAus(`${opt.spiel}|${opt.daten[0] ?? opt.start}`));
+  const rand = rng(seedAus(`${opt.spiel}|${opt.daten[0] ?? opt.start}${opt.seed ? "|" + opt.seed : ""}`));
+  const { wunschVon, wunschZiel } = opt;
+  if (wunschVon && !alle[wunschVon]) throw new Error(`unbekannt ${wunschVon}`);
+  if (wunschZiel && !alle[wunschZiel]) throw new Error(`unbekannt ${wunschZiel}`);
+  if (wunschVon && wunschZiel && (wunschVon === wunschZiel || luft(wunschVon, wunschZiel) < regeln.min_luft)) throw new Error("luft");
   const mischen = <T,>(arr: T[]) => {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -161,10 +170,14 @@ export function trassenErzeugen(opt: {
     }
     const nachbarZiel = new Set([plan.get(datumPlus(datum, -1))?.ziel, plan.get(datumPlus(datum, 1))?.ziel].filter(Boolean) as string[]);
     let gewaehlt: TagTrasse | null = null;
-    for (let p = 0; p < 4000 && !gewaehlt; p++) {
-      const von = mischen(kandidaten.filter((k) => !nahVon.has(k))).slice(0, 12).sort((x, y) => einsatzVon[x] - einsatzVon[y])[0];
+    // 74-06d: oba izabrana → jedan pokušaj (trasse() sam isproba 500 kombinacija usputnih gradova)
+    const versuche = wunschVon && wunschZiel ? 1 : 4000;
+    for (let p = 0; p < versuche && !gewaehlt; p++) {
+      const von = wunschVon ?? mischen(kandidaten.filter((k) => !nahVon.has(k) && (!wunschZiel || (k !== wunschZiel && luft(k, wunschZiel) >= regeln.min_luft))))
+        .slice(0, 12)
+        .sort((x, y) => einsatzVon[x] - einsatzVon[y])[0];
       if (!von) break;
-      const ziel = mischen(kandidaten.filter((k) => k !== von && !nachbarZiel.has(k) && luft(von, k) >= regeln.min_luft))
+      const ziel = wunschZiel ?? mischen(kandidaten.filter((k) => k !== von && (wunschVon || !nachbarZiel.has(k)) && luft(von, k) >= regeln.min_luft))
         .slice(0, 12)
         .sort((x, y) => einsatzZiel[x] - einsatzZiel[y])[0];
       if (!ziel) continue;

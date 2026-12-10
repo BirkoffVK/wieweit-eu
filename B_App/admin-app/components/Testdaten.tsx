@@ -33,6 +33,7 @@ export default function Testdaten() {
   const [s, setS] = useState<Stand | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [erzeugenFrage, setErzeugenFrage] = useState(false); // 73-09: potvrda prije upisa u živu bazu
   const [fs, setFs] = useState<Fortschritt | null>(null);
   const stopp = useRef(false);
   // obrazac
@@ -257,12 +258,27 @@ export default function Testdaten() {
           </label>
         </div>
         <p className="a-leise a-klein">{t("admin.app_td_ich_immer")}</p>
-        <div className="a-nav-zeile">
-          <span className="a-leise a-klein">{t("admin.app_td_erzeugen_info")}</span>
-          <button type="button" className="a-knopf haupt" disabled={laeuft || !von || !bis || bis < von || max < min} onClick={erzeugen}>
-            {t("admin.app_td_erzeugen_knopf")}
-          </button>
-        </div>
+        {/* 73-09 (odluka Kresimira 8. 12. 2026): kartica ostaje i na produkciji, ali upis u živu bazu traži potvrdu */}
+        {!erzeugenFrage ? (
+          <div className="a-nav-zeile">
+            <span className="a-leise a-klein">{t("admin.app_td_erzeugen_info")}</span>
+            <button type="button" className="a-knopf haupt" disabled={laeuft || !von || !bis || bis < von || max < min} onClick={() => setErzeugenFrage(true)}>
+              {t("admin.app_td_erzeugen_knopf")}
+            </button>
+          </div>
+        ) : (
+          <div className="a-hinweisbox a-stapel">
+            <p className="a-meldung">{t("admin.app_td_erzeugen_frage", { reg: fmtZahl(reg), gaeste: fmtZahl(gaeste), von: von.split("-").reverse().join("."), bis: bis.split("-").reverse().join(".") })}</p>
+            <div className="a-zeile-rechts">
+              <button type="button" className="a-knopf klein" onClick={() => setErzeugenFrage(false)}>
+                {t("admin.pa_abbrechen")}
+              </button>
+              <button type="button" className="a-knopf klein haupt" disabled={laeuft} onClick={() => (setErzeugenFrage(false), erzeugen())}>
+                {t("admin.app_td_erzeugen_ja")}
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="a-karte a-stapel">

@@ -17,12 +17,14 @@ export function LernFahrt({
   onAntwort,
   onEnde,
   onRichtig,
+  onAbbrechen,
 }: {
   fragen: LernFrage[];
   stand: LernStand;
   onAntwort: (kod: string, richtig: boolean) => void;
   onEnde: (richtig: number) => void;
   onRichtig?: (pos: number) => void; // položaj vlaka na liniji: točno = stanica naprijed, krivo = stanica natrag (ne ispod 0)
+  onAbbrechen?: () => void; // 72-07: „✕ Prekini“
 }) {
   // prekidač „Zweisprachig“ je stalno vidljiv kad bilo koje pitanje vožnje ima drugi jezik (ispravak 2. 12., Kresimir)
   const zweiMoeglich = fragen.some((q) => q.parallel);
@@ -75,13 +77,21 @@ export function LernFahrt({
       <div className="lernen-fortschritt" role="progressbar" aria-valuemin={0} aria-valuemax={fragen.length} aria-valuenow={i}>
         <span style={{ width: `${(i / fragen.length) * 100}%` }} />
       </div>
-      <p className="leise klein">
-        {t("lernen.frage_nr", { n: i + 1, von: fragen.length })} · {t(TYP_TEXT[f.typ])}
-        {f.stufe != null && (
-          <span className="lernen-stufe">
-            {f.stufe > STUFEN ? t("lernen.wiederholung") : t("lernen.stufe", { n: f.stufe, von: STUFEN })}
-          </span>
+      <p className="leise klein lernen-frage-kopf">
+        {onAbbrechen && (
+          <button type="button" className="knopf-pille lernen-abbrechen" onClick={onAbbrechen}>
+            ✕ {t("allgemein.abbrechen")}
+          </button>
         )}
+        {/* 73-08: tekst u vlastitom bloku (lomi se unutra) – „✕ Abbrechen“ ostaje u istom redu, desno */}
+        <span className="lernen-frage-kopf-text">
+          {t("lernen.frage_nr", { n: i + 1, von: fragen.length })} · {t(TYP_TEXT[f.typ])}
+          {f.stufe != null && (
+            <span className="lernen-stufe">
+              {f.stufe > STUFEN ? t("lernen.wiederholung") : t("lernen.stufe", { n: f.stufe, von: STUFEN })}
+            </span>
+          )}
+        </span>
       </p>
       <h3 className="duell-frage-text">
         {f.frage}

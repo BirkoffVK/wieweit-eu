@@ -1,0 +1,85 @@
+# 57-10 (Kresimir 9. 12. 2026: „manje kolodvora, ali razmaknuti“; za hr zatim „25 km, dodaj Vinkovce i Ilok“): prorijeđeno na najmanje 25 km između kolodvora (Vinkovci–Vukovar 17 km na želju Kresimira)
+# (ikonska mjesta uvijek ostaju; ostali po veličini). Izbačeno 35: velika_gorica, samobor, zapresic, petrinja, novska, cakovec, durdevac, ludbreg, marija_bistrica, trakoscan, varazdinske_toplice, zupanja, beli_manastir, pakrac, kopacki_rit, opatija, rovinj, umag, pazin, motovun, crikvenica, cres, mali_losinj, trogir, omis, imotski, ploce, ston, biograd, vodice, krka, nin, preko, supetar, vis.
+# Izbačeni ostaju u bazi s aktiv = false (tekstovi i Wikidata sačuvani); trajekti i zabranjene veze prema njima uklonjeni.
+# Sprint 57-01 (9. 12. 2026) – NACRT za pregled (Kresimir): kolodvori glavne igre hr (Hrvatska), prvo punjenje mreže.
+# Izvor istine nakon punjenja je baza (netz_orte / netz_kanten, admin Sadržaj › Mreža) – ova datoteka služi samo za prvo punjenje
+# (tools/netz.py hr → netz_hr.yaml → npm run supabase:netz -- --spiel hr).
+# land = regija (5, dogovor 2. 12.): SR Središnja Hrvatska i Zagreb (uz Liku) · SJ Sjeverna Hrvatska · SL Slavonija · IK Istra i Kvarner · DA Dalmacija
+# typ: metropole (Zagreb) | grossstadt (≥ 50.000) | stadt | natur (turistička / ikonska točka, otoci)
+# einwohner_tsd: zaokruženo (grad / naselje), samo za veličinu na karti. wikipedia: naslov na hr.wikipedia.org kad se razlikuje od imena.
+# faehren: trajektne linije – ulaze u mrežu kao obične veze (na karti isprekidano, u igri vrijede kao pruga).
+
+faehren:
+  - [makarska, hvar]   # 57-10: Drvenik – Sućuraj
+  - [gospic, pag]   # Prizna – Žigljen (kraj Karlobaga)
+  - [hvar, korcula]   # katamaran Split – Hvar – Korčula
+  - [split, hvar]             # Split – Stari Grad (Hvar)
+  - [krk, rab]                # Valbiska – Lopar
+  - [senj, rab]               # Stinica – Mišnjak (kraj Senja)
+  - [split, korcula]          # katamaran Split – Korčula
+
+verbotene_verbindungen:     # dopuna nakon prvog izračuna mreže (veze preko mora bez trajekta, preko BiH)
+  - [labin, krk]   # 57-10: more (Kvarner)
+  - [krk, karlovac]   # 57-10: more (Krk samo preko mosta kod Rijeke)
+  - [krk, plitvice]   # 57-10: more
+  - [krk, gospic]   # 57-10: more (Velebitski kanal)
+  - [krk, pula]   # 57-10: more (Kvarner)
+  - [otocac, rab]   # more, bez trajekta
+  - [rab, pag]   # more
+  - [makarska, korcula]   # more
+  - [senj, krk]   # more
+
+orte:
+  # Središnja Hrvatska i Zagreb (uz Liku)
+  - { id: zagreb, name: "Zagreb", land: SR, lat: 45.815, lon: 15.982, einwohner_tsd: 770, typ: metropole }
+  - { id: sisak, name: "Sisak", land: SR, lat: 45.466, lon: 16.378, einwohner_tsd: 40, typ: stadt }
+  - { id: karlovac, name: "Karlovac", land: SR, lat: 45.487, lon: 15.548, einwohner_tsd: 49, typ: stadt }
+  - { id: kutina, name: "Kutina", land: SR, lat: 45.475, lon: 16.781, einwohner_tsd: 20, typ: stadt }
+  - { id: ogulin, name: "Ogulin", land: SR, lat: 45.266, lon: 15.228, einwohner_tsd: 13, typ: stadt }
+  - { id: slunj, name: "Slunj", land: SR, lat: 45.115, lon: 15.585, einwohner_tsd: 5, typ: stadt }
+  - { id: plitvice, name: "Plitvička jezera", land: SR, lat: 44.881, lon: 15.616, einwohner_tsd: 1, typ: natur, wikipedia: "Nacionalni park Plitvička jezera" }
+  - { id: otocac, name: "Otočac", land: SR, lat: 44.869, lon: 15.237, einwohner_tsd: 9, typ: stadt }
+  - { id: gospic, name: "Gospić", land: SR, lat: 44.546, lon: 15.375, einwohner_tsd: 12, typ: stadt }
+  - { id: gracac, name: "Gračac", land: DA, lat: 44.299, lon: 15.848, einwohner_tsd: 3, typ: stadt }   # 57-02: kopnena veza Lika – Dalmacija (A1)
+  # Sjeverna Hrvatska
+  - { id: varazdin, name: "Varaždin", land: SJ, lat: 46.305, lon: 16.336, einwohner_tsd: 43, typ: stadt }
+  - { id: koprivnica, name: "Koprivnica", land: SJ, lat: 46.162, lon: 16.828, einwohner_tsd: 30, typ: stadt }
+  - { id: bjelovar, name: "Bjelovar", land: SJ, lat: 45.899, lon: 16.843, einwohner_tsd: 36, typ: stadt }
+  - { id: krizevci, name: "Križevci", land: SJ, lat: 46.022, lon: 16.546, einwohner_tsd: 20, typ: stadt }
+  - { id: krapina, name: "Krapina", land: SJ, lat: 46.161, lon: 15.879, einwohner_tsd: 12, typ: stadt }
+  - { id: daruvar, name: "Daruvar", land: SJ, lat: 45.590, lon: 17.226, einwohner_tsd: 11, typ: stadt }
+  # Slavonija
+  - { id: osijek, name: "Osijek", land: SL, lat: 45.555, lon: 18.696, einwohner_tsd: 96, typ: grossstadt }
+  - { id: slavonski_brod, name: "Slavonski Brod", land: SL, lat: 45.160, lon: 18.016, einwohner_tsd: 53, typ: grossstadt }
+  - { id: vinkovci, name: "Vinkovci", land: SL, lat: 45.288, lon: 18.805, einwohner_tsd: 31, typ: stadt }
+  - { id: vukovar, name: "Vukovar", land: SL, lat: 45.351, lon: 19.002, einwohner_tsd: 23, typ: stadt }
+  - { id: djakovo, name: "Đakovo", land: SL, lat: 45.308, lon: 18.410, einwohner_tsd: 19, typ: stadt }
+  - { id: pozega, name: "Požega", land: SL, lat: 45.340, lon: 17.685, einwohner_tsd: 22, typ: stadt }
+  - { id: virovitica, name: "Virovitica", land: SL, lat: 45.832, lon: 17.384, einwohner_tsd: 19, typ: stadt }
+  - { id: nasice, name: "Našice", land: SL, lat: 45.489, lon: 18.095, einwohner_tsd: 14, typ: stadt }
+  - { id: nova_gradiska, name: "Nova Gradiška", land: SL, lat: 45.255, lon: 17.383, einwohner_tsd: 11, typ: stadt }
+  - { id: ilok, name: "Ilok", land: SL, lat: 45.222, lon: 19.376, einwohner_tsd: 6, typ: stadt }
+  - { id: slatina, name: "Slatina", land: SL, lat: 45.701, lon: 17.703, einwohner_tsd: 10, typ: stadt }
+  # Istra i Kvarner
+  - { id: rijeka, name: "Rijeka", land: IK, lat: 45.327, lon: 14.442, einwohner_tsd: 108, typ: grossstadt }
+  - { id: pula, name: "Pula", land: IK, lat: 44.869, lon: 13.849, einwohner_tsd: 52, typ: grossstadt }
+  - { id: porec, name: "Poreč", land: IK, lat: 45.227, lon: 13.595, einwohner_tsd: 16, typ: stadt }
+  - { id: labin, name: "Labin", land: IK, lat: 45.095, lon: 14.120, einwohner_tsd: 11, typ: stadt }
+  - { id: buzet, name: "Buzet", land: IK, lat: 45.409, lon: 13.968, einwohner_tsd: 6, typ: stadt }
+  - { id: delnice, name: "Delnice", land: IK, lat: 45.401, lon: 14.800, einwohner_tsd: 6, typ: stadt }
+  - { id: senj, name: "Senj", land: SR, lat: 44.989, lon: 14.905, einwohner_tsd: 7, typ: stadt }
+  - { id: krk, name: "Krk", land: IK, lat: 45.027, lon: 14.575, einwohner_tsd: 6, typ: natur }
+  - { id: rab, name: "Rab", land: IK, lat: 44.756, lon: 14.760, einwohner_tsd: 8, typ: natur }
+  # Dalmacija
+  - { id: split, name: "Split", land: DA, lat: 43.508, lon: 16.440, einwohner_tsd: 161, typ: grossstadt }
+  - { id: zadar, name: "Zadar", land: DA, lat: 44.119, lon: 15.231, einwohner_tsd: 70, typ: grossstadt }
+  - { id: sibenik, name: "Šibenik", land: DA, lat: 43.735, lon: 15.890, einwohner_tsd: 42, typ: stadt }
+  - { id: dubrovnik, name: "Dubrovnik", land: DA, lat: 42.650, lon: 18.094, einwohner_tsd: 41, typ: stadt }
+  - { id: knin, name: "Knin", land: DA, lat: 44.041, lon: 16.199, einwohner_tsd: 11, typ: stadt }
+  - { id: sinj, name: "Sinj", land: DA, lat: 43.703, lon: 16.639, einwohner_tsd: 24, typ: stadt }
+  - { id: makarska, name: "Makarska", land: DA, lat: 43.297, lon: 17.017, einwohner_tsd: 14, typ: stadt }
+  - { id: metkovic, name: "Metković", land: DA, lat: 43.054, lon: 17.648, einwohner_tsd: 15, typ: stadt }
+  - { id: benkovac, name: "Benkovac", land: DA, lat: 44.034, lon: 15.612, einwohner_tsd: 10, typ: stadt }
+  - { id: pag, name: "Pag", land: DA, lat: 44.444, lon: 15.057, einwohner_tsd: 3, typ: natur }
+  - { id: hvar, name: "Hvar", land: DA, lat: 43.172, lon: 16.442, einwohner_tsd: 4, typ: natur }
+  - { id: korcula, name: "Korčula", land: DA, lat: 42.960, lon: 17.135, einwohner_tsd: 5, typ: natur }

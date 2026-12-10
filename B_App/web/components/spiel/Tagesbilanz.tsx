@@ -111,16 +111,11 @@ export default function Tagesbilanz(props: {
   const R = D.regeln;
   const [kamera, setKamera] = useState<Kamera>("ganz");
   const esRef = useRef<HTMLDivElement>(null);
-  // Sprint 58 (odluka Kresimira 2. 12. 2026): odmah nakon vožnje Fahrtenbuch u vidu; 69: uvijek otvoren
+  // 72-03 (odluka Kresimira 8. 12. 2026, umjesto Sprinta 58): nakon vožnje Tagesbilanz počinje od vrha (karta i rezultat);
+  // Putni dnevnik ostaje otvoren ispod, bez automatskog pomaka
   const buchRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!props.frisch || !buchRef.current) return;
-    const el = buchRef.current;
-    const tm = window.setTimeout(() => {
-      const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
-    }, 150);
-    return () => window.clearTimeout(tm);
+    if (props.frisch) window.scrollTo({ top: 0, behavior: "auto" });
   }, [props.frisch]);
   useEinZeilig(esRef);
   const [kopiert, setKopiert] = useState<string | null>(null);
@@ -143,6 +138,10 @@ export default function Tagesbilanz(props: {
   const emojis = (e: Ergebnis[], n: number) => Array.from({ length: n }, (_, k) => fahrzeugById(e[k]?.fahrzeug, R)?.emoji ?? "⚠️").join("");
   const tagProz = hinEnde?.proz ?? 0;
   const tagFelder = hinEnde?.ids ?? [];
+  // 73-02: „… km bis X“, oznaka na karti i „Durchfahren“ iz jednog izvora – zadnji kolodvor trase do kojeg je vlak stvarno stigao
+  // (hinEnde.station je polje u kojem je vlak stao; to može biti polje sljedećeg kolodvora prije samog kolodvora)
+  const durchfahren = pfad.filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01).map((p) => p.id);
+  const bisOrt = durchfahren[durchfahren.length - 1] ?? von;
   const gesamt = anteilDeutschland([...frueher.ids, ...tagFelder], FM, DE_KM2);
   const ligaZeile = t("teilen.liga_zeile", { n: tagNr });
   const teilen = [
@@ -150,7 +149,7 @@ export default function Tagesbilanz(props: {
     `🚆 ${ST[von].name} → ${ST[nach].name}`,
     hinEnde?.radar
       ? t("teilen.geblitzt", { emojis: emojis(erg, fragen.length) })
-      : t("teilen.km_bis", { km: kmText(hinEnde?.km ?? 0), ort: ST[hinEnde?.station ?? von].name, emojis: emojis(erg, fragen.length) }),
+      : t("teilen.km_bis", { km: kmText(hinEnde?.km ?? 0), ort: ST[bisOrt].name, emojis: emojis(erg, fragen.length) }),
     t("teilen.erobert", { proz: prozText(tagProz) }), // Sprint 27: bez km²
     "wieweit.com",
   ].join("\n");
@@ -220,13 +219,14 @@ export default function Tagesbilanz(props: {
   // dva prolaza u krug (Kresimir 4. 12. 2026): 1. cijela trasa u kadru, 2. zumirano na vlak i malo sporije
   const ZOOM_FAKTOR = 1.35;
   const [replayT, setReplayT] = useState(0);
-  // 69 (Kresimir 6. 12. 2026): prvi prolaz je blizak zum – vozilo (kasnije logo partnera) se odmah jasno vidi
-  const [zoomPass, setZoomPass] = useState(true);
+  // 69 (Kresimir 6. 12. 2026): blizak zum – vozilo (kasnije logo partnera) se jasno vidi;
+  // 72-02 (odluka Kresimira 8. 12. 2026): prvi prolaz je cijela trasa (kontekst), drugi blizak zum
+  const [zoomPass, setZoomPass] = useState(false);
   useEffect(() => {
     if (!replayAn) return;
     let t0 = performance.now();
-    let zoom = true;
-    setZoomPass(true);
+    let zoom = false;
+    setZoomPass(false);
     let raf = 0;
     const f = (t: number) => {
       const faktorPass = zoom ? ZOOM_FAKTOR : 1;
@@ -248,7 +248,7 @@ export default function Tagesbilanz(props: {
     km: hinEnde?.radar ? 0 : hinEnde?.km ?? 0,
     strecken,
     zustand: { ...zustand, frueher: frueher.ids } as FelderZustand,
-    hier: ST[hinEnde?.station ?? von].name,
+    hier: ST[bisOrt].name,
     schild: t("bilanz.erobert", { proz: prozText(tagProz) }),
     ich: undefined as string | undefined,
   };
@@ -286,12 +286,21 @@ export default function Tagesbilanz(props: {
         hier={karteProps.hier}
         schild={karteProps.schild}
         ich={karteProps.ich}
-        extra={null}
+        // 73-06: legenda boja polja (danas / ranije) – iste boje u svim prikazima karte
+        extra={
+          <p className="k-legende">
+            <span className="kl-feld hin" aria-hidden /> {t("karte.leg_heute")}
+            {frueher.ids.length > 0 && (
+              <>
+                {" "}
+                <span className="kl-feld frueher" aria-hidden /> {t("karte.leg_frueher")}
+              </>
+            )}
+          </p>
+        }
         klasse="bilanz-karte"
       />
       <section className="karte-text">
-        {/* 56-05a (odluka Kresimira 2. 12. 2026): partneri odmah ispod karte – važni su (doseg, Sprint 37-09) */}
-        <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
         {/* Odluke Kresimira 26. 11. 2026: naziv lige i odbrojavanje; riječ „Tagesbilanz“ otpada */}
         {/* 69 (Kresimir 6. 12. 2026): naziv lige otpada (samo jedna liga); odbrojavanje je u retku gumba kartice rezultata */}
         {/* Test 24. 11. 2026 (Kresimir): smjer lijevo, postotak desno u istom retku; ispod „618 / 750 km bis Magdeburg“
@@ -319,7 +328,7 @@ export default function Tagesbilanz(props: {
                   <span>{t("bilanz.geblitzt", { km: kmText(R.radar_ab_km * faktor) })}</span>
                 ) : (
                   <span>
-                    {tx("bilanz.km_bis", { km: kmText(hinEnde?.km ?? 0), ort: <BahnhofLink key="o" id={hinEnde?.station ?? von} name={ST[hinEnde?.station ?? von].name} /> })}
+                    {tx("bilanz.km_bis", { km: kmText(hinEnde?.km ?? 0), ort: <BahnhofLink key="o" id={bisOrt} name={ST[bisOrt].name} /> })}
                     {hinEnde?.station === nach ? t("bilanz.ziel_erreicht") : ""}
                   </span>
                 )}
@@ -338,10 +347,14 @@ export default function Tagesbilanz(props: {
           })()}
           {/* 69 (Kresimir 6. 12. 2026): desni stupac – postotak, ispod njega Podijeli i Vozi ponovno (kartica = tri retka) */}
           <div className="es-rechts2">
-            <strong className="es-proz">
-              {prozText(tagProz)}
-              <Tipp text={t("tipp.prozent")} label={t("tipp.prozent_label")} />
-            </strong>
+            <span>
+              <strong className="es-proz">
+                {prozText(tagProz)}
+                <Tipp text={t("tipp.prozent")} label={t("tipp.prozent_label")} />
+              </strong>
+              {/* 72-03: broj s oznakom čega */}
+              <span className="es-proz-oznaka">{t("bilanz.proz_oznaka")}</span>
+            </span>
             <span className="es-knoepfe-r">
               {/* 56-05a (odluka Kresimira 2. 12. 2026): „Podijeli“ kao mali gumb u kartici rezultata – jedina žuta radnja je duel */}
               <button className="knopf klein" onClick={teilenKlick}>
@@ -390,7 +403,7 @@ export default function Tagesbilanz(props: {
           <p>
             {t("bilanz.durchfahren")}{" "}
             <BahnhofListe
-              ids={pfad.filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01).map((p) => p.id)}
+              ids={durchfahren}
               name={(id) => ST[id]?.name ?? id}
               trenner=" → "
             />
@@ -480,6 +493,8 @@ export default function Tagesbilanz(props: {
           ))}
         </ol>
         </section>
+        {/* 72-03 (odluka Kresimira 8. 12. 2026): ponuda „Dein Logo hier?“ ispod rezultata i dnevnika – prodani logo partnera ostaje uz vozilo */}
+        <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
 
 
         {!SERVER_AKTIV && abgelehnt.length > 0 && (

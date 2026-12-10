@@ -6,12 +6,16 @@
 // 45-02c2d: brisanje računa (potvrda imenom, kod aktivne pretplate otkaz u Paddleu + iznos i oznaka povrata) – nepovratno.
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { rpc } from "@/lib/admin";
+import { useOrtNamen } from "@/lib/orte";
+import { regionName } from "@web/lib/regionen";
+import { rpc, useAdmin } from "@/lib/admin";
+import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import { cent, inCent } from "./Erstattungen";
 import { Protokoll, aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, tn, textDa } from "@web/lib/texte";
+import { ligaAnzeige } from "@/lib/antworten";
 
 type Treffer = { id: string; name: string; spitzname: string | null; fahrgast_nr: string | null; email: string | null; angemeldet: boolean; seit: string; zuletzt: string | null };
 type Karte = {
@@ -47,7 +51,6 @@ type Karte = {
 const tag = (iso: string | null) => (iso ? fmtDatum(`${iso.slice(0, 10)}T12:00:00Z`, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "–");
 const zeit = (iso: string | null) => (iso ? fmtDatum(iso, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "–");
 const zahl = (v: number | null | undefined, nachkomma = 0) => (v === null || v === undefined ? "–" : fmtZahl(Number(v), { maximumFractionDigits: nachkomma }));
-const ortName = (id: string) => (textDa(`ort.${id}`) ? t(`ort.${id}` as Parameters<typeof t>[0]) : id);
 const fehlerText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 function Zeile({ titel, children }: { titel: string; children: ReactNode }) {
@@ -190,8 +193,9 @@ export default function Spieler() {
 }
 
 function KarteAnsicht({ k, zurueck, neu, geloescht }: { k: Karte; zurueck: (() => void) | null; neu: () => void; geloescht: () => void }) {
+  const ortName = useOrtNamen(useAdmin().spiel); // 72-11: nazivi iz mreže u bazi, ne šifre
   const fs = k.fahrscheine ?? { frei: 0, abo: 0, paket: 0, gruppe: 0 };
-  const heimat = [k.heimat.station ? ortName(k.heimat.station) : null, k.heimat.ort, k.heimat.region].filter(Boolean).join(" · ") || "–";
+  const heimat = [k.heimat.station ? ortName(k.heimat.station) : null, k.heimat.ort, k.heimat.region ? regionName(k.heimat.region) || k.heimat.region : null].filter(Boolean).join(" · ") || "–";
   return (
     <>
       <section className="a-karte">
@@ -323,7 +327,7 @@ function KarteAnsicht({ k, zurueck, neu, geloescht }: { k: Karte; zurueck: (() =
                 {k.letzte_fahrten.map((f, i) => (
                   <tr key={i}>
                     <td>{tag(f.datum)}</td>
-                    <td>{f.spiel}</td>
+                    <td>{ligaAnzeige(f.spiel)}</td>
                     <td>{[ortName(f.von), ortName(f.nach)].join(" → ")}</td>
                     <td>{f.ende === null ? t("admin.app_sp_unterwegs") : f.radar ? t("fahrtenbuch.geblitzt") : t("admin.app_sp_ergebnis_u", { km: zahl(f.km), p: zahl(f.proz, 1) })}</td>
                   </tr>
@@ -398,7 +402,7 @@ function Loeschen({ k, geloescht }: { k: Karte; geloescht: () => void }) {
       <p className="a-leise a-klein">{t("admin.app_lo_hinweis")}</p>
       {!offen ? (
         <div className="a-zeile">
-          <button type="button" className="a-knopf klein" onClick={oeffnen}>
+          <button type="button" className="a-knopf klein a-gefahr-rand" onClick={oeffnen}>
             {t("admin.app_lo_oeffnen")}
           </button>
         </div>
@@ -518,15 +522,15 @@ function Aktionen({ k, fertig }: { k: Karte; fertig: () => void }) {
       () => rpc("admin_fahrscheine_geben", { p_user: k.id, p_menge: Number(menge), p_gruppe: gruppe, p_notiz: notiz || null }),
       t("admin.app_ak_fs_ok", { n: t(gruppe ? "admin.app_pk_d_gruppe" : "admin.app_pk_d_fahrscheine", { n: menge }) }),
     );
-  function nameEntfernen() {
-    if (!k.spitzname || !window.confirm(t("admin.app_ak_name_frage", { name: k.spitzname }))) return;
+  async function nameEntfernen() {
+    if (!k.spitzname || !(await frage(t("admin.app_ak_name_frage", { name: k.spitzname })))) return;
     tun(() => rpc("admin_spitzname_entfernen", { p_user: k.id, p_notiz: notiz || null }), t("admin.app_ak_name_ok", { name: k.spitzname }));
   }
 
   const stufeText = (x: string) => t(x === "hart" ? "admin.app_sr_stufe_hart" : "admin.app_sr_stufe_still");
   const dauerText = tage === "" ? t("admin.app_sr_dauerhaft") : tn("admin.app_sr_tage", Number(tage));
-  function sperren() {
-    if (!window.confirm(t("admin.app_sr_frage", { name: k.name, stufe: stufeText(stufe), dauer: dauerText }))) return;
+  async function sperren() {
+    if (!(await frage(t("admin.app_sr_frage", { name: k.name, stufe: stufeText(stufe), dauer: dauerText })))) return;
     tun(() => rpc("admin_sperre_setzen", { p_user: k.id, p_stufe: stufe, p_grund: grund, p_tage: tage === "" ? null : Number(tage), p_notiz: notiz || null }), t("admin.app_sr_ok"));
   }
   const aufheben = () => tun(() => rpc("admin_sperre_aufheben", { p_user: k.id, p_notiz: notiz || null }), t("admin.app_sr_aufheben_ok"));
@@ -626,7 +630,7 @@ function Aktionen({ k, fertig }: { k: Karte; fertig: () => void }) {
               {t("admin.app_sr_aufheben")}
             </button>
           )}
-          <button type="button" className="a-knopf klein" disabled={laeuft} onClick={sperren}>
+          <button type="button" className="a-knopf klein a-gefahr-rand" disabled={laeuft} onClick={sperren}>
             {t("admin.app_sr_knopf")}
           </button>
         </div>

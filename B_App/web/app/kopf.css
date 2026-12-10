@@ -11,9 +11,10 @@ html { scrollbar-gutter: stable; }
 .kopf { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 10px; }
 /* naziv se nikad ne prelama: na uskom zaslonu se smanjuje (18. 11. 2026) */
 .marke { font: inherit; font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: none; }
-/* 44-01: „WieWeit? – Quiz“ – dodatak „– Quiz“ tanji; na mobitelu (< 600 px) i kad je navigacija gore a mjesta malo (900–1150 px) samo „WieWeit?“ */
+/* 44-01: „WieWeit? – Quiz“ – dodatak „– Quiz“ tanji; na mobitelu (< 600 px) i kad je navigacija gore (≥ 900 px) samo „WieWeit?“
+   73-01: prije samo 900–1150 px – od 56-02 stupac je na računalu uvijek var(--stupac), pa zaglavlje nema više mjesta ni na širem prozoru */
 .marke-quiz { font-weight: 500; }
-@media (max-width: 599px), (min-width: 900px) and (max-width: 1150px) { .marke-quiz { display: none; } }
+@media (max-width: 599px), (min-width: 900px) { .marke-quiz { display: none; } }
 /* 44-05: zastavice igara igrača (prikaz tek kad ih je više od jedne) – dodir 44 px, odabrana igra s rubom */
 .flaggen { display: flex; gap: 2px; }
 .flagge { min-width: 44px; min-height: 44px; font-size: 1.25rem; line-height: 1; background: none; border: 1px solid transparent; border-radius: 10px; cursor: pointer; padding: 0; }
@@ -61,7 +62,7 @@ html { scrollbar-gutter: stable; }
 }
 /* natpis „Anmelden“ samo gdje stane (Sprint 15, A3); inače ikona s aria-label. 37-11c: gumb teme na računalu uvijek vidljiv
    (prije skriven na 900–1099 px zbog izbornika liga u zaglavlju – izbornik je od 26. 11. na Heute) */
-@media (max-width: 599px), (min-width: 900px) and (max-width: 1099px) {
+@media (max-width: 599px), (min-width: 900px) {
   .konto-knopf.gast { width: 34px; padding: 0; }
   .konto-text { display: none; }
 }
@@ -77,8 +78,10 @@ html { scrollbar-gutter: stable; }
   .navi-emoji { font-size: var(--fs-m); }
   .navi.versteckt { display: flex; visibility: hidden; }
 }
-/* široki ekran, ali malo mjesta u zaglavlju (navigacija gore): sve se malo smanji umjesto prelamanja */
-@media (min-width: 900px) and (max-width: 1150px) {
+/* široki ekran, ali malo mjesta u zaglavlju (navigacija gore): sve se malo smanji umjesto prelamanja.
+   73-01: vrijedi za sve širine ≥ 900 px – zaglavlje stoji u stupcu var(--stupac) (980 px), pa ga širi prozor ne proširuje;
+   puna veličina na 1280 px izlazila je ~15 px desno iz prozora (vodoravni klizač). Nikad širina po 100vw. */
+@media (min-width: 900px) {
   .kopf { gap: 10px; }
   .marke { font-size: var(--fs-l); }
   .navi button, .navi a { padding: 6px 8px; font-size: var(--fs-s); gap: 4px; }

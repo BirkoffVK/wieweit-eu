@@ -72,7 +72,8 @@ if (fs.existsSync(SPIELE)) {
   for (const f of fs.readdirSync(SPIELE).filter((x) => x.endsWith(".json"))) {
     const spiel = f.replace(/\.json$/, "");
     const d = JSON.parse(fs.readFileSync(path.join(SPIELE, f), "utf8"));
-    for (const [id, fe] of Object.entries(d.felder ?? {})) felder.push({ spiel, id, km2: fe.a, bl: fe.bl ?? null });
+    // 72-05: felder je popis – šifra polja je fe.id (prije redni broj „0“, „1“ … → statistika „0 % erobert“)
+    for (const [k, fe] of Object.entries(d.felder ?? {})) felder.push({ spiel, id: fe.id ?? k, km2: fe.a, bl: fe.bl ?? null });
   }
 }
 const proSpiel = felder.reduce((m, f) => ((m[f.spiel] = (m[f.spiel] ?? 0) + 1), m), {});

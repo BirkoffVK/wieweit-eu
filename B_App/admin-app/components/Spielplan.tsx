@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useAdmin } from "@/lib/admin";
 import Generator from "./Generator";
 import { Gruppe } from "./Gruppe";
+import PlanPitanja from "./PlanPitanja";
 
 export default function Spielplan() {
   const { ich, spiel } = useAdmin();
@@ -15,6 +16,8 @@ export default function Spielplan() {
       {spiele.map((s) => (
         <div key={s.id} className="a-stapel">
           {spiele.length > 1 && <h2 className="a-zwischentitel">{s.name}</h2>}
+          {/* 74-05: najprije čarobnjak Plan pitanja (svakodnevni posao), ispod stari generator (rute, dani, brisanje) */}
+          <PlanPitanja spiel={s.id} geaendert={() => setNeu((n) => n + 1)} />
           <Generator spiel={s.id} geaendert={() => setNeu((n) => n + 1)} />
         </div>
       ))}

@@ -34,6 +34,22 @@ const dauer = (j: Job) => {
   return t("admin.app_sys_sekunden", { n: fmtZahl(s, { maximumFractionDigits: s < 10 ? 1 : 0 }) });
 };
 
+// 73-09: stanje posla na jeziku admina (pg_cron vraća „succeeded“ / „failed“ / „running“)
+const statusText = (s: string | null) =>
+  s === "succeeded" ? `✓ ${t("admin.app_sys_status_ok")}` : s === "failed" ? `✗ ${t("admin.app_sys_status_fehler")}` : s === "running" ? t("admin.app_sys_status_laeuft") : (s ?? "–");
+// 73-09: raspored riječima za česte oblike (cron sitno uz to); ostalo ostaje cron
+function planText(plan: string): string {
+  const p = plan.trim().split(/\s+/);
+  if (p.length !== 5 || p.slice(2).some((x) => x !== "*")) return plan;
+  const [m, h] = p;
+  const mm = /^\d+$/.test(m) ? m.padStart(2, "0") : null;
+  if (mm && /^\d+$/.test(h)) return t("admin.app_sys_taeglich", { zeit: `${h.padStart(2, "0")}:${mm}` });
+  if (mm && h === "*") return t("admin.app_sys_stuendlich", { m: mm });
+  const n = /^\*\/(\d+)$/.exec(m);
+  if (n && h === "*") return t("admin.app_sys_alle_min", { n: n[1] });
+  return plan;
+}
+
 export default function System() {
   const [d, setD] = useState<SystemDaten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
@@ -136,10 +152,13 @@ export default function System() {
                     {d.cron.map((j) => (
                       <tr key={j.job} className={j.status === "failed" ? "a-zeile-fehler" : undefined}>
                         <td>{j.job}</td>
-                        <td>{[j.plan, j.aktiv ? "" : t("admin.app_sys_inaktiv")].filter(Boolean).join(" · ")}</td>
+                        <td>
+                          {[planText(j.plan), j.aktiv ? "" : t("admin.app_sys_inaktiv")].filter(Boolean).join(" · ")}
+                          {planText(j.plan) !== j.plan && <span className="a-leise a-klein"> ({j.plan})</span>}
+                        </td>
                         <td>{zeit(j.start)}</td>
                         <td>{dauer(j)}</td>
-                        <td title={j.meldung ?? undefined}>{j.status ?? "–"}</td>
+                        <td title={j.meldung ?? undefined}>{statusText(j.status)}</td>
                       </tr>
                     ))}
                   </tbody>

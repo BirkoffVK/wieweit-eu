@@ -5,10 +5,14 @@ import "../../web/app/kopf.css";
 import "../../web/app/globals.css";
 import "./admin.css";
 import AdminApp from "@/components/AdminApp";
-import { aktuelleSprache, t } from "@web/lib/texte";
+import { adminTexte, aktuelleSprache } from "@web/lib/texte";
+import deAdmin from "@web/texte-admin/de-DE.json";
+
+// 72-08: tekstovi admina i pri statičnom buildu – inače naslov kartice ostaje „admin.titel“ (jezik admina preuzima Gruppe / Shell)
+adminTexte(deAdmin);
 
 export const metadata: Metadata = {
-  title: t("admin.titel"),
+  title: "WieWeit? · Admin", // 73-10: bez jezika – pri učitavanju ne bljesne njemački naslov (pravi naslov postavljaju Gruppe / Shell)
   robots: { index: false, follow: false },
   icons: { icon: "/wieweit-logo.svg" },
 };

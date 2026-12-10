@@ -76,12 +76,16 @@ export default function Karte({
   // uspravan, na mobitelu širok; mjeri se veličina karte (ResizeObserver)
   const svgRef = useRef<SVGSVGElement>(null);
   const [seite, setSeite] = useState(3 / 2);
+  // 72-02: veličina karte na ekranu u px – natpisi kolodvora imaju stalnu veličinu na ekranu, ne ovise o zumu
+  const [px, setPx] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
     const el = svgRef.current;
-    if (!el || (kamera !== "dreieck" && !(kamera === "folgt" && nah)) || typeof ResizeObserver === "undefined") return;
+    if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(([e]) => {
       const { width, height } = e.contentRect;
-      if (width > 0 && height > 0) setSeite((alt) => (Math.abs(alt - width / height) > 0.02 ? width / height : alt));
+      if (!(width > 0 && height > 0)) return;
+      setPx((alt) => (alt && Math.abs(alt.w - width) < 1 && Math.abs(alt.h - height) < 1 ? alt : { w: width, h: height }));
+      if (kamera === "dreieck" || (kamera === "folgt" && nah)) setSeite((alt) => (Math.abs(alt - width / height) > 0.02 ? width / height : alt));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -122,6 +126,17 @@ export default function Karte({
     const xs = dreieckPunkte.map((p) => p.x), ys = dreieckPunkte.map((p) => p.y);
     let minX = Math.min(...xs) - 25, minY = Math.min(...ys) - 22;
     let w = Math.max(...xs) + 80 - minX, h = Math.max(...ys) + 22 - minY;
+    // 72-02: „Ganze Strecke“ nikad bliže od „Kamera folgt“ (na početku vožnje prijeđeni dio je kratak)
+    // 73-06: i po visini – „folgt“ je isječak 250 × 333 (3 : 4), pa „Ganze Strecke“ mora obuhvatiti barem toliko u oba smjera
+    const MIN_W = 320, MIN_H = 250 / SEITE;
+    if (w < MIN_W) {
+      minX -= (MIN_W - w) / 2;
+      w = MIN_W;
+    }
+    if (h < MIN_H) {
+      minY -= (MIN_H - h) / 2;
+      h = MIN_H;
+    }
     const A = seite;
     if (w / h < A) {
       minX -= (h * A - w) / 2;
@@ -139,18 +154,99 @@ export default function Karte({
     viewBox = rahmen((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, (maxY - minY) * SEITE), K);
   }
 
-  // 2. 12. 2026 (Kresimir): kod bliskog zuma (kamera „folgt“) natpisi manji nego točke i crte – inače su ogromni i odrezani
-  const ls = zoom ? 0.42 : s;
-  const beschriften = new Set<string>([...vonIds, ...nachIds, ...naPfadu]);
-  const links = (o: { x: number; y: number; id: string }) =>
-    netz.orte.some((q) => q.id !== o.id && beschriften.has(q.id) && q.x > o.x && q.x - o.x < 90 && Math.abs(q.y - o.y) < 15);
-  // obrub mogućih polja crta se zadnji, da ga susjedi ne prekriju
-  const rang = (id: string) => (moeglich.has(id) && !hin.has(id) ? 2 : hin.has(id) ? 1 : 0);
   const erreicht = (id: string) => {
     if (hin.has(id)) return true;
     const p = pfad?.find((q) => q.id === id);
     return !!p && p.km <= km + 0.01;
   };
+  // 2. 12. 2026 (Kresimir): kod bliskog zuma (kamera „folgt“) natpisi manji nego točke i crte – inače su ogromni i odrezani
+  const ls = zoom ? 0.42 : s;
+  const beschriften = new Set<string>([...vonIds, ...nachIds, ...naPfadu]);
+  const links = (o: { x: number; y: number; id: string }) =>
+    netz.orte.some((q) => q.id !== o.id && beschriften.has(q.id) && q.x > o.x && q.x - o.x < 90 && Math.abs(q.y - o.y) < 15);
+  // 72-02: jedinica karte po px ekrana (preserveAspectRatio meet = manje mjerilo, slice = veće); bez mjere (prerender) stari izračun
+  const [, , vbW, vbH] = viewBox.split(" ").map(Number);
+  const proPx = px ? 1 / (fuellen ? Math.max(px.w / vbW, px.h / vbH) : Math.min(px.w / vbW, px.h / vbH)) : null;
+  const radius = (o: { id: string }) => {
+    const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
+    return (gew ? 9 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 7.5 : naPfadu.has(o.id) ? 6 : 3.4) * s;
+  };
+  // 72-02: natpisi koji bi se preklopili se ne crtaju – redom važnosti: Von/Nach/odabrano, prijeđeni kolodvori, ostali na trasi, mala mjesta
+  // 73-06: natpis ostaje unutar vidljivog dijela karte (na rubu ide na unutarnju stranu točke), ne leži na kružićima drugih
+  // kolodvora ni na vozilu; uz lijevo / desno i iznad / ispod točke; kolodvori trase dobivaju natpis i kad ništa nije slobodno
+  type Platz = { x: number; y: number; anker: "start" | "end" | "middle"; fs: number; sw: number };
+  const plaetze = new Map<string, Platz>();
+  const kleinPlaetze = new Map<string, Platz>();
+  {
+    type Box = { x1: number; y1: number; x2: number; y2: number };
+    const boxen: Box[] = [];
+    const sperren: Box[] = []; // kružići kolodvora
+    const [vbX, vbY] = viewBox.split(" ").map(Number);
+    // vidljivi dio u jedinicama karte (meet pokazuje više od viewBoxa, slice manje)
+    const sicht = px && proPx != null ? { w: px.w * proPx, h: px.h * proPx } : null;
+    const rand = proPx != null ? 4 * proPx : 0;
+    const vis = sicht
+      ? { x1: vbX + (vbW - sicht.w) / 2 + rand, y1: vbY + (vbH - sicht.h) / 2 + rand, x2: vbX + (vbW + sicht.w) / 2 - rand, y2: vbY + (vbH + sicht.h) / 2 - rand }
+      : null;
+    const ueber = (b: Box, c: Box) => b.x1 < c.x2 && b.x2 > c.x1 && b.y1 < c.y2 && b.y2 > c.y1;
+    const innen = (b: Box) => !vis || (b.x1 >= vis.x1 && b.x2 <= vis.x2 && b.y1 >= vis.y1 && b.y2 <= vis.y2);
+    if (proPx != null) {
+      for (const o of netz.orte) {
+        const r = radius(o);
+        sperren.push({ x1: o.x - r, y1: o.y - r, x2: o.x + r, y2: o.y + r });
+      }
+      if (pos) {
+        const r = (ich ? 15 : 11) * s;
+        boxen.push({ x1: pos.x - r, y1: pos.y - r, x2: pos.x + r, y2: pos.y + r }); // vozilo: kao natpis – nikad ispod njega
+      }
+    }
+    const setzen = (x: number, y: number, r: number, text: string, fs: number, linksZuerst: boolean, muss = false): Platz | null => {
+      const breite = text.length * fs * 0.56, abst = r + fs * 0.32;
+      const seiten: ("l" | "r" | "o" | "u")[] = linksZuerst ? ["l", "r", "o", "u"] : ["r", "l", "o", "u"];
+      const kandidat = (sd: "l" | "r" | "o" | "u") => {
+        if (sd === "l" || sd === "r") {
+          const x0 = sd === "l" ? x - abst - breite : x + abst;
+          return { b: { x1: x0, y1: y - fs * 0.62, x2: x0 + breite, y2: y + fs * 0.42 }, p: { x: sd === "l" ? x - abst : x + abst, y: y + fs * 0.32, anker: (sd === "l" ? "end" : "start") as Platz["anker"] } };
+        }
+        const yb = sd === "o" ? y - r - fs * 0.25 : y + r + fs * 0.95; // osnovna linija teksta
+        return { b: { x1: x - breite / 2, y1: yb - fs * 0.8, x2: x + breite / 2, y2: yb + fs * 0.2 }, p: { x, y: yb, anker: "middle" as const } };
+      };
+      const nehmen = (k: ReturnType<typeof kandidat>): Platz => {
+        boxen.push(k.b);
+        return { ...k.p, fs, sw: fs / 4 };
+      };
+      if (proPx == null) return nehmen(kandidat(seiten[0]));
+      // 1. slobodno od natpisa, kružića i vozila; 2. slobodno od natpisa; 3. (kolodvor trase) bilo gdje unutar karte
+      for (const pruefen of [(b: Box) => !boxen.some((c) => ueber(b, c)) && !sperren.some((c) => ueber(b, c)), (b: Box) => !boxen.some((c) => ueber(b, c))])
+        for (const sd of seiten) {
+          const k = kandidat(sd);
+          if (innen(k.b) && pruefen(k.b)) return nehmen(k);
+        }
+      if (muss) {
+        const k = seiten.map(kandidat).find((k) => innen(k.b)) ?? kandidat(seiten[0]);
+        return nehmen(k);
+      }
+      return null;
+    };
+    const prio = (o: { id: string }) =>
+      gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id) ? 0 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 1 : erreicht(o.id) ? 2 : 3;
+    const orte = netz.orte.filter((o) => beschriften.has(o.id)).sort((a, b) => prio(a) - prio(b));
+    for (const o of orte) {
+      const gew = prio(o) === 0;
+      const fs = proPx != null ? (gew ? 15 : 12.5) * proPx : (gew ? 19 : 16) * ls;
+      const p = setzen(o.x, o.y, radius(o), o.name, fs, links(o), naPfadu.has(o.id) || prio(o) <= 1);
+      if (p) plaetze.set(o.id, p);
+    }
+    if (zoom)
+      for (const k of klein) {
+        if (netz.orte.some((o) => Math.hypot(o.x - k.x, o.y - k.y) < 16)) continue;
+        const fs = proPx != null ? 11 * proPx : 9.5;
+        const p = setzen(k.x, k.y, 2.4, k.n, fs, false);
+        if (p) kleinPlaetze.set(k.n + k.km, p);
+      }
+  }
+  // obrub mogućih polja crta se zadnji, da ga susjedi ne prekriju
+  const rang = (id: string) => (moeglich.has(id) && !hin.has(id) ? 2 : hin.has(id) ? 1 : 0);
 
   return (
     <svg ref={svgRef} className="karte" viewBox={viewBox} preserveAspectRatio={fuellen ? "xMidYMid slice" : "xMidYMid meet"} role="img" aria-label={t("karte.netzplan")}>
@@ -215,11 +311,14 @@ export default function Karte({
         klein.map((k) => (
           <g key={k.n + k.km} className="k-klein">
             <circle cx={k.x} cy={k.y} r={2.4} />
-            {!netz.orte.some((o) => Math.hypot(o.x - k.x, o.y - k.y) < 16) && (
-              <text x={k.x + 5} y={k.y + 3.2} style={{ fontSize: 9.5 }}>
-                {k.n}
-              </text>
-            )}
+            {(() => {
+              const p = kleinPlaetze.get(k.n + k.km);
+              return p ? (
+                <text x={p.x} y={p.y} textAnchor={p.anker} style={{ fontSize: p.fs, strokeWidth: p.sw }}>
+                  {k.n}
+                </text>
+              ) : null;
+            })()}
           </g>
         ))}
       {netz.orte.map((o) => {
@@ -227,18 +326,13 @@ export default function Karte({
         const istVon = vonIds.includes(o.id), istNach = nachIds.includes(o.id);
         const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
         const cls = ["k-st", auf ? "auf" : "", auf && erreicht(o.id) ? "erreicht" : "", istVon ? "von" : "", istNach ? "nach" : "", gew ? "gew" : ""].join(" ");
-        const r = (gew ? 9 : istVon || istNach ? 7.5 : auf ? 6 : 3.4) * s;
-        const l = links(o);
+        const r = radius(o);
+        const p = plaetze.get(o.id);
         return (
           <g key={o.id} className={cls}>
             <circle cx={o.x} cy={o.y} r={r} style={{ strokeWidth: (auf || istVon || istNach ? 3 : 1.5) * s }} />
-            {beschriften.has(o.id) && (
-              <text
-                x={l ? o.x - (r + 5 * ls) : o.x + r + 5 * ls}
-                y={o.y + 5 * ls}
-                textAnchor={l ? "end" : "start"}
-                style={{ fontSize: (gew ? 19 : 16) * ls, strokeWidth: 4 * ls }}
-              >
+            {p && (
+              <text x={p.x} y={p.y} textAnchor={p.anker} style={{ fontSize: p.fs, strokeWidth: p.sw }}>
                 {o.name}
               </text>
             )}

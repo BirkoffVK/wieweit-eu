@@ -13,6 +13,7 @@ import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { Fuss, Kopf } from "./Teile";
 import { PfadZeile } from "./Pfad";
 import { ligaInfo, ligaName } from "@/lib/liga";
+import { fest } from "@/lib/spieldaten";
 import {
   ERFOLGE_PRUEFEN,
   FORTSCHRITT_EVENT,
@@ -574,7 +575,7 @@ export function FahrtPunkte({ spiel, datum }: { spiel: string; datum: string }) 
         <StufeZeichen nr={p.stufe.nr} groesse={30} />
         <span>
           <b>{t("bp.plus_bahnpunkte", { n: zahl(p.punkte) })}</b>
-          <span className="leise klein"> {t("bp.gesamt_stufe", { n: zahl(p.summe), stufe: p.stufe.nr })}</span>
+          <span className="leise klein"> {fest(t("bp.gesamt_stufe", { n: zahl(p.summe), stufe: p.stufe.nr }))}</span>
         </span>
         <span aria-hidden>›</span>
       </button>
@@ -662,7 +663,7 @@ function BpInhalt({ f }: { f: MeinFortschritt }) {
           <span style={{ width: `${a}%` }} />
         </span>
         <span className="leise klein">
-          {n ? t("bp.noch_bis", { n: zahl(n.ab - f.summe), nr: n.nr }) : t("bp.hoechste_stufe")} {t("bp.diesen_monat", { n: zahl(f.monat) })}
+          {n ? fest(t("bp.noch_bis", { n: zahl(n.ab - f.summe), nr: n.nr })) : t("bp.hoechste_stufe")} {t("bp.diesen_monat", { n: zahl(f.monat) })}
           {f.guthaben !== f.summe ? ` · ${t("erfolge.guthaben_kurz", { n: zahl(f.guthaben) })}` : ""}
         </span>
       </span>

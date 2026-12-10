@@ -2,8 +2,12 @@
 // (slaže ih Worker; u `npm run mobil` daju 404). Ne usred vožnje – samo izbor (redak Von → Nach), Tagesbilanz i Fahrtenbuch.
 // Otvara se u istoj kartici; stanje dana je spremljeno.
 import { Fragment, type ReactNode } from "react";
+import { uiSprache } from "@/lib/texte";
 
-export const bahnhofPfad = (id: string) => `/de/bahnhof/${id.replace(/_/g, "-")}/`;
+// 57-05: stranice kolodvora svih igara (de, hr, gb) su zajedničke (Worker zbraja igre kolodvora).
+// 57-08: na jeziku sučelja igrača – /de/bahnhof/, /hr/kolodvor/, /en/station/ (ostali jezici: /de/bahnhof/, Worker po kolačiću)
+const BASIS: Record<string, string> = { de: "/de/bahnhof/", hr: "/hr/kolodvor/", en: "/en/station/" };
+export const bahnhofPfad = (id: string) => `${BASIS[(uiSprache() ?? "").slice(0, 2)] ?? BASIS.de}${id.replace(/_/g, "-")}/`;
 
 export function BahnhofLink({ id, name }: { id: string; name: string }) {
   return (

@@ -147,7 +147,9 @@ Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje 
 - Vozila i dalje određuju koliko km vlak ide po pruzi; **boduje se površina polja** u koja vlak uđe.
 - Polje se računa **čim vlak uđe u njega**; polazno polje se računa odmah pri polasku.
 - **Endstation = polje u kojem je vlak stao.**
-- Ocjena = **% od mogućeg** na trasi dana (sva polja puta uključivo polazno). Prikazuju se km² i %.
+- ~~Ocjena = % od mogućeg na trasi dana (površina polja)~~ – **73-02 (odluka Kresimira 8. 12. 2026): ocjena = % prijeđene trase po km**
+  (`proz = 100 × km ÷ duljina trase`, `lib/fahrt.ts`, `RECHEN_VERSION = 3`; stare vožnje preračunate SQL-om 73-02b). Polja i km² ostaju za kartu,
+  „N Felder erobert“ i „Deutschland erobert“ (udio površine Njemačke).
 - Nakon vožnje igrač vidi pitanja i sve odgovore. Dani su apsolutni i ne ponavljaju se.
 - Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): **samo prijavljeni računi s popisa `testmodus_emails`** (Admin → Einstellungen, do 5 adresa;
   baza `bin_tester()` / `ist_tester(uid)`; `lib/testmodus.ts` + `useTestmodus()`; Edge Function po zahtjevu). Kao odgovor broj = km vozila
@@ -171,6 +173,20 @@ po jedno iz svakog područja, 5 leicht + 2 mittel + 1 schwer, krug = svako pitan
 `npm run supabase:netz`; nove trase iz admina – `fahrt` radnja `trassen`, logika `web/lib/trassen.ts`), dan = trasa + sljedeći paket (`tag_erstellen` / `tage_erzeugen` → `daily_offers`); noću 30 dana unaprijed (pg_cron),
 u adminu Inhalte › Bestand › Generator. Igra učitava dane iz baze (`lib/server.ts` `tageLaden`). Tag 1 = 1. 11. 2026.
 `plan.mjs`, `supabase:tage`, `content/plan/` → `B_App/_tmp/sprint61_vorher/` (arhiva). Plan: `A_Doku/AC_Sprint/61_Sprint_Paketi_pitanja_i_trase.md`.
+**Sprint 74 (Kresimir 8. 12. 2026) – trasa ≠ pitanja:** trasa dana jedna po karti (`daily_offers`); pitanja po ciljnoj skupini u `daily_offer_gruppe`
+(javno) / `daily_offer_gruppe_content` (puno, samo server) – glavna skupina igre je zrcalo full_day, ostale (`tag_gruppe_erstellen`, sljedeći neiskorišten
+paket) za `zielgruppen.aktiv` u `tag_erstellen` ili iz admina (`admin_tage_gruppe_erzeugen`). Igrač: jezik sadržaja → prva skupina tog jezika s pitanjima
+toga dana (`tag_gruppe_waehlen`; igra `tage_gruppe`, Edge isto), inače glavna s prijevodom; `journeys.zielgruppe` (null = glavna). Status izdanja po skupini:
+`katalog_izdanje_status` (admin Inhalte › Izdanja). Plan: `A_Doku/AC_Sprint/Sprint-74/`.
+**Svakodnevni postupak (9. 12. 2026) – sve klikom u adminu, kao čarobnjak:** prijevod (chat) → Editor (izbor, odobrenje) → Inhalte › Izdanja („Izdanje gotovo“)
+→ Inhalte › Plan igre › **Plan pitanja** (1 skupina · 2 gotova izdanja · 3 od + broj dana · 4 pregled · 5 gotovo; `admin_plan_stand/vorschau/anwenden`,
+dani po 7 preko `admin_plan_tage` jer admin poziv ima statement_timeout 8 s; točno N dana, dani iza ostaju; danas ako nema vožnji). Ispod: Stanje igre
+(upozorenja s gumbom) i sklopljeno „Za testove i ispravke“ (brisanje dana). **Inhalte › Rute**: dopuna ruta, Rute po danima, „Promijeni“ → prozor s kartom
+(polazište / cilj, Edge `trasse_aendern`, `lib/trassen.ts` `wunschVon/wunschZiel/seed`; samo dani bez vožnji, pitanja ostaju ista); `spiele.land` = zemlja karte.
+Claude ne slaže dane / pakete SQL-om umjesto admina – za radni postupak uvijek gumb ili čarobnjak u adminu.
+- **Admin bez dijaloga preglednika:** nikad `window.confirm` / `prompt` / `alert` – samo `admin-app/components/Dialog.tsx` (`frage()`, `eingabe()`).
+- **SQL koji admin poziva:** uloga authenticated ima pg-safeupdate → `DELETE` / `UPDATE` uvijek s `WHERE` (i u funkcijama koje admin RPC zove; `where true`
+  za cijelu tablicu). Test kao postgres to ne uhvati.
 **Popis odgovora u YAML-u je stalan;** odgovori igrača spremaju se posebno, po pojavljivanju kategorije –
 kad se kategorija vrati, njihov popis kreće od nule (rijetkost dok nema igrača = `seltenheit_start`).
 **Stil pitanja:** svatko zna barem 3–5 odgovora; popis što duži (30+, bolje 50+); odgovori kratki;
@@ -352,7 +368,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   Skok: `fahrgastOeffnen("abo")` / `bereichZeigen()` u `components/Konto.tsx`, adresa `?ansicht=fahrgast&bereich=abo`.
 - Odjava briše spremljene dane računa u pregledniku (`wieweit:<liga>:v3:tag:*`, `…:ergebnisse`, `…:nachberechnet:*`; tema ostaje).
 - Razvojni alati (`TestTag`, brisanje spremljenih vožnji) samo za testere (`useTestmodus()`, Sprint 39).
-- Zaglavlje: natpis „Anmelden“ samo na 600–899 i ≥ 1100 px; stranice bez karte na ≥ 900 px imaju zaglavlje pune širine.
+- Zaglavlje: natpis „Anmelden“ samo na 600–899 px (73-01: na ≥ 900 px zaglavlje je u stupcu `--stupac`, uvijek sažeto – bez „– Quiz“ i natpisa).
 - Detalji: `A_Doku/AC_Sprint/Done/13_Pozivnice_i_lige.md`.
 
 ## Prijava Googleom (Sprint 25-0, odluka Kresimira 23. 11. 2026)

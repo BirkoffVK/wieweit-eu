@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc } from "@/lib/admin";
+import { eingabe, frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
@@ -44,12 +45,12 @@ export default function Namen() {
       setMeldung({ text: aktionFehler(e), fehler: true });
     }
   }
-  function nameEntfernen(id: string, name: string) {
-    if (!window.confirm(t("admin.app_ak_name_frage", { name }))) return;
+  async function nameEntfernen(id: string, name: string) {
+    if (!(await frage(t("admin.app_ak_name_frage", { name })))) return;
     tun(() => rpc("admin_spitzname_entfernen", { p_user: id, p_notiz: null }), t("admin.app_ak_name_ok", { name }));
   }
-  function ligaUmbenennen(id: string, name: string) {
-    const neu = window.prompt(t("admin.app_ak_liga_frage", { name }), name)?.trim();
+  async function ligaUmbenennen(id: string, name: string) {
+    const neu = (await eingabe(t("admin.app_ak_liga_frage", { name }), name))?.trim();
     if (!neu || neu === name) return;
     tun(() => rpc("admin_liga_umbenennen", { p_liga: id, p_name: neu, p_notiz: null }), t("admin.app_ak_liga_ok", { alt: name, neu }));
   }
