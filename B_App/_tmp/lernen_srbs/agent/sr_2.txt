@@ -1,0 +1,184 @@
+You adapt learning content for a vocabulary module from CROATIAN into Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script. The English "meaning" line only explains what the concept is (to choose the right word) – never translate from English.
+
+Rules:
+1. Same meaning and same building blocks as the Croatian (person, object, action, place, order of ideas). Add nothing, omit nothing. Change ONLY what Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script really does differently:
+- Ekavian: every Croatian ije/je from jat becomes e (mlijeko → mleko, vrijeme → vreme, dijete → dete, lijep → lep, rijeka → reka, htjeti → hteti, vidjeti → videti, sjesti → sesti). Latin script only, never Cyrillic.
+- Serbian vocabulary where it differs: vlak → voz, kruh → hleb, tjedan → nedelja, tisuća → hiljada, kava → kafa, kemija → hemija, povijest → istorija, glazba → muzika, zrakoplov → avion, zračna luka → aerodrom, nogomet → fudbal, kazalište → pozorište, kolodvor → stanica, siječanj/veljača… → januar/februar…, -irati often → -ovati (organizirati → organizovati, rezervirati → rezervisati), sveučilište → univerzitet, ured → kancelarija, obitelj → porodica, uho → uvo, kat → sprat, tvornica → fabrika, mrkva → šargarepa, rajčica → paradajz, krumpir → krompir, juha → supa.
+- Typical learner misspellings in Serbian: č/ć, dž/đ, missing diacritics (c for č/ć, s for š, z for ž, dj for đ), Croatian ijekavian form instead of ekavian (mlijeko for mleko), doubled consonants.
+   Many words and sentences are identical to Croatian – then copy them unchanged. Do not "improve" style.
+   But every Croatian-only word MUST be replaced – a learner of this language must never see a Croatian word. The list REQUIRED at the end of the input names the ones in this package.
+2. W line: display form and lemma of the target word in Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script (normally the same; keep a capital letter or a fixed phrase like the Croatian has), grammar mark (m, z, s = gender; svrs, nesvrs, dvovidni = aspect; empty if Croatian is empty – change it only if the gender/aspect really differs), exactly 3 WRONG spellings (plausible learner mistakes of this language, never an existing correct word, never random letter deletions), and the note translated (empty if empty).
+3. S line: the sentence with exactly ONE gap {…} containing only the target word form (at most 3 words), exactly like the Croatian gap. Keep the infinitive where Croatian has an infinitive (never change "želim sresti" into "da + present"). The three distractors keep their codes and order; give each distractor in the SAME grammatical form as the gap (same case, person, tense, gender). Distractors must stay clearly wrong in meaning. If a distractor would be ungrammatical, replace its code with another code of the same part of speech from the lexicon list and write ablenker in the flag column.
+4. F line: the description in Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script with exactly the same content; it must not contain the target word or its root.
+5. Self-check: every S line has exactly one {…} gap of at most 3 words, three distractors, no distractor equal to the gap form.
+
+Input blocks:
+### <code> | <part of speech> | <level> | meaning: <English explanation>
+W hr: <display> | lemma: <lemma> | mark: <mark> | wrong: <w1>|<w2>|<w3> | note: <note>
+S <sentence id> hr: <sentence with {gap}> | <code>:<form>|<code>:<form>|<code>:<form>
+F <question id> hr: <description>
+LEX lines at the end: <code> = <Croatian word> (<English meaning>) – words of the distractor codes.
+
+Output ONLY these TAB-separated lines, in input order, nothing else (no header, no comments, no code fences):
+W<TAB><code><TAB><display><TAB><lemma><TAB><mark or empty><TAB><wrong1>|<wrong2>|<wrong3><TAB><note or empty>
+S<TAB><sentence id><TAB><sentence with {gap}><TAB><code1>:<form1>|<code2>:<form2>|<code3>:<form3><TAB><ablenker or empty>
+F<TAB><question id><TAB><description>
+
+=== INPUT ===
+Adapt these 20 concepts into Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script:
+
+### W-02-0772 | glagol | B1 | meaning: to be ill for a longer time (he is ill with flu)
+W hr: bolovati | lemma: bolovati | mark: nesvrs | wrong: bolowati|bolovatti|bollovati | note: 
+S W-02-0772-S1 hr: Zbog gripe mora dva tjedna {bolovati}. | W-02-0729:spašavati|W-02-0769:nahraniti|W-02-0798:žvakati
+S W-02-0772-S2 hr: Kad netko dugo {boluje}, nedostaje mu posao. | W-02-0729:spašava|W-02-0769:nahrani|W-02-0728:odvaja
+F F-W-02-0772-1 hr: Dulje vrijeme imati gripu i ne osjećati se zdravo.
+
+### W-02-0773 | glagol | B1 | meaning: to grow old, become old (we have grown old)
+W hr: ostarjeti | lemma: ostarjeti | mark: svrs | wrong: ostarijeti|ostarieti|ostarjetti | note: 
+S W-02-0773-S1 hr: S vremenom smo {ostarjeli}. | W-02-0871:ostali budni|W-02-0764:spuštali se|W-02-0838:krenuli
+S W-02-0773-S2 hr: S tobom želim {ostarjeti} u maloj kući uz more. | W-02-0769:nahraniti|W-02-0730:izmjeriti|W-02-0727:promiješati
+F F-W-02-0773-1 hr: S godinama dobiti sijedu kosu i bore.
+
+### W-02-0774 | glagol | B1 | meaning: to dry, ongoing (she is drying the laundry)
+W hr: sušiti | lemma: sušiti | mark: nesvrs | wrong: šušiti|sušidi|sušitti | note: nesvršeni glagol – u tijeku
+S W-02-0774-S1 hr: Stoji u kuhinji i {suši} tanjure krpom. | W-02-0798:žvače|W-02-0769:nahrani|W-02-0730:izmjeri
+S W-02-0774-S2 hr: On upravo {suši} suđe čistom krpom. | W-02-0798:žvače|W-02-0845:guta|W-02-0727:promiješa
+F F-W-02-0774-1 hr: Mokro rublje ostaviti da visi na suncu dok u njemu više nema vode.
+
+### W-02-0775 | glagol | B1 | meaning: to dry, finished (she dried her hair)
+W hr: osušiti | lemma: osušiti | mark: svrs | wrong: osušidi|ošušiti|osušitti | note: svršeni glagol – završeno
+S W-02-0775-S1 hr: Nakon tuširanja je kosu {osušila}. | W-02-0798:žvakala|W-02-0769:nahranila|W-02-0730:izmjerila
+S W-02-0775-S2 hr: On je mokre rukavice iznad grijanja {osušio}. | W-02-0798:žvakao|W-02-0727:promiješao|W-02-0845:gutao
+F F-W-02-0775-1 hr: Mokru kosu tretirati fenom dok u njoj više nema vode.
+
+### W-02-0776 | glagol | B1 | meaning: to have a short talk, once (let's talk about it)
+W hr: porazgovarati | lemma: porazgovarati | mark: svrs | wrong: porasgovarati|porazgovorati|porazkovarati | note: svršeni glagol – jednom
+S W-02-0776-S1 hr: Dođi, hajdemo kratko {porazgovarati} o tome. | W-02-0798:žvakati|W-02-0730:izmjeriti|W-02-0769:nahraniti
+S W-02-0776-S2 hr: Nakon jela želimo kratko {porazgovarati}. | W-02-0798:žvakati|W-02-0845:gutati|W-02-0727:promiješati
+F F-W-02-0776-1 hr: Kratko i prijateljski s nekim govoriti o nekoj temi.
+
+### W-02-0777 | glagol | B1 | meaning: to emphasise, repeatedly (he keeps stressing the importance)
+W hr: naglašavati | lemma: naglašavati | mark: nesvrs | wrong: naklašavati|naglašivati|naglasšavati | note: nesvršeni glagol – ponavljanje
+S W-02-0777-S1 hr: Učitelj uvijek iznova {naglašava} koliko je važna točnost. | W-02-0798:žvače|W-02-0769:nahrani|W-02-0845:guta
+S W-02-0777-S2 hr: Političar želi {naglašavati} važnost obrazovanja. | W-02-0798:žvakati|W-02-0769:nahraniti|W-02-0845:gutati
+F F-W-02-0777-1 hr: Iznova i iznova jasno reći da je nešto osobito važno.
+
+### W-02-0778 | glagol | B1 | meaning: to grow fond of, come to love (he grew fond of the city)
+W hr: zavoljeti | lemma: zavoljeti | mark: svrs | wrong: zavolieti|zavolijeti|savoljeti | note: svršeni glagol – početak
+S W-02-0778-S1 hr: Brzo je {zavolio} grad. | W-02-0798:žvakao|W-02-0769:nahranio|W-02-0845:gutao
+S W-02-0778-S2 hr: Sigurno ću uskoro {zavoljeti} ovaj grad. | W-02-0798:žvakati|W-02-0769:nahraniti|W-02-0845:gutati
+F F-W-02-0778-1 hr: S vremenom početi rado imati neko mjesto ili ljude.
+
+### W-02-0779 | glagol | B1 | meaning: to appeal to, be pleasing to someone (I like this city)
+W hr: dopadati se | lemma: dopadati se | mark: nesvrs | wrong: dopatati se|dopadati sse|dopadatti se | note: nesvršeni glagol; konstrukcija: dopada mi se
+S W-02-0779-S1 hr: Ovaj grad mi se jako {dopada}. | W-02-0843:kiha|W-02-0846:drhti|W-02-0799:krvari
+S W-02-0779-S2 hr: Nova haljina se {dopada} mojoj majci. | W-02-0843:kiha|W-02-0844:znoji|W-02-0872:zijeva
+F F-W-02-0779-1 hr: Biti nekome ugodan ili lijep, na primjer grad.
+
+### W-02-0780 | glagol | B1 | meaning: to take a liking to, appeal once (I liked her at once)
+W hr: dopasti se | lemma: dopasti se | mark: svrs | wrong: dopasti sse|dobasti se|dopasdi se | note: svršeni glagol – jednom
+S W-02-0780-S1 hr: Odmah mi se {dopala}. | W-02-0843:kihala|W-02-0872:zijevala|W-02-0846:drhtala
+S W-02-0780-S2 hr: Već mi se na prvom susretu {dopao}. | W-02-0843:kihao|W-02-0872:zijevao|W-02-0846:drhtao
+F F-W-02-0780-1 hr: Odmah biti simpatičan nekome na prvom susretu.
+
+### W-02-0781 | glagol | B1 | meaning: to cheer up, become happy once (he cheered up at the gift)
+W hr: razveseliti se | lemma: razveseliti se | mark: svrs | wrong: rasveseliti se|razveselitti se|razvesseliti se | note: svršeni glagol – jednom
+S W-02-0781-S1 hr: Odmah se {razveselio} poklonu. | W-02-0798:žvakao|W-02-0846:drhtao|W-02-0843:kihao
+S W-02-0781-S2 hr: Nakon dobrih vijesti sigurno će se {razveseliti}. | W-02-0798:žvakati|W-02-0843:kihati|W-02-0844:znojiti
+F F-W-02-0781-1 hr: Nakon tuge odjednom opet postati radostan, na primjer zbog poklona.
+
+### W-02-0782 | glagol | B1 | meaning: to comfort, console once (he comforted her)
+W hr: utješiti | lemma: utješiti | mark: svrs | wrong: utiješiti|utješidi|utjeshiti | note: svršeni glagol – jednom
+S W-02-0782-S1 hr: Nakon svađe ju je {utješio}. | W-02-0798:žvakao|W-02-0845:gutao|W-02-0727:promiješao
+S W-02-0782-S2 hr: Majka pokušava {utješiti} dijete koje plače. | W-02-0727:promiješati|W-02-0798:žvakati|W-02-0845:gutati
+F F-W-02-0782-1 hr: Tužnom čovjeku riječima pomoći da se osjeća bolje.
+
+### W-02-0783 | glagol | B2 | meaning: to conclude, infer, ongoing (from that I conclude that…)
+W hr: zaključivati | lemma: zaključivati | mark: nesvrs | wrong: zaključivadi|zaključiwati|zakljućivati | note: nesvršeni glagol; ovdje izvoditi zaključak, ne zaključavati
+S W-02-0783-S1 hr: Iz mjernih vrijednosti možemo {zaključivati} da je motor neispravan. | W-02-0788:ostvarivati|W-02-0763:rađati|W-02-0762:rađati se
+S W-02-0783-S2 hr: Sudac je iz njezine duge šutnje {zaključivao} da je nešto prešućivala. | W-02-0788:ostvarivao|W-02-0763:rađao|W-02-0784:odjavljivao se
+F F-W-02-0783-1 hr: Iz činjenica ili naznaka logički izvoditi što mora biti istina.
+
+### W-02-0784 | glagol | B2 | meaning: to check out, sign out, repeatedly or ongoing (the guests are checking out)
+W hr: odjavljivati se | lemma: odjavljivati se | mark: nesvrs | wrong: odjavljivadi se|otjavljivati se|odjavlivati se | note: nesvršeni glagol – u tijeku
+S W-02-0784-S1 hr: Tko napušta hotel, najkasnije do deset sati mora {odjavljivati se}. | W-02-0783:zaključivati|W-02-0788:ostvarivati|W-02-0831:opažati
+S W-02-0784-S2 hr: Prije selidbe u inozemstvo on želi {odjavljivati se}. | W-02-0783:zaključivati|W-02-0788:ostvarivati|W-02-0763:rađati
+F F-W-02-0784-1 hr: Službeno obavijestiti da se odlazi, primjerice pri napuštanju hotela.
+
+### W-02-0785 | glagol | B1 | meaning: to have fun, once (we had a great time)
+W hr: zabaviti se | lemma: zabaviti se | mark: svrs | wrong: zabawiti se|zabaviti sse|zabavitti se | note: svršeni glagol – jednom
+S W-02-0785-S1 hr: Na zabavi smo se sjajno {zabavili}. | W-02-0798:žvakali|W-02-0845:gutali|W-02-0797:ugrizli
+S W-02-0785-S2 hr: Nadam se da ćete se dobro {zabaviti} na svečanosti. | W-02-0798:žvakati|W-02-0845:gutati|W-02-0730:izmjeriti
+F F-W-02-0785-1 hr: Imati lijepo i veselo vrijeme, na primjer na žurci.
+
+### W-02-0786 | glagol | B1 | meaning: to get married, said of a man, ongoing (he is getting married on Saturday)
+W hr: ženiti se | lemma: ženiti se | mark: nesvrs | wrong: ženitti se|ženiti sse|žjeniti se | note: nesvršeni glagol – samo za muškarca
+S W-02-0786-S1 hr: Moj brat se u subotu {ženi} svojom djevojkom. | W-02-0798:žvače|W-02-0730:izmjeri|W-02-0845:guta
+S W-02-0786-S2 hr: Ljeti se želi {ženiti} ljubavlju iz mladosti. | W-02-0798:žvakati|W-02-0730:izmjeriti|W-02-0845:gutati
+F F-W-02-0786-1 hr: Kao muškarac na vlastitom vjenčanju postati suprug.
+
+### W-02-0787 | glagol | B1 | meaning: to get married, said of a woman, ongoing (she is getting married on Saturday)
+W hr: udavati se | lemma: udavati se | mark: nesvrs | wrong: utavati se|udavatti se|udavati sse | note: nesvršeni glagol – samo za ženu
+S W-02-0787-S1 hr: Moja sestra se u subotu {udaje} za svog dečka. | W-02-0798:žvače|W-02-0730:izmjeri|W-02-0845:guta
+S W-02-0787-S2 hr: Iduće godine se želi {udavati} za svog zaručnika. | W-02-0798:žvakati|W-02-0845:gutati|W-02-0727:promiješati
+F F-W-02-0787-1 hr: Kao žena na vlastitom vjenčanju postati supruga.
+
+### W-02-0788 | glagol | B2 | meaning: to achieve, realise, ongoing (he is achieving his goals)
+W hr: ostvarivati | lemma: ostvarivati | mark: nesvrs | wrong: ostvarivadi|ostvarrivati|oztvarivati | note: nesvršeni glagol – u tijeku
+S W-02-0788-S1 hr: Uz mnogo marljivosti želi {ostvarivati} svoj san o vlastitom kafiću. | W-02-0783:zaključivati|W-02-0763:rađati|W-02-0831:opažati
+S W-02-0788-S2 hr: Arhitekt je napokon mogao {ostvarivati} svoje planove za novi muzej. | W-02-0783:zaključivati|W-02-0763:rađati|W-02-0860:slutiti
+F F-W-02-0788-1 hr: Plan ili san pretvoriti u djelo tako da postane zbilja.
+
+### W-02-0789 | glagol | B1 | meaning: to get a job, generally or repeatedly (young people find jobs with difficulty)
+W hr: zapošljavati se | lemma: zapošljavati se | mark: nesvrs | wrong: zapošlavati se|zapošljavatti se|sapošljavati se | note: nesvršeni glagol – općenito
+S W-02-0789-S1 hr: Nakon studija se želi u ovom gradu brzo {zapošljavati}. | W-02-0798:žvakati|W-02-0845:gutati|W-02-0843:kihati
+S W-02-0789-S2 hr: Danas se nakon naukovanja nije lako {zapošljavati}. | W-02-0798:žvakati|W-02-0843:kihati|W-02-0845:gutati
+F F-W-02-0789-1 hr: Dobiti novo radno mjesto i biti primljen u službu.
+
+### W-02-0790 | glagol | B1 | meaning: to go back on foot (we're going back home)
+W hr: ići natrag | lemma: ići natrag | mark: nesvrs | wrong: iči natrag|ići natrak|ići nadrag | note: pješice
+S W-02-0790-S1 hr: Kasno je, sada želimo {ići natrag} kući. | W-02-0843:kihati|W-02-0872:zijevati|W-02-0844:znojiti se
+S W-02-0790-S2 hr: Nakon šetnje smo pješice {išli natrag}. | W-02-0760:tonuli|W-02-0871:ostali budni|W-02-0799:krvarili
+F F-W-02-0790-1 hr: Pješice se ponovno uputiti tamo gdje se prije bilo.
+
+### W-02-0791 | glagol | A2 | meaning: to drive back, travel back by vehicle (we're driving back)
+W hr: voziti se natrag | lemma: voziti se natrag | mark: nesvrs | wrong: voziti se natrak|vodziti se natrag|voziti se natragg | note: vozilom
+S W-02-0791-S1 hr: Sutra se želimo {voziti natrag} kući. | W-02-0615:nasmiješiti|W-02-0771:kašljati|W-02-0647:zvoniti
+S W-02-0791-S2 hr: U nedjelju se moramo opet {voziti natrag}. | W-02-0671:štedjeti|W-02-0615:nasmiješiti|W-02-0691:miješati
+F F-W-02-0791-1 hr: Vratiti se automobilom ili vlakom onamo odakle se došlo.
+
+LEX W-02-0615 = nasmiješiti se (to smile once, give a smile (she smiled at me))
+LEX W-02-0647 = zvoniti (to ring, ongoing (the phone is ringing))
+LEX W-02-0671 = štedjeti (to save money, ongoing (he is saving for a car))
+LEX W-02-0691 = miješati (to mix, stir, ongoing (she is mixing the dough))
+LEX W-02-0727 = promiješati (to stir once (stir the coffee))
+LEX W-02-0728 = odvajati (to separate, repeatedly or ongoing (he sorts the waste))
+LEX W-02-0729 = spašavati (to rescue, ongoing or as a job (they rescue people from the sea))
+LEX W-02-0730 = izmjeriti (to measure, finished (he took the temperature))
+LEX W-02-0760 = tonuti (to sink, go under water (the ship is sinking))
+LEX W-02-0762 = rađati se (to be born, repeatedly or generally (many children are born every year))
+LEX W-02-0763 = rađati (to give birth, repeatedly or ongoing (the cow is giving birth to a calf))
+LEX W-02-0764 = spuštati se (to go down, descend, ongoing (he is going down the hill))
+LEX W-02-0769 = nahraniti (to feed, finished (he fed the dog))
+LEX W-02-0771 = kašljati (to cough (the child is coughing))
+LEX W-02-0797 = ugristi (to bite once (the dog bit him))
+LEX W-02-0798 = žvakati (to chew (he is chewing gum))
+LEX W-02-0799 = krvariti (to bleed (the wound is bleeding))
+LEX W-02-0831 = opažati (to perceive with the senses, ongoing or repeated action (she notices every change))
+LEX W-02-0838 = krenuti (to set off in a vehicle, drive off (the car drove off))
+LEX W-02-0843 = kihati (to sneeze (he is sneezing because of a cold))
+LEX W-02-0844 = znojiti se (to sweat from heat or effort (I'm sweating in the sun))
+LEX W-02-0845 = gutati (to swallow food, drink or a pill (he struggles to swallow the tablet))
+LEX W-02-0846 = drhtati (to tremble or shiver from cold or fear (she is shivering with cold))
+LEX W-02-0860 = slutiti (to suspect, have a feeling something will happen (he sensed trouble))
+LEX W-02-0871 = ostati budan (to stay up late, not go to bed (we stayed up until midnight))
+LEX W-02-0872 = zijevati (to yawn (he is yawning in the meeting))
+
+REQUIRED: these Croatian words occur in this package and are NOT used in this language – replace them everywhere (W, S, F lines and distractors), inflected correctly (Croatian word → required stem):
+netko → neko
+tjedna → nedelj-
+tko → ko
+točnost → tačn-
+vlakom → voz
+
+FORMAT REMINDER: every output line uses real TAB characters between fields (never spaces, never the text "\t"), starts with W, S or F, and you output ALL concepts of this package – no comments, no "continues in the same format".

@@ -10,7 +10,8 @@ import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
 
-type Zeile = { kod: string; ober: string | null; bereich: string | null; name: string | null; qa: string | null };
+// 81-12: jezik = dodatni jezik izvora (de-CH: chf, chi) – prijevodi naziva u gruppen_namen_text; basis = naziv na osnovnom jeziku
+type Zeile = { kod: string; ober: string | null; bereich: string | null; name: string | null; qa: string | null; basis?: string | null };
 type Zg = { id: string; name: string };
 type Meldung = { text: string; fehler?: boolean };
 
@@ -26,19 +27,28 @@ export default function Gruppen() {
   const [entwurf, setEntwurf] = useState<Record<string, string>>({});
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [jezici, setJezici] = useState<string[]>([]); // 81-12: dodatni jezici izvora
+  const [jezik, setJezik] = useState(""); // "" = osnovni jezik
 
   useEffect(() => {
     rpc<{ zielgruppen: Zg[] }>("admin_ed_optionen")
       .then((o) => setZgs(o.zielgruppen))
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
   }, []);
+  useEffect(() => {
+    setJezik("");
+    setJezici([]);
+    rpc<{ dodatni: string[] }>("admin_izvor_jezici", { p_id: zg })
+      .then((x) => setJezici(x.dodatni ?? []))
+      .catch(() => setJezici([]));
+  }, [zg]);
   const laden = useCallback(() => {
     setZeilen(null);
     setEntwurf({});
-    rpc<Zeile[]>("admin_gruppen_namen", { p_zielgruppe: zg })
+    rpc<Zeile[]>("admin_gruppen_namen", { p_zielgruppe: zg, p_sprache: jezik || null })
       .then(setZeilen)
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
-  }, [zg]);
+  }, [zg, jezik]);
   useEffect(() => laden(), [laden]);
 
   const geaendert = Object.entries(entwurf).filter(([k, v]) => v.trim() && v.trim() !== (zeilen?.find((z) => z.kod === k)?.name ?? ""));
@@ -46,7 +56,8 @@ export default function Gruppen() {
     setLaeuft(true);
     setMeldung(null);
     try {
-      for (const [kod, name] of geaendert) await rpc("admin_gruppe_name_setzen", { p_zielgruppe: zg, p_kod: kod, p_name: name.trim() });
+      for (const [kod, name] of geaendert)
+        await rpc("admin_gruppe_name_setzen", { p_zielgruppe: zg, p_kod: kod, p_name: name.trim(), p_sprache: jezik || null });
       setMeldung({ text: t("admin.gr_gespeichert", { n: fmtZahl(geaendert.length) }) });
       laden();
     } catch (e) {
@@ -76,6 +87,19 @@ export default function Gruppen() {
               ))}
             </select>
           </label>
+          {jezici.length > 0 && (
+            <label>
+              <span>{t("admin.gr_jezik")}</span>
+              <select value={jezik} onChange={(e) => setJezik(e.target.value)}>
+                <option value="">{t("admin.gr_basis")}</option>
+                {jezici.map((j) => (
+                  <option key={j} value={j}>
+                    {j}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="a-zeile-rechts">
             <button type="button" className="a-knopf haupt" disabled={laeuft || !geaendert.length} onClick={speichern}>
               {t("admin.gr_speichern", { n: fmtZahl(geaendert.length) })}
@@ -101,7 +125,8 @@ export default function Gruppen() {
                     <input
                       className={z.name ? "a-gr-name" : "a-gr-name fehlt"}
                       value={entwurf[z.kod] ?? z.name ?? ""}
-                      placeholder={t("admin.gr_fehlt")}
+                      placeholder={z.basis ?? t("admin.gr_fehlt")}
+                      title={z.basis ?? undefined}
                       onChange={(e) => setEntwurf((x) => ({ ...x, [z.kod]: e.target.value }))}
                     />
                   </td>

@@ -45,10 +45,10 @@ import {
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, spielSprache, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, spielSprache, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
 import ThemeSchalter from "./ThemeSchalter";
 import KlangSchalter from "./KlangSchalter";
-import { spracheWaehlen, useSprachListe } from "./SprachKnopf";
+import { SprachOptionen, spracheWaehlen, useSprachListe } from "./SprachKnopf";
 import { mutterspracheGesetzt, mutterspracheSetzen } from "@/lib/lernen";
 import { useVersionSperre } from "@/lib/version";
 import { bahnhofPfad } from "./BahnhofLink";
@@ -305,15 +305,7 @@ function EinstellungenZeile() {
         }}
       >
         <option value="">{wieSpiel}</option>
-        {sprachGruppen(liste).map((g) => (
-          <optgroup key={g.titel} label={g.titel}>
-            {g.sprachen.map((s) => (
-              <option key={s} value={s}>
-                {flagge(s)} {sprachName(s)}
-              </option>
-            ))}
-          </optgroup>
-        ))}
+        <SprachOptionen liste={liste} />
       </select>
     </label>
   );
@@ -341,15 +333,7 @@ function EinstellungenZeile() {
             }}
           >
             <option value="">{wieUi}</option>
-            {sprachGruppen(liste).map((g) => (
-              <optgroup key={g.titel} label={g.titel}>
-                {g.sprachen.map((sp) => (
-                  <option key={sp} value={sp}>
-                    {flagge(sp)} {sprachName(sp)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
+            <SprachOptionen liste={liste} />
           </select>
         </label>
       )}

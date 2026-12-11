@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { flagge } from "@/lib/liga";
 import { SERVER_AKTIV, profilLaden, sprachenEinstellen } from "@/lib/server";
-import { PSEUDO, aktuelleSprache, sprachGruppen, sprachKurz, sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
+import { PSEUDO, aktuelleSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 
 const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 
@@ -40,6 +40,30 @@ export async function spracheWaehlen(ui: string) {
   uiSpracheSetzen(ui);
 }
 
+// 81-07 (Kresimir 11. 12. 2026): stavke izbornika jezika po zemlji – zemlja s jednim jezikom = stavka, zemlja s više jezika (Švicarska) = skupina
+// s nazivima jezika bez zemlje (Deutsch · Français · Italiano). Isto u Workeru (seiten.ts sprachKnopf).
+export function SprachOptionen({ liste }: { liste: string[] }) {
+  return (
+    <>
+      {sprachGruppen(liste).map((g) =>
+        g.sprachen.length === 1 ? (
+          <option key={g.sprachen[0]} value={g.sprachen[0]}>
+            {flagge(g.sprachen[0])} {sprachName(g.sprachen[0])}
+          </option>
+        ) : (
+          <optgroup key={g.titel} label={`${flagge(g.sprachen[0])} ${g.titel}`}>
+            {g.sprachen.map((s) => (
+              <option key={s} value={s}>
+                {flagge(s)} {sprachKurzName(s)}
+              </option>
+            ))}
+          </optgroup>
+        )
+      )}
+    </>
+  );
+}
+
 export default function SprachKnopf() {
   const liste = useSprachListe();
   const [laeuft, setLaeuft] = useState(false);
@@ -60,15 +84,7 @@ export default function SprachKnopf() {
         }}
       >
         {!liste.includes(jetzt) && <option value="">{jetzt}</option>}
-        {sprachGruppen(liste).map((g) => (
-          <optgroup key={g.titel} label={g.titel}>
-            {g.sprachen.map((s) => (
-              <option key={s} value={s}>
-                {flagge(s)} {sprachName(s)}
-              </option>
-            ))}
-          </optgroup>
-        ))}
+        <SprachOptionen liste={liste} />
       </select>
     </label>
   );

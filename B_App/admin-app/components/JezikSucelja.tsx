@@ -4,10 +4,12 @@
 // 5 nazivi kolodvora: prijedlog iz Wikidate za SVE aktivne karte odjednom (kao NetzNamen: samo egzonimi, prazno = izvorni naziv) · 6 u izborniku.
 // Tekstovi su u bazi – izbornik vrijedi bez builda (Worker /daten/texte/index.json).
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { Gruppe } from "./Gruppe";
+import PromptKorak from "./PromptKorak";
+import { uiPromptBauen, uiPruefen, type UiPaket, type UiPruef } from "@/lib/uebersetzung";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, sprachName, t, textDa, type TextKey } from "@web/lib/texte";
@@ -54,6 +56,7 @@ export default function JezikSucelja() {
     standLaden(code).catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, [code, standLaden]);
   const s = stand?.code === code ? stand : null;
+  const uiPruef = useRef<Record<string, UiPruef>>({});
   const l = code.slice(0, 2);
   // nazivi: karta na jeziku karte ima izvorne nazive (potpuno)
   const naziviOk = (k: Karta) => k.jezik === l || k.nazivi > 0;
@@ -244,7 +247,26 @@ export default function JezikSucelja() {
 
         {korak === 3 && s && (
           <>
-            <p className="a-hinweisbox">{t("admin.js_prijevod_h", { code: s.code })}</p>
+            <p className="a-leise a-klein">{t("admin.js_prijevod_h", { code: s.code })}</p>
+            {/* 79-05: sučelje igre i Erfolgi promptom (isti prompt i provjera kao Übersetzung › Batch) */}
+            {(["spiel", "erfolge"] as const).map((b) => {
+              return (
+                <PromptKorak
+                  key={b + s.code}
+                  naslov={t(b === "spiel" ? "admin.jsp_spiel" : "admin.jsp_erfolge", { code: s.code })}
+                  laden={async () => {
+                    const d = await rpc<UiPaket>("admin_ui_offen", { p_bereich: b, p_sprache: s.code, p_limit: 120, p_nach: null });
+                    if (!d.length) return null;
+                    const p = uiPromptBauen(s.code, d);
+                    uiPruef.current[b] = p.pruef;
+                    return p;
+                  }}
+                  pruefen={(a, codes) => uiPruefen(a, codes, uiPruef.current[b])}
+                  spremi={async (zeilen) => (await rpc<{ gespeichert: number }>("admin_ui_uebersetzung_speichern", { p_bereich: b, p_sprache: s.code, p_zeilen: zeilen.map((z) => z.ui) })).gespeichert}
+                  gotovo={() => standLaden(s.code)}
+                />
+              );
+            })}
             <div className="a-zeile">
               <Link className="a-knopf klein" href="/uebersetzung/">
                 {t("admin.app_ue_batch")}

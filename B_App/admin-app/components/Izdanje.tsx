@@ -2,13 +2,14 @@
 // Sprint 78-08 (Č5 Novo izdanje pitanja, npr. ed_03 za izvor): redoslijed koji se inače zaboravlja – pitanja, odgovori, nazivi grupa,
 // varijante, odobrenje, izdanje gotovo, igre prebaciti na novo izdanje, novi krug paketa, raspored „zamijeni od datuma“.
 // Stanje iz baze (admin_izvor_stand). Izdanja su zajednička svim izvorima (katalog_editionen); novo: admin_izdanje_neu.
-// Pitanja u izdanje: Editor (premjesti iz drugog izdanja – admin_ed_umziehen) ili uvoz koji radi Claude po metodi prijevoda.
+// Pitanja u izdanje: Editor (premjesti iz drugog izdanja – admin_ed_umziehen) ili 79-06: nova pitanja promptom (IzdanjePitanja).
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
+import IzdanjePitanja from "./IzdanjePitanja";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
@@ -196,7 +197,8 @@ export default function Izdanje() {
                 {znak(stanja[1])} {t("admin.izn_pitanja", { n: fmtZahl(iz.fragen), ziel: fmtZahl(ZIEL) })}
               </li>
             </ul>
-            <p className="a-hinweisbox">{t("admin.izn_pitanja_h", { izvor, ed })}</p>
+            <p className="a-leise a-klein">{t("admin.izn_pitanja_h", { izvor, ed })}</p>
+            {s && <IzdanjePitanja key={izvor + ed} izvor={izvor} sprache={s.izvor.sprache} ed={ed} gotovo={() => standLaden(izvor)} />}
             <Link className="a-knopf klein" href={`/editor/katalog/?zg=${encodeURIComponent(izvor)}`}>
               {t("admin.ed_katalog")}
             </Link>

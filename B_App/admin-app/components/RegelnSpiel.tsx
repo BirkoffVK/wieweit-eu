@@ -1,6 +1,6 @@
 "use client";
 // Sprint 64-01a (Supabase = jedini izvor istine): Betrieb › Regeln – pravila igre iz baze (spiel_regeln; prije content/regeln.yaml).
-// Vrijeme, cilj, bodovanje, radar, rijetkost i vozila po igri. Ništa se ne sprema dok admin ne potvrdi (popis staro → novo);
+// Vrijeme, cilj, bodovanje, radar, rijetkost i vozila – 79: jedan skup za sve igre (public.regeln); udaljenosti za generator ruta po karti. Ništa se ne sprema dok admin ne potvrdi (popis staro → novo);
 // provjeru radi baza (admin_regeln_speichern), promjena ide u dnevnik. Bodovanje (Edge) vrijedi od sljedeće vožnje (najviše 60 s),
 // prikaz u igri nakon sljedećeg builda igre.
 import { useEffect, useMemo, useState } from "react";
@@ -14,6 +14,8 @@ import { BildHochladen } from "./BildHochladen";
 type Fahrzeug = { id: string; name: string; emoji: string; ab_seltenheit?: number; km: number; farbe: string };
 type Regeln = Record<string, unknown> & { fahrzeuge: Fahrzeug[]; jackpot: Fahrzeug };
 type Daten = {
+  regeln: Regeln; // 79: zajednička pravila svih igara
+  geaendert: string;
   spiele: { spiel: string; name: string; regeln: Regeln; geaendert: string }[];
   verlauf: { am: string; wer: string | null; spiel: string; geaendert: Record<string, unknown> }[];
 };
@@ -29,7 +31,7 @@ const kurz = (v: unknown) => (typeof v === "object" ? "…" : String(v));
 
 export function RegelnSpiel() {
   const [daten, setDaten] = useState<Daten | null>(null);
-  const [entwurf, setEntwurf] = useState<Record<string, Regeln>>({});
+  const [entwurf, setEntwurf] = useState<Regeln | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
 
@@ -39,11 +41,12 @@ export function RegelnSpiel() {
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, []);
 
-  async function speichern(spiel: string) {
+  async function speichern() {
+    if (!entwurf) return;
     setLaeuft(true);
     try {
-      setDaten(await rpc<Daten>("admin_regeln_speichern", { p_spiel: spiel, p_regeln: entwurf[spiel] }));
-      setEntwurf(({ [spiel]: _, ...rest }) => rest);
+      setDaten(await rpc<Daten>("admin_regeln_speichern", { p_spiel: null, p_regeln: entwurf }));
+      setEntwurf(null);
       setMeldung({ text: t("admin.rg_gespeichert") });
     } catch (e) {
       setMeldung({ text: aktionFehler(e), fehler: true });
@@ -53,6 +56,8 @@ export function RegelnSpiel() {
   }
 
   if (!daten) return meldung ? <div className="a-meldung" role="status">{meldung.text}</div> : null;
+  // 79 (Kresimir 11. 12.): jedan skup pravila za sve igre (public.regeln); po karti samo udaljenosti za generator ruta
+  const s = { spiel: "", name: t("admin.rg_alle"), regeln: daten.regeln, geaendert: daten.geaendert };
 
   return (
     <>
@@ -65,24 +70,15 @@ export function RegelnSpiel() {
           <span>{meldung.text}</span>
         </div>
       )}
-      {daten.spiele.map((s) => (
-        <SpielKarte
-          key={s.spiel}
-          s={s}
-          wert={entwurf[s.spiel] ?? s.regeln}
-          setzen={(r) =>
-            setEntwurf((alt) => {
-              const neu = { ...alt };
-              if (gleich(r, s.regeln)) delete neu[s.spiel];
-              else neu[s.spiel] = r;
-              return neu;
-            })
-          }
-          verwerfen={() => setEntwurf(({ [s.spiel]: _, ...rest }) => rest)}
-          speichern={() => speichern(s.spiel)}
-          laeuft={laeuft}
-        />
-      ))}
+      <p className="a-hinweisbox">{t("admin.rg_alle_h")}</p>
+      <SpielKarte
+        s={s}
+        wert={entwurf ?? daten.regeln}
+        setzen={(r) => setEntwurf(gleich(r, daten.regeln) ? null : r)}
+        verwerfen={() => setEntwurf(null)}
+        speichern={speichern}
+        laeuft={laeuft}
+      />
       {daten.verlauf.length > 0 && (
         <details className="a-karte">
           <summary>{t("admin.rg_verlauf", { n: daten.verlauf.length })}</summary>

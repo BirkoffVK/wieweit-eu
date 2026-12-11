@@ -82,23 +82,35 @@ const textSprache = () => UI.getStore() || SPRACHE;
  *  66-01: samo jezici s kvačicom (Übersetzung › Jezici u igri); ostali i dalje rade za tko ih već ima (kolačić). */
 export const sprachenListe = () => (MENUE ?? Object.keys(SPRACHEN)).filter((s) => s === "de-DE" || bekannt(s));
 export const uiJetzt = () => textSprache();
-/** 45-03f (odluka Kresimira 1. 12. 2026): izbornik jezika grupiran po jeziku – naslov = naziv jezika na samom tom jeziku
- *  („Deutsch“, „English“, „Español“ …), skupine abecedno po naslovu, unutar skupine redoslijed popisa. */
+/** 81-07 (Kresimir 11. 12. 2026): izbornik jezika po ZEMLJI – isto kao web/lib/texte.ts sprachGruppen (zemlja s jednim jezikom = jedna
+ *  stavka, zemlja s više jezika = skupina „Schweiz · Suisse · Svizzera“ sa stavkama sprachKurzName). (45-03f: prije po jeziku.) */
 export function sprachGruppen(liste: string[]): { titel: string; sprachen: string[] }[] {
   const m = new Map<string, string[]>();
   for (const s of liste) {
-    const j = SKUPINA[s]?.[0] ?? s.split("-")[0];
-    m.set(j, [...(m.get(j) ?? []), s]);
+    const land = s.split("-")[1] ?? s;
+    m.set(land, [...(m.get(land) ?? []), s]);
   }
-  const titel = (j: string, s: string) => {
-    if (SKUPINA[s]) return SKUPINA[s][1];
-    let n = j;
-    try {
-      n = new Intl.DisplayNames([intlCode(s)], { type: "language" }).of(j) ?? j;
-    } catch {}
-    return n.charAt(0).toLocaleUpperCase(intlCode(s)) + n.slice(1);
+  const titel = (land: string, sprachen: string[]) => {
+    if (sprachen.length === 1) return sprachName(sprachen[0]);
+    const namen = sprachen.map((s) => {
+      try {
+        return new Intl.DisplayNames([intlCode(s)], { type: "region" }).of(land) ?? land;
+      } catch {
+        return land;
+      }
+    });
+    return [...new Set(namen)].join(" · ");
   };
-  return [...m.entries()].map(([j, sprachen]) => ({ titel: titel(j, sprachen[0]), sprachen })).sort((a, b) => a.titel.localeCompare(b.titel));
+  return [...m.entries()].map(([land, sprachen]) => ({ titel: titel(land, sprachen), sprachen })).sort((a, b) => a.titel.localeCompare(b.titel));
+}
+/** 81-07: naziv jezika bez zemlje na samom tom jeziku („Français“) – stavka unutar skupine zemlje (isto kao web/lib/texte.ts). */
+export function sprachKurzName(code: string): string {
+  if (SKUPINA[code]) return SKUPINA[code][1];
+  let n = code.split("-")[0];
+  try {
+    n = new Intl.DisplayNames([intlCode(code)], { type: "language" }).of(n) ?? n;
+  } catch {}
+  return n.charAt(0).toLocaleUpperCase(intlCode(code)) + n.slice(1);
 }
 /** Naziv jezika na samom tom jeziku (isto kao web/lib/texte.ts sprachName). */
 export function sprachName(code: string): string {

@@ -1,0 +1,229 @@
+// Sprint 79-01 (Kresimir 10. 12. 2026: „ja radim sam“): prvo punjenje mreže nove karte u adminu – isto kao dosad tools/netz.py + ručni izbor.
+// Kandidati (GeoNames preko Edgea) → pokrajina iz obrisa karte → prijedlog po stanovnicima i razmaku (svaka pokrajina barem najveće mjesto) →
+// veze (Gabrielov graf + najdulja veza, nepovezani dijelovi spojeni najkraćom vezom) → dopuna iz Wikidate (Q, izvorni naziv, Wikipedija).
+import { projektor, type Obris } from "@web/lib/karta";
+
+export type Kandidat = { gn: string; name: string; lat: number; lon: number; einwohner: number; fc: string; admin1: string };
+export type Mjesto = Kandidat & { land: string | null };
+export type Dopuna = { q: string; name: string | null; wiki: string | null };
+type T = [number, number];
+
+const KM_PO_STUPNJU = 111.2;
+
+export function hav(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+  const r = Math.PI / 180;
+  const dp = (b.lat - a.lat) * r, dl = (b.lon - a.lon) * r;
+  const h = Math.sin(dp / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dl / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+// "M1,2L3,4Z M…" → prstenovi (isti zapis kao obris u bazi)
+function ringe(d: string): T[][] {
+  return d
+    .split(/[Mm]/)
+    .map((s) => s.replace(/[Zz]/g, "").trim())
+    .filter(Boolean)
+    .map((s) => s.split("L").map((p) => p.trim().split(",").map(Number) as T))
+    .filter((r) => r.length >= 3);
+}
+function innen(p: T, ring: T[]): boolean {
+  let ja = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if (yi > p[1] !== yj > p[1] && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) ja = !ja;
+  }
+  return ja;
+}
+
+/** Pokrajina točke: regija obrisa u kojoj leži (land = dio iza „AT-“); obalne točke tik izvan obrisa → najbliža regija do 15 km. */
+export function pokrajine(obris: Obris) {
+  const P = projektor(obris.proj);
+  const reg = obris.laender.map((l) => ({ land: (l.iso ?? "").split("-").pop() || null, r: ringe(l.d) }));
+  return (lon: number, lat: number): string | null | undefined => {
+    const p = P(lon, lat);
+    for (const x of reg) {
+      let u = false;
+      for (const r of x.r) if (innen(p, r)) u = !u;
+      if (u) return x.land;
+    }
+    let best: string | null | undefined = undefined;
+    let dmin = (15 / KM_PO_STUPNJU) * obris.proj.k;
+    for (const x of reg)
+      for (const r of x.r)
+        for (const q of r) {
+          const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+          if (d < dmin) (dmin = d), (best = x.land);
+        }
+    return best; // undefined = izvan karte
+  };
+}
+
+/** Površina obrisa u km² (za zadani razmak). */
+export function povrsina(obris: Obris): number {
+  let a = 0;
+  for (const l of obris.laender)
+    for (const r of ringe(l.d)) {
+      let s = 0;
+      for (let i = 0; i < r.length; i++) {
+        const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length];
+        s += x1 * y2 - x2 * y1;
+      }
+      a += s / 2; // rupe imaju suprotan smjer
+    }
+  return (Math.abs(a) / obris.proj.k ** 2) * KM_PO_STUPNJU ** 2;
+}
+
+/** Zadani razmak i najdulja veza: mala zemlja 30 km (Kresimir 10. 12.), velika razmjerno veći. */
+export function zadano(obris: Obris, n: number) {
+  const min = Math.max(30, Math.round((0.7 * Math.sqrt(povrsina(obris) / Math.max(n, 1))) / 5) * 5);
+  return { min, max: Math.max(150, min * 4) };
+}
+
+/** Prijedlog: najprije najveće mjesto svake pokrajine, zatim po stanovnicima – svaki novi barem min km od već izabranih. */
+export function predlozi(mjesta: Mjesto[], n: number, minKm: number): Set<string> {
+  const po = [...mjesta].sort((a, b) => b.einwohner - a.einwohner);
+  const izbor: Mjesto[] = [];
+  const slobodno = (m: Mjesto) => izbor.every((x) => hav(x, m) >= minKm);
+  const pokr = new Set<string>();
+  for (const m of po) {
+    if (izbor.length >= n) break;
+    if (m.land && !pokr.has(m.land) && slobodno(m)) (izbor.push(m), pokr.add(m.land));
+  }
+  for (const m of po) {
+    if (izbor.length >= n) break;
+    if (!izbor.includes(m) && slobodno(m)) izbor.push(m);
+  }
+  return new Set(izbor.map((m) => m.gn));
+}
+
+/** Veze kao tools/netz.py (Gabrielov graf, ≤ maxKm), zatim komponente spojene najkraćim vezama. [a, b, km] po indeksu. */
+export function veze(orte: { lat: number; lon: number }[], maxKm: number): [number, number, number][] {
+  const c = Math.cos((51 * Math.PI) / 180);
+  const xy = orte.map((o) => [o.lon * c, o.lat] as T);
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < orte.length; i++)
+    for (let j = i + 1; j < orte.length; j++) {
+      const km = hav(orte[i], orte[j]);
+      if (km > maxKm) continue;
+      const mx = (xy[i][0] + xy[j][0]) / 2, my = (xy[i][1] + xy[j][1]) / 2;
+      const r2 = ((xy[i][0] - xy[j][0]) ** 2 + (xy[i][1] - xy[j][1]) ** 2) / 4;
+      let prazno = true;
+      for (let k = 0; k < orte.length && prazno; k++) if (k !== i && k !== j && (xy[k][0] - mx) ** 2 + (xy[k][1] - my) ** 2 < r2 * 0.98) prazno = false;
+      if (prazno) out.push([i, j, Math.round(km)]);
+    }
+  // povezanost: union-find, pa najkraća veza između dviju komponenti dok nije sve jedno
+  const p = orte.map((_, i) => i);
+  const f = (x: number): number => (p[x] === x ? x : (p[x] = f(p[x])));
+  for (const [a, b] of out) p[f(a)] = f(b);
+  for (;;) {
+    let best: [number, number, number] | null = null;
+    for (let i = 0; i < orte.length; i++)
+      for (let j = i + 1; j < orte.length; j++)
+        if (f(i) !== f(j)) {
+          const km = hav(orte[i], orte[j]);
+          if (!best || km < best[2]) best = [i, j, km];
+        }
+    if (!best) break;
+    out.push([best[0], best[1], Math.round(best[2])]);
+    p[f(best[0])] = f(best[1]);
+  }
+  return out;
+}
+
+export const typVon = (einwohner: number) => (einwohner >= 1_000_000 ? "metropole" : einwohner >= 100_000 ? "grossstadt" : "stadt");
+
+/** Šifra kolodvora iz (latiničnog) naziva GeoNamesa: „St. Pölten“ → st_poelten; jedinstvena unutar popisa. */
+export function sifre(nazivi: string[]): string[] {
+  const vid = new Set<string>();
+  return nazivi.map((n) => {
+    let s = n
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss")
+      .replace(/[Đđ]/g, "d").replace(/[Łł]/g, "l").replace(/[Øø]/g, "o").replace(/[Ææ]/g, "ae").replace(/[Þþ]/g, "th")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 36);
+    if (!/^[a-z]/.test(s)) s = `o_${s}`;
+    if (s.length < 2) s = `${s}_x`;
+    let k = s, i = 2;
+    while (vid.has(k)) k = `${s}_${i++}`;
+    vid.add(k);
+    return k;
+  });
+}
+
+type Bind = Record<string, { value: string } | undefined>;
+async function sparql(q: string): Promise<Bind[]> {
+  const r = await fetch("https://query.wikidata.org/sparql", {
+    method: "POST",
+    headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ query: q }),
+  });
+  if (!r.ok) throw new Error(`wikidata ${r.status}`);
+  return ((await r.json()) as { results: { bindings: Bind[] } }).results.bindings;
+}
+const rijeci = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+// isti naziv: rije\u010di kra\u0107eg su po\u010detak duljeg (Klagenfurt \u2194 Klagenfurt am W\u00f6rthersee; ne Vara\u017edin \u2194 Vara\u017edinska \u017eupanija)
+const slaze = (a: string, b: string) => {
+  const [x, y] = [rijeci(a), rijeci(b)].sort((p, q) => p.length - q.length);
+  return x.length > 0 && x.every((w, i) => y[i] === w);
+};
+const latinica = (s: string) => /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]+$/u.test(s);
+
+/** Wikidata po GeoNames ID-u (P1566): Q-broj, naziv na jeziku karte, članak Wikipedije na tom jeziku. Više stavki za isti ID → ona s najviše
+ *  jezika (sitelinks). Kad se naziv ne slaže s GeoNamesom (npr. ID stoji na gradskom kotaru „Innere Stadt“ umjesto na Grazu), traži se mjesto
+ *  istog imena u zemlji; jače (više jezika) pobjeđuje, inače ostaje naziv iz GeoNamesa. */
+export async function wikidata(mjesta: { gn: string; name: string }[], jezik: string, land: string): Promise<Map<string, Dopuna & { sl: number }>> {
+  const out = new Map<string, Dopuna & { sl: number }>();
+  const uzmi = (b: Bind) => ({
+    q: b.o!.value.split("/").pop()!,
+    name: b.name?.value ?? null,
+    wiki: b.wiki ? decodeURIComponent(b.wiki.value.split("/wiki/")[1] ?? "").replace(/_/g, " ") || null : null,
+    sl: Number(b.sl?.value ?? 0),
+  });
+  const polja = `FILTER NOT EXISTS { ?o wdt:P576 ?kraj }
+  ?o wikibase:sitelinks ?sl .
+  OPTIONAL { ?o rdfs:label ?name . FILTER(lang(?name) = "${jezik}") }
+  OPTIONAL { ?wiki schema:about ?o ; schema:isPartOf <https://${jezik}.wikipedia.org/> }`;
+  for (let i = 0; i < mjesta.length; i += 150) {
+    const dio = mjesta.slice(i, i + 150);
+    for (const b of await sparql(`SELECT ?gn ?o ?name ?wiki ?sl WHERE {
+  VALUES ?gn { ${dio.map((x) => `"${x.gn}"`).join(" ")} }
+  ?o wdt:P1566 ?gn .
+  ${polja}
+}`)) {
+      const x = uzmi(b), alt = out.get(b.gn!.value);
+      if (!alt || x.sl > alt.sl) out.set(b.gn!.value, x);
+    }
+  }
+  // provjera: naziv se ne slaže ili sporedna stavka (ID često stoji na katastarskoj općini istog imena, < 10 jezika) → mjesto istog imena u zemlji
+  const sumnja = mjesta.filter((m) => {
+    const d = out.get(m.gn);
+    if (!d?.name || d.sl < 10) return true;
+    return !slaze(d.name, m.name);
+  });
+  const esc = (s: string) => s.replace(/["\\]/g, "");
+  for (let i = 0; i < sumnja.length; i += 60) {
+    const dio = sumnja.slice(i, i + 60);
+    const novi = new Map<string, Dopuna & { sl: number }>();
+    for (const b of await sparql(`SELECT ?gn ?o ?name ?wiki ?sl WHERE {
+  hint:Query hint:optimizer "None" .
+  VALUES (?gn ?n) { ${dio.map((x) => `("${x.gn}" "${esc(x.name)}"@en)`).join(" ")} }
+  ?o rdfs:label ?n .
+  ?o wdt:P17 ?land .
+  ?land wdt:P297 "${land}" .
+  ?o wdt:P625 ?k .
+  ${polja}
+}`)) {
+      const x = uzmi(b), alt = novi.get(b.gn!.value);
+      if (!alt || x.sl > alt.sl) novi.set(b.gn!.value, x);
+    }
+    for (const m of dio) {
+      const n = novi.get(m.gn), a = out.get(m.gn);
+      if (n && (!a || n.sl >= a.sl)) out.set(m.gn, n);
+      else if (a?.name && !slaze(a.name, m.name)) out.set(m.gn, { ...a, name: null }); // ostaje Q, naziv iz GeoNamesa
+    }
+  }
+  return out;
+}
+
+/** Šifra iz izvornog naziva kad je latinicom (Wien → wien), inače iz GeoNamesa (Moskva). */
+export const sifraIz = (geonames: string, izvorni: string | null) => (izvorni && latinica(izvorni) ? izvorni : geonames);

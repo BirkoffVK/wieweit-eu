@@ -25,6 +25,9 @@
 //   rute { karta, anzahl }           → (77-07) admin: N novih ruta karte (bez datuma; mreža iz netz_orte / netz_kanten, pravila karte)
 //   ruta_neu { karta, von?, ziel?, seed?, speichern } → (77-07) admin: ručna ruta (prijedlog / spremanje kao nova ruta)
 //   (dan dobiva rutu i paket kroz raspored – baza: admin_raspored_anwenden / admin_raspored_tag)
+//   heimat_laden { land, quelle? }   → (79-07) admin: zavičaj igrača za zemlju (GeoNames Postal Codes → heimat_regionen, heimat_orte) – heimat.ts;
+//                                      81-10: quelle „orte“ = opći popis naselja (bez PLZ), pokrajina iz obrisa karte
+//   orte_kandidaten { land }         → (79-01) admin: kandidati za kolodvore nove karte (GeoNames cities5000, ≥ 5.000 st.) – orte.ts
 //   karta_objavi { karta }           → (78-00f) admin: „Objavi mrežu“ – polja, kolodvori u koordinatama karte i manja mjesta → karta_geometrie, spiel_felder
 //   cron {}                          → (Sprint 03e) samo pg_cron, zaglavlje x-wieweit-cron = WIEWEIT_CRON_SECRET:
 //                                      statistika i konačna rijetkost, preračun, e-poruka za moderaciju
@@ -48,6 +51,8 @@ import { RECHEN_VERSION, endeBerechnen, kmFuer, summe, tagPfad, testAntwort, zon
 import { rutenErzeugen, type NetzKante, type NetzOrt, type TrassenRegeln } from "../_shared/lib/trassen.ts";
 import { kartaGeometrie, type Klein, type Obris } from "../_shared/lib/karta.ts";
 import { testdatenSchritt } from "./testdaten.ts";
+import { orteKandidaten } from "./orte.ts";
+import { heimatLaden } from "./heimat.ts";
 
 // 78-00g (Kresimir 10. 12. 2026: sadržaj bez builda): mreža i polja po KARTI iz baze (karta_geometrie – „Objavi mrežu“ u adminu), ne više iz
 // ugrađenih podataka (spieldaten.ts). 64-01a: pravila iz baze (spiel_regeln). Sve se učitava na početku zahtjeva (60 s cache).
@@ -70,23 +75,35 @@ async function regelnLaden(): Promise<void> {
 }
 // 77-07 (Kresimir 10. 12. 2026): igre iz baze – karta, zona karte (dan igre, „jučer“, zatvaranje dana), jezik pitanja; 60 s cache.
 // sprache = jezik za prepoznavanje i moderaciju (dva slova; at / ch → de preko jezici.ui_sprache). 78-00g: uz igre i geometrija karata.
-type IgraInfo = { karta: string; zona: string; jezik: string; sprache: string; aktiv: boolean };
+// 81-03: jezici = jezici sadržaja igre (osnovni prvi + dodatni jezici izvora; ui = jezik sučelja tog jezika, npr. chf → fr-CH)
+type IgraInfo = { karta: string; zona: string; jezik: string; sprache: string; aktiv: boolean; jezici: { kod: string; ui: string }[] };
 let IGRE: { t: number; d: Record<string, IgraInfo> } | null = null;
 // zadana igra = prva aktivna igra (redoslijed u adminu)
 let STANDARD = "";
 async function igrenLaden(): Promise<void> {
   if (IGRE && Date.now() - IGRE.t < 60000) return;
-  const [ig, ge] = await Promise.all([
-    admin.from("igre").select("kod, karta, jezik, aktiv, reihenfolge, nr, karte(zeitzone), jezici(ui_sprache)").order("reihenfolge").order("nr"),
+  const [ig, ge, zg, jz] = await Promise.all([
+    admin.from("igre").select("kod, karta, jezik, aktiv, reihenfolge, nr, quellen, karte(zeitzone), jezici(ui_sprache)").order("reihenfolge").order("nr"),
     admin.from("karta_geometrie").select("karta, netz, felder"),
+    admin.from("zielgruppen").select("id, dodatni_jezici"), // 81-03
+    admin.from("jezici").select("kod, ui_sprache"),
   ]);
-  if (ig.error || ge.error || !ig.data?.length) {
+  if (ig.error || ge.error || zg.error || jz.error || !ig.data?.length) {
     if (IGRE) return;
-    throw new Fehler(500, ig.error?.message ?? ge.error?.message ?? "igre_fehlen");
+    throw new Fehler(500, ig.error?.message ?? ge.error?.message ?? zg.error?.message ?? jz.error?.message ?? "igre_fehlen");
   }
+  const dodatni = new Map((zg.data ?? []).map((z) => [z.id as string, (z.dodatni_jezici ?? []) as string[]]));
+  const uiVon = new Map((jz.data ?? []).map((j) => [j.kod as string, String(j.ui_sprache ?? j.kod)]));
+  // deno-lint-ignore no-explicit-any
+  const jeziciVon = (x: any) => {
+    const l: string[] = [x.jezik];
+    for (const q of Array.isArray(x.quellen) ? x.quellen : []) for (const d of dodatni.get(q?.quelle) ?? []) if (!l.includes(d)) l.push(d);
+    return l.map((kod) => ({ kod, ui: uiVon.get(kod) ?? kod }));
+  };
   // deno-lint-ignore no-explicit-any
   IGRE = { t: Date.now(), d: Object.fromEntries(ig.data.map((x: any) => [x.kod as string, {
     karta: x.karta, zona: x.karte?.zeitzone ?? "Europe/Berlin", jezik: x.jezik, sprache: String(x.jezici?.ui_sprache ?? x.jezik).slice(0, 2), aktiv: !!x.aktiv,
+    jezici: jeziciVon(x),
   }])) };
   // deno-lint-ignore no-explicit-any
   STANDARD = (ig.data.find((x: any) => x.aktiv) ?? ig.data[0]).kod as string;
@@ -165,7 +182,7 @@ const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 
 // 77-07 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja, šifra IG001-K-DE-L-de (daily_offers.igra, igre.kod). Zahtjev nosi igra
 // (ili stari ključ spiel); bez nje zadana igra. Igra je igriva čim za nju postoje objavljeni dani u rasporedu.
-const SPIEL_RE = /^IG\d{3}-K-[A-Z]{2}-L-[a-z]{2}$/;
+const SPIEL_RE = /^IG\d{3}-K-[A-Z]{2}-L-[a-z]{2,3}$/; // 80-02: jezik 2–3 slova (chd)
 // deno-lint-ignore no-explicit-any
 function spielAus(b: any): string {
   const s = b?.igra ?? b?.spiel ?? STANDARD;
@@ -319,6 +336,18 @@ async function anteilLaden(offerId: number, richtung: string, qid: string, canon
       a.set(`${q}|${z.canonical}`, Number(z.share));
       n.set(q, Math.max(n.get(q) ?? 0, Number(z.n_total)));
     }
+    // 81-03: „*“ = svi jezici zajedno (igra s više jezika) – udio = zbroj odgovora ÷ zbroj vožnji svih jezika
+    const broj = new Map<string, number>();
+    for (const z of data ?? []) {
+      const q = `*|${z.direction}|${z.question_id}`;
+      const k = `${q}|${z.canonical}`;
+      broj.set(k, (broj.get(k) ?? 0) + Number(z.share) * (n.get(`${z.sprache}|${z.direction}|${z.question_id}`) ?? 0));
+    }
+    for (const [q, v] of [...n]) if (!q.startsWith("*|")) n.set(`*|${q.slice(q.indexOf("|") + 1)}`, (n.get(`*|${q.slice(q.indexOf("|") + 1)}`) ?? 0) + v);
+    for (const [k, v] of broj) {
+      const g = n.get(k.slice(0, k.lastIndexOf("|"))) ?? 0;
+      if (g > 0) a.set(k, v / g);
+    }
     c = { t: Date.now(), a, n };
     ANTEIL_CACHE.set(offerId, c);
   }
@@ -351,14 +380,53 @@ const SELTENHEIT_AUS_SPIELERN = false;
 
 // 77-07: pitanja dana su već na jeziku igre (raspored: paket na jeziku igre) – bez skupina i bez prijevoda dana;
 // odluke moderacije vrijede na jeziku igre (65-04b1: na jeziku na kojem su nastale)
-async function tagLadenVoll(datum: unknown, frisch = false, spiel = STANDARD): Promise<TagDaten> {
+// 81-03: ui = jezik sučelja / upisa igrača (fr-CH ili fr) – u igri s više jezika bira jezik sadržaja (inhaltSprache)
+async function tagLadenVoll(datum: unknown, frisch = false, spiel = STANDARD, ui?: string | null): Promise<TagDaten> {
   const t = await tagLaden(datum, spiel);
   const [ex, st] = await Promise.all([
     extrasLaden(t.offerId, frisch),
     SELTENHEIT_AUS_SPIELERN && t.datum < heute(t.spiel) ? statsLaden(t.offerId, frisch) : null,
   ]);
   const s = spielSprache(spiel);
-  return mitSprache(tagMitExtras(t, ex.filter((e) => (e.sprache ?? s) === s), st), s);
+  if (!mehrsprachig(spiel)) return mitSprache(tagMitExtras(t, ex.filter((e) => (e.sprache ?? s) === s), st), s);
+  // 81-03: odluke moderacije svih jezika igre vrijede za sve (alias se veže uz šifru odgovora)
+  const sve = new Set(IGRE!.d[spiel].jezici.map((j) => j.ui.slice(0, 2)));
+  const kod = inhaltSprache(spiel, ui);
+  return mitSprache(naJeziku(tagMitExtras(t, ex.filter((e) => sve.has(e.sprache ?? s)), st), kod), uiJezika(spiel, kod).slice(0, 2));
+}
+
+// ---------- 81-03 igra s više jezika (Švicarska: chd · chf · chi) ----------
+const mehrsprachig = (spiel: string) => (IGRE?.d[spiel]?.jezici.length ?? 0) > 1;
+const uiJezika = (spiel: string, kod: string) => IGRE?.d[spiel]?.jezici.find((j) => j.kod === kod)?.ui ?? kod;
+// jezik sadržaja igrača: točno sučelje (fr-CH → chf), zatim isti osnovni jezik (fr / fr-FR → chf), inače osnovni jezik igre (kao igra_jezik_za)
+function inhaltSprache(spiel: string, ui?: string | null): string {
+  const l = IGRE?.d[spiel]?.jezici ?? [];
+  const u = String(ui ?? "").toLowerCase();
+  return (
+    l.find((j) => j.ui.toLowerCase() === u)?.kod ??
+    l.slice(1).find((j) => u && j.ui.toLowerCase().split("-")[0] === u.split("-")[0])?.kod ??
+    IGRE?.d[spiel]?.jezik ??
+    "de"
+  );
+}
+type JezikTekst = { frage?: string; grenzen?: string; n?: string; a?: string[] };
+// dan na jeziku igrača: pitanje i nazivi iz „l“ (81-02), bez prijevoda osnovni; prepoznavanje prima nazive i aliase SVIH jezika igre;
+// o = osnovni naziv (spremanje i statistika zajednička, ursprung); redoslijed odgovora (indeksi) ostaje isti
+function naJeziku(t: TagDaten, kod: string): TagDaten {
+  const osnovni = IGRE?.d[t.spiel]?.jezik;
+  const fragen = t.tag.fragen.map((f) => {
+    const { l: fl, ...frage } = f as Frage & { l?: Record<string, JezikTekst> };
+    const ft = kod !== osnovni ? fl?.[kod] : undefined;
+    const antworten = frage.antworten.map((a) => {
+      if (!a) return a;
+      const { l: al, ...ant } = a as typeof a & { l?: Record<string, JezikTekst> };
+      const n = (kod !== osnovni ? al?.[kod]?.n : undefined) || ant.n;
+      const svi = [ant.n, ...(ant.a ?? []), ...Object.values(al ?? {}).flatMap((x) => [x.n ?? "", ...(x.a ?? [])])];
+      return { ...ant, n, a: [...new Set(svi.filter((x) => x && x !== n))], ...(n !== ant.n ? { o: ant.o ?? ant.n } : {}) };
+    });
+    return { ...frage, ...(ft?.frage ? { frage: ft.frage, grenzen: ft.grenzen ?? "" } : {}), antworten };
+  });
+  return { ...t, tag: { ...t.tag, fragen } };
 }
 
 // 65-03a: pitanje nosi jezik svog popisa – prepoznavanje bira modul tog jezika (indexBauen)
@@ -372,6 +440,11 @@ function sprachAus(b: any): string | null {
   const s = typeof b?.sprache === "string" ? b.sprache.slice(0, 2).toLowerCase() : "";
   return /^[a-z]{2}$/.test(s) ? s : null;
 }
+// 81-03: jezik sučelja igrača (puni, npr. fr-CH) – bira jezik sadržaja u igri s više jezika; stari klijent šalje samo sprache
+// deno-lint-ignore no-explicit-any
+const uiAus = (b: any): string | null => (typeof b?.ui === "string" && /^[a-z]{2}(-[A-Z]{2})?$/.test(b.ui) ? b.ui : sprachAus(b));
+// 81-03: udio igrača – igra s više jezika broji sve jezike zajedno („*“), inače po jeziku vožnje (68-01)
+const statSprache = (spiel: string, sprache: string) => (mehrsprachig(spiel) ? "*" : sprache);
 // jezik pitanja igre (dva slova za prepoznavanje): igre.jezik preko jezici.ui_sprache
 const spielSprache = (spiel: string): string => IGRE?.d[spiel]?.sprache ?? "de";
 const ursprung = (a: { n: string; o?: string }) => a.o ?? a.n; // izvorni naziv za spremanje i statistiku
@@ -611,7 +684,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
   const hErg = ergAusZeilen(zeilen as Zeile[], "hin", hk.fragen, pruef, offen);
   // 67-01 / 67-03 (Kresimir 6. 12. 2026, 04b ukinut): puni popis priznatih odgovora odmah nakon vožnje, s udjelom igrača
   // po odgovoru (anteilLaden: od 20 vožnji pitanja, stanje sada; nakon zatvaranja dana konačno); 68-01: među igračima jezika vožnje
-  const sprache = typeof j.sprache === "string" && j.sprache ? j.sprache.slice(0, 2) : await spielSprache(t.spiel);
+  const sprache = statSprache(t.spiel, typeof j.sprache === "string" && j.sprache ? j.sprache.slice(0, 2) : await spielSprache(t.spiel));
   const hFragen = await Promise.all(
     hk.fragen.map(async (f) => {
       const antworten = await Promise.all(
@@ -655,7 +728,7 @@ async function eigeneFahrt(uid: string, t: TagDaten) {
 // ---------- akcije ----------
 // deno-lint-ignore no-explicit-any
 async function aktionAntwort(b: any) {
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
   const k = hinKontext(t);
   const frage = k.fragen[Number(b.position) - 1];
   if (!frage) throw new Fehler(400, "frage_fehlt");
@@ -666,7 +739,7 @@ async function aktionAntwort(b: any) {
   const name = (i: number) => frage.antworten[i].n;
   // pogodak: odgovor s rijetkošću (igra iz njega računa vozilo i km kao i lokalno)
   const richtung = "hin";
-  const sprache = sprachAus(b) ?? (await spielSprache(t.spiel)); // 68-01: isto kao journeys.sprache
+  const sprache = statSprache(t.spiel, sprachAus(b) ?? (await spielSprache(t.spiel))); // 68-01: isto kao journeys.sprache; 81-03: više jezika = „*“
   const treffer = async (idx: number, korrigiert: boolean, grund: string) => {
     const a = frage.antworten[idx];
     const anteil = await anteilLaden(t.offerId, richtung, frage.id, ursprung(a), sprache);
@@ -699,7 +772,7 @@ async function aktionAntwort(b: any) {
 // deno-lint-ignore no-explicit-any
 async function aktionHin(uid: string, b: any) {
   if (typeof b.request_id !== "string" || !UUID.test(b.request_id)) throw new Fehler(400, "request_id_fehlt");
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
   const k = hinKontext(t);
   const eingaben = eingabenAus(b.antworten, k.fragen.length);
   const erg = k.fragen.map((f, i) => ergebnisAus(f, k.faktor, eingaben[i], k.R));
@@ -753,7 +826,7 @@ async function aktionAboVerwalten(uid: string) {
 // deno-lint-ignore no-explicit-any
 async function aktionFahrt(uid: string, b: any) {
   if (typeof b?.datum === "string" && DATUM.test(b.datum)) await archivPruefen(uid, b.datum, spielAus(b));
-  let t = await tagLadenVoll(b.datum, false, spielAus(b));
+  let t = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
   let j = await eigeneFahrt(uid, t);
   if (j) {
     // čeka li vlastita vožnja preračun? (03b) – greška ovdje ne smije spriječiti prikaz vožnje
@@ -762,7 +835,7 @@ async function aktionFahrt(uid: string, b: any) {
       return null;
     });
     if (r?.obradjeno) {
-      t = await tagLadenVoll(b.datum, false, spielAus(b));
+      t = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
       j = await eigeneFahrt(uid, t);
     }
   }
@@ -778,7 +851,7 @@ async function aktionKandidat(uid: string, b: any) {
   if (!richtung || !Number.isInteger(position) || position < 1 || position > 30 || !Number.isInteger(nr) || nr < 0 || nr > 40) {
     throw new Fehler(400, "anfrage_ungueltig");
   }
-  const t = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
   const j = await eigeneFahrt(uid, t);
   if (!j) throw new Fehler(404, "keine_fahrt");
   const { error } = await admin.rpc("kandidat_waehlen", {
@@ -791,7 +864,7 @@ async function aktionKandidat(uid: string, b: any) {
   if (error) throw new Fehler(409, error.message);
   // isti upis je možda već priznat (drugi igrač) → preračun odmah
   await preracunObraditi(5, j.id).catch((e) => console.error(e));
-  const t2 = await tagLadenVoll(b.datum, false, spielAus(b));
+  const t2 = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
   const j2 = (await eigeneFahrt(uid, t2)) ?? j;
   return { fahrt: await fahrtAntwort(t2, j2) };
 }
@@ -882,7 +955,7 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
   if (!datum || datum < gestern(spiel)) return (await jobPreskociti(jobId, "Tag abgeschlossen (nur heute und gestern)"), "skipped");
 
   // 65-04b/65-03d: preračun na jeziku vožnje – alias priznat na tom jeziku vrijedi samo na prevedenom popisu, prepoznavanje modulom tog jezika
-  const t = await tagLadenVoll(datum, true, spiel);
+  const t = await tagLadenVoll(datum, true, spiel, j.sprache); // 81-03: jezik vožnje
   const { data: zeilen, error: e2 } = await admin
     .from("journey_answers")
     .select("direction, position, question_id, raw_answer, canonical, vehicle, attempts, confirmed, kandidat_upisi, candidate_no")
@@ -1187,6 +1260,19 @@ async function aktionRutaNeu(uid: string, aal: string | null, b: any) {
   return { gespeichert: true, kod, ruta: neu };
 }
 
+// 79-01: orte_kandidaten { land } → kandidati za kolodvore nove karte (GeoNames; izbor i veze slaže admin, upis admin_netz_uvoz)
+// deno-lint-ignore no-explicit-any
+async function aktionOrteKandidaten(uid: string, aal: string | null, b: any) {
+  await adminPruefen(uid, aal);
+  const land = typeof b.land === "string" && KARTA_RE.test(b.land) ? b.land : null;
+  if (!land) throw new Fehler(400, "land_ungueltig");
+  try {
+    return { land, orte: await orteKandidaten(land) };
+  } catch (e) {
+    throw new Fehler(502, `geonames: ${e instanceof Error ? e.message : String(e)}`);
+  }
+}
+
 // 78-00f (Kresimir 10. 12. 2026: sadržaj bez builda; O-2): „Objavi mrežu“ – geometrija karte iz obrisa i mreže u bazi (lib/karta.ts, isto kao
 // dosadašnji build) → karta_geometrie (igra, Worker) i spiel_felder (bodovi, Erfolgi). Bez builda i deploya.
 // deno-lint-ignore no-explicit-any
@@ -1353,6 +1439,23 @@ Deno.serve(async (req) => {
         return json(await aktionRuten(uid, aal, b));
       case "ruta_neu":
         return json(await aktionRutaNeu(uid, aal, b));
+      case "heimat_laden": {
+        await adminPruefen(uid, aal);
+        const land = typeof b.land === "string" && KARTA_RE.test(b.land) ? b.land : null;
+        if (!land) throw new Fehler(400, "land_ungueltig");
+        // 81-10: quelle „plz“ (poštanski brojevi) ili „orte“ (opći popis naselja); greške heimat_* kao kod (admin pokazuje tekst)
+        const quelle = b.quelle === "orte" ? "orte" : "plz";
+        try {
+          const r = await heimatLaden(admin, land, quelle);
+          await admin.from("admin_protokoll").insert({ admin_id: uid, aktion: "heimat_laden", ziel: land, daten: { ...r, quelle } });
+          return json(r);
+        } catch (e) {
+          const m = e instanceof Error ? e.message : String(e);
+          throw /^heimat_[a-z_]+$/.test(m) ? new Fehler(502, m, { land }) : new Fehler(502, "heimat_fehler", { land, text: m.slice(0, 200) });
+        }
+      }
+      case "orte_kandidaten":
+        return json(await aktionOrteKandidaten(uid, aal, b));
       case "karta_objavi":
         return json(await aktionKartaObjavi(uid, aal, b));
       case "testdaten":

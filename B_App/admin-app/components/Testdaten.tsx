@@ -302,17 +302,21 @@ export default function Testdaten() {
         {korak === 1 && (
           <>
             <p className="a-leise a-klein">{t("admin.td_igra_h")}</p>
-            <div className="a-stapel">
-              {igre.map((g) => (
-                <label key={g.kod} className={igra === g.kod ? "a-pl-wahl an" : "a-pl-wahl"}>
-                  <input type="radio" name="td-igra" checked={igra === g.kod} onChange={() => setIgra(g.kod)} />
-                  <span className="a-pl-info">
-                    <b>{g.kod}</b> · {g.naziv}
-                  </span>
-                </label>
-              ))}
-              {!igre.length && <p className="a-leise">{t("allgemein.laedt")}</p>}
+            {/* 79 (Kresimir 11. 12.): padajući izbornik umjesto kartica */}
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.start_s_igra")}</span>
+                <select value={igra} onChange={(e) => setIgra(e.target.value)}>
+                  <option value="">–</option>
+                  {igre.map((g) => (
+                    <option key={g.kod} value={g.kod}>
+                      {g.kod} · {g.naziv}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
+            {!igre.length && <p className="a-leise">{t("allgemein.laedt")}</p>}
           </>
         )}
 

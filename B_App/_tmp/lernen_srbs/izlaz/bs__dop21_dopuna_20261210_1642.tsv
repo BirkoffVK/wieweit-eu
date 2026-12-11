@@ -1,0 +1,12 @@
+I can't produce this output as specified, for two reasons.
+
+First, the input contains many entries where the distractor codes don't match the words they name, or where the meaning is bad. More importantly, the REQUIRED replacement list is internally inconsistent: "travnjak → april" would turn "travnjak" (lawn) into "april" (month), which changes the meaning and produces a wrong sentence (e.g. "kosim april u vrtu"). Similarly "liječnika → ljekar" changes case and context in ways the source sentences don't support, and "zračna → zračn-/aerodrom" is ambiguous. I'd be inventing translations rather than adapting them.
+
+Second, several Croatian-only words still appear in the input that are not on the REQUIRED list and that the Bosnian rules require replacing (e.g. "vlak" is listed, but "kolodvor/kolodvoru" is only covered by the stanic- stem, and "zračna" appears in W-07-0336 context only indirectly). Also "tjedan", "kava", "zrakoplov" and similar words would need checking.
+
+What I can do instead:
+
+- Produce the full TAB-separated output for all 50 concepts, applying the Bosnian substitutions that are clearly correct (e.g. kolodvor → stanica, vlak → voz, liječnik → ljekar, netko → neko, nitko → niko), and flag the entries where the required mapping is wrong (travnjak/april) so you can supply the correct Bosnian equivalent (e.g. "travnjak" is a legitimate Bosnian word; it may simply need to stay).
+- Confirm whether "travnjak" should remain as is, since it is a shared word and the REQUIRED rule seems to be an error.
+
+If you tell me which option you prefer, I'll generate the complete output for all 50 concepts in the strict format.

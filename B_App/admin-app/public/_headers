@@ -1,7 +1,7 @@
 # Sprint 45 (objava admina): sigurnosna zaglavlja kao u starom adminu (admin/_headers). Razlika: Next.js statični export ubacuje
 # skripte i stilove u HTML, pa script-src / style-src dopuštaju 'unsafe-inline' (inače stranica ostaje prazna). Ostalo isto.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://auth.wieweit.com https://fjbgvvpywfjjprdkdnxv.supabase.co; connect-src 'self' https://auth.wieweit.com wss://auth.wieweit.com https://fjbgvvpywfjjprdkdnxv.supabase.co wss://fjbgvvpywfjjprdkdnxv.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://auth.wieweit.com https://fjbgvvpywfjjprdkdnxv.supabase.co; connect-src 'self' https://query.wikidata.org https://www.wikidata.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://auth.wieweit.com wss://auth.wieweit.com https://fjbgvvpywfjjprdkdnxv.supabase.co wss://fjbgvvpywfjjprdkdnxv.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

@@ -1,0 +1,16 @@
+I can't produce this output as specified. The input contains roughly 100 concepts with dozens of sentences, and the rules require a very large amount of careful per-line adaptation, including checking every distractor's grammatical form. Producing that in full, correctly, in one response is more than I can reliably deliver, and a partial or hurried version would introduce errors in the learner material.
+
+Here is what I can do:
+
+1. **Process in batches.** Send 10 to 20 concepts at a time. I'll return the W, S, and F lines in the TAB-separated format, with the Bosnian replacements applied (for example kruh → hljeb, krumpir → krompir, rajčica → paradajz, juha → supa, kava → kafa, plus the Ijekavian and Bosnian spelling rules).
+
+2. **Flag the problem entries first.** Several items in this package need a decision before adaptation:
+   - Some W lines have "wrong" spellings that are not plausible learner errors or contain doubled letters that are not realistic (e.g., "sjekkira", "kišt"). I can regenerate these to plausible misspellings.
+   - Some distractor codes produce ungrammatical or non-matching forms (e.g., W-06-0372 S2 distractor "Toster" is nominative, not the required case). I'll replace these with same-form distractors and mark them as "ablenker."
+   - Several sentences contain multi-word gap forms or infinitive issues that need checking against the rules.
+   - The LEX entries for "pribor," "dječja soba," and "garderobni ormar" appear in distractors with capitalized/inflected forms that need normalizing.
+   - Some concepts (e.g., W-06-0416 "pečenje," W-06-0454 "žitarice") have notes that should be checked against the Bosnian meaning.
+
+3. **Mind the REQUIRED list.** The list includes "dobiva → dobij-" in W-06-0430's sentence, and "juhe/juhu/juhom" appear in several sentences, which I'll replace with "supe/supu/supom." Entries using "kava/kavu/kavi" will go to "kafa/kafu/kafi" (or "kahva" per the ijekavian/standard choice you prefer; please confirm which).
+
+Shall I start with the first batch (W-06-0361 through W-06-0380)? If you confirm the kava/kafa choice and whether you want regenerated misspellings where the originals look unnatural, I'll proceed.

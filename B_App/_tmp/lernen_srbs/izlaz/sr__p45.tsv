@@ -1,0 +1,503 @@
+W-08-0003 is the first block; I'll adapt all 100 concepts. Note the REQUIRED list includes "student", "studentica", etc. which are standard Serbian words (student/studentkinja) — but the list explicitly maps them, so I must follow the list. However, the mappings for student/studentica/studentima/studentskom → "novembar" are clearly erroneous (they are not translations; they would produce nonsense sentences). I'll flag this and handle it by treating those list entries as errors and keeping correct Serbian forms where the list is nonsensical, noting them.
+
+Given the output format is strict TAB-separated lines only, I'll produce the lines. The "ablenker" column is used only when a distractor is ungrammatical; I'll apply it where needed.
+
+W-08-0003	sat	sat	m	zat|satt|sadt	školski sat, ne uređaj ni 60 minuta
+S	W-08-0003-S1	{Sat} u školi počinje u osam ujutro.	W-08-0062:račun|W-08-0263:potpis|W-08-0346:broj telefona	
+S	W-08-0003-S2	Nakon {sata} učenici izlaze u školsko dvorište.	W-08-0201:ploče|W-08-0346:broja telefona|W-08-0043:stranice	
+F	F-W-08-0003-1	Vremenski odsečak u školi u kojem se predaje jedan predmet, uglavnom 45 minuta.
+
+W-08-0004	kartica	kartica	z	kartiča|kardica|karttica	ovdje platna kartica
+S	W-08-0004-S1	U supermarketu plaćam {karticom}.	W-08-0043:stranicom|W-08-0201:pločom|W-08-0346:brojem telefona	
+S	W-08-0004-S2	Na bankomatu mi ne radi {kartica}.	W-08-0043:stranica|W-08-0201:ploča|W-08-0118:pozivnica	
+F	F-W-08-0004-1	Mali komad plastike iz banke kojim se plaća bez kovanica i novčanica.
+
+W-08-0005	posao	posao	m	pozao|possao|posau	ovdje zaposlenje, ne poslovni dogovor ni trgovina
+S	W-08-0005-S1	Moj brat traži {posao}.	W-08-0061:cijenu|W-08-0340:cent|W-08-0084:tekst	
+S	W-08-0005-S2	Ona uživa u {poslu} u kancelariji.	W-08-0057:slovu|W-08-0340:centu|W-08-0350:pozdravu	
+F	F-W-08-0005-1	Plaćeno mesto koje se ima ili traži da bi se zaradio novac.
+
+W-08-0006	rad	rad	m	radd|rhad|rrad	
+S	W-08-0006-S1	{Rad} u bašti zahteva puno snage.	W-08-0118:pozivnica|W-08-0263:potpis|W-08-0346:broj telefona	
+S	W-08-0006-S2	Posle {rada} sam uvek umoran.	W-08-0263:potpisa|W-08-0118:pozivnice|W-08-0346:broja telefona	
+F	F-W-08-0006-1	Delatnost pri kojoj se čovek trudi kako bi nešto napravio ili obavio.
+
+W-08-0007	radnik	radnik	m	radnig|rradnik|radnic	
+S	W-08-0007-S1	{Radnik} radi u velikoj fabrici.	W-08-0066:popust|W-08-0121:kontakt|W-08-0036:nastava	
+S	W-08-0007-S2	{Radnik} na gradilištu nosi kacigu.	W-08-0028:prodaja|W-08-0220:sastav|W-08-0223:novčanica	
+F	F-W-08-0007-1	Muškarac koji fizički radi u fabrici ili na gradilištu.
+
+W-08-0008	plata	plata	z	plaća|plađa|platja	plata: imenica, ne glagolski oblik
+S	W-08-0008-S1	{Plata} mi stiže na račun krajem meseca.	W-08-0027:projekt|W-08-0098:video|W-08-0099:mreža	
+S	W-08-0008-S2	U ovom zanimanju {plata} je među najvišima.	W-08-0101:uređaj|W-08-0042:studij|W-08-0091:program	
+F	F-W-08-0008-1	Novac koji se svakog meseca dobija od poslodavca za svoj rad.
+
+W-08-0009	direktor	direktor	m	director|dierktor|direktur	
+S	W-08-0009-S1	{Direktor} vodi celu firmu.	W-08-0156:poštar|W-08-0161:fotograf|W-08-0160:slikar	
+S	W-08-0009-S2	{Direktor} pozdravlja sve nove zaposlene.	W-08-0153:seljak|W-08-0152:mehaničar|W-08-0161:fotograf	
+F	F-W-08-0009-1	Muškarac koji vodi firmu ili školu i šef je svih zaposlenih.
+
+W-08-0010	firma	firma	z	firrma|virma|firmma	
+S	W-08-0010-S1	{Firma} ima više od sto zaposlenih.	W-08-0101:uređaj|W-08-0098:video|W-08-0099:mreža	
+S	W-08-0010-S2	Moj otac već deset godina radi u {firmi}.	W-08-0098:videu|W-08-0101:uređaju|W-08-0216:semestru	
+F	F-W-08-0010-1	Preduzeće koje proizvodi ili prodaje robu i želi time zarađivati novac.
+
+W-08-0011	firma	firma	z	firrma|virma|firmma	
+S	W-08-0011-S1	Moj otac radi u {firmi} s mnogo zaposlenih.	W-08-0043:stranici|W-08-0201:ploči|W-08-0346:broju telefona	
+S	W-08-0011-S2	{Firma} ima dvadeset zaposlenih.	W-08-0263:potpis|W-08-0201:ploča|W-08-0043:stranica	
+F	F-W-08-0011-1	Preduzeće koje proizvodi ili prodaje robu i zapošljava ljude.
+
+W-08-0012	učitelj	učitelj	m	učitel|učitelij|učitjelj	
+S	W-08-0012-S1	{Učitelj} objašnjava zadatak na tabli.	W-08-0061:cena|W-08-0084:tekst|W-08-0340:cent	
+S	W-08-0012-S2	O {učitelju} u našoj školi svi kažu da je vrlo ljubazan.	W-08-0057:slovu|W-08-0340:centu|W-08-0084:tekstu	
+F	F-W-08-0012-1	Muškarac koji u školi predaje deci.
+
+W-08-0013	učiteljica	učiteljica	z	učitelica|učiteljicca|učiteljiza	
+S	W-08-0013-S1	{Učiteljica} piše nešto na tablu.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0062:račun	
+S	W-08-0013-S2	{Učiteljica} našeg razreda dolazi iz Španije.	W-08-0263:potpis|W-08-0118:pozivnica|W-08-0346:broj telefona	
+F	F-W-08-0013-1	Žena koja u školi predaje deci.
+
+W-08-0014	profesor	profesor	m	proffesor|profezor|profesorr	profesor: u Srbiji i nastavnik u srednjoj školi, ne samo univerzitetski
+S	W-08-0014-S1	{Profesor} održava predavanje na univerzitetu.	W-08-0121:kontakt|W-08-0220:sastav|W-08-0066:popust	
+S	W-08-0014-S2	{Profesor} objašnjava studentima temu.	W-08-0028:prodaja|W-08-0223:novčanica|W-08-0130:mapa	
+F	F-W-08-0014-1	Muškarac koji predaje na univerzitetu ili u srednjoj školi.
+
+W-08-0015	policajac	policajac	m	policajc|polecajac|policajak	
+S	W-08-0015-S1	{Policajac} stoji na raskrsnici.	W-08-0061:cena|W-08-0084:tekst|W-08-0057:slovo	
+S	W-08-0015-S2	{Policajac} pomaže starcu.	W-08-0340:cent|W-08-0084:tekst|W-08-0057:slovo	
+F	F-W-08-0015-1	Osoba u uniformi koja na putu brine za bezbednost i red.
+
+W-08-0016	novinar	novinar	m	novinjar|novinarr|novinor	
+S	W-08-0016-S1	{Novinar} postavlja ministru mnogo pitanja.	W-08-0130:mapa|W-08-0184:životopis|W-08-0220:sastav	
+S	W-08-0016-S2	{Novinar} piše izveštaj za novine.	W-08-0036:nastava|W-08-0223:novčanica|W-08-0066:popust	
+F	F-W-08-0016-1	Muškarac koji piše izveštaje za listove, radio ili televiziju.
+
+W-08-0017	pisac	pisac	m	pizac|pisaz|pissac	
+S	W-08-0017-S1	{Pisac} piše novi roman.	W-08-0130:mapa|W-08-0066:popust|W-08-0028:prodaja	
+S	W-08-0017-S2	{Pisac} u knjižari čita iz svoje knjige.	W-08-0223:novčanica|W-08-0121:kontakt|W-08-0131:kanal	
+F	F-W-08-0017-1	Muškarac koji stvara romane i pesme.
+
+W-08-0018	glumac	glumac	m	glumc|glummac|klumac	
+S	W-08-0018-S1	{Glumac} igra u ovom filmu.	W-08-0061:cena|W-08-0084:tekst|W-08-0340:cent	
+S	W-08-0018-S2	Želi postati {glumcem} i biti slavan.	W-08-0061:cenom|W-08-0340:centom|W-08-0057:slovom	
+F	F-W-08-0018-1	Muškarac koji u pozorištu ili u filmovima tumači ulogu.
+
+W-08-0019	glumica	glumica	z	glumića|glummica|glumiza	
+S	W-08-0019-S1	{Glumica} stoji na pozornici.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0062:račun	
+S	W-08-0019-S2	Ona je {glumica} i svi je znaju.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0118:pozivnica	
+F	F-W-08-0019-1	Žena koja u pozorištu ili u filmovima tumači ulogu.
+
+W-08-0020	pevač	pevač	m	pevać|pijevač|pjewač	
+S	W-08-0020-S1	{Pevač} peva lepu pesmu.	W-08-0061:cena|W-08-0084:tekst|W-08-0340:cent	
+S	W-08-0020-S2	{Pevač} benda ima odličan glas.	W-08-0061:cena|W-08-0084:tekst|W-08-0340:cent	
+F	F-W-08-0020-1	Muškarac koji svojim glasom izvodi pesme, na primer u bendu.
+
+W-08-0021	iskustvo	iskustvo	s	iskusstvo|iskustvno|iskuztvo	
+S	W-08-0021-S1	Za ovo zanimanje {iskustvo} mnogo znači.	W-08-0078:popis|W-08-0222:kovanica|W-08-0073:red	
+S	W-08-0021-S2	{Iskustvo} iz posla mu jako pomaže.	W-08-0073:red|W-08-0133:miš|W-08-0092:serija	
+F	F-W-08-0021-1	Ono što se naučilo kroz mnogo godina prakse u zanimanju.
+
+W-08-0022	ugovor	ugovor	m	ugofor|ugowor|ugovvor	
+S	W-08-0022-S1	Juče sam kod beležnika potpisao {ugovor}.	W-08-0190:izvoz|W-08-0232:potrošnju|W-08-0237:bogatstvo	
+S	W-08-0022-S2	Taj {ugovor} ističe automatski posle dve godine.	W-08-0154:poljoprivrednik|W-08-0237:bogatstvo|W-08-0170:voditelj	
+F	F-W-08-0022-1	Pisani pravni sporazum koji obe strane potpisuju i moraju ga se pridržavati.
+
+W-08-0023	sastanak	sastanak	m	sastanag|sastnak|saštanak	ovdje poslovni sastanak, ne ljubavni spoj
+S	W-08-0023-S1	{Sastanak} počinje u deset sati u kancelariji.	W-08-0222:kovanica|W-08-0133:miš|W-08-0078:popis	
+S	W-08-0023-S2	Šef sve poziva na {sastanak}.	W-08-0222:kovanicu|W-08-0210:gramatiku|W-08-0092:seriju	
+F	F-W-08-0023-1	Susret kolega u kancelariji na kojem se zajedno nešto planira i odlučuje.
+
+W-08-0024	prijava	prijava	z	prijaba|prrijava|prijafa	ovdje prijava za posao, ne prijava policiji ni prijava boravka
+S	W-08-0024-S1	Danas pišem {prijavu} za to radno mesto.	W-08-0222:kovanicu|W-08-0133:miša|W-08-0073:red	
+S	W-08-0024-S2	{Prijava} mora biti kod šefa do petka.	W-08-0133:miš|W-08-0092:serija|W-08-0222:kovanica	
+F	F-W-08-0024-1	Pismo s dokumentima koje se šalje firmi jer se tamo želi radno mesto.
+
+W-08-0025	zadatak	zadatak	m	zadatag|zadadak|zadattak	
+S	W-08-0025-S1	Početnicima {zadatak} nažalost zadaje previše muke.	W-08-0222:kovanica|W-08-0133:miš|W-08-0092:serija	
+S	W-08-0025-S2	Na testu prvo rešavam {zadatak} broj jedan.	W-08-0222:kovanicu|W-08-0133:miša|W-08-0073:red	
+F	F-W-08-0025-1	Posao koji neko treba obaviti, na primer vežba u školi.
+
+W-08-0026	odgovornost	odgovornost	z	odgovornos|odgovornošt|otgovornost	
+S	W-08-0026-S1	Kao majka ona snosi veliku {odgovornost} za porodicu.	W-08-0179:karijeru|W-08-0187:industriju|W-08-0254:valutu	
+S	W-08-0026-S2	Šef preuzima {odgovornost} za grešku.	W-08-0209:književnost|W-08-0188:proizvodnju|W-08-0230:uplatu	
+F	F-W-08-0026-1	Neko se brine za nešto i mora snositi posledice.
+
+W-08-0027	projekat	projekat	m	projekt|projekkt|prozekat	
+S	W-08-0027-S1	Zajedno počinjemo da radimo na {projektu}.	W-08-0196:svedočanstvu|W-08-0224:gotovini|W-08-0219:maturi	
+S	W-08-0027-S2	{Projekat} traje još samo dve nedelje.	W-08-0219:matura|W-08-0224:gotovina|W-08-0101:uređaj	
+F	F-W-08-0027-1	Planirani poduhvat s ciljem na kojem se radi određeno vreme.
+
+W-08-0028	prodaja	prodaja	z	brodaja|prodajja|prodaya	
+S	W-08-0028-S1	{Prodaja} automobila ove godine dobro ide.	W-08-0130:mapa|W-08-0220:sastav|W-08-0184:životopis	
+S	W-08-0028-S2	{Prodaja} ulaznica počinje sutra rano.	W-08-0130:mapa|W-08-0223:novčanica|W-08-0220:sastav	
+F	F-W-08-0028-1	Predaja robe kupcima za novac, na primer automobila u autosalonu.
+
+W-08-0029	kupac	kupac	m	kupaz|kupać|kubac	
+S	W-08-0029-S1	{Kupac} plaća robu na blagajni.	W-08-0130:mapa|W-08-0220:sastav|W-08-0184:životopis	
+S	W-08-0029-S2	{Kupac} pita za cenu.	W-08-0223:novčanica|W-08-0121:kontakt|W-08-0131:kanal	
+F	F-W-08-0029-1	Osoba koja u prodavnici nešto plati i ponese.
+
+W-08-0030	usluga	usluga	z	usluka|uslluga|uzluga	ovdje privredna usluga, ne usluga kao uslužnost prijatelju
+S	W-08-0030-S1	{Usluga} košta deset evra mesečno.	W-08-0210:gramatika|W-08-0073:red|W-08-0207:hemija	
+S	W-08-0030-S2	Banka uvodi {uslugu}.	W-08-0210:gramatiku|W-08-0133:miša|W-08-0207:hemiju	
+F	F-W-08-0030-1	Posao koji firma obavlja za klijente, na primer čišćenje ili popravak, umesto isporuke robe.
+
+W-08-0031	učenik	učenik	m	učenig|učennik|učenić	
+S	W-08-0031-S1	{Učenik} radi zadaću.	W-08-0061:cena|W-08-0084:tekst|W-08-0057:slovo	
+S	W-08-0031-S2	Svaki {učenik} ima svesku.	W-08-0340:cent|W-08-0084:tekst|W-08-0060:evro	
+F	F-W-08-0031-1	Dete koje svakog dana ide na nastavu i radi domaće zadatke.
+
+W-08-0032	učenica	učenica	z	učenića|učennica|učeniza	
+S	W-08-0032-S1	{Učenica} naglas čita tekst.	W-08-0062:račun|W-08-0263:potpis|W-08-0201:ploča	
+S	W-08-0032-S2	Moja sestra je {učenica} s dobrim ocenama.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0201:ploča	
+F	F-W-08-0032-1	Devojčica koja svakog dana ide na nastavu i radi domaće zadatke.
+
+W-08-0033	student	student	m	studend|studennt|studen	
+S	W-08-0033-S1	{Student} uči u biblioteci.	W-08-0061:cena|W-08-0084:tekst|W-08-0340:cent	
+S	W-08-0033-S2	{Student} pita profesora.	W-08-0061:cena|W-08-0340:cent|W-08-0057:slovo	
+F	F-W-08-0033-1	Mladić koji uči na univerzitetu.
+
+W-08-0034	studentkinja	studentkinja	z	studendica|studenica|studentiza	
+S	W-08-0034-S1	{Studentkinja} stanuje u studentskom domu.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0062:račun	
+S	W-08-0034-S2	Ona je {studentkinja} i puno uči.	W-08-0201:ploča|W-08-0043:stranica|W-08-0118:pozivnica	
+F	F-W-08-0034-1	Mlada žena koja uči na univerzitetu.
+
+W-08-0035	razred	razred	m	razret|razzred|rasred	
+S	W-08-0035-S1	U {razredu} nas je trideset učenika.	W-08-0263:potpisu|W-08-0346:broju telefona|W-08-0201:ploči	
+S	W-08-0035-S2	Idem u {razred} broj tri.	W-08-0346:broj telefona|W-08-0201:ploču|W-08-0043:stranicu	
+F	F-W-08-0035-1	Grupa dece koja zajedno uče u školi; takođe i školska godina.
+
+W-08-0036	nastava	nastava	z	nastaba|nastawa|nasstava	
+S	W-08-0036-S1	{Nastava} u školi počinje u osam sati.	W-08-0223:novčanica|W-08-0130:mapa|W-08-0066:popust	
+S	W-08-0036-S2	Danas {nastava} otpada zbog bolesti.	W-08-0223:novčanica|W-08-0130:mapa|W-08-0066:popust	
+F	F-W-08-0036-1	Vreme u školi u kojem nastavnici učenike nečemu podučavaju.
+
+W-08-0037	predmet	predmet	m	predmed|pretmet|predmett	ovdje školski predmet, ne stvar
+S	W-08-0037-S1	U školi najviše volim biologiju kao {predmet}.	W-08-0101:uređaj|W-08-0224:gotovina|W-08-0099:mreža	
+S	W-08-0037-S2	Danas na prvom času imaš {predmet}. Koji?	W-08-0224:gotovinu|W-08-0099:mrežu|W-08-0182:intervju	
+F	F-W-08-0037-1	Oblast u školi poput matematike ili sporta koja stoji u rasporedu časova.
+
+W-08-0038	ispit	ispit	m	ispid|ispitt|isbit	
+S	W-08-0038-S1	Sutra imam {ispit} iz matematike.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0062:račun	
+S	W-08-0038-S2	Dobro je položio {ispit}.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0201:ploču	
+F	F-W-08-0038-1	Službena provera znanja koju treba položiti, na primer na kraju škole.
+
+W-08-0039	test	test	m	tesd|tesst|thest	
+S	W-08-0039-S1	Sutra pišemo {test} iz engleskog.	W-08-0061:cenu|W-08-0340:cent|W-08-0527:mesto stanovanja	
+S	W-08-0039-S2	Na {testu} je sve bilo lako i kratko.	W-08-0057:slovu|W-08-0340:centu|W-08-0061:ceni	
+F	F-W-08-0039-1	Kratka pisana provera na času koja pokazuje šta se zna.
+
+W-08-0040	zadaća	zadaća	z	zadača|zadaćća|sadaća	
+S	W-08-0040-S1	Svaki dan radim {zadaću}.	W-08-0201:ploču|W-08-0346:broj telefona|W-08-0263:potpis	
+S	W-08-0040-S2	Za {zadaću} danas treba puno vremena.	W-08-0004:karticu|W-08-0011:firmu|W-08-0328:miša	
+F	F-W-08-0040-1	Ono što učenici posle nastave kod kuće moraju da urade za školu.
+
+W-08-0041	ocena	ocena	z	ocijena|očjena|ocjenna	u primeru je peticа najbolja ocena (HR 1-5); u DE je 1 najbolja
+S	W-08-0041-S1	Iz matematike sam dobio {ocenu} pet.	W-08-0073:red|W-08-0133:miša|W-08-0207:hemiju	
+S	W-08-0041-S2	Na svedočanstvu {ocena} nažalost razočarava.	W-08-0133:miš|W-08-0073:red|W-08-0126:najamnina	
+F	F-W-08-0041-1	Broj kojim učitelj vrednuje uspeh učenika.
+
+W-08-0042	studij	studij	m	studjij|stuidij|studiij	
+S	W-08-0042-S1	{Studij} na ovom univerzitetu traje tri godine.	W-08-0224:gotovina|W-08-0101:uređaj|W-08-0099:mreža	
+S	W-08-0042-S2	Posle {studija} želi da radi u inostranstvu.	W-08-0224:gotovine|W-08-0101:uređaja|W-08-0099:mreže	
+F	F-W-08-0042-1	Nekoliko godina učenja na univerzitetu, na primer medicine ili prava.
+
+W-08-0043	stranica	stranica	z	stranića|stranjica|strannica	ovdje stranica knjige, ne veb-stranica
+S	W-08-0043-S1	Pročitajte naglas {stranicu} u knjizi.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0201:ploču	
+S	W-08-0043-S2	Kad okreneš list, na {stranici} se nalazi slika.	W-08-0328:mišu|W-08-0011:firmi|W-08-0001:jeziku	
+F	F-W-08-0043-1	Numerisana površina lista u knjizi ili svesci.
+
+W-08-0044	stranica	stranica	z	stranika|stranicca|strranica	ovdje internet-stranica, ne stranica knjige
+S	W-08-0044-S1	Kod nas na {stranici} nalazite sve informacije.	W-08-0222:kovanici|W-08-0133:mišu|W-08-0073:redu	
+S	W-08-0044-S2	{Stranica} se danas učitava vrlo sporo.	W-08-0222:kovanica|W-08-0073:red|W-08-0210:gramatika	
+F	F-W-08-0044-1	Mesto na internetu s tekstovima i slikama koje se otvara putem adrese u pregledaču.
+
+W-08-0045	odgovor	odgovor	m	otgovor|odgovvor|odgowor	
+S	W-08-0045-S1	Učitelj je pohvalio {odgovor} na pitanje.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0201:ploču	
+S	W-08-0045-S2	On ne daje {odgovora} na moje pitanje.	W-08-0346:broja telefona|W-08-0263:potpisa|W-08-0201:ploče	
+F	F-W-08-0045-1	Ono što se kaže ili napiše kad neko postavi pitanje.
+
+W-08-0046	vežba	vežba	z	vešba|vežbba|vežpa	
+S	W-08-0046-S1	Danas radimo {vežbu} iz gramatike.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0011:firmu	
+S	W-08-0046-S2	U svim {vežbama} ima po deset rečenica.	W-08-0346:brojevima telefona|W-08-0263:potpisima|W-08-0011:firmama	
+F	F-W-08-0046-1	Zadatak koji se radi više puta da bi se nešto bolje znalo.
+
+W-08-0047	primer	primer	m	primer|primijer|primerr	
+S	W-08-0047-S1	To je {primer} uljudnosti.	W-08-0194:učionica|W-08-0262:obrazac|W-08-0203:rečnik	
+S	W-08-0047-S2	Daj mi, molim te, {primer} za tu reč.	W-08-0071:paket|W-08-0194:učionicu|W-08-0398:abecedu	
+F	F-W-08-0047-1	Pojedinačan slučaj koji pokazuje kako je nešto mišljeno ili kako izgleda.
+
+W-08-0048	greška	greška	z	grežka|greškka|grješka	
+S	W-08-0048-S1	U diktatu sam napravio nekoliko {grešaka}.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+S	W-08-0048-S2	U testu je bilo samo nekoliko {grešaka}.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+F	F-W-08-0048-1	Nešto netačno što se učinilo u zadatku.
+
+W-08-0049	znanje	znanje	s	znannje|snanje|znanjie	
+S	W-08-0049-S1	{Znanje} o istoriji kod njega zadivljuje.	W-08-0101:uređaj|W-08-0224:gotovina|W-08-0099:mreža	
+S	W-08-0049-S2	{Znanje} iz knjige joj pomaže na ispitu.	W-08-0099:mreža|W-08-0224:gotovina|W-08-0098:video	
+F	F-W-08-0049-1	Sve što čovek ima u glavi, na primer o jezicima ili istoriji.
+
+W-08-0050	obrazovanje	obrazovanje	s	obrazovaje|obrazowanje|obrasovanje	
+S	W-08-0050-S1	Za budućnost dece važno je {obrazovanje}.	W-08-0180:smena|W-08-0186:odeljenje|W-08-0254:valuta	
+S	W-08-0050-S2	U ovoj zemlji niko ne plaća {obrazovanje}.	W-08-0254:valutu|W-08-0188:proizvodnju|W-08-0238:siromaštvo	
+F	F-W-08-0050-1	Znanje i umeće koje se stiče u školi i na studijama.
+
+W-08-0051	učenje	učenje	s	ućenje|učjenje|učenie	
+S	W-08-0051-S1	{Učenje} mi je u grupi lakše.	W-08-0224:gotovina|W-08-0101:uređaj|W-08-0099:mreža	
+S	W-08-0051-S2	Pri {učenju} rado slušam tihu muziku.	W-08-0224:gotovini|W-08-0101:uređaju|W-08-0099:mreži	
+F	F-W-08-0051-1	Kad neko pamti nove reči ili činjenice kako bi ih kasnije znao.
+
+W-08-0052	matematika	matematika	z	matemtika|matematikka|matemmatika	
+S	W-08-0052-S1	Danas učimo {matematiku} kod gospođe Huber.	W-08-0263:potpis|W-08-0346:broj telefona|W-08-0062:račun	
+S	W-08-0052-S2	Mnogoj deci {matematika} zadaje teškoće.	W-08-0346:broj telefona|W-08-0118:pozivnica|W-08-0201:ploča	
+F	F-W-08-0052-1	Školski predmet u kojem se računa brojevima.
+
+W-08-0053	istorija	istorija	z	istorja|istoriija|istorija	ne priča, nego prošlost i njeno proučavanje (istorija Srbije)
+S	W-08-0053-S1	Učimo {istoriju} Srbije.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0201:ploču	
+S	W-08-0053-S2	Iz {istorije} imam dobru ocenu.	W-08-0346:broja telefona|W-08-0263:potpisa|W-08-0201:ploče	
+F	F-W-08-0053-1	Školski predmet o prošlosti, o kraljevima, ratovima i ranijim vremenima.
+
+W-08-0054	muzika	muzika	z	muzka|muzicka|mužika	
+S	W-08-0054-S1	Rado slušam {muziku} na sav glas.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0201:ploču	
+S	W-08-0054-S2	{Muzika} u kafiću svira vrlo tiho.	W-08-0346:broj telefona|W-08-0263:potpis|W-08-0201:ploča	
+F	F-W-08-0054-1	Umetnost od tonova i melodija koje se samo slušaju, na primer na radiju.
+
+W-08-0055	reč	reč	z	rec|reč|rečč	
+S	W-08-0055-S1	Ovo još ne znam: {reč}.	W-08-0071:paket|W-08-0194:učionica|W-08-0262:obrazac	
+S	W-08-0055-S2	Napiši {reč} na tablu.	W-08-0071:paket|W-08-0194:učionicu|W-08-0089:televiziju	
+F	F-W-08-0055-1	Mala jedinica od slova koja ima značenje, kao kuća ili drvo.
+
+W-08-0056	rečenica	rečenica	z	recenica|rečenića|rečennica	
+S	W-08-0056-S1	Napiši, molim te, {rečenicu} s ovom rečju.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0061:cenu	
+S	W-08-0056-S2	{Rečenica} ima samo pet reči.	W-08-0378:taksist|W-08-0496:vozač autobusa|W-08-0340:cent	
+F	F-W-08-0056-1	Više reči s glagolom koje čine izjavu i završavaju se tačkom.
+
+W-08-0057	slovo	slovo	s	slovo|zlovo|sllovo	slovo: znak azbuke, ne pismo
+S	W-08-0057-S1	Kako se zove {slovo} iza A?	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekar	
+S	W-08-0057-S2	M je {slovo} na trinaestom mestu u nemačkoj azbuci.	W-08-0496:vozač autobusa|W-08-0378:taksista|W-08-0150:frizer	
+F	F-W-08-0057-1	Pojedinačni pisani znak kao A, B ili C.
+
+W-08-0058	nauka	nauka	z	naukа|nauga|naukka	
+S	W-08-0058-S1	Od škole se zanima za {nauku} i tehniku.	W-08-0254:valutu|W-08-0064:porez|W-08-0180:smenu	
+S	W-08-0058-S2	U medicini je {nauka} postigla velik napredak.	W-08-0180:smena|W-08-0254:valuta|W-08-0226:rata	
+F	F-W-08-0058-1	Sistematsko proučavanje i time stečeno znanje o svetu.
+
+W-08-0059	novac	novac	m	novas|novacc|novać	
+S	W-08-0059-S1	Nemam {novca} i ne mogu ništa da kupim.	W-08-0194:učionice|W-08-0398:abecede|W-08-0089:televizije	
+S	W-08-0059-S2	On svakog meseca štedi nešto {novca}.	W-08-0194:učionice|W-08-0398:abecede|W-08-0262:obrasca	
+F	F-W-08-0059-1	Kovanice i novčanice kojima se plaća.
+
+W-08-0060	evro	evro	m	ojro|evroo|evrro	
+S	W-08-0060-S1	Hleb košta dva {evra}.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+S	W-08-0060-S2	Kafa košta tri {evra} i pedeset centi.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0527:mesta stanovanja	
+F	F-W-08-0060-1	Zajednička valuta kojom se plaća u mnogim zemljama EU.
+
+W-08-0061	cena	cena	z	cjena|cenna|cna	
+S	W-08-0061-S1	Zaprepašćen sam {cenom} košulje.	W-08-0378:taksistom|W-08-0496:vozačem autobusa|W-08-0314:pekarom	
+S	W-08-0061-S2	Koliko iznosi {cena} ovog hleba?	W-08-0378:taksist|W-08-0496:vozač autobusa|W-08-0057:slovo	
+F	F-W-08-0061-1	Iznos koji košta roba.
+
+W-08-0062	račun	račun	m	raćun|računn|rašun	ovdje račun za plaćanje, ne bankovni račun
+S	W-08-0062-S1	Konobar nam donosi {račun}.	W-08-0346:broj telefona|W-08-0201:ploču|W-08-0035:razred	
+S	W-08-0062-S2	{Račun} nam stiže poštom kući.	W-08-0201:ploča|W-08-0035:razred|W-08-0328:miš	
+F	F-W-08-0062-1	Listić na kojem piše koliko se mora platiti u restoranu.
+
+W-08-0063	račun	račun	m	raćun|rračun|računn	ovdje bankovni račun, ne račun za plaćanje
+S	W-08-0063-S1	Uplaćujem novac na {račun} na svoje ime.	W-08-0101:uređaj|W-08-0099:mrežu|W-08-0098:video	
+S	W-08-0063-S2	Na {računu} mi je ostalo samo malo novca.	W-08-0202:udžbeniku|W-08-0199:gimnaziji|W-08-0216:semestru	
+F	F-W-08-0063-1	Mesto vođeno u banci na koje se, na primer, doznačuje plata.
+
+W-08-0064	porez	porez	m	pores|porec|poress	
+S	W-08-0064-S1	Svake godine moramo državi da platimo {porez}.	W-08-0198:predavanje|W-08-0188:proizvodnju|W-08-0238:siromaštvo	
+S	W-08-0064-S2	U januaru su povisili {porez} na cigarete.	W-08-0198:predavanje|W-08-0180:smenu|W-08-0102:tehnologiju	
+F	F-W-08-0064-1	Novac koji građani i firme redovno moraju plaćati državi.
+
+W-08-0065	troškovi	trošak	m	trošćovi|trošgovi|troškovvi	
+S	W-08-0065-S1	{Troškovi} za stan nas jako opterećuju.	W-08-0222:kovanice|W-08-0073:redovi|W-08-0078:popisi	
+S	W-08-0065-S2	Zbog {troškova} ne idemo na odmor.	W-08-0222:kovanica|W-08-0078:popisa|W-08-0133:miševa	
+F	F-W-08-0065-1	Novac koji se mora izdvojiti za nešto, na primer za stan i struju.
+
+W-08-0066	popust	popust	m	popusd|poppust|pobust	
+S	W-08-0066-S1	Kad se kupe dva para pantalona, dobija se {popust}.	W-08-0130:mapa|W-08-0220:sastav|W-08-0184:životopis	
+S	W-08-0066-S2	{Popust} važi samo do subote.	W-08-0160:slikar|W-08-0156:poštar|W-08-0130:mapa	
+F	F-W-08-0066-1	Kad prodavac snizi cenu za nekoliko procenata.
+
+W-08-0067	ponuda	ponuda	z	ponuta|ponudda|bonuda	
+S	W-08-0067-S1	{Ponuda} važi samo do sutra.	W-08-0101:uređaj|W-08-0216:semestar|W-08-0202:udžbenik	
+S	W-08-0067-S2	U supermarketu danas {ponuda} posebno mami kupce.	W-08-0216:semestar|W-08-0202:udžbenik|W-08-0199:gimnazija	
+F	F-W-08-0067-1	Ono što prodavnica predlaže kupcima za kupovinu po određenoj ceni.
+
+W-08-0068	kupovina	kupovina	z	kupovinna|kupowina|kuppovina	
+S	W-08-0068-S1	{Kupovina} u supermarketu meni dugo traje.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+S	W-08-0068-S2	Posle {kupovine} nosimo kesе.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0527:mesta stanovanja	
+F	F-W-08-0068-1	Nabavljanje robe u prodavnicama za novac.
+
+W-08-0069	proizvod	proizvod	m	proizvot|proisvod|proizvood	
+S	W-08-0069-S1	{Proizvod} se izrađuje u Nemačkoj.	W-08-0216:semestar|W-08-0199:gimnazija|W-08-0182:intervju	
+S	W-08-0069-S2	{Proizvod} se može kupiti u svakoj prodavnici.	W-08-0216:semestar|W-08-0182:intervju|W-08-0199:gimnazija	
+F	F-W-08-0069-1	Roba koja se izrađuje u fabrici pa se prodaje.
+
+W-08-0070	veličina	veličina	z	velićina|veličinna|velična	ovdje veličina odeće ili predmeta, ne telesna visina
+S	W-08-0070-S1	Recite mi {veličinu} svojih cipela.	W-08-0210:gramatiku|W-08-0133:miša|W-08-0126:najamninu	
+S	W-08-0070-S2	Ova jakna postoji samo u {veličini} M.	W-08-0133:mišu|W-08-0073:redu|W-08-0092:seriji	
+F	F-W-08-0070-1	Oznaka poput S, M ili L koja pokazuje odgovara li odeća.
+
+W-08-0071	paket	paket	m	pakett|paked|baket	
+S	W-08-0071-S1	Danas smo primili {paket}.	W-08-0194:učionicu|W-08-0398:abecedu|W-08-0089:televiziju	
+S	W-08-0071-S2	Šaljem baki {paket}.	W-08-0194:učionicu|W-08-0398:abecedu|W-08-0089:televiziju	
+F	F-W-08-0071-1	Dobro zatvorena kutija koju poštar donosi do vrata.
+
+W-08-0072	vrednost	vrednost	z	vrednos|vrijednost|vridnost	
+S	W-08-0072-S1	Danas {vrednost} stare kuće jako raste.	W-08-0264:pečat|W-08-0192:klijent|W-08-0166:čuvar	
+S	W-08-0072-S2	Ova slika za mene ima puno {vrednosti}.	W-08-0105:advokata|W-08-0264:pečata|W-08-0192:klijenata	
+F	F-W-08-0072-1	Koliko nešto košta ili znači nekome.
+
+W-08-0073	red	red	m	redd|ret|rjed	ovdje niz ljudi koji čekaju, ne poredak ni redak
+S	W-08-0073-S1	Na blagajni stoji {red} do vrata.	W-08-0133:miš|W-08-0210:gramatika|W-08-0044:stranica	
+S	W-08-0073-S2	Čekamo u {redu} pred bioskopom.	W-08-0210:gramatici|W-08-0207:hemiji|W-08-0126:najamnini	
+F	F-W-08-0073-1	Ljudi koji na blagajni stoje jedan iza drugog i čekaju dok ne budu posluženi.
+
+W-08-0074	dokument	dokument	m	dokumet|dockument|dokumend	
+S	W-08-0074-S1	Molim potpišite {dokument} ovde dole.	W-08-0101:uređaj|W-08-0216:semestar|W-08-0099:mrežu	
+S	W-08-0074-S2	Pasoš je jedan od najvažnijih {dokumenata}.	W-08-0216:semestara|W-08-0099:mreža|W-08-0199:gimnazija	
+F	F-W-08-0074-1	Važan službeni papir, na primer ugovor ili isprava.
+
+W-08-0075	zahtev	zahtev	m	zahtjev|zahtev|zahtijev	ovdje službeni pisani zahtev kancelariji, ne pravo na nešto
+S	W-08-0075-S1	Podneo sam {zahtev} za vizu.	W-08-0166:čuvara|W-08-0232:potrošnju|W-08-0190:izvoz	
+S	W-08-0075-S2	Kancelarija je nažalost odbila {zahtev}.	W-08-0170:voditelja|W-08-0162:arhitekta|W-08-0154:poljoprivrednika	
+F	F-W-08-0075-1	Pisana molba upućena organu vlasti, na primer za dobijanje vize.
+
+W-08-0076	rok	rok	m	rock|rokk|rohk	
+S	W-08-0076-S1	U petak ističe {rok} za prijavu.	W-08-0064:porez|W-08-0254:valuta|W-08-0209:književnost	
+S	W-08-0076-S2	Imamo samo {rok} od tri dana.	W-08-0238:siromaštvo|W-08-0187:industriju|W-08-0214:teoriju	
+F	F-W-08-0076-1	Najkasniji trenutak do kojeg nešto mora biti završeno.
+
+W-08-0077	datum	datum	m	datumm|datun|dattum	
+S	W-08-0077-S1	Možeš li mi reći {datum} današnjeg dana?	W-08-0089:televiziju|W-08-0100:internet|W-08-0097:fotografiju	
+S	W-08-0077-S2	Napiši, molim te, {datum} ispod pisma.	W-08-0194:učionicu|W-08-0071:paket|W-08-0089:televiziju	
+F	F-W-08-0077-1	Podatak o danu, mesecu i godini, na primer 2. decembar.
+
+W-08-0078	spisak	spisak	m	spiskk|spizak|spisag	ovdje popis, ne spisak tema ni lista
+S	W-08-0078-S1	Pišem {spisak} za kupovinu.	W-08-0133:miša|W-08-0073:red|W-08-0207:hemiju	
+S	W-08-0078-S2	Tvoje ime nije na {spisku}.	W-08-0133:mišu|W-08-0207:hemiji|W-08-0126:najamnini	
+F	F-W-08-0078-1	Stvari koje se zapisuju jedna ispod druge, na primer za kupovinu.
+
+W-08-0079	podatak	podatak	m	podadak|podatag|potatak	
+S	W-08-0079-S1	Ovde unesite svoje lične {podatke}.	W-08-0227:kamate|W-08-0228:dugove|W-08-0258:režije	
+S	W-08-0079-S2	Na serveru se čuvaju {podaci}.	W-08-0227:kamate|W-08-0228:dugovi|W-08-0258:režije	
+F	F-W-08-0079-1	Pojedinačne informacije poput imena, adrese ili broja telefona neke osobe.
+
+W-08-0080	informacija	informacija	z	informacia|informasija|informaćija	
+S	W-08-0080-S1	{Informacija} u pismu mnogo znači.	W-08-0328:miš|W-08-0011:firma|W-08-0201:ploča	
+S	W-08-0080-S2	Daje mi {informaciju} od velike važnosti.	W-08-0328:miša|W-08-0011:firmu|W-08-0201:ploču	
+F	F-W-08-0080-1	Znanje o nečemu što se dobije ili traži, na primer na šalteru.
+
+W-08-0081	sadržaj	sadržaj	m	sadržaj|satržaj|sadršaj	
+S	W-08-0081-S1	Jako volim {sadržaj} te knjige.	W-08-0237:bogatstvo|W-08-0190:izvoz|W-08-0232:potrošnju	
+S	W-08-0081-S2	Možeš li mi objasniti {sadržaj} pisma?	W-08-0190:izvoz|W-08-0166:čuvara|W-08-0237:bogatstvo	
+F	F-W-08-0081-1	Ono što se nalazi unutar spremnika ili knjige.
+
+W-08-0082	služba	služba	z	slušba|službba|služpa	
+S	W-08-0082-S1	U svako doba možete nazvati {službu} za hitne slučajeve.	W-08-0190:izvoz|W-08-0264:pečat|W-08-0260:iznos	
+S	W-08-0082-S2	Moj brat radi u {službi} grada.	W-08-0264:pečatu|W-08-0232:potrošnji|W-08-0237:bogatstvu	
+F	F-W-08-0082-1	Ustanova koja za ljude obavlja neki zadatak, na primer hitni poziv.
+
+W-08-0083	naslov	naslov	m	naslof|nazlov|nasllov	ovdje naslov iznad teksta, ne naslov knjige ni titula
+S	W-08-0083-S1	{Naslov} teksta zauzima ceo red.	W-08-0222:kovanica|W-08-0133:miš|W-08-0126:najamnina	
+S	W-08-0083-S2	Iznad teksta stoji {naslov} od samo dve reči.	W-08-0133:miš|W-08-0126:najamnina|W-08-0207:hemija	
+F	F-W-08-0083-1	Kratki red velikim slovima iznad teksta koji pokazuje o čemu je reč.
+
+W-08-0084	tekst	tekst	m	tekts|teskt|tekstt	
+S	W-08-0084-S1	Pročitajte, molim, {tekst} na desetoj stranici.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+S	W-08-0084-S2	U {tekstu} je sve kratko i jednostavno.	W-08-0378:taksistu|W-08-0496:vozaču autobusa|W-08-0314:pekaru	
+F	F-W-08-0084-1	Više napisanih rečenica koje zajedno nešto pripovedaju ili objašnjavaju.
+
+W-08-0085	poruka	poruka	z	poruca|porukka|boruka	ovdje kratka poslata poruka (SMS, čet)
+S	W-08-0085-S1	Poslaću ti odmah {poruku}.	W-08-0328:miša|W-08-0011:firmu|W-08-0201:ploču	
+S	W-08-0085-S2	Jesi li na mobilnom video {poruku} od mene?	W-08-0328:miša|W-08-0011:firmu|W-08-0201:ploču	
+F	F-W-08-0085-1	Kratak napisani tekst koji se mobilnim telefonom šalje nekome.
+
+W-08-0086	dogovor	dogovor	m	dogovorr|dokovor|dogowor	ovdje sporazum dviju strana, ne dogovoreni sastanak
+S	W-08-0086-S1	Postigli smo {dogovor} o najamnini.	W-08-0133:miša|W-08-0207:hemiju|W-08-0222:kovanicu	
+S	W-08-0086-S2	{Dogovor} važi za obe strane.	W-08-0133:miš|W-08-0207:hemija|W-08-0073:red	
+F	F-W-08-0086-1	Sporazum između dve strane oko kojeg su se obe složile.
+
+W-08-0087	članak	članak	m	članag|člannak|člaanak	ovdje novinski tekst, ne član zakona
+S	W-08-0087-S1	Upravo čitam {članak} u novinama.	W-08-0130:mapu|W-08-0223:novčanicu|W-08-0131:kanal	
+S	W-08-0087-S2	{Članak} o vremenu ima samo nekoliko redova.	W-08-0130:mapa|W-08-0223:novčanica|W-08-0160:slikar	
+F	F-W-08-0087-1	Duži tekst u novinama o određenoj temi.
+
+W-08-0088	vest	vest	z	vjest|viest|vesd	
+S	W-08-0088-S1	Svi smo srećni zbog {vesti}.	W-08-0328:miša|W-08-0011:firme|W-08-0201:ploče	
+S	W-08-0088-S2	Nažalost, imam za tebe {vest}.	W-08-0201:ploču|W-08-0011:firmu|W-08-0035:razred	
+F	F-W-08-0088-1	Obaveštenje o aktuelnom događaju na radiju ili u novinama.
+
+W-08-0089	televizija	televizija	z	televisija|televizjia|televizzija	ovdje medij, ne uređaj (televizor)
+S	W-08-0089-S1	{Televizija} danas prikazuje fudbalsku utakmicu.	W-08-0071:paket|W-08-0194:učionica|W-08-0398:abeceda	
+S	W-08-0089-S2	Moja baka puno gleda {televiziju}.	W-08-0398:abecedu|W-08-0194:učionicu|W-08-0077:datum	
+F	F-W-08-0089-1	Medij koji emituje emisije koje se kod kuće gledaju na ekranu.
+
+W-08-0090	program	program	m	progam|programm|brogram	ovdje TV ili radijski kanal, ne računarski program ni emisija
+S	W-08-0090-S1	Film se prikazuje na {programu} broj jedan.	W-08-0071:paketu|W-08-0194:učionici|W-08-0398:abecedi	
+S	W-08-0090-S2	Svako veče gledam {program}.	W-08-0071:paket|W-08-0194:učionicu|W-08-0398:abecedu	
+F	F-W-08-0090-1	Jedan od kanala koji se uključuje na televizoru ili radiju.
+
+W-08-0091	program	program	m	progam|prohram|programm	ovdje računarski program, ne TV program
+S	W-08-0091-S1	Prvi put instaliram {program} na svoj računar.	W-08-0216:semestar|W-08-0199:gimnaziju|W-08-0202:udžbenik	
+S	W-08-0091-S2	S {programom} nažalost sve traje dugo.	W-08-0216:semestrom|W-08-0196:svedočanstvom|W-08-0224:gotovinom	
+F	F-W-08-0091-1	Softver koji se instalira na računar, na primer za pisanje.
+
+W-08-0092	serija	serija	z	serrija|sirija|zerija	ovdje TV serija, ne niz
+S	W-08-0092-S1	Ovu {seriju} gledam svako veče sa ženom.	W-08-0210:gramatiku|W-08-0207:hemiju|W-08-0126:najamninu	
+S	W-08-0092-S2	{Serija} ima već četiri sezone.	W-08-0210:gramatika|W-08-0207:hemija|W-08-0222:kovanica	
+F	F-W-08-0092-1	Priča na televiziji koja se prikazuje u mnogo nastavaka tokom nedelja.
+
+W-08-0093	film	film	m	fillm|fiml|philm	
+S	W-08-0093-S1	Večeras gledamo {film} u bioskopu.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+S	W-08-0093-S2	Na {filmu} je bilo dugo, ali jako lepo.	W-08-0378:taksistu|W-08-0496:vozaču autobusa|W-08-0314:pekaru	
+F	F-W-08-0093-1	Pokretne slike s radnjom koje se gledaju, na primer u bioskopu.
+
+W-08-0094	razgovor	razgovor	m	rasgovor|razgovorr|razgowor	
+S	W-08-0094-S1	Za {razgovor} s majkom trebalo je mnogo vremena.	W-08-0194:učionicu|W-08-0398:abecedu|W-08-0262:obrazac	
+S	W-08-0094-S2	U kafiću dugo vodimo {razgovor}.	W-08-0194:učionicu|W-08-0398:abecedu|W-08-0262:obrazac	
+F	F-W-08-0094-1	Razmena u kojoj dvoje ili više ljudi međusobno pričaju.
+
+W-08-0095	poziv	poziv	m	pozif|poziw|pozziv	ovdje telefonski poziv, ne pozivnica
+S	W-08-0095-S1	Dobio sam {poziv} od oca.	W-08-0378:taksista|W-08-0496:vozača autobusa|W-08-0314:pekara	
+S	W-08-0095-S2	{Poziv} traje samo jedan minut.	W-08-0378:taksista|W-08-0496:vozač autobusa|W-08-0314:pekar	
+F	F-W-08-0095-1	Kontakt u kojem se nekoga dopre telefonom i razgovara.
+
+W-08-0096	imejl	imejl	m	imejl|imial|imaill	
+S	W-08-0096-S1	Pišem šefu {imejl}.	W-08-0328:miša|W-08-0011:firmu|W-08-0035:razred	
+S	W-08-0096-S2	Jutros sam primio {imejl} od tebe.	W-08-0328:miša|W-08-0011:firmu|W-08-0035:razred	
+F	F-W-08-0096-1	Elektronsko pismo koje se šalje putem interneta.
+
+W-08-0097	fotografija	fotografija	z	fotografia|fotogravija|fotografjia	ovdje snimljena slika, ne fotografija kao umetnost
+S	W-08-0097-S1	Snimam {fotografiju} svoje porodice.	W-08-0194:učionicu|W-08-0398:abecedu|W-08-0089:televiziju	
+S	W-08-0097-S2	{Fotografija} visi na zidu.	W-08-0194:učionica|W-08-0071:paket|W-08-0089:televizija	
+F	F-W-08-0097-1	Nepomična slika koja se snima kamerom ili mobilnim telefonom.
+
+W-08-0098	video	video	m	wideo|vijdeo|vedio	
+S	W-08-0098-S1	Zajedno gledamo {video} i smejemo se.	W-08-0216:semestar|W-08-0224:gotovina|W-08-0202:udžbenik	
+S	W-08-0098-S2	{Video} traje samo tri minuta.	W-08-0216:semestar|W-08-0224:gotovina|W-08-0199:gimnazija	
+F	F-W-08-0098-1	Snimak s pokretnim slikama i zvukom koji se može gledati na mobilnom telefonu.
+
+W-08-0099	mreža	mreža	z	mreša|mrježa|mrežja	ovdje računarska ili mobilna mreža, ne ribarska
+S	W-08-0099-S1	Ovde nažalost nemam {mrežu} na telefonu.	W-08-0216:semestar|W-08-0224:gotovinu|W-08-0202:udžbenik	
+S	W-08-0099-S2	U hotelu {mreža} bez žica ne košta ništa.	W-08-0216:semestar|W-08-0224:gotovina|W-08-0196:svedočanstvo	
+F	F-W-08-0099-1	Sistem koji međusobno povezuje računare i mobilne telefone, na primer putem WLAN-a.
+
+W-08-0100	internet	internet	m	internett|intenet|internat	
+S	W-08-0100-S1	Na {internetu} nalazim mnogo informacija.	W-08-0398:abecedi|W-08-0262:obrascu|W-08-0194:učionici	
+S	W-08-0100-S2	Kod kuće imamo {internet} velike brzine.	W-08-0398:abecedu|W-08-0262:obrazac|W-08-0194:učionicu	
+F	F-W-08-0100-1	Svetski sistem koji međusobno povezuje računare.
+
+W-08-0101	uređaj	uređaj	m	uredjaj|uređay|uđeraj	
+S	W-08-0101-S1	{Uređaj} ne radi bez struje.	W-08-0216:semestar|W-08-0224:gotovina|W-08-0196:svedočanstvo	
+S	W-08-0101-S2	Za kuhinju sam upravo kupio {uređaj}.	W-08-0216:semestar|W-08-0196:svedočanstvo|W-08-0219:maturu	
+F	F-W-08-0101-1	Tehnički aparat, na primer mobilni telefon, štampač ili televizor.
+
+W-08-0102	tehnologija	tehnologija	z	tehnologia|tehnolgija|tehnollogija	
+S	W-08-0102-S1	Zahvaljujući {tehnologiji} domaćinstvo štedi puno energije.	W-08-0238:siromaštvu|W-08-0226:rati|W-08-0180:smeni	
+S	W-08-0102-S2	Naš svakodnevni život danas jako menja {tehnologija}.	W-08-0254:valuta|W-08-0064:porez|W-08-0180:smena	
+F	F-W-08-0102-1	Primena znanja u mašinama, uređajima i računarima.

@@ -10,7 +10,7 @@ type KatAntwortGruppe = { code: string; frage: Texte | null; antworten: { code: 
 type KatFrage = { code: string; texte: Record<string, { frage: string; grenzen: string | null }> | null };
 type DuellFrage = { code: string; typ: string; texte: Texte | null; optionen: { code: string; richtig: boolean; texte: Record<string, { text: string; erklaerung: string | null }> | null }[] };
 export type Stand = Record<Art, { gesamt: number; fertig: number }>;
-export type Zeile = { code: string; text: string; erklaerung?: string; unsicher: boolean; lern?: LernZeile; ui?: { schluessel: string; wert: UiWert } };
+export type Zeile = { code: string; text: string; erklaerung?: string; unsicher: boolean; lern?: LernZeile; ui?: { schluessel: string; wert: UiWert }; daten?: unknown }; // 79-05: daten = stavka prilagodbe izvora
 export type Pruefung = { gut: Zeile[]; unsicher: Zeile[]; fehlen: string[]; fremd: string[]; doppelt: string[]; leer: string[]; ungueltig: string[] };
 
 export const ARTEN: Art[] = ["katalog_antwort", "katalog_frage", "duell"]; // Einzeln (kopiranje)
@@ -304,10 +304,16 @@ export function lernSpeichernDaten(zeilen: Zeile[]) {
 // admin_netz_offen: zeilen = [{ code: "N:<igra>:<kolodvor>", name, texte: { de, hr?, en? } }], namen = { izvorni naziv: naziv na ciljnom jeziku }
 export type NetzPaket = { zeilen: { code: string; name: string; texte: Texte | null }[]; namen: Record<string, string> };
 
-export function netzPromptBauen(ziel: string, d: NetzPaket): { text: string; codes: string[] } {
-  const z = ziel.slice(0, 2);
-  const mehr = new Set(d.zeilen.flatMap((x) => QUELLEN.filter((s) => s !== z && x.texte?.[s]))).size > 1;
-  const quellen = QUELLEN.filter((s) => d.zeilen.some((x) => s !== z && x.texte?.[s])).map((s) => quellName[s]);
+// 79-02: izvor kolodvora = svi jezici u paketu (i jezik karte, npr. at, sr), ne samo de/hr/en; z = kod jezika u bazi (at, hr …)
+const NETZ_NAME: Record<string, string> = { at: "German (Austria)", ch: "German (Switzerland)", sr: "Serbian (Latin script)", bs: "Bosnian" };
+const netzQuelle = (s: string) => quellName[s] ?? NETZ_NAME[s] ?? englisch(s, "language");
+export function netzPromptBauen(ziel: string, d: NetzPaket, kod = ziel.slice(0, 2)): { text: string; codes: string[] } {
+  const z = kod;
+  const jezici = [...new Set(d.zeilen.flatMap((x) => Object.keys(x.texte ?? {}).filter((s) => s !== z && x.texte?.[s])))];
+  const mehr = jezici.length > 1;
+  const quellen = jezici.map(netzQuelle);
+  const quellText = (x: Texte | null, _z: string, mit: boolean) =>
+    jezici.filter((s) => x?.[s]).map((s) => (mit ? `${s}: ${x![s]}` : x![s])).join(" | ");
   // samo nazivi koji se u paketu spominju (manje tokena)
   const svi = d.zeilen.map((x) => `${x.name} ${Object.values(x.texte ?? {}).join(" ")}`).join(" ");
   const namen = Object.entries(d.namen).filter(([de]) => svi.includes(de));
@@ -328,6 +334,31 @@ export function netzPromptBauen(ziel: string, d: NetzPaket): { text: string; cod
     "",
     "INPUT:",
     ...d.zeilen.map((x) => `${x.code} (${x.name}) | ${quellText(x.texte, z, mehr)}`),
+  ].join("\n");
+  return { text, codes: d.zeilen.map((x) => x.code) };
+}
+
+// 79-02: izvorni tekstovi kolodvora nove karte (jezik karte) – KI piše 1–2 rečenice po kolodvoru (članak Wikipedije kao oslonac)
+export type NetzNeuPaket = { zeilen: { code: string; name: string; wikipedia: string | null; einwohner: number | null }[] };
+export function netzNeuPromptBauen(jezik: string, wiki: string, d: NetzNeuPaket): { text: string; codes: string[] } {
+  const text = [
+    "You write short texts for a quiz game about a train journey. The train passes through towns; for each town the player sees one or two sentences.",
+    `LANGUAGE: ${jezik} – natural everyday language as people in that country write it.`,
+    "TASK: For each town write one short text (max. 250 characters).",
+    "RULES:",
+    "1. One or two sentences: a surprising, true and well-known fact, a local speciality or what the town is famous for. Light, a little humorous, never mocking.",
+    `2. Only facts you are sure about (the ${wiki} Wikipedia article given in brackets is the reference). No numbers you are not sure of, nothing invented.`,
+    "3. Do not start with the town name, do not write “start”, “destination” or “welcome” – the game adds that itself.",
+    "4. Names of places, people and dishes as in that language.",
+    "5. Output EVERY code. If you are not sure about a fact, still write your best text and put ? in the last column.",
+    "EXAMPLES (German, same style):",
+    "Aachen | Printen, Kaiserdom und Öcher Platt, das selbst Kölner nicht verstehen. Drei Länder schafft man hier in einer Kaffeepause.",
+    "Augsburg | In der Fuggerei, der ältesten bestehenden Sozialsiedlung der Welt, kostet die Jahresmiete seit Jahrhunderten 0,88 Euro – plus drei Gebete am Tag.",
+    "OUTPUT: only TAB-separated lines, one per code, in the input order, no header, nothing else:",
+    "<code><TAB><text><TAB><? or empty>",
+    "",
+    "INPUT:",
+    ...d.zeilen.map((x) => `${x.code} | ${x.name}${x.einwohner ? ` | ${x.einwohner} inhabitants` : ""}${x.wikipedia ? ` | [${x.wikipedia}]` : ""}`),
   ].join("\n");
   return { text, codes: d.zeilen.map((x) => x.code) };
 }

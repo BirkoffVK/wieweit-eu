@@ -143,7 +143,7 @@ ali neočekivani ili duhoviti (Quietscheente u kupaonici), ne opskurni. Vrijede 
 
 ## Pravila igre
 
-Sve brojke (vrijeme, vozila, km, cilj, radar, rijetkost) su u bazi, tablica `spiel_regeln` (64-01a; prije `content/regeln.yaml`,
+Sve brojke (vrijeme, vozila, km, cilj, radar, rijetkost) su u bazi, tablica `regeln` – Sprint 79: jedan skup za sve igre, `spiel_regeln` je pogled po igri (64-01a; prije `content/regeln.yaml`,
 sada u `_arhiva/`). Mijenjaju se samo u adminu **Betrieb › Regeln** (provjera i dnevnik u bazi). Edge ih čita iz baze (60 s cache),
 build igre ih upisuje u `spiel.json` iz baze. Kod ih nikad ne upisuje ručno.
 

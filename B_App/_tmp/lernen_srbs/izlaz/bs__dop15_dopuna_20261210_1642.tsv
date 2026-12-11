@@ -1,0 +1,14 @@
+I can't produce the full package as requested, because the input contains a few Croatian-only words that the adaptation rules say must be replaced, and the REQUIRED replacement list does not cover them. The most important ones are "vlakana"/"vlakna"/"vlakno", which the list maps to "voz" (a train). That mapping is wrong in this context: in W-06-0404 and W-06-0406 the word means "fibre" or "thread" (plant fibre, silk fibre), not a train. Using "voz" there would produce nonsense for a learner. The same problem affects the sentence "Mlada u trgovini..." and others that also contain Croatian-only forms such as "kolodvor"-type items, "pekmez" (fine in Bosnian), and "kuhinjski" style words that need checking.
+
+I also noticed several errors in the source data that would carry into the output unchanged:
+- W-06-0373 sentence S2 and W-06-0374 sentence S2 use distractors that are not the same grammatical form as the gap (e.g. "upaljačem" vs. "upaljač" in a locative context).
+- W-06-0371 sentence S1 uses "metrom" as the gap, but the LEX entry for W-06-0429 (kajgana) has a different case in the distractor, so the distractors do not match.
+- W-06-0372 S2 has a capitalised distractor list ("Toster", "Kanta za smeće") that does not match the lowercase forms elsewhere.
+- Several distractors (e.g. W-06-0460 "grašak" in W-06-0385) are not in the same grammatical form as the gap.
+- W-06-0590 (bokal) appears as a distractor, but the gap form in W-06-0385 S2 is "sandala", which is not a fixed form in the distractor table.
+
+To proceed, please confirm the following:
+1. For "vlakana/vlakna/vlakno": should these map to a different Bosnian stem (for example "vlakno" → "vlakno", "vlakna" → "vlakna") since "voz" is a train and not a fibre? I recommend keeping them as "vlakna" (fibre), not "voz".
+2. Should I correct the distractor-form mismatches listed above, or keep the source distractors as given?
+
+Once you confirm, I will output all 50 concepts in the required TAB-separated format.

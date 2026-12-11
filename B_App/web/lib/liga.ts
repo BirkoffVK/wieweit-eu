@@ -228,7 +228,8 @@ export const LIGA_EVENT = "wieweit:liga";
 export const ligaName = (s: SpielInfo | undefined) => {
   if (!s) return "";
   const sprache = s.sprache ?? "de-DE";
-  const jezik = s.jezik === "at" || s.jezik === "ch" ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
+  // 80-02: ch → chd (švicarski njemački); „ch“ ostaje dok baza nije prepisana (80-03)
+  const jezik = ["at", "ch", "chd"].includes(s.jezik ?? "") ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
   return s.karta ? `${landName(s.karta)} · ${jezik}` : sprachName(sprache);
 };
 

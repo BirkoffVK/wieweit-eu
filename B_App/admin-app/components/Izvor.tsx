@@ -1,6 +1,6 @@
 "use client";
-// Sprint 78-07 (Č3 Novi izvor pitanja – jezik ili varijanta, npr. en-US, sr-RS, es-ES): čarobnjak preuzima sve što nije model; prijevod i
-// prilagodba ostaju u chatu po metodi prijevoda (A_Doku/AA_Strategija/wie-weit-metoda-prijevod-sadrzaja.md). Stanje iz baze (admin_izvor_stand).
+// Sprint 78-07 (Č3 Novi izvor pitanja – jezik ili varijanta, npr. en-US, sr-RS, es-ES). 79-05: prijevod / prilagodba promptom u koraku 5
+// (IzvorPrilagodba) – bez Claudea u chatu. Stanje iz baze (admin_izvor_stand).
 // 1 izvor (postojeći ili novi: admin_izvor_neu) · 2 polazni izvor i izdanje · 3 geografija (pravilo 11: kandidati admin_izvor_geografija,
 // označeno = izostavlja se) · 4 kopija (admin_izvor_kopieren: qa '00', bez odobrenja) · 5 prijevod / prilagodba (stanje) · 6 nazivi grupa ·
 // 7 odobrenje (admin_ed_freigabe_skupno, po grupi ili sve) · 8 izdanje gotovo (Vožnja i Duel) · 9 u igru (izvor igri istog jezika).
@@ -10,6 +10,8 @@ import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
+import IzvorJezici from "./IzvorJezici";
+import IzvorPrilagodba from "./IzvorPrilagodba";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
@@ -162,26 +164,53 @@ export default function Izvor() {
         setKorak={setKorak}
         slobodno={!!s}
         laeuft={laeuft}
-        izbor={korak > 1 && s ? <span><b>{t("admin.td_izabrano")}:</b> {s.izvor.id} · {s.izvor.name}{edAkt ? ` · ed_${edAkt}` : ""}</span> : undefined}
+        izbor={
+          korak > 1 && s ? (
+            // 79 (Kresimir 11. 12.): sve izabrano u prethodnim koracima
+            <span>
+              <b>{t("admin.td_izabrano")}:</b>{" "}
+              {[
+                `${s.izvor.id} · ${s.izvor.name}`,
+                `${t("admin.iz_f_sprache")}: ${s.izvor.sprache}`,
+                korak > 2 && von ? `${t("admin.iz_s_polazni")}: ${von}` : "",
+                edAkt ? `ed_${edAkt}` : "",
+                korak > 3 && ohne.size ? `${t("admin.iz_s_geo")}: −${fmtZahl(ohne.size)}` : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          ) : undefined
+        }
         dalje={{ ok: korak === 1 ? !!s : korak === 2 ? ima || (!!von && !!edAkt) : true }}
       >
         {/* 1 – izvor */}
         {korak === 1 && (
           <>
-            <div className="a-stapel">
-              {!opt && <p className="a-leise">{t("allgemein.laedt")}</p>}
-              {zgs.map((z) => (
-                <label key={z.id} className={izvor === z.id ? "a-pl-wahl an" : "a-pl-wahl"}>
-                  <input type="radio" name="iz-izvor" checked={izvor === z.id} onChange={() => (setIzvor(z.id), setEd(""), setVon(""))} />
-                  <span className="a-pl-info">
-                    <b>{z.id}</b> · {z.name}
-                    <span className="a-leise a-klein">
-                      {t("admin.iz_info", { sprache: z.sprache, n: fmtZahl(z.izdanja.reduce((a, x) => a + x.fragen, 0)), izdanja: z.izdanja.map((x) => `ed_${x.edition}`).join(", ") || "–" })}
-                    </span>
-                  </span>
-                </label>
-              ))}
+            {!opt && <p className="a-leise">{t("allgemein.laedt")}</p>}
+            {/* 79 (Kresimir 11. 12.): padajući izbornik umjesto kartica; podaci izabranog izvora ispod */}
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.iz_s_izvor")}</span>
+                <select value={izvor} onChange={(e) => (setIzvor(e.target.value), setEd(""), setVon(""))}>
+                  <option value="">–</option>
+                  {zgs.map((z) => (
+                    <option key={z.id} value={z.id}>
+                      {z.id} · {z.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
+            {(() => {
+              const z = zgs.find((x) => x.id === izvor);
+              return z ? (
+                <p className="a-hinweisbox">
+                  {t("admin.iz_info", { sprache: z.sprache, n: fmtZahl(z.izdanja.reduce((a, x) => a + x.fragen, 0)), izdanja: z.izdanja.map((x) => `ed_${x.edition}`).join(", ") || "–" })}
+                </p>
+              ) : null;
+            })()}
+            {/* 81-06: dodatni jezici izvora (igra s više jezika) */}
+            {izvor && <IzvorJezici key={izvor} izvor={izvor} />}
             <h4 className="a-zwischentitel">{t("admin.iz_neu_titel")}</h4>
             <div className="a-filter">
               {(
@@ -198,7 +227,7 @@ export default function Izvor() {
                 </label>
               ))}
               <div className="a-zeile-rechts">
-                <button type="button" className="a-knopf" disabled={laeuft || !/^[a-z]{2}-[A-Z]{2,4}$/.test(neu.id.trim()) || !/^[a-z]{2}$/i.test(neu.sprache.trim())} onClick={izvorNeu}>
+                <button type="button" className="a-knopf" disabled={laeuft || !/^[a-z]{2}-[A-Z]{2,4}$/.test(neu.id.trim()) || !/^[a-z]{2,3}$/i.test(neu.sprache.trim())} onClick={izvorNeu}>
                   {t("admin.iz_neu_knopf")}
                 </button>
               </div>
@@ -321,7 +350,33 @@ export default function Izvor() {
             ) : (
               <p className="a-leise">–</p>
             )}
-            <p className="a-hinweisbox">{t("admin.iz_prijevod_h", { izvor: s.izvor.id, ed: edAkt || "–" })}</p>
+            {/* 81-06: stanje prijevoda dodatnih jezika */}
+            <IzvorJezici key={`st-${izvor}`} izvor={izvor} samoStanje />
+            {/* 79 (Kresimir 11. 12.): prijevod se radi izvana – kvačica „prijevod je ispravan“ = sve pregledano, dalje */}
+            {iz && edAkt && iz.mit_text > 0 && (
+              <label className="a-pl-wahl an">
+                <input
+                  type="checkbox"
+                  checked={iz.pregledano >= iz.fragen}
+                  disabled={laeuft}
+                  onChange={(e) =>
+                    radnja(async () => {
+                      const r = await rpc<{ fragen: number; antworten: number }>("admin_izvor_prijevod_potvrdi", { p_izvor: izvor, p_ed: edAkt, p_ok: e.target.checked });
+                      return t(e.target.checked ? "admin.iz_potvrda_ok" : "admin.iz_potvrda_off", { fragen: fmtZahl(r.fragen), antworten: fmtZahl(r.antworten) });
+                    })
+                  }
+                />
+                <span className="a-pl-info">
+                  <b>{t("admin.iz_potvrda", { sprache: s.izvor.sprache })}</b>
+                  <span className="a-leise a-klein">{t("admin.iz_potvrda_h")}</span>
+                </span>
+              </label>
+            )}
+            <details>
+              <summary className="a-klein">{t("admin.iz_prompt_ovdje")}</summary>
+              <p className="a-leise a-klein">{t("admin.iz_prijevod_h", { izvor: s.izvor.id, ed: edAkt || "–" })}</p>
+              {iz && edAkt && <IzvorPrilagodba key={izvor + edAkt} izvor={izvor} sprache={s.izvor.sprache} ed={edAkt} von={von} gotovo={() => standLaden(izvor)} />}
+            </details>
             <div className="a-zeile">
               <Link className="a-knopf klein" href={`/editor/katalog/?zg=${encodeURIComponent(izvor)}&ed=${edAkt}`}>
                 {t("admin.ed_katalog")}

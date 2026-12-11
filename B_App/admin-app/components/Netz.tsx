@@ -403,7 +403,7 @@ export default function Netz() {
             <OrtText
               key={ort.id}
               texte={daten.texte?.[ort.id] ?? {}}
-              basis={(k.jezik ?? "de").slice(0, 2)}
+              basis={k.jezik ?? "de"} // 81-08: oznaka karte cijela (chd), ne prva dva slova
               ortName={ort.name}
               laeuft={laeuft}
               speichern={async (sprache, gruss, text, name) => {
@@ -542,10 +542,10 @@ function OrtText(p: {
           <input
             className="a-schmal"
             value={neu}
-            maxLength={2}
+            maxLength={3}
             onChange={(e) => setNeu(e.target.value.toLowerCase())}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && /^[a-z]{2}$/.test(neu)) {
+              if (e.key === "Enter" && /^[a-z]{2,3}$/.test(neu)) {
                 setSprache(neu);
                 setNeu("");
               }

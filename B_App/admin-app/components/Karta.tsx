@@ -1,6 +1,6 @@
 "use client";
-// Sprint 78-10 (Č2 Nova karta, npr. AT, CH, RS, BA …): stanje iz baze (admin_karta_spremnost). Prvo punjenje kolodvora (Wikidata) i dalje radi
-// Claude u chatu – čarobnjak pokazuje što je stiglo i što nedostaje.
+// Sprint 78-10 (Č2 Nova karta, npr. AT, CH, RS, BA …): stanje iz baze (admin_karta_spremnost). 79-01: kolodvori i veze bez Claudea (KartaMreza);
+// 79-02 … 04: nazivi (Wikidata), tekstovi (prompt), slike (Wikidata + Commons) – KartaSadrzaj.
 // 1 osnovno (šifra, naziv, zona, jezik karte, adresa stranica kolodvora → admin_karta_speichern) · 2 obris (Natural Earth iz obrisi_zemalja →
 // admin_karta_obris_iz_zemlje, ili učitavanje u Igre i karte) · 3 kolodvori i veze (povezanost) · 4 nazivi po jeziku · 5 tekstovi kolodvora ·
 // 6 slike · 7 pravila rute i rute · 8 objava mreže (Edge karta_objavi – polja, bez builda) · 9 pregled i aktiviranje.
@@ -10,8 +10,11 @@ import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
+import KartaMreza from "./KartaMreza";
+import { KartaNazivi, KartaSlike, KartaTekstovi, KartaZavicaj, type JezikKarte } from "./KartaSadrzaj";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
+import ZonaIzbor from "./ZonaIzbor";
 import { fmtDatum, fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
 
 type St = { stanje: "gotovo" | "nedostaje" | "ceka" };
@@ -44,7 +47,7 @@ const fehlerText = (e: unknown) => {
 export default function Karta() {
   const [korak, setKorak] = useKorak(SCHRITTE.length);
   const [karten, setKarten] = useState<{ kod: string; naziv: string; aktiv: boolean }[]>([]);
-  const [jezici, setJezici] = useState<{ kod: string; naziv: string }[]>([]);
+  const [jezici, setJezici] = useState<{ kod: string; naziv: string; ui_sprache: string | null }[]>([]);
   const [obrisi, setObrisi] = useState<Obris[]>([]);
   const [karta, setKarta] = useState("");
   const [sp, setSp] = useState<Sp | null>(null);
@@ -57,13 +60,13 @@ export default function Karta() {
   const grund = useCallback(async () => {
     const [k, j, o] = await Promise.all([
       sb().from("karte").select("kod, naziv, aktiv").order("reihenfolge").order("kod"),
-      sb().from("jezici").select("kod, naziv").order("reihenfolge"),
+      sb().from("jezici").select("kod, naziv, ui_sprache").order("reihenfolge"),
       rpc<Obris[]>("admin_obrisi_zemalja"),
     ]);
     if (k.error) throw new Error(k.error.message);
     if (j.error) throw new Error(j.error.message);
     setKarten((k.data ?? []) as { kod: string; naziv: string; aktiv: boolean }[]);
-    setJezici((j.data ?? []) as { kod: string; naziv: string }[]);
+    setJezici((j.data ?? []) as { kod: string; naziv: string; ui_sprache: string | null }[]);
     setObrisi(o ?? []);
   }, []);
   useEffect(() => {
@@ -137,6 +140,11 @@ export default function Karta() {
     ? [s.osnovno.stanje, s.obris.stanje, s.mreza.stanje, null, s.tekstovi.stanje, s.slike.stanje, s.trasa.stanje === "gotovo" && s.rute.stanje === "gotovo" ? "gotovo" : "nedostaje", s.objava.stanje, s.aktiv ? "gotovo" : "nedostaje"]
     : [];
   const netz = `/inhalte/netz/?karta=${encodeURIComponent(karta)}`;
+  const jk = (kod: string): JezikKarte => ({ kod, ui: jezici.find((j) => j.kod === kod)?.ui_sprache ?? kod });
+  const igreJezici = s ? jezikList.map(([j]) => j).filter((j) => j !== s.jezik).map(jk) : [];
+  const osvjezi = async () => {
+    await spLaden(karta);
+  };
   const trasaOk = Number(tr.min_km) > 0 && Number(tr.max_km) > Number(tr.min_km) && Number(tr.min_luft) > 0;
 
   return (
@@ -184,7 +192,7 @@ export default function Karta() {
               </label>
               <label>
                 <span>{t("admin.ka_f_zona")}</span>
-                <input value={neu.zona} placeholder="Europe/Vienna" onChange={(e) => setNeu({ ...neu, zona: e.target.value })} />
+                <ZonaIzbor value={neu.zona} onChange={(z) => setNeu({ ...neu, zona: z })} />
               </label>
               <label>
                 <span>{t("admin.ka_f_jezik")}</span>
@@ -205,7 +213,7 @@ export default function Karta() {
                 <button
                   type="button"
                   className="a-knopf"
-                  disabled={laeuft || !/^[A-Z]{2}$/.test(neu.kod) || !neu.jezik || karten.some((k) => k.kod === neu.kod)}
+                  disabled={laeuft || !/^[A-Z]{2}$/.test(neu.kod) || !neu.jezik || !neu.zona || karten.some((k) => k.kod === neu.kod)}
                   onClick={kartaNeu}
                 >
                   {t("admin.ka_neu_knopf")}
@@ -255,7 +263,18 @@ export default function Karta() {
               {s.mreza.izvan_mreze > 0 && <li>⚠️ {t("admin.ka_izvan", { n: fmtZahl(s.mreza.izvan_mreze) })}</li>}
               {s.mreza.bez_q > 0 && <li>{t("admin.ka_bez_q", { n: fmtZahl(s.mreza.bez_q) })}</li>}
             </ul>
-            <p className="a-hinweisbox">{t("admin.ka_mreza_h", { karta })}</p>
+            <KartaMreza
+              key={karta}
+              karta={karta}
+              wikiJezik={(jezici.find((j) => j.kod === s.jezik)?.ui_sprache ?? s.jezik).split("-")[0].toLowerCase()}
+              postojeci={s.mreza.kolodvori}
+              rute={s.rute.n}
+              gotovo={async (text) => {
+                await spLaden(karta);
+                setMeldung({ text });
+              }}
+            />
+            <p className="a-leise a-klein">{t("admin.ka_mreza_h", { karta })}</p>
             <Link className="a-knopf klein" href={netz}>
               {t("admin.app_netz")}
             </Link>
@@ -273,12 +292,10 @@ export default function Karta() {
               ))}
             </ul>
             <p className="a-leise a-klein">{t("admin.js_k_info")}</p>
+            <KartaNazivi key={karta} karta={karta} jezici={igreJezici} gotovo={osvjezi} />
             <div className="a-zeile">
               <Link className="a-knopf klein" href={netz}>
                 {t("admin.app_netz")}
-              </Link>
-              <Link className="a-knopf klein" href="/carobnjaci/jezik/">
-                {t("admin.js_tab")}
               </Link>
             </div>
           </>
@@ -294,13 +311,11 @@ export default function Karta() {
                 </li>
               ))}
             </ul>
-            <p className="a-hinweisbox">{t("admin.ka_tekstovi_h", { jezik: s.jezik })}</p>
+            <p className="a-leise a-klein">{t("admin.ka_tekstovi_h", { jezik: s.jezik })}</p>
+            <KartaTekstovi key={karta} karta={karta} izvorni={jk(s.jezik)} jezici={igreJezici} gotovo={osvjezi} />
             <div className="a-zeile">
               <Link className="a-knopf klein" href={netz}>
                 {t("admin.app_netz")}
-              </Link>
-              <Link className="a-knopf klein" href="/uebersetzung/">
-                {t("admin.app_ue_batch")}
               </Link>
             </div>
           </>
@@ -312,6 +327,7 @@ export default function Karta() {
             <ul className="a-klein">
               <li>{znak(s.slike.stanje)} {t("admin.ka_slike", { n: fmtZahl(s.slike.odobrene), von: fmtZahl(s.slike.kolodvori) })}</li>
             </ul>
+            <KartaSlike key={karta} karta={karta} gotovo={osvjezi} />
             <Link className="a-knopf klein" href={netz}>
               {t("admin.app_netz")}
             </Link>
@@ -385,6 +401,7 @@ export default function Karta() {
               </Link>
             </div>
             <p className="a-leise a-klein">{t("admin.ka_aktiv_h")}</p>
+            <KartaZavicaj key={karta} karta={karta} />
           </>
         )}
       </Carobnjak>

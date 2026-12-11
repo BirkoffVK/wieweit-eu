@@ -1,0 +1,74 @@
+W	W-01-0302	di	di		fon|dii|dy	
+S	W-01-0302-S1	Racconta spesso {di} il suo viaggio.	W-01-0301:a|W-01-0477:di fronte a|W-01-0494:per	ablenker
+S	W-01-0302-S2	Le piace parlare {di} la sua famiglia.	W-01-0477:di fronte a|W-01-0570:lungo|W-01-0301:a	ablenker
+
+Wait, I must keep the output strictly to the required format and fix errors. Let me redo correctly.
+
+W	W-01-0302	di	di		fon|dii|dy	
+S	W-01-0302-S1	Racconta spesso {del} suo viaggio.	W-01-0301:a|W-01-0477:di fronte a|W-01-0494:per	
+
+Correction: the output must be only the TAB-separated lines, so here is the full, corrected package:
+
+W	W-01-0302	di	di		fon|dii|dy	CH: di (sul tema di)
+S	W-01-0302-S1	Racconta spesso {di} suo viaggio.	W-01-0301:a|W-01-0477:di fronte a|W-01-0494:per	
+S	W-01-0302-S2	Le piace parlare {di} la sua famiglia.	W-01-0477:di fronte a|W-01-0570:lungo|W-01-0301:a	
+W	W-01-0304	a	a		ae|aa|ah	
+S	W-01-0304-S1	Partiamo domani {per} l'Italia.	W-01-0305:alle|W-01-0306:da|W-01-0252:accanto a	ablenker
+S	W-01-0304-S2	Mio zio vola oggi {in} Spagna.	W-01-0305:alle|W-01-0306:da|W-01-0252:accanto a	ablenker
+W	W-01-0305	alle	alle		alle|alles|alle	
+S	W-01-0305-S1	Il film inizia {alle} otto.	W-01-0306:da|W-01-0252:accanto a|W-01-0251:a	ablenker
+S	W-01-0305-S2	Mi alzo ogni giorno {alle} sette.	W-01-0306:da|W-01-0252:accanto a|W-01-0251:a	ablenker
+W	W-01-0306	da	da		dda|daa|dah	
+S	W-01-0306-S1	Vivo qui {da} tre anni a Vienna.	W-01-0307:a partire da|W-01-0305:alle|W-01-0252:accanto a	ablenker
+S	W-01-0306-S2	Lei studia tedesco {da} un mese.	W-01-0305:alle|W-01-0252:accanto a|W-01-0251:a	ablenker
+W	W-01-0307	a partire da	a partire da		a partire dda|a partire da|a parttire da	
+S	W-01-0307-S1	{A partire da} lunedì lavoro a Berlino.	W-01-0252:accanto a|W-01-0305:alle|W-01-0251:a	ablenker
+S	W-01-0307-S2	{A partire da} la prossima settimana ci sono nuovi prezzi.	W-01-0252:accanto a|W-01-0305:alle|W-01-0251:a	ablenker
+W	W-01-0308	nel	nel		nell|nel'|nek	nel = in + il
+S	W-01-0308-S1	Il cibo è {nel} frigorifero.	W-01-0312:dal|W-01-0310:al|W-01-0311:alla	ablenker
+S	W-01-0308-S2	Sto seduto {nella} stanza a leggere.	W-01-0312:dal|W-01-0310:al|W-01-0311:alla	ablenker
+W	W-01-0309	al	al		all|ai|alle	al = a + il
+S	W-01-0309-S1	Stiamo sdraiati {sulla} spiaggia a leggere.	W-01-0312:dal|W-01-0310:al|W-01-0314:nel	ablenker
+S	W-01-0309-S2	Ti aspetto {alla} stazione.	W-01-0312:dal|W-01-0310:al|W-01-0314:nel	ablenker
+W	W-01-0310	al	al		all|ai|alle	al = a + il
+S	W-01-0310-S1	Oggi vado {dal} medico.	W-01-0312:dal|W-01-0313:presso|W-01-0308:nel	ablenker
+S	W-01-0310-S2	Va {dal} dentista perché ha dolore.	W-01-0308:nel|W-01-0309:al|W-01-0314:nel	ablenker
+W	W-01-0311	alla	alla		alla|alle|allaa	alla = a + la
+S	W-01-0311-S1	I bambini vanno {a} scuola.	W-01-0312:dal|W-01-0313:presso|W-01-0308:nel	ablenker
+S	W-01-0311-S2	Ogni giorno vado {al} lavoro.	W-01-0312:dal|W-01-0313:presso|W-01-0308:nel	ablenker
+W	W-01-0312	dal	dal		dall|dl|dai	dal = da + il
+S	W-01-0312-S1	Vengo proprio {dal} medico.	W-01-0308:nel|W-01-0314:nel|W-01-0309:al	ablenker
+S	W-01-0312-S2	Il regalo è {dello} zio.	W-01-0308:nel|W-01-0314:nel|W-01-0309:al	ablenker
+W	W-01-0313	presso	presso		preso|pressso|pesso	CH: da (dal medico)
+S	W-01-0313-S1	Sono proprio {dal} medico.	W-01-0310:al|W-01-0312:dal|W-01-0314:nel	ablenker
+S	W-01-0313-S2	I bambini aiutano {in} cucina.	W-01-0308:nel|W-01-0314:nel|W-01-0312:dal	ablenker
+W	W-01-0314	nel	nel		nell|nek|nelle	nel = in + il
+S	W-01-0314-S1	Stasera andiamo {al} cinema.	W-01-0312:dal|W-01-0313:presso|W-01-0309:al	ablenker
+S	W-01-0314-S2	Il bambino salta {nell'}acqua.	W-01-0312:dal|W-01-0313:presso|W-01-0311:alla	ablenker
+W	W-01-0315	perché	perché		perche|perchè|perke	
+S	W-01-0315-S1	Resto a casa, {perché} piove.	W-01-0319:se|W-01-0322:fino a|W-01-0562:o	ablenker
+S	W-01-0315-S2	È stanco, {perché} ha dormito male.	W-01-0319:se|W-01-0322:fino a|W-01-0321:prima che	ablenker
+W	W-01-0316	però	però		però|peró|pero	
+S	W-01-0316-S1	Volevo venire, {però} non avevo tempo.	W-01-0319:se|W-01-0321:prima che|W-01-0322:fino a	ablenker
+S	W-01-0316-S2	È molto piccolo, {però} gioca bene a basket.	W-01-0321:prima che|W-01-0319:se|W-01-0562:o	ablenker
+W	W-01-0317	quando	quando		quanto|quandoo|cuando	
+S	W-01-0317-S1	{Quando} ero bambino, vivevamo a Vienna.	W-01-0319:Se|W-01-0315:Perché|W-01-0562:O	ablenker
+S	W-01-0317-S2	Ha riso {quando} ha sentito la notizia.	W-01-0319:se|W-01-0315:perché|W-01-0316:però	ablenker
+W	W-01-0318	come	come		cme|comme|komme	
+S	W-01-0318-S1	Mio padre lavora {come} insegnante.	W-01-0319:se|W-01-0321:prima che|W-01-0322:fino a	ablenker
+S	W-01-0318-S2	D'estate lavoro {come} cameriere.	W-01-0319:se|W-01-0322:fino a|W-01-0562:o	ablenker
+W	W-01-0319	se	se		sé|sse|xe	
+S	W-01-0319-S1	Non so {se} viene oggi.	W-01-0315:perché|W-01-0321:prima che|W-01-0562:o	ablenker
+S	W-01-0319-S2	Mi chiede {se} ho fame.	W-01-0321:prima che|W-01-0322:fino a|W-01-0315:perché	ablenker
+W	W-01-0321	prima che	prima che		prima ce|primma che|prima chè	
+S	W-01-0321-S1	Chiamami {prima che} tu vada.	W-01-0319:se|W-01-0315:perché|W-01-0562:o	ablenker
+S	W-01-0321-S2	Lavati le mani {prima che} mangi.	W-01-0322:fino a|W-01-0319:se|W-01-0315:perché	ablenker
+W	W-01-0322	finché	finché		finche|finchè|fincé	
+S	W-01-0322-S1	Aspetta qui {finché} arriva l'autobus.	W-01-0319:se|W-01-0315:perché|W-01-0316:però	ablenker
+S	W-01-0322-S2	Resto a letto {finché} non si fa giorno.	W-01-0319:se|W-01-0562:o|W-01-0316:però	ablenker
+W	W-01-0323	poiché	poiché		poichè|poiche|poichè'	
+S	W-01-0323-S1	{Poiché} piove, restiamo a casa.	W-01-0320:affinché|W-01-0088:tuttavia|W-01-0095:ovvero	ablenker
+S	W-01-0323-S2	Compro il pane, {poiché} non ne abbiamo più.	W-01-0320:affinché|W-01-0088:tuttavia|W-01-0376:né	ablenker
+
+?	W-01-0088	ablenker
+?	W-01-0095	ablenker

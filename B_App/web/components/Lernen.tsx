@@ -7,28 +7,33 @@
 import { useEffect, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
 import { PfadZeile } from "./Pfad";
-import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlenFahrt } from "@/lib/zahlen";
+import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlWort, zahlenFahrt } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { aktuelleSprache, t } from "@/lib/texte";
-import { LERN_SPRACHEN, PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
+import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
 import { ZIEL_KLJUC, LINIE_KLJUC, ortName, zahlAntwort, linienFarbe, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
 import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
 import { LinienKarte } from "./lernen/LinienKarte";
 import { KartenFeld } from "./ui/KartenFeld";
-import { lernDatenLaden, lernSaetzeLaden } from "@/lib/lernenDaten";
+import { lernDatenLaden, lernSaetzeLaden, lernSprachenGespeichert, lernSprachenLaden } from "@/lib/lernenDaten";
 import { LernFahrt } from "./lernen/LernFahrt";
 
 export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
-  const mutter = mutterAus(mutterspracheGesetzt() || aktuelleSprache()); // materinji jezik iz Fahrgasta (zadano: jezik sučelja)
+  // 79: jezici Lernena iz baze (zadnji poznati popis odmah, osvježen u pozadini)
+  const [sprachen, setSprachen] = useState<Sprache[]>(() => lernSprachenGespeichert());
+  useEffect(() => {
+    lernSprachenLaden().then(setSprachen, () => {});
+  }, []);
+  const mutter = mutterAus(mutterspracheGesetzt() || aktuelleSprache(), sprachen); // materinji jezik iz Fahrgasta (zadano: jezik sučelja)
   const [daten, setDaten] = useState<LernDaten | null>(null);
   const [voll, setVoll] = useState(false); // 73-08: paketi jezika stigli (do tada samo struktura – izbornik linija)
   const [fehler, setFehler] = useState(false);
   const [ziel, setZiel] = useState<Sprache>(() => {
     try {
       const z = localStorage.getItem(ZIEL_KLJUC) as Sprache | null;
-      if (z && LERN_SPRACHEN.includes(z) && z !== mutter) return z;
+      if (z && lernSprachenGespeichert().includes(z) && z !== mutter) return z;
     } catch {}
     return mutter === "de" ? "en" : "de";
   });
@@ -64,6 +69,14 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
       localStorage.setItem(ZIEL_KLJUC, z);
     } catch {}
   };
+  // 79: ciljni jezik koji admin isključi (ili je sada materinji) → prvi dopušteni
+  useEffect(() => {
+    if (sprachen.includes(ziel) && ziel !== mutter) return;
+    const z = sprachen.find((x) => x !== mutter);
+    if (z) zielSetzen(z);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sprachen, mutter, ziel]);
+  const zahlenOk = ziel in zahlWort; // linija Brojevi samo za jezike s brojevima riječima (lib/zahlen.ts)
   const offen = (s: LernStation) => s.nr <= PROBE_STATIONEN || !!abo;
   const [linieWahl, setLinieWahl] = useState<string | null>(() => {
     try {
@@ -72,7 +85,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
       return null;
     }
   });
-  const linie = linieWahl === ZAHLEN_LINIE || daten?.linien.some((l) => l.id === linieWahl) ? linieWahl! : (daten?.linien[0]?.id ?? "06");
+  const linie = (linieWahl === ZAHLEN_LINIE && zahlenOk) || daten?.linien.some((l) => l.id === linieWahl) ? linieWahl! : (daten?.linien[0]?.id ?? "06");
   // 73-08b: rečenice (vježba „Lücke“) po liniji – učitavaju se pri otvaranju linije; bez veze vožnja radi i bez njih (druge vrste pitanja)
   const saetzeFuer = (l: string) => (daten ? lernSaetzeLaden(daten, l, [mutter, ziel]).catch(() => {}) : Promise.resolve());
   useEffect(() => {
@@ -154,6 +167,8 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         mutter={mutter}
         ziel={ziel}
         zielSetzen={zielSetzen}
+        sprachen={sprachen}
+        zahlenOk={zahlenOk}
         offen={offen}
         abo={abo}
         starten={async () => {

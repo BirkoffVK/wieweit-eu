@@ -356,4 +356,5 @@ Svaki podsprint: SQL izvodi Claude (`migrations/` → `Done/`), build + `npx wra
 - Prvi prolaz nakon uključivanja: wieweit-duell-ablauf 13:40 UTC uspješno.
 - Admin ponovno objavljen (Kresimir) – Danas pokazuje zadatak „Raspored“ i zalihu za sve 3 aktivne igre.
 - IG001 preimenovana kao ostale igre: naziv „WieWeit? · Deutschland“, kratko „Deutschland“ (`Done/20261210411300_igra_ig001_naziv.sql`).
+- Pokretanje igre stajalo na 5. koraku (prazna crvena traka): nakon Sprinta 77 `authenticated` nije imao SELECT na `netz_orte`/`netz_kanten` (count/head upit pada bez poruke); isto `netz_texte`, `ui_sprachen` (Novi jezik sučelja) bez ovlasti i policyja. Vraćeno samo za admina (`Done/20261210411400_sprint78_netz_select.sql`, `…411500_sprint78_admin_select.sql`), bez deploya. Zatim korak „Strecken“: Edge (service_role) bez EXECUTE na `rute_einfuegen` i `karta_netz_hash` → `…411600_sprint78_edge_grants.sql`; provjereno da sad sve RPC-e koje zovu Edge, admin i igra smiju pozvati.
 - **Sljedeće (Kresimir):** Čarobnjaci › Pokretanje igre za DE, HR, GB (rute → paketi → raspored); zatim satni posao produžuje raspored 15 dana.

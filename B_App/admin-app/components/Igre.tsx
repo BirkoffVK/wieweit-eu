@@ -8,6 +8,8 @@ import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
+import { eingabe } from "./Dialog";
+import ZonaIzbor from "./ZonaIzbor";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t } from "@web/lib/texte";
 
@@ -15,7 +17,7 @@ type Quelle = { quelle: string; izdanje: string };
 type Igra = { kod: string; nr: number; karta: string; jezik: string; naziv: string; kurz: string; aktiv: boolean; prvi_dan_nr: number; quellen: Quelle[]; einstieg: string | null; domain: string; reihenfolge: number };
 type Trasse = { min_km: number; max_km: number; min_luft: number };
 type Karta = { kod: string; naziv: string; zeitzone: string; trasse: Trasse; aktiv: boolean; reihenfolge: number; jezik: string | null; bahnhof_pfad: string | null; obris_w: number | null };
-type Jezik = { kod: string; naziv: string; ui_sprache: string | null; geraet: string[]; reihenfolge: number };
+type Jezik = { kod: string; naziv: string; ui_sprache: string | null; geraet: string[]; reihenfolge: number; lernen: boolean }; // 79: lernen = jezik u Lernenu
 type Daten = { igre: Igra[]; karte: Karta[]; jezici: Jezik[]; izvori: { id: string; name: string }[]; izdanja: string[] };
 type Meldung = { text: string; fehler?: boolean };
 
@@ -30,6 +32,9 @@ function fehlerText(e: unknown): string {
   if (m.includes("karte_kod_check")) return t("admin.kt_fehler_kod");
   if (m.includes("jezici_kod_check")) return t("admin.jz_fehler_kod");
   if (m.includes("jezici_ui_sprache_fkey")) return t("admin.jz_fehler_ui");
+  if (m.includes("igra:bestaetigung")) return t("admin.ig_lo_fehler_code");
+  if (m.includes("igra:partner")) return t("admin.ig_lo_fehler_partner");
+  if (m.includes("igra:liga_ziel")) return t("admin.ig_lo_fehler_ziel");
   if (/column "jezik"/.test(m)) return t("admin.kt_fehler_jezik");
   return aktionFehler(e);
 }
@@ -54,7 +59,7 @@ export default function Igre() {
     Promise.all([
       tabelle<Igra>("igre", "kod, nr, karta, jezik, naziv, kurz, aktiv, prvi_dan_nr, quellen, einstieg, domain, reihenfolge", ["reihenfolge", "nr"]),
       tabelle<Karta>("karte", "kod, naziv, zeitzone, trasse, aktiv, reihenfolge, jezik, bahnhof_pfad, obris_w:obris->w", ["reihenfolge", "kod"]), // 78-00e: obris samo kao oznaka
-      tabelle<Jezik>("jezici", "kod, naziv, ui_sprache, geraet, reihenfolge", ["reihenfolge", "kod"]),
+      tabelle<Jezik>("jezici", "kod, naziv, ui_sprache, geraet, reihenfolge, lernen", ["reihenfolge", "kod"]),
       tabelle<{ id: string; name: string }>("zielgruppen", "id, name", ["id"]),
       tabelle<{ edition: string }>("katalog_editionen", "edition", ["edition"]),
     ])
@@ -162,6 +167,31 @@ export default function Igre() {
           speichern={(p) => ausfuehren(() => rpc("admin_igra_speichern", { p_igra: bearbeitet.kod, p }), t("admin.ig_gespeichert", { kod: bearbeitet.kod }))}
         />
       )}
+      {bearbeitet && (
+        <IgraLoeschen
+          key={`lo-${bearbeitet.kod}`}
+          igra={bearbeitet}
+          laeuft={laeuft}
+          loeschen={async (ziel, fortschritt) => {
+            const kod = bearbeitet.kod;
+            const potvrda = await eingabe(t("admin.ig_lo_frage", { kod, fahrten: fmtZahl(ziel.fahrten) }));
+            if (potvrda === null) return;
+            if (
+              await ausfuehren(async () => {
+                // 81-00: brisanje u obrocima (admin poziv ima 8 s) – dok baza ne javi fertig
+                let n = 0;
+                for (;;) {
+                  const r = await rpc<{ fertig: boolean; n?: number }>("admin_igra_loeschen", { p_igra: kod, p_bestaetigung: potvrda.trim(), p_liga_ziel: ziel.liga || null });
+                  if (r.fertig) break;
+                  n += r.n ?? 0;
+                  fortschritt(n);
+                }
+              }, t("admin.ig_lo_ok", { kod }))
+            )
+              setIgra(null);
+          }}
+        />
+      )}
 
       {/* karte */}
       <section className="a-karte a-stapel" aria-labelledby="a-h-ig-karte">
@@ -237,6 +267,7 @@ export default function Igre() {
                   <th>{t("admin.nz_sp_name")}</th>
                   <th>{t("admin.jz_f_ui")}</th>
                   <th>{t("admin.jz_f_geraet")}</th>
+                  <th>{t("admin.jz_f_lernen")}</th>
                   <th />
                 </tr>
               </thead>
@@ -247,6 +278,16 @@ export default function Igre() {
                     <td>{j.naziv}</td>
                     <td>{j.ui_sprache ?? "–"}</td>
                     <td>{j.geraet.join(", ") || "–"}</td>
+                    <td>
+                      {/* 79 (Kresimir 11. 12.): jezik u Lernenu – igra čita lern_sprachen(), bez builda */}
+                      <input
+                        type="checkbox"
+                        checked={j.lernen}
+                        disabled={laeuft}
+                        aria-label={`${t("admin.jz_f_lernen")} ${j.kod}`}
+                        onChange={(e) => void ausfuehren(() => rpc("admin_jezik_speichern", { p_jezik: j.kod, p: { lernen: e.target.checked } }), t("admin.jz_gespeichert", { kod: j.kod }))}
+                      />
+                    </td>
                     <td>
                       <button type="button" className="a-link-knopf" onClick={() => setJezik(j.kod)}>
                         {t("admin.nz_bearbeiten")}
@@ -499,6 +540,78 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
   );
 }
 
+// 81-00 (Kresimir 11. 12. 2026): brisanje cijele igre – stanje (dani, vožnje, dueli, lige, igrači), igra za Freundesligen, potvrda šifrom igre
+type LoeschenInfo = { tage: number; fahrten: number; duelle: number; ligen: number; spieler: number; partner: number; ziele: { kod: string; naziv: string }[] };
+
+function IgraLoeschen(p: { igra: Igra; laeuft: boolean; loeschen: (z: { fahrten: number; liga: string }, fortschritt: (n: number) => void) => Promise<void> }) {
+  const [info, setInfo] = useState<LoeschenInfo | null>(null);
+  const [liga, setLiga] = useState("");
+  const [n, setN] = useState<number | null>(null);
+  const [fehler, setFehler] = useState<string | null>(null);
+
+  useEffect(() => {
+    rpc<LoeschenInfo>("admin_igra_loeschen_info", { p_igra: p.igra.kod })
+      .then((x) => {
+        setInfo(x);
+        setLiga(x.ziele[0]?.kod ?? "");
+      })
+      .catch((e) => setFehler(fehlerText(e)));
+  }, [p.igra.kod]);
+
+  return (
+    <section className="a-karte a-stapel" aria-labelledby="a-h-ig-loeschen">
+      <h3 id="a-h-ig-loeschen" className="a-zwischentitel">
+        {t("admin.ig_lo_titel")} · <code>{p.igra.kod}</code>
+      </h3>
+      <p className="a-leise a-klein">{t("admin.ig_lo_h")}</p>
+      {fehler && <div className="a-meldung">{fehler}</div>}
+      {info && (
+        <>
+          <p>
+            {t("admin.ig_lo_stand", {
+              tage: fmtZahl(info.tage),
+              fahrten: fmtZahl(info.fahrten),
+              duelle: fmtZahl(info.duelle),
+              ligen: fmtZahl(info.ligen),
+              spieler: fmtZahl(info.spieler),
+            })}
+          </p>
+          {info.partner > 0 && <div className="a-meldung">{t("admin.ig_lo_fehler_partner")}</div>}
+          {info.ligen > 0 && (
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.ig_lo_ligen_ziel")}</span>
+                <select value={liga} onChange={(e) => setLiga(e.target.value)}>
+                  <option value="">–</option>
+                  {info.ziele.map((z) => (
+                    <option key={z.kod} value={z.kod}>
+                      {z.kod} · {z.naziv}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          {n !== null && p.laeuft && <p className="a-leise a-klein">{t("admin.ig_lo_laeuft", { n: fmtZahl(n) })}</p>}
+          <div className="a-regeln-knoepfe">
+            <button
+              type="button"
+              className="a-knopf"
+              disabled={p.laeuft || info.partner > 0 || (info.ligen > 0 && !liga)}
+              onClick={() => {
+                setN(0);
+                void p.loeschen({ fahrten: info.fahrten, liga }, setN);
+              }}
+            >
+              {t("admin.ig_lo_titel")}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 // karta: naziv, vremenska zona, pravila rute (min_km, max_km, min_luft), aktivna; nova karta = kod od 2 velika slova
 function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; schliessen: () => void; speichern: (kod: string, p: Record<string, unknown>) => Promise<void> }) {
   const k = p.karta;
@@ -558,7 +671,7 @@ function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; sc
           <span>{t("admin.nz_sp_zeitzone")}</span>
         </label>
         <div className="a-regel-wert">
-          <input id="a-kt-zone" className="a-nz-text" value={zeitzone} placeholder="Europe/Berlin" onChange={(e) => setZeitzone(e.target.value)} />
+          <ZonaIzbor id="a-kt-zone" value={zeitzone} onChange={setZeitzone} />
         </div>
       </div>
       {/* izvorni jezik karte (tekstovi kolodvora): kod nove karte biramo; postojeću baza zasad ne mijenja (admin_karta_speichern) */}
@@ -654,7 +767,7 @@ function JezikBearbeiten(p: { jezik: Jezik | null; laeuft: boolean; schliessen: 
   const [ui, setUi] = useState(j?.ui_sprache ?? "");
   const [geraet, setGeraet] = useState((j?.geraet ?? []).join(", "));
   const liste = geraet.split(/[,\s]+/).map((x) => x.trim()).filter(Boolean);
-  const kodOk = /^[a-z]{2}$/.test(kod);
+  const kodOk = /^[a-z]{2,3}$/.test(kod); // 80-02: naše oznake 2–3 slova (chd)
   const geaendert = !j || naziv !== j.naziv || ui !== (j.ui_sprache ?? "") || liste.join(",") !== j.geraet.join(",");
   return (
     <div className="a-regeln a-stapel">
@@ -666,7 +779,7 @@ function JezikBearbeiten(p: { jezik: Jezik | null; laeuft: boolean; schliessen: 
             <span className="a-leise a-klein">{t("admin.jz_kod_h")}</span>
           </label>
           <div className="a-regel-wert">
-            <input id="a-jz-kod" className="a-schmal" maxLength={2} value={kod} onChange={(e) => setKod(e.target.value.toLowerCase().replace(/[^a-z]/g, ""))} />
+            <input id="a-jz-kod" className="a-schmal" maxLength={3} value={kod} onChange={(e) => setKod(e.target.value.toLowerCase().replace(/[^a-z]/g, ""))} />
           </div>
         </div>
       )}

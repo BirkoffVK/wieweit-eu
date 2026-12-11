@@ -36,7 +36,7 @@ type Ergebnis = { id: string; art: Art; sprache: string; ziel: string; gut: Zeil
 
 const pad = (n: number) => String(n).padStart(3, "0");
 const paketId = (art: Art, sprache: string, nr: number) => `${art}__${sprache}__${pad(nr)}`;
-const ID_RE = /(katalog_antwort|katalog_frage|duell|lernen|netz|ui_spiel|ui_admin|ui_erfolge)__([a-z]{2})__(\d{3,})/;
+const ID_RE = /(katalog_antwort|katalog_frage|duell|lernen|netz|ui_spiel|ui_admin|ui_erfolge)__([a-z]{2,3})__(\d{3,})/; // 80-02: jezik 2–3 slova
 
 async function schreiben(ordner: OrdnerHandle, name: string, inhalt: string) {
   const f = await ordner.getFileHandle(name, { create: true });

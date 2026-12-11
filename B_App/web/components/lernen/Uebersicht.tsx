@@ -5,9 +5,8 @@ import { Tipp } from "../Tipp";
 import { Kachel } from "../ui/Kachel";
 import { BahnhofLink } from "../BahnhofLink";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN } from "@/lib/zahlen";
-import { t } from "@/lib/texte";
+import { sprachName, t } from "@/lib/texte";
 import {
-  LERN_SPRACHEN,
   PROBE_STATIONEN,
   SAVLADANO,
   aktuelleStation,
@@ -36,6 +35,8 @@ export function Uebersicht({
   mutter,
   ziel,
   zielSetzen,
+  sprachen,
+  zahlenOk,
   offen,
   abo,
   starten,
@@ -51,6 +52,8 @@ export function Uebersicht({
   mutter: Sprache;
   ziel: Sprache;
   zielSetzen: (z: Sprache) => void;
+  sprachen: Sprache[]; // 79: jezici Lernena iz baze
+  zahlenOk: boolean; // 79: linija Brojevi samo za jezike s brojevima riječima
   offen: (s: LernStation) => boolean;
   abo: boolean | null;
   starten: () => void;
@@ -93,14 +96,15 @@ export function Uebersicht({
       <p className="leise">{t("lernen.intro")}</p>
       <div className="chips lernen-sprachen" role="group" aria-label={t("lernen.ziel_aria")}>
         <span className="leise klein">{t("lernen.ich_lerne")}</span>
-        {LERN_SPRACHEN.filter((s) => s !== mutter).map((s) => (
+        {sprachen.filter((s) => s !== mutter).map((s) => (
           <button key={s} className={s === ziel ? "an" : ""} aria-pressed={s === ziel} onClick={() => zielSetzen(s)}>
-            {t(SPRACH_NAME[s])}
+            {SPRACH_NAME[s] ? t(SPRACH_NAME[s]) : sprachName(s)}
           </button>
         ))}
       </div>
       {menu ? (
         <ul className="lernen-linien-menu">
+          {zahlenOk && (
           <li>
             <button className="kasten lernen-menu-linie" style={{ ["--lernen-farbe" as string]: ZAHLEN_FARBE }} onClick={() => oeffnen?.(ZAHLEN_LINIE)}>
               <span className="lernen-linie-marke" aria-hidden>
@@ -112,6 +116,7 @@ export function Uebersicht({
               </span>
             </button>
           </li>
+          )}
           {daten.linien.map((l) => {
             const sl = daten.stationen.filter((x) => x.linie === l.id);
             return (
@@ -143,10 +148,12 @@ export function Uebersicht({
                 {istZahlen ? "123" : Number(linie)}
               </span>
               <select value={linie} onChange={(e) => linieSetzen(e.target.value)} aria-label={t("lernen.linie_aria")}>
+                {zahlenOk && (
                 <option value={ZAHLEN_LINIE}>
                   {/* 73-08: oznaka linije (123 / broj) je već u znaku lijevo – u izborniku samo naziv */}
                   {t("lernen.linie_zahlen")} ({ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length}/{ZAHLEN_STATIONEN.length})
                 </option>
+                )}
                 {daten.linien.map((l) => {
                   const sl = daten.stationen.filter((s) => s.linie === l.id);
                   return (

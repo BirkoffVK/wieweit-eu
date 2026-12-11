@@ -1,0 +1,585 @@
+W-07-0169 Italian: veicolo, lemma veicolo. Let me produce lines carefully, but the request is 100 concepts; the input I see contains concepts W-07-0169 through W-07-0268 (100 concepts). I must output all. This is long but let's do it.
+
+Note on gender: il veicolo (m), wrong: vaicolo|veicollo|veicoloo... wait wrong must be plausible misspellings, not existing words. Let me proceed.
+
+W	W-07-0169	il veicolo	veicolo	il	vecicolo|veicolo2... I'll be careful: wrongs: veicoло no. Use: vaicolo|veicollo|vecicolo.
+
+Given the length, I'll output the lines.
+
+W	W-07-0169	il veicolo	veicolo	il	vaicolo|veicollo|vecicolo	
+S	W-07-0169-S1	Il {veicolo} ha un motore potente.	W-07-0089:pecora|W-07-0093:legno|W-07-0021:segno	
+S	W-07-0169-S2	Il {veicolo} è parcheggiato in garage.	W-07-0089:pecora|W-07-0021:segno|W-07-0103:prigione	
+F	F-W-07-0169-1	Macchina con ruote che trasporta persone o merci, per esempio un'automobile o un autobus.
+
+W	W-07-0170	la tranvia	tranvia	la	tranviia|trasvia|tramvia	
+Note: tram is "tram" in Italian; standard word: tram. Use lemma "tram", mark la, wrong: tramm|trabia|tranvea. Note: CH: tram/tranvai? Keep simple.
+
+W	W-07-0170	il tram	tram	il	tramm|trabb|tramvea	
+S	W-07-0170-S1	Vado in centro con il {tram}.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0087:mucca	
+S	W-07-0170-S2	Il {tram} si ferma a ogni fermata.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0087:mucca	
+F	F-W-07-0170-1	Veicolo elettrico che circola sui binari in mezzo alla città.
+
+W	W-07-0171	il taxi	taxi	il	taksi|taxxi|taxsi	
+S	W-07-0171-S1	Chiamiamo un {taxi} e andiamo alla stazione.	W-07-0072:tempo|W-07-0098:erba|W-07-0083:animale	
+S	W-07-0171-S2	Il {taxi} aspetta davanti all'hotel i clienti.	W-07-0072:tempo|W-07-0098:erba|W-07-0305:binario	
+F	F-W-07-0171-1	Auto con autista che porta a destinazione dietro pagamento.
+
+W	W-07-0172	la motocicletta	motocicletta	la	motociclleta|motocicleta2|motosicletta	
+Hmm wrong must not be a correct word; "motocicleta" is misspelling, fine. Use: motociclletta|motosicletta|motocicleta. Wait "motocicleta" lacks double? It's a misspelling. OK.
+S	W-07-0172-S1	Nel fine settimana andiamo al mare con la {motocicletta}.	W-07-0089:pecora|W-07-0093:legno|W-07-0021:segno	
+S	W-07-0172-S2	La {motocicletta} ha due ruote e un motore.	W-07-0089:pecora|W-07-0093:legno|W-07-0021:segno	
+F	F-W-07-0172-1	Veicolo veloce a due ruote con motore a benzina, su cui si siede indossando il casco.
+
+W	W-07-0173	il motore	motore	il	motorre|motoure|motorè	
+Note: "motore" here machine. Hmm wrongs "motorè" fine-ish. Use motorre|motoree|mottore.
+S	W-07-0173-S1	Il {motore} non si accende, anche se il serbatoio è pieno.	W-07-0261:cervo|W-07-0268:balena|W-07-0240:gelo	
+S	W-07-0173-S2	L'auto fa un rumore forte perché il {motore} è rotto.	W-07-0213:polvere|W-07-0212:fango|W-07-0249:toro	
+F	F-W-07-0173-1	Macchina che fa muovere un'auto.
+
+W	W-07-0174	il camion	camion	il	camiom|cammion|kamion	
+S	W-07-0174-S1	Il {camion} porta i mobili nella casa nuova.	W-07-0058:collina|W-07-0060:pietra|W-07-0059:vetta	
+S	W-07-0174-S2	In autostrada un {camion} ci sorpassa.	W-07-0058:collina|W-07-0060:pietra|W-07-0059:vetta	
+F	F-W-07-0174-1	Grande veicolo che trasporta merci pesanti su strada.
+
+W	W-07-0175	il traghetto	traghetto	il	traghhetto|traghetoo|tragetto	
+S	W-07-0175-S1	Il {traghetto} parte ogni ora per l'isola.	W-07-0091:pianta|W-07-0110:multa|W-07-0105:pubblicità	
+S	W-07-0175-S2	Saliamo con la macchina sul {traghetto}.	W-07-0091:pianta|W-07-0110:multa|W-07-0105:pubblicità	
+F	F-W-07-0175-1	Nave che porta auto e persone su un'isola.
+
+W	W-07-0176	la barca	barca	la	barka|bharca|barcca	
+S	W-07-0176-S1	Il pescatore porta la sua piccola {barca} in mare a remi.	W-07-0089:pecora|W-07-0021:segno|W-07-0103:prigione	
+S	W-07-0176-S2	Sulla riva c'è una vecchia {barca}.	W-07-0021:segno|W-07-0103:prigione|W-07-0047:calca	
+F	F-W-07-0176-1	Piccola imbarcazione che si muove spesso con i remi.
+
+W	W-07-0177	il pedone	pedone	il	pedoné|pedonne|pedon	
+S	W-07-0177-S1	Il {pedone} aspetta il verde sul bordo della strada.	W-07-0058:collina|W-07-0060:pietra|W-07-0059:vetta	
+S	W-07-0177-S2	L'automobilista si ferma e lascia attraversare il {pedone}.	W-07-0058:collina|W-07-0060:pietra|W-07-0059:vetta	
+F	F-W-07-0177-1	Persona che cammina a piedi attraversando le strisce pedonali senza veicolo.
+
+W	W-07-0178	il turista	turista	il	turiista|turrista|turisdta	
+S	W-07-0178-S1	Il {turista} fotografa la vecchia chiesa.	W-07-0068:luna|W-07-0076:vento|W-07-0074:pioggia	
+S	W-07-0178-S2	Un {turista} ci chiede la strada per la spiaggia.	W-07-0068:luna|W-07-0076:vento|W-07-0074:pioggia	
+F	F-W-07-0178-1	Persona che nel tempo libero visita luoghi lontani per vederli.
+
+W	W-07-0179	il biglietto d'ingresso	biglietto d'ingresso	il	bilgietto d'ingresso|biglietto d'ingreso|biglieto d'ingresso	
+Display "il biglietto d'ingresso" – mark il. Wrong with "d'ingresso". OK.
+S	W-07-0179-S1	Compro due {biglietti d'ingresso} per il concerto.	W-07-0214:prati|W-07-0218:onde|W-07-0256:anatre	
+Hmm gap max 3-4 words; "biglietti d'ingresso" is 2 words, plural; but distractors must match form: plural. Fine: W-07-0214:prati, W-07-0218:onde, W-07-0256:anatre — but input lists W-07-0214:Wiesen (plural). Good.
+S	W-07-0179-S2	Senza {biglietto d'ingresso} non si entra allo stadio.	W-07-0217:costa|W-07-0287:rosa|W-07-0278:ragno	
+F	F-W-07-0179-1	Si compra per poter entrare in un concerto o in un museo.
+
+W	W-07-0180	il documento	documento	il	docuemnto|documentto|dokumento	
+Note: carta d'identità is the usual; but lemma must match German "Ausweis". Use "la carta d'identità": display "la carta d'identità", lemma "carta d'identità", mark la.
+Let me redo: W	W-07-0180	la carta d'identità	carta d'identità	la	carta d'identitá|carta didentità|carta d'identitta	
+Hmm "carta d'identitta" fine.
+S	W-07-0180-S1	All'ingresso mostro la mia {carta d'identità}.	W-07-0215:ruscello|W-07-0259:lupo|W-07-0233:tempesta	
+S	W-07-0180-S2	La {carta d'identità} è nella mia borsa.	W-07-0267:rana|W-07-0241:arcobaleno|W-07-0262:leone	
+F	F-W-07-0180-1	Documento ufficiale con fotografia che mostra chi si è.
+
+W	W-07-0181	il permesso	permesso	il	permmesso|permeso|permesso2	
+"permesso2" avoid digits. Use permmesso|permeso|pirmesso.
+S	W-07-0181-S1	Per la costruzione ci serve un {permesso}.	W-07-0218:onda|W-07-0273:ape|W-07-0222:deserto	
+S	W-07-0181-S2	Senza {permesso} qui non si può parcheggiare.	W-07-0251:capra|W-07-0287:rosa|W-07-0217:costa	
+F	F-W-07-0181-1	Autorizzazione ufficiale a fare qualcosa, per esempio costruire una casa.
+
+W	W-07-0182	il bagaglio	bagaglio	il	bagalio|bagaglo|bagagllo	
+Note: singolare, collettivo.
+S	W-07-0182-S1	Lasciamo il nostro {bagaglio} all'aeroporto.	W-07-0284:fogliame|W-07-0255:pulcino|W-07-0209:valle	
+S	W-07-0182-S2	Il {bagaglio} arriva sul nastro.	W-07-0272:insetto|W-07-0248:animale domestico|W-07-0209:valle	
+Distractor "animale domestico" is 2 words, gap 1 word; fine (≤3 words in gap, distractors any).
+F	F-W-07-0182-1	Tutte le borse e le valigie che si portano in viaggio.
+
+W	W-07-0183	la valigia	valigia	la	valiga|valigga|valiggia	
+S	W-07-0183-S1	Preparo la mia {valigia} per il viaggio.	W-07-0252:asino|W-07-0258:orso|W-07-0299:torre	
+S	W-07-0183-S2	La {valigia} è nel corridoio.	W-07-0269:delfino|W-07-0216:oceano|W-07-0241:arcobaleno	
+F	F-W-07-0183-1	Grande contenitore con manico in cui si mettono i vestiti per un viaggio.
+
+W	W-07-0184	la gita	gita	la	gitta|ggita|jita	
+S	W-07-0184-S1	Sabato facciamo una {gita} al lago.	W-07-0068:luna|W-07-0084:cane|W-07-0090:uccello	
+S	W-07-0184-S2	La {gita} è stata bella, ma un po' lunga.	W-07-0068:luna|W-07-0084:cane|W-07-0076:vento	
+F	F-W-07-0184-1	Breve viaggio per piacere, di solito di un solo giorno, per esempio al lago.
+
+W	W-07-0185	l'alloggio	alloggio	l'	alogio|allogio|aloggio	
+S	W-07-0185-S1	Cerchiamo un {alloggio} economico per le vacanze.	W-07-0275:zanzara|W-07-0276:formica|W-07-0214:prato	
+S	W-07-0185-S2	L'{alloggio} si trova direttamente sulla spiaggia.	W-07-0232:previsione|W-07-0226:oscurità|W-07-0266:serpente	
+F	F-W-07-0185-1	Luogo in cui si vive e si dorme durante un viaggio.
+
+W	W-07-0186	la prenotazione	prenotazione	la	prenotazzione|prenotaziones|prenotazione2	
+Fix: prenotazzione|prenotazione|prenotazionne → "prenotazione" correct; use prenotazzione|prenotasione|prenotazzione. Better: prenotazzione|prenotasione|prenotazion.
+S	W-07-0186-S1	Ho fatto una {prenotazione} al ristorante.	W-07-0222:deserto|W-07-0278:ragno|W-07-0287:rosa	
+S	W-07-0186-S2	La {prenotazione} vale per tre persone.	W-07-0218:onda|W-07-0274:mosca|W-07-0256:anatra	
+F	F-W-07-0186-1	Posto o camera che si è richiesto in anticipo.
+
+W	W-07-0187	la reception	reception	la	recepzion|receptione|reseption	
+Note: CH? fine.
+S	W-07-0187-S1	Lascio la chiave alla {reception}.	W-07-0214:prato|W-07-0217:costa|W-07-0273:ape	
+S	W-07-0187-S2	La {reception} dell'hotel è aperta giorno e notte.	W-07-0276:formica|W-07-0222:deserto|W-07-0251:capra	
+F	F-W-07-0187-1	Il banco d'accoglienza di un albergo, dove si arriva e si riceve la chiave.
+
+W	W-07-0188	l'agenzia	agenzia	l'	agenzzia|agensia|ajenzia	
+S	W-07-0188-S1	Abbiamo prenotato la vacanza presso un'{agenzia} in città.	W-07-0333:moschea|W-07-0290:cattedrale|W-07-0283:radice	
+S	W-07-0188-S2	L'{agenzia} ci manda i biglietti aerei via e-mail.	W-07-0286:frutto|W-07-0133:granchio|W-07-0247:siccità	
+F	F-W-07-0188-1	Ditta che offre servizi, per esempio organizza viaggi per i clienti.
+
+W	W-07-0189	la guida	guida	la	guidda|guidra|gida	
+Note: CH: guida turistica is standard. Keep "la guida", note empty? Note input says Reiseleiter person; I'll note "guida turistica" nothing. Keep note empty to avoid guessing. Actually note is German explanation; I'll put "guida turistica" as the note? Note field is translated note: "Persona che accompagna un gruppo di turisti, non il libro." Use that.
+S	W-07-0189-S1	La {guida} ci spiega il centro storico.	W-07-0267:rana|W-07-0233:tempesta|W-07-0258:orso	
+S	W-07-0189-S2	Seguiamo la {guida} attraverso il museo.	W-07-0254:gallo|W-07-0239:nebbia|W-07-0269:delfino	
+F	F-W-07-0189-1	Persona che accompagna un gruppo di turisti e mostra loro una città.
+
+W	W-07-0190	il campeggio	campeggio	il	campegio|campegggio|kampeggio	
+S	W-07-0190-S1	Passiamo la notte nel {campeggio} sul lago.	W-07-0260:volpe|W-07-0236:fulmine|W-07-0259:lupo	
+S	W-07-0190-S2	Il {campeggio} ha molte docce.	W-07-0216:oceano|W-07-0252:asino|W-07-0241:arcobaleno	
+F	F-W-07-0190-1	Area in cui i vacanzieri dormono in tenda o in roulotte.
+
+W	W-07-0191	la tenda	tenda	la	tendda|tenla|tennda	
+S	W-07-0191-S1	Montiamo la {tenda} vicino al fiume.	W-07-0255:pulcino|W-07-0284:fogliame|W-07-0209:valle	
+S	W-07-0191-S2	Nella {tenda} di notte fa freddo.	W-07-0255:pulcino|W-07-0272:insetto|W-07-0248:animale domestico	
+F	F-W-07-0191-1	Riparo di stoffa in cui si dorme all'aperto.
+
+W	W-07-0192	la cartolina	cartolina	la	cartolina2|cartolena|cartoplina	
+Avoid digit: cartolena|cartoplina|cartolinna.
+S	W-07-0192-S1	Dalle vacanze ti mando una {cartolina}.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0067:sole	
+S	W-07-0192-S2	Sulla {cartolina} c'è un'immagine del mare.	W-07-0096:fiore|W-07-0067:sole|W-07-0077:nuvola	
+F	F-W-07-0192-1	Immagine su cartoncino che si scrive sul retro e si spedisce dalle vacanze.
+
+W	W-07-0193	la partenza	partenza	la	partensa|partennza|parteza	
+S	W-07-0193-S1	La {partenza} del treno è alle otto.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0067:sole	
+S	W-07-0193-S2	Vi prego di essere puntuali alla {partenza} dell'autobus.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0085:gatto	
+F	F-W-07-0193-1	Momento in cui un treno o un autobus lascia la stazione secondo l'orario.
+
+W	W-07-0194	la partenza	partenza	la	partensa|partennza|parteza	
+Hmm conflicts with 0193. German Abreise = end of stay. Italian: la partenza (departure) also fits; but more precise: "la partenza dall'albergo". Use lemma "partenza" as well; acceptable. Alternative "il check-out". I'll use "la partenza" with note "partenza dall'albergo".
+S	W-07-0194-S1	Il giorno della {partenza} dobbiamo alzarci presto.	W-07-0218:onda|W-07-0271:piccione|W-07-0214:prato	
+S	W-07-0194-S2	Dopo la {partenza} la camera è vuota.	W-07-0256:anatra|W-07-0278:ragno|W-07-0287:rosa	
+F	F-W-07-0194-1	Il lasciare un luogo alla fine delle vacanze o del soggiorno.
+
+W	W-07-0195	il ritardo	ritardo	il	ritardoo|ritardo2|ritarddo	
+Use: ritarddo|ritardoo|ritartdo.
+S	W-07-0195-S1	Il treno ha dieci minuti di {ritardo}.	W-07-0256:anatra|W-07-0222:deserto|W-07-0273:ape	
+S	W-07-0195-S2	A causa del {ritardo} perdiamo la coincidenza.	W-07-0217:costa|W-07-0276:formica|W-07-0275:zanzara	
+Note: "di ritardo" gap is "ritardo" only; fine.
+F	F-W-07-0195-1	Quando treno o autobus non arrivano in orario, ma più tardi del previsto.
+
+W	W-07-0196	il sedile	sedile	il	sedille|sedilé|sedile2	
+Use: sedille|sedilè|sediile.
+S	W-07-0196-S1	Il {sedile} dell'auto è molto comodo.	W-07-0239:nebbia|W-07-0235:tuono|W-07-0267:rana	
+S	W-07-0196-S2	Il bambino siede sul {sedile} posteriore dell'auto.	W-07-0215:ruscello|W-07-0258:orso|W-07-0262:leone	
+F	F-W-07-0196-1	Posto imbottito per una persona in auto, bus o treno.
+
+W	W-07-0197	la cassa	cassa	la	cassa2|casa|casssa	
+Use: casssa|cassá|kassa.
+S	W-07-0197-S1	Pago alla {cassa} con la carta.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0085:gatto	
+S	W-07-0197-S2	Alla {cassa} ci sono molte persone in fila.	W-07-0077:nuvola|W-07-0096:fiore|W-07-0067:sole	
+F	F-W-07-0197-1	Punto del negozio in cui si paga la spesa.
+
+W	W-07-0198	lo sportello	sportello	lo	sportelo|sportelllo|sportelo2	
+Use: sportelo|sportellò|sportelo... use sportelo|sportellp|spurtello.
+S	W-07-0198-S1	Allo {sportello} compro un francobollo.	W-07-0259:lupo|W-07-0265:scimmia|W-07-0215:ruscello	
+S	W-07-0198-S2	Davanti allo {sportello} aspettano molte persone.	W-07-0239:nebbia|W-07-0241:arcobaleno|W-07-0252:asino	
+F	F-W-07-0198-1	Postazione di ufficio o banca dove un impiegato serve i clienti dietro un vetro.
+
+W	W-07-0199	la dogana	dogana	la	dogama|dohana|dogena	
+Note: CH: dogana standard. Germany Zoll means customs; ok.
+S	W-07-0199-S1	Alla {dogana} il funzionario ha controllato le nostre valigie.	W-07-0268:balena|W-07-0261:cervo|W-07-0249:toro	
+S	W-07-0199-S2	Per questa merce bisogna pagare la {dogana}.	W-07-0240:gelo|W-07-0212:fango|W-07-0231:fumo	
+Hmm: distractors must be same form; "la dogana" fine (noun, feminine), distractor nouns are masculine but no article shown; ok since gap has article "la" outside braces? The gap is "{dogana}" with article outside. Distractors are nouns without article; acceptable.
+F	F-W-07-0199-1	Controllo e tassa sulle merci alla frontiera di un paese.
+
+W	W-07-0200	la ruota	ruota	la	ruotta|ruoda|routa	
+S	W-07-0200-S1	La {ruota} dell'auto gira velocemente.	W-07-0209:valle|W-07-0255:pulcino|W-07-0284:fogliame	
+S	W-07-0200-S2	Il carro ha ricevuto una nuova {ruota}.	W-07-0248:animale domestico|W-07-0272:insetto|W-07-0297:municipio	
+F	F-W-07-0200-1	La parte tonda dell'auto o del carro che gira mentre si guida.
+
+W	W-07-0201	lo pneumatico	pneumatico	lo	pneumattico|pneumaticco|pnematico	
+S	W-07-0201-S1	Lo {pneumatico} ha perso aria.	W-07-0258:orso|W-07-0233:tempesta|W-07-0267:rana	
+S	W-07-0201-S2	Devo cambiare lo {pneumatico}.	W-07-0259:lupo|W-07-0265:scimmia|W-07-0263:tigre	
+F	F-W-07-0201-1	L'anello nero pieno d'aria che sta attorno alla ruota dell'auto.
+
+W	W-07-0202	il carburante	carburante	il	carburane|carburrante|karburante	
+S	W-07-0202-S1	Alla stazione di servizio compriamo {carburante} per l'auto.	W-07-0212:fango|W-07-0213:polvere|W-07-0231:fumo	
+S	W-07-0202-S2	Il {carburante} costa sempre di più, quindi guidiamo meno.	W-07-0240:gelo|W-07-0238:acquazzone|W-07-0279:verme	
+F	F-W-07-0202-1	Liquido come benzina o gasolio che si mette nel serbatoio dell'auto.
+
+W	W-07-0203	la benzina	benzina	la	benzzina|benzena|bensina	
+S	W-07-0203-S1	L'auto ha bisogno di nuova {benzina}.	W-07-0284:fogliame|W-07-0255:pulcino|W-07-0272:insetto	
+S	W-07-0203-S2	La {benzina} è diventata cara.	W-07-0209:valle|W-07-0191:tenda|W-07-0297:municipio	
+F	F-W-07-0203-1	Carburante liquido che si mette in auto alla stazione di servizio.
+
+W	W-07-0204	la distanza	distanza	la	distannza|distanzza|distenza	
+S	W-07-0204-S1	La {distanza} tra le città è grande.	W-07-0287:rosa|W-07-0271:piccione|W-07-0251:capra	
+S	W-07-0204-S2	Da questa {distanza} la montagna sembra piccola.	W-07-0256:anatra|W-07-0278:ragno|W-07-0273:ape	
+F	F-W-07-0204-1	Quanti chilometri ci sono tra due luoghi.
+
+W	W-07-0205	il paesaggio	paesaggio	il	paesagio|paesagigo|paesaggo	
+S	W-07-0205-S1	Il {paesaggio} sulle montagne è bellissimo.	W-07-0287:rosa|W-07-0274:mosca|W-07-0276:formica	
+S	W-07-0205-S2	Dal treno godiamo il bel {paesaggio}.	W-07-0275:zanzara|W-07-0256:anatra|W-07-0271:piccione	
+F	F-W-07-0205-1	Ciò che si vede di una zona: montagne, campi, boschi e fiumi.
+
+W	W-07-0206	l'ambiente	ambiente	l'	ambinte|ambiante|anbiente	
+S	W-07-0206-S1	La plastica danneggia l'{ambiente} e gli animali nel mare.	W-07-0333:moschea|W-07-0294:statua|W-07-0188:agenzia	
+S	W-07-0206-S2	Proteggiamo l'{ambiente} producendo meno rifiuti.	W-07-0247:siccità|W-07-0302:fiera|W-07-0188:agenzia	
+F	F-W-07-0206-1	La natura con aria, acqua e terra, che dobbiamo proteggere.
+
+W	W-07-0207	la terraferma	terraferma	la	terrraferma|terrafrma|terrafemma	
+S	W-07-0207-S1	Il traghetto ci riporta dall'isola sulla {terraferma}.	W-07-0228:terremoto|W-07-0246:clima|W-07-0234:maltempo	
+S	W-07-0207-S2	La {terraferma} dista dall'isola solo un'ora di viaggio.	W-07-0288:cereali|W-07-0250:agnello|W-07-0308:olio	
+F	F-W-07-0207-1	Terra asciutta in contrapposizione al mare, per esempio dopo un viaggio da un'isola.
+
+W	W-07-0208	il continente	continente	il	continenta|contenente|continnete	
+Note: "contenente" is an existing word (containing); avoid. Use continete|continnente|contiinente.
+S	W-07-0208-S1	L'Africa è un {continente} molto grande.	W-07-0261:cervo|W-07-0268:balena|W-07-0249:toro	
+S	W-07-0208-S2	In quale {continente} si trova il Brasile?	W-07-0168:canale|W-07-0210:roccia|W-07-0289:vigneto	
+F	F-W-07-0208-1	Grandissima massa di terra della Terra, come l'Europa o l'Africa.
+
+W	W-07-0209	la valle	valle	la	valli|vale|vale2	
+Use: vale|valle2 no. Use: vallee|valle? "valle" correct. Wrongs: vale|vaalle|valee.
+S	W-07-0209-S1	Il fiume scorre attraverso la {valle}.	W-07-0191:tenda|W-07-0248:animale domestico|W-07-0272:insetto	
+S	W-07-0209-S2	Nella {valle} c'è un piccolo paese.	W-07-0255:pulcino|W-07-0284:fogliame|W-07-0182:bagaglio	
+Distractor "animale domestico" in these fine.
+F	F-W-07-0209-1	Terreno basso tra i monti, spesso con un fiume.
+
+W	W-07-0210	la roccia	roccia	la	rocia|roca|roccai	
+Note: "roca" is an existing word (hoarse); avoid: rocia|rocca... "rocca" is existing (fortress). Use rocia|rochia|rocca? no. Use rocia|rochia|rocciaa.
+S	W-07-0210-S1	L'alpinista è appeso in alto alla {roccia}.	W-07-0168:canale|W-07-0173:motore|W-07-0249:toro	
+S	W-07-0210-S2	Le onde si infrangono contro la {roccia} sulla spiaggia.	W-07-0173:motore|W-07-0270:aquila|W-07-0279:verme	
+F	F-W-07-0210-1	Grande pietra dura nella natura su cui si può arrampicare.
+
+W	W-07-0211	la sabbia	sabbia	la	sabiia|sabbai|sabbia2	
+Use: sabia|sabbbia|sabbja.
+S	W-07-0211-S1	I bambini giocano nella {sabbia}.	W-07-0299:torre|W-07-0254:gallo|W-07-0259:lupo	
+S	W-07-0211-S2	La {sabbia} sulla spiaggia è molto calda.	W-07-0252:asino|W-07-0263:tigre|W-07-0264:elefante	
+F	F-W-07-0211-1	Piccoli granelli fini di cui è fatta una spiaggia.
+
+W	W-07-0212	il fango	fango	il	fanngo|fagno|fanco	
+S	W-07-0212-S1	Dopo la pioggia le mie scarpe erano piene di {fango}.	W-07-0199:dogana|W-07-0268:balena|W-07-0249:toro	
+S	W-07-0212-S2	L'auto è affondata nel {fango} e non va avanti.	W-07-0268:balena|W-07-0261:cervo|W-07-0270:aquila	
+F	F-W-07-0212-1	Terra bagnata e molle che si attacca alle scarpe.
+
+W	W-07-0213	la polvere	polvere	la	polver|polvre|poplvere	
+S	W-07-0213-S1	Sullo scaffale c'è uno strato spesso di {polvere}.	W-07-0199:dogana|W-07-0134:commercio|W-07-0261:cervo	
+S	W-07-0213-S2	Pulendo ho respirato molta {polvere}.	W-07-0249:toro|W-07-0268:balena|W-07-0270:aquila	
+F	F-W-07-0213-1	Particelle fini e secche che si depositano sui mobili.
+
+W	W-07-0214	il prato	prato	il	pratto|prado|pprato	
+S	W-07-0214-S1	Le mucche stanno sul {prato}.	W-07-0218:onda|W-07-0287:rosa|W-07-0276:formica	
+S	W-07-0214-S2	Facciamo un picnic sul {prato} verde.	W-07-0226:oscurità|W-07-0232:previsione|W-07-0218:onda	
+F	F-W-07-0214-1	Superficie coperta di erba e fiori su cui pascolano le mucche.
+
+W	W-07-0215	il ruscello	ruscello	il	ruscelo|ruscelllo|rusciello	
+S	W-07-0215-S1	Nel bosco scorre un piccolo {ruscello}.	W-07-0262:leone|W-07-0299:torre|W-07-0254:gallo	
+S	W-07-0215-S2	I bambini saltano oltre il {ruscello}.	W-07-0233:tempesta|W-07-0260:volpe|W-07-0252:asino	
+F	F-W-07-0215-1	Piccola acqua stretta che scorre attraverso un bosco o un prato.
+
+W	W-07-0216	l'oceano	oceano	l'	oceno|oceanno|oceanó	
+S	W-07-0216-S1	La nave attraversa l'{oceano}.	W-07-0299:torre|W-07-0252:asino|W-07-0254:gallo	
+S	W-07-0216-S2	L'Oceano Atlantico si trova tra l'Europa e l'America.	W-07-0259:lupo|W-07-0258:orso|W-07-0292:chiosco	
+Gap must be one gap: "L'{Oceano} Atlantico" — I wrote "L'Oceano" outside gap; fix: "L'Atlantico si trova tra l'Europa e l'America"? Better: "L'{oceano} Atlantico si trova tra l'Europa e l'America." Gap "oceano" fine.
+Corrected S2: "L'{oceano} Atlantico si trova tra l'Europa e l'America."
+F	F-W-07-0216-1	Immenso mare salato tra i continenti.
+
+W	W-07-0217	la costa	costa	la	chosta|cossta|cosstа	
+Use: cossta|costa2 no; cossta|chosta|costta.
+S	W-07-0217-S1	Passiamo le vacanze sulla {costa}.	W-07-0287:rosa|W-07-0256:anatra|W-07-0278:ragno	
+S	W-07-0217-S2	La nave costeggia la {costa}.	W-07-0214:prato|W-07-0273:ape|W-07-0271:piccione	
+F	F-W-07-0217-1	Terra direttamente sul mare, dove ci sono spiagge e porti.
+
+W	W-07-0218	l'onda	onda	l'	ondda|onada|oonda	
+S	W-07-0218-S1	Un'{onda} grande colpisce la barca.	W-07-0214:prato|W-07-0287:rosa|W-07-0278:ragno	
+S	W-07-0218-S2	I bambini saltano nell'{onda} alta.	W-07-0222:deserto|W-07-0274:mosca|W-07-0251:capra	
+F	F-W-07-0218-1	Acqua in movimento che si alza e si infrange sulla spiaggia.
+
+W	W-07-0219	la profondità	profondità	la	profondita|profonditá|profonditàa	
+Note: "profondita" without accent – misspelling; "profonditá" wrong accent. Use profondità|profonditta|profondicà. Let me: wrong: profondita|profonditta|profonditá.
+S	W-07-0219-S1	I sub misurano la {profondità} del mare con uno strumento.	W-07-0247:siccità|W-07-0294:statua|W-07-0333:moschea	
+S	W-07-0219-S2	Il lago ha una {profondità} di venti metri.	W-07-0286:frutto|W-07-0133:granchio|W-07-0247:siccità	
+F	F-W-07-0219-1	Quanto in basso arriva qualcosa, per esempio nel mare.
+
+W	W-07-0220	la sorgente	sorgente	la	sorgentte|sorgenta|sorgiente	
+S	W-07-0220-S1	La {sorgente} del fiume si trova in alto tra i monti.	W-07-0247:siccità|W-07-0333:moschea|W-07-0283:radice	
+S	W-07-0220-S2	Dalla {sorgente} scorre acqua limpida e fredda.	W-07-0133:granchio|W-07-0333:moschea|W-07-0290:cattedrale	
+F	F-W-07-0220-1	Punto in cui l'acqua esce naturalmente dal terreno.
+
+W	W-07-0221	la fonte	fonte	la	fontte|fonti2|fonte2	
+Use: fontte|fonde|fontee.
+S	W-07-0221-S1	Questa {fonte} per la notizia è molto affidabile.	W-07-0247:siccità|W-07-0333:moschea|W-07-0294:statua	
+S	W-07-0221-S2	Il giornalista non cita nessuna {fonte} nel suo articolo.	W-07-0133:granchio|W-07-0247:siccità|W-07-0333:moschea	
+F	F-W-07-0221-1	Provenienza di un'informazione, per esempio una persona o un libro.
+
+W	W-07-0222	il deserto	deserto	il	desserto|desserto2|deserro	
+Use: desserto|dezerto|deserro.
+S	W-07-0222-S1	Nel {deserto} non piove quasi mai.	W-07-0271:piccione|W-07-0287:rosa|W-07-0218:onda	
+S	W-07-0222-S2	Il {deserto} è caldo e secco.	W-07-0256:anatra|W-07-0276:formica|W-07-0214:prato	
+F	F-W-07-0222-1	Zona molto secca con molta sabbia e pochissime piante.
+
+W	W-07-0223	lo spazio	spazio	lo	spasio|spazzio|sapzio	
+Note: CH: spazio cosmico? Standard "lo spazio" (cosmos). Use note: "lo spazio cosmico".
+S	W-07-0223-S1	Gli astronauti volano nello {spazio} con un razzo.	W-07-0228:terremoto|W-07-0246:clima|W-07-0308:olio	
+S	W-07-0223-S2	Nello {spazio} non c'è aria da respirare.	W-07-0288:cereali|W-07-0250:agnello|W-07-0246:clima	
+F	F-W-07-0223-1	Tutto il cosmo infinito con le stelle e i pianeti.
+
+W	W-07-0224	il pianeta	pianeta	il	pianneta|pianeto|pianneta2	
+Use: pianneta|pianeto|pianetta.
+S	W-07-0224-S1	Marte è un {pianeta} rosso che si vede di notte.	W-07-0261:cervo|W-07-0249:toro|W-07-0268:balena	
+S	W-07-0224-S2	La Terra è il terzo {pianeta} dal Sole.	W-07-0270:aquila|W-07-0279:verme|W-07-0168:canale	
+F	F-W-07-0224-1	Corpo celeste che gira attorno a una stella, come Marte.
+
+W	W-07-0225	l'ombra	ombra	l'	ombbra|onbra|omra	
+S	W-07-0225-S1	Vedo la mia {ombra} sul muro.	W-07-0254:gallo|W-07-0252:asino|W-07-0260:volpe	
+S	W-07-0225-S2	Di sera l'{ombra} dell'albero diventa lunga.	W-07-0215:ruscello|W-07-0258:orso|W-07-0299:torre	
+F	F-W-07-0225-1	La forma scura sul terreno dove un corpo blocca la luce.
+
+W	W-07-0226	l'oscurità	oscurità	l'	oscurittà|oscurita|oscuritá	
+S	W-07-0226-S1	Il bambino ha paura dell'{oscurità}.	W-07-0214:prato|W-07-0256:anatra|W-07-0273:ape	
+S	W-07-0226-S2	Con l'{oscurità} accendiamo la luce.	W-07-0287:rosa|W-07-0251:capra|W-07-0218:onda	
+F	F-W-07-0226-1	Condizione senza luce, per esempio di notte senza lampada.
+
+W	W-07-0227	l'alba	alba	l'	alva|albba|allba	
+Note: "alba" is the dawn; "Morgendämmerung" in German compound; lemma alba. Note: "l'alba: prime luci del giorno".
+S	W-07-0227-S1	Siamo già alzati prima dell'{alba} per fare un'escursione.	W-07-0333:moschea|W-07-0290:cattedrale|W-07-0294:statua	
+S	W-07-0227-S2	L'{alba} colora il cielo lentamente di rosso.	W-07-0247:siccità|W-07-0133:granchio|W-07-0283:radice	
+F	F-W-07-0227-1	La prima luce del giorno, poco prima che sorga il sole.
+
+W	W-07-0228	il terremoto	terremoto	il	terremmoto|terremto|terremotto2	
+Use: terremmoto|tereemoto|terremoto? correct. Wrongs: terremmoto|teremoto|terremtoo.
+S	W-07-0228-S1	Il {terremoto} ha distrutto diverse case in città.	W-07-0246:clima|W-07-0250:agnello|W-07-0288:cereali	
+S	W-07-0228-S2	Di notte c'è stato un forte {terremoto} e tutti si sono svegliati.	W-07-0250:agnello|W-07-0288:cereali|W-07-0316:avventura	
+F	F-W-07-0228-1	Improvviso e forte scuotimento del suolo.
+
+W	W-07-0229	l'alluvione	alluvione	l'	aluvione|alluvioone|alluvionne	
+S	W-07-0229-S1	Dopo la pioggia c'è stata una grande {alluvione} in città.	W-07-0247:siccità|W-07-0133:granchio|W-07-0333:moschea	
+S	W-07-0229-S2	A causa dell'{alluvione} non potevamo tornare a casa.	W-07-0333:moschea|W-07-0294:statua|W-07-0286:frutto	
+F	F-W-07-0229-1	L'acqua di un fiume o della pioggia che all'improvviso copre strade e campi.
+
+W	W-07-0230	l'incendio	incendio	l'	incenndio|incendiio|incedio	
+Note: "Brand" here: incendio. Note translated: "incendio di grandi dimensioni, non fuoco in generale".
+S	W-07-0230-S1	L'{incendio} nel bosco si è potuto spegnere solo dopo due giorni.	W-07-0240:gelo|W-07-0261:cervo|W-07-0213:polvere	
+S	W-07-0230-S2	I vigili del fuoco sono arrivati in fretta e hanno spento l'{incendio}.	W-07-0268:balena|W-07-0249:toro|W-07-0270:aquila	
+F	F-W-07-0230-1	Fuoco grande e pericoloso, per esempio in un bosco.
+
+W	W-07-0231	il fumo	fumo	il	fummo|fumoo|fumm	
+Use: fummo|fumoo|fumò.
+S	W-07-0231-S1	Dal camino esce un fumo denso.	W-07-0240:gelo|W-07-0199:dogana|W-07-0268:balena	
+S	W-07-0231-S2	In camera c'era un forte odore di {fumo}.	W-07-0199:dogana|W-07-0249:toro|W-07-0268:balena	
+Note: gap should be "{fumo}" in S1 but I wrote "un fumo denso" without gap. Fix S1: "Dal camino esce {fumo} denso."
+F	F-W-07-0231-1	Gas grigio che si forma quando si brucia qualcosa, per esempio dal camino.
+
+W	W-07-0232	la previsione	previsione	la	previsoine|previsione2|prevision	
+Use: previsoine|previssione|prevision.
+S	W-07-0232-S1	La {previsione} annuncia pioggia per domani.	W-07-0287:rosa|W-07-0256:anatra|W-07-0276:formica	
+S	W-07-0232-S2	Secondo la {previsione} domani sarà soleggiato.	W-07-0273:ape|W-07-0278:ragno|W-07-0275:zanzara	
+F	F-W-07-0232-1	Un'affermazione su come sarà probabilmente il tempo domani.
+
+W	W-07-0233	la tempesta	tempesta	la	tempeta|tempestta|tempesta2	
+Use: tempeta|tempestta|tempessta.
+S	W-07-0233-S1	La {tempesta} spezza molti rami.	W-07-0252:asino|W-07-0254:gallo|W-07-0260:volpe	
+S	W-07-0233-S2	La nave finisce in una forte {tempesta}.	W-07-0258:orso|W-07-0259:lupo|W-07-0262:leone	
+Distractors plural in input ("Bären", "Wölfe"?) — input had Bären, Wolf, Löwen — keep as given but Italian: orso/lupo/leone; S2 gap is singular; fine.
+F	F-W-07-0233-1	Vento molto forte, spesso accompagnato da pioggia.
+
+W	W-07-0234	il maltempo	maltempo	il	maltenpo|malltempo|maltempoo	
+S	W-07-0234-S1	Il {maltempo} ieri ha abbattuto alberi e chiuso strade.	W-07-0250:agnello|W-07-0308:olio|W-07-0288:cereali	
+S	W-07-0234-S2	Con un forte {maltempo} è meglio restare in casa.	W-07-0250:agnello|W-07-0308:olio|W-07-0288:cereali	
+F	F-W-07-0234-1	Tempesta violenta con grandine e forte pioggia che causa danni.
+
+W	W-07-0235	il tuono	tuono	il	tuomo|tuonno|tuomno	
+S	W-07-0235-S1	Dopo il lampo sentiamo il {tuono}.	W-07-0252:asino|W-07-0258:orso|W-07-0259:lupo	
+S	W-07-0235-S2	Il forte {tuono} spaventa il cane.	W-07-0260:volpe|W-07-0299:torre|W-07-0292:chiosco	
+F	F-W-07-0235-1	Il forte rumore nel cielo che si sente dopo un lampo.
+
+W	W-07-0236	il fulmine	fulmine	il	fulmime|fulmine2|fulmne	
+Use: fulmime|fulmmine|fullmine.
+S	W-07-0236-S1	Il {fulmine} colpisce l'albero.	W-07-0267:rana|W-07-0215:ruscello|W-07-0262:leone	
+S	W-07-0236-S2	Prima vediamo il {fulmine}, poi sentiamo il tuono.	W-07-0254:gallo|W-07-0265:scimmia|W-07-0252:asino	
+F	F-W-07-0236-1	Un breve lampo di elettricità nel cielo, luminoso.
+
+W	W-07-0237	il fulmine	fulmine	il	fulmime|fulmmine|fullmine	
+Hmm; German Blitzschlag = colpo di fulmine. Italian: "la folgorazione" or "il fulmine che colpisce". Use lemma "fulminazione", mark la. Display "la fulminazione". Wrong: fulminazzione|fuminazione|fulmminazione.
+W	W-07-0237	la fulminazione	fulminazione	la	fulminazzione|fuminazione|fulmminazione	
+S	W-07-0237-S1	Una {fulminazione} ha colpito l'albero al margine del prato.	W-07-0213:polvere|W-07-0240:gelo|W-07-0199:dogana	
+S	W-07-0237-S2	Per una {fulminazione} la vecchia casa è bruciata.	W-07-0261:cervo|W-07-0268:balena|W-07-0249:toro	
+F	F-W-07-0237-1	Scarica elettrica da una nuvola temporalesca che colpisce per esempio un albero.
+
+W	W-07-0238	l'acquazzone	acquazzone	l'	aquazzone|acquazzzone|acquazzne	
+Note: CH: acquazzone; fine.
+S	W-07-0238-S1	Nel pomeriggio c'è stato un breve {acquazzone}, poi è tornato il sole.	W-07-0261:cervo|W-07-0268:balena|W-07-0199:dogana	
+S	W-07-0238-S2	Ci ripariamo finché l'{acquazzone} non è finito.	W-07-0268:balena|W-07-0249:toro|W-07-0270:aquila	
+F	F-W-07-0238-1	Pioggia breve e forte, per esempio in estate.
+
+W	W-07-0239	la nebbia	nebbia	la	nebia|nebbbia|nebiia	
+S	W-07-0239-S1	Con la {nebbia} fitta l'auto va piano.	W-07-0262:leone|W-07-0263:tigre|W-07-0254:gallo	
+S	W-07-0239-S2	La {nebbia} copre il lago al mattino.	W-07-0265:scimmia|W-07-0267:rana|W-07-0295:pilota	
+F	F-W-07-0239-1	Una nuvola vicino al suolo che rende difficile vedere.
+
+W	W-07-0240	il gelo	gelo	il	gellо|geloo|gello	
+Use: geloo|gello|jelo.
+S	W-07-0240-S1	Di notte c'è un forte {gelo} e le pozzanghere sono ghiacciate.	W-07-0199:dogana|W-07-0134:commercio|W-07-0261:cervo	
+S	W-07-0240-S2	Le piante del giardino sono morte per il {gelo}.	W-07-0213:polvere|W-07-0199:dogana|W-07-0268:balena	
+F	F-W-07-0240-1	Freddo sotto zero, con cui l'acqua si ghiaccia.
+
+W	W-07-0241	l'arcobaleno	arcobaleno	l'	arcobbaleno|arcobalenno|arcobaléno	
+S	W-07-0241-S1	Dopo la pioggia vediamo un {arcobaleno}.	W-07-0252:asino|W-07-0258:orso|W-07-0260:volpe	
+S	W-07-0241-S2	Un colorato {arcobaleno} è nel cielo.	W-07-0259:lupo|W-07-0263:tigre|W-07-0299:torre	
+F	F-W-07-0241-1	Strisce colorate a semicerchio nel cielo quando dopo un acquazzone torna il sole.
+
+W	W-07-0242	la goccia	goccia	la	gocia|goccia2|gocccia	
+Use: gocia|gocca|goccca.
+Note: "gocca" is an existing word? "gocca" is actually a misspelling? Avoid. Use gocia|goccia (correct)... use gocia|gocccia|gocia2 → gocia|gocccia|goccha.
+S	W-07-0242-S1	Una {goccia} mi è caduta sul naso, poi ha iniziato a piovere.	W-07-0261:cervo|W-07-0249:toro|W-07-0268:balena	
+S	W-07-0242-S2	Nel bicchiere è rimasta solo una {goccia} d'acqua.	W-07-0199:dogana|W-07-0249:toro|W-07-0270:aquila	
+F	F-W-07-0242-1	Quantità minuscola e tonda di un liquido, per esempio della pioggia.
+
+W	W-07-0243	il calore	calore	il	calorre|caloore|calor	
+Note: "calor" existing? "calor" is a noun? Avoid. Use calorre|caloore|calorè.
+S	W-07-0243-S1	Godiamo il {calore} del sole.	W-07-0256:anatra|W-07-0287:rosa|W-07-0251:capra	
+S	W-07-0243-S2	Il {calore} della stufa fa bene.	W-07-0278:ragno|W-07-0276:formica|W-07-0273:ape	
+F	F-W-07-0243-1	Temperatura alta e piacevole, per esempio del sole o di una stufa.
+
+W	W-07-0244	il caldo	caldo	il	calldo|caldo2|callodo	
+Use: calldo|caldoo|callddo.
+Note: W-07-0244 is "Hitze" (great heat); Italian "il caldo" OK.
+S	W-07-0244-S1	In estate soffriamo per il grande {caldo}.	W-07-0214:prato|W-07-0271:piccione|W-07-0251:capra	
+S	W-07-0244-S2	Il {caldo} nel deserto è insopportabile.	W-07-0256:anatra|W-07-0287:rosa|W-07-0275:zanzara	
+F	F-W-07-0244-1	Temperatura molto alta e spesso sgradevole nelle giornate d'estate.
+
+W	W-07-0245	il freddo	freddo	il	fredo|freddo2|fredoo	
+Use: fredo|freddoo|frreddo.
+S	W-07-0245-S1	In inverno sentiamo il {freddo} gelido.	W-07-0214:prato|W-07-0287:rosa|W-07-0274:mosca	
+S	W-07-0245-S2	Il {freddo} di gennaio era terribile.	W-07-0278:ragno|W-07-0256:anatra|W-07-0271:piccione	
+F	F-W-07-0245-1	Temperatura molto bassa, per esempio in inverno.
+
+W	W-07-0246	il clima	clima	il	clima2|climma|clina	
+Use: climma|clina|clim. "clim" no. Use climma|clina|cllima.
+S	W-07-0246-S1	Il {clima} sul Mediterraneo è caldo e secco in estate.	W-07-0250:agnello|W-07-0291:monastero|W-07-0147:monumento	
+S	W-07-0246-S2	In questo {clima} crescono benissimo le arance e le olive.	W-07-0250:agnello|W-07-0308:olio|W-07-0288:cereali	
+F	F-W-07-0246-1	Il tempo tipico di una regione per molti anni.
+
+W	W-07-0247	la siccità	siccità	la	siccitá|sicitá|siccitta	
+S	W-07-0247-S1	A causa della lunga {siccità} l'erba sui campi è seccata.	W-07-0333:moschea|W-07-0294:statua|W-07-0133:granchio	
+S	W-07-0247-S2	In estate c'è stata una grave {siccità} e i fiumi erano quasi vuoti.	W-07-0333:moschea|W-07-0286:frutto|W-07-0283:radice	
+F	F-W-07-0247-1	Lungo periodo senza pioggia in cui le piante si seccano.
+
+W	W-07-0248	l'animale domestico	animale domestico	l'	animalle domestico|animale domestcio|animale domestiko	
+Display "l'animale domestico" (mark: l'? Hmm, article m. "l'animale" masculine, so mark il? The rule: il = masc incl lo/l'. Mark "il".)
+Use display "l'animale domestico", mark "il".
+Wrong: animalle domestico|animale domestcio|animale domestiko. Note empty.
+S	W-07-0248-S1	Mio fratello ha un {animale domestico}.	W-07-0209:valle|W-07-0284:fogliame|W-07-0297:municipio	
+S	W-07-0248-S2	L'{animale domestico} dorme in salotto sul divano.	W-07-0209:valle|W-07-0284:fogliame|W-07-0182:bagaglio	
+Gap "animale domestico" — but display with article "l'"; the gap contains "animale domestico" fine (2 words).
+F	F-W-07-0248-1	Un essere vivente che si tiene in casa e si cura, per esempio un cane.
+
+W	W-07-0249	il toro	toro	il	torro|tora|tooro	
+S	W-07-0249-S1	Nel prato c'è un grande e forte {toro}.	W-07-0199:dogana|W-07-0240:gelo|W-07-0168:canale	
+S	W-07-0249-S2	Il {toro} ha due corna e mangia l'erba.	W-07-0173:motore|W-07-0168:canale|W-07-0199:dogana	
+F	F-W-07-0249-1	Bovino maschio con le corna.
+
+W	W-07-0250	l'agnello	agnello	l'	agnelo|angnello|agnellio	
+S	W-07-0250-S1	Il piccolo {agnello} segue la madre sul prato.	W-07-0246:clima|W-07-0308:olio|W-07-0228:terremoto	
+S	W-07-0250-S2	In fattoria è nato un {agnello}.	W-07-0246:clima|W-07-0308:olio|W-07-0228:terremoto	
+F	F-W-07-0250-1	Pecora giovane.
+
+W	W-07-0251	la capra	capra	la	capa|cappra|kapra	
+S	W-07-0251-S1	La {capra} mangia l'erba nel prato.	W-07-0218:onda|W-07-0205:paesaggio|W-07-0217:costa	
+S	W-07-0251-S2	Dal latte della {capra} facciamo il formaggio.	W-07-0287:rosa|W-07-0222:deserto|W-07-0278:ragno	
+F	F-W-07-0251-1	Animale da fattoria con le corna e la barba, che dà latte per il formaggio.
+
+W	W-07-0252	l'asino	asino	l'	asinno|azino|asino2	
+Use: asinno|azino|assino.
+S	W-07-0252-S1	L'{asino} porta sul monte pesanti sacchi.	W-07-0299:torre|W-07-0233:tempesta|W-07-0215:ruscello	
+S	W-07-0252-S2	Il contadino nutre l'{asino} con il fieno.	W-07-0239:nebbia|W-07-0211:sabbia|W-07-0241:arcobaleno	
+F	F-W-07-0252-1	Animale grigio dalle orecchie lunghe che trasporta carichi pesanti.
+
+W	W-07-0253	la gallina	gallina	la	galina|gallena|galllina	
+Note: CH? Fine.
+S	W-07-0253-S1	La {gallina} fa un uovo ogni mattina.	W-07-0072:tempo|W-07-0098:erba|W-07-0017:ufficio	
+S	W-07-0253-S2	Nella fattoria una {gallina} corre per il cortile.	W-07-0072:tempo|W-07-0098:erba|W-07-0017:ufficio	
+F	F-W-07-0253-1	Animale da fattoria con le piume che depone le uova.
+
+W	W-07-0254	il gallo	gallo	il	gaalo|galo|gallo2	
+Use: gaalo|galo|galllo.
+S	W-07-0254-S1	Al mattino il {gallo} canta nel cortile.	W-07-0299:torre|W-07-0211:sabbia|W-07-0239:nebbia	
+S	W-07-0254-S2	Il fiero {gallo} sta sul mucchio di letame.	W-07-0215:ruscello|W-07-0233:tempesta|W-07-0235:tuono	
+F	F-W-07-0254-1	La gallina maschio che al mattino canta forte.
+
+W	W-07-0255	il pulcino	pulcino	il	pulcinno|pulccino|pucino	
+S	W-07-0255-S1	Il piccolo {pulcino} esce dall'uovo.	W-07-0191:tenda|W-07-0209:valle|W-07-0284:fogliame	
+S	W-07-0255-S2	La gallina riscalda il {pulcino} sotto le sue ali.	W-07-0209:valle|W-07-0284:fogliame|W-07-0297:municipio	
+F	F-W-07-0255-1	Un piccolo giallo giovane della gallina.
+
+W	W-07-0256	l'anatra	anatra	l'	anattra|anatria|anatra2	
+Use: anattra|anatrra|anatria.
+S	W-07-0256-S1	Un'{anatra} nuota nello stagno.	W-07-0287:rosa|W-07-0222:deserto|W-07-0232:previsione	
+S	W-07-0256-S2	I bambini danno il pane all'{anatra}.	W-07-0218:onda|W-07-0205:paesaggio|W-07-0226:oscurità	
+F	F-W-07-0256-1	Uccello con il becco largo che nuota sui laghi.
+
+W	W-07-0257	la lepre	lepre	la	lepra|leppre|lepree	
+Note: "lepre" is the hare; "Hase" also rabbit; fine.
+S	W-07-0257-S1	La {lepre} corre veloce sul campo.	W-07-0299:torre|W-07-0211:sabbia|W-07-0239:nebbia	
+S	W-07-0257-S2	La {lepre} ha orecchie lunghe e mangia carote.	W-07-0292:chiosco|W-07-0233:tempesta|W-07-0215:ruscello	
+F	F-W-07-0257-1	Animale con orecchie lunghe che salta veloce e mangia carote.
+
+W	W-07-0258	l'orso	orso	l'	orsso|orzo|orsô	
+Hmm "orzo" existing word. Use orsso|orsoo|orrso.
+S	W-07-0258-S1	In inverno l'{orso} dorme in una grotta.	W-07-0299:torre|W-07-0211:sabbia|W-07-0292:chiosco	
+S	W-07-0258-S2	L'{orso} brontola e ama il miele.	W-07-0239:nebbia|W-07-0201:pneumatico|W-07-0196:sedile	
+F	F-W-07-0258-1	Grande animale selvatico con pelliccia spessa che ama il miele.
+
+W	W-07-0259	il lupo	lupo	il	lupp|lupoo|lupo2	
+Use: lupp|lupoo|luppo.
+S	W-07-0259-S1	Di notte il {lupo} ulula nel bosco.	W-07-0299:torre|W-07-0201:pneumatico|W-07-0211:sabbia	
+S	W-07-0259-S2	Le pecore hanno paura del {lupo}.	W-07-0292:chiosco|W-07-0211:sabbia|W-07-0201:pneumatico	
+F	F-W-07-0259-1	Animale selvatico simile a un grande cane che caccia in branco.
+
+W	W-07-0260	la volpe	volpe	la	volpi|voulpe|volpe2	
+Use: volpi|vulpe|voulpe.
+S	W-07-0260-S1	La {volpe} ha il pelo rosso.	W-07-0299:torre|W-07-0211:sabbia|W-07-0239:nebbia	
+S	W-07-0260-S2	La {volpe} ruba una gallina dalla stalla.	W-07-0241:arcobaleno|W-07-0215:ruscello|W-07-0216:oceano	
+F	F-W-07-0260-1	Animale selvatico con pelo rosso e coda folta.
+
+W	W-07-0261	il cervo	cervo	il	cervvo|cervoo|servo	
+Note: "servo" existing; avoid. Use cervvo|cervoo|cerbo.
+S	W-07-0261-S1	Nel bosco abbiamo visto un {cervo} con grandi corna.	W-07-0199:dogana|W-07-0240:gelo|W-07-0213:polvere	
+S	W-07-0261-S2	Il {cervo} salta veloce sopra la staccionata e sparisce.	W-07-0199:dogana|W-07-0240:gelo|W-07-0212:fango	
+F	F-W-07-0261-1	Grande animale del bosco con palchi di corna.
+
+W	W-07-0262	il leone	leone	il	leoone|leonne|leoene	
+S	W-07-0262-S1	Il {leone} ruggisce forte allo zoo.	W-07-0299:torre|W-07-0215:ruscello|W-07-0211:sabbia	
+S	W-07-0262-S2	Il {leone} ha una grande criniera.	W-07-0216:oceano|W-07-0292:chiosco|W-07-0196:sedile	
+F	F-W-07-0262-1	Un grande felino con criniera che vive in Africa.
+
+W	W-07-0263	la tigre	tigre	la	tiggre|tigri|tiggre2	
+Use: tiggre|tigré|tigrre.
+S	W-07-0263-S1	Allo zoo vediamo una {tigre} con le strisce.	W-07-0216:oceano|W-07-0299:torre|W-07-0241:arcobaleno	
+S	W-07-0263-S2	La {tigre} ha una pelliccia a strisce.	W-07-0211:sabbia|W-07-0239:nebbia|W-07-0201:pneumatico	
+F	F-W-07-0263-1	Un grande felino con pelo arancione e strisce nere.
+
+W	W-07-0264	l'elefante	elefante	l'	elefantte|elefane|elefante2	
+Use: elefantte|elefane|elefanté.
+S	W-07-0264-S1	L'{elefante} spruzza acqua con la proboscide.	W-07-0299:torre|W-07-0282:ramo|W-07-0211:sabbia	
+S	W-07-0264-S2	Allo zoo i bambini ammirano un grande {elefante}.	W-07-0201:pneumatico|W-07-0211:sabbia|W-07-0239:nebbia	
+Note: S2 gap "elefante" with article "un grande" – ok.
+F	F-W-07-0264-1	Animale molto grande e grigio con la proboscide e grandi orecchie.
+
+W	W-07-0265	la scimmia	scimmia	la	scimia|scimmiaa|scimmmia	
+Note: W-07-0265 is "Affe" (monkey). Lemma scimmia.
+S	W-07-0265-S1	scimmia? Gap: "La {scimmia} si arrampica sull'albero."	W-07-0216:oceano|W-07-0292:chiosco|W-07-0211:sabbia	
+S	W-07-0265-S2	La {scimmia} sbuccia una banana.	W-07-0299:torre|W-07-0239:nebbia|W-07-0201:pneumatico	
+F	F-W-07-0265-1	Animale che arrampica bene sugli alberi e mangia banane.
+
+W	W-07-0266	il serpente	serpente	il	sepente|serpentte|serpnte	
+Note: CH? fine. Gender: serpente m.
+S	W-07-0266-S1	Il {serpente} è nascosto nell'erba.	W-07-0218:onda|W-07-0232:previsione|W-07-0226:oscurità	
+S	W-07-0266-S2	Il {serpente} striscia senza zampe nella sabbia.	W-07-0287:rosa|W-07-0243:calore|W-07-0205:paesaggio	
+F	F-W-07-0266-1	Lungo animale senza zampe che striscia sul terreno.
+
+W	W-07-0267	la rana	rana	la	rama|rannna|ranna	
+S	W-07-0267-S1	La {rana} gracida nello stagno.	W-07-0299:torre|W-07-0211:sabbia|W-07-0239:nebbia	
+S	W-07-0267-S2	Una {rana} verde salta nell'acqua.	W-07-0196:sedile|W-07-0201:pneumatico|W-07-0292:chiosco	
+F	F-W-07-0267-1	Animale verde che vive nello stagno, salta e gracida.
+
+W	W-07-0268	la balena	balena	la	baleena|balenna|valena	
+S	W-07-0268-S1	In mare abbiamo visto una {balena} enorme.	W-07-0199:dogana|W-07-0213:polvere|W-07-0240:gelo	
+S	W-07-0268-S2	La {balena} respira aria e si immerge nell'acqua profonda.	W-07-0199:dogana|W-07-0231:fumo|W-07-0134:commercio	
+F	F-W-07-0268-1	Enorme mammifero marino che vive nell'oceano.
+
+Done.

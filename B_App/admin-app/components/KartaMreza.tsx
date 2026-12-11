@@ -1,0 +1,241 @@
+"use client";
+// Sprint 79-01 (Kresimir 10. 12. 2026: „ja radim sam“): Nova karta › korak 3 – prvo punjenje kolodvora i veza bez Claudea.
+// Kandidati: Edge orte_kandidaten (GeoNames, ≥ 5.000 st.) → pokrajina iz obrisa → prijedlog (N, razmak) → karta i popis s kvačicama →
+// veze (lib/mreza.ts) → Wikidata (Q, izvorni naziv, Wikipedija) → admin_netz_uvoz. Dalje pojedinačno u Mreži.
+import { useEffect, useMemo, useState } from "react";
+import { rpc, sb } from "@/lib/admin";
+import { pokrajine, predlozi, sifraIz, sifre, typVon, veze, wikidata, zadano, type Dopuna, type Kandidat, type Mjesto } from "@/lib/mreza";
+import { frage } from "./Dialog";
+import { aktionFehler } from "./Protokoll";
+import { projektor, type Obris } from "@web/lib/karta";
+import { fmtZahl, t } from "@web/lib/texte";
+
+type Props = { karta: string; wikiJezik: string; postojeci: number; rute: number; gotovo: (text: string) => Promise<void> };
+
+export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }: Props) {
+  const [obris, setObris] = useState<Obris | null>(null);
+  const [mjesta, setMjesta] = useState<Mjesto[] | null>(null);
+  const [izvan, setIzvan] = useState(0);
+  const [n, setN] = useState(50);
+  const [minKm, setMinKm] = useState(30);
+  const [maxKm, setMaxKm] = useState(150);
+  const [izbor, setIzbor] = useState<Set<string>>(new Set());
+  const [dopuna, setDopuna] = useState<Map<string, Dopuna>>(new Map());
+  const [svi, setSvi] = useState(false);
+  const [wdFehler, setWdFehler] = useState<string | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
+
+  useEffect(() => {
+    sb()
+      .from("karte")
+      .select("obris")
+      .eq("kod", karta)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (error) setMeldung({ text: error.message, fehler: true });
+        const o = (data?.obris ?? null) as Obris | null;
+        setObris(o?.laender?.length ? o : null);
+        if (o?.laender?.length) {
+          const z = zadano(o, 50);
+          setMinKm(z.min);
+          setMaxKm(z.max);
+        }
+      });
+  }, [karta]);
+
+  async function posao(f: () => Promise<string | void>) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const x = await f();
+      if (x) setMeldung({ text: x });
+    } catch (e) {
+      setMeldung({ text: aktionFehler(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  // Wikidata za izabrana mjesta koja je još nemaju
+  async function dopuni(ms: Mjesto[], stara: Map<string, Dopuna>) {
+    const fali = ms.filter((m) => !stara.has(m.gn));
+    if (!fali.length) return stara;
+    const nova = new Map(stara);
+    let d: Awaited<ReturnType<typeof wikidata>>;
+    try {
+      d = await wikidata(fali, wikiJezik, karta);
+    } catch (e) {
+      // Wikidata nedostupna – mreža se smije spremiti i bez nje (Q i nazivi kasnije u Mreži)
+      setWdFehler(e instanceof Error ? e.message : String(e));
+      return stara;
+    }
+    setWdFehler(null);
+    for (const m of fali) nova.set(m.gn, d.get(m.gn) ?? { q: "", name: null, wiki: null }); // bez stavke: ne pitaj ponovno
+    setDopuna(nova);
+    return nova;
+  }
+
+  const ucitaj = () =>
+    posao(async () => {
+      if (!obris) return;
+      const { data, error } = await sb().functions.invoke("fahrt", { body: { aktion: "orte_kandidaten", land: karta } });
+      if (error) throw new Error(error.message);
+      const pk = pokrajine(obris);
+      const sve: Mjesto[] = [];
+      let van = 0;
+      for (const k of (data?.orte ?? []) as Kandidat[]) {
+        const land = pk(k.lon, k.lat);
+        if (land === undefined) van++;
+        else sve.push({ ...k, land });
+      }
+      setMjesta(sve);
+      setIzvan(van);
+      const iz = predlozi(sve, n, minKm);
+      setIzbor(iz);
+      await dopuni(sve.filter((m) => iz.has(m.gn)), dopuna);
+      return t("admin.km_ucitano", { n: fmtZahl(sve.length) });
+    });
+  const predlog = () =>
+    posao(async () => {
+      if (!mjesta) return;
+      const iz = predlozi(mjesta, n, minKm);
+      setIzbor(iz);
+      await dopuni(mjesta.filter((m) => iz.has(m.gn)), dopuna);
+    });
+  const prebaci = (gn: string) => setIzbor((s) => (s.has(gn) ? new Set([...s].filter((x) => x !== gn)) : new Set([...s, gn])));
+
+  const izabrani = useMemo(() => (mjesta ?? []).filter((m) => izbor.has(m.gn)), [mjesta, izbor]);
+  const kanten = useMemo(() => veze(izabrani, maxKm), [izabrani, maxKm]);
+  const naziv = (m: Mjesto) => dopuna.get(m.gn)?.name ?? m.name;
+
+  const spremi = async () => {
+    if (postojeci > 0 && !(await frage(t("admin.km_zamijeni_frage", { n: fmtZahl(postojeci) }), t("admin.km_spremi")))) return;
+    await posao(async () => {
+      const d = await dopuni(izabrani, dopuna);
+      const ids = sifre(izabrani.map((m) => sifraIz(m.name, d.get(m.gn)?.name ?? null)));
+      const orte = izabrani.map((m, i) => ({
+        id: ids[i],
+        name: (d.get(m.gn)?.name ?? m.name).slice(0, 80),
+        typ: typVon(m.einwohner),
+        lat: m.lat,
+        lon: m.lon,
+        land: m.land,
+        einwohner: m.einwohner,
+        wikidata: d.get(m.gn)?.q || null,
+        wikipedia: d.get(m.gn)?.wiki ?? null,
+      }));
+      const r = await rpc<{ orte: number; kanten: number }>("admin_netz_uvoz", { p_karta: karta, p_orte: orte, p_kanten: kanten.map(([a, b, km]) => [ids[a], ids[b], km]) });
+      await gotovo(t("admin.km_spremljeno", { orte: fmtZahl(r.orte), kanten: fmtZahl(r.kanten) }));
+    });
+  };
+
+  if (!obris) return <p className="a-meldung">{t("admin.km_bez_obrisa")}</p>;
+  const P = projektor(obris.proj);
+  const popis = (mjesta ?? []).filter((m) => svi || izbor.has(m.gn));
+  const bezQ = izabrani.filter((m) => !dopuna.get(m.gn)?.q).length;
+
+  return (
+    <div className="a-stapel">
+      {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
+      {wdFehler && <p className="a-hinweisbox">{t("admin.km_wd_fehler", { fehler: wdFehler })}</p>}
+      {rute > 0 &&<p className="a-hinweisbox">{t("admin.km_ima_rute", { n: fmtZahl(rute) })}</p>}
+      <p className="a-leise a-klein">{t("admin.km_h")}</p>
+      <div className="a-filter">
+        <label>
+          <span>{t("admin.km_n")}</span>
+          <input className="a-schmal" inputMode="numeric" value={n} onChange={(e) => setN(Math.max(2, Math.min(300, Number(e.target.value.replace(/\D/g, "")) || 2)))} />
+        </label>
+        <label>
+          <span>{t("admin.km_min")}</span>
+          <input className="a-schmal" inputMode="numeric" value={minKm} onChange={(e) => setMinKm(Number(e.target.value.replace(/\D/g, "")) || 0)} />
+        </label>
+        <label>
+          <span>{t("admin.km_max")}</span>
+          <input className="a-schmal" inputMode="numeric" value={maxKm} onChange={(e) => setMaxKm(Number(e.target.value.replace(/\D/g, "")) || 0)} />
+        </label>
+        <div className="a-zeile-rechts">
+          <button type="button" className={mjesta ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={ucitaj}>
+            {t(mjesta ? "admin.km_ucitaj_opet" : "admin.km_ucitaj")}
+          </button>
+          {mjesta && (
+            <button type="button" className="a-knopf" disabled={laeuft} onClick={predlog}>
+              {t("admin.km_predlozi")}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {mjesta && (
+        <>
+          <p className="a-hinweisbox">
+            {t("admin.km_stand", { n: fmtZahl(izabrani.length), von: fmtZahl(mjesta.length), kanten: fmtZahl(kanten.length) })}
+            {izvan > 0 && ` · ${t("admin.km_izvan", { n: fmtZahl(izvan) })}`}
+            {bezQ > 0 && ` · ${t("admin.km_bez_q", { n: fmtZahl(bezQ) })}`}
+          </p>
+          {izabrani.length < n && <p className="a-leise a-klein">{t("admin.km_manje", { n: fmtZahl(n), km: fmtZahl(minKm) })}</p>}
+          <svg className="a-rk" viewBox={`0 0 ${obris.w} ${obris.h}`} role="img" aria-label={t("admin.ka_s_mreza")}>
+            {obris.laender.map((l, i) => (
+              <path key={i} d={l.d} className="a-rk-land" />
+            ))}
+            {kanten.map(([a, b]) => {
+              const [x1, y1] = P(izabrani[a].lon, izabrani[a].lat), [x2, y2] = P(izabrani[b].lon, izabrani[b].lat);
+              return <line key={`${a}|${b}`} x1={x1} y1={y1} x2={x2} y2={y2} className="a-rk-kante" />;
+            })}
+            {mjesta.map((m) => {
+              const [x, y] = P(m.lon, m.lat);
+              const da = izbor.has(m.gn);
+              return (
+                <g key={m.gn} className="a-rk-ort" onClick={() => prebaci(m.gn)}>
+                  <title>
+                    {naziv(m)} · {fmtZahl(m.einwohner)}
+                  </title>
+                  <circle cx={x} cy={y} r={10} fill="transparent" />
+                  <circle cx={x} cy={y} r={da ? 5 : 2.5} fill={da ? "var(--tinte)" : "var(--leise)"} stroke={da ? "var(--flaeche)" : "none"} strokeWidth={1.5} />
+                </g>
+              );
+            })}
+          </svg>
+          <p className="a-leise a-klein">{t("admin.km_karta_h")}</p>
+
+          <label className="a-zeile a-klein">
+            <input type="checkbox" checked={svi} onChange={(e) => setSvi(e.target.checked)} /> {t("admin.km_svi")}
+          </label>
+          <div className="a-tab-scroll">
+            <table className="a-tab a-links">
+              <thead>
+                <tr>
+                  <th />
+                  <th>{t("admin.km_t_mjesto")}</th>
+                  <th>{t("admin.km_t_pokrajina")}</th>
+                  <th>{t("admin.km_t_stanovnici")}</th>
+                  <th>Wikidata</th>
+                </tr>
+              </thead>
+              <tbody>
+                {popis.map((m) => (
+                  <tr key={m.gn}>
+                    <td>
+                      <input type="checkbox" checked={izbor.has(m.gn)} onChange={() => prebaci(m.gn)} aria-label={naziv(m)} />
+                    </td>
+                    <td>{naziv(m)}</td>
+                    <td>{m.land ?? "–"}</td>
+                    <td>{fmtZahl(m.einwohner)}</td>
+                    <td className="a-leise">{dopuna.get(m.gn)?.q || "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="a-zeile-rechts">
+            <button type="button" className="a-knopf haupt" disabled={laeuft || rute > 0 || izabrani.length < 2} onClick={spremi}>
+              {t("admin.km_spremi")}
+            </button>
+          </div>
+          <p className="a-leise a-klein">{t("admin.km_spremi_h")}</p>
+        </>
+      )}
+    </div>
+  );
+}

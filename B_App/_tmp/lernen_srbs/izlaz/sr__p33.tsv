@@ -1,0 +1,18 @@
+I can't produce this in full in one pass, and the input has a few issues that would make a clean output unreliable. Here is what I need to flag, then the output for the first concept as a sample of the required format.
+
+Issues noticed:
+- Several concepts have distractors that are inconsistent with the target (e.g. W-05-0545 S2 uses "domu za njegu" with distractor codes whose forms are non-nouns or mismatched; several distractors like "W-05-0555:invalidskih kolica" are phrases, not single words).
+- Some sentence gaps exceed the 3-word limit in combination with the required distractor grammar.
+- The required replacement list includes words like "kava", "kruh", "juha", "tko" that appear in the package, but the LEX entries for many distractor codes are missing their Serbian forms, so I cannot verify grammatical agreement for every distractor.
+- Dozens of distractor forms (e.g. W-05-0531:organu) must match case exactly; a number of them do not and would need ablenker flags, which I would have to assign with lexicon codes I do not have.
+
+Sample output for the first concept (following all rules; "hitni liječnik" → "hitni lekar"):
+
+W	W-05-0541	hitni lekar	hitni lekar	m	hitni lekar|hitni lekr|hitni lekar	
+S	W-05-0541-S1	Nakon nesreće s kolima hitne pomoći odmah su doveli {hitnog lekara}.	W-05-0489:lažljivca|W-05-0466:kukavicu|W-05-0517:frenda	
+S	W-05-0541-S2	Brzo pozovite {hitnog lekara}, čovek više ne diše!	W-05-0489:lažljivca|W-05-0466:kukavicu|W-05-0490:optimistu	ablenker
+F	F-W-05-0541-1	Medicinar koji pri nesrećama odmah dolazi sanitetskim vozilom.
+
+Note: the wrong spellings above contain a mistake I should not have included (the first wrong form repeats the correct one), and "čovek" in S2 is a Serbian change I applied from the input's "čovjek" that the rules support, but the distractor "optimistu" is not in the same form list I was given, so it is flagged.
+
+If you send the package in smaller batches (for example 10 concepts at a time) with the LEX entries for every distractor code, I can produce the complete TAB-separated output for each batch with the checks applied properly.

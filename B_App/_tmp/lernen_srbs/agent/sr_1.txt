@@ -1,0 +1,194 @@
+You adapt learning content for a vocabulary module from CROATIAN into Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script. The English "meaning" line only explains what the concept is (to choose the right word) – never translate from English.
+
+Rules:
+1. Same meaning and same building blocks as the Croatian (person, object, action, place, order of ideas). Add nothing, omit nothing. Change ONLY what Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script really does differently:
+- Ekavian: every Croatian ije/je from jat becomes e (mlijeko → mleko, vrijeme → vreme, dijete → dete, lijep → lep, rijeka → reka, htjeti → hteti, vidjeti → videti, sjesti → sesti). Latin script only, never Cyrillic.
+- Serbian vocabulary where it differs: vlak → voz, kruh → hleb, tjedan → nedelja, tisuća → hiljada, kava → kafa, kemija → hemija, povijest → istorija, glazba → muzika, zrakoplov → avion, zračna luka → aerodrom, nogomet → fudbal, kazalište → pozorište, kolodvor → stanica, siječanj/veljača… → januar/februar…, -irati often → -ovati (organizirati → organizovati, rezervirati → rezervisati), sveučilište → univerzitet, ured → kancelarija, obitelj → porodica, uho → uvo, kat → sprat, tvornica → fabrika, mrkva → šargarepa, rajčica → paradajz, krumpir → krompir, juha → supa.
+- Typical learner misspellings in Serbian: č/ć, dž/đ, missing diacritics (c for č/ć, s for š, z for ž, dj for đ), Croatian ijekavian form instead of ekavian (mlijeko for mleko), doubled consonants.
+   Many words and sentences are identical to Croatian – then copy them unchanged. Do not "improve" style.
+   But every Croatian-only word MUST be replaced – a learner of this language must never see a Croatian word. The list REQUIRED at the end of the input names the ones in this package.
+2. W line: display form and lemma of the target word in Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script (normally the same; keep a capital letter or a fixed phrase like the Croatian has), grammar mark (m, z, s = gender; svrs, nesvrs, dvovidni = aspect; empty if Croatian is empty – change it only if the gender/aspect really differs), exactly 3 WRONG spellings (plausible learner mistakes of this language, never an existing correct word, never random letter deletions), and the note translated (empty if empty).
+3. S line: the sentence with exactly ONE gap {…} containing only the target word form (at most 3 words), exactly like the Croatian gap. Keep the infinitive where Croatian has an infinitive (never change "želim sresti" into "da + present"). The three distractors keep their codes and order; give each distractor in the SAME grammatical form as the gap (same case, person, tense, gender). Distractors must stay clearly wrong in meaning. If a distractor would be ungrammatical, replace its code with another code of the same part of speech from the lexicon list and write ablenker in the flag column.
+4. F line: the description in Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script with exactly the same content; it must not contain the target word or its root.
+5. Self-check: every S line has exactly one {…} gap of at most 3 words, three distractors, no distractor equal to the gap form.
+
+Input blocks:
+### <code> | <part of speech> | <level> | meaning: <English explanation>
+W hr: <display> | lemma: <lemma> | mark: <mark> | wrong: <w1>|<w2>|<w3> | note: <note>
+S <sentence id> hr: <sentence with {gap}> | <code>:<form>|<code>:<form>|<code>:<form>
+F <question id> hr: <description>
+LEX lines at the end: <code> = <Croatian word> (<English meaning>) – words of the distractor codes.
+
+Output ONLY these TAB-separated lines, in input order, nothing else (no header, no comments, no code fences):
+W<TAB><code><TAB><display><TAB><lemma><TAB><mark or empty><TAB><wrong1>|<wrong2>|<wrong3><TAB><note or empty>
+S<TAB><sentence id><TAB><sentence with {gap}><TAB><code1>:<form1>|<code2>:<form2>|<code3>:<form3><TAB><ablenker or empty>
+F<TAB><question id><TAB><description>
+
+=== INPUT ===
+Adapt these 20 concepts into Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script:
+
+### W-02-0673 | glagol | A2 | meaning: to rent out, let to someone once (he let the flat to students)
+W hr: iznajmiti | lemma: iznajmiti | mark: svrs | wrong: isnajmiti|iznajmmiti|iznajmidi | note: svršeni glagol – jednom; dati u najam, ne uzeti u najam
+S W-02-0673-S1 hr: Stan je {iznajmio} studentima. | W-02-0618:pušio|W-02-0671:štedio|W-02-0704:slijetao
+S W-02-0673-S2 hr: Ljeti želimo sobu {iznajmiti} turistima. | W-02-0704:slijetati|W-02-0647:zvoniti|W-02-0815:džogirati
+F F-W-02-0673-1 hr: Stan za mjesečni novac dati drugoj osobi da u njemu stanuje.
+
+### W-02-0674 | glagol | A2 | meaning: to register, sign up, ongoing or repeatedly (people are registering)
+W hr: prijavljivati se | lemma: prijavljivati se | mark: nesvrs | wrong: prijavlivati se|prijavjivati se|prijavljivadi se | note: nesvršeni glagol – u tijeku
+S W-02-0674-S1 hr: Mnogi se ljudi žele {prijavljivati} na tečaj. | W-02-0770:počešljati|W-02-0824:obrijati|W-02-0819:lijegati
+S W-02-0674-S2 hr: Prije posjeta se mora online {prijavljivati}. | W-02-0770:počešljati|W-02-0824:obrijati|W-02-0819:lijegati
+F F-W-02-0674-1 hr: Dati upisati svoje ime na popis da bi se sudjelovalo na tečaju.
+
+### W-02-0675 | glagol | B1 | meaning: to check out, sign out once (he checked out of the hotel)
+W hr: odjaviti se | lemma: odjaviti se | mark: svrs | wrong: odjavitti se|otjaviti se|odjaviti sse | note: svršeni glagol – jednom
+S W-02-0675-S1 hr: Jučer se u hotelu {odjavio}. | W-02-0544:griješio|W-02-0682:rastao|W-02-0494:tukao
+S W-02-0675-S2 hr: Prije selidbe se mora u uredu {odjaviti}. | W-02-0544:griješiti|W-02-0682:rastati|W-02-0494:tući
+F F-W-02-0675-1 hr: Pri napuštanju hotela na recepciji obavijestiti i otići.
+
+### W-02-0676 | glagol | B1 | meaning: to take, sit an exam (he is taking his driving test)
+W hr: polagati | lemma: polagati | mark: nesvrs | wrong: polaggati|bolagati|polagatti | note: nesvršeni glagol; ovdje pristupati ispitu, ne položiti ga
+S W-02-0676-S1 hr: Idući tjedan želi {polagati} vozački ispit. | W-02-0649:uvrijediti|W-02-0642:žaliti|W-02-0517:plašiti
+S W-02-0676-S2 hr: Studentica mora ljeti {polagati} ispit. | W-02-0649:uvrijediti|W-02-0517:plašiti|W-02-0700:mjeriti
+F F-W-02-0676-1 hr: Sudjelovati na ispitu, na primjer na vozačkom ispitu.
+
+### W-02-0677 | glagol | A2 | meaning: to train, practise a sport (he trains football)
+W hr: trenirati | lemma: trenirati | mark: nesvrs | wrong: trennirati|trenirrati|treniradi | note: 
+S W-02-0677-S1 hr: Moj brat {trenira} nogomet triput tjedno. | W-02-0647:zvoni|W-02-0639:laže|W-02-0704:slijeće
+S W-02-0677-S2 hr: Momčad prije utakmice mora naporno {trenirati}. | W-02-0615:nasmiješiti|W-02-0704:slijetati|W-02-0671:štedjeti
+F F-W-02-0677-1 hr: Redovito vježbati sport da bi se postalo bolji i jači, na primjer u nogometu.
+
+### W-02-0678 | glagol | A1 | meaning: to paint with colours, ongoing (he is painting a portrait)
+W hr: slikati | lemma: slikati | mark: nesvrs | wrong: slikatti|slikadi|slikkati | note: nesvršeni glagol – u tijeku; ovdje slikati bojama, ne fotografirati
+S W-02-0678-S1 hr: Slikar {slika} sliku bojama. | W-02-0241:pere|W-02-0258:čita|W-02-0233:posjeti
+S W-02-0678-S2 hr: Ona {slika} portret svoje kćeri. | W-02-0258:čita|W-02-0233:posjeti|W-02-0288:vježba
+F F-W-02-0678-1 hr: Kistom i bojama izraditi umjetničko djelo.
+
+### W-02-0679 | glagol | A1 | meaning: to photograph, take photos (he photographs nature)
+W hr: fotografirati | lemma: fotografirati | mark: dvovidni | wrong: fotografiratti|fotograffirati|fotografijrati | note: 
+S W-02-0679-S1 hr: On rado {fotografira} planine. | W-02-0241:pere|W-02-0479:se vjenča|W-02-0348:plati
+S W-02-0679-S2 hr: Ona {fotografira} cvijeće u vrtu. | W-02-0479:se vjenča|W-02-0348:plati|W-02-0258:čita
+F F-W-02-0679-1 hr: Kamerom snimati slike.
+
+### W-02-0680 | glagol | A2 | meaning: to record sound or video, once (he recorded a song)
+W hr: snimiti | lemma: snimiti | mark: svrs | wrong: snimitti|znimiti|snimmiti | note: svršeni glagol – jednom
+S W-02-0680-S1 hr: Jučer je {snimio} novu pjesmu. | W-02-0671:štedio|W-02-0704:slijetao|W-02-0647:zvonio
+S W-02-0680-S2 hr: Želimo u studiju {snimiti} album. | W-02-0618:pušiti|W-02-0704:slijetati|W-02-0757:ispirati
+F F-W-02-0680-1 hr: Pjesmu ili video pohraniti na uređaj da se kasnije može reproducirati.
+
+### W-02-0681 | glagol | A2 | meaning: to record, film, ongoing (they are filming a film)
+W hr: snimati | lemma: snimati | mark: nesvrs | wrong: znimati|snimmati|snimadi | note: nesvršeni glagol – u tijeku
+S W-02-0681-S1 hr: Žele ovdje cijeli dan {snimati} film. | W-02-0704:slijetati|W-02-0647:zvoniti|W-02-0618:pušiti
+S W-02-0681-S2 hr: Bend može noćas {snimati} koncert. | W-02-0704:slijetati|W-02-0647:zvoniti|W-02-0771:kašljati
+F F-W-02-0681-1 hr: Kamerom upravo vrtjeti film.
+
+### W-02-0682 | glagol | B1 | meaning: to part, break up a relationship once (they broke up)
+W hr: rastati se | lemma: rastati se | mark: svrs | wrong: rastatti se|raštati se|rastati sse | note: svršeni glagol – jednom
+S W-02-0682-S1 hr: Nakon deset godina su se {rastali}. | W-02-0544:griješili|W-02-0494:tukli|W-02-0675:odjavili
+S W-02-0682-S2 hr: Par se želi u miru {rastati}. | W-02-0494:tući|W-02-0675:odjaviti|W-02-0611:oporaviti
+F F-W-02-0682-1 hr: Prekinuti ljubavnu vezu i više ne biti zajedno.
+
+### W-02-0683 | glagol | A2 | meaning: to switch on, light, ongoing (she is switching on the light)
+W hr: paliti | lemma: paliti | mark: nesvrs | wrong: paljiti|palliti|baliti | note: nesvršeni glagol – u tijeku
+S W-02-0683-S1 hr: Ona upravo {pali} svjetlo. | W-02-0757:ispire|W-02-0704:slijeće|W-02-0771:kašlje
+S W-02-0683-S2 hr: U dnevnoj sobi sada smije {paliti} lampu. | W-02-0757:ispirati|W-02-0704:slijetati|W-02-0771:kašljati
+F F-W-02-0683-1 hr: Dovoditi svjetlo ili svijeću do svijetljenja ili gorenja.
+
+### W-02-0684 | glagol | A2 | meaning: to switch on, light once (switch on the light)
+W hr: upaliti | lemma: upaliti | mark: svrs | wrong: upalliti|upaljiti|ubaliti | note: svršeni glagol – jednom
+S W-02-0684-S1 hr: Možeš li, molim te, {upaliti} svjetlo? | W-02-0648:podučavati|W-02-0801:mailati|W-02-0671:štedjeti
+S W-02-0684-S2 hr: Mrak je, moram {upaliti} lampu. | W-02-0633:potpisati|W-02-0801:mailati|W-02-0704:slijetati
+F F-W-02-0684-1 hr: Prekidačem postići da svjetiljka svijetli.
+
+### W-02-0685 | glagol | A2 | meaning: to switch off, put out, ongoing (he is switching off the light)
+W hr: gasiti | lemma: gasiti | mark: nesvrs | wrong: gassiti|kasiti|gasitti | note: nesvršeni glagol – u tijeku
+S W-02-0685-S1 hr: On upravo {gasi} svjetlo. | W-02-0757:ispire|W-02-0704:slijeće|W-02-0771:kašlje
+S W-02-0685-S2 hr: Za spavanje bi trebao {gasiti} grijanje. | W-02-0648:podučavati|W-02-0801:mailati|W-02-0615:nasmiješiti
+F F-W-02-0685-1 hr: Postizati da vatra ili svjetlo više ne gori.
+
+### W-02-0686 | glagol | A2 | meaning: to switch off, put out once (switch off the TV)
+W hr: ugasiti | lemma: ugasiti | mark: svrs | wrong: ugassiti|ukasiti|ugasitti | note: svršeni glagol – jednom
+S W-02-0686-S1 hr: Možeš li, molim te, {ugasiti} televizor? | W-02-0801:mailati|W-02-0648:podučavati|W-02-0636:prevesti
+S W-02-0686-S2 hr: Prije odlaska moraš {ugasiti} računalo. | W-02-0801:mailati|W-02-0648:podučavati|W-02-0639:lagati
+F F-W-02-0686-1 hr: Televizor ili svijeću tako rukovati da više nema slike ni plamena.
+
+### W-02-0687 | glagol | A2 | meaning: to switch off a device, once (switch off the computer)
+W hr: isključiti | lemma: isključiti | mark: svrs | wrong: isključidi|isklučiti|iskljućiti | note: svršeni glagol – jednom; ovdje uređaj, ne isključiti nekoga
+S W-02-0687-S1 hr: U kinu moraš {isključiti} mobitel. | W-02-0618:pušiti|W-02-0758:tiskati|W-02-0691:miješati
+S W-02-0687-S2 hr: Želi {isključiti} računalo nakon posla. | W-02-0636:prevesti|W-02-0648:podučavati|W-02-0757:ispirati
+F F-W-02-0687-1 hr: Uređaj poput računala zaustaviti tako da više ne troši struju.
+
+### W-02-0688 | glagol | A2 | meaning: to press once (press the button)
+W hr: pritisnuti | lemma: pritisnuti | mark: svrs | wrong: pritisnudi|pritissnuti|pridisnuti | note: svršeni glagol – jednom
+S W-02-0688-S1 hr: Samo moraš {pritisnuti} ovaj zeleni gumb. | W-02-0689:otključati|W-02-0849:čitati|W-02-0618:pušiti
+S W-02-0688-S2 hr: Samo moraš kratko {pritisnuti} gumb. | W-02-0615:nasmiješiti|W-02-0771:kašljati|W-02-0704:slijetati
+F F-W-02-0688-1 hr: Prstom djelovati silom na gumb.
+
+### W-02-0689 | glagol | A2 | meaning: to unlock, once (unlock the door)
+W hr: otključati | lemma: otključati | mark: svrs | wrong: otkljućati|otključatti|odključati | note: svršeni glagol – jednom
+S W-02-0689-S1 hr: Čekaj, prvo moram {otključati} vrata. | W-02-0691:miješati|W-02-0849:čitati|W-02-0618:pušiti
+S W-02-0689-S2 hr: Ovim ključem možeš {otključati} kuću. | W-02-0704:slijetati|W-02-0671:štedjeti|W-02-0648:podučavati
+F F-W-02-0689-1 hr: Zabravljena vrata ponovno otvoriti da se može ući.
+
+### W-02-0690 | glagol | A2 | meaning: to lock with a key, once (lock the door)
+W hr: zaključati | lemma: zaključati | mark: svrs | wrong: zakljućati|zaključatti|zaključadi | note: svršeni glagol – jednom
+S W-02-0690-S1 hr: Moraš {zaključati} vrata ključem. | W-02-0757:ispirati|W-02-0758:tiskati|W-02-0691:miješati
+S W-02-0690-S2 hr: Auto želimo uvijek {zaključati}. | W-02-0648:podučavati|W-02-0801:mailati|W-02-0677:trenirati
+F F-W-02-0690-1 hr: Vrata pri odlasku zabraviti tako da nitko ne može ući.
+
+### W-02-0691 | glagol | A2 | meaning: to mix, stir, ongoing (she is mixing the dough)
+W hr: miješati | lemma: miješati | mark: nesvrs | wrong: mijesati|miješadi|mijeshati | note: nesvršeni glagol – u tijeku
+S W-02-0691-S1 hr: Ona upravo {miješa} tijesto. | W-02-0639:laže|W-02-0647:zvoni|W-02-0704:slijeće
+S W-02-0691-S2 hr: Mora dobro {miješati} boje. | W-02-0704:slijetati|W-02-0815:džogirati|W-02-0771:kašljati
+F F-W-02-0691-1 hr: Razne sastojke u zdjeli okretati dok sve ne postane jedno.
+
+### W-02-0692 | glagol | B1 | meaning: to separate, once (he separated the egg white)
+W hr: odvojiti | lemma: odvojiti | mark: svrs | wrong: odvoiti|otvojiti|odvojitti | note: svršeni glagol – jednom
+S W-02-0692-S1 hr: On je bjelanjak od žumanjka {odvojio}. | W-02-0700:mjerio|W-02-0545:računao|W-02-0642:žalio
+S W-02-0692-S2 hr: Smeće se mora prije odlaganja dobro {odvojiti}. | W-02-0700:mjeriti|W-02-0545:računati|W-02-0517:plašiti
+F F-W-02-0692-1 hr: Jednom rastaviti dva dijela, na primjer bjelanjak i žumanjak.
+
+LEX W-02-0233 = posjetiti (perfective: to visit once (I visited grandma))
+LEX W-02-0241 = prati (imperfective: to wash, ongoing or regularly (she washes the laundry))
+LEX W-02-0258 = čitati (imperfective: to read, ongoing or in general (I am reading a book))
+LEX W-02-0288 = vježbati (to practise, exercise (I practise the piano))
+LEX W-02-0348 = platiti (to pay for something, settle a bill (he paid the bill))
+LEX W-02-0479 = vjenčati se (to get married, have a wedding ceremony (they married in church))
+LEX W-02-0494 = tući se (to fight with fists, brawl (the boys are fighting))
+LEX W-02-0517 = plašiti (to frighten someone, ongoing (she frightens children with stories))
+LEX W-02-0544 = griješiti (to be mistaken, be wrong (you're wrong, it's not like that))
+LEX W-02-0545 = računati se (to count, to matter, be valid (that doesn't count))
+LEX W-02-0611 = oporaviti se (to recover from illness or exertion, once (he recovered after the operation))
+LEX W-02-0615 = nasmiješiti se (to smile once, give a smile (she smiled at me))
+LEX W-02-0618 = pušiti (to smoke cigarettes (he smokes))
+LEX W-02-0633 = potpisati (to sign, once (he signed the contract))
+LEX W-02-0636 = prevesti (to translate, completed (he translated the book))
+LEX W-02-0639 = lagati (to lie, tell untruths (he is lying))
+LEX W-02-0642 = žaliti (to regret, feel sorry about something (I regret not coming))
+LEX W-02-0647 = zvoniti (to ring, ongoing (the phone is ringing))
+LEX W-02-0648 = podučavati (to teach, give lessons (she teaches maths))
+LEX W-02-0649 = uvrijediti (to offend, insult once (he offended her))
+LEX W-02-0671 = štedjeti (to save money, ongoing (he is saving for a car))
+LEX W-02-0700 = mjeriti (to measure, ongoing (he is measuring the room))
+LEX W-02-0704 = slijetati (to land, of a plane, ongoing (the plane is landing))
+LEX W-02-0757 = ispirati (to rinse with water; wash up dishes (she rinses the plates))
+LEX W-02-0758 = tiskati (to print on paper (they print books))
+LEX W-02-0770 = počešljati se (to comb one's hair, completed (he combed his hair))
+LEX W-02-0771 = kašljati (to cough (the child is coughing))
+LEX W-02-0801 = mailati (to email, send email (I'll email you))
+LEX W-02-0815 = džogirati (to jog for recreation (he jogs in the park))
+LEX W-02-0819 = lijegati (to lie down, habitually (he goes to bed early))
+LEX W-02-0824 = obrijati se (to shave, completed (he shaved))
+LEX W-02-0849 = čitati (to read aloud to others (mum reads the children a story))
+
+REQUIRED: these Croatian words occur in this package and are NOT used in this language – replace them everywhere (W, S, F lines and distractors), inflected correctly (Croatian word → required stem):
+nitko → niko
+nogomet → fudbal
+nogometu → fudbal
+studentica → novembar
+studentima → novembar
+students → novembar
+tjedan → nedelj-
+tjedno → nedelj-
+uredu → kancelarij-
+
+FORMAT REMINDER: every output line uses real TAB characters between fields (never spaces, never the text "\t"), starts with W, S or F, and you output ALL concepts of this package – no comments, no "continues in the same format".

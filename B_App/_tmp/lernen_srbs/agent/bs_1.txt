@@ -1,0 +1,57 @@
+You adapt learning content for a vocabulary module from CROATIAN into Bosnian (bs-BA, Bosnia and Herzegovina) – IJEKAVIAN, Latin script. The English "meaning" line only explains what the concept is (to choose the right word) – never translate from English.
+
+Rules:
+1. Same meaning and same building blocks as the Croatian (person, object, action, place, order of ideas). Add nothing, omit nothing. Change ONLY what Bosnian (bs-BA, Bosnia and Herzegovina) – IJEKAVIAN, Latin script really does differently:
+- Ijekavian like Croatian (mlijeko, vrijeme, dijete, rijeka) – never ekavian.
+- Bosnian vocabulary where it differs from Croatian: vlak → voz, kruh → hljeb, tjedan → sedmica, tisuća → hiljada, kava → kahva or kafa, kemija → hemija, povijest → historija, glazba → muzika, zrakoplov → avion, zračna luka → aerodrom, nogomet → fudbal, kazalište → pozorište, kolodvor → stanica, siječanj/veljača… → januar/februar…, -irati often → -isati/-ovati (rezervirati → rezervisati, organizirati → organizovati), sveučilište → univerzitet, obitelj → porodica, tvornica → fabrika, rajčica → paradajz, krumpir → krompir, juha → supa, lahko/mehko forms are allowed but standard forms (lako, meko) are preferred.
+- Typical learner misspellings in Bosnian: č/ć, dž/đ, missing diacritics, ije/je confusion (mlijeko/mljeko, dijete/djete), missing or extra h (kahva/kava, hudovica), doubled consonants.
+   Many words and sentences are identical to Croatian – then copy them unchanged. Do not "improve" style.
+   But every Croatian-only word MUST be replaced – a learner of this language must never see a Croatian word. The list REQUIRED at the end of the input names the ones in this package.
+2. W line: display form and lemma of the target word in Bosnian (bs-BA, Bosnia and Herzegovina) – IJEKAVIAN, Latin script (normally the same; keep a capital letter or a fixed phrase like the Croatian has), grammar mark (m, z, s = gender; svrs, nesvrs, dvovidni = aspect; empty if Croatian is empty – change it only if the gender/aspect really differs), exactly 3 WRONG spellings (plausible learner mistakes of this language, never an existing correct word, never random letter deletions), and the note translated (empty if empty).
+3. S line: the sentence with exactly ONE gap {…} containing only the target word form (at most 3 words), exactly like the Croatian gap. Keep the infinitive where Croatian has an infinitive (never change "želim sresti" into "da + present"). The three distractors keep their codes and order; give each distractor in the SAME grammatical form as the gap (same case, person, tense, gender). Distractors must stay clearly wrong in meaning. If a distractor would be ungrammatical, replace its code with another code of the same part of speech from the lexicon list and write ablenker in the flag column.
+4. F line: the description in Bosnian (bs-BA, Bosnia and Herzegovina) – IJEKAVIAN, Latin script with exactly the same content; it must not contain the target word or its root.
+5. Self-check: every S line has exactly one {…} gap of at most 3 words, three distractors, no distractor equal to the gap form.
+
+Input blocks:
+### <code> | <part of speech> | <level> | meaning: <English explanation>
+W hr: <display> | lemma: <lemma> | mark: <mark> | wrong: <w1>|<w2>|<w3> | note: <note>
+S <sentence id> hr: <sentence with {gap}> | <code>:<form>|<code>:<form>|<code>:<form>
+F <question id> hr: <description>
+LEX lines at the end: <code> = <Croatian word> (<English meaning>) – words of the distractor codes.
+
+Output ONLY these TAB-separated lines, in input order, nothing else (no header, no comments, no code fences):
+W<TAB><code><TAB><display><TAB><lemma><TAB><mark or empty><TAB><wrong1>|<wrong2>|<wrong3><TAB><note or empty>
+S<TAB><sentence id><TAB><sentence with {gap}><TAB><code1>:<form1>|<code2>:<form2>|<code3>:<form3><TAB><ablenker or empty>
+F<TAB><question id><TAB><description>
+
+=== INPUT ===
+Adapt these 2 concepts into Bosnian (bs-BA, Bosnia and Herzegovina) – IJEKAVIAN, Latin script:
+
+### W-05-0432 | imenica | B1 | meaning: inability to sleep (she suffers from insomnia)
+W hr: nesanica | lemma: nesanica | mark: z | wrong: nezanica|nesanca|nesaniča | note: 
+S W-05-0432-S1 hr: Od ispita pati od {nesanice}. | W-05-0568:točnosti|W-05-0476:vjernosti|W-05-0567:uljudnosti
+S W-05-0432-S2 hr: Protiv {nesanice} pomažu topla kupka i puno mira. | W-05-0568:točnosti|W-05-0570:discipline|W-05-0476:vjernosti
+F F-W-05-0432-1 hr: Čovjek noću satima leži budan i ne nalazi mira.
+
+### W-07-0266 | imenica | A2 | meaning: legless reptile, not a queue of people (a snake in the grass)
+W hr: zmija | lemma: zmija | mark: z | wrong: zmia|zmjia|smija | note: 
+S W-07-0266-S1 hr: {Zmija} leži u travi. | W-07-0218:val|W-07-0232:prognoza|W-07-0226:mrak
+S W-07-0266-S2 hr: {Zmija} puzi kroz pijesak bez nogu. | W-07-0287:ruža|W-07-0243:toplina|W-07-0205:krajolik
+F F-W-07-0266-1 hr: Duga životinja bez nogu koja puzi po tlu.
+
+LEX W-05-0476 = vjernost (devotion to a partner or friend (marital faithfulness))
+LEX W-05-0567 = uljudnost (polite behaviour towards others (out of politeness))
+LEX W-05-0568 = točnost (arriving on time (the punctuality of trains))
+LEX W-05-0570 = disciplina (keeping to rules and order (strict discipline))
+LEX W-07-0205 = krajolik (appearance or scenery of an area, landscape (a beautiful landscape))
+LEX W-07-0218 = val (wave on water (big waves on the sea))
+LEX W-07-0226 = mrak (absence of light, darkness (be afraid of the dark))
+LEX W-07-0232 = prognoza (prediction, forecast (weather forecast))
+LEX W-07-0243 = toplina (pleasant warmth (the warmth of the sun))
+LEX W-07-0287 = ruža (flower with thorns, rose (a red rose))
+
+REQUIRED: these Croatian words occur in this package and are NOT used in this language – replace them everywhere (W, S, F lines and distractors), inflected correctly (Croatian word → required stem):
+točnost → tačn-
+točnosti → tačn-
+
+FORMAT REMINDER: every output line uses real TAB characters between fields (never spaces, never the text "\t"), starts with W, S or F, and you output ALL concepts of this package – no comments, no "continues in the same format".

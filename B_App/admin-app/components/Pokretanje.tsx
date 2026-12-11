@@ -135,9 +135,6 @@ export default function Pokretanje() {
   const [neuNaziv, setNeuNaziv] = useState("");
   // 3 – izvori (izbor prije spremanja)
   const [izvoriWahl, setIzvoriWahl] = useState<string[] | null>(null);
-  // 4 – pravila: od koje igre kopirati
-  const [regelnVon, setRegelnVon] = useState("");
-  const [regelnIgre, setRegelnIgre] = useState<{ spiel: string; name: string; regeln: Record<string, unknown> }[]>([]);
   // 5 – osnova i raspon
   const [osnova, setOsnova] = useState<Osnova | null>(null);
   const [ab, setAb] = useState("");
@@ -218,14 +215,6 @@ export default function Pokretanje() {
     setOsnova(null);
     osnovaLaden(ig, ka, osnovaKljuc).catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, [korak, ig, ka, osnova?.fuer, osnovaKljuc, osnovaLaden]);
-
-  // pravila drugih igara (za kopiju) – jednom
-  useEffect(() => {
-    if (korak !== 4 || regelnIgre.length) return;
-    rpc<{ spiele: { spiel: string; name: string; regeln: Record<string, unknown> }[] }>("admin_regeln")
-      .then((r) => setRegelnIgre(r.spiele ?? []))
-      .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
-  }, [korak, regelnIgre.length]);
 
   // nova igra → sve iznova
   function igraWaehlen(kod: string) {
@@ -318,13 +307,6 @@ export default function Pokretanje() {
       await rpc("admin_igra_speichern", { p_igra: igra, p: { quellen: q } });
       setIzvoriWahl(null);
       return t("admin.start_iz_gespeichert");
-    });
-  const regelnKopieren = () =>
-    radnja(async () => {
-      const von = regelnIgre.find((x) => x.spiel === regelnVon);
-      if (!von) throw new Error("regeln:fehlen");
-      await rpc("admin_regeln_speichern", { p_spiel: igra, p_regeln: von.regeln });
-      return t("admin.start_pr_kopirano", { von: von.spiel });
     });
   const postavkeSpremi = () =>
     radnja(async () => {
@@ -449,10 +431,11 @@ export default function Pokretanje() {
         s.karta_stanje.stanje,
         schlechteste(s.izvori.stanje, s.duel.stanje),
         s.pravila.stanje,
-        s.raspored.stanje,
+        // raspored i aktiviranje radi tek „Starten“: kad je plan zadan, to je ⏳ (čeka pokretanje), ne ⚠️
+        s.raspored.stanje === "nedostaje" && rasponOk ? "ceka" : s.raspored.stanje,
         s.rute.stanje,
         s.paketi.stanje,
-        schlechteste(s.postavke.stanje, s.sucelje.stanje, s.aktivna.stanje),
+        schlechteste(s.postavke.stanje, s.sucelje.stanje, s.aktivna.stanje === "nedostaje" && aktivJa ? "ceka" : s.aktivna.stanje),
         null,
         null,
       ]
@@ -474,9 +457,20 @@ export default function Pokretanje() {
         laeuft={laeuft}
         izbor={
           korak > 1 && vorPokretanju && ig ? (
+            // 79 (Kresimir 11. 12.): sve izabrano u prethodnim koracima – gdje sam i što radim
             <span>
-              <b>{t("admin.td_izabrano")}:</b> {ig.kod} · {ig.naziv}
-              {korak > 5 && rasponOk && ` · ${datum(ab)} – ${datum(bis)} (${t("admin.start_tage", { n: fmtZahl(anzahl) })})`}
+              <b>{t("admin.td_izabrano")}:</b>{" "}
+              {[
+                `${ig.kod} · ${ig.naziv}`,
+                `${t("admin.ig_f_karta")}: ${ka ? `${ka.naziv} (${ig.karta})` : ig.karta}`,
+                `${t("admin.ig_f_jezik")}: ${ig.jezik}`,
+                korak > 3 ? `${t("admin.start_s_quellen")}: ${quellen.map(qText).join(", ") || "–"}` : "",
+                korak > 5 && rasponOk ? `${datum(ab)} – ${datum(bis)} (${t("admin.start_tage", { n: fmtZahl(anzahl) })})` : "",
+                korak > 6 && os ? `${t("admin.start_s_rute")}: +${fmtZahl(rute)}` : "",
+                korak > 7 && os ? `${t("admin.start_s_pakete")}: +${fmtZahl(paketeNeu)}` : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </span>
           ) : undefined
         }
@@ -488,30 +482,31 @@ export default function Pokretanje() {
         {korak === 1 && (
           <>
             <p className="a-leise a-klein">{t("admin.start_igra_h")}</p>
-            <div className="a-stapel">
-              {!igre && !meldung && laedt}
-              {(igre ?? []).map((g) => {
-                const k = karten[g.karta];
-                return (
-                  <label key={g.kod} className={igra === g.kod ? "a-pl-wahl an" : "a-pl-wahl"}>
-                    <input type="radio" name="start-igra" checked={igra === g.kod} onChange={() => igraWaehlen(g.kod)} />
-                    <span className="a-pl-info">
-                      <span>
-                        <b>{g.kod}</b> · {g.naziv}
-                      </span>
-                      <span className="a-leise a-klein">
-                        {t("admin.start_igra_info", {
-                          karta: k ? `${k.naziv} (${g.karta})` : g.karta,
-                          jezik: g.jezik,
-                          aktiv: t(g.aktiv ? "admin.start_aktiv" : "admin.start_inaktiv"),
-                          quellen: (g.quellen ?? []).map(qText).join(", ") || t("admin.ig_keine_quellen"),
-                        })}
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
+            {!igre && !meldung && laedt}
+            {/* 79 (Kresimir 11. 12.): padajući izbornik umjesto kartica; podaci izabrane igre ispod */}
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.start_s_igra")}</span>
+                <select value={igra} onChange={(e) => igraWaehlen(e.target.value)}>
+                  {(igre ?? []).map((g) => (
+                    <option key={g.kod} value={g.kod}>
+                      {g.kod} · {g.naziv}
+                      {g.aktiv ? "" : ` (${t("admin.start_inaktiv")})`}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
+            {ig && (
+              <p className="a-hinweisbox">
+                {t("admin.start_igra_info", {
+                  karta: ka ? `${ka.naziv} (${ig.karta})` : ig.karta,
+                  jezik: ig.jezik,
+                  aktiv: t(ig.aktiv ? "admin.start_aktiv" : "admin.start_inaktiv"),
+                  quellen: (ig.quellen ?? []).map(qText).join(", ") || t("admin.ig_keine_quellen"),
+                })}
+              </p>
+            )}
             <h4 className="a-zwischentitel">{t("admin.ig_neu_titel")}</h4>
             <p className="a-leise a-klein">{t("admin.ig_neu_hinweis")}</p>
             <div className="a-filter">
@@ -612,31 +607,13 @@ export default function Pokretanje() {
         {/* 4 – pravila */}
         {korak === 4 && s && (
           <>
-            <p className={s.pravila.stanje === "gotovo" ? "a-hinweisbox gruen" : "a-hinweisbox"}>{t(s.pravila.stanje === "gotovo" ? "admin.start_pr_ok" : "admin.start_pr_h")}</p>
-            <div className="a-filter">
-              <label>
-                <span>{t("admin.start_pr_od")}</span>
-                <select value={regelnVon} onChange={(e) => setRegelnVon(e.target.value)}>
-                  <option value="">–</option>
-                  {regelnIgre
-                    .filter((x) => x.spiel !== igra)
-                    .map((x) => (
-                      <option key={x.spiel} value={x.spiel}>
-                        {x.spiel} · {x.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <div className="a-zeile-rechts">
-                <button type="button" className="a-knopf" disabled={laeuft || !regelnVon} onClick={regelnKopieren}>
-                  {t("admin.start_pr_knopf")}
-                </button>
-                <Link className="a-knopf klein" href="/betrieb/regeln/">
-                  {t("admin.start_zu_regeln")}
-                </Link>
-              </div>
+            {/* 79 (Kresimir 11. 12.): jedan skup pravila za sve igre – nema kopiranja; po karti samo udaljenosti za generator ruta (korak 2) */}
+            <p className="a-hinweisbox gruen">{t("admin.start_pr_zajednicka")}</p>
+            <div className="a-zeile">
+              <Link className="a-knopf klein" href="/betrieb/regeln/">
+                {t("admin.start_zu_regeln")}
+              </Link>
             </div>
-            {s.pravila.stanje === "gotovo" && <p className="a-leise a-klein">{t("admin.start_pr_ueberschreiben")}</p>}
           </>
         )}
 
@@ -823,10 +800,10 @@ export default function Pokretanje() {
               <li>{t(ig.aktiv ? "admin.start_p_aktiv_schon" : aktivJa ? "admin.start_p_aktiv_ja" : "admin.start_p_aktiv_nein")}</li>
             </ul>
             {/* popis za provjeru: što još nedostaje (ne sprječava pokretanje, osim mreže i pitanja) */}
-            {stanja.some((x) => x === "nedostaje" || x === "ceka") && (
+            {stanja.some((x) => x === "nedostaje") && (
               <p className="a-hinweisbox">
                 {t("admin.start_p_offen", {
-                  liste: SCHRITTE.map((k, i) => (stanja[i] === "nedostaje" || stanja[i] === "ceka" ? `${ZNAK[stanja[i]!]} ${t(k)}` : null))
+                  liste: SCHRITTE.map((k, i) => (stanja[i] === "nedostaje" ? `${ZNAK[stanja[i]!]} ${t(k)}` : null))
                     .filter(Boolean)
                     .join(" · "),
                 })}
@@ -839,7 +816,7 @@ export default function Pokretanje() {
                 {f.text} <Link href={f.href}>{f.link}</Link>
               </p>
             ))}
-            <p className="a-meldung">{t("admin.start_p_warnung")}</p>
+            <p className="a-hinweisbox">{t("admin.start_p_warnung")}</p>
             <div className="a-zeile-rechts">
               <button type="button" className="a-knopf" disabled={laeuft} onClick={() => setKorak(8)}>
                 {t("admin.td_zurueck")}

@@ -11,8 +11,19 @@ import { fmtZahl, sprachNameIn, t, type TextKey } from "@web/lib/texte";
 
 const SPALTEN = ["ui", "fragen", "antworten", "duell", "netz", "erfolge"] as const;
 type Spalte = (typeof SPALTEN)[number];
-type Zeile = { code: string; basis: string | null; im_menue: boolean } & Record<Spalte, number>;
-type Stand = { gesamt: Record<Spalte, number>; sprachen: Zeile[] };
+// 81-11 (Kresimir 11. 12. 2026: „ne uspoređuj s njemačkim – ili ima ili nema“): sadržaj (pitanja, odgovori, duel, kolodvori) = ✓ / –, broj na
+// prelazak mišem; brojeno po oznaci sadržaja jezika (inhalt: de-AT → at, de-CH → chd). Sučelje i Erfolgi: postotak (isti popis za sve jezike).
+const INHALT = new Set<Spalte>(["fragen", "antworten", "duell", "netz"]);
+type Zeile = { code: string; basis: string | null; im_menue: boolean; inhalt: string } & Record<Spalte, number>;
+type Stand = { gesamt: Partial<Record<Spalte, number>>; sprachen: Zeile[] };
+
+function ImaNema(p: { n: number; l: string }) {
+  return (
+    <td data-l={p.l} title={fmtZahl(p.n)} className={p.n > 0 ? undefined : "a-leise"}>
+      {p.n > 0 ? "✓" : "–"}
+    </td>
+  );
+}
 
 // 73-10: varijanta bez vlastitih redaka nasljeđuje osnovu – „↳ de-DE“ umjesto zbunjujućeg „0 %“; l = naziv stupca (kartica na mobitelu)
 function Zelle(p: { n: number; gesamt: number; basis: string | null; l: string }) {
@@ -74,7 +85,7 @@ export default function SprachenImSpiel() {
                 <tr>
                   <th>{t("admin.sp_sprache")}</th>
                   {SPALTEN.map((s) => (
-                    <th key={s} title={`${fmtZahl(stand.gesamt[s])} (de)`}>
+                    <th key={s} title={INHALT.has(s) ? undefined : `${fmtZahl(stand.gesamt[s] ?? 0)} (de)`}>
                       {t(`admin.sp_${s}` as TextKey)}
                     </th>
                   ))}
@@ -90,11 +101,16 @@ export default function SprachenImSpiel() {
                       <span className="a-sp-zusatz a-leise a-klein">
                         {z.code}
                         {z.basis && ` · ${t("admin.sp_basis", { basis: z.basis })}`}
+                        {z.inhalt !== z.code.slice(0, 2) && ` · ${t("admin.sp_inhalt", { kod: z.inhalt })}`}
                       </span>
                     </td>
-                    {SPALTEN.map((s) => (
-                      <Zelle key={s} n={z[s]} gesamt={stand.gesamt[s]} basis={z.basis} l={t(`admin.sp_${s}` as TextKey)} />
-                    ))}
+                    {SPALTEN.map((s) =>
+                      INHALT.has(s) ? (
+                        <ImaNema key={s} n={z[s]} l={t(`admin.sp_${s}` as TextKey)} />
+                      ) : (
+                        <Zelle key={s} n={z[s]} gesamt={stand.gesamt[s] ?? 0} basis={z.basis} l={t(`admin.sp_${s}` as TextKey)} />
+                      )
+                    )}
                     <td data-l={t("admin.sp_menue")}>
                       <input
                         type="checkbox"

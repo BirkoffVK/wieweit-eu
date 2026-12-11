@@ -491,3 +491,10 @@ a.a-kachel { color: inherit; text-decoration: none; } /* 73-10: pločice-povezni
   .a-navi { overflow-x: auto; scrollbar-width: none; }
   .a-navi-punkt { flex: 0 0 72px; }
 }
+
+/* 79-03: slike kolodvora (Nova karta › Slike) – pregled i odobrenje */
+.a-ks-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.a-ks-bild { margin: 0; border: 2px solid var(--linie); border-radius: var(--r-m); overflow: hidden; background: var(--flaeche); display: flex; flex-direction: column; }
+.a-ks-bild.an { border-color: var(--tinte); }
+.a-ks-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.a-ks-bild figcaption { padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }

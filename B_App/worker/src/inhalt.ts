@@ -43,7 +43,7 @@ export type Inhalt = {
   spiele: SpielInfo[];
   orte: Record<string, Ort>;
   medien: Record<string, Medien>;
-  orteSprachen: Record<string, Record<string, Prijevod>>; // 64-03d: jezik (2 slova) → kolodvor → naziv / rečenica
+  orteSprachen: Record<string, Record<string, Prijevod>>; // 64-03d: jezik (2 slova; 81-09: naše oznake pod jezikom sučelja, npr. de-CH) → kolodvor → naziv / rečenica
   karten: Record<string, Karte>; // po igri (ista karta → isti objekt)
   kantenSpiel: Record<string, [string, string, number][]>;
   fahrzeuge: { id: string; e: string; ab: number }[];

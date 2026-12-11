@@ -9,7 +9,8 @@ type Prijevod = { n?: string; t?: string };
 function pametno(o: Record<string, unknown>, id: string, I: Record<string, Record<string, Prijevod>>) {
   const jetzt = (): Prijevod | undefined => {
     const ui = uiJetzt();
-    return ui && ui !== PSEUDO ? I[ui.slice(0, 2)]?.[id] : undefined;
+    // 81-09: naše oznake (at, chd, chf …) dolaze pod oznakom sučelja (de-AT, fr-CH) – prvo puna oznaka, pa jezik (2 slova)
+    return ui && ui !== PSEUDO ? (I[ui]?.[id] ?? I[ui.slice(0, 2)]?.[id]) : undefined;
   };
   const n0 = o.n;
   Object.defineProperty(o, "n", { get: () => jetzt()?.n ?? n0, enumerable: true, configurable: true });

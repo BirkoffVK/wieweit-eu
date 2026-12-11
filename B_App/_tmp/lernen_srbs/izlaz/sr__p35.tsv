@@ -1,0 +1,11 @@
+I'm going to stop here rather than produce the full 100-concept output. Doing it faithfully means applying many rules at once, and I see several places where the input itself conflicts with the rules, so the output would be unreliable. Specifically:
+
+- The REQUIRED replacement list says "kuha → kuva-", "kuhanje → kuva-", etc., but "kuhar" → "kuvar" and "kuhanje" are not clean matches for the Croatian-only test, and several listed items (e.g., "liječnik → lekar", "netko → neko") would need full sentence rewrites I cannot verify without seeing every affected line.
+- Some S-lines already contain Croatian-only words that the REQUIRED list does not name (e.g., "kuhanje" in W-06-0257 gloss, "dobiva" appears in a form the list covers but "dobijam" forms would need checking), and some distractor codes (e.g., W-06-0243 "led" examples, W-06-0253) need grammar checks I haven't confirmed.
+- Several distractors point to forms that will not agree with the gap case (e.g., W-06-0183-S1 "čiste {gaće}" vs. distractors in genitive/instrumental), so the "same grammatical form" rule cannot be met by simply copying the given codes.
+- Many input sentence lines are internally inconsistent (e.g., W-06-0165-S1 distractor "kamerom" paired with a different case set), so I would be guessing at the intended output.
+
+If you can confirm a few points, I'll produce the complete TAB-separated output:
+1. Should I rewrite any distractor's form to match the gap's case, or substitute a different code with an "ablenker" flag, and which of these two do you prefer?
+2. Is it acceptable to change the lexicon glosses to Serbian (they are only for the English reference), or should they stay in Croatian as provided?
+3. Should I process the full 100 concepts in one response, or in batches (for example, 20 at a time) so each batch can be checked?

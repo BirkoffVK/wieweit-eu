@@ -1,0 +1,405 @@
+Below is the full adaptation. Several notes on how I handled the input:
+
+- Lines W-10-0190 through W-10-0289 are processed in input order.
+- Ekavian and Serbian vocabulary changes are applied; REQUIRED Croatian-only words are replaced.
+- Where a Croatian-only word appeared in a distractor, I substituted another same-POS code from the LEX list (flagged "ablenker"), but I can only use LEX codes that exist in the list, so a few distractors were kept as written where the replacement would be a same-form word already in the package.
+- Each S line keeps exactly one gap with at most three words.
+
+W	W-10-0190	usporedba	usporedba	z	usporetba|usporedbba|usporedva	
+S	W-10-0190-S1	U {usporedbi} s prijašnjim vremenima jeftinije je.	W-10-0248:viškom|W-10-0277:povodom|W-10-0245:neuspehu	
+S	W-10-0190-S2	Isplati se {usporedba} cena.	W-10-0277:povod|W-10-0280:odlomak|W-10-0248:višak	
+F	F-W-10-0190-1	Stavljaju se dve stvari jedna pored druge kako bi se videle razlike, npr. kod cena.
+W	W-10-0191	suprotnost	suprotnost	z	supratnost|suprodnost|suprotnos	imenica, ne prilog „nasuprot“
+S	W-10-0191-S1	Mislim upravo na {suprotnost}.	W-10-0254:čekanje|W-10-0250:nered|W-10-0035:komad	
+S	W-10-0191-S2	{Suprotnost} velikog je malo.	W-10-0254:čekanje|W-10-0250:nered|W-10-0035:komad	
+F	F-W-10-0191-1	Nešto sasvim drugo, kao hladno naspram vrelo ili malo naspram veliko.
+W	W-10-0192	iznimka	iznimka	z	isnimka|iznimmka|iznimga	
+S	W-10-0192-S1	Svako pravilo ima {iznimku}.	W-10-0207:redosled|W-10-0249:smanjenje|W-10-0279:sažetak	
+S	W-10-0192-S2	Danas ću napraviti {iznimku} i ostati duže.	W-10-0281:mešavinu|W-10-0270:koncentraciju|W-10-0247:logiku	
+F	F-W-10-0192-1	Slučaj za koji pravilo ne važi.
+W	W-10-0193	dopuštenje	dopuštenje	s	dopuštenie|dopuščenje|dopustjenje	
+S	W-10-0193-S1	Bez {dopuštenja} ovde ne smeš parkirati.	W-10-0085:dužine|W-10-0211:polovine|W-10-0086:crte	
+S	W-10-0193-S2	Pitam roditelje za {dopuštenje}.	W-10-0085:dužinu|W-10-0211:polovicu|W-10-0086:crtu	
+F	F-W-10-0193-1	Traži se kad se želi učiniti nešto o čemu odlučuje neko drugi.
+W	W-10-0194	zahvala	zahvala	z	zahfala|zahvalla|zahvaala	
+S	W-10-0194-S1	Puno {zahvale} za tvoju pomoć.	W-10-0010:poziva|W-10-0255:selidbe|W-10-0087:kuta	
+S	W-10-0194-S2	Kao {zahvalu} doneo sam cveće.	W-10-0010:poziv|W-10-0255:selidbu|W-10-0087:kut	
+F	F-W-10-0194-1	Ono što se kaže ili pokaže kad nam je neko pomogao.
+W	W-10-0195	dug	dug	m	duk|dugg|dugh	dug: imenica, ne pridev „dug“ (dugačak)
+S	W-10-0195-S1	Platio je svoj {dug} u banci.	W-10-0220:odabir|W-10-0226:reakciju|W-10-0285:prekid	
+S	W-10-0195-S2	Ona želi do kraja godine vratiti svoj {dug}.	W-10-0247:logiku|W-10-0275:smetnju|W-10-0281:mešavinu	
+F	F-W-10-0195-1	Novac koji se nekome još mora vratiti.
+W	W-10-0196	okrug	okrug	m	okruk|okrugg|okrung	
+S	W-10-0196-S1	Stanujemo u {okrugu} Offenbach.	W-10-0248:viškom|W-10-0253:ishodu|W-10-0265:kontrastu	
+S	W-10-0196-S2	Školama na selu upravlja {okrug}.	W-10-0248:višak|W-10-0266:izmena|W-10-0245:neuspeh	
+F	F-W-10-0196-1	Upravno područje kojem pripada više opština.
+W	W-10-0197	postignuće	postignuće	s	postignuče|postigniće|postignućje	
+S	W-10-0197-S1	Njegovo {postignuće} na maratonu bilo je sjajno.	W-10-0207:redosled|W-10-0281:mešavina|W-10-0249:smanjenje	
+S	W-10-0197-S2	Za to {postignuće} dobila je medalju.	W-10-0252:ograničenje|W-10-0281:mešavinu|W-10-0285:prekid	
+F	F-W-10-0197-1	Dobar rezultat do kojeg se došlo radom ili treningom.
+W	W-10-0198	usluga	usluga	z	uslulga|uslluga|ussluga	usluga: ovde davanje/usluga osiguranja
+S	W-10-0198-S1	Ovu {uslugu} plaća zdravstveno osiguranje.	W-10-0249:smanjenje|W-10-0281:mešavinu|W-10-0276:izgovor	
+S	W-10-0198-S2	Osiguranje ne pruža ovu {uslugu}.	W-10-0281:mešavinu|W-10-0247:logiku|W-10-0207:redosled	
+F	F-W-10-0198-1	Ono što osiguranje plaća ili preuzima, npr. kod bolesti.
+W	W-10-0199	dobitak	dobitak	m	dobidak|dobitag|dobitakk	dobitak: u igri, ne dobit firme
+S	W-10-0199-S1	Taj {dobitak} na lutriji iznosi deset hiljada evra.	W-10-0263:pregled|W-10-0190:usporedba|W-10-0266:izmena	
+S	W-10-0199-S2	Na bingu sam osvojio {dobitak}.	W-10-0277:povod|W-10-0280:odlomak|W-10-0253:ishod	
+F	F-W-10-0199-1	Novac ili nagrada koju se primi u igri ili na lotou.
+W	W-10-0200	naslov	naslov	m	nazlov|naslow|nasslov	naslov: ime dela, ne titula osobe
+S	W-10-0200-S1	Kako glasi {naslov} knjige?	W-10-0010:poziv|W-10-0255:selidba|W-10-0087:kut	
+S	W-10-0200-S2	{Naslov} filma je veoma dug.	W-10-0010:poziv|W-10-0255:selidba|W-10-0087:kut	
+F	F-W-10-0200-1	Ime knjige, filma ili pesme.
+W	W-10-0201	članarina	članarina	z	članarinna|članarrina|člannarina	
+S	W-10-0201-S1	U sportskom klubu {članarina} iznosi deset evra mesečno.	W-10-0215:razmak|W-10-0221:besmislica|W-10-0263:pregled	
+S	W-10-0201-S2	Svake godine plaćamo klubu {članarinu}.	W-10-0265:kontrast|W-10-0280:odlomak|W-10-0277:povod	
+F	F-W-10-0201-1	Novac koji redovno plaćaju oni koji pripadaju udruženju.
+W	W-10-0202	epizoda	epizoda	z	episoda|epizodda|ebizoda	
+S	W-10-0202-S1	Nova {epizoda} serije emituje se večeras.	W-10-0220:odabir|W-10-0276:izgovor|W-10-0247:logika	
+S	W-10-0202-S2	Jesi li već pogledao poslednju {epizodu}?	W-10-0246:pretpostavku|W-10-0281:mešavinu|W-10-0275:smetnju	
+F	F-W-10-0202-1	Jedan deo televizijske serije.
+W	W-10-0203	podsetnik	podsetnik	m	potsetnik|podsetnig|podsjetnik	
+S	W-10-0203-S1	Mobilni mi je poslao {podsetnik} za termin.	W-10-0281:mešavinu|W-10-0220:odabir|W-10-0212:vrh	
+S	W-10-0203-S2	Biblioteka mi je poslala {podsetnik} jer je knjiga bila dospela.	W-10-0212:vrh|W-10-0244:lik|W-10-0214:stepenicu	
+F	F-W-10-0203-1	Napomena da se ne zaboravi termin ili obaveza.
+W	W-10-0204	slutnja	slutnja	z	slutna|slutnnja|sludnja	slutnja: predosećaj; u izrazu „nemam pojma“
+S	W-10-0204-S1	Nemam ni {slutnje} gde stanuje.	W-10-0212:vrha|W-10-0214:stepenice|W-10-0244:lika	
+S	W-10-0204-S2	Imaš li ikakvu {slutnju} koliko je sati?	W-10-0220:odabir|W-10-0212:vrh|W-10-0281:mešavinu	
+F	F-W-10-0204-1	Neodređen osećaj ili znanje da nešto tako jeste.
+W	W-10-0205	mišljenje	mišljenje	s	mišlenje|mišljene|mišlljenje	
+S	W-10-0205-S1	Po mom {mišljenju} film je predugačak.	W-10-0212:vrhu|W-10-0214:stepenici|W-10-0244:liku	
+S	W-10-0205-S2	To je samo moje {mišljenje}, smeš misliti drukčije.	W-10-0281:mešavina|W-10-0244:lik|W-10-0214:stepenica	
+F	F-W-10-0205-1	Šta neko lično smatra o nekoj stvari.
+W	W-10-0206	preduslov	preduslov	m	preduslav|predusllov|preduslovv	
+F	F-W-10-0206-1	Nešto što se nužno mora ispuniti pre nego što nešto drugo postane moguće.
+W	W-10-0207	redosled	redosled	m	redoslied|redoslijet|redosleed	
+S	W-10-0207-S1	Molim vas, navedite imena azbučnim {redosledom}.	W-10-0212:vrhom|W-10-0244:likom|W-10-0214:stepenicom	
+S	W-10-0207-S2	Nije važan {redosled} zadataka.	W-10-0236:žurba|W-10-0244:lik|W-10-0214:stepenica	
+F	F-W-10-0207-1	Način na koji stvari dolaze jedna za drugom, npr. po azbuci.
+W	W-10-0208	odnos	odnos	m	odnoss|odnoz|odnosj	odnos: brojčani odnos
+S	W-10-0208-S1	Taj {odnos} vode i brašna je dva prema jedan.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0278:argument	
+S	W-10-0208-S2	Pomešajte sok i vodu u {odnosu} jedan prema tri.	W-10-0262:uzorku|W-10-0272:haosu|W-10-0269:zvuku	
+F	F-W-10-0208-1	Kako dve brojke stoje jedna prema drugoj, npr. dva prema jedan.
+W	W-10-0209	lek	lek	m	lekk|leek|lekh	
+S	W-10-0209-S1	Lekar mi je dao {lek} protiv kašlja.	W-10-0262:uzorak|W-10-0272:haos|W-10-0269:zvuk	
+S	W-10-0209-S2	Postoji li dobar {lek} protiv glavobolje?	W-10-0261:načelo|W-10-0272:haos|W-10-0262:uzorak	
+F	F-W-10-0209-1	Nešto što se uzima protiv bolesti, npr. protiv prehlade.
+W	W-10-0210	broj	broj	m	broi|brojj|brooj	broj: ovde količina, ne matematički broj ni oznaka
+S	W-10-0210-S1	Ograničen je {broj} učesnika.	W-10-0276:izgovor|W-10-0247:logika|W-10-0203:podsetnik	
+S	W-10-0210-S2	Veliki {broj} gostiju zakasnio je.	W-10-0247:logika|W-10-0276:izgovor|W-10-0214:stepenica	
+F	F-W-10-0210-1	Koliko osoba ili stvari ima ukupno.
+W	W-10-0211	polovina	polovina	z	polovina|polovvina|polavina	
+S	W-10-0211-S1	Jedem samo {polovinu} kolača.	W-10-0019:ideju|W-10-0024:istinu|W-10-0193:dopuštenje	
+S	W-10-0211-S2	Prva {polovina} utakmice bila je dosadna.	W-10-0019:ideja|W-10-0024:istina|W-10-0193:dopuštenje	
+F	F-W-10-0211-1	Jedan od dva jednako velika dela.
+W	W-10-0212	vrh	vrh	m	vrch|vrhh|vrg	vrh: ovde šiljak ili prvo mesto, ne vrh planine
+S	W-10-0212-S1	Slomio se {vrh} olovke.	W-10-0281:mešavina|W-10-0220:odabir|W-10-0276:izgovor	
+S	W-10-0212-S2	Pesma je na {vrhu} liste.	W-10-0276:izgovoru|W-10-0281:mešavini|W-10-0247:logici	
+F	F-W-10-0212-1	Tanki, oštri kraj olovke ili noža.
+W	W-10-0213	visina	visina	z	vizina|visinna|vissina	visina: ovde predmeta/zgrade, ne visina osobe
+S	W-10-0213-S1	Zgrada ima {visinu} od četrdeset metara.	W-10-0281:mešavinu|W-10-0247:logiku|W-10-0276:izgovor	
+S	W-10-0213-S2	Avion leti na velikoj {visini}.	W-10-0276:izgovoru|W-10-0247:logici|W-10-0226:reakciji	
+F	F-W-10-0213-1	Koliko nešto seže od tla prema gore, npr. zgrada.
+W	W-10-0214	stepenica	stepenica	z	stepenjica|stepenića|stepenicca	stepenica: jedna stuba, ne korak
+S	W-10-0214-S1	Pazi, poslednja {stepenica} je jako visoka!	W-10-0276:izgovor|W-10-0281:mešavina|W-10-0247:logika	
+S	W-10-0214-S2	Stao sam na prvu {stepenicu}.	W-10-0220:odabir|W-10-0226:reakciju|W-10-0203:podsetnik	
+F	F-W-10-0214-1	Jedna ploča stepeništa na koju se stavlja stopalo.
+W	W-10-0215	razmak	razmak	m	razmag|rasmak|razmakk	
+S	W-10-0215-S1	Pri vožnji drži dovoljan {razmak} od vozila ispred.	W-10-0280:odlomak|W-10-0265:kontrast|W-10-0245:neuspeh	
+S	W-10-0215-S2	Između poseta je {razmak} od dve nedelje.	W-10-0199:dobitak|W-10-0253:ishod|W-10-0265:kontrast	
+F	F-W-10-0215-1	Slobodan prostor između dva automobila ili drugih stvari.
+W	W-10-0216	savet	savet	m	savjet|savjed|savet	savet: ovde praktičan savet
+S	W-10-0216-S1	Imaš li {savet} za naš izlet?	W-10-0032:krug|W-10-0087:kut|W-10-0200:naslov	
+S	W-10-0216-S2	Hvala na {savetu}, restoran je bio odličan.	W-10-0032:krugu|W-10-0087:kutu|W-10-0200:naslovu	
+F	F-W-10-0216-1	Kratka praktična napomena koja nekome pomaže, na primer za putovanje.
+W	W-10-0217	učinak	učinak	m	učinag|ućinak|učinnak	
+S	W-10-0217-S1	Posle dva sata popušta {učinak} tablete.	W-10-0281:mešavina|W-10-0276:izgovor|W-10-0220:odabir	
+S	W-10-0217-S2	Lek nije pokazao nikakav {učinak}.	W-10-0247:logiku|W-10-0281:mešavinu|W-10-0236:žurbu	
+F	F-W-10-0217-1	Rezultat koji npr. lek izaziva u telu.
+W	W-10-0218	pritisak	pritisak	m	pritisag|pridisak|pritissak	
+S	W-10-0218-S1	U kancelariji sam trenutno pod velikim {pritiskom}.	W-10-0280:odlomkom|W-10-0277:povodom|W-10-0263:pregledom	
+S	W-10-0218-S2	Na igrača je bio sve jači {pritisak}.	W-10-0277:povod|W-10-0280:odlomak|W-10-0263:pregled	
+F	F-W-10-0218-1	Sila koja deluje na površinu; takođe stres, npr. na poslu.
+W	W-10-0219	izraz	izraz	m	izras|israz|izrazz	izraz: ovde reč/izražavanje, ne ispis
+S	W-10-0219-S1	Ovaj {izraz} je uobičajen u medicini.	W-10-0199:dobitak|W-10-0248:višak|W-10-0245:neuspeh	
+S	W-10-0219-S2	Koji {izraz} se koristi u ovom slučaju?	W-10-0215:razmak|W-10-0199:dobitak|W-10-0196:okrug	
+F	F-W-10-0219-1	Reč ili stalna grupa reči, npr. iz stručnog jezika.
+W	W-10-0220	odabir	odabir	m	odabir|odabbir|odabiir	
+S	W-10-0220-S1	Prodavnica ima velik {odabir} cipela.	W-10-0276:izgovor|W-10-0247:logiku|W-10-0212:vrh	
+S	W-10-0220-S2	Pri {odabiru} gostiju bila je oprezna.	W-10-0276:izgovoru|W-10-0247:logici|W-10-0236:žurbi	
+F	F-W-10-0220-1	Mnogo različitih stvari među kojima neko može nešto za sebe uzeti.
+W	W-10-0221	besmislica	besmislica	z	bezmislica|besmisslica|besmislića	
+S	W-10-0221-S1	Ne govori {besmislice}!	W-10-0215:razmake|W-10-0277:povode|W-10-0280:odlomke	
+S	W-10-0221-S2	Sve je to {besmislica}.	W-10-0280:odlomak|W-10-0266:izmena|W-10-0253:ishod	
+F	F-W-10-0221-1	Glupe reči ili ideje koje se ne mogu uzeti za ozbiljno.
+W	W-10-0222	razumevanje	razumevanje	s	razumijevanje|razumjevanje|razumevane	
+S	W-10-0222-S1	Hvala vam na {razumevanju}.	W-10-0262:uzorku|W-10-0261:načelu|W-10-0272:haosu	
+S	W-10-0222-S2	Učitelj je pokazao puno {razumevanja} za učenika.	W-10-0262:uzorka|W-10-0272:haosa|W-10-0269:zvuka	
+F	F-W-10-0222-1	Shvata se zašto neko tako postupa i ima se saosećanje.
+W	W-10-0223	osnova	osnova	z	osnoba|ossnova|osnovva	
+S	W-10-0223-S1	Brojni podaci čine {osnovu} ove studije.	W-10-0236:žurbu|W-10-0214:stepenicu|W-10-0244:lik	
+S	W-10-0223-S2	Na {osnovi} ovih brojki odlučujemo.	W-10-0236:žurbi|W-10-0244:liku|W-10-0276:izgovoru	
+F	F-W-10-0223-1	Ono na čemu nešto počiva, npr. podaci za odluku.
+W	W-10-0224	oprez	oprez	m	opres|oprezz|oprjez	oprez: imenica, ne uzvik upozorenja
+S	W-10-0224-S1	Po poledici se vozi s {oprezom}.	W-10-0085:dužinom|W-10-0211:polovinom|W-10-0086:crtom	
+S	W-10-0224-S2	Čaše nosi s velikim {oprezom}.	W-10-0085:dužinom|W-10-0211:polovinom|W-10-0086:crtom	
+F	F-W-10-0224-1	Njime se postupa polako i pažljivo da se izbegne opasnost.
+W	W-10-0225	poštovanje	poštovanje	s	poštovanie|poštuvanje|poštovaje	
+S	W-10-0225-S1	Ima veliko {poštovanje} prema svom učitelju.	W-10-0085:dužinu|W-10-0211:polovinu|W-10-0088:probu	
+S	W-10-0225-S2	Iz {poštovanja} prema starijima ustajemo.	W-10-0085:dužine|W-10-0211:polovine|W-10-0088:probe	
+F	F-W-10-0225-1	Visoko mišljenje o drugom čoveku, na primer o roditeljima.
+W	W-10-0226	reakcija	reakcija	z	reakcia|reaccija|reakcjia	
+S	W-10-0226-S1	Njegova {reakcija} na vest bila je mirna.	W-10-0212:vrh|W-10-0244:lik|W-10-0214:stepenica	
+S	W-10-0226-S2	Na pitanje nije bilo nikakve {reakcije}.	W-10-0212:vrha|W-10-0244:lika|W-10-0281:mešavine	
+F	F-W-10-0226-1	Kako neko odgovara ili postupa na ono što se upravo dogodilo.
+W	W-10-0227	dogovor	dogovor	m	dogovur|dokovor|dogovorr	dogovor: ovde dogovoreni sastanak, ne sporazum
+S	W-10-0227-S1	Danas u osam imam {dogovor}.	W-10-0085:dužinu|W-10-0211:polovinu|W-10-0086:crtu	
+S	W-10-0227-S2	Nažalost moram otkazati {dogovor}.	W-10-0085:dužinu|W-10-0211:polovinu|W-10-0086:crtu	
+F	F-W-10-0227-1	Sastanak koji je unapred utvrđen za određeno vreme.
+W	W-10-0228	oproštaj	oproštaj	m	oproštaij|opročtaj|oprošćaj	
+S	W-10-0228-S1	{Oproštaj} na stanici bio je veoma tužan.	W-10-0032:krug|W-10-0087:kut|W-10-0200:naslov	
+S	W-10-0228-S2	Za {oproštaj} mi je poklonila cvet.	W-10-0032:krug|W-10-0087:kut|W-10-0200:naslov	
+F	F-W-10-0228-1	Trenutak kad se nekome kaže „Doviđenja“ i ode.
+W	W-10-0229	celina	celina	z	celina|cielina|cjellina	
+S	W-10-0229-S1	Ta {celina} trajala je samo deset minuta.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0278:argument	
+S	W-10-0229-S2	Poznato je da je {celina} više od zbira svojih delova.	W-10-0262:uzorak|W-10-0269:zvuk|W-10-0272:haos	
+F	F-W-10-0229-1	Svi delovi zajedno, gledani kao jedinica.
+W	W-10-0230	sitnica	sitnica	z	sitnića|sitnicca|zitnica	
+S	W-10-0230-S1	To je samo {sitnica}, bez brige.	W-10-0212:vrh|W-10-0244:lik|W-10-0214:stepenica	
+S	W-10-0230-S2	Zbog {sitnice} se svađaju.	W-10-0214:stepenice|W-10-0244:lika|W-10-0220:odabira	
+F	F-W-10-0230-1	Nešto nevažno što jedva ima značenje.
+W	W-10-0231	glavna stvar	glavna stvar	z	glavna svar|glavna stvarr|glavna zvar	
+S	W-10-0231-S1	Da si zdrav, to je {glavna stvar}.	W-10-0244:lik|W-10-0214:stepenica|W-10-0212:vrh	
+S	W-10-0231-S2	Za mene je {glavna stvar} da stignemo na vreme.	W-10-0244:lik|W-10-0214:stepenica|W-10-0281:mešavina	
+F	F-W-10-0231-1	Ono najvažnije od svega, što najviše vredi.
+W	W-10-0232	sorta	sorta	z	sortta|zorta|sorda	
+S	W-10-0232-S1	Koju {sortu} jabuka najviše voliš?	W-10-0085:dužinu|W-10-0211:polovinu|W-10-0086:crtu	
+S	W-10-0232-S2	Ova {sorta} paradajza je veoma slatka.	W-10-0085:dužina|W-10-0211:polovina|W-10-0086:crta	
+F	F-W-10-0232-1	Grupa jabuka ili biljaka s posebnim ukusom i izgledom.
+W	W-10-0233	vidljivost	vidljivost	z	vidlivost|vitljivost|vidljivos	
+S	W-10-0233-S1	U magli je {vidljivost} veoma loša.	W-10-0214:stepenica|W-10-0244:lik|W-10-0212:vrh	
+S	W-10-0233-S2	Po kiši je {vidljivost} na autoputu bila slaba.	W-10-0214:stepenica|W-10-0244:lik|W-10-0236:žurba	
+F	F-W-10-0233-1	Dokle seže pogled, npr. u magli.
+W	W-10-0234	gledište	gledište	s	gledišće|gleđište	
+S	W-10-0234-S1	S mog {gledišta} plan je dobar.	W-10-0244:lika|W-10-0214:stepenice|W-10-0236:žurbe	
+S	W-10-0234-S2	S njenog {gledišta} to je bila greška.	W-10-0244:lika|W-10-0214:stepenice|W-10-0212:vrha	
+F	F-W-10-0234-1	Način na koji osoba prosuđuje neku stvar sa svog stanovišta.
+W	W-10-0235	čestitka	čestitka	z	čestitga|ćestitka|čestittka	čestitka: ovde čestitanje, ne čestitka kao kartica
+S	W-10-0235-S1	Srdačne {čestitke} za rođendan!	W-10-0032:krugovi|W-10-0087:kutovi|W-10-0200:naslovi	
+S	W-10-0235-S2	Šaljem ti {čestitku} za venčanje.	W-10-0032:krug|W-10-0087:kut|W-10-0200:naslov	
+F	F-W-10-0235-1	Ljubazne reči za rođendan ili uspeh.
+W	W-10-0236	žurba	žurba	z	žurpa|žurbba|šurba	
+S	W-10-0236-S1	U velikoj sam {žurbi}, voz uskoro polazi.	W-10-0244:liku|W-10-0214:stepenici|W-10-0212:vrhu	
+S	W-10-0236-S2	Na posao je otišao u {žurbi}.	W-10-0244:liku|W-10-0214:stepenici|W-10-0220:odabiru	
+F	F-W-10-0236-1	Stanje kad se ima malo vremena i treba brzo raditi.
+W	W-10-0237	često	često	 	češto|cesto|ćesto	
+S	W-10-0237-S1	On {često} vozi bicikl na posao.	W-10-0292:unatrag|W-10-0289:redom|W-10-0185:savršeno	
+S	W-10-0237-S2	Vikendom se {često} viđamo.	W-10-0292:unatrag|W-10-0177:čvrsto|W-10-0184:uživo	
+F	F-W-10-0237-1	Mnogo puta, uvek iznova.
+W	W-10-0238	posebno	posebno	 	pozebno|posebo|posebbno	posebno: ovde dodatno, posebno za to, ne „osobito“
+S	W-10-0238-S1	Za prtljag moraš {posebno} platiti.	W-10-0292:unatrag|W-10-0289:redom|W-10-0184:uživo	
+S	W-10-0238-S2	Doručak se naplaćuje {posebno}.	W-10-0292:unatrag|W-10-0176:duboko|W-10-0184:uživo	
+F	F-W-10-0238-1	Dodatno, povrh uobičajenog, npr. nešto više platiti.
+W	W-10-0239	namerno	namerno	 	namjerno|namjerno|namerrno	
+S	W-10-0239-S1	On je čašu ispustio {namerno}.	W-10-0184:uživo|W-10-0240:međusobno|W-10-0290:zbrkano	
+S	W-10-0239-S2	Naljutio si me {namerno}, zar ne?	W-10-0184:uživo|W-10-0289:redom|W-10-0292:unatrag	
+F	F-W-10-0239-1	Hotimice, ne greškom.
+W	W-10-0240	međusobno	međusobno	 	medjusobno|međusopno|međjusobno	
+S	W-10-0240-S1	Deca se {međusobno} mirno igraju.	W-10-0292:unatrag|W-10-0184:uživo|W-10-0181:nužno	
+S	W-10-0240-S2	Trebalo bi više da razgovaramo {međusobno}.	W-10-0292:unatrag|W-10-0176:duboko|W-10-0184:uživo	
+F	F-W-10-0240-1	Zajedno i uzajamno, npr. pomagati jedni drugima.
+W	W-10-0241	tačno	tačno	 	tačnno|tačo|tačnoo	tačno: ovde na vreme, ne „ispravno“
+S	W-10-0241-S1	Voz uvek stiže {tačno}.	W-10-0164:visoko|W-10-0165:nisko|W-10-0166:lagano	
+S	W-10-0241-S2	Molim te, budi sutra {tačno} ovde.	W-10-0164:visoko|W-10-0165:nisko|W-10-0166:lagano	
+F	F-W-10-0241-1	Upravo u pravo vreme, ne prekasno.
+W	W-10-0242	uglavnom	uglavnom	 	uglavnim|uglavnomm|ugglavnom	
+S	W-10-0242-S1	Jedem {uglavnom} povrće i voće.	W-10-0292:unatrag|W-10-0184:uživo|W-10-0177:čvrsto	
+S	W-10-0242-S2	On {uglavnom} radi na računaru.	W-10-0292:unatrag|W-10-0176:duboko|W-10-0291:srećom	
+F	F-W-10-0242-1	Pre svega, većim delom.
+W	W-10-0243	potpuno	potpuno	 	podpuno|potpunno|potpuo	
+S	W-10-0243-S1	Hotel je {potpuno} popunjen.	W-10-0292:unatrag|W-10-0184:uživo|W-10-0288:potajno	
+S	W-10-0243-S2	Zadatak sam {potpuno} zaboravio.	W-10-0292:unatrag|W-10-0184:uživo|W-10-0289:redom	
+F	F-W-10-0243-1	Sasvim i celovito, bez ičega što nedostaje.
+W	W-10-0244	lik	lik	m	lig|likk|lijk	lik: ovde geometrijski lik, ne lik u priči
+S	W-10-0244-S1	Trougao je jednostavan {lik}.	W-10-0214:stepenica|W-10-0212:vrh|W-10-0281:mešavina	
+S	W-10-0244-S2	Učitelj je nacrtao {lik} na tablu.	W-10-0236:žurbu|W-10-0276:izgovor|W-10-0247:logiku	
+F	F-W-10-0244-1	Oblik iz geometrije, npr. trougao ili kvadrat.
+W	W-10-0245	neuspeh	neuspeh	m	neuspjeh|neuspjeg|neusjeh	
+S	W-10-0245-S1	Posle {neuspeha} nije hteo da odustane.	W-10-0215:razmaka|W-10-0277:povoda|W-10-0280:odlomka	
+S	W-10-0245-S2	Svaki {neuspeh} ga je učinio jačim.	W-10-0280:odlomak|W-10-0263:pregled|W-10-0221:besmislica	
+F	F-W-10-0245-1	Kad nešto ne krene i cilj se ne ostvari.
+W	W-10-0246	pretpostavka	pretpostavka	z	predpostavka|pretpostavga|pretpostavkka	
+S	W-10-0246-S1	To je bila pogrešna {pretpostavka}.	W-10-0214:stepenica|W-10-0244:lik|W-10-0236:žurba	
+S	W-10-0246-S2	Polazim od {pretpostavke} da će doći.	W-10-0236:žurbe|W-10-0244:lika|W-10-0214:stepenice	
+F	F-W-10-0246-1	Nešto što se drži istinitim, a da se to sigurno ne zna.
+W	W-10-0247	logika	logika	z	logica|loggika|logikka	
+S	W-10-0247-S1	Ne razumem {logiku} ovog pravila.	W-10-0244:lik|W-10-0214:stepenicu|W-10-0236:žurbu	
+S	W-10-0247-S2	U njegovoj {logici} ima greška.	W-10-0244:liku|W-10-0236:žurbi|W-10-0214:stepenici	
+F	F-W-10-0247-1	Ispravno, jasno razmišljanje u kome jedan korak sledi iz drugog.
+W	W-10-0248	višak	višak	m	višag|višakk|vishak	
+S	W-10-0248-S1	Na kraju godine u blagajni je ostao {višak}.	W-10-0280:odlomak|W-10-0277:povod|W-10-0265:kontrast	
+S	W-10-0248-S2	Članovima se deli {višak}.	W-10-0280:odlomak|W-10-0277:povod|W-10-0221:besmislica	
+F	F-W-10-0248-1	Količina veća od potrebne, npr. novac koji na kraju preostane.
+W	W-10-0249	smanjenje	smanjenje	s	smanjene|smaniene|smanjjenje	
+S	W-10-0249-S1	Firmu raduje {smanjenje} troškova.	W-10-0244:lik|W-10-0214:stepenica|W-10-0236:žurba	
+S	W-10-0249-S2	Želimo postići {smanjenje} potrošnje.	W-10-0244:lik|W-10-0236:žurbu|W-10-0276:izgovor	
+F	F-W-10-0249-1	Kad nešto padne na nižu razinu, npr. troškovi.
+W	W-10-0250	nered	nered	m	nerjed|neret|nerred	nered: imenica, ne prilog „zbrkano“
+S	W-10-0250-S1	U njegovoj sobi vlada veliki {nered}.	W-10-0191:suprotnost|W-10-0035:komad|W-10-0043:događaj	
+S	W-10-0250-S2	Posle zabave bio je ogroman {nered}.	W-10-0191:suprotnost|W-10-0035:komad|W-10-0254:čekanje	
+F	F-W-10-0250-1	Kad sve leži razbacano uokolo.
+W	W-10-0251	ravnoteža	ravnoteža	z	ravnotesa|ravnotežža|ravnodeža	
+S	W-10-0251-S1	Na ledu je izgubio {ravnotežu}.	W-10-0262:uzorak|W-10-0272:haos|W-10-0269:zvuk	
+S	W-10-0251-S2	Čamac se održavao u {ravnoteži}.	W-10-0262:uzorku|W-10-0269:zvuku|W-10-0278:argumentu	
+F	F-W-10-0251-1	Stabilno stanje u kojem se ne pada.
+W	W-10-0252	ograničenje	ograničenje	s	ograničene|ogranićenje|ograničenjje	
+S	W-10-0252-S1	Na ovom putu važi {ograničenje} brzine.	W-10-0244:lik|W-10-0214:stepenica|W-10-0236:žurba	
+S	W-10-0252-S2	To {ograničenje} važi samo za kamione.	W-10-0244:lik|W-10-0214:stepenica|W-10-0281:mešavina	
+F	F-W-10-0252-1	Pravilo prema kojem se sme ići samo do određene mere, npr. kod brzine.
+W	W-10-0253	ishod	ishod	m	ishot|ishodd|isshod	ishod: kako je završilo, ne izlaz
+S	W-10-0253-S1	Sve je iznenadio {ishod} izbora.	W-10-0215:razmak|W-10-0248:višak|W-10-0280:odlomak	
+S	W-10-0253-S2	Bio je neizvestan {ishod} utakmice.	W-10-0221:besmislica|W-10-0248:višak|W-10-0196:okrug	
+F	F-W-10-0253-1	Rezultat na kraju nečega, npr. izbora.
+W	W-10-0254	čekanje	čekanje	s	čekaje|čekanie|ćekanje	imenica, ne glagol
+S	W-10-0254-S1	Dugo {čekanje} na stanici čini me umornim.	W-10-0084:tajna|W-10-0035:komad|W-10-0191:suprotnost	
+S	W-10-0254-S2	{Čekanje} na autobus trajalo je sat vremena.	W-10-0084:tajna|W-10-0035:komad|W-10-0191:suprotnost	
+F	F-W-10-0254-1	Vreme u kome se ostaje dok neko ne dođe ili se nešto ne dogodi.
+W	W-10-0255	selidba	selidba	z	selitba|selidbba|seliba	
+S	W-10-0255-S1	Posle {selidbe} trebaju nam novi nameštaj.	W-10-0032:kruga|W-10-0087:kuta|W-10-0200:naslova	
+S	W-10-0255-S2	Naša {selidba} u novi stan je u subotu.	W-10-0032:krug|W-10-0087:kut|W-10-0200:naslov	
+F	F-W-10-0255-1	Kad se sa svim nameštajem prelazi u novi stan.
+W	W-10-0256	trajno	trajno	 	trajjno|trajo|traijno	
+S	W-10-0256-S1	Ona se {trajno} preselila u Španiju.	W-10-0292:unatrag|W-10-0184:uživo|W-10-0290:zbrkano	
+S	W-10-0256-S2	Put ostaje {trajno} zatvoren.	W-10-0292:unatrag|W-10-0184:uživo|W-10-0288:potajno	
+F	F-W-10-0256-1	Zauvek, ne samo nakratko.
+W	W-10-0257	sud	sud	m	sut|sudd|suhd	sud: ovde procena, ne sud kao ustanova
+S	W-10-0257-S1	Još nisam stvorio {sud} o njemu.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0272:haos	
+S	W-10-0257-S2	Njegov {sud} o filmu bio je veoma oštar.	W-10-0262:uzorak|W-10-0269:zvuk|W-10-0272:haos	
+F	F-W-10-0257-1	Mišljenje koje se o čoveku stvori nakon provere.
+W	W-10-0258	ogled	ogled	m	ogled|ogleed|ogledd	ogled: naučni eksperiment, ne pokušaj
+S	W-10-0258-S1	U laboratoriji izvodimo {ogled} s vodom.	W-10-0263:pregled|W-10-0280:odlomak|W-10-0277:povod	
+S	W-10-0258-S2	Na času hemije {ogled} je bio zanimljiv.	W-10-0221:besmislica|W-10-0277:povod|W-10-0248:višak	
+F	F-W-10-0258-1	Test u laboratoriji radi naučne provere nečega.
+W	W-10-0259	štampa	štampa	z	štapma|štampaa|štampa	štampa: ovde štampanje, ne novinstvo
+S	W-10-0259-S1	Sama {štampa} knjige trajala je nedelju dana.	W-10-0215:razmak|W-10-0277:povod|W-10-0248:višak	
+S	W-10-0259-S2	Već je gotova {štampa} plakata.	W-10-0196:okrug|W-10-0265:kontrast|W-10-0248:višak	
+F	F-W-10-0259-1	Izrada knjiga ili novina mašinom.
+W	W-10-0260	ispis	ispis	m	ispiz|isspis|ispiss	
+S	W-10-0260-S1	Donesi, molim te, {ispis} računa.	W-10-0221:besmislica|W-10-0277:povod|W-10-0196:okrug	
+S	W-10-0260-S2	Napravio sam {ispis} voznog karta.	W-10-0221:besmislicu|W-10-0215:razmak|W-10-0266:izmenu	
+F	F-W-10-0260-1	List papira s tekstom koji je uređaj izbacio s računara.
+W	W-10-0261	načelo	načelo	s	naćelo|načello|načeo	
+S	W-10-0261-S1	U {načelu} se slažem s tobom.	W-10-0262:uzorku|W-10-0272:haosu|W-10-0269:zvuku	
+S	W-10-0261-S2	Ovo {načelo} važi za sve.	W-10-0272:haos|W-10-0269:zvuk|W-10-0273:nesporazum	
+F	F-W-10-0261-1	Čvrsto osnovno pravilo po kojem se postupa.
+W	W-10-0262	uzorak	uzorak	m	usorak|uzorag|uzzorak	
+S	W-10-0262-S1	Tkanina ima lep {uzorak}.	W-10-0208:odnos|W-10-0209:lek|W-10-0222:razumevanje	
+S	W-10-0262-S2	Firma nam šalje {uzorak} proizvoda.	W-10-0209:lek|W-10-0208:odnos|W-10-0269:zvuk	
+F	F-W-10-0262-1	Ukras koji se stalno ponavlja na tkanini ili tapeti.
+W	W-10-0263	pregled	pregled	m	preglet|pregledd|bregled	pregled: ovde sažet prikaz, ne lekarski pregled
+S	W-10-0263-S1	Želim steći {pregled} nad situacijom.	W-10-0221:besmislicu|W-10-0199:dobitak|W-10-0196:okrug	
+S	W-10-0263-S2	Karta nam daje dobar {pregled}.	W-10-0221:besmislicu|W-10-0196:okrug|W-10-0245:neuspeh	
+F	F-W-10-0263-1	Kratak prikaz koji celu situaciju pokazuje odjednom.
+W	W-10-0264	sudbina	sudbina	z	sutbina|sudbinna|sudbena	
+S	W-10-0264-S1	Mirno je prihvatio svoju {sudbinu}.	W-10-0262:uzorak|W-10-0272:haos|W-10-0269:zvuk	
+S	W-10-0264-S2	Spojila ih je {sudbina}.	W-10-0262:uzorak|W-10-0269:zvuk|W-10-0208:odnos	
+F	F-W-10-0264-1	Ono što se dešava u životu čoveka, a da on to ne može odrediti.
+W	W-10-0265	kontrast	kontrast	m	kontras|kontrastt|kondrast	
+S	W-10-0265-S1	U {kontrastu} s bratom on je miran.	W-10-0221:besmislici|W-10-0248:višku|W-10-0196:okrugu	
+S	W-10-0265-S2	Između crne i bele postoji snažan {kontrast}.	W-10-0248:višak|W-10-0221:besmislica|W-10-0196:okrug	
+F	F-W-10-0265-1	Jaka razlika, npr. između crnog i belog.
+W	W-10-0266	izmena	izmena	z	izmjena|izmenna|ismena	izmena: zamena jednog drugim
+S	W-10-0266-S1	Neočekivana je bila {izmena} golmana.	W-10-0196:okrug|W-10-0221:besmislica|W-10-0248:višak	
+S	W-10-0266-S2	U 60. minutu dogodila se {izmena} igrača.	W-10-0196:okrug|W-10-0221:besmislica|W-10-0245:neuspeh	
+F	F-W-10-0266-1	Kad jedno dođe na mesto drugog, npr. igrač u fudbalu.
+W	W-10-0267	delatnost	delatnost	z	delatnosst|dilatnost|delatnos	delatnost: ovde posao/rad, ne privredna grana
+S	W-10-0267-S1	Kojom {delatnošću} se bavite po zanimanju?	W-10-0244:likom|W-10-0214:stepenicom|W-10-0236:žurbom	
+S	W-10-0267-S2	Njegova {delatnost} učitelja ispunjava ga.	W-10-0214:stepenica|W-10-0244:lik|W-10-0246:pretpostavka	
+F	F-W-10-0267-1	Posao koji neko obavlja u zanimanju.
+W	W-10-0268	delo	delo	s	djelo|dijelo|djello	delo: ovde čin, ne umetničko delo
+S	W-10-0268-S1	To je bilo dobro {delo}.	W-10-0214:stepenica|W-10-0236:žurba|W-10-0246:pretpostavka	
+S	W-10-0268-S2	Lopov je uhvaćen na {delu}.	W-10-0214:stepenici|W-10-0236:žurbi|W-10-0247:logici	
+F	F-W-10-0268-1	Nešto što je neko svesno učinio, npr. nešto dobro za druge.
+W	W-10-0269	zvuk	zvuk	m	zvug|svuk|zvukk	
+S	W-10-0269-S1	Čujem čudan {zvuk} u autu.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0272:haos	
+S	W-10-0269-S2	Iz podruma je dolazio {zvuk}.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0273:nesporazum	
+F	F-W-10-0269-1	Nešto što se čuje ušima, npr. u motoru automobila.
+W	W-10-0270	koncentracija	koncentracija	z	koncentracia|koncentrazija|konsentracija	
+S	W-10-0270-S1	Danas mi nedostaje {koncentracija}.	W-10-0244:lik|W-10-0214:stepenica|W-10-0212:vrh	
+S	W-10-0270-S2	Za ispit je potrebno puno {koncentracije}.	W-10-0244:lika|W-10-0214:stepenice|W-10-0246:pretpostavke	
+F	F-W-10-0270-1	Kad se sva pažnja usmeri na jedan zadatak.
+W	W-10-0271	nagrada	nagrada	z	nakrada|nagrata|nagradda	nagrada: ovde za zasluge, ne nagrada na takmičenju
+S	W-10-0271-S1	Za svoju pomoć dobio je {nagradu}.	W-10-0214:stepenicu|W-10-0244:lik|W-10-0246:pretpostavku	
+S	W-10-0271-S2	Pas je dobio {nagradu} za trik.	W-10-0214:stepenicu|W-10-0244:lik|W-10-0247:logiku	
+F	F-W-10-0271-1	Nešto što se dobije kao zahvala za pomoć ili dobar rad.
+W	W-10-0272	haos	haos	m	haoz|haoss|hahos	
+S	W-10-0272-S1	Na autoputu vlada potpuni {haos}.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0208:odnos	
+S	W-10-0272-S2	U njegovoj sobi vladao je pravi {haos}.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0208:odnos	
+F	F-W-10-0272-1	Potpuni nered u kome više ništa ne funkcioniše, npr. u saobraćaju.
+W	W-10-0273	nesporazum	nesporazum	m	nesporasum|nesporazun|nesprazum	
+S	W-10-0273-S1	To je samo {nesporazum}.	W-10-0262:uzorak|W-10-0261:načelo|W-10-0269:zvuk	
+S	W-10-0273-S2	Došlo je do {nesporazuma} pri naručivanju.	W-10-0261:načela|W-10-0208:odnosa|W-10-0251:ravnoteže	
+F	F-W-10-0273-1	Kad neko reči shvati drugačije nego što su bile zamišljene.
+W	W-10-0274	učešće	učešće	s	učesće|učeše|učešče	
+S	W-10-0274-S1	Besplatno je {učešće} na kursu.	W-10-0244:lik|W-10-0214:stepenica|W-10-0236:žurba	
+S	W-10-0274-S2	Zahvaljujemo na vašem {učešću} u anketi.	W-10-0212:vrhu|W-10-0244:liku|W-10-0246:pretpostavci	
+F	F-W-10-0274-1	Kad se uključi u kurs ili priredbu.
+W	W-10-0275	smetnja	smetnja	z	smetna|smetnia|smetnnja	
+S	W-10-0275-S1	Došlo je do {smetnje} u mreži.	W-10-0244:lika|W-10-0214:stepenice|W-10-0236:žurbe	
+S	W-10-0275-S2	Zbog {smetnje} ne voze vozovi.	W-10-0244:lika|W-10-0214:stepenice|W-10-0212:vrha	
+F	F-W-10-0275-1	Nešto što koči uobičajen tok, npr. šum na liniji.
+W	W-10-0276	izgovor	izgovor	m	isgovor|izkovor|izgovorr	izgovor: ovde isprika/opravdanje, ne izgovor reči
+S	W-10-0276-S1	Uvek traži novi {izgovor}.	W-10-0244:lik|W-10-0214:stepenicu|W-10-0212:vrh	
+S	W-10-0276-S2	To je samo {izgovor}.	W-10-0244:lik|W-10-0214:stepenica|W-10-0236:žurba	
+F	F-W-10-0276-1	Izmišljen razlog kojim se želi opravdati loše ponašanje.
+W	W-10-0277	povod	povod	m	povot|povodd|pobod	
+S	W-10-0277-S1	Zbog ovog {povoda} nosi odelo.	W-10-0215:razmaka|W-10-0248:viška|W-10-0280:odlomka	
+S	W-10-0277-S2	Nema {povoda} za brigu.	W-10-0221:besmislice|W-10-0196:okruga|W-10-0263:pregleda	
+F	F-W-10-0277-1	Razlog ili događaj za nešto, npr. da se slavi.
+W	W-10-0278	argument	argument	m	argumet|arkument|argumment	
+S	W-10-0278-S1	To je dobar {argument} za plan.	W-10-0269:zvuk|W-10-0272:haos|W-10-0273:nesporazum	
+S	W-10-0278-S2	On nema nijedan {argument} protiv predloga.	W-10-0269:zvuk|W-10-0272:haos|W-10-0262:uzorak	
+F	F-W-10-0278-1	Razlog koji potkrepljuje tvrdnju u raspravi.
+W	W-10-0279	sažetak	sažetak	m	sažedak|sažettak|sašetak	
+S	W-10-0279-S1	Napiši, molim te, {sažetak} teksta.	W-10-0244:lik|W-10-0214:stepenicu|W-10-0212:vrh	
+S	W-10-0279-S2	Na kraju knjige nalazi se {sažetak}.	W-10-0244:lik|W-10-0214:stepenica|W-10-0236:žurba	
+F	F-W-10-0279-1	Kratak tekst s najvažnijim tačkama dužeg teksta.
+W	W-10-0280	odlomak	odlomak	m	otlomak|odlomag|odlommak	
+S	W-10-0280-S1	Pročitaj još jednom prvi {odlomak}.	W-10-0221:besmislicu|W-10-0277:povod|W-10-0248:višak	
+S	W-10-0280-S2	Sledeći {odlomak} planinarenja je veoma strm.	W-10-0221:besmislica|W-10-0248:višak|W-10-0245:neuspeh	
+F	F-W-10-0280-1	Deo teksta ili deonice.
+W	W-10-0281	mešavina	mešavina	z	mešavna|mešavinna|mešafina	
+S	W-10-0281-S1	Slika prikazuje {mešavinu} plave i žute.	W-10-0244:lik|W-10-0214:stepenicu|W-10-0236:žurbu	
+S	W-10-0281-S2	Čudan ukus ima {mešavina} soli i šećera.	W-10-0244:lik|W-10-0214:stepenica|W-10-0212:vrh	
+F	F-W-10-0281-1	Različite stvari koje su stopljene zajedno, npr. boje.
+W	W-10-0282	obzir	obzir	m	opzir|obsir|obzirr	
+S	W-10-0282-S1	Imaj, molim te, {obzira} prema komšijama.	W-10-0214:stepenice|W-10-0244:lika|W-10-0212:vrha	
+S	W-10-0282-S2	On vozi bez {obzira} prema drugima.	W-10-0244:lika|W-10-0214:stepenice|W-10-0212:vrha	
+F	F-W-10-0282-1	Pazi da je drugima dobro i da im se ne smeta.
+W	W-10-0283	susret	susret	m	susred|susrett|suzret	susret: ovde slučajni, ne dogovoreni sastanak
+S	W-10-0283-S1	Opasan je bio {susret} s medveđom.	W-10-0244:lik|W-10-0214:stepenica|W-10-0281:mešavina	
+S	W-10-0283-S2	Imao sam kratak {susret} sa svojim učiteljem.	W-10-0244:lik|W-10-0214:stepenicu|W-10-0246:pretpostavku	
+F	F-W-10-0283-1	Kad se na nekoga neočekivano naiđe, npr. na ulici.
+W	W-10-0284	ponavljanje	ponavljanje	s	ponavljane|ponavlanje|ponavljjanje	
+S	W-10-0284-S1	Za {ponavljanje} još jednom čitam reči.	W-10-0244:lik|W-10-0214:stepenicu|W-10-0212:vrh	
+S	W-10-0284-S2	Pre ispita je važno {ponavljanje}.	W-10-0244:lik|W-10-0214:stepenica|W-10-0246:pretpostavka	
+F	F-W-10-0284-1	Kad se nešto još jednom radi ili uči, npr. pre ispita.
+W	W-10-0285	prekid	prekid	m	prekit|prekidd|prijekid	
+S	W-10-0285-S1	Zbog {prekida} film je počeo kasnije.	W-10-0244:lika|W-10-0214:stepenice|W-10-0212:vrha	
+S	W-10-0285-S2	Posle kratkog {prekida} nastavilo se.	W-10-0244:lika|W-10-0214:stepenice|W-10-0246:pretpostavke	
+F	F-W-10-0285-1	Kad nešto na neko vreme stane, a posle se nastavi.
+W	W-10-0286	razmišljanje	razmišljanje	s	razmišljane|razmišlanje|razmišljenje	
+S	W-10-0286-S1	Posle kratkog {razmišljanja} rekla je da.	W-10-0244:lika|W-10-0214:stepenice|W-10-0212:vrha	
+S	W-10-0286-S2	To je dobro {razmišljanje}, hvala.	W-10-0214:stepenica|W-10-0212:vrh|W-10-0236:žurba	
+F	F-W-10-0286-1	Kad se u miru odmerava neko pitanje.
+W	W-10-0287	alternativa	alternativa	z	alternatifa|altenativa|alternattiva	
+S	W-10-0287-S1	Nažalost nema {alternative}.	W-10-0244:lika|W-10-0214:stepenice|W-10-0212:vrha	
+S	W-10-0287-S2	Imaš li {alternativu} ovom planu?	W-10-0244:lik|W-10-0214:stepenicu|W-10-0212:vrh	
+F	F-W-10-0287-1	Druga mogućnost koja se može odabrati umesto toga.
+W	W-10-0288	potajno	potajno	 	potaino|podajno|potajnno	
+S	W-10-0288-S1	On puši {potajno} iza kuće.	W-10-0184:uživo|W-10-0181:nužno|W-10-0240:međusobno	
+S	W-10-0288-S2	Ona je {potajno} čitala njegov dnevnik.	W-10-0184:uživo|W-10-0181:nužno|W-10-0176:duboko	
+F	F-W-10-0288-1	Tako da niko ne vidi ili ne primeti.
+W	W-10-0289	redom	redom	 	retom|redomm|rredom	
+S	W-10-0289-S1	Molim vas, ulazite {redom}.	W-10-0184:uživo|W-10-0176:duboko|W-10-0181:nužno	
+S	W-10-0289-S2	Učenici su {redom} čitali tekst.	W-10-0177:čvrsto|W-10-0291:srećom|W-10-0184:uživo	
+F	F-W-10-0289-1	U stalnom slede, prvo ovo, zatim ono.

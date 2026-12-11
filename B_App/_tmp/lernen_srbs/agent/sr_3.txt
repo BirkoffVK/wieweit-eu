@@ -1,0 +1,211 @@
+You adapt learning content for a vocabulary module from CROATIAN into Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script. The English "meaning" line only explains what the concept is (to choose the right word) – never translate from English.
+
+Rules:
+1. Same meaning and same building blocks as the Croatian (person, object, action, place, order of ideas). Add nothing, omit nothing. Change ONLY what Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script really does differently:
+- Ekavian: every Croatian ije/je from jat becomes e (mlijeko → mleko, vrijeme → vreme, dijete → dete, lijep → lep, rijeka → reka, htjeti → hteti, vidjeti → videti, sjesti → sesti). Latin script only, never Cyrillic.
+- Serbian vocabulary where it differs: vlak → voz, kruh → hleb, tjedan → nedelja, tisuća → hiljada, kava → kafa, kemija → hemija, povijest → istorija, glazba → muzika, zrakoplov → avion, zračna luka → aerodrom, nogomet → fudbal, kazalište → pozorište, kolodvor → stanica, siječanj/veljača… → januar/februar…, -irati often → -ovati (organizirati → organizovati, rezervirati → rezervisati), sveučilište → univerzitet, ured → kancelarija, obitelj → porodica, uho → uvo, kat → sprat, tvornica → fabrika, mrkva → šargarepa, rajčica → paradajz, krumpir → krompir, juha → supa.
+- Typical learner misspellings in Serbian: č/ć, dž/đ, missing diacritics (c for č/ć, s for š, z for ž, dj for đ), Croatian ijekavian form instead of ekavian (mlijeko for mleko), doubled consonants.
+   Many words and sentences are identical to Croatian – then copy them unchanged. Do not "improve" style.
+   But every Croatian-only word MUST be replaced – a learner of this language must never see a Croatian word. The list REQUIRED at the end of the input names the ones in this package.
+2. W line: display form and lemma of the target word in Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script (normally the same; keep a capital letter or a fixed phrase like the Croatian has), grammar mark (m, z, s = gender; svrs, nesvrs, dvovidni = aspect; empty if Croatian is empty – change it only if the gender/aspect really differs), exactly 3 WRONG spellings (plausible learner mistakes of this language, never an existing correct word, never random letter deletions), and the note translated (empty if empty).
+3. S line: the sentence with exactly ONE gap {…} containing only the target word form (at most 3 words), exactly like the Croatian gap. Keep the infinitive where Croatian has an infinitive (never change "želim sresti" into "da + present"). The three distractors keep their codes and order; give each distractor in the SAME grammatical form as the gap (same case, person, tense, gender). Distractors must stay clearly wrong in meaning. If a distractor would be ungrammatical, replace its code with another code of the same part of speech from the lexicon list and write ablenker in the flag column.
+4. F line: the description in Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script with exactly the same content; it must not contain the target word or its root.
+5. Self-check: every S line has exactly one {…} gap of at most 3 words, three distractors, no distractor equal to the gap form.
+
+Input blocks:
+### <code> | <part of speech> | <level> | meaning: <English explanation>
+W hr: <display> | lemma: <lemma> | mark: <mark> | wrong: <w1>|<w2>|<w3> | note: <note>
+S <sentence id> hr: <sentence with {gap}> | <code>:<form>|<code>:<form>|<code>:<form>
+F <question id> hr: <description>
+LEX lines at the end: <code> = <Croatian word> (<English meaning>) – words of the distractor codes.
+
+Output ONLY these TAB-separated lines, in input order, nothing else (no header, no comments, no code fences):
+W<TAB><code><TAB><display><TAB><lemma><TAB><mark or empty><TAB><wrong1>|<wrong2>|<wrong3><TAB><note or empty>
+S<TAB><sentence id><TAB><sentence with {gap}><TAB><code1>:<form1>|<code2>:<form2>|<code3>:<form3><TAB><ablenker or empty>
+F<TAB><question id><TAB><description>
+
+=== INPUT ===
+Adapt these 20 concepts into Serbian (sr-RS, Serbia) – EKAVIAN, LATIN script:
+
+### W-04-0612 | pridjev | B1 | meaning: naive, gullible, innocent (naively trusts everyone)
+W hr: naivan | lemma: naivan | mark:  | wrong: naivam|najivan|naivvan | note: 
+S W-04-0612-S1 hr: Ona je {naivna} i vjeruje svakom strancu. | W-04-0575:tupa|W-04-0665:okolna|W-04-0577:mutna
+S W-04-0612-S2 hr: Bilo je {naivno} samo mu dati novac. | W-04-0572:plitko|W-04-0574:četvrtasto|W-04-0576:mlako
+F F-W-04-0612-1 hr: Takav je netko tko svima odmah sve vjeruje i lako ga je prevariti.
+
+### W-04-0613 | pridjev | A2 | meaning: untidy, messy, not in order (an untidy room)
+W hr: neuredan | lemma: neuredan | mark:  | wrong: neuređan|neuredam|neurredan | note: 
+S W-04-0613-S1 hr: Njegova je soba uvijek {neuredna}, posvuda leži odjeća. | W-04-0317:slana|W-04-0324:oblačna|W-04-0508:sjeverna
+S W-04-0613-S2 hr: {Neuredna} kuhinja mora se još danas počistiti. | W-04-0317:slana|W-04-0324:oblačna|W-04-0508:sjeverna
+F F-W-04-0613-1 hr: Posvuda leže stvari, ništa nije na svom mjestu, na primjer u sobi.
+
+### W-04-0614 | pridjev | B1 | meaning: irresponsible, lacking a sense of responsibility (irresponsible behaviour)
+W hr: neodgovoran | lemma: neodgovoran | mark:  | wrong: neodgovaran|neotgovoran|neodgovorran | note: 
+S W-04-0614-S1 hr: Jako je {neodgovorno} voziti bicikl bez svjetla. | W-04-0576:mlako|W-04-0580:slasno|W-04-0586:smrznuto
+S W-04-0614-S2 hr: Šef je postupio {neodgovorno} i ignorirao sva upozorenja. | W-04-0673:bračno|W-04-0587:mirisno|W-04-0640:ćelavo
+F F-W-04-0614-1 hr: Takav je netko kome je tuđa sigurnost svejedno i koji dužnosti ne shvaća ozbiljno.
+
+### W-04-0615 | pridjev | B2 | meaning: loyal, devoted, faithful (a devoted friend)
+W hr: odan | lemma: odan | mark:  | wrong: otan|odann|odam | note: 
+S W-04-0615-S1 hr: Dugi niz godina bio je svom šefu vjerno {odan}. | W-04-0618:pohlepan|W-04-0709:kukavički|W-04-0749:kompetentan
+S W-04-0615-S2 hr: Vojnici su bili vjerno {odani} svom kralju. | W-04-0627:neiskusni|W-04-0642:ugledni|W-04-0784:mukotrpni
+F F-W-04-0615-1 hr: Takav je čovjek koji nekome uvijek ostaje vjeran i nikad ga ne napušta.
+
+### W-04-0616 | pridjev | B1 | meaning: generous, giving freely (a generous host)
+W hr: darežljiv | lemma: darežljiv | mark:  | wrong: darešljiv|daržljiv|darežlijv | note: 
+S W-04-0616-S1 hr: Domaćin je {darežljiv} i plaća za sve. | W-04-0575:tup|W-04-0668:pust|W-04-0574:četvrtast
+S W-04-0616-S2 hr: Moja baka je vrlo {darežljiva} s darovima. | W-04-0576:mlaka|W-04-0577:mutna|W-04-0594:gluha
+F F-W-04-0616-1 hr: Takav je netko tko rado i mnogo poklanja ili plaća za druge.
+
+### W-04-0617 | pridjev | B1 | meaning: stingy, mean with money (a stingy man)
+W hr: škrt | lemma: škrt | mark:  | wrong: škrd|šrkt|škrtt | note: 
+S W-04-0617-S1 hr: Toliko je {škrt} da nikad ne daje napojnicu. | W-04-0637:zaručen|W-04-0577:mutan|W-04-0572:plitak
+S W-04-0617-S2 hr: Starac je {škrt} i broji svaki cent. | W-04-0575:tup|W-04-0654:ugašen|W-04-0587:mirisan
+F F-W-04-0617-1 hr: Takav je netko tko nerado troši novac, čak ni za prijatelje.
+
+### W-04-0618 | pridjev | B2 | meaning: greedy, always wanting more (greedy for money)
+W hr: pohlepan | lemma: pohlepan | mark:  | wrong: pohlebam|pohlepam|pohlepann | note: 
+S W-04-0618-S1 hr: On je toliko {pohlepan} da nikad ne dobije dovoljno novca. | W-04-0599:zarazan|W-04-0781:primjetan|W-04-0802:prostorni
+S W-04-0618-S2 hr: Čovjek je bio {pohlepan} za sve većom moći i bogatstvom. | W-04-0749:kompetentan|W-04-0801:industrijski|W-04-0800:akademski
+F F-W-04-0618-1 hr: Takav je netko tko uvijek želi imati više novca ili stvari nego što mu treba.
+
+### W-04-0619 | pridjev | B1 | meaning: cruel, deliberately causing suffering (cruel to animals)
+W hr: okrutan | lemma: okrutan | mark:  | wrong: ogrutan|okruttan|okrutam | note: 
+S W-04-0619-S1 hr: Zaista je {okrutno} mučiti životinje. | W-04-0580:slasno|W-04-0576:mlako|W-04-0572:plitko
+S W-04-0619-S2 hr: Kralj je bio {okrutan} prema svom narodu. | W-04-0574:četvrtast|W-04-0594:gluh|W-04-0577:mutan
+F F-W-04-0619-1 hr: Takav je netko tko životinjama ili ljudima namjerno nanosi patnju.
+
+### W-04-0620 | pridjev | B1 | meaning: naughty, disobedient, of a child (a naughty boy)
+W hr: nestašan | lemma: nestašan | mark:  | wrong: nestažan|nestašam|nestassan | note: nestašan: ovdje neposlušan; u hrvatskom često i blaže 'razigran'
+S W-04-0620-S1 hr: Mali dječak bio je {nestašan} i nije slušao majku. | W-04-0597:odmoren|W-04-0574:četvrtast|W-04-0673:bračni
+S W-04-0620-S2 hr: Djeca su danas u trgovini bila posebno {nestašna}. | W-04-0575:tupa|W-04-0587:mirisna|W-04-0648:minimalna
+F F-W-04-0620-1 hr: Takvo je dijete koje ne sluša i stalno izvodi vragolije.
+
+### W-04-0621 | pridjev | B1 | meaning: ambitious, striving hard for success (an ambitious student)
+W hr: ambiciozan | lemma: ambiciozan | mark:  | wrong: ambicijozan|ambiziozan|ambiciozam | note: 
+S W-04-0621-S1 hr: Učenica je vrlo {ambiciozna} i uči svaki dan. | W-04-0575:tupa|W-04-0591:sparna|W-04-0673:bračna
+S W-04-0621-S2 hr: Mladi menadžer je {ambiciozan} i želi postati šef. | W-04-0641:kovrčav|W-04-0574:četvrtast|W-04-0572:plitak
+F F-W-04-0621-1 hr: Takva je učenica koja pod svaku cijenu želi biti najbolja i uspjeti.
+
+### W-04-0622 | pridjev | B1 | meaning: persistent, not giving up (persistent work)
+W hr: uporan | lemma: uporan | mark:  | wrong: uboran|uporam|upporan | note: 
+S W-04-0622-S1 hr: Ona {uporno} radi na svom cilju. | W-04-0580:slasno|W-04-0574:četvrtasto|W-04-0576:mlako
+S W-04-0622-S2 hr: Mrlja je {uporna} i ne ide van. | W-04-0637:zaručena|W-04-0573:krupna|W-04-0607:uljudna
+F F-W-04-0622-1 hr: Takav je netko tko usprkos teškoćama uvijek nastavlja i ne odustaje.
+
+### W-04-0623 | pridjev | B1 | meaning: stubborn, obstinate, not giving in (stubborn as a mule)
+W hr: tvrdoglav | lemma: tvrdoglav | mark:  | wrong: tvrtoglav|tvrdoglaf|tvrdoglavv | note: 
+S W-04-0623-S1 hr: Moj brat ostaje {tvrdoglav} pri svome mišljenju. | W-04-0641:kovrčav|W-04-0572:plitak|W-04-0666:prostran
+S W-04-0623-S2 hr: Toliko je {tvrdoglav} da ga nitko ne može uvjeriti. | W-04-0640:ćelav|W-04-0577:mutan|W-04-0576:mlak
+F F-W-04-0623-1 hr: Takav je netko tko nikada ne mijenja mišljenje, čak ni kad nije u pravu.
+
+### W-04-0624 | pridjev | B2 | meaning: arrogant, haughty (arrogant behaviour)
+W hr: arogantan | lemma: arogantan | mark:  | wrong: arogantam|arrogantan|arokantan | note: 
+S W-04-0624-S1 hr: Razgovarao je s kolegama tako {arogantno} da ga nitko nije volio. | W-04-0802:prostorno|W-04-0801:industrijski|W-04-0599:zarazno
+S W-04-0624-S2 hr: Djelovala je {arogantno} jer nikoga nije pozdravljala. | W-04-0599:zarazno|W-04-0774:žilavo|W-04-0677:duhovno
+F F-W-04-0624-1 hr: Takav je netko tko sebe smatra boljim i prema drugima se ponaša s visoka.
+
+### W-06-0045 | imenica | A1 | meaning: baked food made from flour (a slice of bread)
+W hr: kruh | lemma: kruh | mark: m | wrong: kruch|gruh|kruhh | note: 
+S W-06-0045-S1 hr: Za doručak jedem {kruh} s maslacem. | W-06-0027:nož|W-06-0005:prozor|W-06-0018:krevet
+S W-06-0045-S2 hr: Iz pekare nosim {kruh} tek iz pećnice. | W-06-0027:nož|W-06-0018:krevet|W-06-0005:prozor
+F F-W-06-0045-1 hr: Ispečen od brašna, reže se na kriške.
+
+### W-06-0046 | imenica | A1 | meaning: white liquid from cows (a cup of milk)
+W hr: mlijeko | lemma: mlijeko | mark: s | wrong: mljeko|mlieko|mlijko | note: 
+S W-06-0046-S1 hr: Beba pije {mlijeko} iz bočice. | W-06-0036:hlače|W-06-0004:vrata|W-06-0039:jaknu
+S W-06-0046-S2 hr: U supermarketu kupujem litru {mlijeka}. | W-06-0004:vrata|W-06-0036:hlača|W-06-0039:jakne
+F F-W-06-0046-1 hr: Bijela tekućina koja dolazi od krave.
+
+### W-06-0047 | imenica | A1 | meaning: drink made from roasted coffee beans (a cup of coffee)
+W hr: kava | lemma: kava | mark: z | wrong: kawa|kavva|cava | note: 
+S W-06-0047-S1 hr: Ujutro rado pijem {kavu} bez mlijeka. | W-06-0063:kolač|W-06-0062:jabuku|W-06-0017:stolicu
+S W-06-0047-S2 hr: Želite li šalicu {kave}? | W-06-0017:stolice|W-06-0009:vrta|W-06-0071:tanjura
+F F-W-06-0047-1 hr: Tamno, vruće piće od prženih zrna, često ujutro.
+
+### W-06-0048 | imenica | A1 | meaning: drink made from dried leaves or herbs (tea with lemon)
+W hr: čaj | lemma: čaj | mark: m | wrong: čay|čai|ćaj | note: 
+S W-06-0048-S1 hr: Kad kašljem, pijem {čaj} s medom. | W-06-0017:stolicu|W-06-0071:tanjur|W-06-0019:ormar
+S W-06-0048-S2 hr: {Čaj} mora odstajati pet minuta. | W-06-0017:stolica|W-06-0009:vrt|W-06-0019:ormar
+F F-W-06-0048-1 hr: Vruće piće od osušenog lišća, često s limunom.
+
+### W-06-0049 | imenica | A1 | meaning: drink pressed from fruit (orange juice)
+W hr: sok | lemma: sok | mark: m | wrong: zok|sokk|sock | note: 
+S W-06-0049-S1 hr: Pije čašu {soka} od svježih jabuka. | W-06-0017:stolice|W-06-0009:vrta|W-06-0019:ormara
+S W-06-0049-S2 hr: Za {sok} se cijedi deset naranči. | W-06-0017:stolicu|W-06-0016:stol|W-06-0009:vrt
+F F-W-06-0049-1 hr: Piće koje se cijedi iz voća, na primjer iz naranči.
+
+### W-06-0050 | imenica | A1 | meaning: alcoholic drink brewed from barley and hops (a glass of beer)
+W hr: pivo | lemma: pivo | mark: s | wrong: bivo|pivvo|piwo | note: 
+S W-06-0050-S1 hr: Navečer pije {pivo} iz hladnjaka. | W-06-0045:kruh|W-06-0005:prozor|W-06-0027:nož
+S W-06-0050-S2 hr: U Njemačkoj ljudi rado piju {pivo}. | W-06-0045:kruh|W-06-0005:prozor|W-06-0027:nož
+F F-W-06-0050-1 hr: Alkoholno piće od ječma i hmelja.
+
+### W-06-0051 | imenica | A1 | meaning: alcoholic drink made from grapes (red wine)
+W hr: vino | lemma: vino | mark: s | wrong: vinno|wino|fino | note: 
+S W-06-0051-S1 hr: Uz jelo pije čašu {vina} crvene boje. | W-06-0017:stolice|W-06-0009:vrta|W-06-0019:ormara
+S W-06-0051-S2 hr: {Vino} se pravi od grožđa. | W-06-0017:stolica|W-06-0016:stol|W-06-0019:ormar
+F F-W-06-0051-1 hr: Alkoholno piće od grožđa, crveno ili bijelo.
+
+LEX W-04-0317 = slan (salty, tasting of salt (salty soup))
+LEX W-04-0324 = oblačan (cloudy, covered with clouds (a cloudy sky))
+LEX W-04-0508 = sjeverni (in or from the north (a northern wind))
+LEX W-04-0572 = plitak (shallow, not deep; not 'flat' (shallow water))
+LEX W-04-0573 = krupan (large and strongly built, burly (a burly man))
+LEX W-04-0574 = četvrtast (square, angular in shape; not a town square (a square table))
+LEX W-04-0575 = tup (blunt, not sharp (a blunt knife))
+LEX W-04-0576 = mlak (lukewarm, neither warm nor cold (lukewarm water))
+LEX W-04-0577 = mutan (cloudy, murky, not clear (murky water))
+LEX W-04-0580 = slastan (delicious, very tasty (a delicious cake))
+LEX W-04-0586 = smrznut (frozen, turned to ice (frozen vegetables))
+LEX W-04-0587 = mirisan (fragrant, pleasant-smelling (fragrant flowers))
+LEX W-04-0591 = sparan (muggy, hot and humid, sultry (a muggy summer))
+LEX W-04-0594 = gluh (deaf, unable to hear (deaf in one ear))
+LEX W-04-0597 = odmoren (rested, refreshed after rest (rested after sleep))
+LEX W-04-0599 = zarazan (contagious, passing to others (a contagious disease))
+LEX W-04-0607 = uljudan (polite, courteous, well-mannered (to greet politely))
+LEX W-04-0627 = neiskusan (inexperienced, without experience (an inexperienced driver))
+LEX W-04-0637 = zaručen (engaged to be married (an engaged couple))
+LEX W-04-0640 = ćelav (bald, without hair on the head (a bald man))
+LEX W-04-0641 = kovrčav (curly, with curls (curly hair))
+LEX W-04-0642 = ugledan (respected, reputable, trustworthy (a reputable company))
+LEX W-04-0648 = minimalan (minimum, the smallest possible (minimum wage))
+LEX W-04-0654 = ugašen (extinguished, no longer burning or shining (an extinguished fire))
+LEX W-04-0665 = okolni (surrounding, around a place (the surrounding villages))
+LEX W-04-0666 = prostran (spacious, roomy (a spacious flat))
+LEX W-04-0668 = pust (deserted, desolate, empty of people and life (a deserted street))
+LEX W-04-0673 = bračni (marital, relating to marriage (a married couple))
+LEX W-04-0677 = duhovni (spiritual, religious, of the church (spiritual music))
+LEX W-04-0709 = kukavički (cowardly, lacking courage (a cowardly escape))
+LEX W-04-0749 = kompetentan (competent, skilled, capable (a competent expert))
+LEX W-04-0774 = žilav (tough, hard to tear or break, resilient (tough meat, a tough person))
+LEX W-04-0781 = primjetan (noticeable, perceptible (a noticeable improvement))
+LEX W-04-0784 = mukotrpan (laborious, tedious, requiring effort and patience (laborious work))
+LEX W-04-0800 = akademski (academic, relating to university and science (an academic degree))
+LEX W-04-0801 = industrijski (industrial, relating to industry (an industrial zone))
+LEX W-04-0802 = prostorni (spatial, relating to space (spatial layout))
+LEX W-06-0004 = vrata (opening for entering, with a panel that opens (close the door))
+LEX W-06-0005 = prozor (glazed opening in a wall (open the window))
+LEX W-06-0009 = vrt (land by a house with flowers or vegetables (to work in the garden))
+LEX W-06-0016 = stol (piece of furniture with a top for eating or working (lunch on the table))
+LEX W-06-0017 = stolica (seat for one person with a backrest (sit on the chair))
+LEX W-06-0018 = krevet (piece of furniture for sleeping (to go to bed))
+LEX W-06-0019 = ormar (furniture with doors for clothes or things (clothes in the wardrobe))
+LEX W-06-0027 = nož (sharp tool for cutting (knife and fork))
+LEX W-06-0036 = hlače (garment for the legs with two legs (jeans))
+LEX W-06-0039 = jakna (short coat (put on a jacket))
+LEX W-06-0062 = jabuka (round fruit of the apple tree (a red apple))
+LEX W-06-0063 = kolač (ordinary baked sweet cake, not a layered gateau (apple cake))
+LEX W-06-0071 = tanjur (flat dish you eat from (a plate of soup))
+
+REQUIRED: these Croatian words occur in this package and are NOT used in this language – replace them everywhere (W, S, F lines and distractors), inflected correctly (Croatian word → required stem):
+kava → kaf-
+kave → kaf-
+kavu → kaf-
+kruh → hleb
+netko → neko
+nitko → niko
+student → novembar
+tko → ko
+
+FORMAT REMINDER: every output line uses real TAB characters between fields (never spaces, never the text "\t"), starts with W, S or F, and you output ALL concepts of this package – no comments, no "continues in the same format".

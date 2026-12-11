@@ -23,7 +23,7 @@
 | Duel-pitanja | `duell_fragen`, `duell_optionen`, `duell_texte` (po jeziku) | admin (Übersetzung) | igra (duel), admin | radne datoteke `content/duell-master/` (ed_01 izvoz u `../_arhiva/duell-ed01/`) |
 | Lernen | `lern_begriffe`, `lern_woerter`, `lern_saetze`, `lern_fragen(_text)` | admin (Übersetzung › Batch) | igra (Lernen) | radne datoteke `content/lernen/` |
 | Šifre sadržaja | `inhalt_codes` | automatski | admin | – |
-| **Pravila igre** (pitanja, sekunde, km, vozila, raketa, radar, rijetkost) | `spiel_regeln` (po igri) | admin › Pravila | Edge (60 s), igra (`igra_daten`), Worker (vozila) | – |
+| **Pravila igre** (pitanja, sekunde, km, vozila, raketa, radar, rijetkost) | `regeln` (79: jedan skup za sve igre; `spiel_regeln` = pogled po igri); po karti samo `karte.trasse` (generator ruta) | admin › Pravila | Edge (60 s), igra (`igra_daten`), Worker (vozila) | – |
 | Pravila odgovora (alias, krivo, trajno) | `answer_rules` | admin Antworten | Edge | – |
 | Tekstovi i nazivi kolodvora po jeziku | `netz_texte` (kolodvor × jezik) | admin › Netz, Übersetzung › Batch | igra (`/daten/orte/<igra>_<jezik>.json`), Worker (`worker_daten`) | – |
 | Slike i činjenice kolodvora | `netz_orte` (podaci slike, odobrenje); Storage `bahnhof` | admin › Netz → kolodvor | Worker (samo odobrene) | – |

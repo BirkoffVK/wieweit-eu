@@ -1,0 +1,41 @@
+K-items: none. All 15 are S (sentence) items... let me check: all are "S". Yes, 15 S items.
+
+Need to produce: S<TAB><id><TAB><sentence with {gap}><TAB><code>:<form>|...<TAB>
+
+Careful: distractors must be same grammatical form, clearly wrong in meaning, not equal to gap, and the gap form is the word form in the sentence.
+
+Item 1: éducatif, "Das Bildungssystem" → "Le système {éducatif} en Allemagne relève des Länder." Gap: éducatif. Distractors: résidentiel, de montagne, électoral — adjectives, masculine singular fine. Form: "résidentiel", "de montagne" (phrase, but it's given). Use as given: W-04-0676:résidentiel|W-04-0682:de montagne|W-04-0679:électoral. Output format: codes with form. Sentence: "Le système {éducatif} en Allemagne relève de la compétence des Länder." Good.
+
+Item 2: börek, "Zum Frühstück essen wir einen Börek mit Käse." → "Au petit-déjeuner, nous mangeons un {börek} au fromage." Distractors: poubelle, grille-pain, armoire — nouns with singular masculine article "un": "une poubelle" but form is the word; use bare nouns as given.
+
+Item 3: "Le {börek} est composé d'une pâte fine et d'une farce." Distractors as given.
+
+Item 4: constitution: "Le parlement a modifié la {Constitution}"... German Verfassung. "Le Parlement a modifié la {constitution}." Distractors: la drogue, la scène, la prescription.
+
+Item 5: réforme: "De nombreux citoyens protestent contre la {réforme} prévue." Distractors: la légende, la scène, l'Union.
+
+Item 6: mandat: "Le {mandat} du président dure cinq ans." Distractors: la drogue, la scène, la démission.
+
+Item 7: gauche: "Lors des élections, la {gauche} a perdu beaucoup de voix." Distractors: la scène, la droite, la drogue — "la droite" is a valid distractor (clearly wrong meaning? It's the opposite side; fine, it's given).
+
+Item 8: droite: "La {droite} veut renforcer le contrôle des frontières." Distractors: la scène, Indépendance, la drogue.
+
+Item 9: enquête: "L'{enquête} de la police a duré plusieurs mois." Distractors: la scène, la légende, la plainte.
+
+Item 10: plainte: "Le tribunal examine la {plainte} du locataire." Distractors: la scène, le criminel, la légende.
+
+Item 11: drogue: "La police a trouvé une {drogue} dangereuse dans la voiture." Distractors: la scène, la légende, le délit.
+
+Item 12: arrestation: "L'{arrestation} du voleur a eu lieu le jour même." Distractors: la scène, la légende, la fuite.
+
+Item 13: fuite: "Sa {fuite} de la prison n'a pas réussi." Distractors: la scène, l'artiste, la légende.
+
+Item 14: idée: "C'est une bonne {idée}, on fait comme ça." Distractors: la ligne, la longueur, la chose.
+
+Item 15: occasion: "À la prochaine {occasion}, je te rends visite." Distractors: la longueur, la ligne, la vérité.
+
+Output:
+
+S	W-04-0675-S1	Le système {éducatif} en Allemagne relève de la compétence des Länder.	W-04-0676:résidentiel|W-04-0682:de montagne|W-04-0679:électoral
+
+Continue same pattern for all.

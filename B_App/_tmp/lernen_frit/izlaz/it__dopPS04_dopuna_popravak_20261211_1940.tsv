@@ -1,0 +1,62 @@
+K-type items: none here. All 40 items are S-type (sentence gap) except none F. Let me count: there are 40 S lines. Each needs output.
+
+Notes: for distractors, I must provide the form in the gap; distractors are given as words, so I output the same word in the gap's form (I'll use the given word as form, adapting grammatical form where needed, e.g. piatto→piatta for feminine). Keep codes.
+
+S-W-04-0420-S2: gap is "iniziale" feminine: "L'entusiasmo {iniziale} svanì in fretta." Wait German "Die anfängliche Begeisterung war schnell weg." → "L'{iniziale} entusiasmo svanì in fretta." Feminine forms needed: piatto→piatta, maturo→matura, rurale→rurale.
+
+Let me produce:
+
+S	W-04-0420-S2	L'entusiasmo {iniziale} svanì presto.	...
+Hold on: the gap should contain the word form, and sentence includes the gap. Distractor forms: piatta, matura, rurale.
+
+Let me write all lines.
+
+
+S	W-04-0420-S2	L'{iniziale} entusiasmo svanì presto.	W-04-0304:piatto|W-04-0322:maturo|W-04-0432:rurale
+Hmm, gap should hold the form of the word — "iniziale" as is. Distractors in same form: piatta, matura, rurale. Let me adjust: W-04-0304:piatta|W-04-0322:matura|W-04-0432:rurale.
+
+Also sentence should contain exactly one gap: "L'{iniziale} entusiasmo svanì presto."
+
+Continue.
+
+
+S	W-04-0420-S2	L'{iniziale} entusiasmo svanì presto.	W-04-0304:piatta|W-04-0322:matura|W-04-0432:rurale
+S	W-04-0421-S1	L'{conclusivo} esame si svolge a giugno.	W-04-0304:piatto|W-04-0322:maturo|W-04-0432:rurale
+S	W-04-0421-S2	Al colloquio {conclusivo} venne anche il capo.	W-04-0304:piatto|W-04-0322:maturo|W-04-0432:rurale
+S	W-04-0422-S1	Questo è il limite {estremo} del paese.	W-04-0304:piatto|W-04-0322:maturo|W-04-0320:amaro
+S	W-04-0422-S2	Abita all'{estremo} margine della città.	W-04-0322:matura|W-04-0320:amaro|W-04-0328:cieco
+S	W-04-0431-S1	La biblioteca {urbana} è aperta fino alle otto.	W-04-0317:salato|W-04-0324:nuvoloso|W-04-0325:piovoso
+S	W-04-0431-S2	Molte persone usano l'autobus {urbano} per andare al lavoro.	W-04-0317:salato|W-04-0324:nuvoloso|W-04-0461:di legno
+S	W-04-0432-S1	Ama la vita {rurale} nel villaggio.	W-04-0322:maturo|W-04-0320:amaro|W-04-0315:rotto
+S	W-04-0432-S2	Le zone {rurali} hanno pochi autobus.	W-04-0304:piatte|W-04-0322:mature|W-04-0328:cieche
+S	W-04-0435-S1	Domenica c'è un pranzo {familiare} dalla nonna.	W-04-0324:nuvoloso|W-04-0325:piovoso|W-04-0458:elettrico
+S	W-04-0435-S2	La festa {familiare} si svolge nel giardino dei nonni.	W-04-0324:nuvoloso|W-04-0458:elettrico|W-04-0508:settentrionale
+S	W-04-0501-S1	La sera in autunno diventa già {fresca}.	W-04-0317:salato|W-04-0461:di legno|W-04-0458:elettrico
+S	W-04-0501-S2	Oggi soffia un vento {fresco} dal lago.	W-04-0461:di legno|W-04-0458:elettrico|W-04-0409:settimanale
+S	W-04-0508-S1	Oggi soffia un vento {settentrionale} e fa freddo.	W-04-0317:salato|W-04-0409:settimanale|W-04-0458:elettrico
+S	W-04-0508-S2	Amburgo si trova nella parte {settentrionale} della Germania.	W-04-0317:salato|W-04-0409:settimanale|W-04-0458:elettrico
+S	W-04-0509-S1	Andiamo nella parte {meridionale} dell'Italia.	W-04-0317:salato|W-04-0409:settimanale|W-04-0458:elettrico
+S	W-04-0509-S2	La costa {meridionale} ha molte spiagge e palme.	W-04-0409:settimanale|W-04-0458:elettrico|W-04-0461:di legno
+S	W-04-0510-S1	La Polonia si trova nella parte {orientale} d'Europa.	W-04-0317:salato|W-04-0409:settimanale|W-04-0458:elettrico
+S	W-04-0510-S2	Vienna si trova {orientale} rispetto a Salisburgo.	W-04-0409:settimanale|W-04-0458:elettrico|W-04-0461:di legno
+S	W-04-0512-S1	L'esame {orale} dura solo dieci minuti.	W-04-0317:salato|W-04-0324:nuvoloso|W-04-0458:elettrico
+S	W-04-0512-S2	Abbiamo saputo il risultato solo {oralmente}, non per iscritto.	W-04-0317:salato|W-04-0324:nuvoloso|W-04-0461:di legno
+S	W-04-0675-S1	Il {sistema educativo} tedesco è di competenza dei Länder.	W-04-0676:residenziale|W-04-0682:montano|W-04-0679:elettorale
+S	W-04-0762-S1	Il treno è purtroppo arrivato {in ritardo} ad Amburgo.	W-04-0747:ripido|W-04-0737:velenoso|W-04-0796:liquido
+S	W-04-0762-S2	Il bus {in ritardo} ci ha portati in città solo alle nove.	W-04-0747:ripido|W-04-0737:velenoso|W-04-0796:liquido
+S	W-04-0766-S1	Ho fretta, il treno parte tra poco.	W-04-0737:velenoso|W-04-0796:liquido|W-04-0747:ripido
+S	W-05-0218-S1	Anche il {contatto} più leggero gli faceva male.	W-05-0164:il divorzio|W-05-0166:la generazione|W-05-0159:la giovinezza
+S	W-05-0432-S1	Dopo l'esame soffre di {insonnia}.	W-05-0568:la puntualità|W-05-0476:la fedeltà|W-05-0567:la cortesia
+S	W-05-0432-S2	Contro l'{insonnia} aiutano un bagno caldo e molto riposo.	W-05-0568:la puntualità|W-05-0570:la disciplina|W-05-0476:la fedeltà
+S	W-05-0433-S1	Il medico consiglia al bambino un cucchiaio di {sciroppo} contro la tosse.	W-05-0571:la diligenza|W-05-0473:l'ambizione|W-05-0449:le vertigini
+S	W-05-0433-S2	Dopo colazione prende lo {sciroppo} contro il raffreddore.	W-05-0514:lo stile di vita|W-05-0555:sedia a rotelle|W-05-0473:l'ambizione
+S	W-05-0434-S1	Il medico dà al paziente un'{iniezione} contro il dolore.	W-05-0455:l'impegnativa|W-05-0528:la calvizie|W-05-0502:il matrimonio
+S	W-05-0434-S2	Prima dell'{iniezione} il bambino ha molta paura.	W-05-0568:la puntualità|W-05-0572:la creatività|W-05-0570:la disciplina
+S	W-05-0435-S1	Dopo la visita la dottoressa formula una {diagnosi}.	W-05-0454:il massaggio|W-05-0535:la pillola|W-05-0542:l'unguento
+S	W-05-0435-S2	La {diagnosi} recita: influenza con febbre alta.	W-05-0452:la cicatrice|W-05-0481:la vendetta|W-05-0528:la calvizie
+S	W-05-0436-S1	La tosse è un {sintomo} tipico del raffreddore.	W-05-0470:il carattere|W-05-0523:il modello|W-05-0488:il genio
+S	W-05-0436-S2	La febbre è il primo {sintomo} della malattia.	W-05-0545:casa di cura|W-05-0488:il genio|W-05-0471:la coscienza
+S	W-05-0437-S1	Dopo la caduta ha dovuto andare al {pronto soccorso} dell'ospedale.	W-05-0220:l'acconciatura|W-05-0246:la dieta|W-05-0281:la bellezza
+S	W-05-0437-S2	Al {pronto soccorso} la ferita è stata suturata e ha potuto tornare subito a casa.	W-05-0220:l'acconciatura|W-05-0246:la dieta|W-05-0281:la bellezza
+S	W-05-0438-S1	Il {farmacista} mi spiega come prendere le compresse.	W-05-0337:l'emergenza|W-05-0209:lo stomaco|W-05-0527:il dito del piede
+S	W-05-0438-S2	Chiedo al {farmacista} un rimedio contro la tosse.	W-05-0337:l'emergenza|W-05-0209:lo stomaco|W-05-0527:il dito del piede

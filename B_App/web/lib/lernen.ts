@@ -5,7 +5,8 @@
 // 4 pravopis · 5 cloze (druga rečenica) · zatim savladano (ponavlja se mješovito). Točno = stupanj gore, krivo = natrag na stupanj 2.
 // Kontrolni kolodvor na kraju zone: 20 pitanja iz cijele zone, uz ≥ 80 % pečat (stand.k); ne mijenja stupnjeve riječi.
 
-export type Sprache = "de" | "hr" | "en";
+// 79 (Kresimir 11. 12. 2026): jezici Lernena iz baze (jezici.lernen, lern_sprachen – uključuje admin); ovo je samo rezerva bez baze
+export type Sprache = string;
 export const LERN_SPRACHEN: Sprache[] = ["de", "hr", "en"];
 
 export type LernWort = { anzeige: string; lemma: string; falsch: string[] };
@@ -283,10 +284,10 @@ export const mutterspracheGesetzt = () => {
   }
 };
 
-/** materinji jezik iz jezika sučelja (de-AT → de, hr-HR → hr, bs-BA → hr); ostalo → en */
-export function mutterAus(ui: string): Sprache {
+/** materinji jezik iz jezika sučelja: isti jezik ako ga Lernen ima (sr-RS → sr), inače srodni (bs/sr → hr, de-AT → de), ostalo → en */
+export function mutterAus(ui: string, sprachen: Sprache[] = LERN_SPRACHEN): Sprache {
   const s = ui.slice(0, 2).toLowerCase();
-  if (s === "de") return "de";
-  if (s === "hr" || s === "bs" || s === "sr") return "hr";
-  return "en";
+  if (sprachen.includes(s)) return s;
+  const srodni = ["hr", "sr", "bs"].includes(s) ? ["hr", "sr", "bs"].find((x) => sprachen.includes(x)) : undefined;
+  return srodni ?? (sprachen.includes("en") ? "en" : (sprachen[0] ?? "en"));
 }

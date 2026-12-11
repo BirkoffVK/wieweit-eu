@@ -2,7 +2,7 @@
 // Na uređaju (IndexedDB) se drži samo ono što igrač treba; promjena jezika učita novi paket i obriše stare. Ponovno učitavanje tek kad se
 // promijeni verzija u bazi (lern_version). Bez baze (lokalni razvoj) rezerva je statična datoteka public/daten/lernen.json (npm run lernen).
 import { SERVER_AKTIV, lernRpc } from "./server";
-import type { LernBegriff, LernDaten, LernStation, Sprache } from "./lernen";
+import { LERN_SPRACHEN, type LernBegriff, type LernDaten, type LernStation, type Sprache } from "./lernen";
 
 type Struktur = {
   version: string;
@@ -160,4 +160,24 @@ function zusammensetzen(st: Struktur, pakete: Paket[]): LernDaten {
   const stationen: LernStation[] = st.stationen.map(([id, linie, zone, nr, kods, ort]) => ({ id, linie, zone, nr, kods, ort: ort ?? {} }));
   const linien = [...new Set(stationen.map((s) => s.linie))].map((id) => ({ id }));
   return { linien, stationen, begriffe };
+}
+
+/** 79 (Kresimir 11. 12. 2026): jezici Lernena iz baze (admin › Igre i karte › Jezici, stupac „Lernen“); bez baze rezerva LERN_SPRACHEN.
+ *  Zadnji popis se pamti na uređaju – izbornik se odmah prikaže, osvježi se u pozadini. */
+const SPRACHEN_KLJUC = "wieweit:lernen:sprachen";
+export function lernSprachenGespeichert(): Sprache[] {
+  try {
+    const l = JSON.parse(localStorage.getItem(SPRACHEN_KLJUC) ?? "null") as unknown;
+    if (Array.isArray(l) && l.length && l.every((x) => typeof x === "string")) return l as Sprache[];
+  } catch {}
+  return LERN_SPRACHEN;
+}
+export async function lernSprachenLaden(): Promise<Sprache[]> {
+  if (!SERVER_AKTIV) return LERN_SPRACHEN;
+  const l = await lernRpc<string[]>("lern_sprachen");
+  if (!Array.isArray(l) || !l.length) return LERN_SPRACHEN;
+  try {
+    localStorage.setItem(SPRACHEN_KLJUC, JSON.stringify(l));
+  } catch {}
+  return l;
 }

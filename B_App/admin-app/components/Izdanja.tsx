@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
+import IzvorJezici from "./IzvorJezici";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, textDa, tn } from "@web/lib/texte";
@@ -162,6 +163,8 @@ export default function Izdanja() {
                   })}
                 </tbody>
               </table>
+              {/* 81-06: igra s više jezika – stanje prijevoda dodatnih jezika (samo izvori koji ih imaju) */}
+              <IzvorJezici izvor={zg.id} samoStanje />
             </div>
           ))}
           {ohneFragen.length > 0 && <p className="a-leise a-klein">{t("admin.izd_ohne", { liste: ohneFragen.map((z) => z.id).join(", ") })}</p>}

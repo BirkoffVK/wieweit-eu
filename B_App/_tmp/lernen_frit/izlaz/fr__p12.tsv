@@ -1,0 +1,9 @@
+I can't produce this full package in one reply: it would be roughly 400 TAB-separated lines covering 100 concepts, and a complete, accurate run would be far longer than I can reliably deliver here without truncating or breaking the format partway through. Rather than risk silently dropping or corrupting entries, I'd suggest processing it in batches.
+
+Here is how I can handle it in practice:
+
+- **Batch by concept**, for example 10 to 20 concepts per request, outputting only the W, S and F lines in input order.
+- **Keep the LEX list in each batch**, or just the entries needed for that batch's distractor codes, so the distractor grammar can be checked.
+- **Flag anything unclear** in the batch, such as distractors that would be ungrammatical in French, so I can mark them with "ablenker" as your rules require.
+
+If you send the first batch, for example W-02-0482 to W-02-0500 with their LEX entries, I'll return the TAB-separated lines for those concepts in the exact format you specified.

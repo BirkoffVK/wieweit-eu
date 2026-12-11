@@ -28,6 +28,7 @@ export const tagAnzeige = (n: number) => n + (D.spiel?.prvi_dan_nr ?? 1) - 1;
 // Sprint 61-04 / 77-08: dani igre iz rasporeda (daily_offers po igri, public_day – bez popisa odgovora; RLS: objavljeni dani do danas).
 // Pitanja su već na jeziku igre (paket na jeziku igre) – bez skupina i bez prijevoda. Upisuje ih u podatke igre (D.tage[tag − 1]). Jednom po igri.
 const tageGeladen = new WeakSet<Spieldaten>();
+const MEHRSPRACHIG = new Set<string>(); // 81-04: igre s više jezika sadržaja (dan nosi „jezici“)
 const DAN_MS = 86400000;
 export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void> {
   if (!SERVER_AKTIV || tageGeladen.has(daten)) return;
@@ -41,10 +42,24 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
   const start = zeilen[0]?.game_date ?? "";
   if (daten.spiel) daten.spiel = { ...daten.spiel, start, prvi_dan_nr: zeilen[0]?.day_no ?? daten.spiel.prvi_dan_nr };
   const tage: Tag[] = [];
+  // 81-04: igra s više jezika (Švicarska) – pitanje na jeziku sadržaja igrača (baza: igra_jezik_za po jeziku sučelja); bez prijevoda osnovni
+  const mehr = zeilen.some((r) => ((r.public_day as Tag & { jezici?: string[] }).jezici?.length ?? 0) > 1);
+  if (mehr) MEHRSPRACHIG.add(spiel);
+  const kod = mehr ? await rpc<string>("igra_jezik_za", { p_igra: spiel, p_ui: aktuelleSprache() }).catch(() => "") : "";
+  // 81-12: nazivi grupa i tema na jeziku sadržaja igrača (gruppen_namen_text); bez prijevoda osnovni naziv
+  if (kod && daten.spiel?.quelle) {
+    const { data: gn } = await sb().from("gruppen_namen_text").select("kod, name").eq("zielgruppe", daten.spiel.quelle).eq("sprache", kod);
+    for (const g of (gn ?? []) as { kod: string; name: string }[]) GRUPPEN_NAMEN[g.kod] = g.name;
+  }
   // 61-03e: pitanja bez popisa odgovora dobivaju prazan popis (ekran pitanja ga očekuje; popis nikad ne ide u preglednik)
   for (const r of zeilen) {
     const n = Math.round((Date.parse(`${r.game_date}T12:00:00Z`) - Date.parse(`${start}T12:00:00Z`)) / DAN_MS) + 1;
-    tage[n - 1] = { ...r.public_day, tag: n, fragen: (r.public_day.fragen ?? []).map((f) => ({ ...f, antworten: f.antworten ?? [] })) };
+    const fragen = (r.public_day.fragen ?? []).map((f) => {
+      const { l, ...frage } = f as typeof f & { l?: Record<string, { frage?: string; grenzen?: string }> };
+      const ft = kod ? l?.[kod] : undefined;
+      return { ...frage, ...(ft?.frage ? { frage: ft.frage, grenzen: ft.grenzen ?? "" } : {}), antworten: f.antworten ?? [] };
+    });
+    tage[n - 1] = { ...r.public_day, tag: n, fragen };
   }
   daten.tage = tage;
   tageGeladen.add(daten);
@@ -181,7 +196,9 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   const { spiel: _s, ...rest } = body;
   void _s;
   // 77-08: pitanja su na jeziku igre; sprache = jezik upisa igrača (sprema se uz vožnju i moderaciju)
-  const tijelo = { ...rest, sprache: (D.spiel?.sprache ?? aktuelleSprache()).slice(0, 2), igra: spiel };
+  // 81-04: igra s više jezika – igrač piše na jeziku svog sučelja (fr-CH → fr); ui bira jezik sadržaja na serveru
+  const upis = MEHRSPRACHIG.has(spiel) ? aktuelleSprache() : (D.spiel?.sprache ?? aktuelleSprache());
+  const tijelo = { ...rest, sprache: upis.slice(0, 2), ui: aktuelleSprache(), igra: spiel };
   const { data, error } = await sb().functions.invoke("fahrt", { body: tijelo });
   if (error) {
     let msg = t("fehler.keine_verbindung");
@@ -1327,7 +1344,7 @@ export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p
 
 // Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije
 // 73-08b: lern_paket_basis = paket jezika bez rečenica, lern_saetze = rečenice jedne linije
-type LernFunktion = "lern_version" | "lern_struktur" | "lern_paket" | "lern_paket_basis" | "lern_saetze";
+type LernFunktion = "lern_sprachen" | "lern_version" | "lern_struktur" | "lern_paket" | "lern_paket_basis" | "lern_saetze";
 export async function lernRpc<T>(name: LernFunktion, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await sb().rpc(name, args);
   if (error) throw dbFehler(error); // 65-01: i ovdje kod → tekst na jeziku igrača

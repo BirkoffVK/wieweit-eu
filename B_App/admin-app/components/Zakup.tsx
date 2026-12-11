@@ -113,7 +113,7 @@ export default function Zakup() {
           izbor={
             korak > 1 ? (
               <span>
-                {ligaName(d, spiel)}
+                <b>{t("admin.td_izabrano")}:</b> {ligaName(d, spiel)}
                 {fahrzeug ? ` · ${t(`fahrzeug.${fahrzeug}` as TextKey)}` : ""}
                 {von ? ` · ${t("admin.pa_zeitraum_text", { von: tagText(von), bis: tagText(bis), kw1: kw(von), kw2: kw(tagPlus(bis, -6)) })}` : ""}
               </span>
@@ -122,25 +122,34 @@ export default function Zakup() {
           dalje={korak < 6 ? { ok: ok[korak - 1] } : null}
         >
           {korak === 1 && (
-            <div className="a-stapel">
-              {d.spiele.map((s) => (
-                <label key={s.id} className={spiel === s.id ? "a-pl-wahl an" : "a-pl-wahl"}>
-                  <input type="radio" name="zk-igra" checked={spiel === s.id} onChange={() => (setSpiel(s.id), setVon(""))} />
-                  <span className="a-pl-info">
-                    <b>{s.id}</b> · {ligaName(d, s.id)}
-                  </span>
-                </label>
-              ))}
+            // 79 (Kresimir 11. 12.): padajući izbornik umjesto kartica
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.start_s_igra")}</span>
+                <select value={spiel} onChange={(e) => (setSpiel(e.target.value), setVon(""))}>
+                  <option value="">–</option>
+                  {d.spiele.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.id} · {ligaName(d, s.id)}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           )}
           {korak === 2 && (
-            <div className="a-zeile">
-              {fahrzeuge.map((f) => (
-                <label key={f} className={fahrzeug === f ? "a-pl-wahl an" : "a-pl-wahl"}>
-                  <input type="radio" name="zk-fz" checked={fahrzeug === f} onChange={() => (setFahrzeug(f), setVon(""))} />
-                  <span className="a-pl-info">{t(`fahrzeug.${f}` as TextKey)}</span>
-                </label>
-              ))}
+            <div className="a-filter">
+              <label>
+                <span>{t("admin.zk_s_fahrzeug")}</span>
+                <select value={fahrzeug} onChange={(e) => (setFahrzeug(e.target.value as typeof fahrzeug), setVon(""))}>
+                  <option value="">–</option>
+                  {fahrzeuge.map((f) => (
+                    <option key={f} value={f}>
+                      {t(`fahrzeug.${f}` as TextKey)}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           )}
           {korak === 3 && (

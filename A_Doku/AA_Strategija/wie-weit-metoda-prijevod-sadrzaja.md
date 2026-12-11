@@ -3,6 +3,12 @@
 Dogovor Kresimira 10. 12. 2026, nakon Vožnje de-AT i de-CH (dva jezika za **0,08 $**, sve u bazi isti dan).
 **Ova pravila vrijede za sve sljedeće prijevode i prilagodbe** (Vožnja, Duel, Lernen; sr-RS, bs-BA, en-US/CA/AU, novi jezici).
 
+> **Od Sprinta 79 (Kresimir 10. 12. 2026: „ja radim sam … AI promptom koji ja kopiram u LLM i rezultat vratim u čarobnjak“)** postoji i put
+> **bez Claudea i bez API-ja**: čarobnjaci u adminu slažu prompt, Kresimir ga kopira u bilo koji LLM, odgovor lijepi natrag, admin provjeri i upiše.
+> Novi izvor pitanja › korak 5 (polazište + razlike T/R/A/N/X ili prijevod svega – isti postupak kao `_tmp/voznja_*`), Novo izdanje › nova pitanja,
+> Novi jezik sučelja › sučelje i Erfolgi, Nova karta › nazivi, tekstovi i slike kolodvora. Batch (Übersetzung › Batch) ostaje za velike količine.
+> Pravila ispod vrijede kad prijevod radi Claude (batch).
+
 ## Zlatna pravila
 1. **Prvo razgovor i plan**, tek onda rad. Plan kaže: izvor, ciljne skupine, koraci, procjena troška.
 2. **Model za batch je samo Haiku 5.5** (Anthropic Batch API, ključ u `%USERPROFILE%\.anthropic_wieweit_key`). **Sonnet se ne pušta bez razgovora**:

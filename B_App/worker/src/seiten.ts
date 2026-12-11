@@ -2,7 +2,7 @@
 // Podaci dolaze iz baze (reisen_tag / reisen_uebersicht / reisen_archiv – pragovi su već primijenjeni u bazi).
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
-import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
+import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
 import { bahnhofBasis, kartaVon } from "./sprachpfad";
 import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
 
@@ -120,8 +120,13 @@ function sprachKnopf(): string {
   const anzeige = jetzt === PSEUDO ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`;
   const optionen =
     (liste.includes(jetzt) ? "" : `<option value="" selected>${esc(jetzt)}</option>`) +
+    // 81-07: zemlja s jednim jezikom = stavka, zemlja s više jezika = skupina
     sprachGruppen(liste)
-      .map((g) => `<optgroup label="${esc(g.titel)}">${g.sprachen.map((s) => `<option value="${esc(s)}"${s === jetzt ? " selected" : ""}>${flagge(s)} ${esc(sprachName(s))}</option>`).join("")}</optgroup>`)
+      .map((g) =>
+        g.sprachen.length === 1
+          ? `<option value="${esc(g.sprachen[0])}"${g.sprachen[0] === jetzt ? " selected" : ""}>${flagge(g.sprachen[0])} ${esc(sprachName(g.sprachen[0]))}</option>`
+          : `<optgroup label="${esc(`${flagge(g.sprachen[0])} ${g.titel}`)}">${g.sprachen.map((s) => `<option value="${esc(s)}"${s === jetzt ? " selected" : ""}>${flagge(s)} ${esc(sprachKurzName(s))}</option>`).join("")}</optgroup>`
+      )
       .join("");
   return `<label class="sprach-knopf" title="${esc(T("fahrgast.ui_sprache"))}"><span aria-hidden="true">${anzeige} <span class="sprach-pfeil">▾</span></span><select id="sprache" aria-label="${esc(T("fahrgast.ui_sprache"))}">${optionen}</select></label>`;
 }
