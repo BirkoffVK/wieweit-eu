@@ -59,8 +59,8 @@ export const ANSICHT_EVENT = "wieweit:ansicht";
 // Odjeljci se iscrtavaju tek nakon učitavanja (profilLaden, kontoLaden …), pa se čeka da element postoji i da se
 // raspored smiri; tek onda pomak (bez glatkog pomicanja uz prefers-reduced-motion). Igrač koji sam pomiče stranicu
 // prekida skok. Isto radi adresa ?ansicht=fahrgast&bereich=abo (Spiel.tsx).
-export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "erfolge" | "bilanz" | "name" | "heimat" | "daten";
-export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "erfolge", "bilanz", "name", "heimat", "daten"];
+export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "erfolge" | "bilanz" | "name" | "heimat" | "daten" | "sprache";
+export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "erfolge", "bilanz", "name", "heimat", "daten", "sprache"]; // 89: + sprache (Meine Spiele)
 let bereichLauf = 0;
 
 // Test 24. 11. 2026 (odluka Kresimira): Konto, Abo i podaci su u dijalogu „Konto“ na Fahrgastu – skok na njih otvara dijalog
@@ -132,7 +132,7 @@ export function kontoSpeicherLeeren() {
 export function HilfeKnopf() {
   return (
     <button
-      className="thema hilfe-knopf"
+      data-vodic="hilfe" className="thema hilfe-knopf"
       title={t("hilfe.so_funktionierts")}
       aria-label={t("hilfe.so_funktionierts")}
       onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "regeln" }))}
@@ -158,6 +158,7 @@ export function KontoKnopf() {
   return (
     <button
       className={`thema konto-knopf${an ? " an" : " gast"}`}
+      data-vodic="putnik"
       title={an ? t("konto.angemeldet_als_titel", { email: konto.email }) : t("konto.anmelden_titel")}
       aria-label={titel}
       onClick={() => (an ? fahrgastOeffnen() : fahrgastOeffnen("konto"))}
@@ -354,7 +355,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
 
   if (!offen)
     return (
-      <div className="kasten konto-box kompakt">
+      <div data-vodic="racun" className="kasten konto-box kompakt">
         {/* 72-03: kartica ne stoji prazna – rečenica zašto */}
         <p className="konto-satz leise klein">{t("konto.anmelden_titel")}</p>
         {/* Sprint 25 (tekst, pravilo 1.7): jedan gumb govori oboje */}

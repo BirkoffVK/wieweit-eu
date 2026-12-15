@@ -62,7 +62,7 @@ type Daten = {
 const TYPEN = ["metropole", "grossstadt", "stadt", "natur"];
 const LEER: Ort = { id: "", name: "", typ: "stadt", lat: 0, lon: 0, land: null, einwohner_tsd: null, wikipedia: null, endpunkt: true, aktiv: true };
 // 77-09: šifra igre IG001-K-DE-L-de → karta DE (oblik šifre provjerava baza, igre_kod_slozen)
-const karteVonIgra = (igra: string) => /-K-([A-Z]{2})-L-/.exec(igra)?.[1] ?? "";
+const karteVonIgra = (igra: string) => /-K-([A-Z]{2}|IR-[A-Z0-9-]+)-L-/.exec(igra)?.[1] ?? ""; // 87-05: IR karta
 
 // zračna udaljenost (km) – prijedlog za novu vezu
 function luftKm(a: Ort, b: Ort) {

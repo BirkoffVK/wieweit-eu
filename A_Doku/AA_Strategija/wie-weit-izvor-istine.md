@@ -20,7 +20,7 @@
 | **Paketi pitanja** (po jeziku) | `pakete` (`hr-P00017`) | admin › Paketi | raspored | – |
 | **Raspored** (igra + datum → ruta + paket) | `daily_offers` | admin › Raspored (čarobnjak); satni posao `wieweit-tag-abschluss` produžuje 15 dana | igra, Edge, Worker (stranice dana) | – |
 | Katalog pitanja i odgovori | `katalog_fragen`, `katalog_antworten` + `_text`, `katalog_objave`, `katalog_gruppen` | admin Editor › Katalog, Antworten, Übersetzung | igra (preko dana), Edge, admin | – (ed_01 izvoz u `../_arhiva/katalog-ed01/`) |
-| Duel-pitanja | `duell_fragen`, `duell_optionen`, `duell_texte` (po jeziku) | admin (Übersetzung) | igra (duel), admin | radne datoteke `content/duell-master/` (ed_01 izvoz u `../_arhiva/duell-ed01/`) |
+| Duel-pitanja (42 jezika/skupine, 14. 12. 2026) | `duell_fragen`, `duell_optionen`, `duell_texte` (po jeziku) | admin (Übersetzung) | igra (duel), admin | radne datoteke `content/duell-master/` (ed_01 izvoz u `../_arhiva/duell-ed01/`) |
 | Lernen | `lern_begriffe`, `lern_woerter`, `lern_saetze`, `lern_fragen(_text)` | admin (Übersetzung › Batch) | igra (Lernen) | radne datoteke `content/lernen/` |
 | Šifre sadržaja | `inhalt_codes` | automatski | admin | – |
 | **Pravila igre** (pitanja, sekunde, km, vozila, raketa, radar, rijetkost) | `regeln` (79: jedan skup za sve igre; `spiel_regeln` = pogled po igri); po karti samo `karte.trasse` (generator ruta) | admin › Pravila | Edge (60 s), igra (`igra_daten`), Worker (vozila) | – |

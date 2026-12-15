@@ -15,6 +15,7 @@ import { RegelnSpiel } from "./RegelnSpiel";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, tn } from "@web/lib/texte";
 import { SpitznameSperre } from "./SpitznameSperre";
+import { RegelnCarobnjaci } from "./RegelnCarobnjaci";
 
 type Einst = {
   schluessel: string;
@@ -185,6 +186,7 @@ export default function Regeln() {
           );
         })}
       {liste && <SpitznameSperre />}
+      {liste && <RegelnCarobnjaci melden={setMeldung} />}
 
       {erfolge && (
         <>

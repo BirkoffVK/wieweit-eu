@@ -7,7 +7,9 @@ Regije = jedinice admin_1 (bez ručnog spajanja; za postojeće karte DE/HR/GB os
 od glavnine države. Rusija: istok preko 180. meridijana pomaknut (+360°). Karta najviše 960 px.
 Ulaz: mapa s ne_10m_admin_1_states_provinces, ne_10m_admin_0_countries, ne_10m_lakes (.geojson, github.com/nvkelso/natural-earth-vector).
 Izlaz: SQL po državi u izlaznu mapu (upsert u public.obrisi_zemalja) – izvodi Claude (npx supabase db query --remote -f …).
-Pokretanje:  py -I tools/obrisi_ne.py <ne mapa> <izlazna mapa> [ISO3 …]
+Pokretanje:  py -I tools/obrisi_ne.py <ne mapa> <izlazna mapa> [ISO3 …] [ISO 3166-2 …]
+87-04 (12. 12. 2026): argument s crticom (npr. US-AK, US-HI) = obris samo tog dijela (jedinica admin_1) kao zaseban redak
+(land = šifra dijela) – za Interrail regije s dijelovima koje obris države namjerno izostavlja (OHNE). Dodani FRO i GIB (IR-NORD, IR-IBER).
 """
 import json, math, os, sys
 from collections import defaultdict
@@ -15,7 +17,7 @@ from collections import defaultdict
 ZIEL = """ALB AND AUT BLR BEL BIH BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ITA KOS LVA LIE LTU LUX MLT MDA MCO MNE NLD MKD NOR POL PRT
 ROU RUS SMR SRB SVK SVN ESP SWE CHE UKR GBR VAT TUR AZE GEO ARM KAZ
 USA CAN MEX GTM BLZ HND SLV NIC CRI PAN CUB JAM HTI DOM BHS TTO BRB LCA VCT GRD ATG DMA KNA PRI
-COL VEN GUY SUR ECU PER BOL BRA PRY URY ARG CHL AUS NZL""".split()
+COL VEN GUY SUR ECU PER BOL BRA PRY URY ARG CHL AUS NZL FRO GIB""".split()
 # udaljena područja (admin_1 iso_3166_2)
 OHNE = {"US-AK", "US-HI", "ES-TF", "ES-GC", "ES-CE", "ES-ML", "PT-20", "PT-30", "FR-GF", "FR-GP", "FR-MQ", "FR-RE", "FR-YT",
         "NO-21", "NO-22", "NO-X01~", "NL-BQ1", "NL-BQ2", "NL-BQ3", "EC-W"}
@@ -57,7 +59,8 @@ def mitte(ring):
 
 def main():
     ne, out = sys.argv[1], sys.argv[2]
-    nur = set(sys.argv[3:]) or set(ZIEL)
+    dijelovi = [x for x in sys.argv[3:] if "-" in x]  # 87-04: pojedini dijelovi (US-AK …)
+    nur = set(x for x in sys.argv[3:] if "-" not in x) or (set() if dijelovi else set(ZIEL))
     os.makedirs(out, exist_ok=True)
     a1 = json.load(open(os.path.join(ne, "ne_10m_admin_1_states_provinces.geojson"), encoding="utf-8"))["features"]
     a0 = json.load(open(os.path.join(ne, "ne_10m_admin_0_countries.geojson"), encoding="utf-8"))["features"]
@@ -67,7 +70,12 @@ def main():
         po_land[f["properties"]["adm0_a3"]].append(f)
     laender0 = {f["properties"]["ADM0_A3"]: f for f in a0}
 
-    for iso3 in [x for x in ZIEL if x in nur]:
+    a1_po_kodu = {f["properties"].get("iso_3166_2"): f for f in a1}
+    poslovi = [(x, None) for x in ZIEL if x in nur] + [(a1_po_kodu[d]["properties"]["adm0_a3"], d) for d in dijelovi if d in a1_po_kodu]
+    for d in dijelovi:
+        if d not in a1_po_kodu:
+            print(d, "nema u admin_1")
+    for iso3, dio in poslovi:
         c0 = laender0.get(iso3)
         if not c0:
             print(iso3, "nema u admin_0")
@@ -75,9 +83,18 @@ def main():
         p0 = c0["properties"]
         iso2 = p0.get("ISO_A2_EH") if p0.get("ISO_A2_EH") not in (None, "-99") else p0.get("ISO_A2")
         shift = (lambda lon: lon + 360 if lon < 0 else lon) if iso3 in ANTIMERIDIAN else (lambda lon: lon)
-        # jedinice: admin_1 (bez udaljenih), inače cijela država kao jedna jedinica
-        einheiten = [(f["properties"].get("name") or f["properties"].get("name_en") or "?", f["properties"].get("iso_3166_2") or "", f["geometry"])
-                     for f in po_land.get(iso3, []) if (f["properties"].get("iso_3166_2") or "") not in OHNE]
+        if dio:
+            # 87-04: jedan dio (admin_1) kao zaseban obris; Aljaska preko 180. meridijana (Aleuti) → zapadna duljina
+            f1 = a1_po_kodu[dio]
+            if dio == "US-AK":
+                shift = lambda lon: lon - 360 if lon > 0 else lon
+            einheiten = [(f1["properties"].get("name") or f1["properties"].get("name_en") or "?", dio, f1["geometry"])]
+            p0 = {**p0, "NAME_EN": einheiten[0][0]}
+            iso2 = dio
+        else:
+            # jedinice: admin_1 (bez udaljenih), inače cijela država kao jedna jedinica
+            einheiten = [(f["properties"].get("name") or f["properties"].get("name_en") or "?", f["properties"].get("iso_3166_2") or "", f["geometry"])
+                         for f in po_land.get(iso3, []) if (f["properties"].get("iso_3166_2") or "") not in OHNE]
         if not einheiten:
             einheiten = [(p0["NAME"], iso2, c0["geometry"])]
         # prstenovi s pomakom; glavnina = poligoni ≥ 2 % površine države

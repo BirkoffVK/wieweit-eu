@@ -6,16 +6,19 @@
 // Adresa: /de/ = Bundesliga (Sprint 60: Regio lige ukinute, Worker stare /de/regio/… šalje na /de/); promjena lige
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
+import Pozadina, { useLandFarben } from "./Pozadina";
+import { VodicHost } from "./Vodic";
+import { Willkommen } from "./Willkommen";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, alleSpiele, meineSpiele, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
 import { ErfolgeAnsicht } from "./Erfolge";
-import { StatistikAnsicht } from "./Statistik";
+import { StatistikAnsicht, statistikOeffnen } from "./Statistik";
 import { Fuss, Kopf, Marke, TestTag } from "./Teile";
 import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
@@ -67,13 +70,46 @@ function useProfilSprachen() {
       .then((p) => {
         if (!p) return;
         meineSpieleSetzen(p.spiele);
+        // 90-11: zadane tri igre postoje samo u pregledniku – bez izbora u profilu upiši ih, da ih vidi i server (meine_spiele, Erfolgi).
+        // 87-09: upis zadanih igara pamti se (wieweit:spiele_auto); dok igrač sam ne promijeni izbor, nove zadane (zajednička, Interrail) ga zamjenjuju.
+        let auto: string | null = null;
+        try {
+          auto = localStorage.getItem("wieweit:spiele_auto");
+        } catch {}
+        const zadane = (() => {
+          meineSpieleSetzen(null);
+          const z = meineSpiele().map((s) => s.id);
+          meineSpieleSetzen(p.spiele);
+          return z;
+        })();
+        // upis iz 90-11 (prije oznake): stare zadane igre = vlastita zemlja + DE, GB, AT (prve tri različite)
+        const stare = (() => {
+          const h = alleSpiele();
+          let e: string | null = null;
+          try {
+            e = localStorage.getItem("wieweit:eigene_igra");
+          } catch {}
+          const k = (x: string) => h.find((s) => s.karta === x && (s.razina ?? "nac") === "nac")?.id;
+          return JSON.stringify([...new Set([e ?? h[0]?.id, k("DE"), k("GB"), k("AT")].filter(Boolean))].slice(0, 3));
+        })();
+        const automatski = !p.spiele?.length || (auto !== null && auto === JSON.stringify(p.spiele)) || stare === JSON.stringify(p.spiele);
+        const spiele = automatski && zadane.length ? zadane : (p.spiele ?? []);
+        if (automatski && zadane.length && JSON.stringify(zadane) !== JSON.stringify(p.spiele ?? []))
+          sprachenEinstellen(p.ui_sprache ?? null, zadane)
+            .then((r) => {
+              meineSpieleSetzen(r.spiele);
+              try {
+                localStorage.setItem("wieweit:spiele_auto", JSON.stringify(r.spiele));
+              } catch {}
+            })
+            .catch(() => {});
         const lokal = uiGespeichert();
         if (lokal === PSEUDO) return;
         const ui = p.ui_sprache ?? "";
         // 45-03c: izbor s javnih stranica (ili neuspjelo spremanje) – vrijedi preglednik, i ide u profil
         if (uiNeu()) {
           if (ui === lokal) return uiNeuMerken(false);
-          sprachenEinstellen(lokal || null, p.spiele ?? [])
+          sprachenEinstellen(lokal || null, spiele)
             .then(() => uiNeuMerken(false))
             .catch(() => {});
           return;
@@ -130,6 +166,7 @@ function useDuellDran(abfrage: () => Promise<number> = duellDran): number {
 export default function Spiel({ startLiga }: { startLiga?: string }) {
   useOnlineMelden();
   useProfilSprachen();
+  useLandFarben(); // 90-14: --land-a/b/c (naglasak u boji zemlje izabrane igre)
   const [liga, setLiga] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
@@ -140,11 +177,12 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
       await igrenListeLaden();
       const ziel = id === null ? ligaAusUrl(window.location.pathname, window.location.search) : id || LIGEN[0]?.id || "";
       const [l] = await Promise.all([ligaLaden(ziel), igrenLaden()]);
-      await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
+      await spracheBereit(l.info.sprache, l.info.sprachen); // 44-01: jezik sučelja i jezik igre prije prvog prikaza; 84-01: sučelje samo iz jezika igre
       await ortsSpracheLaden(l, uiSprache()); // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja
       await tageLaden(l.id, l.D).catch(() => {}); // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
+      eigeneMerken(l.id); // 89: prva igra = zemlja igrača (zadane tri igre)
       igraMerken(l.id); // 77-08: igra u profil (jezik duela)
       setFehler(null);
       setLiga(l.id);
@@ -248,6 +286,8 @@ function SpielAnsicht() {
     // Sprint 15 (A2): ?ansicht=fahrgast&bereich=abo skoči na odjeljak (npr. poveznica iz e-pošte o kraju probe)
     const b = q.get("bereich");
     if (a === "fahrgast" && b) bereichZeigen(b);
+    // 90-05: stare poveznice na putni dnevnik (?ansicht=fahrgast&fahrt=…) – dnevnik je kartica Statistike
+    if (a === "fahrgast" && q.get("fahrt")) statistikOeffnen("kalender");
     // Sprint 28 (E3): izazov u duel poveznicom (…/?duell=KOD) – preuzme duel i otvori ga u prikazu Ligen
     const dk = q.get("duell")?.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (dk && dk.length === 8) {
@@ -398,6 +438,13 @@ function SpielAnsicht() {
       <SpielerKarteHost />
       {/* Sprint 37-08: proslava novog Erfolga – najviše jedna dnevno */}
       <ProslavaHost />
+      {/* Sprint 88: vodič kroz igru (novi igrač, ili ❓ „Kako se igra“) */}
+      <VodicHost />
+      {/* prvo pokretanje: zemlja i jezik (prije vodiča) */}
+      <Willkommen />
+      {/* 86-03: pozadina u bojama zemlje. 90-13 (O4): na svim prikazima (Freunde, Duel, Statistika, Postignuća, Lernen, ❓) – uvijek zemlja izabrane igre;
+          bez nje samo velika karta (Karte – karta zemlje je ondje sadržaj). Mala karta s vožnjom samo na Heute dok vožnja traje (Pozadina mitFahrt). */}
+      {ansicht !== "karte" && <Pozadina mitFahrt={ansicht === "heute"} />}
       <div hidden={ansicht !== "heute"}>
         {planFehler ? null : (
           <Partie

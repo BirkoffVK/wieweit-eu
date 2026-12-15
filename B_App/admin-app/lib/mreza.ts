@@ -4,7 +4,7 @@
 import { projektor, type Obris } from "@web/lib/karta";
 
 export type Kandidat = { gn: string; name: string; lat: number; lon: number; einwohner: number; fc: string; admin1: string };
-export type Mjesto = Kandidat & { land: string | null };
+export type Mjesto = Kandidat & { land: string | null; izvor?: { karta: string; ort: string } }; // izvor: kolodvor s karte države (IR karta)
 export type Dopuna = { q: string; name: string | null; wiki: string | null };
 type T = [number, number];
 
@@ -36,9 +36,10 @@ function innen(p: T, ring: T[]): boolean {
 }
 
 /** Pokrajina točke: regija obrisa u kojoj leži (land = dio iza „AT-“); obalne točke tik izvan obrisa → najbliža regija do 15 km. */
-export function pokrajine(obris: Obris) {
+export function pokrajine(obris: Obris, punaSifra = false) {
   const P = projektor(obris.proj);
-  const reg = obris.laender.map((l) => ({ land: (l.iso ?? "").split("-").pop() || null, r: ringe(l.d) }));
+  // 87-05: IR karta (više država) – puna šifra (CH-BE ≠ DE-BE)
+  const reg = obris.laender.map((l) => ({ land: (punaSifra ? l.iso : (l.iso ?? "").split("-").pop()) || null, r: ringe(l.d) }));
   return (lon: number, lat: number): string | null | undefined => {
     const p = P(lon, lat);
     for (const x of reg) {
@@ -171,7 +172,8 @@ const latinica = (s: string) => /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]+$/u.test(s)
 /** Wikidata po GeoNames ID-u (P1566): Q-broj, naziv na jeziku karte, članak Wikipedije na tom jeziku. Više stavki za isti ID → ona s najviše
  *  jezika (sitelinks). Kad se naziv ne slaže s GeoNamesom (npr. ID stoji na gradskom kotaru „Innere Stadt“ umjesto na Grazu), traži se mjesto
  *  istog imena u zemlji; jače (više jezika) pobjeđuje, inače ostaje naziv iz GeoNamesa. */
-export async function wikidata(mjesta: { gn: string; name: string }[], jezik: string, land: string): Promise<Map<string, Dopuna & { sl: number }>> {
+export async function wikidata(mjesta: { gn: string; name: string }[], jezik: string, land: string | string[]): Promise<Map<string, Dopuna & { sl: number }>> {
+  const laender = (Array.isArray(land) ? land : [land]).map((x) => `"${x.replace(/[^A-Z]/g, "")}"`).join(" "); // 87-05: IR karta – više država
   const out = new Map<string, Dopuna & { sl: number }>();
   const uzmi = (b: Bind) => ({
     q: b.o!.value.split("/").pop()!,
@@ -208,8 +210,9 @@ export async function wikidata(mjesta: { gn: string; name: string }[], jezik: st
   hint:Query hint:optimizer "None" .
   VALUES (?gn ?n) { ${dio.map((x) => `("${x.gn}" "${esc(x.name)}"@en)`).join(" ")} }
   ?o rdfs:label ?n .
+  VALUES ?iso { ${laender} }
   ?o wdt:P17 ?land .
-  ?land wdt:P297 "${land}" .
+  ?land wdt:P297 ?iso .
   ?o wdt:P625 ?k .
   ${polja}
 }`)) {

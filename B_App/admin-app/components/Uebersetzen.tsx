@@ -4,7 +4,7 @@
 // Tijek: ciljni jezik + vrsta → „Paket laden“ (admin_uebersetzen_offen: stavke bez teksta na ciljnom jeziku, izvor de/hr/en) →
 // prompt (jezično neutralan, upute na engleskom) → „Prompt kopieren“ → prijevod u KI → odgovor zalijepiti → „Prüfen“
 // (svaka šifra točno jednom, nema stranih šifri ni praznih prijevoda; „?“ = model nije siguran) → „Übernehmen“ (admin_uebersetzung_speichern).
-// Pravila prompta: A_Doku/AC_Sprint/63_Sprint_Jedinstvene_sifre_sadrzaja.md › „Pravila prompta za prijevod“ – bez aliasa, bez Wikipedije.
+// Pravila prompta: A_Doku/AC_Sprint/ZZ_kasnije/63_Sprint_Jedinstvene_sifre_sadrzaja.md › „Pravila prompta za prijevod“ – bez aliasa, bez Wikipedije.
 // Lernen ima vlastiti paket (W/S/F) – 63-06b.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { rpc } from "@/lib/admin";

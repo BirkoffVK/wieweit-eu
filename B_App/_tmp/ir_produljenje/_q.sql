@@ -1,0 +1,1 @@
+select a.frage_code c, max(split_part(a.code, '_', 2)::int) m, json_agg(json_build_object('n', t.name, 'a', t.aliase)) l from katalog_antworten a join katalog_antworten_text t on t.zielgruppe = a.zielgruppe and t.code = a.code and t.sprache = 'tr' where a.zielgruppe = 'tr-SIMPLON' group by 1;

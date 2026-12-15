@@ -11,6 +11,8 @@ import { rpc } from "@/lib/admin";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import IzvorJezici from "./IzvorJezici";
+import { WeicheStand } from "./WeicheStand";
+import { ebeneText } from "./EditorKatalog";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, textDa, tn } from "@web/lib/texte";
@@ -20,7 +22,7 @@ type Izdanje = {
   edition: string; status: Status; fragen: number; inaktiv: number; freigegeben: number;
   unvollstaendig: number; antworten_ohne_name: number; von: string | null; bis: string | null;
 };
-type Zg = { id: string; name: string; sprache: string; aktiv: boolean; spiele: string[]; izdanja: Izdanje[] };
+type Zg = { id: string; name: string; sprache: string; aktiv: boolean; spiele: string[]; razine: Record<string, number>; izdanja: Izdanje[] }; // 87-13: razine
 type Duell = { zielgruppe: string; edition: string; status: Status; fragen: number; aktiv: number; mit_text: number }; // 75-06b: po skupini
 type Pregled = { heute: string; editionen: { edition: string; name: string }[]; zielgruppen: Zg[]; duell: Duell[] };
 type Meldung = { text: string; fehler?: boolean };
@@ -38,6 +40,8 @@ export default function Izdanja() {
   const [p, setP] = useState<Pregled | null>(null);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  // 87-13: filter po razini pitanja (zajednička / Interrail / nacionalna) i po regiji ili zemlji
+  const [razina, setRazina] = useState("");
 
   const laden = useCallback(() => {
     rpc<Pregled>("admin_izdanja_pregled")
@@ -82,7 +86,9 @@ export default function Izdanja() {
     }
   }
 
-  const mitFragen = p?.zielgruppen.filter((z) => z.izdanja.length) ?? [];
+  const imaRazinu = (z: Zg) => !razina || Object.keys(z.razine ?? {}).some((r) => r === razina || r.startsWith(`${razina}:`));
+  const mitFragen = p?.zielgruppen.filter((z) => z.izdanja.length && imaRazinu(z)) ?? [];
+  const sveRazine = [...new Set((p?.zielgruppen ?? []).flatMap((z) => Object.keys(z.razine ?? {})))].filter((r) => r !== "zajednicko").sort();
   const ohneFragen = p?.zielgruppen.filter((z) => !z.izdanja.length) ?? [];
 
   return (
@@ -93,6 +99,22 @@ export default function Izdanja() {
           <Tipp text={t("admin.izd_hinweis")} label={t("tipp.was_ist", { name: t("admin.izd_titel") })} />
         </div>
         <p className="a-leise a-klein">{t("admin.izd_ablauf")}</p>
+        <div className="a-filter">
+          <label>
+            <span>{t("admin.ed_ebene")}</span>
+            <select value={razina} onChange={(e) => setRazina(e.target.value)}>
+              <option value="">{t("admin.ed_ebene_alle")}</option>
+              <option value="zajednicko">{t("admin.ed_ebene_zaj")}</option>
+              <option value="ir">{t("admin.ed_ebene_ir")}</option>
+              <option value="nac">{t("admin.ed_ebene_nac")}</option>
+              {sveRazine.map((r) => (
+                <option key={r} value={r}>
+                  {ebeneText(r)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
         {!p && !meldung && <p className="a-leise">{t("allgemein.laedt")}</p>}
       </section>
@@ -108,7 +130,10 @@ export default function Izdanja() {
                 <b>
                   {zg.id} · {zg.name}
                 </b>{" "}
-                <span className="a-leise a-klein">{zg.spiele.length ? t("admin.izd_spiel", { spiele: zg.spiele.join(", ") }) : t("admin.izd_kein_spiel")}</span>
+                <span className="a-leise a-klein">{zg.spiele.length ? t("admin.izd_spiel", { spiele: zg.spiele.join(", ") }) : t("admin.izd_kein_spiel")}</span>{" "}
+                <span className="a-leise a-klein">
+                  · {Object.entries(zg.razine ?? {}).map(([r, n]) => `${ebeneText(r)} ${fmtZahl(n)}`).join(" - ")}
+                </span>
               </p>
               <table className="a-tab a-izd-tab">
                 <thead>
@@ -215,6 +240,8 @@ export default function Izdanja() {
           </table>
         </section>
       )}
+      {/* 85-04: Skretnica iz duel-pitanja */}
+      <WeicheStand />
     </Gruppe>
   );
 }

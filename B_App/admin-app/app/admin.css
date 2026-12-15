@@ -498,3 +498,6 @@ a.a-kachel { color: inherit; text-decoration: none; } /* 73-10: pločice-povezni
 .a-ks-bild.an { border-color: var(--tinte); }
 .a-ks-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .a-ks-bild figcaption { padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+/* 86-02: pregled krajolika u koraku Pozadina (boje karte kao u igri) */
+.a-pz-krajolik { align-items: flex-end; }
+.a-pz-vorschau { width: 270px; height: 50px; display: block; background: var(--bg); border: 1px solid var(--linie); border-radius: 6px; }

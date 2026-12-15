@@ -19,6 +19,7 @@ export type SpielInfo = {
   zeitzone?: string; // 57-09
   karta?: string; // 77-07
   jezik?: string;
+  sprachen?: string[]; // 84-01: jezici sučelja igre (Švicarska: de-CH, fr-CH, it-CH)
 };
 export type Ort = {
   n: string;

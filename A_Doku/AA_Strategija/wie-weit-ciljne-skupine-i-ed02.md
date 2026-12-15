@@ -99,6 +99,6 @@ Skupine istog jezika dijele i prijevod pitanja; razlikuju se popisom odgovora za
 
 ## Stanje 7. 12. 2026 navečer
 - de-DE: ed_02 = 168 pitanja (7 po grupi) s popravljenim odgovorima; ed_01 = 1.497 (bazen). Svi su retci skupine de-DE.
-- Editor u adminu (Sprint 71, `AC_Sprint/71_Sprint_Editor_u_adminu.md`): uređivanje pitanja i odgovora, KI-pomoć, premještanje u izdanje
+- Editor u adminu (Sprint 71, `AC_Sprint/ZZ_kasnije/71_Sprint_Editor_u_adminu.md`): uređivanje pitanja i odgovora, KI-pomoć, premještanje u izdanje
   (**izbor 5 od 7 → 120 pitanja**), kopija u drugu skupinu (prilagodba za de-AT, hr-HR …) – sve izvedeno u bazi, admin čeka build + deploy.
 - Sljedeće: Kresimir u editoru bira 5 od 7 → „Zamijeni buduće pakete“; zatim druge skupine (kopija → prijevod → prilagodba → odobrenje).

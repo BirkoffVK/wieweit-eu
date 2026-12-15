@@ -1,5 +1,5 @@
 // Sprint 77-03 (10. 12. 2026): popis tablica i funkcija u bazi – tko ih koristi (kod, funkcije, okidači, cron, pogledi).
-// Izlaz: A_Doku/AC_Sprint/Sprint-77/77-03_popis.md (+ 77-03_popis.json za alate).
+// Izlaz: A_Doku/AC_Sprint/Done/Sprint-77/77-03_popis.md (+ 77-03_popis.json za alate).
 // Pokretanje (iz B_App): node tools/baza_popis.mjs
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync, writeFileSync, rmSync } from "node:fs";
@@ -82,6 +82,6 @@ ${tablice.map((t) => `| \`${t.t}\` | ${t.n} | ${t.kb} | ${kratko(t.kod, 2)} | ${
 |---|---:|---|---|---|---|
 ${funkcije.map((f) => `| \`${f.f}\` | ${f.inacice.length} | ${kratko(f.kod, 2)} | ${kratko(f.fn)} | ${[...f.okidac, f.cron ? "cron" : ""].filter(Boolean).join(", ") || "–"} | ${f.nitko ? "**da**" : ""} |`).join("\n")}
 `;
-writeFileSync("../A_Doku/AC_Sprint/Sprint-77/77-03_popis.md", md);
-writeFileSync("../A_Doku/AC_Sprint/Sprint-77/77-03_popis.json", JSON.stringify({ tablice, funkcije }, null, 1));
+writeFileSync("../A_Doku/AC_Sprint/Done/Sprint-77/77-03_popis.md", md);
+writeFileSync("../A_Doku/AC_Sprint/Done/Sprint-77/77-03_popis.json", JSON.stringify({ tablice, funkcije }, null, 1));
 console.log(`tablice ${tablice.length} (nitko: ${tablice.filter((t) => t.nitko).length}), funkcije ${funkcije.length} (nitko: ${funkcije.filter((f) => f.nitko).length})`);

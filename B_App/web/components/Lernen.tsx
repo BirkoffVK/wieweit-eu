@@ -10,23 +10,33 @@ import { PfadZeile } from "./Pfad";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlWort, zahlenFahrt } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { aktuelleSprache, t } from "@/lib/texte";
-import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
+import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, mutterspracheSetzen, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
 import { ZIEL_KLJUC, LINIE_KLJUC, ortName, zahlAntwort, linienFarbe, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
 import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
 import { LinienKarte } from "./lernen/LinienKarte";
 import { KartenFeld } from "./ui/KartenFeld";
-import { lernDatenLaden, lernSaetzeLaden, lernSprachenGespeichert, lernSprachenLaden } from "@/lib/lernenDaten";
+import { lernDatenLaden, lernSaetzeLaden, lernSprachenGespeichert, lernSprachenLaden, lernSprachenUi } from "@/lib/lernenDaten";
+import { LernenUvod, lernenUvodOffen } from "./lernen/LernenUvod";
 import { LernFahrt } from "./lernen/LernFahrt";
 
 export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   // 79: jezici Lernena iz baze (zadnji poznati popis odmah, osvježen u pozadini)
   const [sprachen, setSprachen] = useState<Sprache[]>(() => lernSprachenGespeichert());
+  // 90-17: jezik sučelja po jeziku Lernena (zastava u paru „materinji → učim“)
+  const [uiVon, setUiVon] = useState<Record<string, string>>({});
   useEffect(() => {
     lernSprachenLaden().then(setSprachen, () => {});
+    lernSprachenUi().then(setUiVon, () => {});
   }, []);
-  const mutter = mutterAus(mutterspracheGesetzt() || aktuelleSprache(), sprachen); // materinji jezik iz Fahrgasta (zadano: jezik sučelja)
+  // 90-03: materinji jezik bira se ovdje (prije u Putniku); zadano: jezik sučelja
+  const [mutterWahl, setMutterWahl] = useState(() => mutterspracheGesetzt());
+  const mutter = mutterAus(mutterWahl || aktuelleSprache(), sprachen);
+  const mutterWaehlen = (m: string) => {
+    mutterspracheSetzen(m);
+    setMutterWahl(m);
+  };
   const [daten, setDaten] = useState<LernDaten | null>(null);
   const [voll, setVoll] = useState(false); // 73-08: paketi jezika stigli (do tada samo struktura – izbornik linija)
   const [fehler, setFehler] = useState(false);
@@ -47,6 +57,8 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   const [kontrolle, setKontrolle] = useState<{ linie: string; zone: string } | null>(null); // vožnja je Kontrolni kolodvor
   const [kErgebnis, setKErgebnis] = useState<{ linie: string; zone: string; richtig: number; von: number } | null>(null);
   const abo = useAbo();
+  const [uvod, setUvod] = useState(false); // uvod u Lernen (LernenUvod) – nakon učitavanja, bez neslaganja s prerenderom
+  useEffect(() => setUvod(lernenUvodOffen()), []);
 
   // sadržaj iz baze: samo materinji i ciljni jezik (promjena jezika učita novi paket, stari se briše s uređaja)
   useEffect(() => {
@@ -100,7 +112,12 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   };
 
   let inhalt: React.ReactNode;
-  if (fehler) inhalt = <p className="meldung">{t("lernen.laden_fehler")}</p>;
+  // Kresimir 13. 12. 2026: uvod u Lernen (jezici + kako se uči) pri prvom ulasku i na zahtjev
+  if (uvod && sprachen.length > 1)
+    inhalt = (
+      <LernenUvod sprachen={sprachen} uiVon={uiVon} mutter={mutter} ziel={ziel} mutterWaehlen={mutterWaehlen} zielSetzen={zielSetzen} fertig={() => setUvod(false)} />
+    );
+  else if (fehler) inhalt = <p className="meldung">{t("lernen.laden_fehler")}</p>;
   // 73-08: izbornik linija već sa strukturom; otvorena linija, vožnja i dolazak čekaju pakete jezika
   else if (!daten || (!voll && (!menu || fahrt || ankunft || kErgebnis))) inhalt = <p className="leise">{t("allgemein.laedt")}</p>;
   else if (fahrt)
@@ -165,6 +182,9 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         }}
         zurueck={() => setMenu(true)}
         mutter={mutter}
+        mutterWaehlen={mutterWaehlen}
+        uvodNeu={() => setUvod(true)}
+        uiVon={uiVon}
         ziel={ziel}
         zielSetzen={zielSetzen}
         sprachen={sprachen}

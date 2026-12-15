@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
+import { KategorienIkonen } from "./KategorienIkonen";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
@@ -136,6 +137,8 @@ export default function Gruppen() {
           </table>
         )}
       </section>
+      {/* 82-04: ikone kategorija – iste za sve skupine, zato izvan izbora skupine */}
+      <KategorienIkonen />
     </Gruppe>
   );
 }

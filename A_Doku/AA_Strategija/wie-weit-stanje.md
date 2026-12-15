@@ -38,7 +38,7 @@ prijedlog Claude nije odluka.
   `https://auth.wieweit.com`, build + deploy, prijava Googleom radi; pri prelasku na novi projekt mijenja se samo CNAME (+ pg_cron adresa
   i Paddle webhook – Sprint 51). Google verifikacija brenda (naziv/logo) i dalje Sprint 50 – treba početnu stranicu + Datenschutz na wieweit.com.
 - **28. 11. 2026 (19:18) – Apple Developer Program plaćen** (pojedinac, račun `nova.rjesenja@gmail.com`, 98,99 €/god, obnova 28. 11. 2027);
-  čeka aktivaciju članstva → Sprint 43 (`AC_Sprint/43_Sprint_Prijava_Apple.md`).
+  čeka aktivaciju članstva → Sprint 43 (`AC_Sprint/ZZ_kasnije/43_Sprint_Prijava_Apple.md`).
 - **28. 11. 2026 (popodne) – odluke Kresimira i nova numeracija:** **svi nedovršeni sprintovi prenumerirani po novom redoslijedu**
   (podsprintovi s jedinstvenim brojem; **sve izvodi Claude Code u VS Codeu**): **43** Apple (prije 25-0 dio B; 25-0 → `Done/`) · **44** višejezičnost –
   temelj (jezik sučelja odvojen od igre od korijena – igra, admin, editor; `/de/`, poddomene kao preusmjeravanje, pseudo-jezik `xx`, poruke iz baze
@@ -49,7 +49,7 @@ prijedlog Claude nije odluka.
   **51** lansiranje + Supabase Pro (36). Admin: u prvoj fazi samo Kresimir, prvenstveno računalo, mobitel kao igra; mjerilo – usable bez objašnjavanja.
 - **28. 11. 2026 (09:00–10:40) – odluke Kresimira (razgovor, ništa izvedeno):**
   **Sprint „Weiche“ (od popodneva 28. 11. = Sprint 47)** (duel točno/netočno, 90 s, −5 s za grešku; zajednički početak oba duela: protivnik → 3 od 9 područja → skretnica
-  Klassisch ◀ ▶ Weiche; 9 područja i za klasični duel, 5 pitanja po području; uvijek asinkrono – po rundama ukinuto) – `AC_Sprint/47_Sprint_Weiche_Duell.md`.
+  Klassisch ◀ ▶ Weiche; 9 područja i za klasični duel, 5 pitanja po području; uvijek asinkrono – po rundama ukinuto) – `AC_Sprint/Done/Sprint-85/47_Sprint_Weiche_Duell.md`.
   **Strateške odluke** – `AA_Strategija/odluke_2026-11-28_jezici_abo_domene_prijava.md` (projekt `claude/wieweit-odluke-2026-11-28.md`):
   naziv **„WieWeit? – Quiz“** svugdje; **bez novih domena** – jezici na putanjama (`/de/`, `/hr/`, `/en/`), lokalizirane poddomene samo kao
   preusmjeravanje (wieweit.wieweit.com, kakodaleko.wieweit.com, howfar.wieweit.com …); **do 3 jezika besplatno**, Bahnpunkte/Stufe zbroj;

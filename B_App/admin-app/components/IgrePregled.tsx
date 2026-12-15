@@ -1,9 +1,12 @@
 "use client";
 // Sprint 78-05 (kartica igre): Igre › Pregled – svaka igra sa stanjem svih koraka iz baze (admin_igra_spremnost): karta, pitanja i duel,
 // pravila, rute, paketi, raspored, postavke i aktivna. Klik otvara taj korak u čarobnjaku „Pokretanje igre“ (/inhalte/start/?igra=…&korak=N).
+// 87-13: na vrhu „Pitanja po razinama“ (admin_razine_pregled) – zajednička, IR regije, zemlje: pitanja, odobreno, dana, igre koje ih voze;
+// uz igru razine koje prima i privremena iznimka (nacionalna igra i sa zajedničkim pitanjima).
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
+import { ebeneText } from "./EditorKatalog";
 import { aktionFehler } from "./Protokoll";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
@@ -12,18 +15,20 @@ import { fmtDatum, fmtZahl, t, type TextKey } from "@web/lib/texte";
 type St = { stanje: "gotovo" | "nedostaje" | "ceka" };
 type Spremnost = {
   igra: string;
+  razine: string[]; prijelaz: boolean; // 87-13
   karta_stanje: St;
   izvori: St;
   duel: St & { pitanja: number };
   pravila: St;
   rute: St & { n: number };
-  paketi: St & { n: number };
+  paketi: St & { n: number; frei: number };
   raspored: St & { do: string | null; dana: number };
   postavke: St;
   sucelje: St;
   aktivna: St;
 };
 type Igra = { kod: string; naziv: string; karta: string; jezik: string; aktiv: boolean };
+type Razina = { razina: string; izvori: string[]; pitanja: number; odobreno: number; dana: number; igre: { kod: string; aktiv: boolean; prijelaz: boolean }[] };
 
 const ZNAK = { gotovo: "✅", nedostaje: "⚠️", ceka: "⏳" } as const;
 const schlecht = (...s: St[]) => (s.some((x) => x.stanje === "nedostaje") ? "nedostaje" : s.some((x) => x.stanje === "ceka") ? "ceka" : "gotovo");
@@ -33,6 +38,7 @@ export default function IgrePregled() {
   const [igre, setIgre] = useState<Igra[] | null>(null);
   const [sp, setSp] = useState<Record<string, Spremnost>>({});
   const [fehler, setFehler] = useState<string | null>(null);
+  const [razine, setRazine] = useState<Razina[] | null>(null);
 
   useEffect(() => {
     let weg = false;
@@ -42,6 +48,9 @@ export default function IgrePregled() {
       const l = (data ?? []) as Igra[];
       if (weg) return;
       setIgre(l);
+      const r = await rpc<Razina[]>("admin_razine_pregled");
+      if (weg) return;
+      setRazine(r ?? []);
       // jedna po jedna (admin poziv ima 8 s; svaka igra je mali upit)
       for (const g of l) {
         const s = await rpc<Spremnost>("admin_igra_spremnost", { p_igra: g.kod });
@@ -61,6 +70,54 @@ export default function IgrePregled() {
         <Tipp text={t("admin.igp_hinweis")} label={t("tipp.was_ist", { name: t("admin.igp_titel") })} />
       </div>
       {fehler && <p className="a-meldung">{fehler}</p>}
+      {razine && (
+        <section className="a-karte a-stapel">
+          <div className="a-werkzeuge">
+            <h3 className="a-zwischentitel">{t("admin.igp_r_titel")}</h3>
+            <Tipp text={t("admin.igp_r_hinweis")} label={t("tipp.was_ist", { name: t("admin.igp_r_titel") })} />
+          </div>
+          <div className="a-tab-scroll">
+            <table className="a-tab a-links a-umbruch">
+              <thead>
+                <tr>
+                  <th>{t("admin.ed_ebene")}</th>
+                  <th>{t("admin.igp_r_izvori")}</th>
+                  <th>{t("admin.igp_r_pitanja")}</th>
+                  <th>{t("admin.igp_r_dana")}</th>
+                  <th>{t("admin.igp_r_igre")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {razine.map((r) => (
+                  <tr key={r.razina}>
+                    <td className="a-nw">
+                      <b>{ebeneText(r.razina)}</b>
+                    </td>
+                    <td>{r.izvori.join(", ")}</td>
+                    <td className={r.odobreno < r.pitanja ? "a-warn" : undefined}>
+                      {fmtZahl(r.odobreno)} / {fmtZahl(r.pitanja)}
+                    </td>
+                    <td>{fmtZahl(r.dana)}</td>
+                    <td>
+                      {r.igre.length ? (
+                        r.igre.map((g, i) => (
+                          <span key={g.kod} className={g.aktiv ? undefined : "a-leise"}>
+                            {i > 0 && ", "}
+                            {g.kod}
+                            {g.prijelaz && <span className="a-warn a-klein"> ({t("admin.ig_prijelaz_kurz")})</span>}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="a-leise">{t("admin.igp_r_keine")}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       {!igre && !fehler && <p className="a-leise">{t("allgemein.laedt")}</p>}
       {(igre ?? []).map((g) => {
         const s = sp[g.kod];
@@ -71,7 +128,7 @@ export default function IgrePregled() {
               ["admin.start_s_izvori", schlecht(s.izvori, s.duel), 3, t("admin.igp_duel", { n: fmtZahl(s.duel.pitanja) })],
               ["admin.start_s_pravila", s.pravila.stanje, 4],
               ["admin.start_s_rute", s.rute.stanje, 6, fmtZahl(s.rute.n)],
-              ["admin.start_s_pakete", s.paketi.stanje, 7, fmtZahl(s.paketi.n)],
+              ["admin.start_s_pakete", s.paketi.stanje, 7, t("admin.igp_pakete", { n: fmtZahl(s.paketi.n), frei: fmtZahl(s.paketi.frei) })],
               ["admin.rsp_tab", s.raspored.stanje, 5, s.raspored.do ? t("admin.igp_plan", { datum: datum(s.raspored.do), n: fmtZahl(s.raspored.dana) }) : "–"],
               ["admin.start_s_postavke", schlecht(s.postavke, s.sucelje), 8],
               ["admin.ig_f_aktiv", s.aktivna.stanje, 8],
@@ -82,6 +139,12 @@ export default function IgrePregled() {
             <h3 className="a-zwischentitel">
               {g.naziv} <span className="a-leise a-klein">· {g.kod} · {t(g.aktiv ? "admin.start_aktiv" : "admin.start_inaktiv")}</span>
             </h3>
+            {s && (
+              <p className="a-leise a-klein">
+                {t("admin.igp_razine", { razine: s.razine.map(ebeneText).join(", ") })}
+                {s.prijelaz && <span className="a-warn"> - {t("admin.ig_prijelaz_kurz")}</span>}
+              </p>
+            )}
             {!s ? (
               <p className="a-leise">{t("allgemein.laedt")}</p>
             ) : (

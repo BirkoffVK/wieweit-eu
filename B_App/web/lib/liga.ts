@@ -171,6 +171,29 @@ export function igrenLaden(): Promise<void> {
   return START;
 }
 
+// 86-03: pozadina karte (boje zemlje, područja krajolika, koji krajolici postoje) – Worker /daten/pozadina/<KARTA>.json
+export type PozadinaDaten = {
+  farben: { a: string; b: string; c: string } | null;
+  krajolik: boolean;
+  // 87-06c: IR karta – boje karata država regije (boja prati zemlju kolodvora na kojem je vlak)
+  laender?: Record<string, { a: string; b: string; c: string }> | null;
+  // ime: datoteka krajolika (IR karta: krajolik s karte države, npr. DE-alpe, CH) – bez njega <KARTA>-<kod>
+  podrucja: { kod: string; regije: string[]; krajolik: boolean; ime?: string }[];
+};
+export const pozadinaLaden = (karta: string) => datenHolen<PozadinaDaten>(`pozadina/${karta}.json`, `pozadina:${karta}`, B_KARTA);
+
+let KATEGORIEN: Promise<Set<string>> | null = null;
+/** 82-03: šifre kategorija koje imaju ikonu (/kategorien/<kod>.webp); greška = prazan skup (bez ikona, samo nazivi). */
+export function kategorienLaden(): Promise<Set<string>> {
+  KATEGORIEN ??= datenHolen<string[]>("kategorien.json", "kategorien", ["kategorien"])
+    .then((l) => new Set(Array.isArray(l) ? l : []))
+    .catch(() => {
+      KATEGORIEN = null; // sljedeći prikaz pokušava ponovno
+      return new Set<string>();
+    });
+  return KATEGORIEN;
+}
+
 const CACHE = new Map<string, Promise<Liga>>();
 
 export function ligaInfo(id: string): SpielInfo | undefined {
@@ -223,14 +246,18 @@ export const LIGA_EVENT = "wieweit:liga";
 
 // kratki naziv za izbornik i zaglavlje – 73-04 (odluka Kresimira 8. 12. 2026): jedna liga bez imena (nema više „Bundesliga“ / „Regio-Liga“);
 // gdje se lige moraju razlikovati, razlikuju se po jeziku i jezičnoj varijanti
-// 77-08 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja – naziv „Hrvatska · hrvatski“ (karta na jeziku sučelja; jezik bez zemlje,
+// 77-08 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja (naziv karte na jeziku sučelja; jezik bez zemlje,
 // varijante at / ch s punim nazivom „Deutsch (Österreich)“)
+// 14. 12. 2026 (Kresimir): samo zemlja – jezik još samo u zemljama s više službenih jezika (CH, CA, BE), gdje razlikuje igre
+const VISE_JEZIKA = new Set(["CH", "CA", "BE"]);
 export const ligaName = (s: SpielInfo | undefined) => {
   if (!s) return "";
   const sprache = s.sprache ?? "de-DE";
+  if (!s.karta) return sprachName(sprache);
+  if (!VISE_JEZIKA.has(s.karta)) return landName(s.karta);
   // 80-02: ch → chd (švicarski njemački); „ch“ ostaje dok baza nije prepisana (80-03)
   const jezik = ["at", "ch", "chd"].includes(s.jezik ?? "") ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
-  return s.karta ? `${landName(s.karta)} · ${jezik}` : sprachName(sprache);
+  return `${landName(s.karta)} - ${jezik}`;
 };
 
 // liga iz adrese: ?liga=<id>; inače glavna igra – 78-00h2: radi za svaku putanju karte iz popisa igara (/at/ …), tek nakon igrenListeLaden()
@@ -255,11 +282,40 @@ export function startMerken(pfad = L.info.pfad) {
 export const MEINE_SPIELE_EVENT = "wieweit:meine-spiele";
 const HAUPTSPIELE = () => LIGEN.filter((s) => s.art === "haupt");
 let MEINE: string[] = [];
+// 89 (Kresimir 12. 12. 2026, privremeno do onboardinga): bez izbora u profilu tri igre – zemlja igrača (prva igra s kojom je došao) + Njemačka
+// + GB; igrač iz Njemačke ili GB kao treću dobiva Austriju. („Glupo, ali će poslužiti za sada“ – s Interrailom igre kojima igrač prirodno pripada.)
+const EIGENE_KLJUC = "wieweit:eigene_igra";
+/** prva igra s kojom je igrač došao (adresa / jezik uređaja) = njegova zemlja; pamti se jednom */
+export function eigeneMerken(id: string) {
+  try {
+    if (!localStorage.getItem(EIGENE_KLJUC)) localStorage.setItem(EIGENE_KLJUC, id);
+  } catch {}
+}
+// 87-09 (Sprint 87, R8): igrač ima tri vožnje dnevno – zajedničku (karta i jezik njegove zemlje), Interrail (regija njegove zemlje; Švicarska:
+// regija po jeziku sučelja – IR igra koja ima taj jezik) i nacionalnu. Dok zajednička ili IR igra ne postoji (nije aktivna), mjesto popunjavaju
+// dosadašnje zadane igre (Njemačka, GB, Austrija) – uvijek tri kartice.
+function standardSpiele(h: SpielInfo[]): SpielInfo[] {
+  let eigene: string | null = null;
+  try {
+    eigene = localStorage.getItem(EIGENE_KLJUC);
+  } catch {}
+  const nacionalne = h.filter((s) => (s.razina ?? "nac") === "nac");
+  const nac = h.find((s) => s.id === eigene && (s.razina ?? "nac") === "nac") ?? nacionalne[0] ?? h[0];
+  if (!nac) return [];
+  const zaj = h.find((s) => s.razina === "zajednicko" && s.karta === nac.karta && s.jezik === nac.jezik) ?? h.find((s) => s.razina === "zajednicko" && s.karta === nac.karta);
+  const irSve = h.filter((s) => s.razina === "ir" && (s.laender ?? []).includes(nac.karta ?? ""));
+  const ir = irSve.find((s) => (s.sprachen ?? [s.sprache]).includes(nac.sprache ?? "")) ?? irSve[0];
+  const karta = (k: string) => nacionalne.find((s) => s.karta === k);
+  const liste = [zaj, ir, nac, karta("DE"), karta("GB"), karta("AT")].filter((s): s is SpielInfo => !!s);
+  return [...new Set(liste)].slice(0, 3);
+}
 export const meineSpiele = (): SpielInfo[] => {
   const h = HAUPTSPIELE();
   const m = MEINE.map((id) => h.find((s) => s.id === id)).filter((s): s is SpielInfo => !!s);
-  return m.length ? m : h.slice(0, 1);
+  return m.length ? m : standardSpiele(h);
 };
+/** sve objavljene igre (izbornik zemalja u zaglavlju) */
+export const alleSpiele = (): SpielInfo[] => HAUPTSPIELE();
 export function meineSpieleSetzen(ids: string[] | null | undefined) {
   MEINE = ids ?? [];
   if (typeof window !== "undefined") window.dispatchEvent(new Event(MEINE_SPIELE_EVENT));

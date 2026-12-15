@@ -34,6 +34,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
     reiter: [
       { href: "/igre/", text: "admin.igp_tab" }, // kartica igre: stanje svih koraka po igri
       { href: "/inhalte/igre/", text: "admin.ig_titel" }, // igre, karte, jezici (matični podaci)
+      { href: "/igre/interrail/", text: "admin.ir_tab" }, // 87-03: Interrail regije (razina 2 Vožnje)
       { href: "/betrieb/partner/", text: "admin.app_partner" }, // zakupi po igri
     ],
   },

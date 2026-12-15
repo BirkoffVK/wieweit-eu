@@ -1,13 +1,15 @@
 "use client";
 // Dijelovi stranice koje dijele igra i ostali prikazi (Karte, Statistik, Mehr …).
 import SprachKnopf from "./SprachKnopf";
-import KlangSchalter from "./KlangSchalter";
 import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
-import { D } from "@/lib/spieldaten";
+import { D, SPIEL_ID } from "@/lib/spieldaten";
+import { useSponsoren } from "@/lib/sponsoren";
 import { tagAnzeige } from "@/lib/server";
 import { useEffect, useState } from "react";
-import { LIGA_EVENT, MEINE_SPIELE_EVENT, flagge, ligaName, meineSpiele, startPfad } from "@/lib/liga";
+import { LIGA_EVENT, MEINE_SPIELE_EVENT, alleSpiele, ligaName, meineSpiele, startPfad } from "@/lib/liga";
 
+import { SpielZnak } from "./SpielZnak";
+import { SpielOptionen } from "./SpielOptionen";
 import { t } from "@/lib/texte";
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
 // Logo i naziv vode na „Heute“ (18. 11. 2026, odluka Kresimira) – bez ponovnog učitavanja, igra dana ostaje
@@ -34,7 +36,7 @@ export function Marke() {
 
 // 44-05 (odluka Kresimira 28. 11. 2026): do 3 zastavice = igre igrača; prikazuju se tek kad igrač ima više od jedne igre.
 // Dodir = druga igra (ista aplikacija, mijenja se putanja – Spiel.tsx sluša LIGA_EVENT).
-function SpielFlaggen() {
+export function SpielFlaggen() {
   const [, neu] = useState(0);
   useEffect(() => {
     const f = () => neu((n) => n + 1);
@@ -42,9 +44,18 @@ function SpielFlaggen() {
     return () => window.removeEventListener(MEINE_SPIELE_EVENT, f);
   }, []);
   const meine = meineSpiele();
-  if (meine.length < 2) return null;
+  const alle = alleSpiele();
+  // 90-15: moje igre i za zaglavlje stranica Workera (Reisen, kolodvori) – samo pohrana preglednika, Worker profil ne čita
+  const zaWorker = JSON.stringify(meine.map((s) => ({ p: s.pfad, k: s.karta, s: s.sprache, z: s.znak, n: ligaName(s) })));
+  useEffect(() => {
+    try {
+      localStorage.setItem("wieweit:meine_spiele", zaWorker);
+    } catch {}
+  }, [zaWorker]);
+  // 89 (Kresimir 12. 12. 2026): uvijek vidljivo – tri igre igrača + izbornik svih zemalja (igra, karta i jezik odjednom; i usred vožnje)
+  if (!alle.length) return null;
   return (
-    <div className="flaggen" role="group" aria-label={t("kopf.spiele_aria")}>
+    <div data-vodic="igre-znakovi" className="flaggen" role="group" aria-label={t("kopf.spiele_aria")}>
       {meine.map((s) => {
         const an = startPfad() === s.pfad;
         return (
@@ -56,10 +67,23 @@ function SpielFlaggen() {
             aria-label={t("kopf.spiel_wechseln", { name: ligaName(s) })}
             onClick={() => !an && window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }))}
           >
-            {flagge(s.sprache)}
+            <SpielZnak s={s} groesse={24} />
           </button>
         );
       })}
+      {alle.length > meine.length && (
+        <label className="flagge flaggen-alle" title={t("kopf.alle_spiele")}>
+          <span aria-hidden="true">▾</span>
+          <select
+            value=""
+            aria-label={t("kopf.alle_spiele")}
+            onChange={(e) => e.target.value && window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: e.target.value }))}
+          >
+            <option value="">{t("kopf.alle_spiele")}</option>
+            <SpielOptionen liste={alle} name={ligaName} aus={(s) => startPfad() === s.pfad} />
+          </select>
+        </label>
+      )}
     </div>
   );
 }
@@ -75,7 +99,7 @@ export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.Re
         {rechts}
         <HilfeKnopf />
         <KontoKnopf />
-        <KlangSchalter />
+        {/* 90-03: 🔊 samo u Putniku › Postavke */}
         <SprachKnopf />
       </div>
     </header>
@@ -110,6 +134,20 @@ export function TestTag({
   );
 }
 
+// 90-03: „Sponsor werden“ iz dna Putnika u podnožje (samo kad igra ima kontakt za partnere)
+function FussWerben() {
+  const d = useSponsoren(SPIEL_ID);
+  if (!d?.kontakt_url) return null;
+  return (
+    <>
+      {" · "}
+      <a href={d.kontakt_url} target="_blank" rel="noopener noreferrer">
+        {t("mehr.sponsor_werden")}
+      </a>
+    </>
+  );
+}
+
 export function Fuss() {
   return (
     <footer className="fuss">
@@ -119,6 +157,7 @@ export function Fuss() {
       {/* 26. 11. 2026 (odluka Kresimira): Impressum i Datenschutz u podnožju (zasad stranice s privremenim tekstom) */}
       <span className="fuss-recht">
         <a href="/impressum/">{t("fuss.impressum")}</a> · <a href="/datenschutz/">{t("fuss.datenschutz")}</a>
+        <FussWerben />
       </span>
     </footer>
   );

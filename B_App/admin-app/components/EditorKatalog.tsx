@@ -19,17 +19,22 @@ import { fmtZahl, t, textDa } from "@web/lib/texte";
 
 type Zg = { id: string; name: string; sprache: string; fragen: number; izdanja: { edition: string; fragen: number }[] };
 // 74-09: nazivi grupa po ciljnoj skupini (namen[skupina][kod]); bez naziva = „nedostaje“, nikad njemački
-type Optionen = { zielgruppen: Zg[]; editionen: { edition: string; name: string }[]; gruppen: { kod: string }[]; namen: Record<string, Record<string, string>> };
+// 87-02: razine = ponuđene vrijednosti razine vožnje (zajednicko · ir:<IR-šifra> · nac:<ISO>)
+type Optionen = { zielgruppen: Zg[]; editionen: { edition: string; name: string }[]; gruppen: { kod: string }[]; namen: Record<string, Record<string, string>>; razine: string[] };
 type Zeile = {
   edition: string; code: string; gruppe: string; frage: string | null; geltung: string | null; art: string | null;
-  freigabe: boolean; aktiv: boolean; antworten: number; inaktiv: number; ohne_pv: number; stufe: string | null;
+  freigabe: boolean; aktiv: boolean; antworten: number; inaktiv: number; ohne_pv: number; stufe: string | null; razina: string | null;
 };
 type Antwort = { code: string; name: string | null; aliase: string[]; pv: number | null; quelle: string | null; aktiv: boolean; neu: string | null; jackpot: boolean };
 type Frage = {
   zielgruppe: string; sprache: string; edition: string; code: string; kat_id: string; gruppe: string; frage: string | null; grenzen: string | null;
-  geltung: string | null; art: string | null; status: string; freigabe: boolean; aktiv: boolean; stufe: string | null; antworten: Antwort[];
+  geltung: string | null; art: string | null; status: string; freigabe: boolean; aktiv: boolean; stufe: string | null; razina: string | null; antworten: Antwort[];
 };
 type Meldung = { text: string; fehler?: boolean };
+
+// 87-02: razina vožnje kratko (zajedničko · IR-DACH · nacionalno HR)
+export const ebeneText = (r: string | null) =>
+  !r ? "–" : r === "zajednicko" ? t("admin.ed_ebene_zaj") : r.startsWith("ir:") ? r.slice(3) : `${t("admin.ed_ebene_nac")} ${r.slice(4)}`;
 
 // razine učestalosti (dogovor 7. 12. 2026) – pv na mjesečnoj ljestvici kao Wikipedija
 const RAZINE: [string, number][] = [["A", 20000], ["B", 6000], ["C", 2000], ["D", 600], ["E", 150], ["F", 40]];
@@ -55,17 +60,17 @@ function ausUrl(): Offen | null {
   return i > 0 ? { edition: p.slice(0, i), code: p.slice(i + 1) } : null;
 }
 
-type Filter = { zg: string; edition: string; gruppe: string; status: string; suche: string };
+type Filter = { zg: string; edition: string; gruppe: string; status: string; suche: string; razina: string };
 function filterLaden(): Filter {
   try {
-    const f: Filter = { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "", ...JSON.parse(localStorage.getItem(SPEICHER) ?? "{}") };
+    const f: Filter = { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "", razina: "", ...JSON.parse(localStorage.getItem(SPEICHER) ?? "{}") };
     // 74-02: poveznica iz Inhalte › Izdanja (?zg=…&ed=…) – skupina i izdanje, ostali filtri prazni
     const u = new URLSearchParams(window.location.search);
     const zg = u.get("zg");
-    if (zg) return { zg, edition: u.get("ed") ?? "", gruppe: "", status: "", suche: "" };
+    if (zg) return { zg, edition: u.get("ed") ?? "", gruppe: "", status: "", suche: "", razina: "" };
     return f;
   } catch {
-    return { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "" };
+    return { zg: "de-DE", edition: "", gruppe: "", status: "", suche: "", razina: "" };
   }
 }
 
@@ -95,7 +100,9 @@ export default function EditorKatalog() {
   const listeLaden = useCallback(() => {
     setZeilen(null);
     setAuswahl(new Set());
-    rpc<Zeile[]>("admin_ed_fragen", { p_zielgruppe: f.zg, p_edition: f.edition || null, p_gruppe: f.gruppe || null, p_suche: f.suche || null, p_status: f.status || null })
+    rpc<Zeile[]>("admin_ed_fragen", {
+      p_zielgruppe: f.zg, p_edition: f.edition || null, p_gruppe: f.gruppe || null, p_suche: f.suche || null, p_status: f.status || null, p_razina: f.razina || null,
+    })
       .then(setZeilen)
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
   }, [f]);
@@ -236,6 +243,15 @@ export default function EditorKatalog() {
                 <option value="wenige">{t("admin.ed_st_wenige")}</option>
               </select>
             </label>
+            <label>
+              <span>{t("admin.ed_ebene")}</span>
+              <select value={f.razina} onChange={(e) => setze({ razina: e.target.value })}>
+                <option value="">{t("admin.ed_ebene_alle")}</option>
+                <option value="zajednicko">{t("admin.ed_ebene_zaj")}</option>
+                <option value="ir">{t("admin.ed_ebene_ir")}</option>
+                <option value="nac">{t("admin.ed_ebene_nac")}</option>
+              </select>
+            </label>
             <label className="a-sp-feld">
               <span>{t("admin.ed_trazi")}</span>
               <input value={suche} onChange={(e) => setSuche(e.target.value)} placeholder={t("admin.ed_trazi_ph")} />
@@ -255,6 +271,7 @@ export default function EditorKatalog() {
           zg={zg}
           edition={offen.edition}
           code={offen.code}
+          razine={opt?.razine ?? []}
           gruppeName={gruppeName}
           zurueck={schliessen}
         />
@@ -329,6 +346,7 @@ export default function EditorKatalog() {
                       <th className="a-ed-frage">{t("admin.ed_pitanje")}</th>
                       <th className="a-ed-mob-aus">{t("admin.ed_izd")}</th>
                       <th className="a-ed-mob-aus">{t("admin.ed_tezina")}</th>
+                      <th className="a-ed-mob-aus">{t("admin.ed_ebene")}</th>
                       <th>{t("admin.ed_odgovori")}</th>
                       <th>{t("admin.ed_bez_pv")}</th>
                       <th className="a-ed-mob-aus">{t("admin.ed_iskljuceni")}</th>
@@ -354,6 +372,7 @@ export default function EditorKatalog() {
                         <td className="a-ed-frage">{z.frage ?? <span className="a-leise">{t("admin.ed_ohne_text")}</span>}</td>
                         <td className="a-ed-mob-aus">{z.edition}</td>
                         <td className="a-ed-mob-aus">{z.stufe ? t(`admin.ed_stufe_${z.stufe}` as Parameters<typeof t>[0]) : "–"}</td>
+                        <td className="a-ed-mob-aus">{ebeneText(z.razina)}</td>
                         {/* 72-09: na mobitelu kartica – brojevi s natpisom (data-label) */}
                         <td className={z.antworten < 25 ? "a-warn" : undefined} data-label={t("admin.ed_odgovori")}>{fmtZahl(z.antworten)}</td>
                         <td className={z.ohne_pv ? "a-warn" : undefined} data-label={t("admin.ed_bez_pv")}>{fmtZahl(z.ohne_pv)}</td>
@@ -372,9 +391,11 @@ export default function EditorKatalog() {
   );
 }
 
-function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; edition: string; code: string; gruppeName: (k: string) => string; zurueck: () => void }) {
+function FrageEditor({
+  zg, edition, code, razine, gruppeName, zurueck,
+}: { zg: Zg; edition: string; code: string; razine: string[]; gruppeName: (k: string) => string; zurueck: () => void }) {
   const [d, setD] = useState<Frage | null>(null);
-  const [form, setForm] = useState({ frage: "", grenzen: "", geltung: "", art: "", freigabe: false });
+  const [form, setForm] = useState({ frage: "", grenzen: "", geltung: "", art: "", freigabe: false, razina: "" });
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [zeige, setZeige] = useState<"aktiv" | "inaktiv" | "alle">("aktiv");
@@ -387,7 +408,7 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
     rpc<Frage>("admin_ed_frage", { p_zielgruppe: zg.id, p_edition: edition, p_code: code })
       .then((x) => {
         setD(x);
-        setForm({ frage: x.frage ?? "", grenzen: x.grenzen ?? "", geltung: x.geltung ?? "", art: x.art ?? "", freigabe: x.freigabe });
+        setForm({ frage: x.frage ?? "", grenzen: x.grenzen ?? "", geltung: x.geltung ?? "", art: x.art ?? "", freigabe: x.freigabe, razina: x.razina ?? "" });
       })
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
   }, [zg.id, edition, code]);
@@ -409,7 +430,7 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
     tun(async () => {
       await rpc("admin_ed_frage_speichern", {
         p_zielgruppe: zg.id, p_edition: edition, p_code: code, p_frage: form.frage, p_grenzen: form.grenzen,
-        p_geltung: form.geltung, p_art: form.art, p_freigabe: form.freigabe,
+        p_geltung: form.geltung, p_art: form.art, p_freigabe: form.freigabe, p_razina: form.razina || null,
       });
       return t("admin.ed_gespeichert");
     });
@@ -520,6 +541,19 @@ function FrageEditor({ zg, edition, code, gruppeName, zurueck }: { zg: Zg; editi
               <option value="">–</option>
               <option value="universal">{t("admin.ed_k2_universal")}</option>
               <option value="lokal">{t("admin.ed_k2_lokal")}</option>
+            </select>
+          </label>
+          <label>
+            <span>
+              {t("admin.ed_ebene")} <Tipp text={t("admin.ed_ebene_info")} label={t("tipp.was_ist", { name: t("admin.ed_ebene") })} />
+            </span>
+            <select value={form.razina} onChange={(e) => setForm({ ...form, razina: e.target.value })}>
+              {!form.razina && <option value="">–</option>}
+              {[...new Set([...razine, ...(form.razina ? [form.razina] : [])])].map((r) => (
+                <option key={r} value={r}>
+                  {ebeneText(r)}
+                </option>
+              ))}
             </select>
           </label>
           <label className="a-zeile">

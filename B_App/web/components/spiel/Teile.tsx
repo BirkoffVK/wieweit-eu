@@ -6,9 +6,8 @@ import { FahrzeugBild } from "../FahrzeugBild";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import SprachKnopf from "../SprachKnopf";
-import KlangSchalter from "../KlangSchalter";
 import { HilfeKnopf, KontoKnopf } from "../Konto";
-import { Marke } from "../Teile";
+import { Marke, SpielFlaggen } from "../Teile";
 import type { Ergebnis, PfadPunkt, Regeln } from "@/lib/typen";
 import { fahrzeugById, kleinAufPfad, ortNahe } from "@/lib/netz";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
@@ -31,10 +30,12 @@ export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.React
       {nav}
       {/* 37-11b (odluka Kresimira 27. 11. 2026): bez „Tag N“ u zaglavlju – zbunjuje; zaglavlje isto na svim prikazima i na Workeru */}
       <div className="kopf-info">
+        {/* 89: zemlje (igre) uvijek u zaglavlju, i usred vožnje */}
+        <SpielFlaggen />
         {extra}
         <HilfeKnopf />
         <KontoKnopf />
-        <KlangSchalter />
+        {/* 90-03: 🔊 samo u Putniku › Postavke */}
         <SprachKnopf />
       </div>
     </header>

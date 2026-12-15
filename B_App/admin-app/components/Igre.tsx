@@ -11,10 +11,11 @@ import { aktionFehler } from "./Protokoll";
 import { eingabe } from "./Dialog";
 import ZonaIzbor from "./ZonaIzbor";
 import { Tipp } from "./Tipp";
+import { BildHochladen } from "./BildHochladen";
 import { fmtZahl, t } from "@web/lib/texte";
 
 type Quelle = { quelle: string; izdanje: string };
-type Igra = { kod: string; nr: number; karta: string; jezik: string; naziv: string; kurz: string; aktiv: boolean; prvi_dan_nr: number; quellen: Quelle[]; einstieg: string | null; domain: string; reihenfolge: number };
+type Igra = { kod: string; nr: number; karta: string; jezik: string; naziv: string; kurz: string; aktiv: boolean; prvi_dan_nr: number; quellen: Quelle[]; einstieg: string | null; domain: string; reihenfolge: number; razina: string; znak: string | null; pitanja_prijelaz: boolean }; // 87-08: razina; 90-10: znak; 87-13: prijelaz
 type Trasse = { min_km: number; max_km: number; min_luft: number };
 type Karta = { kod: string; naziv: string; zeitzone: string; trasse: Trasse; aktiv: boolean; reihenfolge: number; jezik: string | null; bahnhof_pfad: string | null; obris_w: number | null };
 type Jezik = { kod: string; naziv: string; ui_sprache: string | null; geraet: string[]; reihenfolge: number; lernen: boolean }; // 79: lernen = jezik u Lernenu
@@ -22,6 +23,7 @@ type Daten = { igre: Igra[]; karte: Karta[]; jezici: Jezik[]; izvori: { id: stri
 type Meldung = { text: string; fehler?: boolean };
 
 const zahl = (v: string) => (v.trim() === "" ? NaN : Number(v.replace(",", ".")));
+const razinaText = (r: string) => t(r === "zajednicko" ? "admin.ed_ebene_zaj" : r === "ir" ? "admin.ed_ebene_ir" : "admin.ed_ebene_nac"); // 87-08
 const quelleText = (q: Quelle) => `${q.quelle} · ed_${q.izdanje}`;
 
 // 77-09: greške baze razumljivo (dvostruka igra, broj dana, karta bez jezika), ostalo kao i drugdje
@@ -57,7 +59,7 @@ export default function Igre() {
 
   const laden = useCallback(() => {
     Promise.all([
-      tabelle<Igra>("igre", "kod, nr, karta, jezik, naziv, kurz, aktiv, prvi_dan_nr, quellen, einstieg, domain, reihenfolge", ["reihenfolge", "nr"]),
+      tabelle<Igra>("igre", "kod, nr, karta, jezik, naziv, kurz, aktiv, prvi_dan_nr, quellen, einstieg, domain, reihenfolge, razina, znak, pitanja_prijelaz", ["reihenfolge", "nr"]),
       tabelle<Karta>("karte", "kod, naziv, zeitzone, trasse, aktiv, reihenfolge, jezik, bahnhof_pfad, obris_w:obris->w", ["reihenfolge", "kod"]), // 78-00e: obris samo kao oznaka
       tabelle<Jezik>("jezici", "kod, naziv, ui_sprache, geraet, reihenfolge, lernen", ["reihenfolge", "kod"]),
       tabelle<{ id: string; name: string }>("zielgruppen", "id, name", ["id"]),
@@ -133,6 +135,8 @@ export default function Igre() {
                   </td>
                   <td>
                     {x.naziv} <span className="a-leise a-klein">{x.kurz}</span>
+                    {x.razina !== "nac" && <span className="a-leise a-klein"> ({razinaText(x.razina)})</span>}
+                    {x.pitanja_prijelaz && <span className="a-warn a-klein"> ({t("admin.ig_prijelaz_kurz")})</span>}
                   </td>
                   <td title={kartaName(x.karta)}>
                     <b>{x.karta}</b>
@@ -151,8 +155,8 @@ export default function Igre() {
             </tbody>
           </table>
         </div>
-        <IgraNeu d={d} laeuft={laeuft} anlegen={(k, j, naziv) => ausfuehren(async () => {
-          const kod = await rpc<string>("admin_igra_neu", { p_karta: k, p_jezik: j, p_naziv: naziv || null });
+        <IgraNeu d={d} laeuft={laeuft} anlegen={(k, j, naziv, razina) => ausfuehren(async () => {
+          const kod = await rpc<string>("admin_igra_neu", { p_karta: k, p_jezik: j, p_naziv: naziv || null, p_razina: razina });
           setIgra(kod);
         }, t("admin.ig_neu_ok", { karta: k, jezik: j }))} />
       </section>
@@ -321,11 +325,14 @@ export default function Igre() {
 }
 
 // nova igra: karta + jezik (+ naziv); ista karta i jezik samo jednom – provjera ovdje, a baza odbija dvostruko (igre_karta_jezik)
-function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik: string, naziv: string) => Promise<boolean> }) {
+function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik: string, naziv: string, razina: string) => Promise<boolean> }) {
   const [karta, setKarta] = useState("");
   const [jezik, setJezik] = useState("");
   const [naziv, setNaziv] = useState("");
-  const doppelt = !!karta && !!jezik && p.d.igre.some((x) => x.karta === karta && x.jezik === jezik);
+  // 87-08: razina – zajednička igra smije imati istu kartu i jezik kao nacionalna; IR karta je uvijek „ir“
+  const [razinaIzbor, setRazina] = useState("nac");
+  const razina = karta.startsWith("IR-") ? "ir" : razinaIzbor;
+  const doppelt = !!karta && !!jezik && p.d.igre.some((x) => x.karta === karta && x.jezik === jezik && x.razina === razina);
   return (
     <details className="a-karte a-test">
       <summary className="a-zwischentitel">{t("admin.ig_neu_titel")}</summary>
@@ -358,6 +365,15 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
             <span>{t("admin.ig_f_naziv")}</span>
             <input className="a-nz-text" value={naziv} onChange={(e) => setNaziv(e.target.value)} />
           </label>
+          {!karta.startsWith("IR-") && (
+            <label>
+              <span>{t("admin.ed_ebene")}</span>
+              <select value={razinaIzbor} onChange={(e) => setRazina(e.target.value)}>
+                <option value="nac">{t("admin.ed_ebene_nac")}</option>
+                <option value="zajednicko">{t("admin.ed_ebene_zaj")}</option>
+              </select>
+            </label>
+          )}
         </div>
         {karta && jezik && (
           <p className="a-leise a-klein">
@@ -370,7 +386,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
             className="a-knopf haupt"
             disabled={p.laeuft || !karta || !jezik || doppelt}
             onClick={async () => {
-              if (await p.anlegen(karta, jezik, naziv.trim())) {
+              if (await p.anlegen(karta, jezik, naziv.trim(), razina)) {
                 setKarta("");
                 setJezik("");
                 setNaziv("");
@@ -391,7 +407,9 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
   const [naziv, setNaziv] = useState(igra.naziv);
   const [kurz, setKurz] = useState(igra.kurz);
   const [einstieg, setEinstieg] = useState(igra.einstieg ?? "");
+  const [znak, setZnak] = useState(igra.znak ?? ""); // 90-10
   const [aktiv, setAktiv] = useState(igra.aktiv);
+  const [prijelaz, setPrijelaz] = useState(igra.pitanja_prijelaz); // 87-13
   const [tagNr, setTagNr] = useState(String(igra.prvi_dan_nr));
   const [quellen, setQuellen] = useState<Quelle[]>(igra.quellen);
   const [neuQ, setNeuQ] = useState("");
@@ -400,7 +418,7 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
   const nr = zahl(tagNr);
   const nrOk = Number.isInteger(nr) && nr >= 1000 && nr <= 9999;
   const geaendert =
-    naziv !== igra.naziv || kurz !== igra.kurz || einstieg !== (igra.einstieg ?? "") || aktiv !== igra.aktiv || tagNr !== String(igra.prvi_dan_nr) || JSON.stringify(quellen) !== JSON.stringify(igra.quellen);
+    naziv !== igra.naziv || kurz !== igra.kurz || einstieg !== (igra.einstieg ?? "") || znak !== (igra.znak ?? "") || aktiv !== igra.aktiv || prijelaz !== igra.pitanja_prijelaz || tagNr !== String(igra.prvi_dan_nr) || JSON.stringify(quellen) !== JSON.stringify(igra.quellen);
   const vorhanden = (q: string, ed: string) => quellen.some((x) => x.quelle === q && x.izdanje === ed);
   const schieben = (i: number, um: number) => {
     const l = [...quellen];
@@ -411,7 +429,9 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
     setNaziv(igra.naziv);
     setKurz(igra.kurz);
     setEinstieg(igra.einstieg ?? "");
+    setZnak(igra.znak ?? "");
     setAktiv(igra.aktiv);
+    setPrijelaz(igra.pitanja_prijelaz);
     setTagNr(String(igra.prvi_dan_nr));
     setQuellen(igra.quellen);
   };
@@ -437,6 +457,17 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
           </div>
         </div>
       ))}
+      {/* 90-10: znak igre (prazno = zastava jezika); slika WebP u spremniku znakovi pod istim imenom */}
+      <div className="a-regel">
+        <label htmlFor="a-ig-znak">
+          <span>{t("admin.ig_f_znak")}</span>
+          <span className="a-leise a-klein">{t("admin.ig_znak_h")}</span>
+        </label>
+        <div className="a-regel-wert">
+          <input id="a-ig-znak" className="a-nz-text" value={znak} onChange={(e) => setZnak(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))} maxLength={60} />
+          {znak && znak === (igra.znak ?? "") && <BildHochladen bucket="znakovi" ime={znak} groesse={32} />}
+        </div>
+      </div>
       <div className="a-regel">
         <label htmlFor="a-ig-tagnr">
           <span>{t("admin.ig_f_prvi_dan")}</span>
@@ -459,6 +490,22 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
           </button>
         </div>
       </div>
+
+      {/* 87-13: nacionalna igra – privremeno i zajednička pitanja, dok nema nacionalnog seta */}
+      {igra.razina === "nac" && (
+        <div className="a-regel">
+          <label htmlFor="a-ig-prijelaz">
+            <span>{t("admin.ig_f_prijelaz")}</span>
+            <span className="a-leise a-klein">{t("admin.ig_prijelaz_h", { karta: igra.karta })}</span>
+          </label>
+          <div className="a-regel-wert">
+            <button id="a-ig-prijelaz" type="button" role="switch" aria-checked={prijelaz} className={`a-aktiv-schalter${prijelaz ? " an" : ""}`} onClick={() => setPrijelaz(!prijelaz)}>
+              <span className="a-aktiv-knopf" aria-hidden="true" />
+              {t(prijelaz ? "admin.sn_aktiv_an" : "admin.sn_aktiv_aus")}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* izvori pitanja: par izvor (ciljna skupina) + izdanje kataloga */}
       <div className="a-regel breit">
@@ -530,7 +577,7 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
             type="button"
             className="a-knopf haupt"
             disabled={p.laeuft || !nrOk || !naziv.trim() || !kurz.trim()}
-            onClick={() => p.speichern({ naziv: naziv.trim(), kurz: kurz.trim(), einstieg: einstieg.trim(), aktiv, prvi_dan_nr: nr, quellen })}
+            onClick={() => p.speichern({ naziv: naziv.trim(), kurz: kurz.trim(), einstieg: einstieg.trim(), znak: znak.trim(), aktiv, pitanja_prijelaz: prijelaz, prvi_dan_nr: nr, quellen })}
           >
             {t("admin.es_speichern")}
           </button>

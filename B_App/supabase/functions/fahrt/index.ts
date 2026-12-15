@@ -47,7 +47,7 @@ import { ortPruefen, spitznamePruefen } from "../_shared/fahrgast.ts";
 import type { Ergebnis, Feld, Frage, Netz, Regeln, Tag } from "../_shared/lib/typen.ts";
 import { erkennen, indexBauen, normalisieren, schluessel } from "../_shared/lib/erkennen.ts";
 import { feldFolge, feldMap } from "../_shared/lib/felder.ts";
-import { RECHEN_VERSION, endeBerechnen, kmFuer, summe, tagPfad, testAntwort, zonenDatum } from "../_shared/lib/fahrt.ts";
+import { RECHEN_VERSION, endeBerechnen, fahrtFaktor, kmFuer, summe, tagPfad, testAntwort, zonenDatum } from "../_shared/lib/fahrt.ts";
 import { rutenErzeugen, type NetzKante, type NetzOrt, type TrassenRegeln } from "../_shared/lib/trassen.ts";
 import { kartaGeometrie, type Klein, type Obris } from "../_shared/lib/karta.ts";
 import { testdatenSchritt } from "./testdaten.ts";
@@ -182,7 +182,7 @@ const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 
 // 77-07 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja, šifra IG001-K-DE-L-de (daily_offers.igra, igre.kod). Zahtjev nosi igra
 // (ili stari ključ spiel); bez nje zadana igra. Igra je igriva čim za nju postoje objavljeni dani u rasporedu.
-const SPIEL_RE = /^IG\d{3}-K-[A-Z]{2}-L-[a-z]{2,3}$/; // 80-02: jezik 2–3 slova (chd)
+const SPIEL_RE = /^IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+)-L-[a-z]{2,3}$/; // 80-02: jezik 2–3 slova (chd); 87-05: IR karta (IR-DACH)
 // deno-lint-ignore no-explicit-any
 function spielAus(b: any): string {
   const s = b?.igra ?? b?.spiel ?? STANDARD;
@@ -458,7 +458,7 @@ function hinKontext(t: TagDaten) {
     von: t.tag.von,
     nach: t.tag.ziel,
     pfad,
-    faktor: pfad[pfad.length - 1].km / R.ziel_km,
+    faktor: fahrtFaktor(pfad[pfad.length - 1].km, R, t.tag.fragen.length), // 87-09: 8 / n
     fragen: t.tag.fragen,
     folge: feldFolge(NETZ, pfad),
     R,
@@ -776,7 +776,7 @@ async function aktionHin(uid: string, b: any) {
   const k = hinKontext(t);
   const eingaben = eingabenAus(b.antworten, k.fragen.length);
   const erg = k.fragen.map((f, i) => ergebnisAus(f, k.faktor, eingaben[i], k.R));
-  const ende = endeBerechnen(summe(erg), { netz: k.NETZ, pfad: k.pfad, folge: k.folge, FM: k.FM, R: k.R, von: k.von });
+  const ende = endeBerechnen(summe(erg), { netz: k.NETZ, pfad: k.pfad, folge: k.folge, FM: k.FM, R: k.R, von: k.von, n: k.fragen.length });
   const { data, error } = await admin.rpc("complete_hin", {
     p_owner: uid,
     p: {
@@ -973,6 +973,7 @@ async function voznjaPreracunati(jobId: number, journeyId: string): Promise<"don
     FM: hk.FM,
     R: hk.R,
     von: hk.von,
+    n: hk.fragen.length,
   });
   // 75-03: eingabeNeu za prepoznavanje uzima izvorni naziv (canonical) – igračev upis (raw_answer) ostaje kakav je napisao, nikad izvorni (njemački) naziv
   const neu: (ReturnType<typeof antwortZeilen>[number] & { direction: "hin" | "rueck" })[] = antwortZeilen(hk.fragen, hk.faktor, hEin, hk.R).map((r) => {
@@ -1190,7 +1191,15 @@ async function aktionPreracun(uid: string, aal: string | null, b: any) {
 // 77-05/07 (Kresimir 10. 12. 2026): ruta nema datum – karta + start + kraj + kolodvori, šifra HR-R00042 (baza: rute; šifre dodjeljuje
 // rute_einfuegen). Generator: lib/trassen.ts (rutenErzeugen) – razmak polazišta i cilja po redoslijedu ruta (miješanje, ne kontrola).
 // Dan dobiva rutu kroz raspored (baza: admin_raspored_anwenden / admin_raspored_tag). Radnja se upisuje u dnevnik admina.
-const KARTA_RE = /^[A-Z]{2}$/;
+const KARTA_RE = /^(?:[A-Z]{2}|IR-[A-Z0-9-]+)$/; // 87-05: Interrail karta = šifra regije (IR-DACH)
+const LAND_RE = /^[A-Z]{2}$/;
+// 87-05: države karte (IR karta → države dijelova regije, inače sama karta) – baza karta_laender
+async function kartaLaender(karta: string): Promise<string[]> {
+  if (LAND_RE.test(karta)) return [karta];
+  const { data, error } = await admin.rpc("karta_laender", { p_karta: karta });
+  if (error) throw new Fehler(500, error.message);
+  return ((data ?? []) as string[]).filter((x) => LAND_RE.test(x));
+}
 // deno-lint-ignore no-explicit-any
 async function netzKarte(b: any) {
   const karta = typeof b.karta === "string" && KARTA_RE.test(b.karta) ? b.karta : null;
@@ -1266,8 +1275,10 @@ async function aktionOrteKandidaten(uid: string, aal: string | null, b: any) {
   await adminPruefen(uid, aal);
   const land = typeof b.land === "string" && KARTA_RE.test(b.land) ? b.land : null;
   if (!land) throw new Fehler(400, "land_ungueltig");
+  const laender = await kartaLaender(land); // 87-05: IR karta – kandidati svih država regije (admin ih reže obrisom)
   try {
-    return { land, orte: await orteKandidaten(land) };
+    const orte = (await Promise.all(laender.map((l) => orteKandidaten(l)))).flat().sort((a, b) => b.einwohner - a.einwohner);
+    return { land, orte };
   } catch (e) {
     throw new Fehler(502, `geonames: ${e instanceof Error ? e.message : String(e)}`);
   }
@@ -1280,11 +1291,12 @@ async function aktionKartaObjavi(uid: string, aal: string | null, b: any) {
   await adminPruefen(uid, aal);
   const karta = typeof b.karta === "string" && KARTA_RE.test(b.karta) ? b.karta : null;
   if (!karta) throw new Fehler(400, "karta_ungueltig");
+  const laender = await kartaLaender(karta); // 87-05: IR karta – manja mjesta svih država regije
   const [kt, o, k, kl, h] = await Promise.all([
     admin.from("karte").select("obris").eq("kod", karta).maybeSingle(),
     admin.from("netz_orte").select("id, name, typ, lat, lon").eq("karta", karta).eq("aktiv", true).order("reihenfolge").range(0, 9999),
     admin.from("netz_kanten").select("a, b, km").eq("karta", karta).range(0, 99999),
-    admin.from("mjesta_klein").select("name, land, einwohner, lat, lon").eq("land", karta).range(0, 99999),
+    admin.from("mjesta_klein").select("name, land, einwohner, lat, lon").in("land", laender).range(0, 99999),
     admin.rpc("karta_netz_hash", { p_karta: karta }),
   ]);
   for (const r of [kt, o, k, kl, h]) if (r.error) throw new Fehler(500, r.error.message);
@@ -1298,7 +1310,7 @@ async function aktionKartaObjavi(uid: string, aal: string | null, b: any) {
     .map((x) => [x.a, x.b, Number(x.km)] as [string, string, number]);
   const klein: Klein[] = ((kl.data ?? []) as { name: string; land: string; einwohner: number; lat: number; lon: number }[])
     .map((x) => ({ n: x.name, c: x.land, p: x.einwohner, lat: x.lat, lon: x.lon }));
-  const g = kartaGeometrie({ obris: kt.data.obris as Obris, orte: orte.map((x) => ({ ...x, lat: Number(x.lat), lon: Number(x.lon) })), kanten, klein, land: karta });
+  const g = kartaGeometrie({ obris: kt.data.obris as Obris, orte: orte.map((x) => ({ ...x, lat: Number(x.lat), lon: Number(x.lon) })), kanten, klein, land: laender });
   const { error: e1 } = await admin.from("karta_geometrie").upsert({
     karta, netz: g.netz, felder: g.felder, flaeche_km2: g.flaeche_km2, klein: g.klein, netz_hash: h.data as string, objavljeno: new Date().toISOString(),
   });
@@ -1441,7 +1453,7 @@ Deno.serve(async (req) => {
         return json(await aktionRutaNeu(uid, aal, b));
       case "heimat_laden": {
         await adminPruefen(uid, aal);
-        const land = typeof b.land === "string" && KARTA_RE.test(b.land) ? b.land : null;
+        const land = typeof b.land === "string" && LAND_RE.test(b.land) ? b.land : null;
         if (!land) throw new Fehler(400, "land_ungueltig");
         // 81-10: quelle „plz“ (poštanski brojevi) ili „orte“ (opći popis naselja); greške heimat_* kao kod (admin pokazuje tekst)
         const quelle = b.quelle === "orte" ? "orte" : "plz";

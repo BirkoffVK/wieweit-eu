@@ -18,7 +18,17 @@ html { scrollbar-gutter: stable; }
 /* 44-05: zastavice igara igrača (prikaz tek kad ih je više od jedne) – dodir 44 px, odabrana igra s rubom */
 .flaggen { display: flex; gap: 2px; }
 .flagge { min-width: 44px; min-height: 44px; font-size: 1.25rem; line-height: 1; background: none; border: 1px solid transparent; border-radius: 10px; cursor: pointer; padding: 0; }
-.flagge.an { border-color: var(--linie); cursor: default; }
+.flagge.an { border-color: var(--land-a, var(--linie)); cursor: default; }
+/* 90-15: na stranicama Workera znakovi mojih igara su poveznice */
+.flaggen[hidden] { display: none; }
+a.flagge { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; } /* 90-14: aktivni znak igre u boji zemlje (bez boje kao prije) */
+/* 89: izbornik svih zemalja uz tri igre igrača (pravi <select> preko gumba, kao .sprach-knopf); na uskom ekranu zastavice uže */
+.flaggen-alle { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; color: var(--leise); font-size: var(--fs-s); }
+.flaggen-alle select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.flaggen-alle:focus-within { outline: 2px solid var(--radnja); outline-offset: 2px; }
+@media (max-width: 420px) { .flagge { min-width: 34px; font-size: 1.1rem; } .flaggen-alle { min-width: 26px; } }
+/* 90-10: znak igre kao slika (IR regija, zajednička vožnja) – iste veličine kao zastava u retku */
+.spiel-znak { display: inline-block; vertical-align: middle; object-fit: contain; }
 .marke-logo { height: 1.75em; width: auto; flex: none; margin: -0.2em 0; } /* 26. 11.: znak malo veći od najvećeg teksta, ne dominira; negativna margina da zaglavlje ne raste */
 .kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: var(--fs-s); align-items: center; white-space: nowrap; flex: none; }
 /* okrugli gumbi zaglavlja – isti za <button> (igra) i <a> (Worker) */
@@ -100,8 +110,51 @@ html { scrollbar-gutter: stable; }
 
 /* 37-11d: vozilo kao slika iz Blendera (igra: FahrzeugBild, Worker: klient.ts), prodano vozilo = logo partnera u krugu; oznaka „Anzeige“ */
 .fz-bild { display: inline-block; vertical-align: middle; object-fit: contain; flex: none; }
+/* 82-03: ikona kategorije uz naziv (Duell, grupni duel, statistika) – bez ikone samo naziv */
+.kat-ikona { display: inline-block; vertical-align: middle; object-fit: contain; flex: none; margin-right: 0.3em; }
+.kat-mit { display: inline-flex; align-items: center; gap: 0; vertical-align: middle; }
 .fz-logo { display: inline-grid; place-items: center; flex: none; vertical-align: middle; border-radius: 50%; overflow: hidden; background: #fff; border: 1px solid var(--linie); box-sizing: border-box; }
 .fz-logo img { width: 78%; height: 78%; object-fit: contain; }
 .sponsor { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); line-height: 1.2; color: var(--leise); text-decoration: none; vertical-align: middle; }
 a.sponsor:hover .sp-name, a.sponsor:focus-visible .sp-name { text-decoration: underline; }
 .sp-anzeige { font-size: var(--fs-xs); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--linie); border-radius: 4px; padding: 0 4px; }
+/* 86-03 / 86-04: pozadina u bojama zemlje (varijanta D) – zaseban sloj iza sadržaja, ne prima klik. U kopf.css jer je dijele igra i Worker.
+   Tijelo stranice tada bez vlastite boje (inače bi pokrilo sloj z-index −1); boju daje html.
+   Boje: --pz-a/b/c iz karte (katalog paleta), --pz-b4 = naglasak (B, ili zatamnjena A kad je B presvijetla); slojevi krajolika k1…ks. */
+.pozadina { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; --pz-bg: var(--bg);
+  transition: --pz-a 1.2s ease, --pz-b 1.2s ease, --pz-c 1.2s ease, --pz-b4 1.2s ease; }
+/* 87-06c: IR karta – boje prate zemlju kolodvora na kojem je vlak; registrirane boje da se prijelaz pretapa */
+@property --pz-a { syntax: "<color>"; inherits: true; initial-value: #888888; }
+@property --pz-b { syntax: "<color>"; inherits: true; initial-value: #888888; }
+@property --pz-c { syntax: "<color>"; inherits: true; initial-value: #888888; }
+@property --pz-b4 { syntax: "<color>"; inherits: true; initial-value: #888888; }
+@media (prefers-reduced-motion: reduce) { .pozadina { transition: none; } }
+.pozadina svg { position: absolute; display: block; }
+.pz-mreza { width: min(70vw, 620px); height: auto; right: -14vw; top: 40px; opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 35%, #000 25%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 35%, #000 25%, transparent 70%); }
+.pz-dan { width: min(34vw, 260px); height: auto; left: 10px; bottom: calc(96px + env(safe-area-inset-bottom)); opacity: 0.9; }
+@media (min-width: 900px) { .pz-dan { bottom: 120px; left: 24px; } }
+.pz-land { fill: color-mix(in srgb, var(--pz-a) 7%, var(--pz-bg)); stroke: color-mix(in srgb, var(--pz-a) 28%, var(--pz-bg)); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.pz-kante { stroke: color-mix(in srgb, var(--pz-a) 35%, var(--pz-bg)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pz-ort { fill: var(--pz-bg); stroke: color-mix(in srgb, var(--pz-b4) 70%, var(--pz-bg)); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.pz-trasa { fill: none; stroke: var(--pz-a); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pz-halt { fill: var(--pz-bg); stroke: color-mix(in srgb, var(--pz-a) 40%, var(--pz-bg)); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.pz-halt.da { stroke: var(--pz-b4); }
+.pz-tocka { fill: var(--gelb); stroke: var(--tinte); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.pz-krajolik { left: 0; bottom: 0; width: 100%; height: clamp(90px, 18vh, 200px); transition: opacity 1s ease; }
+.pz-krajolik.alt { opacity: 0; }
+.pz-krajolik .k1 { fill: color-mix(in srgb, var(--pz-a) 16%, var(--pz-bg)); } .pz-krajolik .k2 { fill: color-mix(in srgb, var(--pz-a) 30%, var(--pz-bg)); }
+.pz-krajolik .k3 { fill: color-mix(in srgb, var(--pz-a) 46%, var(--pz-bg)); } .pz-krajolik .k4 { fill: color-mix(in srgb, var(--pz-b4) 72%, var(--pz-bg)); }
+.pz-krajolik .kv { fill: color-mix(in srgb, color-mix(in srgb, var(--pz-a) 35%, #6C9CC8) 38%, var(--pz-bg)); } .pz-krajolik .ks { fill: color-mix(in srgb, #fff 82%, var(--pz-a)); }
+[data-theme="dunkel"] .pz-krajolik .k1 { fill: color-mix(in srgb, var(--pz-a) 26%, var(--pz-bg)); } [data-theme="dunkel"] .pz-krajolik .k2 { fill: color-mix(in srgb, var(--pz-a) 38%, var(--pz-bg)); }
+[data-theme="dunkel"] .pz-krajolik .k3 { fill: color-mix(in srgb, var(--pz-a) 50%, var(--pz-bg)); } [data-theme="dunkel"] .pz-krajolik .k4 { fill: color-mix(in srgb, var(--pz-b4) 80%, var(--pz-bg)); }
+[data-theme="dunkel"] .pz-krajolik .kv { fill: color-mix(in srgb, color-mix(in srgb, var(--pz-a) 35%, #6C9CC8) 40%, var(--pz-bg)); } [data-theme="dunkel"] .pz-krajolik .ks { fill: color-mix(in srgb, #fff 58%, var(--pz-bg)); }
+[data-theme="dunkel"] .pz-land { fill: color-mix(in srgb, var(--pz-a) 14%, var(--pz-bg)); stroke: color-mix(in srgb, var(--pz-a) 45%, var(--pz-bg)); }
+[data-theme="dunkel"] .pz-kante { stroke: color-mix(in srgb, var(--pz-a) 50%, var(--pz-bg)); }
+@media (prefers-reduced-motion: reduce) { .pz-krajolik { transition: none; } }
+@media print { .pozadina { display: none; } }
+html:has(> body > .pozadina) { background: var(--bg); }
+body:has(> .pozadina) { background: transparent; }
+/* 89: zastave zemalja (emoji) na Windowsu – font samo za znakove zastava (unicode-range), s naše domene; igra i Worker (kopf.css). Licenca: public/fonts/TwemojiCountryFlags-LICENSE.txt */
+@font-face { font-family: "Twemoji Country Flags"; src: url("/fonts/TwemojiCountryFlags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F; font-display: swap; }
+html body, html body select, html body button, html body input { font-family: "Twemoji Country Flags", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }

@@ -10,6 +10,8 @@ import { fmtZahl, t, tn } from "@web/lib/texte";
 type Props = {
   naslov: string;
   info?: string;
+  /** 13. 12.: redak stanja ispod naslova (npr. „⚠️ hr: 15 / 176“) – koliko je još otvoreno */
+  stand?: string;
   /** paket → prompt; null = ništa otvoreno */
   laden: () => Promise<{ text: string; codes: string[] } | null>;
   pruefen?: (antwort: string, codes: string[]) => Pruefung;
@@ -18,7 +20,7 @@ type Props = {
   gotovo?: () => void | Promise<void>;
 };
 
-export default function PromptKorak({ naslov, info, laden, pruefen, spremi, gotovo }: Props) {
+export default function PromptKorak({ naslov, info, stand, laden, pruefen, spremi, gotovo }: Props) {
   const [prompt, setPrompt] = useState<{ text: string; codes: string[] } | null>(null);
   const [antwort, setAntwort] = useState("");
   const [pr, setPr] = useState<Pruefung | null>(null);
@@ -69,7 +71,8 @@ export default function PromptKorak({ naslov, info, laden, pruefen, spremi, goto
   return (
     <section className="a-karte a-stapel">
       <h4 className="a-zwischentitel">{naslov}</h4>
-      {info && <p className="a-leise a-klein">{info}</p>}
+      {stand && <p className="a-klein">{stand}</p>}
+      {info &&<p className="a-leise a-klein">{info}</p>}
       {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
       <div className="a-zeile-rechts">
         <button type="button" className={prompt ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={paket}>

@@ -1,12 +1,22 @@
 "use client";
 // 78-00j (Kresimir 10. 12. 2026: sadržaj bez builda): ikona Erfolga / slika vozila u Storageu (bucket „erfolge“ / „fahrzeuge“, <ime>.webp).
 // Zamjena pod istim imenom (upsert) – igra i stranice je čitaju preko Workera (/erfolge/<ime>.webp, /fahrzeuge/<id>.webp), vidljivo najkasnije za sat.
-// Samo WebP do 512 KB (kao dosadašnje datoteke iz Blendera); bez slike igra pokazuje emoji.
+// Samo WebP do 512 KB (kao dosadašnje datoteke iz Blendera); bez slike igra pokazuje emoji (82-04: ikone kategorija – bez slike ništa).
 import { useState } from "react";
 import { sb } from "@/lib/admin";
 import { t } from "@web/lib/texte";
 
-export function BildHochladen({ bucket, ime, groesse = 40 }: { bucket: "erfolge" | "fahrzeuge"; ime: string; groesse?: number }) {
+export function BildHochladen({
+  bucket,
+  ime,
+  groesse = 40,
+  nachher,
+}: {
+  bucket: "erfolge" | "fahrzeuge" | "kategorien" | "znakovi"; // 90-10: znakovi igara
+  ime: string;
+  groesse?: number;
+  nachher?: () => void; // 82-04: nakon upisa (kategorije: ikona u bazi)
+}) {
   const [stand, setStand] = useState(0); // nakon učitavanja: nova adresa pregleda (bez starog cachea preglednika)
   const [fehlt, setFehlt] = useState(false);
   const [laedt, setLaedt] = useState(false);
@@ -22,6 +32,7 @@ export function BildHochladen({ bucket, ime, groesse = 40 }: { bucket: "erfolge"
       if (error) throw new Error(error.message);
       setFehlt(false);
       setStand(Date.now());
+      nachher?.();
     } catch (e) {
       setFehler(e instanceof Error ? e.message : String(e));
     } finally {

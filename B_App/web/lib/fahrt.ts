@@ -24,6 +24,11 @@ export type Ende = {
 
 export const summe = (e: { km?: number }[]) => e.reduce((s, x) => s + (x?.km || 0), 0);
 
+// 87-09 (R8, Kresimir 13. 12. 2026: „skalirati 8/6“): km odgovora su udio trase kalibriran na 8 pitanja; dan s n pitanja množi sve km
+// (odgovori, raketa, prag radara) s 8 / n – cilj je jednako dostižan. Dan s 8 pitanja: faktor isti kao prije (stare vožnje se ne mijenjaju).
+export const BASIS_FRAGEN = 8;
+export const fahrtFaktor = (L: number, R: Regeln, n: number) => (L / R.ziel_km) * (BASIS_FRAGEN / Math.max(1, n || BASIS_FRAGEN));
+
 // Sprint 60: jedna trasa dana Von → cilj (krivudava, iz plana), ista za sve igrače
 export function tagPfad(netz: Netz, tag: Tag): PfadPunkt[] {
   return pfadAusIds(netz, tag.trasse.ids);
@@ -47,9 +52,9 @@ export function kmFuer(a: Antwort | null | undefined, R: Regeln, faktor: number)
 type FM = Record<string, Pick<Feld, "a">>;
 
 // kraj vožnje iz zbroja km (radar iznad radar_ab_km × faktor: rezultat se ne priznaje)
-export function endeBerechnen(roh: number, o: { netz: Netz; pfad: PfadPunkt[]; folge: Eintritt[]; FM: FM; R: Regeln; von: string }): Ende {
+export function endeBerechnen(roh: number, o: { netz: Netz; pfad: PfadPunkt[]; folge: Eintritt[]; FM: FM; R: Regeln; von: string; n?: number }): Ende {
   const L = o.pfad[o.pfad.length - 1].km;
-  const faktor = L / o.R.ziel_km;
+  const faktor = fahrtFaktor(L, o.R, o.n ?? BASIS_FRAGEN); // 87-09: n = broj pitanja dana
   if (roh > o.R.radar_ab_km * faktor)
     return { roh, station: o.von, km: 0, radar: true, km2: 0, moeglich: flaeche(moeglicheIds(o.folge), o.FM), proz: 0, ids: [] };
   const stop = Math.min(roh, L);

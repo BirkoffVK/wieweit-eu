@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { flagge } from "@/lib/liga";
 import { SERVER_AKTIV, profilLaden, sprachenEinstellen } from "@/lib/server";
-import { PSEUDO, aktuelleSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
+import { PSEUDO, aktuelleSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, spielSprachen, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 
 const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 
@@ -64,28 +64,46 @@ export function SprachOptionen({ liste }: { liste: string[] }) {
   );
 }
 
-export default function SprachKnopf() {
-  const liste = useSprachListe();
+// 84-02 (Kresimir 12. 12. 2026): jezik sučelja slijedi zemlju (igru) – izbor jezika samo u zemlji s više jezika (Švicarska: Deutsch ·
+// Français · Italiano), stavke = jezici sučelja igre (igre.json „sprachen“). Zemlja s jednim jezikom: nema gumba (zemlja = zastavice igara).
+// Testeri (Testmodus) i dalje mogu pseudo-jezik xx – samo dok je već izabran (vraća se na jezik igre).
+export default function SprachKnopf({ feld }: { feld?: boolean }) {
   const [laeuft, setLaeuft] = useState(false);
-  if (liste.length < 2) return null; // samo jedan jezik – nema izbora
-  const jetzt = uiSprache() === PSEUDO ? PSEUDO : aktuelleSprache();
+  const liste = spielSprachen();
+  const pseudo = uiSprache() === PSEUDO;
+  if (liste.length < 2 && !pseudo) return null;
+  const jetzt = pseudo ? PSEUDO : aktuelleSprache();
+  const auswahl = (
+    <select
+      value={liste.includes(jetzt) ? jetzt : ""}
+      disabled={laeuft}
+      aria-label={t("fahrgast.ui_sprache")}
+      onChange={(e) => {
+        setLaeuft(true);
+        spracheWaehlen(e.target.value);
+      }}
+    >
+      {!liste.includes(jetzt) && <option value="">{pseudo ? "[xx]" : jetzt}</option>}
+      {liste.map((s) => (
+        <option key={s} value={s}>
+          {sprachKurzName(s)}
+        </option>
+      ))}
+    </select>
+  );
+  if (feld)
+    return (
+      <label className="fg-feld">
+        <span>{t("fahrgast.ui_sprache")}</span>
+        {auswahl}
+      </label>
+    );
   return (
     <label className="sprach-knopf" title={t("fahrgast.ui_sprache")}>
       <span aria-hidden="true">
-        {jetzt === PSEUDO ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`} <span className="sprach-pfeil">▾</span>
+        {pseudo ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`} <span className="sprach-pfeil">▾</span>
       </span>
-      <select
-        value={liste.includes(jetzt) ? jetzt : ""}
-        disabled={laeuft}
-        aria-label={t("fahrgast.ui_sprache")}
-        onChange={(e) => {
-          setLaeuft(true);
-          spracheWaehlen(e.target.value);
-        }}
-      >
-        {!liste.includes(jetzt) && <option value="">{jetzt}</option>}
-        <SprachOptionen liste={liste} />
-      </select>
+      {auswahl}
     </label>
   );
 }

@@ -544,6 +544,19 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .liga-leiste { min-width: 0; flex: 0 0 auto; margin: 0 0 10px; }
 .liga-leiste .dp-chips-rahmen { margin: 0; }
 .liga-fertig { font-weight: 700; margin-left: 5px; }
+/* 90-07: tri kartice vožnji na Heute (i na 320 px tri u redu, uže) */
+.fk-stand { margin: 0 0 6px; font-size: var(--fs-s); color: var(--leise); }
+.fahrt-karten { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.liga-leiste:has(.fahrt-karten) { width: 100%; }
+.fahrt-karte { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; min-height: 44px; padding: 8px 4px; border: 1px solid var(--linie);
+  border-radius: var(--r-m); background: var(--flaeche); color: var(--tinte); font: inherit; cursor: pointer; text-align: center; }
+.fahrt-karte.an { border: 2px solid var(--land-a, var(--radnja)); padding: 7px 3px; cursor: default; } /* 90-14: rub u boji zemlje */
+.fk-razina { font-size: var(--fs-xs); color: var(--leise); text-transform: uppercase; letter-spacing: 0.03em; }
+.fk-znak { font-size: 1.4rem; line-height: 1.1; }
+.fk-name { font-size: var(--fs-s); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fk-dan { font-size: var(--fs-s); color: var(--leise); }
+.fk-dan.da { color: var(--uspjeh); font-weight: 700; }
+.liga-leiste .liga-waehlen { margin-top: 6px; }
 .liga-wahl { position: relative; }
 .liga-knopf { border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: var(--r-pill); padding: 4px 10px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .liga-liste { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; list-style: none; margin: 0; padding: 6px; min-width: 190px;
@@ -789,11 +802,36 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 @media (max-width: 899px) { html { scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom)); } }
 
 /* ---------- Sprint 27: prvi dolazak ---------- */
-.einfuehrung { margin: 8px 0 12px; }
-.einfuehrung h2 { margin: 0 0 6px; font-size: var(--fs-l); }
-.einfuehrung ol { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: var(--sp-2); }
-.einfuehrung li { display: flex; gap: var(--sp-3); align-items: baseline; }
-.einfuehrung .knopf { width: 100%; }
+/* prvo pokretanje (Willkommen.tsx): zemlja i jezik – preko cijele stranice, popis se pomiče unutar okvira (mobitel i računalo) */
+.willkommen-sloj { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: var(--sp-4); background: var(--overlay); }
+.willkommen { width: min(100%, 520px); max-height: calc(100dvh - 2 * var(--sp-4)); display: flex; flex-direction: column; gap: var(--sp-3); }
+.willkommen h2 { margin: 0; }
+.willkommen p { margin: 0; }
+.willkommen-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); overflow-y: auto; min-height: 0; padding: 2px; }
+.willkommen-izbor { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--linie);
+  border-radius: var(--r-m); background: var(--flaeche); color: var(--tinte); font: inherit; text-align: left; cursor: pointer; }
+.willkommen-izbor:hover, .willkommen-izbor:focus-visible { border-color: var(--radnja); }
+.wk-znak { font-size: 1.5rem; line-height: 1; }
+@media (max-width: 380px) { .willkommen-liste { grid-template-columns: 1fr 1fr; } }
+
+/* uvod u Lernen (LernenUvod.tsx) – isti izbori kao ekran dobrodošlice; izabrani jezik s rubom */
+.lernen-uvod { display: flex; flex-direction: column; gap: var(--sp-3); }
+.lernen-uvod h2 { margin: 0; }
+.lernen-uvod h2:focus { outline: none; }
+.lernen-uvod p { margin: 0; }
+.willkommen-izbor.an { border: 2px solid var(--radnja); }
+.lernen-uvod-tocke { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.lernen-uvod-tocke li { display: flex; gap: var(--sp-3); align-items: baseline; }
+
+/* Sprint 88: vodič kroz igru (components/Vodic.tsx) – sloj ne prima klik, samo oblačić; istaknuti element zatamnjen okvir oko njega */
+.vodic { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.vodic-fokus { position: fixed; border-radius: var(--r-m); box-shadow: 0 0 0 3px var(--gelb), 0 0 0 9999px rgba(20, 25, 27, 0.45); transition: all 0.25s ease; }
+.vodic-blase { position: fixed; left: 50%; transform: translateX(-50%); width: min(92vw, 420px); pointer-events: auto; background: var(--flaeche); color: var(--tinte);
+  border: 2px solid var(--gelb); border-radius: var(--r-l); padding: var(--sp-3); box-shadow: var(--schatten); }
+.vodic-text { margin: 0 0 var(--sp-2); font-weight: 600; }
+.vodic-zeile { display: flex; align-items: center; gap: var(--sp-3); justify-content: flex-end; }
+.vodic-zeile .leise { margin-right: auto; }
+@media (prefers-reduced-motion: reduce) { .vodic-fokus { transition: none; } }
 .info-knopf { border: 0; background: none; color: var(--leise); cursor: pointer; font: inherit; padding: 0 4px; min-width: 32px; min-height: 32px; text-transform: none; letter-spacing: 0; }
 /* 56-03 (pravilo 1.2): ⓘ i tekstualni gumbi ostaju sitni u retku, a dodirna površina je ≥ 44 px */
 .info-knopf, .link-knopf { position: relative; }
@@ -1422,6 +1460,12 @@ summary:has(.fz-logo) .sponsor .sp-name-kurz, li:has(> .fb-emoji .fz-logo) .spon
 .proslava-liste .abz { animation: none; }
 /* Sprint 37-10 (odluke Kresimira 27. 11. 2026): statistika igrača – pločice kao gumbi, jedna stranica s odjeljcima */
 .statistik { display: flex; flex-direction: column; gap: var(--sp-1); }
+/* 90-04: kartice Statistike (jedna vidljiva) i izbornik ostalih igara */
+.st-tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--linie); margin: var(--sp-2) 0 var(--sp-3); scrollbar-width: none; }
+.st-tabs::-webkit-scrollbar { display: none; }
+.st-tabs button { flex: 0 0 auto; min-height: var(--tap); padding: 0 var(--sp-3); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--leise); font: inherit; font-weight: 600; cursor: pointer; }
+.st-tabs button.an { color: inherit; border-bottom-color: var(--teal); }
+.st-ostale { min-height: var(--tap); padding: 0 var(--sp-3); border: 1px solid var(--linie); border-radius: var(--r-pill); background: var(--flaeche-2); color: inherit; font: inherit; }
 .st-abschnitt { scroll-margin-top: 84px; margin: 10px 0 6px; }
 .st-titel { font-size: var(--fs-l); margin: 0 0 8px; }
 .st-unter { font-size: var(--fs-m); margin: 14px 0 6px; display: flex; align-items: center; gap: var(--sp-2); }
@@ -1549,6 +1593,25 @@ summary:has(.fz-logo) .sponsor .sp-name-kurz, li:has(> .fb-emoji .fz-logo) .spon
 .fahrgast-seite #fg-fahrtenbuch.mehr-raster .knopf { padding: 4px 6px; min-height: var(--tap); }
 @media (min-width: 700px) { .fahrgast-seite #fg-fahrtenbuch.mehr-raster { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .fahrgast-seite .konto-box { margin: 0; }
+/* 90-01: Putnik u 6 blokova – naslov bloka i isti razmak; Profil sklopljen (ime + zavičaj, „Ändern“) */
+.fg-block { display: flex; flex-direction: column; gap: var(--sp-2); }
+.fg-block > .abschnitt-titel { margin: var(--sp-3) 0 0; }
+.fg-profil-kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.fg-profil-werte { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.fg-block .fg-heimat { border-top: 1px solid var(--linie); padding-top: var(--sp-3); }
+/* 90-17: Lernen – par materinji jezik → jezik koji se uči (jedan redak, i na 320 px) */
+.lernen-par { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--sp-2); margin: 8px 0 12px; }
+.lernen-par-feld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lernen-par-feld select { width: 100%; min-width: 0; min-height: var(--tap); padding: 6px 10px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche-2); color: inherit; font: inherit; font-weight: 600; }
+.lernen-par-pfeil { font-size: var(--fs-l); line-height: var(--tap); color: var(--leise); }
+/* 90-02: Moj napredak – 5 redaka preko cijele širine (naziv, brojka, ›) */
+.fg-napredak { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.fg-np-zeile { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: 10px 14px; border: 0; border-top: 1px solid var(--linie); background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.fg-np-zeile:first-child { border-top: 0; }
+.fg-np-zeile > span:first-child { flex: 1; min-width: 0; }
+.fg-np-zeile b { white-space: nowrap; }
+.fg-np-pfeil { color: var(--leise); }
+@media (hover: hover) { .fg-np-zeile:hover { background: var(--flaeche-2); } }
 .fahrgast-seite .fg-name-form { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
 .fahrgast-seite .fg-name-reihe { flex: 1 1 320px; gap: var(--sp-2) var(--sp-3); }
 .fahrgast-seite .fg-name-form > .zeile { gap: var(--sp-2); }
@@ -1596,6 +1659,8 @@ summary:has(.fz-logo) .sponsor .sp-name-kurz, li:has(> .fb-emoji .fz-logo) .spon
 @media (max-width: 420px) { .st-fz .fz-bild, .st-fz .fz-logo { width: 28px !important; height: 28px !important; } }
 /* Kresimir 27. 11. 2026: poveznica na Statistik na kraju Tagesbilanza */
 .bilanz-statistik { margin: 4px 0 0; text-align: center; }
+.bilanz-statistik.fg-napredak { margin: var(--sp-3) 0 0; text-align: left; } /* 90-06: dva retka kao Moj napredak */
+.es-proz-knopf { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted 2px; text-underline-offset: 4px; } /* 90-06 */
 .bilanz-statistik .link-knopf { min-height: var(--tap); font-weight: 600; }
 /* 37-12 (odluke Kresimira 27. 11. 2026): Statistik v2, kartica Aboa, moje prijave */
 @media (min-width: 560px) { .statistik .st-kacheln { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
@@ -1847,6 +1912,8 @@ button.st-k-knopf { cursor: pointer; }
 
 /* Sprint 60 (odluke Kresimira 4. 12. 2026): vožnja dana – samo „Heute ab X“, cilj na kraju */
 .fahrkarte.tag-fahrt { display: flex; flex-direction: column; gap: var(--sp-2); }
+/* 90-14: tanka crta u boji zemlje na vrhu kartice dana (bez boje – ništa) */
+.fahrkarte.tag-fahrt::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: var(--r-l) var(--r-l) 0 0; background: var(--land-a, transparent); pointer-events: none; }
 .fahrkarte.tag-fahrt::after { display: none; }
 .fahrkarte.tag-fahrt .fk-kopf { padding-bottom: var(--sp-1); border-bottom: 2px dashed var(--linie); }
 /* 73-02: naslov kartice dana u dva namjerna retka na mobitelu („Fahrt des Tages · Tag 38“ / „Eine Fahrt pro Tag ⓘ“), nikad prijelom unutar dijela */
@@ -1905,6 +1972,10 @@ a.knopf { color: inherit; text-decoration: none; display: inline-flex; align-ite
   .kacheln.breit:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kacheln.breit:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* 83-02: 10. pločica (Reisen u Putniku) – na mobitelu (3 stupca) cijeli red, na PC-u 5 + 5 */
+@media (max-width: 559px) { .kacheln.breit > :nth-child(10):last-child { grid-column: 1 / -1; } }
+a.kachel { color: inherit; text-decoration: none; }
+.kachel-icon { width: 1.4em; height: 1.4em; vertical-align: middle; }
 /* 73-06: legenda boja polja na karti (dolje desno) */
 .k-legende { position: absolute; right: 10px; bottom: 10px; margin: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-m); padding: 4px 8px; font-size: var(--fs-xs); color: var(--leise); box-shadow: var(--schatten); display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; max-width: calc(100% - 20px); }
 .kl-feld { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--linie); vertical-align: -1px; }
@@ -1921,3 +1992,29 @@ a.knopf { color: inherit; text-decoration: none; display: inline-flex; align-ite
   .pfad li:not([aria-current]) .link-knopf { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pfad li[aria-current] { flex: none; }
 }
+/* 85: Skretnica (Weiche) – kartica s tvrdnjom (povlačenje lijevo / desno), dva gumba, kratki bljesak točno / netočno */
+.weiche { display: flex; flex-direction: column; gap: var(--sp-3); width: 100%; max-width: 520px; }
+.weiche-karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-l); box-shadow: var(--schatten); padding: var(--sp-3);
+  min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-3); touch-action: pan-y; user-select: none; cursor: grab; transition: border-color 0.15s; }
+.weiche-karte.nach-links { border-color: var(--rot); }
+.weiche-karte.nach-rechts { border-color: var(--uspjeh); }
+.weiche-frage { margin: 0; font-size: var(--fs-m); line-height: 1.35; }
+.weiche-antwort { margin: 0; font-size: var(--fs-xl); font-weight: 700; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+.weiche-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.weiche-knoepfe .knopf { min-height: 52px; font-size: var(--fs-m); }
+.weiche-links { border-color: var(--rot); }
+.weiche-rechts { border-color: var(--uspjeh); }
+.weiche-spiel.w-ok .weiche-karte { border-color: var(--uspjeh); box-shadow: 0 0 0 3px var(--uspjeh); }
+.weiche-spiel.w-falsch .weiche-karte { border-color: var(--rot); box-shadow: 0 0 0 3px var(--rot); }
+.weiche-bereiche { flex-wrap: wrap; }
+.weiche-tabelle ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.weiche-tabelle li { display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--linie); padding-bottom: var(--sp-2); }
+.weiche-marken { display: flex; gap: 6px; }
+.weiche-marken i { font-style: normal; min-width: 22px; text-align: center; border-radius: var(--r-xs); }
+.weiche-marken i.r { background: var(--uspjeh); color: var(--auf-farbe); }
+.weiche-marken i.f { background: var(--rot); color: var(--auf-farbe); }
+@media (prefers-reduced-motion: reduce) { .weiche-karte { transition: none; transform: none !important; } }
+/* 85: Duell › Statistik – prekidač Klassisch · Weiche, ljestvica Skretnice */
+.dp-vrsta { margin-bottom: var(--sp-2); }
+.dp-rangliste { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.dp-rangliste li.ich { font-weight: 700; }

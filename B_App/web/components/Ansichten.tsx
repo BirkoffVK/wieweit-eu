@@ -1,5 +1,4 @@
 "use client";
-import { useSponsoren } from "@/lib/sponsoren";
 // Prikazi osim igre dana: Karte, Mehr, So funktioniert's; statistika za Fahrgast (od 04e Stammtisch i Statistik izlaze).
 // Podaci dolaze iz spremljenih rezultata u pregledniku (lib/speicher.ts); kasnije iz profila na serveru.
 import { useEffect, useState } from "react";
@@ -12,12 +11,14 @@ import { D, DE_KM2, FM, KARTE, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, prozText }
 import { ergebnisseLaden, heuteDatum, type TagesErgebnis } from "@/lib/speicher";
 import { SERVER_AKTIV, heuteLoeschen, meineFahrten, tagAnzeige } from "@/lib/server";
 import { ANSICHT_EVENT } from "./Konto";
+import { statistikOeffnen } from "./Statistik";
 import { PROSLAVA_TEST } from "./Proslava";
 import { heutigerTagFuer, speicherKeyFuer, useTestmodus } from "./spiel/allgemein";
 import { PfadZeile } from "./Pfad";
 import { Kachel } from "./ui/Kachel";
 
-import { t, tn, tx, fmtZahl, PSEUDO, uiSprache, uiSpracheSetzen } from "@/lib/texte";
+import { carobnjakStarten, carobnjaciPopis } from "./Vodic";
+import { t, tn, tx, fmtZahl, PSEUDO, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 function useErgebnisse(): TagesErgebnis[] {
   const [liste, setListe] = useState<TagesErgebnis[]>([]);
   useEffect(() => {
@@ -54,7 +55,24 @@ function useKartenDaten(): { ids: Set<string>; tage: number } | null {
   return server;
 }
 
+// 90-05: „Deine Karte“ je kartica Karte na stranici Statistika – ?ansicht=karte i ANSICHT_EVENT „karte“ vode tamo.
+// Lokalni prototip (bez servera, bez Statistike) i dalje ima zasebnu stranicu.
 export function KarteAnsicht({ nav }: { nav: React.ReactNode }) {
+  useEffect(() => {
+    if (SERVER_AKTIV) statistikOeffnen("karte");
+  }, []);
+  if (SERVER_AKTIV) return null;
+  return (
+    <main className="seite">
+      <Kopf nav={nav} />
+      <PfadZeile titel={t("pfad.deine_karte")} nurLeser />
+      <KarteInhalt />
+      <Fuss />
+    </main>
+  );
+}
+
+export function KarteInhalt() {
   const daten = useKartenDaten();
   const ids = daten?.ids ?? new Set<string>();
   const tage = daten?.tage ?? 0;
@@ -68,9 +86,7 @@ export function KarteAnsicht({ nav }: { nav: React.ReactNode }) {
     .filter((x) => x.n > 0)
     .sort((a, b) => b.e / b.n - a.e / a.n || a.name.localeCompare(b.name));
   return (
-    <main className="seite">
-      <Kopf nav={nav} />
-      <PfadZeile titel={t("pfad.deine_karte")} nurLeser />
+    <>
       <div className="karte-rahmen">
         <Karte netz={D.netz} felder={D.felder} zustand={{ hin: ids }} pfad={null} kamera="ganz" />
         {/* 73-06: legenda – ista boja kao „heute erobert“ u Tagesbilanzu */}
@@ -110,8 +126,7 @@ export function KarteAnsicht({ nav }: { nav: React.ReactNode }) {
           {t("karte.felder_zuordnung")}
         </details>
       </section>
-      <Fuss />
-    </main>
+    </>
   );
 }
 
@@ -207,6 +222,19 @@ export function RegelnAnsicht({ nav }: { nav: React.ReactNode }) {
           <li>{t("regeln.r3")}</li>
           <li>{t("regeln.r4")}</li>
         </ol>
+        {/* 88-07: ❓ – svi uključeni čarobnjaci; svaki ispočetka na svom ekranu */}
+        <h2 className="abschnitt-titel">{t("vodic.popis")}</h2>
+        <div className="chips vodic-popis">
+          {carobnjaciPopis().map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => carobnjakStarten(c.id, (a) => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: a })))}
+            >
+              {t(`vodic.n_${c.id}` as TextKey)}
+            </button>
+          ))}
+        </div>
         <button className="knopf haupt" onClick={zumSpiel}>
           {t("regeln.zurueck_zum_spiel")}
         </button>
@@ -360,22 +388,9 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
           </>
         )}
 
-        {/* Sprint 27 (A5): ponuda sponzorskih mjesta */}
-        <WerbenZeile />
+        {/* Sprint 27 (A5): ponuda sponzorskih mjesta – 90-03: u podnožju (Teile.tsx Fuss) */}
     </>
   );
 }
 
 // Sprint 27 (A5): „Werben bei Wie weit?“ – poveznica iz content/sponsoren.yaml (kontakt_url)
-function WerbenZeile() {
-  const d = useSponsoren(SPIEL_ID);
-  if (!d?.kontakt_url) return null;
-  return (
-    <div className="mehr-reihe abstand">
-      <h3>{t("mehr.werben")}</h3>
-      <a className="knopf" href={d.kontakt_url} target="_blank" rel="noopener noreferrer">
-        {t("mehr.sponsor_werden")}
-      </a>
-    </div>
-  );
-}

@@ -1,6 +1,6 @@
 // Sprint 63-06 / 63-06c (odluke Kresimira 4./5. 12. 2026): zajednička logika prijevoda – prompt (jezično neutralan, isti za svaki model)
 // i provjera odgovora po šiframa. Koriste je Übersetzung › Einzeln (kopiranje u chat) i Übersetzung › Batch (izvoz / povrat datoteka).
-// Pravila prompta: A_Doku/AC_Sprint/63_Sprint_Jedinstvene_sifre_sadrzaja.md › „Pravila prompta za prijevod“.
+// Pravila prompta: A_Doku/AC_Sprint/ZZ_kasnije/63_Sprint_Jedinstvene_sifre_sadrzaja.md › „Pravila prompta za prijevod“.
 // 63-06d: Lernen (vlastiti paket W/S/F prema pilotu es-ES – content/lernen/PROMPT_prijevod_jezika.md) – lernPromptBauen / lernPruefen.
 // 64-03c: rečenice kolodvora (netzPromptBauen; provjera = pruefen) – nazivi mjesta iz popisa naziva ciljnog jezika, pozdrav se ne prevodi.
 // 65-00c: tekstovi sučelja igre / admina (uiPromptBauen / uiPruefen) – zamjene {…} i oblici množine ciljnog jezika.

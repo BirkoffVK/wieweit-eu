@@ -28,7 +28,7 @@ const PUNKTE: ({ id: Ansicht; reisen?: undefined } | { id: "reisen"; reisen: tru
   { id: "heute" },
   { id: "ligen" },
   { id: "duell" },
-  { id: "reisen", reisen: true },
+  // 83-01 (Kresimir 12. 12. 2026): Reisen izlazi iz navigacije (4 gumba) – ulaz je pločica u Putniku (Fahrgast.tsx)
   // Sprint 52: Lernen u navigaciji (izravno i ?ansicht=lernen)
   ...(LERNEN_IN_NAVI ? [{ id: "lernen" as Ansicht }] : []),
   // Odluka Kresimira 26. 11. 2026: „Mehr“ izlazi iz navigacije (sadržaj je u zaglavlju i na dnu Fahrgasta)

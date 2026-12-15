@@ -45,7 +45,7 @@ import {
   type Umgebung,
 } from "./seiten";
 import { t as T, aktuelleSprache, mitUiSprache, texteVorbereiten, uiAusAnfrage } from "./texte";
-import { bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitKarta, uiFuerBahnhof } from "./sprachpfad";
+import { bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitKarta, pfadHatKarta, uiFuerBahnhof, uiFuerKarta } from "./sprachpfad";
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
 export interface Env {
@@ -78,13 +78,16 @@ async function zoneMelden(req: Request, env: Env): Promise<Response> {
 }
 
 // 57-05: Reisen po glavnoj igri (prefiks = spiele.pfad); kolodvori i Erfolgi ostaju zajednički na /de/
-const TAG = /^(\/[a-z]{2}\/)reisen\/(\d{4}-\d{2}-\d{2})(\/?)$/;
-const REISEN = /^(\/[a-z]{2}\/)reisen(\/archiv)?(\/?)$/;
+// 87-09: i putanje igara s crticom – zajednička vožnja (/de-zaj/), Interrail (/ir-dach/)
+const TAG = /^(\/[a-z]{2}(?:-[a-z0-9]{2,8})?\/)reisen\/(\d{4}-\d{2}-\d{2})(\/?)$/;
+const REISEN = /^(\/[a-z]{2}(?:-[a-z0-9]{2,8})?\/)reisen(\/archiv)?(\/?)$/;
 const ERFOLG = /^\/de\/erfolge\/([a-z0-9_]{2,40})(\/?)$/; // Sprint 37-08
-// 78-00j: slike sadržaja (rub i „geheim“ ostaju datoteke igre – dizajn, ne sadržaj)
-const BILD = /^\/(erfolge|fahrzeuge)\/([a-z0-9_-]{1,60})\.webp$/;
-async function bildAusStorage(env: Env, ctx: ExecutionContext, bucket: string, ime: string): Promise<Response> {
-  const kljuc = new Request(`${env.SUPABASE_URL}/storage/v1/object/public/${bucket}/${ime}.webp`);
+// 78-00j: slike sadržaja (rub i „geheim“ ostaju datoteke igre – dizajn, ne sadržaj); 82-02: ikone kategorija (bucket kategorien); 90-10: znakovi igara (bucket znakovi)
+const BILD = /^\/(erfolge|fahrzeuge|kategorien|znakovi)\/([a-z0-9_-]{1,60})\.webp$/;
+// 86-02: krajolici su SVG (samo <path class="k1…ks"> – boje daje igra), ostalo WebP
+const KRAJOLIK = /^\/krajolici\/([A-Z]{2}(?:-[a-z_]{1,30})?)\.svg$/;
+async function bildAusStorage(env: Env, ctx: ExecutionContext, bucket: string, ime: string, endung: "webp" | "svg" = "webp"): Promise<Response> {
+  const kljuc = new Request(`${env.SUPABASE_URL}/storage/v1/object/public/${bucket}/${ime}.${endung}`);
   const cache = caches.default;
   const stari = await cache.match(kljuc);
   if (stari) return stari;
@@ -92,7 +95,7 @@ async function bildAusStorage(env: Env, ctx: ExecutionContext, bucket: string, i
   if (!r.ok) return new Response("not found", { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
   // sat vremena: zamijenjena slika u adminu vidi se najkasnije za sat
   const odgovor = new Response(r.body, {
-    headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" },
+    headers: { "Content-Type": endung === "svg" ? "image/svg+xml" : "image/webp", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" },
   });
   ctx.waitUntil(cache.put(kljuc, odgovor.clone()));
   return odgovor;
@@ -260,7 +263,8 @@ export default {
     ]);
     const keks = uiAusAnfrage(req);
     const karta = kartaAusPfad(pfad);
-    const ui = bahnhofPfad().test(pfad) ? uiFuerBahnhof(karta, keks) : keks;
+    // 84-03: stranice karte (Reisen, kolodvori, ljuska igre) samo na jezicima te zemlje; ostale (impressum …) po kolačiću
+    const ui = pfadHatKarta(pfad) ? uiFuerKarta(karta, keks) : bahnhofPfad().test(pfad) ? uiFuerBahnhof(karta, keks) : keks;
     await texteVorbereiten(env, ui).catch(() => {});
     return mitUiSprache(ui, () => mitKarta(karta, () => anfrage(req, env, ctx, ui, keks)));
   },
@@ -274,6 +278,8 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     // 78-00j: ikone Erfolga i slike vozila iz Storagea (bucketi erfolge / fahrzeuge, upis u adminu) – ista adresa kao dosadašnje datoteke igre
     const bild = pfad.match(BILD);
     if (bild) return bildAusStorage(env, ctx, bild[1], bild[2]);
+    const krajolik = pfad.match(KRAJOLIK);
+    if (krajolik) return bildAusStorage(env, ctx, "krajolici", krajolik[1], "svg");
     // 44-04: poddomena-ulaz → glavna domena i putanja igre; „/“ → igra jezika (upit ostaje: ?duell=, ?einladung=, ?ansicht=, prijava)
     const ulaz = einstieg(url.hostname);
     if (ulaz) return umleiten(`https://${domain()}${ulaz}${url.search}`);

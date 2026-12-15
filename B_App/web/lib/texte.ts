@@ -181,13 +181,22 @@ export async function texteNeuLaden(): Promise<void> {
   await spracheBereit(SPIEL_SPRACHE);
 }
 
-/** Pri pokretanju igre: izabrani jezik sučelja iz preglednika + jezik igre (učitani prije prvog prikaza). */
-export async function spracheBereit(spielSprache?: string): Promise<void> {
+// 84-01 (Kresimir 12. 12. 2026): jezik sučelja slijedi zemlju – igra dopušta samo svoje jezike sučelja (igre.json „sprachen“).
+// Izbor iz preglednika vrijedi samo ako ga igra ima (Švicarska: de-CH / fr-CH / it-CH); inače jezik igre. Izbor ostaje spremljen
+// (povratak u Švicarsku vraća francuski). Pseudo-jezik xx (Testmodus) uvijek.
+let ERLAUBT: string[] = [];
+const erlaubt = (s: string) => !s || s === PSEUDO || !ERLAUBT.length || ERLAUBT.includes(s);
+/** 84-02: jezici sučelja aktivne igre (izbor jezika samo kad ih je više). */
+export const spielSprachen = () => ERLAUBT;
+
+/** Pri pokretanju igre: izabrani jezik sučelja iz preglednika (ako ga igra dopušta) + jezik igre (učitani prije prvog prikaza). */
+export async function spracheBereit(spielSprache?: string, sprachen?: string[]): Promise<void> {
+  ERLAUBT = sprachen ?? [];
+  let gespeichert = "";
   try {
-    UI = localStorage.getItem(UI_SPEICHER) ?? "";
-  } catch {
-    UI = "";
-  }
+    gespeichert = localStorage.getItem(UI_SPEICHER) ?? "";
+  } catch {}
+  UI = erlaubt(gespeichert) ? gespeichert : "";
   await Promise.all([spracheLaden(UI), spracheLaden(spielSprache), deFrisch()]);
   neuBerechnen();
   // 73-03: statični export ima naslov na njemačkom (layout pri buildu) – naslov kartice preglednika na jeziku sučelja
@@ -195,7 +204,8 @@ export async function spracheBereit(spielSprache?: string): Promise<void> {
 }
 
 /** Igrač bira jezik sučelja ("" = jezik igre, "xx" = pseudo-jezik za testere). Igra se iznova učita. */
-export function uiSpracheSetzen(s: string) {
+/** ziel: adresa koja se otvori umjesto osvježavanja (ekran dobrodošlice – igra i jezik odjednom) */
+export function uiSpracheSetzen(s: string, ziel?: string) {
   try {
     if (s) localStorage.setItem(UI_SPEICHER, s);
     else localStorage.removeItem(UI_SPEICHER);
@@ -203,7 +213,8 @@ export function uiSpracheSetzen(s: string) {
   document.cookie = s
     ? `${UI_COOKIE}=${encodeURIComponent(s)}; path=/; max-age=31536000; SameSite=Lax`
     : `${UI_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
-  window.location.reload(); // rijetka radnja: cijela igra iznova, svi tekstovi dosljedno na novom jeziku
+  if (ziel) window.location.assign(ziel);
+  else window.location.reload(); // rijetka radnja: cijela igra iznova, svi tekstovi dosljedno na novom jeziku
 }
 
 // ---------- tekstovi ----------

@@ -35,7 +35,9 @@ export const kartaVon = (id: string): string => (spiele().find((s) => inhalt().o
 /** karta iz adrese (prvi dio putanje), inače karta zadane igre */
 export const kartaAusPfad = (pfad: string): string => {
   const k = pfad.split("/")[1] ?? "";
-  return bahnhofBasen()[k] || spiele().some((s) => s.karta?.toLowerCase() === k) ? k : standardKarta();
+  if (bahnhofBasen()[k] || spiele().some((s) => s.karta?.toLowerCase() === k)) return k;
+  // 87-09: putanja igre koja nije karta (zajednička vožnja /de-zaj/) → karta te igre
+  return spiele().find((s) => s.pfad === `/${k}/`)?.karta?.toLowerCase() ?? standardKarta();
 };
 
 const KARTA = new AsyncLocalStorage<string>(); // karta ovog zahtjeva
@@ -49,5 +51,16 @@ export const bahnhofBasis = (karta = aktuelleKarta()) => {
 };
 /** karta adrese kolodvora (de / hr / gb …); stara jezična adresa /en/station/ → null */
 export const basisKarta = (basis: string): string | null => Object.entries(bahnhofBasen()).find(([, p]) => p === basis)?.[0] ?? null;
+/** 84-03 (Kresimir 12. 12. 2026: jezik slijedi zemlju): jezici sučelja karte = jezici njezinih igara (Švicarska: de-CH, fr-CH, it-CH) */
+export const kartaSprachen = (karta = aktuelleKarta()): string[] => [
+  ...new Set(spiele().filter((s) => s.karta?.toLowerCase() === karta).flatMap((s) => s.sprachen ?? (s.sprache ? [s.sprache] : []))),
+];
+/** 84-03: adresa karte (/hr/reisen/, /hr/kolodvor/ …) – kolačić vrijedi samo ako je jezik te karte (xx za testere), inače jezik karte */
+export const uiFuerKarta = (karta: string, ui: string): string => (ui && (ui === "xx" || kartaSprachen(karta).includes(ui)) ? ui : kartaUi(karta) || "de-DE");
+/** prvi dio adrese je karta (/hr/…, /gb/station/…) */
+export const pfadHatKarta = (pfad: string): boolean => {
+  const k = pfad.split("/")[1] ?? "";
+  return !!bahnhofBasen()[k] || spiele().some((s) => s.karta?.toLowerCase() === k || s.pfad === `/${k}/`); // 87-09: i /de-zaj/
+};
 /** jezik sučelja stranice kolodvora: kolačić posjetitelja, inače jezik karte */
 export const uiFuerBahnhof = (karta: string, ui: string): string => ui || kartaUi(karta) || "de-DE";

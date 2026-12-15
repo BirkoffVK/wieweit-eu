@@ -7,12 +7,15 @@ import { useAdmin } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import Raspored from "./Raspored";
 import RasporedSve from "./RasporedSve";
+import ZajednickiPlan from "./ZajednickiPlan";
 
 export default function Spielplan() {
   const { ich, spiel } = useAdmin();
   const spiele = spiel ? ich.spiele.filter((s) => s.id === spiel) : ich.spiele;
   return (
     <Gruppe bereich="inhalte">
+      {/* 87-08: plan zajedničke Vožnje (isti za sve zajedničke igre) */}
+      <ZajednickiPlan />
       {spiele.length > 1 && <RasporedSve />}
       {spiele.map((s) => (
         <div key={s.id} className="a-stapel">

@@ -10,19 +10,18 @@ import { Tipp } from "./Tipp";
 import { PfadZeile } from "./Pfad";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
-import { ANSICHT_EVENT, KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoDialogWunschHolen } from "./Konto";
-import { MehrTeil, RegelnKnopf, StatistikTeil, type FahrtZeile } from "./Ansichten";
-import Fahrtenbuch, { type FahrtbuchZeile } from "./Fahrtenbuch";
+import { KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoDialogWunschHolen } from "./Konto";
+import { MehrTeil, RegelnKnopf, StatistikTeil } from "./Ansichten";
+import { type FahrtbuchZeile } from "./Fahrtenbuch";
 import { AboTeil } from "./Abo";
-import { ErfolgeTeil } from "./Erfolge";
+import { erfolgeOeffnen } from "./Erfolge";
 import { FahrgastFahrscheine } from "./Fahrscheine";
 import { statistikOeffnen } from "./Statistik";
-import { AboKarte, MeldungenKarte } from "./FahrgastKarten";
-import { ABO_EVENT } from "@/lib/abo";
+import { AboKarte } from "./FahrgastKarten";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
-import { D, SPIEL_ID, landProzText, prozText } from "@/lib/spieldaten";
-import { L, LIGEN, flagge, ligaLaden, ligaName, meineSpieleSetzen, type Liga } from "@/lib/liga";
+import { D, landProzText } from "@/lib/spieldaten";
+import { L, LIGEN, ligaName, meineSpiele, meineSpieleSetzen, type Liga } from "@/lib/liga";
 import { heimatLaden, laender, laenderLaden, landName, regionName, type OrtEintrag } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
@@ -31,7 +30,6 @@ import {
   kontoLaden,
   kontoLoeschen,
   meineFahrten,
-  meinArchiv,
   profilLaden,
   profilSpeichern,
   onlineEinstellen,
@@ -40,18 +38,25 @@ import {
   zadanoIme,
   meinStatus,
   meineLigen,
+  meinFortschritt,
+  type MeinFortschritt,
   type Konto,
   type MeineFahrt,
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, spielSprache, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtDatum, fmtZahl, uiSpracheSetzen } from "@/lib/texte";
 import ThemeSchalter from "./ThemeSchalter";
 import KlangSchalter from "./KlangSchalter";
-import { SprachOptionen, spracheWaehlen, useSprachListe } from "./SprachKnopf";
-import { mutterspracheGesetzt, mutterspracheSetzen } from "@/lib/lernen";
+import SprachKnopf from "./SprachKnopf";
 import { useVersionSperre } from "@/lib/version";
 import { bahnhofPfad } from "./BahnhofLink";
+import { animacijaSetzen, useAnimacijaGesetzt } from "@/lib/pozadina";
+import { SpielZnak } from "./SpielZnak";
+import { SpielOptionen } from "./SpielOptionen";
+import { vodicNeu } from "./Vodic";
+import { ANSICHT_EVENT } from "./Konto";
+import { reisenUrl } from "./Navi";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 // Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
 type ProfilTeil = Partial<Omit<Profil, "fahrgast_nr">>;
@@ -60,7 +65,6 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
   const [profil, setProfil] = useState<Profil | null>(null);
   const [konto, setKonto] = useState<Konto | null>(null);
   const [fahrten, setFahrten] = useState<MeineFahrt[] | null>(null);
-  const [archiv, setArchiv] = useState(false); // 06a: pravo na detalje starijih vožnji
   const [fehler, setFehler] = useState<string | null>(null);
   const [kontoOffen, setKontoOffen] = useState(false);
   // dijalog „Konto“ otvaraju i poveznice s drugih mjesta (npr. „Jetzt anmelden“) – bereichZeigen("konto" | "abo" | "daten")
@@ -85,13 +89,7 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
     meineFahrten()
       .then(setFahrten)
       .catch(() => setFahrten([]));
-    const archivLaden = () =>
-      meinArchiv()
-        .then(setArchiv)
-        .catch(() => setArchiv(false));
-    archivLaden();
-    window.addEventListener(ABO_EVENT, archivLaden); // 06b: nakon probe/kupnje Fahrtenbuch se otvara bez osvježavanja
-    return () => window.removeEventListener(ABO_EVENT, archivLaden);
+    // 90-05: pravo na arhivu (putni dnevnik) čita stranica Statistika
   }, []);
 
   return (
@@ -99,24 +97,11 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
       <Kopf nav={nav} />
       <section className="karte-text">
         {/* Test 24. 11. 2026 (Kresimir): Spitzname desno u retku naslova; „✓ angemeldet“ maknut (kvačica je u zaglavlju) */}
-        <PfadZeile
-          titel={t("pfad.fahrgast")}
-          rechts={
-            SERVER_AKTIV && profil ? (
-              <>
-                <b>{anzeigeName(profil)}</b>
-                {/* Test 24. 11. 2026 (odluka Kresimira): Konto, Abo, Zahlung & Rechnungen i podaci u dijalogu */}
-                {/* Test 24. 11. 2026 (Kresimir): „Konto & Abo“ zeleno, isti zeleni kao gumb stanja Aboa u dijalogu */}
-                <button className="knopf klein gruen" onClick={() => setKontoOffen(true)} aria-haspopup="dialog">
-                  {t("fahrgast.konto_abo")}
-                </button>
-              </>
-            ) : null
-          }
-        />
-        <EinstellungenZeile />
+        {/* 90-01: u retku naslova samo ime igrača; „Konto & Abo“ je blok 6 */}
+        <PfadZeile titel={t("pfad.fahrgast")} rechts={SERVER_AKTIV && profil ? <b>{anzeigeName(profil)}</b> : null} />
         {!SERVER_AKTIV ? (
           <>
+            <EinstellungenZeile />
             <p className="leise">{t("fahrgast.lokal")}</p>
             <StatistikTeil />
             <h2 className="abschnitt-titel">{t("fahrgast.hilfe")}</h2>
@@ -129,28 +114,40 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
             {/* Test 24. 11. 2026 (odluke Kresimira): bez trake skokova i bez naslova s objašnjenjima – stranica je kraća.
                 Redoslijed: kartica bodova (→ stranica Erfolge) · 6 liga (2 × 3) · Fahrtenbuch i Bilanz odabrane lige · Profil … */}
             {fehler && <p className="meldung">{fehler}</p>}
-            <div id="fg-erfolge">
-              <ErfolgeTeil karte />
-            </div>
-            {/* 37-12 (odluka Kresimira 27. 11. 2026): kartica Aboa – Abo / proba: sadržaj i Verwalten; Konto: mirna ponuda */}
-            <AboKarte onAbo={() => setKontoOffen(true)} />
-            {/* Sprint 37-05 (odluka Kresimira 26. 11. 2026: „pregledi svugdje“): Fahrscheine i Gruppenfahrscheine */}
-            <div id="fg-fahrscheine">
-              <FahrgastFahrscheine />
-            </div>
-            {fahrten ? <FahrtenTeil fahrten={fahrten} archiv={archiv} /> : <p className="leise">{t("allgemein.laedt")}</p>}
-            {/* 37-12: moje prijave odgovora (samo kad ih ima) */}
-            <MeldungenKarte />
+            {/* 90-01 (Kresimir 12. 12. 2026: „Putnik je nepregledan“): 6 blokova – 1 Moje igre · 2 Moj napredak · 3 Vozne karte · 4 Profil ·
+                5 Postavke · 6 Račun i pretplata. Statistika (gumbi igara, putni dnevnik, pločice, prijave odgovora) privremeno ispod – seli u 90-04 … 90-05. */}
             {!profil && !fehler && <p className="leise">{t("allgemein.laedt")}</p>}
             {profil && (
-              <>
-                <NameTeil profil={profil} setProfil={setProfil} />
-                <HeimatTeil profil={profil} setProfil={setProfil} />
+              <FgBlock titel={t("fahrgast.moje_igre")} tipp={t("tipp.moje_igre")}>
                 <SpracheTeil profil={profil} setProfil={setProfil} />
-              </>
+              </FgBlock>
             )}
-            {/* Test 24. 11. 2026: Konto, Abo i podaci više nisu na dnu – u dijalogu „Konto“ (gumb gore); „Hilfe“ maknuta */}
+            <FgBlock titel={t("fahrgast.napredak")} id="fg-erfolge">
+              <NapredakBlock fahrten={fahrten} />
+            </FgBlock>
+            {/* Sprint 37-05 (odluka Kresimira 26. 11. 2026: „pregledi svugdje“): Fahrscheine i Gruppenfahrscheine */}
+            <FgBlock titel={t("fahrscheine.titel")} id="fg-fahrscheine">
+              <FahrgastFahrscheine />
+            </FgBlock>
+            {profil && (
+              <FgBlock titel={t("fahrgast.profil")}>
+                <ProfilBlock profil={profil} setProfil={setProfil} />
+              </FgBlock>
+            )}
+            <FgBlock titel={t("fahrgast.postavke")}>
+              <EinstellungenZeile />
+            </FgBlock>
+            {/* 37-12: kartica Aboa (stanje) + „Konto & Abo“ (dijalog: prijava, Abo, Zahlung & Rechnungen, podaci) */}
+            <FgBlock titel={t("fahrgast.konto_abo")}>
+              <AboKarte onAbo={() => setKontoOffen(true)} ohneLinks />
+              <div className="zeile">
+                <button className="knopf gruen" onClick={() => setKontoOffen(true)} aria-haspopup="dialog">
+                  {t("fahrgast.konto_abo")}
+                </button>
+              </div>
+            </FgBlock>
             {kontoOffen && <KontoDialog anonym={konto?.anonym ?? true} zu={() => setKontoOffen(false)} />}
+            {/* 90-05: putni dnevnik, pločice, karta i prijave odgovora su na stranici Statistika */}
           </>
         )}
         {/* 26. 11. 2026 (odluka Kresimira): iz bivše stranice „Mehr“ – razvojni alati (Testmodus) i „Sponsor werden“ */}
@@ -158,6 +155,91 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
       </section>
       <Fuss />
     </main>
+  );
+}
+
+// 90-01: blok Putnika – kratak naslov (h2.abschnitt-titel) i sadržaj; isti razmak za svih 6 blokova
+function FgBlock({ titel, tipp, id, children }: { titel: string; tipp?: string; id?: string; children: React.ReactNode }) {
+  return (
+    <section className="fg-block" id={id}>
+      <h2 className="abschnitt-titel">
+        {titel}
+        {tipp && <Tipp text={tipp} label={t("tipp.was_ist", { name: titel })} />}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+// 90-02: Moj napredak – 5 redaka (naziv lijevo, jedna brojka desno, ›): Erfolgi i bodovi · Statistika · putni dnevnik · moja karta · putovanja.
+// Brojke iz podataka koje Putnik već ima (vožnje) + mein_fortschritt; bez podatka redak bez brojke. Putni dnevnik i karta do 90-05 vode na dosadašnja mjesta.
+function NapredakBlock({ fahrten }: { fahrten: MeineFahrt[] | null }) {
+  const [f, setF] = useState<MeinFortschritt | null>(null);
+  useEffect(() => {
+    meinFortschritt()
+      .then(setF)
+      .catch(() => setF(null));
+  }, []);
+  const offiziell = (fahrten ?? []).filter((x) => !x.superseded_at && x.hin_result);
+  const zadnja = offiziell.map((x) => x.datum).filter(Boolean).sort().pop();
+  const meine = (fahrten ?? []).filter((x) => x.spiel === L.id);
+  const karta = meine.length ? landProzText(bilanz(meine, L).proz) : null;
+  const zeile = (naziv: string, wert: string | null, onClick: () => void) => (
+    <button type="button" className="fg-np-zeile" onClick={onClick}>
+      <span>{naziv}</span>
+      {wert && <b>{wert}</b>}
+      <span className="fg-np-pfeil" aria-hidden>
+        ›
+      </span>
+    </button>
+  );
+  return (
+    <div data-vodic="napredak" className="kasten fg-napredak">
+      {zeile(
+        t("fahrgast.np_erfolge"),
+        f ? t("bp.kopf", { punkte: t("bp.n_bahnpunkte", { n: fmtZahl(f.summe) }), stufe: String(f.stufe.nr) }) : null,
+        () => erfolgeOeffnen("erfolge")
+      )}
+      {zeile(t("pfad.statistik"), fahrten ? fmtZahl(offiziell.length) : null, () => statistikOeffnen())}
+      {zeile(t("fahrgast.np_dnevnik"), zadnja ? fmtDatum(`${zadnja}T12:00:00Z`, { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" }) : null, () => statistikOeffnen("kalender"))}
+      {zeile(t("pfad.deine_karte"), karta, () => statistikOeffnen("karte", L.id))}
+      <a className="fg-np-zeile" href={reisenUrl(L.id)}>
+        <span>{t("navi.reisen")}</span>
+        <span className="fg-np-pfeil" aria-hidden>
+          ›
+        </span>
+      </a>
+    </div>
+  );
+}
+
+// 90-01: Profil – sklopljeno pokazuje nadimak i zavičaj; „Ändern“ otvara ime, prekidače i zavičaj (gumb sa stanjem, ne <details> – iPhone)
+function ProfilBlock({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
+  const [offen, setOffen] = useState(false);
+  const station = profil.heimat_station ? D.netz.orte.find((o) => o.id === profil.heimat_station)?.name : null;
+  const heimat = [station, profil.heimat_ort].filter(Boolean).join(" · ");
+  return (
+    <div className="kasten konto-box" id={offen ? undefined : "fg-name"}>
+      <div className="fg-profil-kopf">
+        <span className="fg-profil-werte">
+          <b>{anzeigeName(profil)}</b>
+          {heimat && (
+            <span className="leise klein" id={offen ? undefined : "fg-heimat"}>
+              📍 {heimat}
+            </span>
+          )}
+        </span>
+        <button className="knopf klein" type="button" aria-expanded={offen} onClick={() => setOffen(!offen)}>
+          {offen ? t("allgemein.schliessen") : t("fahrgast.profil_aendern")}
+        </button>
+      </div>
+      {offen && (
+        <>
+          <NameTeil profil={profil} setProfil={setProfil} />
+          <HeimatTeil profil={profil} setProfil={setProfil} />
+        </>
+      )}
+    </div>
   );
 }
 
@@ -190,7 +272,7 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
   // (Entfernen = opet zadano ime „Gast-…“)
   return (
     <>
-      <div className="kasten konto-box abstand" id="fg-name">
+      <div className="konto-box" id="fg-name">
         <form className="fg-name-form" onSubmit={(e) => speichern(wert.trim() || null, e)}>
           <div className="fg-name-reihe">
           <input
@@ -279,67 +361,39 @@ function PrivatSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: 
   );
 }
 
+// 90-03: isti izgled kao Dunkel / Ton (gumb-prekidač)
+function AnimacijaSchalter() {
+  const an = useAnimacijaGesetzt();
+  return (
+    <button className={an ? "knopf schalter an" : "knopf schalter"} onClick={() => animacijaSetzen(!an)} aria-pressed={an}>
+      {t("fahrgast.animation")}
+    </button>
+  );
+}
+
 // ---------- 45-03: jezik sučelja i tema na vrhu Fahrgasta (odluka Kresimira 1. 12. 2026: pristupačno; u zaglavlju je samo jezik) ----------
 // Sprint 52 (odluka Kresimira 2. 12. 2026): tri jezika igrača – materinji (s kojeg uči u Lernenu; zadano = sučelje, uvijek promjenjiv),
 // sučelje (gumbi, tekstovi) i jezik pitanja (igra: pitanja + karta – „Meine Spiele“ ispod)
 function EinstellungenZeile() {
-  const liste = useSprachListe();
-  const [laeuft, setLaeuft] = useState(false);
-  const [mutter, setMutter] = useState(() => mutterspracheGesetzt());
-  const ui = uiSprache() === PSEUDO ? "" : uiSprache();
-  // 72-05: zadane opcije kažu koji je to jezik („Wie die Oberfläche (Hrvatski)“) – bez kruga „kao sučelje / kao igra“
-  const wieUi = `${t("fahrgast.mutter_wie_ui")} (${sprachName(aktuelleSprache())})`;
-  const wieSpiel = `${t("fahrgast.ui_wie_spiel")} · ${sprachName(spielSprache())}`; // 73-03: bez dvostrukih zagrada („Wie das Spiel (Deutsch (Deutschland))“)
-  const uiFeld = liste.length > 1 && (
-    <label className="fg-feld">
-      <span>
-        {t("fahrgast.ui_sprache")}
-        <Tipp text={t("tipp.ui_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.ui_sprache") })} />
-      </span>
-      <select
-        value={ui}
-        disabled={laeuft}
-        onChange={(e) => {
-          setLaeuft(true);
-          spracheWaehlen(e.target.value);
+  // 84-02 (Kresimir 12. 12. 2026): jezik sučelja slijedi zemlju – izbor samo u zemlji s više jezika (isti izbornik kao u zaglavlju)
+  // 90-03: materinji jezik (Lernen) je u Lernenu; ovdje tamno - zvuk - animacija (🔊 više nije u zaglavlju)
+  return (
+    <div data-vodic="einstellungen" className="kasten konto-box fg-einstellungen" id="fg-einstellungen">
+      <SprachKnopf feld />
+      <ThemeSchalter text />
+      <KlangSchalter text />
+      {/* 86-03: animacija pozadine (točkica na karti dana stalno kruži) – igrač je može ugasiti */}
+      <AnimacijaSchalter />
+      {/* Kresimir 13. 12. 2026: vodič kroz igru ponovno (i u ❓) */}
+      <button
+        className="knopf"
+        onClick={() => {
+          vodicNeu();
+          window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "heute" }));
         }}
       >
-        <option value="">{wieSpiel}</option>
-        <SprachOptionen liste={liste} />
-      </select>
-    </label>
-  );
-  return (
-    <div className="kasten konto-box fg-einstellungen" id="fg-einstellungen">
-      {/* 72-05: jedan izbornik jezika na vidiku; materinji jezik (Lernen) i jezik pitanja pod „Weitere Spracheinstellungen“ */}
-      {uiFeld}
-      <ThemeSchalter text />
-      {/* 72-07: na mobitelu (< 400 px) 🔊 nije u zaglavlju – ovdje je uvijek */}
-      <KlangSchalter text />
-      {liste.length > 1 && (
-        <details className="fg-sprache-mehr">
-          <summary>{t("fahrgast.sprache_mehr")}</summary>
-      {liste.length > 1 && (
-        <label className="fg-feld">
-          <span>
-            {t("fahrgast.muttersprache")}
-            <Tipp text={t("tipp.muttersprache")} label={t("tipp.was_ist", { name: t("fahrgast.muttersprache") })} />
-          </span>
-          <select
-            value={mutter}
-            onChange={(e) => {
-              mutterspracheSetzen(e.target.value);
-              setMutter(e.target.value);
-            }}
-          >
-            <option value="">{wieUi}</option>
-            <SprachOptionen liste={liste} />
-          </select>
-        </label>
-      )}
-      {/* 77-08 (Kresimir 10. 12. 2026): jezik pitanja nije zaseban izbor – dolazi iz igre (karta + jezik pitanja), igre se biraju u „Meine Spiele“ */}
-        </details>
-      )}
+        {t("vodic.neu")}
+      </button>
     </div>
   );
 }
@@ -354,9 +408,9 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
   const [meldung, setMeldung] = useState<string | null>(null);
   const haupt = LIGEN.filter((s) => s.art === "haupt");
   const gewaehlt = (profil.spiele ?? []).map((id) => haupt.find((s) => s.id === id)).filter((s): s is (typeof haupt)[number] => !!s);
-  const meine = gewaehlt.length ? gewaehlt : haupt.slice(0, 1);
+  const meine = gewaehlt.length ? gewaehlt : meineSpiele(); // 89: bez izbora tri zadane igre
   const weitere = haupt.filter((s) => !meine.includes(s));
-  // 77-08 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja – „Hrvatska · hrvatski“ (lib/liga.ts ligaName)
+  // 77-08: igra = karta + jezik pitanja; 14. 12. 2026: naziv samo zemlja („Hrvatska“), jezik samo za CH, CA, BE (lib/liga.ts ligaName)
   const name = (s: (typeof haupt)[number]) => ligaName(s);
 
   async function speichern(ui: string | null, spiele: string[]) {
@@ -375,16 +429,16 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
   }
 
   return (
-    <div className="kasten konto-box abstand" id="fg-sprache">
+    <div data-vodic="moje-igre" className="kasten konto-box" id="fg-sprache">
+      {/* 90-01: naslov „Moje igre“ (s ⓘ) nosi blok iznad */}
       <div className="fg-feld">
-        <span>
-          {t("fahrgast.meine_spiele")}
-          <Tipp text={t("tipp.meine_spiele")} label={t("tipp.was_ist", { name: t("fahrgast.meine_spiele") })} />
-        </span>
         <ul className="fg-spiele">
           {meine.map((s) => (
             <li key={s.id}>
-              <span aria-hidden="true">{flagge(s.sprache)}</span> {name(s)}
+              <span aria-hidden="true">
+                <SpielZnak s={s} />
+              </span>{" "}
+              {name(s)}
               {meine.length > 1 && (
                 <button
                   className="link-knopf"
@@ -407,11 +461,7 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
             onChange={(e) => e.target.value && speichern(profil.ui_sprache ?? null, [...meine.map((x) => x.id), e.target.value])}
           >
             <option value="">{t("fahrgast.spiel_dazu")}</option>
-            {weitere.map((s) => (
-              <option key={s.id} value={s.id}>
-                {flagge(s.sprache)} {name(s)}
-              </option>
-            ))}
+            <SpielOptionen liste={weitere} name={name} />
           </select>
         )}
       </div>
@@ -442,7 +492,7 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
     <>
       {/* Test 24. 11. 2026 (Kresimir): bez naslova „Heimat“ i bez ponovljenog sažetka – izbor sam pokazuje kolodvor;
           poveznica na stranicu kolodvora ostaje uz polje, spremljeno mjesto stoji uz pretragu */}
-      <div className="kasten konto-box abstand" id="fg-heimat">
+      <div className="konto-box fg-heimat" id="fg-heimat">
         <label className="fg-feld">
           <span>
             {t("fahrgast.heimatbahnhof")}
@@ -612,7 +662,7 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
 const tagNr = (iso: string) => Math.round(Date.parse(`${iso}T12:00:00Z`) / 86400000);
 
 // službene vožnje kao redci popisa (najnovije prve); rezultat dana = km² / moguće
-function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
+export function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
   return alle
     .filter((f) => !f.superseded_at && f.hin_result)
     .map((f) => {
@@ -668,109 +718,13 @@ function bilanz(alle: MeineFahrt[], liga: Liga) {
   };
 }
 
-// Test 24. 11. 2026 (odluke Kresimira): 6 liga u dva reda po tri; odabrana liga mijenja Fahrtenbuch i Bilanz
-// 37-12b (odluka Kresimira 27. 11. 2026): iz Statistik („Beste Fahrten“) otvori taj dan u Fahrtenbuchu (liga + dan)
-let fahrtWunsch: { spiel: string; d: string } | null = null;
+// 37-12b (odluka Kresimira 27. 11. 2026): iz Statistik („Beste Fahrten“) i nakon vožnje otvori taj dan u putnom dnevniku (igra + dan).
+// 90-05: putni dnevnik je na stranici Statistika (kartica Fahrtenbuch); Fahrtenbuch otvara dan iz adrese (?fahrt=JJJJ-MM-DD).
 export function fahrtenbuchOeffnen(d: string, spiel: string) {
-  fahrtWunsch = { spiel, d };
   const q = new URLSearchParams(window.location.search);
-  q.set("fahrt", d); // Fahrtenbuch otvara dan iz adrese (?fahrt=JJJJ-MM-DD)
+  q.set("fahrt", d);
   window.history.replaceState(window.history.state, "", `${window.location.pathname}?${q.toString()}`);
-  window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "fahrgast" }));
-}
-
-function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boolean }) {
-  const [spiel, setSpiel] = useState(() => fahrtWunsch?.spiel ?? SPIEL_ID);
-  useEffect(() => {
-    if (!fahrtWunsch) return;
-    fahrtWunsch = null;
-    // nakon prikaza stranice skok na Fahrtenbuch (stranica se otvara na vrhu)
-    const id = window.setTimeout(() => document.querySelector(".fb-kal-kopf")?.scrollIntoView({ block: "start" }), 250);
-    return () => window.clearTimeout(id);
-  }, []);
-  const [liga, setLiga] = useState<Liga | null>(L);
-  useEffect(() => {
-    if (spiel === L.id) return setLiga(L);
-    setLiga(null);
-    let weg = false;
-    ligaLaden(spiel)
-      .then((x) => !weg && setLiga(x))
-      .catch(() => !weg && setLiga(null));
-    return () => {
-      weg = true;
-    };
-  }, [spiel]);
-  const meine = fahrten.filter((f) => f.spiel === spiel);
-  return (
-    <>
-      {LIGEN.length > 1 && (
-        <div className="mehr-raster" id="fg-fahrtenbuch" role="tablist" aria-label={t("fahrgast.liga_aria")}>
-          {LIGEN.map((s) => (
-            <button key={s.id} role="tab" aria-selected={s.id === spiel} className="knopf" onClick={() => setSpiel(s.id)}>
-              {ligaName(s)}
-            </button>
-          ))}
-        </div>
-      )}
-      <Fahrtenbuch key={spiel} liste={fahrtZeilen(meine)} archiv={archiv} spiel={spiel} />
-      {liga && liga.id === spiel ? <BilanzTeil fahrten={meine} liga={liga} /> : <p className="leise">{t("allgemein.laedt")}</p>}
-    </>
-  );
-}
-
-function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
-  const b = bilanz(fahrten, liga);
-  return (
-    <>
-      {/* Test 24. 11. 2026: bez naslova „Deine Bilanz · …“ – liga je odabrana gumbom iznad; 9. polje = Deine Karte */}
-      {/* Sprint 37-10 (odluka Kresimira 27. 11. 2026): svaka pločica otvara stranicu Statistik na svom odjeljku */}
-      <div className="kacheln breit" id="fg-bilanz">
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("fahrten", liga.id)}>
-          <b>{b.fahrten}</b>
-          <span>{t("stat.offizielle_fahrten")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
-          <b>{t("einheit.km", { n: fmtZahl(Math.round(b.weiteste)) })}</b>
-          <span>{t("stat.weiteste_fahrt")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("karte", liga.id)}>
-          <b>{landProzText(b.proz)}</b>
-          <span>{t("stat.land_erobert")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
-          <b>{b.aktuell}</b>
-          <span>{t("stat.serie")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
-          <b>{b.best}</b>
-          <span>{t("stat.laengste_serie")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("blitz", liga.id)}>
-          <b>{b.geblitzt}</b>
-          <span>{t("stat.geblitzt")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("verlauf", liga.id)}>
-          <b>{prozText(b.schnitt)}</b>
-          <span>{t("stat.schnitt_tag")}</span>
-        </button>
-        <button type="button" className="kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
-          <b>{prozText(b.besterTag)}</b>
-          <span>{t("stat.bester_tag")}</span>
-        </button>
-        {/* Sprint 29 (D1): Karte više nije u navigaciji – ovdje (prikazuje kartu lige iz zaglavlja) */}
-        <button type="button" className="kachel" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "karte" }))}>
-          <b aria-hidden>🗺️</b>
-          <span>{t("pfad.deine_karte")}</span>
-        </button>
-      </div>
-      {b.nichtOffiziell > 0 && (
-        <p className="leise klein">
-          {/* Sprint 25 (J7): gramatika + kraće */}
-          {tn("stat.nicht_offiziell", b.nichtOffiziell)}
-        </p>
-      )}
-    </>
-  );
+  statistikOeffnen("kalender", spiel);
 }
 
 // ---------- podaci: izvoz i brisanje (DSGVO) ----------

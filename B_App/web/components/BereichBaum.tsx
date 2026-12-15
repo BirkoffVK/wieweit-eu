@@ -1,13 +1,17 @@
 "use client";
 import { useState } from "react";
+import { KategorieIkona } from "./KategorieIkona";
 // Sprint 37-10b (odluka Kresimira 27. 11. 2026): statistika po područjima u dva stupnja – 9 područja, dodir otvara podgrupe
-// (grupe Kataloga / teme duela). Isti izgled u Duell → Statistik i Statistik → Wissen.
+// (grupe Kataloga / teme duela). Isti izgled u Duell → Statistik i Statistik → Wissen. 82-03: key = šifra kategorije → ikona uz naziv.
 export type BaumZeile = { key: string; name: string; proz: number; wert: string; title?: string; unter?: BaumZeile[] };
 
 function Balken({ z }: { z: BaumZeile }) {
   return (
     <>
-      <span className="bb-name">{z.name}</span>
+      <span className="bb-name">
+        <KategorieIkona kod={z.key} groesse={18} />
+        {z.name}
+      </span>
       <span className="bb-spur" aria-hidden>
         <i style={{ width: `${Math.max(2, Math.min(100, z.proz))}%` }} />
       </span>

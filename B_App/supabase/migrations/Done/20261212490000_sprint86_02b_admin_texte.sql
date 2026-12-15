@@ -1,0 +1,27 @@
+-- Sprint 86-02: tekstovi admina (Nova karta › Pozadina)
+insert into public.ui_texte (schluessel, sprache, bereich, wert, qa) values
+($$admin.ka_s_pozadina$$, $$de-DE$$, $$admin$$, to_jsonb($$Hintergrund$$::text), $$quelle$$),
+($$admin.ka_s_pozadina$$, $$en-GB$$, $$admin$$, to_jsonb($$Background$$::text), $$import$$),
+($$admin.ka_s_pozadina$$, $$hr-HR$$, $$admin$$, to_jsonb($$Pozadina$$::text), $$import$$),
+($$admin.pz_farben$$, $$de-DE$$, $$admin$$, to_jsonb($$Farben des Landes$$::text), $$quelle$$),
+($$admin.pz_farben$$, $$en-GB$$, $$admin$$, to_jsonb($$Country colours$$::text), $$import$$),
+($$admin.pz_farben$$, $$hr-HR$$, $$admin$$, to_jsonb($$Boje zemlje$$::text), $$import$$),
+($$admin.pz_h$$, $$de-DE$$, $$admin$$, to_jsonb($$Drei gedämpfte Farben der Flagge (Vorschlag aus dem Farbkatalog). Das Spiel zeigt damit Netz, Tagesstrecke und Landschaft – hell und dunkel. Landschaften: eine für das ganze Land und eine je Gebiet (Bundesländer, Kantone …), passend zum Bahnhof des Spielers.$$::text), $$quelle$$),
+($$admin.pz_h$$, $$en-GB$$, $$admin$$, to_jsonb($$Three muted flag colours (suggested from the palette catalogue). The game uses them for the network, the day’s route and the landscape – light and dark. Landscapes: one for the whole country and one per area, matching the player’s station.$$::text), $$import$$),
+($$admin.pz_h$$, $$hr-HR$$, $$admin$$, to_jsonb($$Tri prigušene boje zastave (prijedlog iz kataloga paleta). Igra njima crta mrežu, trasu dana i krajolik – svijetlo i tamno. Krajolici: jedan za cijelu zemlju i po jedan za područje, prema kolodvoru igrača.$$::text), $$import$$),
+($$admin.pz_krajolici$$, $$de-DE$$, $$admin$$, to_jsonb($$Landschaften: {n} von {m}$$::text), $$quelle$$),
+($$admin.pz_krajolici$$, $$en-GB$$, $$admin$$, to_jsonb($$Landscapes: {n} of {m}$$::text), $$import$$),
+($$admin.pz_krajolici$$, $$hr-HR$$, $$admin$$, to_jsonb($$Krajolici: {n} od {m}$$::text), $$import$$),
+($$admin.pz_osnovni$$, $$de-DE$$, $$admin$$, to_jsonb($$Ganzes Land$$::text), $$quelle$$),
+($$admin.pz_osnovni$$, $$en-GB$$, $$admin$$, to_jsonb($$Whole country$$::text), $$import$$),
+($$admin.pz_osnovni$$, $$hr-HR$$, $$admin$$, to_jsonb($$Cijela zemlja$$::text), $$import$$),
+($$admin.pz_fehlt$$, $$de-DE$$, $$admin$$, to_jsonb($$fehlt$$::text), $$quelle$$),
+($$admin.pz_fehlt$$, $$en-GB$$, $$admin$$, to_jsonb($$missing$$::text), $$import$$),
+($$admin.pz_fehlt$$, $$hr-HR$$, $$admin$$, to_jsonb($$nedostaje$$::text), $$import$$),
+($$admin.pz_nur_svg$$, $$de-DE$$, $$admin$$, to_jsonb($$Nur SVG 1080 × 200 mit Ebenen k1…ks, höchstens 50 KB.$$::text), $$quelle$$),
+($$admin.pz_nur_svg$$, $$en-GB$$, $$admin$$, to_jsonb($$Only SVG 1080 × 200 with layers k1…ks, at most 50 KB.$$::text), $$import$$),
+($$admin.pz_nur_svg$$, $$hr-HR$$, $$admin$$, to_jsonb($$Samo SVG 1080 × 200 sa slojevima k1…ks, najviše 50 KB.$$::text), $$import$$),
+($$admin.pz_gespeichert$$, $$de-DE$$, $$admin$$, to_jsonb($$Farben gespeichert.$$::text), $$quelle$$),
+($$admin.pz_gespeichert$$, $$en-GB$$, $$admin$$, to_jsonb($$Colours saved.$$::text), $$import$$),
+($$admin.pz_gespeichert$$, $$hr-HR$$, $$admin$$, to_jsonb($$Boje spremljene.$$::text), $$import$$)
+on conflict (bereich, schluessel, sprache) do update set wert = excluded.wert;

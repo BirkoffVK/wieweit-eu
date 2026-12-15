@@ -6,6 +6,7 @@ import { Kachel } from "../ui/Kachel";
 import { BahnhofLink } from "../BahnhofLink";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN } from "@/lib/zahlen";
 import { sprachName, t } from "@/lib/texte";
+import { flagge } from "@/lib/liga";
 import {
   PROBE_STATIONEN,
   SAVLADANO,
@@ -33,6 +34,9 @@ export function Uebersicht({
   linie,
   linieSetzen,
   mutter,
+  mutterWaehlen,
+  uvodNeu,
+  uiVon,
   ziel,
   zielSetzen,
   sprachen,
@@ -50,6 +54,9 @@ export function Uebersicht({
   linie: string;
   linieSetzen: (l: string) => void;
   mutter: Sprache;
+  mutterWaehlen: (m: string) => void; // 90-03
+  uvodNeu?: () => void; // uvod u Lernen ponovno (LernenUvod)
+  uiVon: Record<string, string>; // 90-17: jezik Lernena → jezik sučelja (zastava)
   ziel: Sprache;
   zielSetzen: (z: Sprache) => void;
   sprachen: Sprache[]; // 79: jezici Lernena iz baze
@@ -66,6 +73,8 @@ export function Uebersicht({
   const [offeneStation, setOffeneStation] = useState<string | null>(null);
   // 56-05 (odluka Kresimira 3. 12. 2026): otvorena samo zona u kojoj se uči, ostale jedan redak koji se otvara dodirom
   const [offeneZonen, setOffeneZonen] = useState<Set<string>>(new Set());
+  // 90-17: „🇭🇷 Hrvatski“ – zastava samo kad jezik ima jezik sučelja (uiVon)
+  const sprachOpt = (s: Sprache) => `${uiVon[s] ? `${flagge(uiVon[s])} ` : ""}${SPRACH_NAME[s] ? t(SPRACH_NAME[s]) : sprachName(s)}`;
   const istZahlen = linie === ZAHLEN_LINIE;
   const stationen = daten.stationen.filter((s) => s.linie === linie);
   const alle = daten.stationen.flatMap((s) => s.kods);
@@ -93,14 +102,44 @@ export function Uebersicht({
   const zFertig = ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length;
   return (
     <>
-      <p className="leise">{t("lernen.intro")}</p>
-      <div className="chips lernen-sprachen" role="group" aria-label={t("lernen.ziel_aria")}>
-        <span className="leise klein">{t("lernen.ich_lerne")}</span>
-        {sprachen.filter((s) => s !== mutter).map((s) => (
-          <button key={s} className={s === ziel ? "an" : ""} aria-pressed={s === ziel} onClick={() => zielSetzen(s)}>
-            {SPRACH_NAME[s] ? t(SPRACH_NAME[s]) : sprachName(s)}
+      <p className="leise">
+        {t("lernen.intro")}{" "}
+        {uvodNeu && (
+          <button type="button" className="link-knopf klein" onClick={uvodNeu}>
+            {t("lernen_uvod.neu")}
           </button>
-        ))}
+        )}
+      </p>
+      {/* 90-17 (Kresimir 12. 12. 2026): par zemlja materinjeg jezika → jezik koji se uči, u jednom retku (zastava iz jezici.ui_sprache; bez nje bez zastave) */}
+      <div className="kasten lernen-par">
+        <label className="lernen-par-feld">
+          <span className="leise klein">
+            {t("fahrgast.muttersprache")}
+            <Tipp text={t("tipp.muttersprache")} label={t("tipp.was_ist", { name: t("fahrgast.muttersprache") })} />
+          </span>
+          <select value={mutter} onChange={(e) => mutterWaehlen(e.target.value)}>
+            {sprachen.map((s) => (
+              <option key={s} value={s}>
+                {sprachOpt(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span className="lernen-par-pfeil" aria-hidden>
+          →
+        </span>
+        <label className="lernen-par-feld">
+          <span className="leise klein">{t("lernen.ich_lerne")}</span>
+          <select value={ziel} aria-label={t("lernen.ziel_aria")} onChange={(e) => zielSetzen(e.target.value as Sprache)}>
+            {sprachen
+              .filter((s) => s !== mutter)
+              .map((s) => (
+                <option key={s} value={s}>
+                  {sprachOpt(s)}
+                </option>
+              ))}
+          </select>
+        </label>
       </div>
       {menu ? (
         <ul className="lernen-linien-menu">

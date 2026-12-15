@@ -3,7 +3,7 @@
 // (fahrt.ts: trasa dana, km po odgovoru, kraj vožnje; felder.ts: polja; erkennen.ts: normalizacija upisa).
 // Ponovljivo: slučajnost iz sjemena (datum, igrač). Bez Rückfahrta i bez lokalnih pitanja (Sprint 60).
 import type { Antwort, Frage, Netz, Regeln, Tag } from "./typen";
-import { RECHEN_VERSION, endeBerechnen, kmFuer, summe, tagPfad } from "./fahrt";
+import { RECHEN_VERSION, endeBerechnen, fahrtFaktor, kmFuer, summe, tagPfad } from "./fahrt";
 import { feldFolge, type feldMap } from "./felder";
 import { normalisieren } from "./erkennen";
 
@@ -108,7 +108,7 @@ export type SimFahrt = {
 export function simuliereFahrt(ctx: FahrtKontext, tag: Tag, rnd: Zufall, owner: string, neigung: number, datum: string, bis: number, uuid: () => string): SimFahrt | null {
   if (bis < 6.5 * 60 + 15) return null;
   const pfad = tagPfad(ctx.netz, tag);
-  const faktor = pfad[pfad.length - 1].km / ctx.R.ziel_km;
+  const faktor = fahrtFaktor(pfad[pfad.length - 1].km, ctx.R, tag.fragen.length); // 87-09: 8 / n
   const folge = feldFolge(ctx.netz, pfad);
   let uhr = 6.5 * 60 + Math.floor(rnd() * Math.max(10, bis - 6.5 * 60 - 10));
   const start = lokalIso(datum, uhr);
@@ -153,7 +153,7 @@ export function simuliereFahrt(ctx: FahrtKontext, tag: Tag, rnd: Zufall, owner: 
     });
     return { km };
   });
-  const ende = endeBerechnen(summe(erg), { netz: ctx.netz, pfad, folge, FM: ctx.FM, R: ctx.R, von: tag.von });
+  const ende = endeBerechnen(summe(erg), { netz: ctx.netz, pfad, folge, FM: ctx.FM, R: ctx.R, von: tag.von, n: tag.fragen.length });
   return {
     journey: {
       id,

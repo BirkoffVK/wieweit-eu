@@ -13,12 +13,11 @@ import { t, tn, fmtDatum, textDa } from "@/lib/texte";
 const datum = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numeric", year: "numeric" });
 const datumKurz = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numeric", timeZone: undefined });
 
-function fahrtenbuchZeigen() {
-  const el = document.getElementById("fg-fahrtenbuch") ?? document.querySelector(".fahrtenbuch");
-  el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-}
+// 90-05: putni dnevnik je kartica na stranici Statistika
+const fahrtenbuchZeigen = () => statistikOeffnen("kalender");
 
-export function AboKarte({ onAbo }: { onAbo: () => void }) {
+// 90-01: u Putniku (blok „Konto & Abo“) bez poveznica na statistiku i putni dnevnik (`ohneLinks`)
+export function AboKarte({ onAbo, ohneLinks = false }: { onAbo: () => void; ohneLinks?: boolean }) {
   const [st, setSt] = useState<AboStatus | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
@@ -80,14 +79,16 @@ export function AboKarte({ onAbo }: { onAbo: () => void }) {
           )}
         </span>
       </div>
-      <div className="ak-liste">
-        <button className="link-knopf klein" onClick={() => statistikOeffnen()}>
-          {t("abokarte.statistik")} ›
-        </button>
-        <button className="link-knopf klein" onClick={fahrtenbuchZeigen}>
-          {t("abokarte.fahrtenbuch")} ›
-        </button>
-      </div>
+      {!ohneLinks && (
+        <div className="ak-liste">
+          <button className="link-knopf klein" onClick={() => statistikOeffnen()}>
+            {t("abokarte.statistik")} ›
+          </button>
+          <button className="link-knopf klein" onClick={fahrtenbuchZeigen}>
+            {t("abokarte.fahrtenbuch")} ›
+          </button>
+        </div>
+      )}
       {meldung && <p className="meldung">{meldung}</p>}
     </div>
   );

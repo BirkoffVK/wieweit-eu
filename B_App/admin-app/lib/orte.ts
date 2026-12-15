@@ -12,8 +12,8 @@ const CACHE = new Map<string, Promise<Netz>>();
 // 77-09: mreža je po KARTI – šifra igre nosi kartu (IG001-K-DE-L-de → DE); karta (DE/HR/GB) ostaje kakva jest
 export const kartaAus = (spielOderKarta: string | null | undefined): string => {
   const s = spielOderKarta ?? "";
-  const m = /^IG\d{3}-K-([A-Z]{2})-L-/.exec(s);
-  return m ? m[1] : /^[A-Z]{2}$/.test(s) ? s : /^[a-z]{2}$/.test(s) ? s.toUpperCase() : "DE";
+  const m = /^IG\d{3}-K-([A-Z]{2}|IR-[A-Z0-9-]+)-L-/.exec(s); // 87-05: IR karta (IR-DACH)
+  return m ? m[1] : /^([A-Z]{2}|IR-[A-Z0-9-]+)$/.test(s) ? s : /^[a-z]{2}$/.test(s) ? s.toUpperCase() : "DE";
 };
 
 function laden(spielOderKarta: string): Promise<Netz> {

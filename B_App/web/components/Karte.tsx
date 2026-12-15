@@ -154,6 +154,9 @@ export default function Karte({
     viewBox = rahmen((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, (maxY - minY) * SEITE), K);
   }
 
+  // 89 (Kresimir 12. 12. 2026: „u zoomu još debele linije“): linije u zoomu tanje od ostalog (krugovi i natpisi ostaju)
+  const lw = zoom ? s * 0.6 : s;
+
   const erreicht = (id: string) => {
     if (hin.has(id)) return true;
     const p = pfad?.find((q) => q.id === id);
@@ -289,13 +292,13 @@ export default function Karte({
         <path key={x.name} d={x.d} className="k-see" />
       ))}
       {netz.kanten.map(([a, b]) => (
-        <line key={a + b} x1={st[a].x} y1={st[a].y} x2={st[b].x} y2={st[b].y} className="k-gleis" style={{ strokeWidth: 3 * s }} />
+        <line key={a + b} x1={st[a].x} y1={st[a].y} x2={st[b].x} y2={st[b].y} className="k-gleis" style={{ strokeWidth: 3 * lw }} />
       ))}
       {dreieck.map((p, k) => (
         <path key={"d" + k} d={linie(p)} className="k-dreieck" style={{ strokeWidth: 5 * s }} />
       ))}
       {linien.map((l, k) => (
-        <path key={"r" + k} d={linie(l.pfad)} className="k-route" style={{ strokeWidth: 8 * s }} />
+        <path key={"r" + k} d={linie(l.pfad)} className="k-route" style={{ strokeWidth: 5 * lw }} />
       ))}
       {linien.map((l, k) =>
         (l.segmente ?? []).map((g, i) => (
@@ -303,7 +306,7 @@ export default function Karte({
             key={k + "-" + i}
             d={stueck(l.pfad, g.von, g.bis)}
             className="k-seg"
-            style={{ stroke: g.farbe, strokeWidth: 9 * s }}
+            style={{ stroke: g.farbe, strokeWidth: 5.5 * lw }}
           />
         ))
       )}

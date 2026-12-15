@@ -23,7 +23,7 @@ import {
   type GruppeZeile,
 } from "@/lib/server";
 import { klang, klangVorladen } from "@/lib/klang";
-import { bereichText, fristText } from "./Duell";
+import { BereichMitIkona, bereichText, fristText } from "./Duell";
 import { fahrgastOeffnen } from "./Konto";
 import { Tipp } from "./Tipp";
 
@@ -192,7 +192,7 @@ function GruppeNeu({ ligaId, abbrechen, los }: { ligaId: string; abbrechen: () =
           <div className="chips gruppe-themen" role="group" aria-label={t("gruppe.themen_waehlen", { n: a.anzahl_themen })}>
             {a.themen.map((x) => (
               <button key={x} className={themen.includes(x) ? "an" : ""} aria-pressed={themen.includes(x)} onClick={() => themaKlick(x)}>
-                {bereichText(x)}
+                <BereichMitIkona b={x} />
               </button>
             ))}
           </div>
@@ -296,7 +296,7 @@ function GruppeFrageBox({ id, frage, weiter }: { id: string; frage: Extract<Grup
   return (
     <div className="duell-frage">
       <p className="leise klein">
-        {t("gruppe.meta", { p: frage.pos, t: frage.total })} {bereichText(frage.thema)}
+        {t("gruppe.meta", { p: frage.pos, t: frage.total })} <BereichMitIkona b={frage.thema} />
       </p>
       {!ohneZeit && (
         <div className="duell-zeit" role="timer" aria-label={t("duell.sekunden_aria", { n: Math.ceil(rest) })}>
@@ -448,7 +448,9 @@ function GruppeErgebnis({ d, zurueck, spielen, neuLaden }: { d: GruppeDetail; zu
                 const r = q.ergebnisse.filter((e) => e.richtig).length;
                 return (
                   <li key={q.pos}>
-                    <p className="leise klein">{bereichText(q.thema)}</p>
+                    <p className="leise klein">
+                      <BereichMitIkona b={q.thema} />
+                    </p>
                     <b>{q.frage}</b>
                     <p className="klein">
                       {t("gruppe.loesung", { a: q.richtige })}
@@ -527,7 +529,9 @@ function GruppenStatistik({ ligaId }: { ligaId: string }) {
           <ul className="gruppe-themen-stat">
             {s.themen.map((x) => (
               <li key={x.thema}>
-                <span>{bereichText(x.thema)}</span>
+                <span>
+                  <BereichMitIkona b={x.thema} />
+                </span>
                 <span className="gruppe-balken" aria-hidden>
                   <span style={{ width: `${x.treffer}%` }} />
                 </span>

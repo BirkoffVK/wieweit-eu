@@ -12,6 +12,8 @@
 // Sva pravila provodi baza (funkcije duell_*); ovdje je samo prikaz. Duel živi u prikazu „Freunde“ (Ligen.tsx).
 import { EnterTaste } from "./ui/EnterTaste";
 import { SpielerName } from "./SpielerKarte";
+import { KategorieIkona } from "./KategorieIkona";
+import { VarianteWahl, WeicheBereiche, WeicheSpiel, WeicheTabelle } from "./Weiche";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AbcdAntworten } from "./ui/AbcdAntworten";
 import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
@@ -37,9 +39,14 @@ import {
   duellLinkErstellen,
   duellLinkUrl,
   duellRundeWaehlen,
+  weicheStarten,
+  weicheZug,
+  type WeicheZug,
   duellSucheBeenden,
   duellSuchen,
   meineDuelle,
+  meinDuellJezik,
+  SERVER_AKTIV,
   type DuellAntwort,
   type DuellBereich,
   type DuellDetail,
@@ -52,54 +59,65 @@ import {
   gruppenName,
 } from "@/lib/server";
 
-import { t, tn, tx, type TextKey } from "@/lib/texte";
+import { sprachName, t, tn, tx, type TextKey } from "@/lib/texte";
+import { flagge } from "@/lib/liga";
 import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 // nazivi područja za igrača (prijedlog Claude – neutralni, kratki)
 // Sprint 30 (odluke Kresimira 23./24. 11. 2026): teme duela = 24 grupe Kataloga
-export const THEMEN: Record<string, { emoji: string; name: TextKey }> = {
-  "01": { emoji: "🏙️", name: "duell.thema_01" },
-  "02": { emoji: "🇪🇺", name: "duell.thema_02" },
-  "03": { emoji: "🚆", name: "duell.thema_03" },
-  "04": { emoji: "⛰️", name: "duell.thema_04" },
-  "05": { emoji: "🧳", name: "duell.thema_05" },
-  "06": { emoji: "🔨", name: "duell.thema_06" },
-  "07": { emoji: "💼", name: "duell.thema_07" },
-  "08": { emoji: "🏡", name: "duell.thema_08" },
-  "09": { emoji: "🛒", name: "duell.thema_09" },
-  "10": { emoji: "🚗", name: "duell.thema_10" },
-  "11": { emoji: "💊", name: "duell.thema_11" },
-  "12": { emoji: "👕", name: "duell.thema_12" },
-  "13": { emoji: "🎬", name: "duell.thema_13" },
-  "14": { emoji: "🎵", name: "duell.thema_14" },
-  "15": { emoji: "🧸", name: "duell.thema_15" },
-  "16": { emoji: "🎮", name: "duell.thema_16" },
-  "17": { emoji: "🎄", name: "duell.thema_17" },
-  "18": { emoji: "⚽", name: "duell.thema_18" },
-  "19": { emoji: "🏅", name: "duell.thema_19" },
-  "20": { emoji: "🐾", name: "duell.thema_20" },
-  "21": { emoji: "🌳", name: "duell.thema_21" },
-  "22": { emoji: "🔭", name: "duell.thema_22" },
-  "23": { emoji: "🏛️", name: "duell.thema_23" },
-  "24": { emoji: "📚", name: "duell.thema_24" },
+export const THEMEN: Record<string, { name: TextKey }> = {
+  "01": { name: "duell.thema_01" },
+  "02": { name: "duell.thema_02" },
+  "03": { name: "duell.thema_03" },
+  "04": { name: "duell.thema_04" },
+  "05": { name: "duell.thema_05" },
+  "06": { name: "duell.thema_06" },
+  "07": { name: "duell.thema_07" },
+  "08": { name: "duell.thema_08" },
+  "09": { name: "duell.thema_09" },
+  "10": { name: "duell.thema_10" },
+  "11": { name: "duell.thema_11" },
+  "12": { name: "duell.thema_12" },
+  "13": { name: "duell.thema_13" },
+  "14": { name: "duell.thema_14" },
+  "15": { name: "duell.thema_15" },
+  "16": { name: "duell.thema_16" },
+  "17": { name: "duell.thema_17" },
+  "18": { name: "duell.thema_18" },
+  "19": { name: "duell.thema_19" },
+  "20": { name: "duell.thema_20" },
+  "21": { name: "duell.thema_21" },
+  "22": { name: "duell.thema_22" },
+  "23": { name: "duell.thema_23" },
+  "24": { name: "duell.thema_24" },
 };
-export const BEREICH: Record<string, { emoji: string; name: TextKey }> = {
-  geografie: { emoji: "🗺️", name: "duell.bereich_geografie" },
-  natur: { emoji: "🌿", name: "duell.bereich_natur" },
-  essen: { emoji: "🍽️", name: "duell.bereich_essen" },
-  sport: { emoji: "⚽", name: "duell.bereich_sport" },
-  kultur: { emoji: "🎭", name: "duell.bereich_kultur" },
-  wissenschaft: { emoji: "🔬", name: "duell.bereich_wissenschaft" },
-  alltag: { emoji: "🏠", name: "duell.bereich_alltag" },
-  offen: { emoji: "🎲", name: "duell.bereich_offen" },
-  regional: { emoji: "📍", name: "duell.bereich_regional" },
+export const BEREICH: Record<string, { name: TextKey }> = {
+  geografie: { name: "duell.bereich_geografie" },
+  natur: { name: "duell.bereich_natur" },
+  essen: { name: "duell.bereich_essen" },
+  sport: { name: "duell.bereich_sport" },
+  kultur: { name: "duell.bereich_kultur" },
+  wissenschaft: { name: "duell.bereich_wissenschaft" },
+  alltag: { name: "duell.bereich_alltag" },
+  offen: { name: "duell.bereich_offen" },
+  regional: { name: "duell.bereich_regional" },
   ...THEMEN,
 };
 // 75-06 (Kresimir 9. 12. 2026: nazivi grupa po ciljnoj skupini): tema (šifra grupe 01–24) → naziv grupe skupine igrača (gruppen_namen);
 // ako ga skupina još nema – tekst sučelja; područja (geografie …) i dalje tekst sučelja
 export const bereichName = (b: string) => (/^\d\d$/.test(b) && gruppenName(b)) || (BEREICH[b] ? t(BEREICH[b].name) : b);
-export const bereichText = (b: DuellBereich | null | undefined) => (b ? `${BEREICH[b]?.emoji ?? ""} ${bereichName(b)}` : "");
+// 82-03: čisti tekst (dijeljenje, aria, spojeni popisi) – samo naziv; prikaz s ikonom je <BereichMitIkona>
+export const bereichText = (b: DuellBereich | null | undefined) => (b ? bereichName(b) : "");
+export function BereichMitIkona({ b, groesse }: { b: string | null | undefined; groesse?: number }) {
+  if (!b) return null;
+  return (
+    <span className="kat-mit">
+      <KategorieIkona kod={b} groesse={groesse} />
+      {bereichName(b)}
+    </span>
+  );
+}
 
 // preostalo vrijeme roka (24 h) kratko: „noch 5 Std.“ / „noch 20 Min.“
 export function fristText(frist: string | null): string {
@@ -110,6 +128,19 @@ export function fristText(frist: string | null): string {
   return min >= 90 ? t("duell.noch_std", { n: Math.round(min / 60) }) : t("duell.noch_min", { n: Math.max(1, min) });
 }
 const ergebnisText = (e: DuellListeZeile["ergebnis"]) => (e === "sieg" ? t("duell.gewonnen") : e === "niederlage" ? t("duell.verloren") : e === "remis" ? t("duell.unentschieden") : "");
+
+// 90-09 (O3): jezik duela = jezik sučelja igrača (baza spieler_duell_jezik) – samo prikaz; bez odgovora servera ništa
+function DuellJezikZeile() {
+  const [j, setJ] = useState<{ jezik: string; ui: string | null } | null>(null);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    meinDuellJezik()
+      .then((x) => setJ(x ?? null))
+      .catch(() => setJ(null));
+  }, []);
+  if (!j?.ui) return null;
+  return <p className="leise klein">{t("duell.jezik", { znak: flagge(j.ui), jezik: sprachName(j.ui) })}</p>;
+}
 
 // Varijanta C (25. 11. 2026): početna otvara prikaz Duell – određeni duel (id) ili odmah traženje protivnika (suchen)
 // Sprint 37-03: definicija je u lib/server.ts (kartica igrača); ovdje ostaje izvoz za postojeće uvoze
@@ -235,7 +266,7 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
                   </button>
                 </div>
               ) : (
-                <div className="zeile">
+                <div data-vodic="duel-start" className="zeile">
                   {/* Sprint 30 (E1, odluka Kresimira 23. 11. 2026): jedan gumb – protivnika sustav nađe sam */}
                   <button className="knopf haupt" onClick={() => setSuche(true)} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)}>
                     {t("duell.starten")}
@@ -244,6 +275,8 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
                   <FreundHerausfordern oeffnen={oeffnen} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)} />
                 </div>
               )}
+              {/* 90-09: na kojem jeziku igrač igra duel */}
+              <DuellJezikZeile />
               {/* 73-08: cijena prije pokretanja (rezervacija se vraća ako duel ne počne – fahrschein_rueck) */}
               {fs.st?.angemeldet && <p className="leise klein">{t("duell.kosten_hinweis")}</p>}
               {/* Sprint 25 (tekst): granica tek kad je dosegnuta */}
@@ -265,7 +298,7 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
               </button>
             </div>
           )}
-          <div id="dt-inhalt" role={profil ? "tabpanel" : undefined} aria-labelledby={profil ? `dt-${tab}` : undefined}>
+          <div data-vodic="duel-liste" id="dt-inhalt" role={profil ? "tabpanel" : undefined} aria-labelledby={profil ? `dt-${tab}` : undefined}>
             {tab === "statistik" && profil ? (
               <StatistikTab p={profil} themaText={bereichText} />
             ) : tab === "rangliste" && profil ? (
@@ -301,7 +334,12 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
   );
 }
 
+// 85: Skretnica u popisu s oznakom vrste
 export function zeileStatus(x: DuellListeZeile): string {
+  const s = statusText(x);
+  return x.variante === "weiche" ? `${t("duell.v_weiche")} · ${s}` : s;
+}
+function statusText(x: DuellListeZeile): string {
   switch (x.status) {
     case "angefragt":
       return x.dran ? t("duell.z_fordert", { frist: fristText(x.frist) }) : t("duell.z_gesendet", { name: x.gegner?.name ?? t("duell.gegner"), frist: fristText(x.frist) });
@@ -448,7 +486,10 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
   const [fehler, setFehler] = useState<string | null>(null);
   const [frage, setFrage] = useState<Extract<DuellFrage, { frage: string }> | null>(null);
   const [laeuft, setLaeuft] = useState(false);
-  useVersionSperre(!!frage || laeuft || d?.schritt.schritt === "waehlen"); // Sprint 40: ne usred duela
+  // 85: Skretnica – izbor vrste (null = još nije izabrano), igra u tijeku
+  const [vrsta, setVrsta] = useState<"klassisch" | "weiche" | null>(null);
+  const [weiche, setWeiche] = useState<Extract<WeicheZug, { ende: false }> | null>(null);
+  useVersionSperre(!!frage || !!weiche || laeuft || d?.schritt.schritt === "waehlen"); // Sprint 40: ne usred duela
 
   const laden = useCallback(
     () =>
@@ -472,6 +513,13 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
     return () => window.clearInterval(t);
   }, [warten, live, laden]);
 
+  // 85: potez Skretnice – igra ili kraj (detalj duela)
+  const weicheWeiter = useCallback((r: WeicheZug) => {
+    if (r.ende) {
+      setWeiche(null);
+      setD(r.duell);
+    } else setWeiche(r);
+  }, []);
   const naechste = useCallback(
     async (r: DuellFrage) => {
       if ("frage" in r) setFrage(r);
@@ -525,6 +573,9 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
   if (!d) return <p className="leise">{t("allgemein.laedt")}</p>;
   const g = d.gegner?.name ?? t("duell.gegner");
   const s = d.schritt;
+  const istWeiche = d.variante === "weiche";
+  // 85: „{n} von 15“ samo u klasičnom duelu; Skretnica: broj točnih
+  const meinStand = istWeiche ? t("duell.w_stand", { r: d.punkte_ich }) : t("duell.von_15", { n: d.punkte_ich });
 
   return (
     <div className="duell">
@@ -552,7 +603,9 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
       {/* Sprint 37-01: kartica protivnika – jedan redak (ne za vrijeme pitanja) */}
       {!frage && d.gegner && <GegnerZeile user={d.gegner.user} themaText={bereichText} />}
 
-      {frage ? (
+      {weiche ? (
+        <WeicheSpiel key={id} id={id} start={weiche} fertig={weicheWeiter} />
+      ) : frage ? (
         <FrageBox key={`${frage.runde}-${frage.pos}`} id={id} frage={frage} weiter={(r) => aktion(async () => naechste(r))} />
       ) : (
         <>
@@ -601,11 +654,25 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
             ) : d.status === "angefragt" ? (
               <>
                 <p>
-                  <b>{t("duell.von_15", { n: d.punkte_ich })}</b> · {t("duell.ist_dran", { name: g })} · {fristText(d.frist)}
+                  <b>{meinStand}</b> · {t("duell.ist_dran", { name: g })} · {fristText(d.frist)}
                 </p>
                 {/* Sprint 26 (I5): povlačenje nije glavna radnja – mala poveznica */}
                 <button className="link-knopf klein" disabled={laeuft} onClick={() => aktion(async () => (await duellAblehnen(id), await laden()))}>
                   {t("duell.zurueckziehen")}
+                </button>
+              </>
+            ) : s.schritt === "waehlen" && s.weiche && vrsta === null ? (
+              // 85: izazivač prije prvog odgovora bira vrstu duela
+              <VarianteWahl gesperrt={laeuft} waehlen={(w) => setVrsta(w ? "weiche" : "klassisch")} />
+            ) : s.schritt === "waehlen" && vrsta === "weiche" ? (
+              <WeicheBereiche gesperrt={laeuft} starten={(b) => aktion(async () => weicheWeiter(await weicheStarten(id, b)))} />
+            ) : s.schritt === "weiche" ? (
+              <>
+                <p>
+                  <b>{t("duell.v_weiche")}</b> · {(d.weiche_bereiche ?? []).map((b) => bereichName(b)).join(" · ")}
+                </p>
+                <button className="knopf haupt gross" disabled={laeuft} onClick={() => aktion(async () => weicheWeiter(await weicheZug(id, null)))}>
+                  {t("duell.los")}
                 </button>
               </>
             ) : s.schritt === "waehlen" ? (
@@ -616,7 +683,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
                 <div className="duell-gebiete">
                   {s.angebot.map((b) => (
                     <button key={b} className="knopf" disabled={laeuft} onClick={() => aktion(async () => naechste(await duellRundeWaehlen(id, b)))}>
-                      <span aria-hidden>{BEREICH[b]?.emoji}</span> {bereichName(b)}
+                      <BereichMitIkona b={b} />
                     </button>
                   ))}
                 </div>
@@ -624,7 +691,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
             ) : s.schritt === "frage" ? (
               <>
                 <p>
-                  <b>{t("duell.runde_von", { r: s.runde })}</b> · {bereichText(s.bereich)}
+                  <b>{t("duell.runde_von", { r: s.runde })}</b> · <BereichMitIkona b={s.bereich} />
                   {s.pos > 1 ? t("duell.frage_n", { n: s.pos }) : ""}
                 </p>
                 <button className="knopf haupt gross" disabled={laeuft} onClick={() => aktion(async () => naechste(await duellFrage(id)))}>
@@ -634,18 +701,18 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
             ) : d.status === "offen" ? (
               <>
                 <p className="leise">
-                  <b>{t("duell.von_15", { n: d.punkte_ich })}</b> · {t("duell.z_wartet")}
+                  <b>{meinStand}</b> · {t("duell.z_wartet")}
                 </p>
                 {d.ich_eroeffne_runde_1 && s.schritt === "warten" && <LinkTeilen id={id} />}
               </>
             ) : d.ich_eroeffne_runde_1 && !live ? (
               <p className="leise">
-                <b>{t("duell.von_15", { n: d.punkte_ich })}</b> · {t("duell.ist_dran", { name: g })} · {fristText(d.frist)}
+                <b>{meinStand}</b> · {t("duell.ist_dran", { name: g })} · {fristText(d.frist)}
               </p>
             ) : (
               <p className="leise">{live ? t("duell.spielt_runde", { name: g, r: d.runde ?? 1 }) : t("duell.spielt_danach", { name: g })}</p>
             )}
-            {d.art === "liga" && d.status === "laeuft" && d.ich_eroeffne_runde_1 && (s.schritt === "waehlen" || s.schritt === "frage") && (
+            {d.art === "liga" && d.status === "laeuft" && d.ich_eroeffne_runde_1 && (s.schritt === "waehlen" || s.schritt === "frage" || s.schritt === "weiche") && (
               <button className="link-knopf klein" disabled={laeuft} onClick={() => aktion(async () => (await duellAblehnen(id), await laden()))}>
                 {t("duell.zurueckziehen")}
               </button>
@@ -666,7 +733,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
               </div>
             </div>
           )}
-          <RundenTabelle d={d} />
+          {istWeiche ? <WeicheTabelle id={id} beendet={d.status === "beendet"} /> : <RundenTabelle d={d} />}
         </>
       )}
     </div>
@@ -901,7 +968,7 @@ function FrageBox({ id, frage, weiter }: { id: string; frage: Extract<DuellFrage
         <span className="duell-meta-rf">
           {t("duell.meta", { r: frage.runde, p: frage.pos })}{" "}
         </span>
-        {bereichText(frage.bereich)}
+        <BereichMitIkona b={frage.bereich} />
       </p>
       {!ohneZeit && (
         <div className="duell-zeit" role="timer" aria-label={t("duell.sekunden_aria", { n: Math.ceil(rest) })}>
@@ -991,7 +1058,7 @@ function RundenTabelle({ d }: { d: DuellDetail }) {
             </span>
             <span className="duell-r-mitte">
               <span className="leise klein">{t("duell.runde_n", { n: i + 1 })}</span>
-              <span className="klein">{r ? bereichText(r.bereich) : "–"}</span>
+              <span className="klein">{r ? <BereichMitIkona b={r.bereich} groesse={18} /> : "–"}</span>
             </span>
             <span className="duell-r-punkte rechts" aria-label={t("duell.antworten_gegner")}>
               {punkte(r ? r.gegner : []).map((p, k) => (

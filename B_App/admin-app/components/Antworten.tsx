@@ -10,6 +10,7 @@ import { STATUS, VORSCHLAG, ligaName, ligenBauen, tag, zeit, type Art, type Eint
 import { modulFuer } from "@web/lib/erkennen";
 import { Gruppe } from "./Gruppe";
 import KiPruefung from "./KiPruefung";
+import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, sprachName, t, textDa, tn, type TextKey } from "@web/lib/texte";
 
@@ -62,7 +63,7 @@ export default function Antworten() {
     // 45 (30. 11. 2026): preko funkcije – izravno čitanje tablice daje samo lige aktivne u igri, a prijave postoje i za ostale
     rpc<{ id: string; name: string; art: string; haupt: string | null }[]>("admin_ligen")
       .then((data) => setLigen(ligenBauen(data ?? [])))
-      .catch((e) => setMeldung({ text: e instanceof Error ? e.message : String(e), fehler: true }));
+      .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, []);
 
   const laden = useCallback(async () => {
@@ -74,7 +75,7 @@ export default function Antworten() {
       setListe(d);
       setI((x) => Math.min(x, Math.max(d.length - 1, 0)));
     } catch (e) {
-      setMeldung({ text: e instanceof Error ? e.message : String(e), fehler: true });
+      setMeldung({ text: aktionFehler(e), fehler: true });
     }
   }, [status, ab, spiel, liga, sprache]);
   useEffect(() => {
@@ -126,7 +127,7 @@ export default function Antworten() {
         setMeldung({ text, undo: art === "pending" ? undefined : { r: zeile, index } });
         offenNeu();
       } catch (e) {
-        setMeldung({ text: e instanceof Error ? e.message : String(e), fehler: true });
+        setMeldung({ text: aktionFehler(e), fehler: true });
       } finally {
         setLaeuft(false);
       }
@@ -151,7 +152,7 @@ export default function Antworten() {
       setMeldung({ text: t("admin.app_wieder_offen", { text: u.r.sample }) });
       offenNeu();
     } catch (e) {
-      setMeldung({ text: e instanceof Error ? e.message : String(e), fehler: true });
+      setMeldung({ text: aktionFehler(e), fehler: true });
     } finally {
       setLaeuft(false);
     }

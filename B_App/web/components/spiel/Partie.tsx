@@ -11,9 +11,10 @@ import { SperreHinweis, useSperre } from "../Sperre";
 import type { Ergebnis, Frage } from "@/lib/typen";
 import { erkennen, indexBauen, normalisieren } from "@/lib/erkennen";
 import { fahrzeugById, kleinAufPfad, ortBei, pfadAusIds } from "@/lib/netz";
+import { pozadinaFahrt } from "@/lib/pozadina";
 import { eroberteIds, feldFolge, moeglicheIds } from "@/lib/felder";
 import { ergebnisLoeschen, ergebnisSpeichern, heuteDatum } from "@/lib/speicher";
-import { endeBerechnen, kmFuer, summe, testAntwort as testAntwortAus, type Ende } from "@/lib/fahrt";
+import { endeBerechnen, fahrtFaktor, kmFuer, summe, testAntwort as testAntwortAus, type Ende } from "@/lib/fahrt";
 import {
   SERVER_AKTIV,
   datumFuerTag,
@@ -54,28 +55,7 @@ import { useVersionSperre } from "@/lib/version";
 const INTRO_KEY = "wieweit:intro:gesehen";
 
 // Sprint 27 (A1, odluka Kresimira 24. 11. 2026): uvod u 3 koraka s primjerom; pravilo 1.7 – po jedna kratka rečenica
-function Einfuehrung({ fertig }: { fertig: () => void }) {
-  return (
-    <section className="kasten betont einfuehrung" aria-labelledby="einf-titel">
-      <h2 id="einf-titel">{t("intro.titel")}</h2>
-      <ol>
-        <li>
-          <span aria-hidden>❓</span> {t("intro.p1")}
-        </li>
-        <li>
-          <span aria-hidden>🚀</span> {t("intro.p2")}
-        </li>
-        <li>
-          <span aria-hidden>🗺️</span> {t("intro.p3")}
-        </li>
-      </ol>
-      {/* 72-01: uvod samo zatvara – zato „Verstanden“ kao sporedan gumb; glavni ostaje „Abfahrt in X“ */}
-      <button className="knopf" onClick={fertig}>
-        {t("intro.verstanden")}
-      </button>
-    </section>
-  );
-}
+// Sprint 88: stari uvod u 3 točke (Einfuehrung) zamijenio je vodič (components/Vodic.tsx); INTRO_KEY ostaje – tko ga ima, nije novi igrač
 
 // Sprint 27 (B5, odluka Kresimira 24. 11. 2026): rijetkost odgovora riječju (45-P4: rijetkost s popisa, rezultat konačan odmah)
 // Test 24. 11. 2026: „0,4 % der Fahrgäste“ (udio današnjih vožnji s tim odgovorom)
@@ -228,8 +208,13 @@ export default function Partie({
   // krivudava trasa iz plana (usputni gradovi), ne najkraći put
   const trasse = tag.trasse;
   const pfad = useMemo(() => pfadAusIds(D.netz, trasse.ids), [trasse]);
+  // 86-03: pozadina (varijanta D) – vožnja dana za malu kartu i krajolik po području; cijela trasa i cilj tek na kraju
+  useEffect(() => {
+    pozadinaFahrt({ ids: trasse.ids, km: pos, fertig: phase === "ende", unterwegs: phase !== "start" && phase !== "ende" });
+  }, [trasse, pos, phase]);
+  useEffect(() => () => pozadinaFahrt(null), []);
   const L = pfad[pfad.length - 1].km;
-  const faktor = L / R.ziel_km;
+  const faktor = fahrtFaktor(L, R, tag.fragen.length); // 87-09: 8 / n
   const klein = useMemo(() => kleinAufPfad(pfad, D.klein), [pfad]);
   const hinFolge = useMemo(() => feldFolge(D.netz, pfad), [pfad]);
 
@@ -584,7 +569,7 @@ export default function Partie({
   }
 
   function hinAbschliessen(erg: Ergebnis[]) {
-    const e = endeBerechnen(summe(erg), { netz: D.netz, pfad, folge: hinFolge, FM, R, von: sel.von });
+    const e = endeBerechnen(summe(erg), { netz: D.netz, pfad, folge: hinFolge, FM, R, von: sel.von, n: fragen.length });
     const p = e.radar ? 0 : e.km;
     setHinEnde(e);
     setPos(p);
@@ -827,7 +812,6 @@ export default function Partie({
       <main className={startZeigen ? "seite ohne-karte start-seite" : "seite ohne-karte start-seite start-laedt"} aria-busy={!startZeigen}>
         {kopf}
         {/* Sprint 27 (A1, odluka Kresimira 24. 11. 2026): pri prvom dolasku uvod u 3 koraka */}
-        {!introGesehen && <Einfuehrung fertig={introFertig} />}
         {/* odluka Kresimira 26. 11. 2026 (18:48): izbor lige ovdje (samo danas otvorene), ne u zaglavlju */}
         <LigaLeiste />
         <section className="kasten fahrkarte tag-fahrt">
@@ -868,6 +852,7 @@ export default function Partie({
           <SperreHinweis sperre={sperre} />
           <button
             className="knopf haupt gross"
+            data-vodic="abfahrt"
             onClick={hinStarten}
             disabled={speicher === "pruefe" || (SERVER_AKTIV && sperre?.stufe === "hart" && heute && !offiziell)}
           >
@@ -968,6 +953,7 @@ export default function Partie({
             <form onSubmit={senden} className="eingabe">
               <input
                 ref={eingabeRef}
+                data-vodic="antwort"
                 value={eingabe}
                 onChange={(e) => {
                   setEingabe(e.target.value);
@@ -1054,7 +1040,7 @@ export default function Partie({
           <FragenZaehler i={i} n={fragen.length} erg={erg} fertig />
           <p className="fahrt-frage">{frage.frage}</p>
           {fz && e?.antwort != null && frage.antworten[e.antwort] ? (
-            <p className={fz.id === R.jackpot.id ? "jackpot" : ""}>
+            <p className={fz.id === R.jackpot.id ? "jackpot" : ""} data-vodic="fahrzeug">
               {/* Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): udio igrača s istim odgovorom danas; dok ga server nema –
                   riječ rijetkosti (Sprint 27 B5); Rakete ostaje „Rakete“ */}
               <span className="emoji">

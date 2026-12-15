@@ -1,7 +1,7 @@
 # WieWeit? – Quiz · Odluke Kresimira 28. 11. 2026: naziv, domene, više jezika, Abo, prijava, platforme
 
 > Razgovor 28. 11. 2026 (Kresimir + Claude u projektu). Strateške odluke – vrijede za sve sprintove koji slijede.
-> Uz ovo: Sprint 47 (Weiche + zajednički početak oba duela) – `A_Doku/AC_Sprint/47_Sprint_Weiche_Duell.md`.
+> Uz ovo: Sprint 47 (Weiche + zajednički početak oba duela) – `A_Doku/AC_Sprint/Done/Sprint-85/47_Sprint_Weiche_Duell.md`.
 > **Način rada (odluka 28. 11.):** Claude u projektu piše sprint dokumente i vodi stanje; kod izvodi Claude Code u VS Codeu (Opus 5.5, high).
 
 ---

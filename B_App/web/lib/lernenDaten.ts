@@ -172,6 +172,13 @@ export function lernSprachenGespeichert(): Sprache[] {
   } catch {}
   return LERN_SPRACHEN;
 }
+// 90-17: jezik Lernena → jezik sučelja (hr → hr-HR) za zastavu u paru „materinji → učim“; bez servera prazno (bez zastava)
+export async function lernSprachenUi(): Promise<Record<string, string>> {
+  if (!SERVER_AKTIV) return {};
+  const m = await lernRpc<Record<string, string>>("lern_sprachen_ui");
+  return m && typeof m === "object" ? m : {};
+}
+
 export async function lernSprachenLaden(): Promise<Sprache[]> {
   if (!SERVER_AKTIV) return LERN_SPRACHEN;
   const l = await lernRpc<string[]>("lern_sprachen");

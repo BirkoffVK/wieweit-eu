@@ -2,6 +2,8 @@
 // Sprint 79-01 (Kresimir 10. 12. 2026: „ja radim sam“): Nova karta › korak 3 – prvo punjenje kolodvora i veza bez Claudea.
 // Kandidati: Edge orte_kandidaten (GeoNames, ≥ 5.000 st.) → pokrajina iz obrisa → prijedlog (N, razmak) → karta i popis s kvačicama →
 // veze (lib/mreza.ts) → Wikidata (Q, izvorni naziv, Wikipedija) → admin_netz_uvoz. Dalje pojedinačno u Mreži.
+// 13. 12. (Kresimir: „reciklirati postojeće podatke“): IR karta – kolodvori s karata država regije (admin_netz_ir_kandidati) s Wikidatom, slikom,
+// nazivima i tekstovima (admin_netz_ir_uvoz); veze iznova (i preko granica). GeoNames ostaje za države bez karte.
 import { useEffect, useMemo, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { pokrajine, predlozi, sifraIz, sifre, typVon, veze, wikidata, zadano, type Dopuna, type Kandidat, type Mjesto } from "@/lib/mreza";
@@ -22,6 +24,9 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
   const [izbor, setIzbor] = useState<Set<string>>(new Set());
   const [dopuna, setDopuna] = useState<Map<string, Dopuna>>(new Map());
   const [svi, setSvi] = useState(false);
+  const [izDrzava, setIzDrzava] = useState(false);
+  const [bezKarte, setBezKarte] = useState<string[]>([]);
+  const ir = karta.startsWith("IR-");
   const [wdFehler, setWdFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
@@ -64,7 +69,8 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
     const nova = new Map(stara);
     let d: Awaited<ReturnType<typeof wikidata>>;
     try {
-      d = await wikidata(fali, wikiJezik, karta);
+      // 87-05: IR karta – države iz obrisa (CH-GE → CH)
+      d = await wikidata(fali, wikiJezik, karta.startsWith("IR-") && obris ? [...new Set(obris.laender.map((l) => (l.iso ?? "").split("-")[0]).filter(Boolean))] : karta);
     } catch (e) {
       // Wikidata nedostupna – mreža se smije spremiti i bez nje (Q i nazivi kasnije u Mreži)
       setWdFehler(e instanceof Error ? e.message : String(e));
@@ -81,7 +87,7 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
       if (!obris) return;
       const { data, error } = await sb().functions.invoke("fahrt", { body: { aktion: "orte_kandidaten", land: karta } });
       if (error) throw new Error(error.message);
-      const pk = pokrajine(obris);
+      const pk = pokrajine(obris, karta.startsWith("IR-")); // 87-05: IR karta – kandidati svih država regije, izvan obrisa otpadaju
       const sve: Mjesto[] = [];
       let van = 0;
       for (const k of (data?.orte ?? []) as Kandidat[]) {
@@ -91,10 +97,39 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
       }
       setMjesta(sve);
       setIzvan(van);
+      setIzDrzava(false);
       const iz = predlozi(sve, n, minKm);
       setIzbor(iz);
       await dopuni(sve.filter((m) => iz.has(m.gn)), dopuna);
       return t("admin.km_ucitano", { n: fmtZahl(sve.length) });
+    });
+  // IR karta: kolodvori s karata država (svi izabrani; dio izvan obrisa otpada – npr. ostatak Švicarske u IR-FR)
+  const preuzmi = () =>
+    posao(async () => {
+      if (!obris) return;
+      type IrOrt = { karta: string; id: string; name: string; lat: number; lon: number; einwohner: number; wikidata: string | null; wikipedia: string | null };
+      const r = await rpc<{ orte: IrOrt[]; bez_karte: string[] }>("admin_netz_ir_kandidati", { p_karta: karta });
+      const pk = pokrajine(obris, true);
+      const sve: Mjesto[] = [];
+      const d = new Map<string, Dopuna>();
+      let van = 0;
+      for (const o of r.orte ?? []) {
+        const land = pk(o.lon, o.lat);
+        if (land === undefined) {
+          van++;
+          continue;
+        }
+        const gn = `${o.karta}:${o.id}`;
+        sve.push({ gn, name: o.name, lat: o.lat, lon: o.lon, einwohner: o.einwohner, fc: "", admin1: "", land, izvor: { karta: o.karta, ort: o.id } });
+        d.set(gn, { q: o.wikidata ?? "", name: o.name, wiki: o.wikipedia });
+      }
+      setMjesta(sve);
+      setIzvan(van);
+      setDopuna(d);
+      setIzbor(new Set(sve.map((m) => m.gn)));
+      setIzDrzava(true);
+      setBezKarte(r.bez_karte ?? []);
+      return t("admin.km_ir_ucitano", { n: fmtZahl(sve.length), karten: [...new Set(sve.map((m) => m.izvor!.karta))].join(", ") || "–" });
     });
   const predlog = () =>
     posao(async () => {
@@ -112,6 +147,17 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
   const spremi = async () => {
     if (postojeci > 0 && !(await frage(t("admin.km_zamijeni_frage", { n: fmtZahl(postojeci) }), t("admin.km_spremi")))) return;
     await posao(async () => {
+      if (izDrzava) {
+        const ids = sifre(izabrani.map((m) => m.izvor!.ort));
+        const orte = izabrani.map((m, i) => ({ karta: m.izvor!.karta, ort: m.izvor!.ort, id: ids[i], land: m.land }));
+        const r = await rpc<{ orte: number; kanten: number; texte: number; slike: number }>("admin_netz_ir_uvoz", {
+          p_karta: karta,
+          p_orte: orte,
+          p_kanten: kanten.map(([a, b, km]) => [ids[a], ids[b], km]),
+        });
+        await gotovo(t("admin.km_ir_spremljeno", { orte: fmtZahl(r.orte), kanten: fmtZahl(r.kanten), texte: fmtZahl(r.texte), slike: fmtZahl(r.slike) }));
+        return;
+      }
       const d = await dopuni(izabrani, dopuna);
       const ids = sifre(izabrani.map((m) => sifraIz(m.name, d.get(m.gn)?.name ?? null)));
       const orte = izabrani.map((m, i) => ({
@@ -140,7 +186,15 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
       {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
       {wdFehler && <p className="a-hinweisbox">{t("admin.km_wd_fehler", { fehler: wdFehler })}</p>}
       {rute > 0 &&<p className="a-hinweisbox">{t("admin.km_ima_rute", { n: fmtZahl(rute) })}</p>}
-      <p className="a-leise a-klein">{t("admin.km_h")}</p>
+      <p className="a-leise a-klein">{t(ir ? "admin.km_ir_h" : "admin.km_h")}</p>
+      {ir && (
+        <div className="a-zeile-rechts">
+          <button type="button" className={izDrzava ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={preuzmi}>
+            {t("admin.km_ir_preuzmi")}
+          </button>
+        </div>
+      )}
+      {izDrzava && bezKarte.length > 0 && <p className="a-hinweisbox">{t("admin.km_ir_bez_karte", { laender: bezKarte.join(", ") })}</p>}
       <div className="a-filter">
         <label>
           <span>{t("admin.km_n")}</span>
@@ -155,8 +209,8 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
           <input className="a-schmal" inputMode="numeric" value={maxKm} onChange={(e) => setMaxKm(Number(e.target.value.replace(/\D/g, "")) || 0)} />
         </label>
         <div className="a-zeile-rechts">
-          <button type="button" className={mjesta ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={ucitaj}>
-            {t(mjesta ? "admin.km_ucitaj_opet" : "admin.km_ucitaj")}
+          <button type="button" className={mjesta || ir ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={ucitaj}>
+            {t(mjesta && !izDrzava ? "admin.km_ucitaj_opet" : "admin.km_ucitaj")}
           </button>
           {mjesta && (
             <button type="button" className="a-knopf" disabled={laeuft} onClick={predlog}>
@@ -207,6 +261,7 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
                 <tr>
                   <th />
                   <th>{t("admin.km_t_mjesto")}</th>
+                  {izDrzava && <th>{t("admin.km_t_izvor")}</th>}
                   <th>{t("admin.km_t_pokrajina")}</th>
                   <th>{t("admin.km_t_stanovnici")}</th>
                   <th>Wikidata</th>
@@ -219,6 +274,7 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
                       <input type="checkbox" checked={izbor.has(m.gn)} onChange={() => prebaci(m.gn)} aria-label={naziv(m)} />
                     </td>
                     <td>{naziv(m)}</td>
+                    {izDrzava && <td>{m.izvor?.karta ?? "–"}</td>}
                     <td>{m.land ?? "–"}</td>
                     <td>{fmtZahl(m.einwohner)}</td>
                     <td className="a-leise">{dopuna.get(m.gn)?.q || "–"}</td>

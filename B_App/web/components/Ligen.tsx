@@ -165,7 +165,7 @@ export function LigenAnsicht({
         <LigaDetail liga={liga} angemeldet={daten.angemeldet} zurueck={() => setOffen(null)} geaendert={laden} />
       ) : daten ? (
         <>
-          <div className="duell-tabs zwei" role="tablist" aria-label={t("ligen.freundesligen")}>
+          <div data-vodic="freunde-tabs" className="duell-tabs zwei" role="tablist" aria-label={t("ligen.freundesligen")}>
             {(["ligen", "mitspieler"] as const).map((k) => (
               <button key={k} role="tab" aria-selected={freundeTab === k} className={freundeTab === k ? "an" : ""} onClick={() => setFreundeTab(k)}>
                 {t(k === "ligen" ? "ligen.tab_ligen" : "ligen.tab_mitspieler")}
@@ -439,7 +439,7 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
           </button>
         </form>
       ) : (
-        <div className="zeile abstand">
+        <div data-vodic="freunde-gruenden" className="zeile abstand">
           <button
             className="knopf"
             onClick={() => (daten.angemeldet ? setNeuOffen(true) : fahrgastOeffnen("konto"))}
@@ -567,6 +567,15 @@ function MitspielerTeil({ daten, ohneTitel }: { daten: MeineLigen; ohneTitel?: b
 }
 
 // ---------- jedna liga: tablica, pozivnica, uprava ----------
+// 87-09b: ključevi zbirnih pogleda tablice (liga_tabelle) – zajednička, Interrail, ukupno
+const zbirSpiel = (id: string) => id.startsWith("razina:") || id === "ukupno";
+function spielAuswahlName(id: string): string {
+  if (id === "razina:zajednicko") return t("razina.zajednicko");
+  if (id === "razina:ir") return t("razina.ir");
+  if (id === "ukupno") return t("ligen.ukupno");
+  return ligaName(ligaInfo(id)) || id;
+}
+
 function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga; angemeldet: boolean; zurueck: () => void; geaendert: () => Promise<void> }) {
   const [tab, setTab] = useState<LigaTabelle | null>(null);
   const [datum, setDatum] = useState<string | undefined>(undefined);
@@ -692,7 +701,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
         <ChipLeiste label={t("ligen.spiel_auswahl")} anzahl={tab.spiele.length}>
           {tab.spiele.map((id) => (
             <button key={id} className={tabSpiel === id ? "an" : ""} aria-pressed={tabSpiel === id} onClick={() => laden(datum, id === HAUPT.id ? null : id)}>
-              {ligaName(ligaInfo(id)) || id}
+              {spielAuswahlName(id)}
             </button>
           ))}
         </ChipLeiste>
@@ -700,7 +709,8 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
       {monatAnsicht && <LigaMonatTabelle liga={liga.id} />}
       {ansicht === "statistik" && <LigaStatistikTab ligaId={liga.id} />}
       {ansicht === "gruppe" && <GruppenTab ligaId={liga.id} angemeldet={angemeldet} />}
-      {ansicht === "heute" && <LigaKarte key={`${datum}|${tabSpiel}`} lt={lt} />}
+      {/* 87-09b: karta samo za jednu igru – zbirni pogled ima vožnje na raznim kartama */}
+      {ansicht === "heute" && !zbirSpiel(tabSpiel) && <LigaKarte key={`${datum}|${tabSpiel}`} lt={lt} />}
 
       {tab && ansicht === "heute" && (
         <>
@@ -745,7 +755,8 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
                     <>
                       <b>{prozText(z.proz ?? 0)}</b>
                       <span className="leise klein">
-                        {kmText(z.km ?? 0)}
+                        {/* 87-09b: zbirni pogled (zajednička / Interrail / ukupno) – broj vožnji umjesto km */}
+                        {z.fahrten != null ? t("ligen.fahrten_n", { n: z.fahrten }) : kmText(z.km ?? 0)}
                       </span>
                     </>
                   )}

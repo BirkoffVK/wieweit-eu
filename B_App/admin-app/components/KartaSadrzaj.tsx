@@ -79,7 +79,7 @@ export function KartaNazivi({ karta, jezici, gotovo }: { karta: string; jezici: 
 }
 
 // ---------- 5 tekstovi ----------
-export function KartaTekstovi({ karta, izvorni, jezici, gotovo }: { karta: string; izvorni: JezikKarte; jezici: JezikKarte[]; gotovo: () => Promise<void> }) {
+export function KartaTekstovi({ karta, izvorni, jezici, stand, gotovo }: { karta: string; izvorni: JezikKarte; jezici: JezikKarte[]; stand?: (kod: string) => string; gotovo: () => Promise<void> }) {
   const spremi = (kod: string) => async (zeilen: Zeile[]) =>
     (await rpc<{ gespeichert: number }>("admin_netz_uebersetzung_speichern", { p_sprache: kod, p_zeilen: zeilen.map((z) => ({ code: z.code, text: z.text })) })).gespeichert;
   return (
@@ -87,6 +87,7 @@ export function KartaTekstovi({ karta, izvorni, jezici, gotovo }: { karta: strin
       <PromptKorak
         naslov={t("admin.kt_izvorni", { jezik: izvorni.kod })}
         info={t("admin.kt_izvorni_h")}
+        stand={stand?.(izvorni.kod)}
         laden={async () => {
           const d = await rpc<NetzNeuPaket>("admin_netz_offen_karta", { p_karta: karta, p_sprache: izvorni.kod, p_limit: 40 });
           return d.zeilen.length ? netzNeuPromptBauen(zielName(izvorni.ui), wikiJezik(izvorni), d) : null;
@@ -98,6 +99,7 @@ export function KartaTekstovi({ karta, izvorni, jezici, gotovo }: { karta: strin
         <PromptKorak
           key={j.kod}
           naslov={t("admin.kt_prijevod", { jezik: j.kod })}
+          stand={stand?.(j.kod)}
           laden={async () => {
             const d = await rpc<NetzPaket>("admin_netz_offen_karta", { p_karta: karta, p_sprache: j.kod, p_limit: 40 });
             return d.zeilen.length ? netzPromptBauen(j.ui, d, j.kod) : null;

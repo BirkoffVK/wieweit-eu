@@ -3,9 +3,11 @@
 // Popis: admin_pakete(jezik igre), samo izvori igre (igre.quellen); klik na paket → 8 pitanja (šifra + tekst na jeziku igre).
 // „Složi pakete za igru“: admin_pakete_igra – jedan novi krug po izvoru igre (krug = svako pitanje jednom prije ponavljanja).
 // Izabrana igra u zaglavlju → samo ona; inače sve igre koje admin smije.
+// 87-13: samo paketi razina igre (igra_razine); ostali paketi istog izvora (druga razina, zajednički plan) samo kao broj.
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
+import { ebeneText } from "./EditorKatalog";
 import { aktionFehler } from "./Protokoll";
 import { imIzvoru } from "./Raspored";
 import { Tipp } from "./Tipp";
@@ -13,7 +15,7 @@ import { fmtZahl, t } from "@web/lib/texte";
 
 type Quelle = { quelle: string; izdanje: string };
 type Igra = { kod: string; jezik: string; quellen: Quelle[] | null };
-type Paket = { kod: string; quelle: string; izdanje: string; runde: number; nr: number; fragen: string[] };
+type Paket = { kod: string; quelle: string; izdanje: string; runde: number; nr: number; fragen: string[]; razine: string[] };
 type Krug = { quelle: string; izdanje: string; pakete: number };
 type Frage = { kat_id: string; code: string; bereich: string | null; text: string | null };
 type Meldung = { text: string; fehler?: boolean };
@@ -41,6 +43,8 @@ function PaketiIgra({ igra }: { igra: string }) {
   const [ig, setIg] = useState<Igra | null>(null);
   const [pakete, setPakete] = useState<Paket[] | null>(null);
   const [andere, setAndere] = useState(0);
+  const [razine, setRazine] = useState<string[]>([]);
+  const [krivo, setKrivo] = useState(0);
   const [offen, setOffen] = useState<string | null>(null);
   const [fragen, setFragen] = useState<Record<string, Frage[]>>({});
   const [laeuft, setLaeuft] = useState(false);
@@ -52,11 +56,15 @@ function PaketiIgra({ igra }: { igra: string }) {
       if (error) throw new Error(error.message);
       if (!data) throw new Error("igra:nicht_gefunden");
       const i = data as Igra;
-      const alle = (await rpc<Paket[]>("admin_pakete", { p_jezik: i.jezik })) ?? [];
-      const eigene = alle.filter((p) => imIzvoru(p, i.quellen));
+      const [alle, r] = await Promise.all([rpc<Paket[]>("admin_pakete", { p_jezik: i.jezik }), rpc<string[]>("igra_razine", { p_igra: igra })]);
+      const izIzvora = (alle ?? []).filter((p) => imIzvoru(p, i.quellen));
+      const zaj = r?.length === 1 && r[0] === "zajednicko"; // zajednička igra: paketi plana (krug 0)
+      const eigene = izIzvora.filter((p) => (p.runde > 0 || zaj) && p.razine.every((x) => (r ?? []).includes(x)));
       setIg(i);
+      setRazine(r ?? []);
       setPakete(eigene);
-      setAndere(alle.length - eigene.length);
+      setKrivo(izIzvora.length - eigene.length);
+      setAndere((alle ?? []).length - izIzvora.length);
     } catch (e) {
       setMeldung({ text: aktionFehler(e), fehler: true });
     }
@@ -112,6 +120,7 @@ function PaketiIgra({ igra }: { igra: string }) {
       <p className="a-leise a-klein">
         {t("admin.pkt_igra", { igra: ig.kod, jezik: ig.jezik, quellen: (ig.quellen ?? []).map((q) => `${q.quelle} · ed_${q.izdanje}`).join(", ") || "–" })}
       </p>
+      <p className="a-leise a-klein">{t("admin.pkt_razine", { razine: razine.map(ebeneText).join(", ") || "–" })}</p>
       {gruppen.size > 0 && (
         <div className="a-kacheln a-kacheln-2">
           {[...gruppen.values()].map((g) => (
@@ -195,6 +204,7 @@ function PaketiIgra({ igra }: { igra: string }) {
           </table>
         </div>
       )}
+      {krivo > 0 && <p className="a-leise a-klein">{t("admin.pkt_krivo", { n: fmtZahl(krivo) })}</p>}
       {andere > 0 && <p className="a-leise a-klein">{t("admin.pkt_andere", { n: fmtZahl(andere), jezik: ig.jezik })}</p>}
     </section>
   );

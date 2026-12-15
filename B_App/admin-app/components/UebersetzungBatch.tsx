@@ -7,7 +7,7 @@
 //   <jezik>/manifest_<vrsta>_<jezik>.json – šifre po paketu (provjera pri povratu)
 // POVRAT: rezultati u bilo kojem obliku (Claude batch .jsonl, ChatGPT batch .jsonl, obični <paket>.antwort.txt) + manifesti iz foldera →
 //   ista provjera kao pojedinačno (lib/uebersetzung.ts pruefen) → upis pod istim šiframa (admin_uebersetzung_speichern).
-// Pravila prompta: A_Doku/AC_Sprint/63_Sprint_Jedinstvene_sifre_sadrzaja.md.
+// Pravila prompta: A_Doku/AC_Sprint/ZZ_kasnije/63_Sprint_Jedinstvene_sifre_sadrzaja.md.
 // 63-06d: Lernen – vlastiti paket W/S/F (admin_lernen_offen → lernPromptBauen; manifest nosi podatke za provjeru; lernPruefen → admin_lernen_speichern).
 // 64-03c: rečenice kolodvora (admin_netz_offen → netzPromptBauen; pruefen → admin_netz_uebersetzung_speichern).
 // 65-00c: tekstovi sučelja igre / admina (admin_ui_offen → uiPromptBauen; uiPruefen → admin_ui_uebersetzung_speichern; jezik = cijeli kod, npr. hr-HR).

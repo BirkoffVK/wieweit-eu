@@ -12,7 +12,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
+import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
+import { ebeneText } from "./EditorKatalog";
 import { aktionFehler } from "./Protokoll";
 import { imIzvoru } from "./Raspored";
 import { Tipp } from "./Tipp";
@@ -23,14 +25,18 @@ type Igra = { kod: string; naziv: string; kurz: string | null; karta: string; je
 type Karta = { kod: string; naziv: string; zeitzone: string | null; aktiv: boolean };
 type Jezik = { kod: string; naziv: string };
 type Tag = { datum: string; ruta: string | null; paket: string | null; fahrten: number };
-type Paket = { kod: string; quelle: string; izdanje: string; runde: number };
+type Paket = { kod: string; quelle: string; izdanje: string; runde: number; razine: string[] };
 type QuelleStand = Quelle & { fragen: number; pakete: number; runden: number; proKrug: number; geschaetzt: boolean };
-type Osnova = { fuer: string; heute: string; orte: number; kanten: number; rute: string[]; tage: Tag[]; pakete: Paket[]; quellen: QuelleStand[] };
+// 13. 12.: paket s pitanjem bez teksta na jeziku igre (pitanje obrisano iz izvora) – raspored na njemu staje; tage = dani + vožnje koji ga koriste
+// 87-13: krivo = pitanja druge razine (igra prima samo pitanja svoje razine)
+type PaketNeisp = { kod: string; fehlt: number; krivo: number; tage: number };
+type Osnova = { fuer: string; heute: string; orte: number; kanten: number; rute: string[]; tage: Tag[]; pakete: Paket[]; quellen: QuelleStand[]; neisp: PaketNeisp[]; n: number };
 type St = { stanje: Exclude<KorakStanje, null> };
 type Spremnost = {
   igra: string;
+  razina: string; razine: string[]; prijelaz: boolean; n: number; // 87-13
   karta_stanje: St & { aktiv: boolean; objava: string; kolodvori: number; nazivi: number; tekstovi: number; trasa: string };
-  izvori: St & { popis: (Quelle & { status: string; pitanja: number; odobreno: number })[]; moguci: (Quelle & { pitanja: number })[] };
+  izvori: St & { popis: (Quelle & { status: string; pitanja: number; odobreno: number; ukupno: number })[]; moguci: (Quelle & { pitanja: number; dana: number })[] };
   duel: St & { pitanja: number };
   pravila: St;
   rute: St & { n: number };
@@ -58,7 +64,6 @@ const DIO = 10; // dana po pozivu admin_raspored_anwenden (kao Raspored.tsx)
 const RUTE_DIO = 100; // ruta po pozivu Edge „rute“ (Edge dopušta najviše 500)
 const MAX_RUTE = 2000;
 const MAX_KRUGOVA = 50;
-const PAKET_FRAGEN = 8;
 const PHASEN: Phase[] = ["rute", "pakete", "raspored", "aktiv"];
 const SCHRITTE: TextKey[] = [
   "admin.start_s_igra",
@@ -108,10 +113,10 @@ function fehlerText(e: unknown): string {
   return aktionFehler(e);
 }
 
-// broj pitanja izvora s tekstom na jeziku igre (kao pakete_erzeugen_jezik / katalog_fragen_spiel: status 'bereit', freigabe, aktiv)
-async function fragenMitText(q: Quelle, jezik: string): Promise<number> {
+// broj pitanja izvora s tekstom na jeziku igre (kao pakete_erzeugen_jezik / katalog_fragen_spiel: status 'bereit', freigabe, aktiv; 87-13: samo razine igre)
+async function fragenMitText(q: Quelle, jezik: string, razine: string[]): Promise<number> {
   const [kf, tx] = await Promise.all([
-    sb().from("katalog_fragen").select("code").eq("zielgruppe", q.quelle).eq("edition", q.izdanje).eq("status", "bereit").eq("freigabe", true).eq("aktiv", true).range(0, 49999),
+    sb().from("katalog_fragen").select("code").eq("zielgruppe", q.quelle).eq("edition", q.izdanje).eq("status", "bereit").eq("freigabe", true).eq("aktiv", true).in("razina", razine).range(0, 49999),
     sb().from("katalog_fragen_text").select("code, frage").eq("zielgruppe", q.quelle).eq("edition", q.izdanje).eq("sprache", jezik).range(0, 49999),
   ]);
   if (kf.error) throw new Error(kf.error.message);
@@ -188,25 +193,28 @@ export default function Pokretanje() {
   // osnova za raspon, rute i pakete (jednom po igri; nakon pokretanja iznova)
   const osnovaLaden = useCallback(async (g: Igra, k: Karta | undefined, kljuc: string) => {
     const quellen = g.quellen ?? [];
-    const [o, kn, rs, ts, ps, fr] = await Promise.all([
+    // 87-13: razine pitanja i broj pitanja dnevno igre
+    const [razine, n] = await Promise.all([rpc<string[]>("igra_razine", { p_igra: g.kod }), rpc<number>("igra_fragen_n", { p_igra: g.kod })]);
+    const [o, kn, rs, ts, ps, fr, ne] = await Promise.all([
       sb().from("netz_orte").select("id", { count: "exact", head: true }).eq("karta", g.karta).eq("aktiv", true),
       sb().from("netz_kanten").select("a", { count: "exact", head: true }).eq("karta", g.karta),
       rpc<{ kod: string }[]>("admin_rute", { p_karta: g.karta }),
       rpc<Tag[]>("admin_raspored", { p_igra: g.kod, p_ab: null, p_bis: null }),
       rpc<Paket[]>("admin_pakete", { p_jezik: g.jezik }),
-      Promise.all(quellen.map((q) => fragenMitText(q, g.jezik))),
+      Promise.all(quellen.map((q) => fragenMitText(q, g.jezik, razine ?? []))),
+      rpc<PaketNeisp[]>("admin_pakete_neispravni", { p_igra: g.kod }),
     ]);
     if (o.error) throw new Error(o.error.message);
     if (kn.error) throw new Error(kn.error.message);
-    const pakete = (ps ?? []).filter((p) => imIzvoru(p, g.quellen));
+    const pakete = (ps ?? []).filter((p) => imIzvoru(p, g.quellen) && p.runde > 0 && p.razine.every((r) => (razine ?? []).includes(r)));
     const qs: QuelleStand[] = quellen.map((q, i) => {
       const eigene = pakete.filter((p) => qKey(p) === qKey(q));
       const zadnji = eigene.reduce((m, p) => Math.max(m, p.runde), 0);
       const imZadnjem = eigene.filter((p) => p.runde === zadnji).length;
-      return { ...q, fragen: fr[i], pakete: eigene.length, runden: new Set(eigene.map((p) => p.runde)).size, proKrug: imZadnjem || Math.floor(fr[i] / PAKET_FRAGEN), geschaetzt: !imZadnjem };
+      return { ...q, fragen: fr[i], pakete: eigene.length, runden: new Set(eigene.map((p) => p.runde)).size, proKrug: imZadnjem || Math.floor(fr[i] / (n || 8)), geschaetzt: !imZadnjem };
     });
     const tage = [...(ts ?? [])].sort((a, b) => a.datum.localeCompare(b.datum));
-    setOsnova({ fuer: kljuc, heute: heuteIn(k?.zeitzone ?? null), orte: o.count ?? 0, kanten: kn.count ?? 0, rute: (rs ?? []).map((r) => r.kod).sort(), tage, pakete, quellen: qs });
+    setOsnova({ fuer: kljuc, heute: heuteIn(k?.zeitzone ?? null), orte: o.count ?? 0, kanten: kn.count ?? 0, rute: (rs ?? []).map((r) => r.kod).sort(), tage, pakete, quellen: qs, neisp: ne ?? [], n: n || 8 });
   }, []);
   // ključ: igra + izvori (promjena izvora u koraku 3 mijenja pakete)
   const osnovaKljuc = ig ? `${ig.kod}|${(ig.quellen ?? []).map(qKey).join(",")}` : "";
@@ -241,12 +249,16 @@ export default function Pokretanje() {
 
   // ---- izračuni
   const quellen = ig?.quellen ?? [];
-  const fehlt: { text: string; href: string; link: string }[] = [];
+  const neispFrei = os?.neisp.filter((p) => !p.tage) ?? [];
+  const neispTage = os?.neisp.filter((p) => p.tage > 0) ?? [];
+  const fehlt: { text: string; href?: string; link: string; korak?: number }[] = [];
   if (os && ig) {
     if (!os.orte || !os.kanten) fehlt.push({ text: t("admin.start_f_netz", { karta: ig.karta }), href: "/inhalte/netz/", link: t("admin.start_zu_netz") });
     if (!quellen.length) fehlt.push({ text: t("admin.start_f_quellen"), href: "/inhalte/igre/", link: t("admin.start_zu_igre") });
-    else if (os.quellen.every((q) => q.fragen < PAKET_FRAGEN))
+    else if (os.quellen.every((q) => q.fragen < os.n))
       fehlt.push({ text: t("admin.start_f_fragen", { jezik: ig.jezik }), href: "/inhalte/izdanja/", link: t("admin.start_zu_izdanja") });
+    if (neispFrei.length)
+      fehlt.push({ text: t("admin.start_f_pakete"), korak: 7, link: t("admin.start_s_pakete") });
   }
   const rasponOk = !!ab && anzahl >= 1 && anzahl <= MAX_TAGE;
   const bis = ab ? plus(ab, anzahl - 1) : "";
@@ -308,6 +320,16 @@ export default function Pokretanje() {
       setIzvoriWahl(null);
       return t("admin.start_iz_gespeichert");
     });
+  // 7: neispravni paketi bez dana i vožnji – brisanje, pa osnova iznova (prijedlog novih paketa)
+  async function neispLoeschen() {
+    if (!(await frage(t("admin.start_pk_frage", { n: fmtZahl(neispFrei.length), liste: neispFrei.map((p) => p.kod).join(", ") }), t("admin.start_pk_loeschen", { n: fmtZahl(neispFrei.length) })))) return;
+    await radnja(async () => {
+      const n = await rpc<number>("admin_pakete_neispravni_loeschen", { p_igra: igra });
+      setOsnova(null);
+      setKKrug(null);
+      return t("admin.start_pk_geloescht", { n: fmtZahl(n ?? 0) });
+    });
+  }
   const postavkeSpremi = () =>
     radnja(async () => {
       if (!po) return "";
@@ -567,6 +589,9 @@ export default function Pokretanje() {
         {korak === 3 && s && ig && (
           <>
             <p className="a-leise a-klein">{t("admin.start_iz_h", { jezik: ig.jezik })}</p>
+            {/* 87-13: igra prima samo pitanja svoje razine */}
+            <p className="a-hinweisbox">{t("admin.start_iz_razine", { razine: s.razine.filter((r) => r !== "zajednicko" || !s.prijelaz).map(ebeneText).join(", "), n: fmtZahl(s.n) })}</p>
+            {s.prijelaz && <p className="a-hinweisbox">{t("admin.start_iz_prijelaz")}</p>}
             <div className="a-stapel">
               {[...new Map([...s.izvori.popis, ...s.izvori.moguci].map((q) => [qKey(q), q])).values()].map((q) => {
                 const u = s.izvori.popis.find((x) => qKey(x) === qKey(q));
@@ -585,7 +610,9 @@ export default function Pokretanje() {
                         {u
                           ? t("admin.start_iz_info", { status: u.status === "fertig" ? t("admin.start_iz_fertig") : t("admin.start_iz_offen"), n: fmtZahl(u.odobreno), von: fmtZahl(u.pitanja) })
                           : t("admin.start_iz_moguc", { n: fmtZahl(m?.pitanja ?? 0) })}
+                        {m && <> · {t("admin.start_iz_dana", { n: fmtZahl(m.dana) })}</>}
                       </span>
+                      {u && u.pitanja === 0 && <span className="a-warn a-klein">{t("admin.start_iz_krivo", { n: fmtZahl(u.ukupno) })}</span>}
                     </span>
                   </label>
                 );
@@ -624,7 +651,7 @@ export default function Pokretanje() {
           <>
             {fehlt.map((f) => (
               <p key={f.text} className="a-meldung">
-                {f.text} <Link href={f.href}>{f.link}</Link>
+                {f.text} {f.href ? <Link href={f.href}>{f.link}</Link> : <button type="button" className="a-knopf klein" onClick={() => setKorak(f.korak ?? 1)}>{f.link}</button>}
               </p>
             ))}
             <p className="a-leise a-klein">{t("admin.start_raspon_h")}</p>
@@ -687,6 +714,20 @@ export default function Pokretanje() {
             <p className="a-leise a-klein">
               {t("admin.start_pakete_h", { n: fmtZahl(os.pakete.length), frei: fmtZahl(paketeFrei), krug: fmtZahl(proKrug), tage: fmtZahl(frei), vorschlag: fmtZahl(krugVorschlag) })}
             </p>
+            {os.neisp.length > 0 && (
+              <div className="a-hinweisbox">
+                <p>{t("admin.start_pk_neisp", { n: fmtZahl(os.neisp.length), jezik: ig?.jezik ?? "" })}</p>
+                {neispTage.length > 0 && <p className="a-klein">{t("admin.start_pk_neisp_tage", { n: fmtZahl(neispTage.length), liste: neispTage.map((p) => p.kod).join(", ") })}</p>}
+                {neispFrei.length > 0 && (
+                  <div className="a-zeile">
+                    <span className="a-klein">{t("admin.start_pk_neisp_frei", { n: fmtZahl(neispFrei.length) })}</span>
+                    <button type="button" className="a-knopf klein" disabled={laeuft} onClick={neispLoeschen}>
+                      {t("admin.start_pk_loeschen", { n: fmtZahl(neispFrei.length) })}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             <div className="a-tab-scroll">
               <table className="a-tab a-links">
                 <thead>
@@ -701,7 +742,7 @@ export default function Pokretanje() {
                   {os.quellen.map((q) => (
                     <tr key={qKey(q)}>
                       <td className="a-nw">{qText(q)}</td>
-                      <td className={q.fragen < PAKET_FRAGEN ? "a-warn" : undefined}>{fmtZahl(q.fragen)}</td>
+                      <td className={q.fragen < os.n ? "a-warn" : undefined}>{fmtZahl(q.fragen)}</td>
                       <td>{t("admin.start_pakete_runden", { n: fmtZahl(q.pakete), runden: fmtZahl(q.runden) })}</td>
                       <td>
                         {fmtZahl(q.proKrug)}
@@ -813,7 +854,7 @@ export default function Pokretanje() {
             {frei > paketeFrei + paketeNeu && <p className="a-leise a-klein">{t("admin.start_p_wiederholung_pakete")}</p>}
             {fehlt.map((f) => (
               <p key={f.text} className="a-meldung">
-                {f.text} <Link href={f.href}>{f.link}</Link>
+                {f.text} {f.href ? <Link href={f.href}>{f.link}</Link> : <button type="button" className="a-knopf klein" onClick={() => setKorak(f.korak ?? 1)}>{f.link}</button>}
               </p>
             ))}
             <p className="a-hinweisbox">{t("admin.start_p_warnung")}</p>

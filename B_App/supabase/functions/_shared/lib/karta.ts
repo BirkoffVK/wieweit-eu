@@ -151,7 +151,8 @@ export function felderBerechnen(opt: { orte: { id: string; x: number; y: number 
 }
 
 /** Cijela geometrija karte za spremanje u bazu (karta_geometrie). */
-export function kartaGeometrie(opt: { obris: Obris; orte: KartaOrt[]; kanten: [string, string, number][]; klein: Klein[]; land: string; kleinMin?: number }) {
+export function kartaGeometrie(opt: { obris: Obris; orte: KartaOrt[]; kanten: [string, string, number][]; klein: Klein[]; land: string | string[]; kleinMin?: number }) {
+  const laender = new Set(Array.isArray(opt.land) ? opt.land : [opt.land]); // 87-05: IR karta – više država
   const P = projektor(opt.obris.proj);
   const orte = opt.orte.map((o) => {
     const [x, y] = P(o.lon, o.lat);
@@ -160,7 +161,7 @@ export function kartaGeometrie(opt: { obris: Obris; orte: KartaOrt[]; kanten: [s
   const F = felderBerechnen({ orte, laender: opt.obris.laender, w: opt.obris.w, h: opt.obris.h, proj: opt.obris.proj });
   const min = opt.kleinMin ?? 15000;
   const klein = opt.klein
-    .filter((o) => o.c === opt.land && o.p >= min && !/Bauerschaft|Siedlung/.test(o.n))
+    .filter((o) => laender.has(o.c) && o.p >= min && !/Bauerschaft|Siedlung/.test(o.n))
     .map((o) => {
       const [x, y] = P(o.lon, o.lat);
       return { n: o.n, x, y };

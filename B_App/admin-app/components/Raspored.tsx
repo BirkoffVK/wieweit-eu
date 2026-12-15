@@ -43,6 +43,7 @@ export const imIzvoru = (p: { quelle: string; izdanje: string }, q: Quelle[] | n
 const statusText = (st: string) => (textDa(`admin.rsp_st_${st}`) ? t(`admin.rsp_st_${st}` as Parameters<typeof t>[0]) : st);
 function fehlerText(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e);
+  if (/zajednicko:plan_fehlt/.test(m)) return t("admin.zp_fehler_plan"); // 87-08: zajednička igra bez plana za te dane
   return /admin:zeitraum/.test(m) ? t("admin.rsp_fehler_zeitraum") : aktionFehler(e);
 }
 

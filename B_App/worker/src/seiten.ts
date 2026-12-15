@@ -3,7 +3,7 @@
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
 import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
-import { bahnhofBasis, kartaVon } from "./sprachpfad";
+import { aktuelleKarta, bahnhofBasis, kartaSprachen, kartaVon } from "./sprachpfad";
 import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
 
 export type Zelle = number | string;
@@ -113,28 +113,31 @@ type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean;
 // `wieweit:ui_neu` – igra ga pri sljedećem učitavanju upiše u profil (inače bi ga jezik iz profila pregazio).
 const ZNAK: Record<string, string> = { "la-VA": "🏛️" }; // 45-03k: latinski (la-VA) – antički hram umjesto zastave Vatikana; isto kao web/lib/liga.ts
 const flagge = (s: string) => ZNAK[s] ?? String.fromCodePoint(...(s.split("-")[1] ?? "DE").toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+// 84-03 (Kresimir 12. 12. 2026): jezik slijedi zemlju – izbor samo kad karta stranice ima više jezika (Švicarska), kao web SprachKnopf
 function sprachKnopf(): string {
-  const liste = sprachenListe();
-  if (liste.length < 2) return "";
+  const liste = kartaSprachen();
   const jetzt = uiJetzt();
+  if (liste.length < 2 && jetzt !== PSEUDO) return "";
   const anzeige = jetzt === PSEUDO ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`;
   const optionen =
-    (liste.includes(jetzt) ? "" : `<option value="" selected>${esc(jetzt)}</option>`) +
-    // 81-07: zemlja s jednim jezikom = stavka, zemlja s više jezika = skupina
-    sprachGruppen(liste)
-      .map((g) =>
-        g.sprachen.length === 1
-          ? `<option value="${esc(g.sprachen[0])}"${g.sprachen[0] === jetzt ? " selected" : ""}>${flagge(g.sprachen[0])} ${esc(sprachName(g.sprachen[0]))}</option>`
-          : `<optgroup label="${esc(`${flagge(g.sprachen[0])} ${g.titel}`)}">${g.sprachen.map((s) => `<option value="${esc(s)}"${s === jetzt ? " selected" : ""}>${flagge(s)} ${esc(sprachKurzName(s))}</option>`).join("")}</optgroup>`
-      )
-      .join("");
+    (liste.includes(jetzt) ? "" : `<option value="" selected>${esc(jetzt === PSEUDO ? "[xx]" : jetzt)}</option>`) +
+    liste.map((s) => `<option value="${esc(s)}"${s === jetzt ? " selected" : ""}>${esc(sprachKurzName(s))}</option>`).join("");
   return `<label class="sprach-knopf" title="${esc(T("fahrgast.ui_sprache"))}"><span aria-hidden="true">${anzeige} <span class="sprach-pfeil">▾</span></span><select id="sprache" aria-label="${esc(T("fahrgast.ui_sprache"))}">${optionen}</select></label>`;
 }
+// 86-04 (Kresimir 12. 12. 2026: „unutar jedne zemlje korisnik ne smije primijetiti promjenu“): pozadina koju je igra nacrtala za kartu
+// (spremljena u pregledniku, web/components/Pozadina.tsx) – ista na stranicama Workera te karte; bez nje stranica ostaje bez pozadine.
+const pozadinaJs = () =>
+  `(function(){try{var h=localStorage.getItem("wieweit:pozadina:${aktuelleKarta().toUpperCase()}");if(h&&h.indexOf('<div class="pozadina"')===0)document.body.insertAdjacentHTML("afterbegin",h)}catch(e){}})();` +
+  // 90-15: naglasak u boji zemlje (90-14) – boje koje je igra spremila za kartu
+  `(function(){try{var f=JSON.parse(localStorage.getItem("wieweit:land:${aktuelleKarta().toUpperCase()}")||"null");if(f&&f.a){var s=document.documentElement.style;s.setProperty("--land-a",f.a);s.setProperty("--land-b",f.b);s.setProperty("--land-c",f.c)}}catch(e){}})();`;
+// 90-15: znakovi mojih igara u zaglavlju kao poveznice (iz pohrane preglednika – igra ih upisuje u SpielFlaggen; profil se ne čita);
+// zastava iz jezika sučelja igre ili slika /znakovi/<znak>.webp (greška → ništa); igra ove karte istaknuta
+const meineJs = () =>
+  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(aktuelleKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.s||"").split("-")[1];if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
 const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
-const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}
-var k=document.getElementById("klang");if(k){function z(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus"}catch(e){}k.textContent=an?"\uD83D\uDD0A":"\uD83D\uDD07";k.setAttribute("aria-label",an?${JSON.stringify(T("schalter.ton_aus"))}:${JSON.stringify(T("schalter.ton_an"))});k.title=k.getAttribute("aria-label");k.setAttribute("aria-pressed",an?"true":"false")}z();k.addEventListener("click",function(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus";localStorage.setItem("wieweit:klang",an?"aus":"an")}catch(e){}z()})}})();`;
+const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}})();`; // 90-03: \uD83D\uDD0A vi\u0161e nije u zaglavlju (samo Putnik \u203A Postavke u igri)
 
 // 77-07 (O3): adresa nosi kartu, jezik je izbor posjetitelja (kolačić) – jedna adresa po stranici, bez jezičnih inačica adrese
 const HREFLANG = ["de-DE", "de-AT", "de-CH", "x-default"];
@@ -185,20 +188,19 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 <link rel="stylesheet" href="/de/reisen/stil.css?v=${daten.version}">
 </head>
 <body>
+<script>${pozadinaJs()}</script>
 <header class="kopf">
   <a class="marke" href="${start()}" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span class="marke-name">WieWeit<span class="gelb">?</span><span class="marke-quiz"> – Quiz</span></span></a>
   <nav class="navi" aria-label="${esc(T("navi.aria"))}">
     <a href="${start()}"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
     <a href="${start()}?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
     <a href="${start()}?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
-    <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V4.5Zm2 1.5v4h8V6H8Z"/><circle cx="9" cy="14.2" r="1.3" fill="var(--gelb)"/><circle cx="15" cy="14.2" r="1.3" fill="var(--gelb)"/><path fill="currentColor" d="M8.2 18.5h2.2L8.6 22H6.4l1.8-3.5Zm5.4 0h2.2l1.8 3.5h-2.2l-1.8-3.5Z"/></svg></span><span class="navi-name">${esc(T("navi.reisen"))}</span></a>
     <a href="${start()}?ansicht=lernen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z"/><path fill="var(--gelb)" d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z"/></svg></span><span class="navi-name">${esc(T("navi.lernen"))}</span></a>
   </nav>
   <div class="kopf-info">
+    <div class="flaggen" id="meine-spiele" role="group" aria-label="${esc(T("kopf.spiele_aria"))}" hidden></div>
     <a class="thema hilfe-knopf" href="${start()}?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
-    <a class="thema konto-knopf gast" id="konto-link" href="${start()}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>
-    <button class="thema klang" id="klang" type="button" title="${esc(T("schalter.ton_aus"))}" aria-label="${esc(T("schalter.ton_aus"))}">🔊</button>
-    ${sprachKnopf()}
+    <a class="thema konto-knopf gast" id="konto-link" href="${start()}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>    ${sprachKnopf()}
   </div>
 </header>
 <main class="inhalt">
@@ -207,7 +209,7 @@ ${inhalt}
 <footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="${bahnhofBasis()}">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
 <span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span>
 <span class="fuss-recht"><a href="/impressum/">${esc(T("fuss.impressum"))}</a> · <a href="/datenschutz/">${esc(T("fuss.datenschutz"))}</a></span></footer>
-<script>${spracheJs()}${kontoJs()}</script>
+<script>${spracheJs()}${kontoJs()}${meineJs()}</script>
 ${cfg}
 ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: u.analyticsToken }))}"></script>` : ""}
 </body>

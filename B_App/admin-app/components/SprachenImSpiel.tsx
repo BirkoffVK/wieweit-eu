@@ -45,11 +45,16 @@ export default function SprachenImSpiel() {
   const [stand, setStand] = useState<Stand | null>(null);
   const [laeuft, setLaeuft] = useState<string | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
+  // 84-04: jezici sučelja aktivnih igara (igre.json „sprachen“) – sučelje slijedi zemlju, pa nepreveden jezik igrač vidi na njemačkom
+  const [igre, setIgre] = useState<{ id: string; name: string; sprachen?: string[] }[]>([]);
 
   const laden = useCallback(() => {
     rpc<Stand>("admin_sprachen_stand")
       .then(setStand)
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
+    rpc<{ id: string; name: string; sprachen?: string[] }[]>("igre_liste")
+      .then(setIgre)
+      .catch(() => setIgre([]));
   }, []);
   useEffect(laden, [laden]);
 
@@ -65,6 +70,21 @@ export default function SprachenImSpiel() {
     setLaeuft(null);
   }
 
+  // 84-04: igra čiji jezik sučelja nije (dovoljno) preveden – ispod 90 % tekstova igre; jezik s osnovom (fr-CH → fr-FR, bs-BA → hr-HR) vrijedi po osnovi
+  const gesamtUi = stand?.gesamt.ui ?? 0;
+  const fehlt = stand
+    ? igre.flatMap((g) =>
+        (g.sprachen ?? []).flatMap((sp) => {
+          if (sp === "de-DE") return [];
+          const z = stand.sprachen.find((x) => x.code === sp);
+          const b = z?.basis ? stand.sprachen.find((x) => x.code === z.basis) : undefined;
+          const ui = Math.max(z?.ui ?? 0, b?.ui ?? (z?.basis === "de-DE" ? gesamtUi : 0));
+          const p = gesamtUi ? Math.round((100 * ui) / gesamtUi) : 0;
+          return p < 90 ? [{ igra: g.name, sprache: sp, p }] : [];
+        })
+      )
+    : [];
+
   return (
     <Gruppe bereich="uebersetzung">
       <div className="a-werkzeuge">
@@ -75,6 +95,13 @@ export default function SprachenImSpiel() {
         <div className={meldung.fehler ? "a-meldung" : "a-toast"} role="status">
           <span>{meldung.text}</span>
         </div>
+      )}
+      {fehlt.length > 0 && (
+        <ul className="a-meldung a-klein">
+          {fehlt.map((f) => (
+            <li key={`${f.igra}-${f.sprache}`}>⚠️ {t("admin.sp_igra_fehlt", { igra: f.igra, sprache: f.sprache, p: fmtZahl(f.p) })}</li>
+          ))}
+        </ul>
       )}
       <section className="a-karte a-stapel">
         <p className="a-leise a-klein">{t("admin.sp_hinweis")}</p>

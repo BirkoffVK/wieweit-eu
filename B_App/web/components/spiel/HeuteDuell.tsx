@@ -60,27 +60,29 @@ function startenKlick(voll: boolean) {
 
 // 72-03: gost ne vidi onemogućen glavni gumb – gumb vodi na prijavu i to kaže na sebi (bez napomene iznad/ispod)
 const istGast = (st: FahrscheineStand | null) => !!st && !st.angemeldet;
-function StartenKnopf({ st, voll }: { st: FahrscheineStand | null; voll: boolean }) {
+// 90-08: haupt = false → sporedni gumb (glavni je „Sljedeća vožnja“ dok ima neodvoženih mojih igara)
+function StartenKnopf({ st, voll, haupt = true }: { st: FahrscheineStand | null; voll: boolean; haupt?: boolean }) {
+  const klasse = haupt ? "knopf haupt gross" : "knopf gross";
   if (istGast(st))
     return (
-      <button className="knopf haupt gross" onClick={() => fahrgastOeffnen("konto")}>
+      <button className={klasse} onClick={() => fahrgastOeffnen("konto")}>
         {t("duell.starten_mit_konto")}
       </button>
     );
   return (
-    <button className="knopf haupt gross" onClick={() => startenKlick(voll)} disabled={fsGesperrt(st)}>
+    <button className={klasse} onClick={() => startenKlick(voll)} disabled={fsGesperrt(st)}>
       {t("duell.starten")}
     </button>
   );
 }
 
-export function DuellStartenKnopf({ aktiv }: { aktiv: boolean }) {
+export function DuellStartenKnopf({ aktiv, haupt = true }: { aktiv: boolean; haupt?: boolean }) {
   const { d } = useMeineDuelle(SERVER_AKTIV && aktiv);
   const { st } = useFahrscheine(SERVER_AKTIV && aktiv);
   const voll = !!d && d.grenzen.aktiv >= d.grenzen.gleichzeitig;
   return (
     <>
-      <StartenKnopf st={st} voll={voll} />
+      <StartenKnopf st={st} voll={voll} haupt={haupt} />
       {fsGesperrt(st) && !istGast(st) && <FahrscheinHinweis st={st} />}
       {/* Sprint 37-05: sljedeći prozor i u Tagesbilanzu (C2 je uklonjen 26. 11. 2026) */}
       <FensterZeile st={st} />

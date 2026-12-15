@@ -159,3 +159,42 @@ ERFOLG_GRUPPE = {
   'geheim': ['geheim', 'mitternacht', 'fruehaufsteher', 'geblitzt', 'punktlandung', 'knapp_daneben', 'doppelrakete',
              'einsamer_wolf', 'heimspiel', 'feiertag', 'gleichstand', 'aufholjagd', 'andenken'],
 }
+# Sprint 82-B (12. 12. 2026): ikone kategorija – disk u boji kategorije + simbol (stil vozila). kategorien() = svih 33:
+# render/kategorien/<kod>.png (512, prozirno), render/kategorien/webp/<kod>.webp, pregled render/_kategorien.png i _kategorien-tamno.png.
+import colorsys
+KATEGORIEN_KODOVI = [f'{i:02d}' for i in range(1, 25)] + ['geografie', 'natur', 'essen', 'sport', 'kultur', 'wissenschaft', 'alltag', 'offen', 'regional']
+def _hex(h, s, l):
+    r, g, b = colorsys.hls_to_rgb((h % 360) / 360, l, s); return '#%02X%02X%02X' % (round(r * 255), round(g * 255), round(b * 255))
+# 24 grupe: krug boja bez žute (70° … 400°), 01 plava, susjedne šifre udaljene; 9 starih područja: prigušeni, tamniji tonovi
+KATEGORIE_FARBE = {f'{i + 1:02d}': _hex(70 + ((i * 7) % 24 * 330 / 24 + 145) % 330, 0.48, 0.42) for i in range(24)}
+KATEGORIE_FARBE.update({k: _hex(80 + i * 37, 0.32, 0.38) for i, k in enumerate(KATEGORIEN_KODOVI[24:])})
+def kategorie(kod):
+    m = mat('kat_' + kod, lin(KATEGORIE_FARBE[kod]), 0, 0.35)
+    bpy.data.objects['scheibe'].data.materials[0] = m; zeige('scheibe')
+    e, o = ikona(os.path.join(BASE, 'svg', 'kategorien', kod + '.svg'), 1.2, -0.175); render('kategorien', kod); weg(e, o)
+def kategorien_webp():
+    sc = bpy.context.scene; s = sc.render.image_settings; alt = (s.file_format, s.quality)
+    os.makedirs(os.path.join(BASE, 'render', 'kategorien', 'webp'), exist_ok=True)
+    s.file_format = 'WEBP'; s.color_mode = 'RGBA'; s.quality = 90
+    for kod in KATEGORIEN_KODOVI:
+        im = bpy.data.images.load(os.path.join(BASE, 'render', 'kategorien', kod + '.png'))
+        im.save_render(os.path.join(BASE, 'render', 'kategorien', 'webp', kod + '.webp'), scene=sc); bpy.data.images.remove(im)
+    s.file_format = 'PNG'; s.quality = alt[1]
+def kategorien_pregled(S=128, cols=8):
+    import numpy as np
+    n = len(KATEGORIEN_KODOVI); rows = (n + cols - 1) // cols
+    for ime, bg in (('_kategorien', (0.96, 0.96, 0.94)), ('_kategorien-tamno', (0.10, 0.12, 0.15))):
+        Wd, Hd = cols * (S + 8) + 8, rows * (S + 8) + 8
+        A = np.ones((Hd, Wd, 4), dtype=np.float32); A[..., :3] = bg
+        for i, kod in enumerate(KATEGORIEN_KODOVI):
+            im = bpy.data.images.load(os.path.join(BASE, 'render', 'kategorien', kod + '.png'))
+            px = np.array(im.pixels[:], dtype=np.float32).reshape(512, 512, 4); bpy.data.images.remove(im)
+            f = 512 // S; px = px.reshape(S, f, S, f, 4).mean(axis=(1, 3))
+            r, c = i // cols, i % cols; y0 = Hd - (8 + r * (S + 8)) - S; x0 = 8 + c * (S + 8)  # slike u Blenderu idu odozdo
+            a = px[..., 3:4]; A[y0:y0 + S, x0:x0 + S, :3] = px[..., :3] * a + A[y0:y0 + S, x0:x0 + S, :3] * (1 - a)
+        out = bpy.data.images.new(ime, Wd, Hd, alpha=True); out.pixels[:] = A.ravel()
+        out.filepath_raw = os.path.join(BASE, 'render', ime + '.png'); out.file_format = 'PNG'; out.save(); bpy.data.images.remove(out)
+def kategorien():
+    scena()
+    for kod in KATEGORIEN_KODOVI: kategorie(kod)
+    kategorien_webp(); kategorien_pregled()

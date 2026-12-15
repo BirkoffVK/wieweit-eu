@@ -2,7 +2,7 @@
 // Sprint 37-10 (odluke Kresimira 27. 11. 2026): statistika igrača – jedna stranica s odjeljcima.
 // Pločice u Fahrgastu vode ovamo (statistikOeffnen → odjeljak). Sve brojke računa baza (meine_statistik); razinu provjerava baza:
 // Gast ništa (poziv na prijavu), Konto pregled + Wissen ukratko, ostali odjeljci zaključani s gumbom za Abo, Abo i proba sve.
-import { useCallback, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { Fuss, Kopf } from "./Teile";
 import { PfadZeile } from "./Pfad";
@@ -10,18 +10,25 @@ import { Tipp } from "./Tipp";
 import { Kachel } from "./ui/Kachel";
 import { ChipLeiste, StatistikTab, useDuellProfil } from "./DuellProfil";
 import { BEREICH, bereichName as duellBereichName, bereichText } from "./Duell";
+import { KategorieIkona } from "./KategorieIkona";
 import { FahrzeugBild } from "./FahrzeugBild";
 import { aboGeaendert } from "./Abo";
 import { BereichBaum } from "./BereichBaum";
-import { HAUPT, ligaInfo, ligaLaden, ligaName } from "@/lib/liga";
-import { fahrtenbuchOeffnen } from "./Fahrgast";
+import { HAUPT, L, ligaInfo, ligaLaden, ligaName, meineSpiele } from "@/lib/liga";
+import { fahrtenbuchOeffnen, fahrtZeilen } from "./Fahrgast";
+import Fahrtenbuch from "./Fahrtenbuch";
+import { MeldungenKarte } from "./FahrgastKarten";
+import { KarteInhalt } from "./Ansichten";
 import { regionName } from "@/lib/regionen";
-import { meineStatistik, probeStarten, type MeineStatistik, type StatTag } from "@/lib/server";
+import { meinArchiv, meineFahrten, meineStatistik, probeStarten, type MeineFahrt, type MeineStatistik, type StatTag } from "@/lib/server";
 import { landProzText, prozText } from "@/lib/spieldaten";
 import { ABO_EVENT } from "@/lib/abo";
+import { SpielZnak } from "./SpielZnak";
+import { SpielOptionen } from "./SpielOptionen";
 import { t, tn, fmtDatum, fmtZahl, type TextKey } from "@/lib/texte";
 
-export type StatAbschnitt = "uebersicht" | "fahrten" | "beste" | "karte" | "serien" | "blitz" | "verlauf" | "wissen" | "antworten" | "duell";
+// 90-05: „kalender“ = putni dnevnik (kalendar vožnji, prije u Putniku)
+export type StatAbschnitt = "uebersicht" | "kalender" | "fahrten" | "beste" | "karte" | "serien" | "blitz" | "verlauf" | "wissen" | "antworten" | "duell";
 let wunsch: { abschnitt?: StatAbschnitt; spiel?: string | null } | null = null;
 /** otvori stranicu Statistik (iz pločice u Fahrgastu): odjeljak i liga pločice */
 export function statistikOeffnen(abschnitt?: StatAbschnitt, spiel?: string | null) {
@@ -34,11 +41,11 @@ const datumKurz = (iso: string) => fmtDatum(iso, { day: "numeric", month: "numer
 const spielName = (s: string) => ligaName(ligaInfo(s)) || s;
 // 78-00h2: pravila iz Workera – čitaju se pri iscrtavanju, ne pri učitavanju modula
 const fahrzeuge = () => [...HAUPT.D.regeln.fahrzeuge, HAUPT.D.regeln.jackpot];
-// 75-06: naziv teme iz naziva grupa skupine igrača (Duell.tsx bereichName)
-const bereichName = (b: string | null | undefined) => (b && BEREICH[b] ? `${BEREICH[b].emoji} ${duellBereichName(b)}` : (b ?? ""));
+// 75-06: naziv teme iz naziva grupa skupine igrača (Duell.tsx bereichName); 82-03: bez emojija – ikonu crta BereichBaum / Kachel
+const bereichName = (b: string | null | undefined) => (b && BEREICH[b] ? duellBereichName(b) : (b ?? ""));
 // 37-12b: datum i Tag N uz rekord
 const tagText = (x: StatTag | null | undefined) => (x ? t("stat2.datum_tag", { d: datumKurz(x.d), n: x.nr }) : undefined);
-const TEASER: Record<Exclude<StatAbschnitt, "uebersicht" | "duell">, TextKey> = {
+const TEASER: Record<Exclude<StatAbschnitt, "uebersicht" | "duell" | "kalender">, TextKey> = {
   fahrten: "stat2.t_fahrten",
   beste: "stat2.t_beste",
   karte: "stat2.t_karte",
@@ -50,6 +57,7 @@ const TEASER: Record<Exclude<StatAbschnitt, "uebersicht" | "duell">, TextKey> = 
 };
 const TITEL: Record<StatAbschnitt, TextKey> = {
   uebersicht: "stat2.s_uebersicht",
+  kalender: "fahrgast.np_dnevnik",
   fahrten: "stat2.s_fahrten",
   beste: "stat2.s_beste",
   karte: "stat2.s_karte",
@@ -60,6 +68,34 @@ const TITEL: Record<StatAbschnitt, TextKey> = {
   antworten: "stat2.s_antworten",
   duell: "stat2.s_duell",
 };
+
+// 90-04 (Kresimir 12. 12. 2026: Statistika kao stranica s karticama): odjeljak → kartica; vidljiva je jedna kartica, sadržaj odjeljaka isti
+export type StatTab = "pregled" | "dnevnik" | "karta" | "znanje" | "duel";
+const TABS: StatTab[] = ["pregled", "dnevnik", "karta", "znanje", "duel"];
+const TAB_VON: Record<StatAbschnitt, StatTab> = {
+  uebersicht: "pregled", serien: "pregled", blitz: "pregled", verlauf: "pregled",
+  kalender: "dnevnik", fahrten: "dnevnik", beste: "dnevnik",
+  karte: "karta",
+  wissen: "znanje", antworten: "znanje",
+  duell: "duel",
+};
+const TAB_TITEL: Record<StatTab, TextKey> = { pregled: "stat2.s_uebersicht", dnevnik: "fahrgast.np_dnevnik", karta: "stat2.s_karte", znanje: "stat2.s_wissen", duel: "stat2.s_duell" };
+const TabKontext = createContext<StatTab>("pregled");
+// adresa ?ansicht=statistik&tab=… (natrag / naprijed kao ostali prikazi)
+const tabAusUrl = (): StatTab | null => {
+  try {
+    const x = new URLSearchParams(window.location.search).get("tab") as StatTab | null;
+    return x && TABS.includes(x) ? x : null;
+  } catch {
+    return null;
+  }
+};
+function tabInUrl(tab: StatTab) {
+  const q = new URLSearchParams(window.location.search);
+  if (q.get("tab") === tab) return;
+  q.set("tab", tab);
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}?${q.toString()}`);
+}
 
 export function StatistikAnsicht({ nav }: { nav: React.ReactNode }) {
   return (
@@ -85,6 +121,14 @@ function StatistikTeil() {
   const [fehler, setFehler] = useState(false);
   const [namen, setNamen] = useState<Record<string, { name: string }>>(HAUPT.ST as Record<string, { name: string }>);
   const [ziel, setZiel] = useState<StatAbschnitt | undefined>(w?.abschnitt);
+  const [tab, setTabRoh] = useState<StatTab>(() => (w?.abschnitt ? TAB_VON[w.abschnitt] : (tabAusUrl() ?? "pregled")));
+  // kartica se otvara s otvorenim odjeljcima (inače bi kartica Karta / Putni dnevnik pokazala samo sklopljene naslove)
+  const setTab = (x: StatTab) => {
+    setTabRoh(x);
+    tabInUrl(x);
+    setAuf((o) => ({ ...o, ...Object.fromEntries((Object.keys(TAB_VON) as StatAbschnitt[]).filter((a) => TAB_VON[a] === x).map((a) => [a, true])) }));
+  };
+  useEffect(() => tabInUrl(tab), []); // eslint-disable-line react-hooks/exhaustive-deps
   // Kresimir 27. 11. 2026 (13:57): poglavlja na sklapanje – otvoren samo pregled i vrh Wissena, sve od „Seltenste Antworten“ dolje zatvoreno
   const [auf, setAuf] = useState<Record<string, boolean>>({ wissen: true });
   const klapp = (k: string) => setAuf((o) => ({ ...o, [k]: !o[k] }));
@@ -94,6 +138,22 @@ function StatistikTeil() {
   };
   const [aListe, setAListe] = useState<"raketen" | "einzig" | null>(null); // 12:58: pločica u „Antworten“ otvara popis
   const [mass, setMass] = useState<"max" | "richtig">("max"); // 37-12b: Wissen – % od najviše mogućih km ili % točnih
+
+  // 90-05: putni dnevnik (kalendar) – vožnje i pravo na stariju arhivu, kao dosad u Putniku
+  const [fahrten, setFahrten] = useState<MeineFahrt[] | null>(null);
+  const [archiv, setArchiv] = useState(false);
+  useEffect(() => {
+    meineFahrten()
+      .then(setFahrten)
+      .catch(() => setFahrten([]));
+    const archivLaden = () =>
+      meinArchiv()
+        .then(setArchiv)
+        .catch(() => setArchiv(false));
+    archivLaden();
+    window.addEventListener(ABO_EVENT, archivLaden);
+    return () => window.removeEventListener(ABO_EVENT, archivLaden);
+  }, []);
 
   const laden = useCallback(() => {
     setFehler(false);
@@ -126,6 +186,8 @@ function StatistikTeil() {
   useEffect(() => {
     if (!s || !ziel) return;
     setAuf((o) => ({ ...o, [ziel]: true }));
+    setTabRoh(TAB_VON[ziel]);
+    tabInUrl(TAB_VON[ziel]);
     const id = window.setTimeout(() => {
       const el = document.getElementById(`st-${ziel}`);
       if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -138,35 +200,89 @@ function StatistikTeil() {
   if (fehler || !s) return <p className="leise">{t("stat2.fehler")}</p>;
   if (s.stufe === "gast")
     return (
-      <div className="st-gast">
-        <p>{t("stat2.gast")}</p>
-        <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
-          {t("konto.anmelden")}
-        </button>
-      </div>
+      <>
+        <div className="st-gast">
+          <p>{t("stat2.gast")}</p>
+          <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
+            {t("konto.anmelden")}
+          </button>
+        </div>
+        {/* 90-05: gost bez statistike i dalje ima putni dnevnik (prije u Putniku) */}
+        {fahrten && fahrten.length > 0 && (
+          <section id="st-kalender" className="st-abschnitt">
+            <Fahrtenbuch liste={fahrtZeilen(fahrten)} archiv={archiv} spiel={L.id} />
+          </section>
+        )}
+      </>
     );
 
   const voll = s.stufe === "voll";
   const ort = (id: string) => namen[id]?.name ?? id;
-  const springe = (a: StatAbschnitt) => oeffnenUndZeigen([a], `st-${a}`);
+  const springe = (a: StatAbschnitt) => (setTab(TAB_VON[a]), oeffnenUndZeigen([a], `st-${a}`));
   const u = s.uebersicht;
+  // 90-04: izbor igre – „sve“, moje igre (znak + naziv), ostale igre s vožnjama u izborniku
+  const meine = meineSpiele().map((x) => x.id);
+  const ostale = s.spiele.filter((x) => !meine.includes(x));
 
   return (
+    <TabKontext.Provider value={tab}>
     <div className="statistik">
-      {s.spiele.length > 1 && (
-        <ChipLeiste label={t("stat2.liga_aria")} anzahl={s.spiele.length + 1}>
+      {(s.spiele.length > 1 || meine.length > 1) && (
+        <ChipLeiste label={t("stat2.liga_aria")} anzahl={meine.length + 2}>
           <button type="button" className={spiel ? "" : "an"} aria-pressed={!spiel} onClick={() => setSpiel(null)}>
             {t("stat2.alle")}
           </button>
-          {s.spiele.map((x) => (
+          {meine.map((x) => (
             <button key={x} type="button" className={spiel === x ? "an" : ""} aria-pressed={spiel === x} onClick={() => setSpiel(x)}>
+              <span aria-hidden="true">
+                <SpielZnak s={ligaInfo(x)} />
+              </span>{" "}
               {spielName(x)}
             </button>
           ))}
+          {ostale.length > 0 && (
+            <select
+              className="st-ostale"
+              value={spiel && ostale.includes(spiel) ? spiel : ""}
+              aria-label={t("stat2.ostale")}
+              onChange={(e) => e.target.value && setSpiel(e.target.value)}
+            >
+              <option value="">{t("stat2.ostale")}</option>
+              <SpielOptionen liste={ostale.map((x) => ligaInfo(x)).filter((x): x is NonNullable<typeof x> => !!x)} name={(x) => spielName(x.id)} />
+            </select>
+          )}
         </ChipLeiste>
       )}
 
+      {/* 90-04: kartice (jedna vidljiva) */}
+      <div data-vodic="st-tabs" className="st-tabs" role="tablist" aria-label={t("pfad.statistik")}>
+        {TABS.map((x) => (
+          <button key={x} type="button" role="tab" aria-selected={tab === x} className={tab === x ? "an" : ""} onClick={() => setTab(x)}>
+            {t(TAB_TITEL[x])}
+          </button>
+        ))}
+      </div>
+
+      {/* 90-05: putni dnevnik (kalendar; ?fahrt=JJJJ-MM-DD otvara dan) – vožnje izabrane igre ili svih */}
+      {tab === "dnevnik" && (
+        <section id="st-kalender" className="st-abschnitt">
+          {fahrten ? (
+            <Fahrtenbuch
+              key={spiel ?? "alle"}
+              liste={fahrtZeilen(spiel ? fahrten.filter((x) => x.spiel === spiel) : fahrten)}
+              archiv={archiv}
+              spiel={spiel ?? L.id}
+            />
+          ) : (
+            <p className="leise">{t("allgemein.laedt")}</p>
+          )}
+        </section>
+      )}
+      {/* 90-05: karta igre (prije zaseban prikaz „Deine Karte“) */}
+      {tab === "karta" && <KarteInhalt />}
+
       {/* A – pregled: pločice su skokovi na odjeljke */}
+      {tab === "pregled" && (
       <section id="st-uebersicht" className="st-abschnitt">
         <div className="kacheln breit st-kacheln">
           <Kachel wert={zahl(u.fahrten)} text={t("stat.offizielle_fahrten")} onClick={() => springe("fahrten")} />
@@ -183,12 +299,13 @@ function StatistikTeil() {
           <Kachel wert={zahl(u.geblitzt)} text={t("stat.geblitzt")} onClick={() => springe("blitz")} />
           <Kachel wert={prozText(u.schnitt)} text={t("stat.schnitt_tag")} onClick={() => springe("verlauf")} />
           <Kachel wert={prozText(u.bester)} text={t("stat.bester_tag")} unter={tagText(u.bester_d)} onClick={() => springe("beste")} />
-          <Kachel wert={s.wissen_kurz.stark ? (BEREICH[s.wissen_kurz.stark]?.emoji ?? "🧠") : "🧠"} text={t("stat2.wissen_kachel")} onClick={() => springe("wissen")} />
+          <Kachel wert={s.wissen_kurz.stark ? <KategorieIkona kod={s.wissen_kurz.stark} groesse={32} /> : "🧠"} text={t("stat2.wissen_kachel")} onClick={() => springe("wissen")} />
           {/* 27. 11. 2026 (Kresimir): statistika duela na istoj stranici */}
           <Kachel wert="💬" text={t("stat2.antworten_kachel")} onClick={() => springe("antworten")} />
           <Kachel wert="⚔️" text={t("stat2.s_duell")} onClick={() => springe("duell")} />
         </div>
       </section>
+      )}
 
       {/* H – Wissen (Konto: samo jače / slabije područje) */}
       <Abschnitt id="wissen" zahl={s.wissen ? zahl(s.wissen.gesamt) : undefined} voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.wissen} umschalten={() => klapp("wissen")}>
@@ -552,9 +669,6 @@ function StatistikTeil() {
               {s.karte_info.von.length > 0 && <span>{t("stat2.oft_von", { orte: s.karte_info.von.map((x) => ort(x.id)).join(", ") })}</span>}
               {s.karte_info.nach.length > 0 && <span>{t("stat2.oft_nach", { orte: s.karte_info.nach.map((x) => ort(x.id)).join(", ") })}</span>}
             </p>
-            <button className="knopf klein" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "karte" }))}>
-              {t("pfad.deine_karte")}
-            </button>
           </>
         )}
       </Abschnitt>
@@ -601,8 +715,11 @@ function StatistikTeil() {
       </Abschnitt>
 
       {/* I – Duell (odluka Kresimira 27. 11. 2026): statistika duela (37-01) na istoj stranici; Duell → „Statistik“ vodi ovamo */}
-      <DuellAbschnitt auf={!!auf.duell} umschalten={() => klapp("duell")} />
+      {/* 90-05: moje prijave odgovora (prije u Putniku) – ispod Antworten */}
+      {tab === "znanje" && <MeldungenKarte />}
+      {tab === "duel" && <DuellAbschnitt auf={!!auf.duell || tab === "duel"} umschalten={() => klapp("duell")} />}
     </div>
+    </TabKontext.Provider>
   );
 }
 
@@ -730,7 +847,7 @@ function Abschnitt({
   zahl,
   children,
 }: {
-  id: Exclude<StatAbschnitt, "uebersicht" | "duell">;
+  id: Exclude<StatAbschnitt, "uebersicht" | "duell" | "kalender">;
   zahl?: string;
   voll: boolean;
   probe: boolean;
@@ -741,6 +858,7 @@ function Abschnitt({
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
+  const tab = useContext(TabKontext); // 90-04: odjeljak samo na svojoj kartici
   async function testen() {
     setLaeuft(true);
     setMeldung(null);
@@ -754,6 +872,7 @@ function Abschnitt({
       setLaeuft(false);
     }
   }
+  if (TAB_VON[id] !== tab) return null;
   return (
     <section id={`st-${id}`} className="st-abschnitt">
       {voll ? <KlappTitel h2 titel={t(TITEL[id])} auf={auf} umschalten={umschalten} zahl={zahl} /> : <h2 className="st-titel">{t(TITEL[id])}</h2>}

@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { DUELL_EVENT, duellGegnerProfil, duellProfil, duellRangliste, type DuellGegnerProfil, type DuellProfil, type DuellRangliste, type DuellThemaStat } from "@/lib/server";
 import { fahrgastOeffnen } from "./Konto";
 import { Tipp } from "./Tipp";
+import { KategorieIkona } from "./KategorieIkona";
+import { WeicheStatistik } from "./Weiche";
 import { BereichBaum, type BaumZeile } from "./BereichBaum";
 import { HAUPT } from "@/lib/liga";
 
@@ -67,7 +69,7 @@ function Verlauf({ werte }: { werte: number[] }) {
 
 export function ProfilKarte({ p, rating, s, r, n }: { p: DuellProfil | null; rating: number; s: number; r: number; n: number }) {
   return (
-    <div className="kasten duell-profil">
+    <div data-vodic="duel-profil" className="kasten duell-profil">
       <div className="dp-oben">
         <span className="dp-rang">
           <b>{rating}</b>
@@ -107,7 +109,10 @@ function ThemaZeile({ x, themaText }: { x: DuellThemaStat; themaText: ThemaText 
   const q = proz(x.r, x.n);
   return (
     <li className="dp-thema" title={t("duell.st_thema_title", { r: x.r, n: x.n })}>
-      <span className="dp-thema-name">{themaText(x.bereich)}</span>
+      <span className="dp-thema-name">
+        <KategorieIkona kod={x.bereich} groesse={18} />
+        {themaText(x.bereich)}
+      </span>
       <span className="dp-thema-balken" aria-hidden>
         <span style={{ width: `${q}%` }} />
       </span>
@@ -142,7 +147,34 @@ function themenBaum(themen: DuellThemaStat[], themaText: ThemaText): BaumZeile[]
     .sort((a, c) => c.proz - a.proz);
 }
 
+// 85 (Done/Sprint-85/47 8a): prekidač Klassisch · Weiche – Skretnica ima svoj Elo, rekord, prosjek i ljestvicu
 export function StatistikTab({ p, themaText }: { p: DuellProfil | null; themaText: ThemaText }) {
+  const [vrsta, setVrsta] = useState<"klassisch" | "weiche">("klassisch");
+  const schalter = (
+    <div className="chips dp-vrsta" role="group">
+      {(["klassisch", "weiche"] as const).map((v) => (
+        <button key={v} type="button" className={vrsta === v ? "an" : ""} aria-pressed={vrsta === v} onClick={() => setVrsta(v)}>
+          {t(v === "klassisch" ? "duell.v_klassisch" : "duell.v_weiche")}
+        </button>
+      ))}
+    </div>
+  );
+  if (vrsta === "weiche")
+    return (
+      <>
+        {schalter}
+        <WeicheStatistik />
+      </>
+    );
+  return (
+    <>
+      {schalter}
+      <KlassischTab p={p} themaText={themaText} />
+    </>
+  );
+}
+
+function KlassischTab({ p, themaText }: { p: DuellProfil | null; themaText: ThemaText }) {
   const [gegnerOffen, setGegnerOffen] = useState(false); // Kresimir 27. 11. 2026 (12:51): popis protivnika zatvoren, otvara se na dodir
   if (!p) return <p className="leise">{t("allgemein.laedt")}</p>;
   if (p.stufe === "gast") return <GastHinweis />;

@@ -83,6 +83,29 @@ export function igraMerken(igra: string) {
   });
 }
 
+// 88-07: čarobnjaci – uključeni (admin) i viđeni (profil prijavljenog igrača)
+export async function carobnjaciAktivLaden(): Promise<Record<string, boolean> | null> {
+  if (!SERVER_AKTIV) return null;
+  const { data, error } = await sb().from("carobnjaci").select("id, aktiv");
+  if (error || !data) return null;
+  return Object.fromEntries((data as { id: string; aktiv: boolean }[]).map((c) => [c.id, c.aktiv]));
+}
+async function prijavljen(): Promise<boolean> {
+  if (!SERVER_AKTIV) return false;
+  const { data } = await sb().auth.getSession();
+  return !!data.session && !data.session.user.is_anonymous;
+}
+export async function carobnjaciProfilLaden(): Promise<string[] | null> {
+  if (!(await prijavljen())) return null;
+  const { data, error } = await sb().rpc("carobnjaci_vidjeni");
+  return error ? null : ((data as string[] | null) ?? []);
+}
+export function carobnjakProfilSetzen(id: string, vidjen: boolean) {
+  void prijavljen().then((da) => {
+    if (da) void sb().rpc("carobnjak_setzen", { p_id: id, p_vidjen: vidjen }).then(() => {}, () => {});
+  });
+}
+
 let client: SupabaseClient | null = null;
 function sb(): SupabaseClient {
   if (!client) client = createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "wieweit-auth" } });
@@ -686,6 +709,7 @@ export type LigaZeile = {
   station: string | null;
   von: string | null;
   nach: string | null;
+  fahrten?: number | null; // 87-09b: broj vožnji (zajednička / Interrail / ukupno)
 };
 export type LigaTabelle = {
   liga: { id: string; name: string; basis: string };
@@ -846,8 +870,9 @@ export type DuellStatus = "angefragt" | "angebot" | "offen" | "laeuft" | "beende
 export type DuellErgebnis = "sieg" | "niederlage" | "remis" | null;
 export type DuellSchritt =
   | { schritt: "annehmen" | "bestaetigen" | "warten" | "fertig" }
-  | { schritt: "waehlen"; runde: number; angebot: DuellBereich[] }
-  | { schritt: "frage"; runde: number; pos: number; bereich: DuellBereich };
+  | { schritt: "waehlen"; runde: number; angebot: DuellBereich[]; weiche?: boolean } // 85: weiche = izazivač smije izabrati Skretnicu
+  | { schritt: "frage"; runde: number; pos: number; bereich: DuellBereich }
+  | { schritt: "weiche" }; // 85: igrač igra Skretnicu
 export type DuellWertung = { rating: number; duelle: number; siege: number; remis: number; niederlagen: number };
 export type DuellListeZeile = {
   id: string;
@@ -865,6 +890,7 @@ export type DuellListeZeile = {
   elo_diff: number | null;
   erstellt: string;
   beendet: string | null;
+  variante?: "klassisch" | "weiche"; // 85
 };
 export type MeineDuelle = {
   grenzen: { gleichzeitig: number; aktiv: number; premium: boolean };
@@ -909,6 +935,8 @@ export type DuellDetail = {
   erstellt: string;
   beendet: string | null;
   runden: DuellRunde[];
+  variante?: "klassisch" | "weiche"; // 85
+  weiche_bereiche?: string[] | null;
 };
 export type DuellFrage =
   | {
@@ -955,6 +983,8 @@ export type DuellOeffnen = { id?: string; suchen?: boolean };
 export const DUELL_OEFFNEN = "wieweit:duell-oeffnen";
 export const duellOeffnen = (o: DuellOeffnen) => window.dispatchEvent(new CustomEvent<DuellOeffnen>(DUELL_OEFFNEN, { detail: o }));
 export const meineDuelle = () => rpc<MeineDuelle>("meine_duelle");
+// 90-09: jezik duela igrača (jezik sučelja → osnovni jezik izvora duela) – redak „Duel: {zastava} {jezik}“
+export const meinDuellJezik = () => rpc<{ jezik: string; ui: string | null } | null>("mein_duell_jezik");
 // Sprint 37-01 (odluka Kresimira 25. 11. 2026): profil, statistika i ljestvica – server vraća samo ono što razina (gast/konto/abo) smije
 export type DuellStufe = "gast" | "konto" | "abo";
 export type DuellThemaStat = { bereich: string; n: number; r: number };
@@ -1009,6 +1039,52 @@ export const duellFrage = (duell: string) => rpc<DuellFrage>("duell_frage", { p_
 export const duellAntworten = (duell: string, runde: number, pos: number, antwort: number | null) =>
   duellGeaendert(rpc<DuellAntwort>("duell_antworten", { p_duell: duell, p_runde: runde, p_pos: pos, p_antwort: antwort }));
 export const duellDran = () => rpc<number>("duell_dran");
+// ---------- Sprint 85 (Kresimir 12. 12. 2026): Skretnica (Weiche) – tvrdnja točno / netočno, 90 s, netočno −5 s; vrijeme i provjera na serveru ----------
+export type WeicheLetzte = { richtig: boolean; aussage_richtig: boolean; richtige: string | null } | null;
+export type WeicheZug =
+  | {
+      ende: false;
+      letzte: WeicheLetzte;
+      pos: number;
+      bereich: DuellBereich;
+      frage: string;
+      antwort: string;
+      sekunden: number;
+      strafe_s: number;
+      richtig_n: number;
+      fehler_n: number;
+    }
+  | { ende: true; letzte?: WeicheLetzte; richtig_n?: number; fehler_n?: number; duell: DuellDetail };
+export type WeicheAussage = {
+  pos: number;
+  bereich: DuellBereich;
+  frage: string;
+  antwort: string;
+  aussage_richtig: boolean;
+  richtige: string | null;
+  erklaerung: string | null;
+  ich: boolean | null;
+  gegner: boolean | null;
+};
+export type WeicheDetail = {
+  bereiche: string[];
+  ich?: { richtig: number; fehler: number };
+  gegner?: { richtig: number; fehler: number } | null;
+  aussagen: WeicheAussage[];
+};
+export const weicheStarten = (duell: string, bereiche: string[]) =>
+  duellGeaendert(rpc<WeicheZug>("weiche_starten", { p_duell: duell, p_bereiche: bereiche }));
+export const weicheZug = (duell: string, antwort: boolean | null) => duellGeaendert(rpc<WeicheZug>("weiche_zug", { p_duell: duell, p_antwort: antwort }));
+export type WeicheProfil = {
+  wertung: DuellWertung;
+  best: number | null;
+  schnitt: number | null;
+  quote: number | null;
+  rangliste: { platz: number; name: string; rating: number; ich: boolean }[];
+  rangliste_min: number;
+};
+export const weicheProfil = () => rpc<WeicheProfil>("weiche_profil");
+export const weicheDetail = (duell: string) => rpc<WeicheDetail>("weiche_detail", { p_duell: duell });
 export const duellFahrtenbuch = (von: string, bis: string) => rpc<DuellTag[]>("duell_fahrtenbuch", { p_von: von, p_bis: bis });
 // ---------- Sprint 19c: nakon duela (odluka Kresimira 23. 11. 2026) – Revanche, poziv u Freundesligu iz duela ----------
 export type EinladbareLigen = { angemeldet: boolean; gemeinsam: boolean; ligen: { id: string; name: string; eingeladen: boolean }[] };
@@ -1344,7 +1420,7 @@ export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p
 
 // Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije
 // 73-08b: lern_paket_basis = paket jezika bez rečenica, lern_saetze = rečenice jedne linije
-type LernFunktion = "lern_sprachen" | "lern_version" | "lern_struktur" | "lern_paket" | "lern_paket_basis" | "lern_saetze";
+type LernFunktion = "lern_sprachen" | "lern_sprachen_ui" | "lern_version" | "lern_struktur" | "lern_paket" | "lern_paket_basis" | "lern_saetze";
 export async function lernRpc<T>(name: LernFunktion, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await sb().rpc(name, args);
   if (error) throw dbFehler(error); // 65-01: i ovdje kod → tekst na jeziku igrača

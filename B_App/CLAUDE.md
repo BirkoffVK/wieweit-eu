@@ -21,7 +21,21 @@ Pročitaj ga prije većih odluka.
 - Promjene `inhalt_verzija` (okidači na tablicama sadržaja) prazne predmemoriju Workera i kopiju igre; igrač vidi promjenu za ≤ 60 s.
 - Zavičaj nove zemlje: `python tools/orte_plz.py <LAND>` → SQL u `supabase/migrations/` → izvesti.
 - Stari kod, YAML, generirani podaci: `B_App/_arhiva/kod_2026-12-10/`; veliki izvozi (duel/katalog ed_01, slike, stari podaci): `../_arhiva/` (nije u gitu).
-- Popis i stanje: `../A_Doku/AC_Sprint/Sprint-78/78-00_Sadrzaj_bez_builda_popis.md`.
+- Popis i stanje: `../A_Doku/AC_Sprint/Done/Sprint-78/78-00_Sadrzaj_bez_builda_popis.md`.
+
+## Sučelje (Sprint 90, 12.–13. 12. 2026) – vrijedi ispred starijih odlomaka o Fahrgastu, Statistici i naslovnici
+
+- **Putnik (Fahrgast)** u 6 blokova + „Moj napredak“ (Erfolgi, putni dnevnik, statistika); 🔊 samo u Putnik › Postavke, ne u zaglavlju.
+- **Statistika** je zasebna stranica s karticama (pregled, dnevnik, karta, znanje, duel) i izborom igre; ulazi iz Tagesbilanza (postotak → Überblick).
+- **Heute: tri kartice vožnji** (`LigaWahl.tsx` `LigaLeiste`) – moje igre, stanje dana „–“ / „83 % ✓“, „{n} / 3“; poslije razina (`info.razina`: zajedničko → IR → zemlja).
+  Tagesbilanz: glavni gumb **„Sljedeća vožnja“** (prva neodvožena od mojih), kad su sve odvožene glavni je „Pokreni duel“.
+- **Znak igre** (`components/SpielZnak.tsx`): zastava iz jezika sučelja igre ili slika `/znakovi/<igre.znak>.webp` (IR, zajednička); bez slike ništa.
+  Popisi igara po skupinama Moje - Zajedničke - Interrail - Zemlje (`SpielOptionen.tsx`) – nigdje sve igre u jednom redu.
+- **Jezik duela** = jezik sučelja igrača → osnovni jezik izvora duela (`spieler_duell_jezik`; fr-CH → chd, caf → cae); u duelu redak „Duel: {zastava} {jezik}“.
+- **Pozadina zemlje** na svim prikazima osim velike karte; mala karta s vožnjom dolje lijevo **samo na Heute dok vožnja traje**; IR karta: boje i krajolik prate
+  zemlju i područje kolodvora vlaka. **Naglasak u boji zemlje** `--land-a/b/c` (`useLandFarben`) samo na tri mjesta (kartica vožnje, kartica dana, znak u zaglavlju).
+- Stranice Workera: znakovi mojih igara i boje iz pohrane preglednika (`wieweit:meine_spiele`, `wieweit:land:<KARTA>`, `wieweit:pozadina:<KARTA>`).
+- Plan i izvedba: `../A_Doku/AC_Sprint/Sprint-90/90_Sprint_Sucelje_prije_onboardinga.md`.
 
 ## Trenutna faza
 
@@ -188,12 +202,12 @@ isti `basis` ne isti dan. Svaki dan jedna `kurzliste` **ako je ima** (bira se ci
 po jedno iz svakog područja, 5 leicht + 2 mittel + 1 schwer, krug = svako pitanje jednom), trase dana (`tag_trassen`, 700–1000 km; mreža `netz_orte` / `netz_kanten`, prvo punjenje
 `npm run supabase:netz`; nove trase iz admina – `fahrt` radnja `trassen`, logika `web/lib/trassen.ts`), dan = trasa + sljedeći paket (`tag_erstellen` / `tage_erzeugen` → `daily_offers`); noću 30 dana unaprijed (pg_cron),
 u adminu Inhalte › Bestand › Generator. Igra učitava dane iz baze (`lib/server.ts` `tageLaden`). Tag 1 = 1. 11. 2026.
-`plan.mjs`, `supabase:tage`, `content/plan/` → `B_App/_tmp/sprint61_vorher/` (arhiva). Plan: `A_Doku/AC_Sprint/61_Sprint_Paketi_pitanja_i_trase.md`.
+`plan.mjs`, `supabase:tage`, `content/plan/` → `B_App/_tmp/sprint61_vorher/` (arhiva). Plan: `A_Doku/AC_Sprint/ZZ_kasnije/61_Sprint_Paketi_pitanja_i_trase.md`.
 **Sprint 74 (Kresimir 8. 12. 2026) – trasa ≠ pitanja:** trasa dana jedna po karti (`daily_offers`); pitanja po ciljnoj skupini u `daily_offer_gruppe`
 (javno) / `daily_offer_gruppe_content` (puno, samo server) – glavna skupina igre je zrcalo full_day, ostale (`tag_gruppe_erstellen`, sljedeći neiskorišten
 paket) za `zielgruppen.aktiv` u `tag_erstellen` ili iz admina (`admin_tage_gruppe_erzeugen`). Igrač: jezik sadržaja → prva skupina tog jezika s pitanjima
 toga dana (`tag_gruppe_waehlen`; igra `tage_gruppe`, Edge isto), inače glavna s prijevodom; `journeys.zielgruppe` (null = glavna). Status izdanja po skupini:
-`katalog_izdanje_status` (admin Inhalte › Izdanja). Plan: `A_Doku/AC_Sprint/Sprint-74/`.
+`katalog_izdanje_status` (admin Inhalte › Izdanja). Plan: `A_Doku/AC_Sprint/Done/Sprint-74/`.
 **Svakodnevni postupak (9. 12. 2026) – sve klikom u adminu, kao čarobnjak:** prijevod (chat) → Editor (izbor, odobrenje) → Inhalte › Izdanja („Izdanje gotovo“)
 → Inhalte › Plan igre › **Plan pitanja** (1 skupina · 2 gotova izdanja · 3 od + broj dana · 4 pregled · 5 gotovo; `admin_plan_stand/vorschau/anwenden`,
 dani po 7 preko `admin_plan_tage` jer admin poziv ima statement_timeout 8 s; točno N dana, dani iza ostaju; danas ako nema vožnji). Ispod: Stanje igre
@@ -394,7 +408,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - U preglednicima unutar aplikacija (Instagram, TikTok, Facebook) gumb se ne prikazuje – ondje ostaje e-pošta.
 - Googleov znak je iznimka od pravila „bez tuđih marki“: samo službena, nepromijenjena datoteka `public/anmelden/google-g.png`.
 - Adrese za povratak moraju biti u Supabase → Authentication → URL Configuration → Redirect URLs; Client Secret samo u Supabaseu.
-- Detalji i testna lista: `A_Doku/AC_Sprint/Done/25-0_Sprint_Prijava_Google_Apple.md` (Apple dio → `AC_Sprint/43_Sprint_Prijava_Apple.md`).
+- Detalji i testna lista: `A_Doku/AC_Sprint/Done/25-0_Sprint_Prijava_Google_Apple.md` (Apple dio → `AC_Sprint/ZZ_kasnije/43_Sprint_Prijava_Apple.md`).
 
 ## Stranice kolodvora (Sprint 16, odluke Kresimira 21. 11. 2026)
 - **Jedna stranica po mjestu** `/de/bahnhof/<id s „-“>/` za sve lige (252 mjesta: 81 Bundesliga + 171 Regio); podaci po ligi.
