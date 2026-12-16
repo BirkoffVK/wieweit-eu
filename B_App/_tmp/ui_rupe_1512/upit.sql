@@ -1,0 +1,1 @@
+select sprache, wert from ui_texte where bereich='spiel' and schluessel='navi.duell'

@@ -11,10 +11,12 @@ import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import IzvorJezici from "./IzvorJezici";
+import RazlikovneRijeci from "./RazlikovneRijeci";
 import IzvorPrilagodba from "./IzvorPrilagodba";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Zg = { id: string; name: string; sprache: string; gebiet: string };
 type Optionen = { zielgruppen: (Zg & { izdanja: { edition: string; fragen: number }[] })[] };
@@ -193,7 +195,7 @@ export default function Izvor() {
                 <span>{t("admin.iz_s_izvor")}</span>
                 <select value={izvor} onChange={(e) => (setIzvor(e.target.value), setEd(""), setVon(""))}>
                   <option value="">–</option>
-                  {zgs.map((z) => (
+                  {abc(zgs, (z) => z.id).map((z) => (
                     <option key={z.id} value={z.id}>
                       {z.id} · {z.name}
                     </option>
@@ -247,7 +249,7 @@ export default function Izvor() {
                 <span>{t("admin.iz_s_polazni")}</span>
                 <select value={von} onChange={(e) => (setVon(e.target.value), setEd(""))}>
                   <option value="">–</option>
-                  {zgs.filter((z) => z.id !== izvor && z.izdanja.length).map((z) => (
+                  {abc(zgs, (z) => z.id).filter((z) => z.id !== izvor && z.izdanja.length).map((z) => (
                     <option key={z.id} value={z.id}>
                       {z.id} · {z.name}
                     </option>
@@ -431,24 +433,28 @@ export default function Izvor() {
 
         {/* 8 – izdanje gotovo */}
         {korak === 8 && s && iz && (
-          <ul className="a-stapel a-klein">
-            <li>
-              {znak(iz.status === "fertig" ? "gotovo" : "nedostaje")} {t("admin.iz_gotovo_fahren", { ed: edAkt })}{" "}
-              {iz.status !== "fertig" && (
-                <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("fahren")}>
-                  {t("admin.iz_gotovo_knopf")}
-                </button>
-              )}
-            </li>
-            <li>
-              {iz.duel ? znak(iz.duel_status === "fertig" ? "gotovo" : "nedostaje") : ""} {t("admin.iz_gotovo_duel", { n: fmtZahl(iz.duel), aktiv: fmtZahl(iz.duel_aktiv) })}{" "}
-              {iz.duel > 0 && iz.duel_status !== "fertig" && (
-                <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("duell")}>
-                  {t("admin.iz_gotovo_knopf")}
-                </button>
-              )}
-            </li>
-          </ul>
+          <div className="a-stapel">
+            {/* 92-07: razlikovne riječi nakon dopune odgovora – prije „Izdanje gotovo“ */}
+            {s && <RazlikovneRijeci zielgruppe={s.izvor.id} />}
+            <ul className="a-stapel a-klein">
+              <li>
+                {znak(iz.status === "fertig" ? "gotovo" : "nedostaje")} {t("admin.iz_gotovo_fahren", { ed: edAkt })}{" "}
+                {iz.status !== "fertig" && (
+                  <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("fahren")}>
+                    {t("admin.iz_gotovo_knopf")}
+                  </button>
+                )}
+              </li>
+              <li>
+                {iz.duel ? znak(iz.duel_status === "fertig" ? "gotovo" : "nedostaje") : ""} {t("admin.iz_gotovo_duel", { n: fmtZahl(iz.duel), aktiv: fmtZahl(iz.duel_aktiv) })}{" "}
+                {iz.duel > 0 && iz.duel_status !== "fertig" && (
+                  <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("duell")}>
+                    {t("admin.iz_gotovo_knopf")}
+                  </button>
+                )}
+              </li>
+            </ul>
+          </div>
         )}
 
         {/* 9 – u igru */}

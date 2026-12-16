@@ -138,6 +138,9 @@ body { margin: 0; background: var(--bg); color: var(--tinte); }
 .a-ki h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
 /* 45-01b2: KI-Prüfung kao osnova – 8 paketa, jedno polje za odgovor KI-ja */
 .a-pakete { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+/* popis kvačica (npr. dodatni jezici izvora) – stupci, bez prelijevanja preko ruba */
+.a-kvacice { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 12px; }
+.a-kvacice label { display: flex; align-items: baseline; gap: 6px; }
 .a-paket { font: inherit; min-height: 56px; padding: 8px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .a-paket:hover:not(:disabled) { border-color: var(--teal); }
 .a-paket:disabled { opacity: 0.6; cursor: default; }

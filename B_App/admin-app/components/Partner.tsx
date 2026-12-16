@@ -13,6 +13,7 @@ import { BerichtAnsicht, Mediadaten, alleCsv, berichtCsv, berichtLaden } from ".
 import type { Bericht, BerichtArt } from "./PartnerBericht";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, t, tn } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Entwurf = Omit<Buchung, "id"> & { id: string | null; wochen: number };
 const heuteIso = (plus = 0) => new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZone() }).format(Date.now() + plus * 86_400_000);
@@ -373,7 +374,7 @@ function Formular({ d, b, schliessen, fertig, fehler }: { d: PartnerDaten; b: En
         <label>
           <span>{t("admin.pa_liga")}</span>
           <select value={x.spiel} disabled={fest} onChange={(e) => setX({ ...x, spiel: e.target.value })}>
-            {d.spiele.map((s) => (
+            {abc(d.spiele, (s) => ligaName(d, s.id)).map((s) => (
               <option key={s.id} value={s.id}>
                 {ligaName(d, s.id)}
               </option>

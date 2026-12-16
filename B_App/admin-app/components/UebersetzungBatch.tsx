@@ -17,6 +17,7 @@ import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, sprachNameIn, t } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 import {
   BATCH_ARTEN, PAKET, SPEICHER, ZIELE, lernPromptBauen, lernPruefen, lernSpeichernDaten, netzPromptBauen, promptBauen, pruefen, uiPromptBauen, uiPruefen, zielName,
   type Art, type LernPaket, type LernPruef, type NetzPaket, type UiPaket, type UiPruef, type Zeile,
@@ -262,7 +263,7 @@ export default function UebersetzungBatch() {
           <label>
             <span>{t("admin.app_ue_ziel")}</span>
             <select value={ziel} onChange={(e) => (setZiel(e.target.value), setErgebnisse(null))}>
-              {ZIELE.map((z) => (
+              {abc(ZIELE, sprachNameIn).map((z) => (
                 <option key={z} value={z}>
                   {/* 72-11: na jeziku sučelja (engleski naziv ostaje samo u promptu) */}
                   {sprachNameIn(z)} ({z})

@@ -13,6 +13,7 @@ import KiPruefung from "./KiPruefung";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, sprachName, t, textDa, tn, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 // „slično na popisu“: normalizacija kao u igri – 65-03d: modul jezika upisa (lib/erkennen) – + udaljenost uređivanja
 function abstand(a: string, b: string): number {
@@ -239,7 +240,7 @@ export default function Antworten() {
               <span>{t("admin.app_liga")}</span>
               <select value={liga} onChange={(e) => setLiga(e.target.value)}>
                 <option value="">{t("bahnhof.alle")}</option>
-                {(ligen ?? [])
+                {abc(ligen, (l) => l.name)
                   .filter((l) => !spiel || l.haupt === spiel)
                   .map((l) => (
                     <option key={l.id} value={l.id}>
@@ -254,7 +255,7 @@ export default function Antworten() {
               <span>{t("admin.app_sprache")}</span>
               <select value={sprache} onChange={(e) => setSprache(e.target.value)}>
                 <option value="">{t("bahnhof.alle")}</option>
-                {sprachen.map((s) => (
+                {abc(sprachen, sprachName).map((s) => (
                   <option key={s} value={s}>
                     {sprachName(s)}
                   </option>

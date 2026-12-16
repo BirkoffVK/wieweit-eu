@@ -3,6 +3,7 @@
 // tipfelera „Europe/Wienna“): popis IANA zona iz preglednika (ciljano tržište: Europa, Amerike, Azija za TR/Kavkaz/KZ/RU, Australija, Pacifik),
 // uz trenutni pomak od UTC. Baza i dalje odbija nepoznatu zonu (admin_karta_speichern: karta:zona_ungueltig).
 import { useMemo } from "react";
+import { abc } from "@/lib/abc";
 
 const PODRUCJA = /^(Europe|America|Asia|Australia|Pacific|Atlantic)\//;
 function pomak(zona: string) {
@@ -28,7 +29,7 @@ export default function ZonaIzbor({ value, onChange, id }: { value: string; onCh
   return (
     <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">–</option>
-      {zone.map(({ z, p }) => (
+      {abc(zone, (x) => x.z).map(({ z, p }) => (
         <option key={z} value={z}>
           {z.replace(/_/g, " ")}
           {p ? ` (${p})` : ""}

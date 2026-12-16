@@ -5,14 +5,18 @@ import { useState } from "react";
 import { flagge } from "@/lib/liga";
 import type { SpielInfo } from "@/lib/typen";
 
-export function SpielZnak({ s, groesse = 20 }: { s: Pick<SpielInfo, "sprache" | "znak"> | undefined; groesse?: number }) {
+// 87-14 (Kresimir 15. 12. 2026): igra kontinenta bez znaka – zastava kontinenta iz šifre karte (KO-EU → 🇪🇺), ne zastava jezika igre (en → 🇬🇧)
+type Znak = Pick<SpielInfo, "sprache" | "znak" | "karta">;
+const zastava = (s: Znak) => (s.karta?.startsWith("KO-") ? flagge(`xx-${s.karta.slice(3)}`) : flagge(s.sprache));
+
+export function SpielZnak({ s, groesse = 20 }: { s: Znak | undefined; groesse?: number }) {
   const [fehler, setFehler] = useState(false);
   if (!s) return null;
-  if (!s.znak) return <>{flagge(s.sprache)}</>;
+  if (!s.znak) return <>{zastava(s)}</>;
   if (fehler) return null;
   // eslint-disable-next-line @next/next/no-img-element
   return <img className="spiel-znak" src={`/znakovi/${s.znak}.webp`} alt="" width={groesse} height={groesse} onError={() => setFehler(true)} />;
 }
 
 /** za mjesta gdje je moguć samo tekst (<option>): zastava, a igra sa znakom – ništa */
-export const spielZnakText = (s: Pick<SpielInfo, "sprache" | "znak"> | undefined) => (!s || s.znak ? "" : flagge(s.sprache));
+export const spielZnakText = (s: Znak | undefined) => (!s || s.znak ? "" : zastava(s));

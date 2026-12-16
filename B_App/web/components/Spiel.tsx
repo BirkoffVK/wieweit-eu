@@ -12,7 +12,7 @@ import { Willkommen } from "./Willkommen";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, alleSpiele, meineSpiele, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpiele, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
@@ -70,38 +70,14 @@ function useProfilSprachen() {
       .then((p) => {
         if (!p) return;
         meineSpieleSetzen(p.spiele);
-        // 90-11: zadane tri igre postoje samo u pregledniku – bez izbora u profilu upiši ih, da ih vidi i server (meine_spiele, Erfolgi).
-        // 87-09: upis zadanih igara pamti se (wieweit:spiele_auto); dok igrač sam ne promijeni izbor, nove zadane (zajednička, Interrail) ga zamjenjuju.
-        let auto: string | null = null;
-        try {
-          auto = localStorage.getItem("wieweit:spiele_auto");
-        } catch {}
-        const zadane = (() => {
-          meineSpieleSetzen(null);
-          const z = meineSpiele().map((s) => s.id);
-          meineSpieleSetzen(p.spiele);
-          return z;
-        })();
-        // upis iz 90-11 (prije oznake): stare zadane igre = vlastita zemlja + DE, GB, AT (prve tri različite)
-        const stare = (() => {
-          const h = alleSpiele();
-          let e: string | null = null;
-          try {
-            e = localStorage.getItem("wieweit:eigene_igra");
-          } catch {}
-          const k = (x: string) => h.find((s) => s.karta === x && (s.razina ?? "nac") === "nac")?.id;
-          return JSON.stringify([...new Set([e ?? h[0]?.id, k("DE"), k("GB"), k("AT")].filter(Boolean))].slice(0, 3));
-        })();
-        const automatski = !p.spiele?.length || (auto !== null && auto === JSON.stringify(p.spiele)) || stare === JSON.stringify(p.spiele);
-        const spiele = automatski && zadane.length ? zadane : (p.spiele ?? []);
-        if (automatski && zadane.length && JSON.stringify(zadane) !== JSON.stringify(p.spiele ?? []))
+        // 90-11: tri igre igrača upisuju se u profil, da ih vidi i server (meine_spiele, Erfolgi).
+        // 87-14e (Kresimir 15. 12. 2026): tri igre = kontinent, Interrail, zemlja (meineSpiele) – profil daje samo zemlju i izabranu IR igru;
+        // kad se složene tri razlikuju od profila (nova igra kontinenta ili IR, stari proizvoljni izbor), profil se prepiše.
+        const zadane = meineSpiele().map((s) => s.id);
+        const spiele = zadane.length ? zadane : (p.spiele ?? []);
+        if (zadane.length && JSON.stringify(zadane) !== JSON.stringify(p.spiele ?? []))
           sprachenEinstellen(p.ui_sprache ?? null, zadane)
-            .then((r) => {
-              meineSpieleSetzen(r.spiele);
-              try {
-                localStorage.setItem("wieweit:spiele_auto", JSON.stringify(r.spiele));
-              } catch {}
-            })
+            .then((r) => meineSpieleSetzen(r.spiele))
             .catch(() => {});
         const lokal = uiGespeichert();
         if (lokal === PSEUDO) return;

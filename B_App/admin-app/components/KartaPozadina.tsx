@@ -8,6 +8,7 @@ import { rpc, sb } from "@/lib/admin";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t } from "@web/lib/texte";
+import { viseZemalja } from "@/lib/orte";
 
 type Pozadina = {
   farben: { a: string; b: string; c: string } | null;
@@ -81,7 +82,7 @@ export function KartaPozadina({ karta }: { karta: string }) {
   const [boje, setBoje] = useState({ a: "#888888", b: "#888888", c: "#888888" });
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
-  const ir = karta.startsWith("IR-");
+  const ir = viseZemalja(karta); // 87-14a: i kontinent
   const [irBoje, setIrBoje] = useState<{ karta: string; farben: { a: string; b: string; c: string } }[]>([]);
   useEffect(() => {
     if (ir) rpc<typeof irBoje>("admin_karta_ir_farben", { p_karta: karta }).then((x) => setIrBoje(x ?? [])).catch(() => setIrBoje([]));

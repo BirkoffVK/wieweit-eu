@@ -9,10 +9,12 @@ import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
+import RazlikovneRijeci from "./RazlikovneRijeci";
 import IzdanjePitanja from "./IzdanjePitanja";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Zg = { id: string; name: string; sprache: string; gebiet: string };
 type Izd = { edition: string; fragen: number; mit_text: number; odobreno: number; ohne_antworten: number; neodobreno_po_grupi: Record<string, number>; status: string; duel: number; duel_status: string };
@@ -159,7 +161,7 @@ export default function Izdanje() {
                 <span>{t("admin.iz_s_izvor")}</span>
                 <select value={izvor} onChange={(e) => setIzvor(e.target.value)}>
                   <option value="">–</option>
-                  {zgs.map((z) => (
+                  {abc(zgs, (z) => z.id).map((z) => (
                     <option key={z.id} value={z.id}>
                       {z.id} · {z.name}
                     </option>
@@ -266,26 +268,30 @@ export default function Izdanje() {
 
         {/* 7 – izdanje gotovo */}
         {korak === 7 && iz && (
-          <ul className="a-stapel a-klein">
-            <li>
-              {znak(iz.status === "fertig" ? "gotovo" : "nedostaje")} {t("admin.iz_gotovo_fahren", { ed })}{" "}
-              {iz.status !== "fertig" && (
-                <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("fahren")}>
-                  {t("admin.iz_gotovo_knopf")}
-                </button>
-              )}
-            </li>
-            {iz.duel > 0 && (
+          <div className="a-stapel">
+            {/* 92-07: razlikovne riječi nakon dopune odgovora – prije „Izdanje gotovo“ */}
+            {s && <RazlikovneRijeci zielgruppe={s.izvor.id} />}
+            <ul className="a-stapel a-klein">
               <li>
-                {znak(iz.duel_status === "fertig" ? "gotovo" : "nedostaje")} {t("admin.izn_duel", { n: fmtZahl(iz.duel) })}{" "}
-                {iz.duel_status !== "fertig" && (
-                  <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("duell")}>
+                {znak(iz.status === "fertig" ? "gotovo" : "nedostaje")} {t("admin.iz_gotovo_fahren", { ed })}{" "}
+                {iz.status !== "fertig" && (
+                  <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("fahren")}>
                     {t("admin.iz_gotovo_knopf")}
                   </button>
                 )}
               </li>
-            )}
-          </ul>
+              {iz.duel > 0 && (
+                <li>
+                  {znak(iz.duel_status === "fertig" ? "gotovo" : "nedostaje")} {t("admin.izn_duel", { n: fmtZahl(iz.duel) })}{" "}
+                  {iz.duel_status !== "fertig" && (
+                    <button type="button" className="a-knopf klein" disabled={laeuft} onClick={() => gotovo("duell")}>
+                      {t("admin.iz_gotovo_knopf")}
+                    </button>
+                  )}
+                </li>
+              )}
+            </ul>
+          </div>
         )}
 
         {/* 8 – igre: prebaci na novo izdanje */}

@@ -49,3 +49,6 @@ Pravilo projekta: **isto pitanje = ista šifra, različito pitanje = različita 
 `B_App/_tmp/ir_regije/regija.py <REG> posalji | pregled | final | prevedi | dopuni | spoji | sql` (postavke regija u `REG`; pregled: `<REG>/odabir.py`
 po `upute_pregled.md`, Sonnet agent po regiji). Blokovi šifri: BRIT 100+, FR 115+, APEN 130+, IBER 145+, V4 160+, NORD 175+, JIE 190+, BENELUX 205+,
 ISTOK 220+; sljedeća regija 235+. Stvarni trošak prijevoda ≈ 2,5–3 × procjene (dugi popisi odgovora).
+
+## Dopuna odgovora prije objave
+Dugi rep, linearna poznatost i prijevod odgovora postojećih IR pitanja: `wie-weit-ir-dopuna-uputa.md` (pilot it-APEN, 15. 12. 2026).

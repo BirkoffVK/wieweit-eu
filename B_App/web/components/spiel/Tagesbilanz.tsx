@@ -6,7 +6,6 @@ import { FahrzeugBild } from "../FahrzeugBild";
 import type { FelderZustand, Kamera, Strecke } from "../Karte";
 import Vergleich from "../Vergleich";
 import { Fuss, TestTag } from "../Teile";
-import { reisenUrl } from "../Navi";
 import type { Ergebnis, Fahrzeug, Frage, Modus, PfadPunkt, Tag } from "@/lib/typen";
 import { anteilDeutschland, flaeche, wertung, type Eintritt } from "@/lib/felder";
 import { fahrzeugById, kleinAufPfad, ortBei } from "@/lib/netz";
@@ -22,7 +21,7 @@ import { LigaLeiste, useOffeneLigenHeute } from "../LigaWahl";
 import { LEER, REPLAY_SCHRITT_MS, TAG_EVENT, heutigerTag, neueFelder, segmenteAus, useTestmodus, type Speicher } from "./allgemein";
 import { Countdown, KartenRahmen, SpielKopf } from "./Teile";
 import { AntwortListe } from "./Antworten";
-import { BahnhofLink, BahnhofListe } from "../BahnhofLink";
+import { BahnhofLink } from "../BahnhofLink";
 import { FahrtPunkte } from "../Erfolge";
 import { SPIEL_ID } from "@/lib/spieldaten";
 import { SponsorFrei, SponsorFuer } from "../Sponsor";
@@ -170,7 +169,7 @@ export default function Tagesbilanz(props: {
     .map((x) => `${x.f.code ?? x.f.id} (${x.f.frage}): ${x.v.map((v) => v.text).join(", ")}`);
 
   // Fahrtenbuch: nakon svakog odgovora mjesto do kojeg se stiglo, vozilo, km i nova polja (km²)
-  type Zeile = { nr: number; emoji: string; fz: Fahrzeug | null; fahrzeug: string; fzId: string | null; ort: string; km: number; max: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
+  type Zeile = { nr: number; emoji: string; fz: Fahrzeug | null; fahrzeug: string; fzId: string | null; ort: string; ortId: string | null; km: number; max: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
   const buch: Zeile[] = [];
   const maxKm = (f: Frage) => {
     const liste = f.antworten.filter(Boolean);
@@ -184,13 +183,17 @@ export default function Tagesbilanz(props: {
       const x = erg[k];
       const neu = Math.min(L_km, pos + (x?.km || 0));
       const fz = fahrzeugById(x?.fahrzeug, R);
+      const ort = ortBei(pfad, klein, neu);
+      // Kresimir 15. 12. 2026: kolodvor trase kao poveznica (mala mjesta bez stranice ostaju tekst)
+      const ortId = pfad.find((p) => p.name === ort && p.km <= neu + 0.01)?.id ?? null;
       buch.push({
         nr: k + 1,
         emoji: fz?.emoji ?? "⚠️",
         fz,
         fahrzeug: fz ? tId("fahrzeug.", fz.id, fz.name) : t("fahrzeug.signalstoerung"),
         fzId: fz?.id ?? null,
-        ort: ortBei(pfad, klein, neu),
+        ort,
+        ortId,
         km: x?.km || 0,
         // Test 24. 11. 2026 (zahtjev Kresimira): najviše mogućih km na tom pitanju (najrjeđi odgovor, Rakete uključena)
         // 2. 12. 2026 (Kresimir: uvijek oba broja): do ponoći popis ima samo igračev odgovor (nur_eigene) – najjači odgovor šalje server u `bestes`
@@ -408,31 +411,7 @@ export default function Tagesbilanz(props: {
             <Vergleich key={`vg|${props.speicher}`} datum={datumFuerTag(tagNr)} hin={hinEnde} />
           </>
         )}
-        <div className="strecke-heute">
-          <h4 className="mehr-titel">{t("bilanz.entdecke_strecke")}</h4>
-          {/* Sprint 60: jedna trasa dana – cijela dionica (cilj se otkriva na kraju vožnje) */}
-          <p>
-            {ST[von].name} – {ST[nach].name}: {kmText(tag.trasse.km)}
-            {tag.trasse.ueber.length ? (
-              <>
-                {` ${t("bilanz.ueber")} `}
-                <BahnhofListe ids={tag.trasse.ueber} name={(u) => ST[u].name} trenner=", " />
-              </>
-            ) : null}
-          </p>
-          <p>
-            {t("bilanz.durchfahren")}{" "}
-            <BahnhofListe
-              ids={durchfahren}
-              name={(id) => ST[id]?.name ?? id}
-              trenner=" → "
-            />
-          </p>
-          <p className="leise klein">
-            {tx("bilanz.alle_fahrten_reisen", { link: <a key="r" href={reisenUrl()}>{t("navi.reisen")}</a> })}
-          </p>
-        </div>
-
+        {/* Kresimir 15. 12. 2026: blok „Otkrij današnju rutu“ (trasa, prijeđeno, Putovanja) uklonjen – kolodvori su poveznice u putnom dnevniku */}
         <p className="gesamt-de">
           {tx("bilanz.deine_karte", { n: <b key="n">{gesamt.n}</b>, von: D.felder.length, proz: <b key="p">{t("allgemein.prozent", { n: fmtZahl(gesamt.proz, { maximumFractionDigits: 1 }) })}</b> })}{" "}
           {tn("bilanz.land_erobert", frueher.tage)}
@@ -509,7 +488,7 @@ export default function Tagesbilanz(props: {
                     {z.e?.km_start != null && <small>{t("fahrtenbuch.vorher", { n: Math.round(z.e.km_start) })}</small>}
                   </span>
                   <span className="fb-info fb-eine-zeile">
-                    {z.ort} · {z.f.frage}
+                    {z.ortId ? <BahnhofLink id={z.ortId} name={z.ort} /> : z.ort} · {z.f.frage}
                   </span>
                 </summary>
                 <AntwortListe

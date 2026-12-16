@@ -1,0 +1,1 @@
+select pg_size_pretty(pg_total_relation_size('public.katalog_antworten_text')) t, pg_size_pretty(pg_database_size(current_database())) db, (select count(*) from public.katalog_antworten_text where kurz is not null) gen

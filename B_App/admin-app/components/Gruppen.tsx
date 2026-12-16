@@ -10,6 +10,7 @@ import { KategorienIkonen } from "./KategorienIkonen";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 // 81-12: jezik = dodatni jezik izvora (de-CH: chf, chi) – prijevodi naziva u gruppen_namen_text; basis = naziv na osnovnom jeziku
 type Zeile = { kod: string; ober: string | null; bereich: string | null; name: string | null; qa: string | null; basis?: string | null };
@@ -81,7 +82,7 @@ export default function Gruppen() {
           <label>
             <span>{t("admin.app_gen_pk_skupina")}</span>
             <select value={zg} onChange={(e) => setZg(e.target.value)}>
-              {zgs.map((z) => (
+              {abc(zgs, (z) => z.id).map((z) => (
                 <option key={z.id} value={z.id}>
                   {z.id} · {z.name}
                 </option>
@@ -93,7 +94,7 @@ export default function Gruppen() {
               <span>{t("admin.gr_jezik")}</span>
               <select value={jezik} onChange={(e) => setJezik(e.target.value)}>
                 <option value="">{t("admin.gr_basis")}</option>
-                {jezici.map((j) => (
+                {abc(jezici, (j) => j).map((j) => (
                   <option key={j} value={j}>
                     {j}
                   </option>

@@ -871,6 +871,8 @@ export type DuellErgebnis = "sieg" | "niederlage" | "remis" | null;
 export type DuellSchritt =
   | { schritt: "annehmen" | "bestaetigen" | "warten" | "fertig" }
   | { schritt: "waehlen"; runde: number; angebot: DuellBereich[]; weiche?: boolean } // 85: weiche = izazivač smije izabrati Skretnicu
+  // 91-03: vorab = vrsta i sve teme na početku (themen = teme jezika duela, anzahl = koliko ih se bira)
+  | { schritt: "waehlen"; runde: number; vorab: true; themen: DuellBereich[]; anzahl: number; weiche?: boolean; angebot?: undefined }
   | { schritt: "frage"; runde: number; pos: number; bereich: DuellBereich }
   | { schritt: "weiche" }; // 85: igrač igra Skretnicu
 export type DuellWertung = { rating: number; duelle: number; siege: number; remis: number; niederlagen: number };
@@ -909,6 +911,7 @@ export type DuellRundeFrage = {
 export type DuellRunde = {
   nr: number;
   bereich: DuellBereich;
+  n?: number; // 91-03: pitanja u rundi (stari dueli 3)
   eroeffner_ich: boolean;
   ich: boolean[];
   gegner: boolean[] | null; // null = skriveno dok ne odigram tu rundu
@@ -920,6 +923,7 @@ export type DuellDetail = {
   status: DuellStatus;
   modus?: "ganz" | "runden"; // Sprint 30: „runden“ = oba online, izmjena po rundama
   runde?: number;
+  runden_n?: number; // 91-03: broj rundi (stari dueli 5)
   liga: string | null;
   ich: { name: string; rating: number };
   gegner: { user: string; name: string; rating: number } | null;
@@ -962,11 +966,6 @@ export type DuellAntwort = {
   schritt: DuellSchritt;
   punkte_ich: number;
 };
-export type DuellSuche =
-  | { status: "warten"; sekunden: number; offen_moeglich: boolean }
-  | { status: "gefunden"; duell: string; gegner?: { name: string; rating: number }; bis: string; ich_bestaetigt: boolean }
-  | { status: "start"; duell: string }
-  | { status: "abgebrochen" | "weg" };
 export type DuellTag = { id: string; tag: string; gegner: string; punkte_ich: number; punkte_gegner: number; ergebnis: Exclude<DuellErgebnis, null> };
 
 // nakon svake radnje u duelu: oznaka „Du bist dran“ u navigaciji se osvježi
@@ -1024,10 +1023,15 @@ export const duellDetail = (duell: string) => rpc<DuellDetail>("duell_detail", {
 export const duellHerausfordern = (user: string) => duellGeaendert(rpc<string>("duell_herausfordern", { p_user: user }));
 export const duellAnnehmen = (duell: string) => duellGeaendert(rpc<DuellDetail>("duell_annehmen", { p_duell: duell }));
 export const duellAblehnen = (duell: string) => duellGeaendert(rpc<null>("duell_ablehnen", { p_duell: duell }));
-export const duellSuchen = () => rpc<DuellSuche>("duell_suchen");
-export const duellBestaetigen = (duell: string, ja: boolean) => duellGeaendert(rpc<DuellSuche>("duell_bestaetigen", { p_duell: duell, p_ja: ja }));
-export const duellSucheBeenden = () => rpc<null>("duell_suche_beenden");
+// 91-04: traženje protivnika (duell_suchen, duell_bestaetigen, duell_suche_beenden) uklonjeno – red čekanja (duellRed)
 export const duellOffenErstellen = () => duellGeaendert(rpc<string>("duell_offen_erstellen"));
+// 91-02 (Kresimir 15. 12. 2026): red čekanja – do 3 najstarija završena duela drugih igrača (ime autora, vrsta; bez tema i rezultata)
+export type DuellRedZeile = { id: string; name: string; variante: "klassisch" | "weiche" };
+export const duellRed = () => rpc<DuellRedZeile[]>("duell_red");
+export const duellRedPrihvatiti = (duell: string) => duellGeaendert(rpc<string>("duell_red_prihvatiti", { p_duell: duell }));
+// 91-03: klasični duel – sve teme na početku
+export const duellThemenWaehlen = (duell: string, themen: DuellBereich[]) =>
+  duellGeaendert(rpc<DuellFrage>("duell_themen_waehlen", { p_duell: duell, p_themen: themen }));
 // Sprint 28 (E3): izazov poveznicom (…/?duell=KOD)
 export const duellLinkErstellen = () => duellGeaendert(rpc<{ duell: string; code: string }>("duell_link_erstellen"));
 export const duellLinkCode = (duell: string) => rpc<string | null>("duell_link_code", { p_duell: duell });

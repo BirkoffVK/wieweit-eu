@@ -7,6 +7,7 @@ import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, fmtZahl, t, tn } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Antwort = { n: string; k: string | null; s: number; j: boolean; anzahl: number; anteil: number | null };
 type Frage = {
@@ -61,7 +62,7 @@ export default function TagesAntworten() {
           <span>{t("admin.ta_sprache")}</span>
           <select value={sprache} onChange={(e) => setSprache(e.target.value)}>
             <option value="">{t("admin.ta_alle_sprachen")}</option>
-            {[...new Set([...(daten?.sprachen ?? []).map((x) => x.sprache), ...(sprache ? [sprache] : [])])].map((l) => (
+            {abc([...new Set([...(daten?.sprachen ?? []).map((x) => x.sprache), ...(sprache ? [sprache] : [])])], (l) => l).map((l) => (
               <option key={l} value={l}>
                 {l} ({fmtZahl(daten?.sprachen.find((x) => x.sprache === l)?.fahrten ?? 0)})
               </option>

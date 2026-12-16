@@ -13,6 +13,7 @@ import { uiPromptBauen, uiPruefen, type UiPaket, type UiPruef } from "@/lib/uebe
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, sprachName, t, textDa, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Karta = { karta: string; naziv: string; jezik: string; kolodvori: number; nazivi: number; tekstovi: number };
 type Stand = { code: string; basis: string | null; im_menue: boolean; ui: { gesamt: number; n: number; zamjene: string[] }; erfolge: { gesamt: number; n: number }; karte: Karta[] };
@@ -174,7 +175,7 @@ export default function JezikSucelja() {
                 <span>{t("admin.js_s_jezik")}</span>
                 <select value={code} onChange={(e) => setCode(e.target.value)}>
                   <option value="">–</option>
-                  {sprachen.map((x) => (
+                  {abc(sprachen, (x) => sprachName(x.code)).map((x) => (
                     <option key={x.code} value={x.code}>
                       {sprachName(x.code)} ({x.code}){x.im_menue ? " ✓" : ""}
                     </option>
@@ -192,7 +193,7 @@ export default function JezikSucelja() {
                 <span>{t("admin.js_f_basis")}</span>
                 <select value={neu.basis} onChange={(e) => setNeu({ ...neu, basis: e.target.value })}>
                   <option value="">–</option>
-                  {sprachen.map((x) => (
+                  {abc(sprachen, (x) => x.code).map((x) => (
                     <option key={x.code} value={x.code}>
                       {x.code}
                     </option>

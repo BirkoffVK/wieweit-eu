@@ -11,6 +11,7 @@ import { Tipp } from "./Tipp";
 import { useNetz, useOrtNamen } from "@/lib/orte";
 import RutenKarte, { type RutenWahl, type Vorschlag } from "./RutenKarte";
 import { fmtDatum, fmtZahl, t, textDa } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Meldung = { text: string; fehler?: boolean };
 type Regeln = { min_km: number; max_km: number; min_luft: number };
@@ -270,7 +271,7 @@ export default function Rute() {
           <label>
             <span>{t("admin.rt_karta_label")}</span>
             <select value={karta} onChange={(e) => setKarta(e.target.value)}>
-              {karten.map((x) => (
+              {abc(karten, (x) => x.naziv).map((x) => (
                 <option key={x.kod} value={x.kod}>
                   {x.naziv} ({x.kod}){x.aktiv ? "" : ` · ${t("admin.rt_karta_inaktiv")}`}
                 </option>

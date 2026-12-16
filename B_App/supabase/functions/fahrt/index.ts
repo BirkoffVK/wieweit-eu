@@ -29,6 +29,8 @@
 //                                      81-10: quelle „orte“ = opći popis naselja (bez PLZ), pokrajina iz obrisa karte
 //   orte_kandidaten { land }         → (79-01) admin: kandidati za kolodvore nove karte (GeoNames cities5000, ≥ 5.000 st.) – orte.ts
 //   karta_objavi { karta }           → (78-00f) admin: „Objavi mrežu“ – polja, kolodvori u koordinatama karte i manja mjesta → karta_geometrie, spiel_felder
+//   razlikovne { zielgruppe, sprache, od?, limit? } → (92-07) admin: razlikovne riječi (`kurz`) za sljedećih `limit` pitanja iza kursora `od`;
+//                                      isti izračun kao igra (razlikovneRijeci); vraća { weiter, kraj } – admin ponavlja do kraja
 //   cron {}                          → (Sprint 03e) samo pg_cron, zaglavlje x-wieweit-cron = WIEWEIT_CRON_SECRET:
 //                                      statistika i konačna rijetkost, preračun, e-poruka za moderaciju
 // antworten[i] = { eingabe: string|null, ja?: boolean (prihvaćen „Meinst du?“),
@@ -45,7 +47,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { PaddleFehler, portalLinks } from "../_shared/paddle.ts";
 import { ortPruefen, spitznamePruefen } from "../_shared/fahrgast.ts";
 import type { Ergebnis, Feld, Frage, Netz, Regeln, Tag } from "../_shared/lib/typen.ts";
-import { erkennen, indexBauen, normalisieren, schluessel } from "../_shared/lib/erkennen.ts";
+import { erkennen, indexBauen, normalisieren, razlikovneRijeci, schluessel, type Index } from "../_shared/lib/erkennen.ts";
 import { feldFolge, feldMap } from "../_shared/lib/felder.ts";
 import { RECHEN_VERSION, endeBerechnen, fahrtFaktor, kmFuer, summe, tagPfad, testAntwort, zonenDatum } from "../_shared/lib/fahrt.ts";
 import { rutenErzeugen, type NetzKante, type NetzOrt, type TrassenRegeln } from "../_shared/lib/trassen.ts";
@@ -76,7 +78,8 @@ async function regelnLaden(): Promise<void> {
 // 77-07 (Kresimir 10. 12. 2026): igre iz baze – karta, zona karte (dan igre, „jučer“, zatvaranje dana), jezik pitanja; 60 s cache.
 // sprache = jezik za prepoznavanje i moderaciju (dva slova; at / ch → de preko jezici.ui_sprache). 78-00g: uz igre i geometrija karata.
 // 81-03: jezici = jezici sadržaja igre (osnovni prvi + dodatni jezici izvora; ui = jezik sučelja tog jezika, npr. chf → fr-CH)
-type IgraInfo = { karta: string; zona: string; jezik: string; sprache: string; aktiv: boolean; jezici: { kod: string; ui: string }[] };
+// 87-14d: igra kontinenta (karta KO-…) – jezik → izvor (quelle, izdanje); dan na jeziku igrača gradi tag_fragen_izvor
+type IgraInfo = { karta: string; zona: string; jezik: string; sprache: string; aktiv: boolean; jezici: { kod: string; ui: string; quelle?: string; izdanje?: string }[] };
 let IGRE: { t: number; d: Record<string, IgraInfo> } | null = null;
 // zadana igra = prva aktivna igra (redoslijed u adminu)
 let STANDARD = "";
@@ -85,7 +88,7 @@ async function igrenLaden(): Promise<void> {
   const [ig, ge, zg, jz] = await Promise.all([
     admin.from("igre").select("kod, karta, jezik, aktiv, reihenfolge, nr, quellen, karte(zeitzone), jezici(ui_sprache)").order("reihenfolge").order("nr"),
     admin.from("karta_geometrie").select("karta, netz, felder"),
-    admin.from("zielgruppen").select("id, dodatni_jezici"), // 81-03
+    admin.from("zielgruppen").select("id, sprache, dodatni_jezici"), // 81-03; 87-14d: sprache
     admin.from("jezici").select("kod, ui_sprache"),
   ]);
   if (ig.error || ge.error || zg.error || jz.error || !ig.data?.length) {
@@ -93,9 +96,22 @@ async function igrenLaden(): Promise<void> {
     throw new Fehler(500, ig.error?.message ?? ge.error?.message ?? zg.error?.message ?? jz.error?.message ?? "igre_fehlen");
   }
   const dodatni = new Map((zg.data ?? []).map((z) => [z.id as string, (z.dodatni_jezici ?? []) as string[]]));
+  const jezikIzvora = new Map((zg.data ?? []).map((z) => [z.id as string, String(z.sprache ?? "")]));
   const uiVon = new Map((jz.data ?? []).map((j) => [j.kod as string, String(j.ui_sprache ?? j.kod)]));
   // deno-lint-ignore no-explicit-any
   const jeziciVon = (x: any) => {
+    if (String(x.karta).startsWith("KO-")) {
+      // 87-14d: kontinent – jezik izvora prije dodatnih, raniji izvor prije kasnijeg (kao igra_izvori_jezika)
+      const m = new Map<string, { quelle: string; izdanje: string }>();
+      const qs = (Array.isArray(x.quellen) ? x.quellen : []) as { quelle: string; izdanje: string }[];
+      for (const q of qs) {
+        const j = jezikIzvora.get(q.quelle);
+        if (j && !m.has(j)) m.set(j, q);
+      }
+      for (const q of qs) for (const d of dodatni.get(q.quelle) ?? []) if (!m.has(d)) m.set(d, q);
+      const l = [x.jezik, ...[...m.keys()].filter((k) => k !== x.jezik).sort()];
+      return l.map((kod) => ({ kod, ui: uiVon.get(kod) ?? kod, ...(m.get(kod) ?? {}) }));
+    }
     const l: string[] = [x.jezik];
     for (const q of Array.isArray(x.quellen) ? x.quellen : []) for (const d of dodatni.get(q?.quelle) ?? []) if (!l.includes(d)) l.push(d);
     return l.map((kod) => ({ kod, ui: uiVon.get(kod) ?? kod }));
@@ -182,7 +198,7 @@ const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 
 // 77-07 (Kresimir 10. 12. 2026): igra = karta + jezik pitanja, šifra IG001-K-DE-L-de (daily_offers.igra, igre.kod). Zahtjev nosi igra
 // (ili stari ključ spiel); bez nje zadana igra. Igra je igriva čim za nju postoje objavljeni dani u rasporedu.
-const SPIEL_RE = /^IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+)-L-[a-z]{2,3}$/; // 80-02: jezik 2–3 slova (chd); 87-05: IR karta (IR-DACH)
+const SPIEL_RE = /^IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-[a-z]{2,3}$/; // 80-02: jezik 2–3 slova (chd); 87-05: IR karta (IR-DACH); 87-14a: kontinent (KO-EU)
 // deno-lint-ignore no-explicit-any
 function spielAus(b: any): string {
   const s = b?.igra ?? b?.spiel ?? STANDARD;
@@ -242,6 +258,9 @@ async function tagLaden(datum: unknown, spiel = STANDARD): Promise<TagDaten> {
 // ---------- odluke moderatora → dopuna popisa dana (Sprint 03b) ----------
 type Extra = { qid: string; neu: boolean; upis: string; name: string; kod?: string | null; sprache?: string }; // 63-03c: kod = šifra ciljnog odgovora (alias); 65-04b1: jezik upisa
 const EXTRA_CACHE = new Map<number, { t: number; d: Extra[] }>();
+// 92-09 (O8): odbijeni unosi (answer_rules falsch) po „pitanje|jezik“ – ključevi moderacije; osvježava se s extrasLaden, samo na serveru
+let FALSCH = new Map<string, Set<string>>();
+const indexMitFalsch = (f: Frage): Index => ({ ...indexBauen(f), falsch: FALSCH.get(`${f.id}|${f.sprache ?? "de"}`) });
 // novi odgovor tijekom dana vrijedi kao vrlo rijedak (Flugzeug); konačnu rijetkost računa ponoćni posao (03e)
 const seltenNeu = () => regeln().fahrzeuge.find((f) => f.id === "flugzeug")?.ab_seltenheit ?? 0.9;
 
@@ -252,7 +271,7 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
     admin
       .from("answer_rules")
       .select("id, question_id, normalized, kind, display, canonical, antwort_kod, sprache")
-      .in("kind", ["dauerhaft", "alias"])
+      .in("kind", ["dauerhaft", "alias", "falsch"])
       .order("id"),
     admin
       .from("answer_reviews")
@@ -265,7 +284,13 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
   if (tag.error) throw new Fehler(500, tag.error.message);
   const d: Extra[] = [];
   const schon = new Set<string>();
+  const falsch = new Map<string, Set<string>>();
   for (const r of regeln.data ?? []) {
+    if (r.kind === "falsch") {
+      const k = `${r.question_id}|${r.sprache ?? "de"}`;
+      (falsch.get(k) ?? falsch.set(k, new Set()).get(k)!).add(r.normalized);
+      continue;
+    }
     schon.add(`${r.question_id}|${r.sprache}|${r.normalized}`);
     d.push({ qid: r.question_id, neu: r.kind === "dauerhaft", upis: r.display, name: r.canonical, kod: r.antwort_kod, sprache: r.sprache });
   }
@@ -274,6 +299,7 @@ async function extrasLaden(offerId: number, frisch = false): Promise<Extra[]> {
     d.push({ qid: r.question_id, neu: r.status !== "alias", upis: r.sample, name: r.canonical, kod: r.antwort_kod, sprache: r.sprache });
   }
   EXTRA_CACHE.set(offerId, { t: Date.now(), d });
+  FALSCH = falsch;
   return d;
 }
 
@@ -388,11 +414,37 @@ async function tagLadenVoll(datum: unknown, frisch = false, spiel = STANDARD, ui
     SELTENHEIT_AUS_SPIELERN && t.datum < heute(t.spiel) ? statsLaden(t.offerId, frisch) : null,
   ]);
   const s = spielSprache(spiel);
+  if (IGRE?.d[spiel]?.karta.startsWith("KO-")) return await tagKontinent(t, ex, st, ui);
   if (!mehrsprachig(spiel)) return mitSprache(tagMitExtras(t, ex.filter((e) => (e.sprache ?? s) === s), st), s);
   // 81-03: odluke moderacije svih jezika igre vrijede za sve (alias se veže uz šifru odgovora)
   const sve = new Set(IGRE!.d[spiel].jezici.map((j) => j.ui.slice(0, 2)));
   const kod = inhaltSprache(spiel, ui);
   return mitSprache(naJeziku(tagMitExtras(t, ex.filter((e) => sve.has(e.sprache ?? s)), st), kod), uiJezika(spiel, kod).slice(0, 2));
+}
+
+// 87-14d: igra kontinenta – osnovni dan (ruta, paket) + pitanja i popis odgovora iz izvora jezika igrača (po šiframa; id pitanja osnovni,
+// o = osnovni naziv – zajednička statistika). Prepoznavanje samo na jeziku igrača (41 jezik zajedno – preveliko i sudari među jezicima).
+// Odluke moderacije: samo jezika igrača. Bez izvora za jezik (ili greška) → osnovni dan.
+const TAG_JEZIK = new Map<string, { t: number; f: Frage[] | null }>();
+async function tagKontinent(t: TagDaten, ex: Extra[], st: Stats | null, ui?: string | null): Promise<TagDaten> {
+  const kod = inhaltSprache(t.spiel, ui);
+  const j = IGRE!.d[t.spiel].jezici.find((x) => x.kod === kod);
+  let tag = t;
+  if (kod !== IGRE!.d[t.spiel].jezik && j?.quelle) {
+    const ck = `${t.offerId}|${kod}`;
+    let c = TAG_JEZIK.get(ck);
+    if (!c || Date.now() - c.t > 5 * 60000) {
+      const { data, error } = await admin.rpc("tag_fragen_izvor", {
+        p_kat: t.tag.fragen.map((f) => f.id), p_quelle: j.quelle, p_izdanje: j.izdanje, p_jezik: kod,
+      });
+      c = { t: Date.now(), f: error ? null : ((data ?? null) as Frage[] | null) };
+      TAG_JEZIK.set(ck, c);
+    }
+    if (c.f?.length === t.tag.fragen.length) tag = { ...t, tag: { ...t.tag, fragen: c.f } };
+  }
+  const sp = uiJezika(t.spiel, tag === t ? IGRE!.d[t.spiel].jezik : kod).slice(0, 2);
+  const bezL = { ...tag, tag: { ...tag.tag, fragen: tag.tag.fragen.map((f) => { const { l: _l, ...x } = f as Frage & { l?: unknown }; return x as Frage; }) } };
+  return mitSprache(tagMitExtras(bezL, ex.filter((e) => (e.sprache ?? sp) === sp), st), sp);
 }
 
 // ---------- 81-03 igra s više jezika (Švicarska: chd · chf · chi) ----------
@@ -409,7 +461,7 @@ function inhaltSprache(spiel: string, ui?: string | null): string {
     "de"
   );
 }
-type JezikTekst = { frage?: string; grenzen?: string; n?: string; a?: string[] };
+type JezikTekst = { frage?: string; grenzen?: string; n?: string; a?: string[]; r?: string[] };
 // dan na jeziku igrača: pitanje i nazivi iz „l“ (81-02), bez prijevoda osnovni; prepoznavanje prima nazive i aliase SVIH jezika igre;
 // o = osnovni naziv (spremanje i statistika zajednička, ursprung); redoslijed odgovora (indeksi) ostaje isti
 function naJeziku(t: TagDaten, kod: string): TagDaten {
@@ -422,7 +474,11 @@ function naJeziku(t: TagDaten, kod: string): TagDaten {
       const { l: al, ...ant } = a as typeof a & { l?: Record<string, JezikTekst> };
       const n = (kod !== osnovni ? al?.[kod]?.n : undefined) || ant.n;
       const svi = [ant.n, ...(ant.a ?? []), ...Object.values(al ?? {}).flatMap((x) => [x.n ?? "", ...(x.a ?? [])])];
-      return { ...ant, n, a: [...new Set(svi.filter((x) => x && x !== n))], ...(n !== ant.n ? { o: ant.o ?? ant.n } : {}) };
+      // 92-06: razlikovne riječi svih jezika igre – samo kad ih ima svaki jezik, inače ih jezgra računa sama (92-05)
+      const rs = [ant.r, ...Object.values(al ?? {}).map((x) => x.r)];
+      const r = rs.every(Array.isArray) ? [...new Set(rs.flat() as string[])] : undefined;
+      const { r: _r, ...bez } = ant;
+      return { ...bez, n, a: [...new Set(svi.filter((x) => x && x !== n))], ...(n !== ant.n ? { o: ant.o ?? ant.n } : {}), ...(r ? { r } : {}) };
     });
     return { ...frage, ...(ft?.frage ? { frage: ft.frage, grenzen: ft.grenzen ?? "" } : {}), antworten };
   });
@@ -479,7 +535,7 @@ function auswerten(frage: Frage, faktor: number, e: Eingabe, R: Regeln): { idx: 
     const idx = testAntwort(frage, zahl, faktor, R);
     if (idx != null) return { idx, erkennung: `Test ${zahl}`, korrigiert: false };
   }
-  const r = erkennen(t, indexBauen(frage));
+  const r = erkennen(t, indexMitFalsch(frage));
   if (r.typ === "treffer") return { idx: r.idx, erkennung: r.grund, korrigiert: r.korrigiert };
   if (r.typ === "vorschlag" && e?.ja === true) return { idx: r.idx, erkennung: `ja:${r.grund}`, korrigiert: true }; // 65-03a: kod
   return { idx: null, erkennung: r.grund, korrigiert: false };
@@ -760,7 +816,7 @@ async function aktionAntwort(b: any) {
     const idx = testAntwort(frage, zahl, k.faktor, k.R);
     if (idx != null) return await treffer(idx, false, `Test ${zahl}`);
   }
-  const r = erkennen(eingabe, indexBauen(frage));
+  const r = erkennen(eingabe, indexMitFalsch(frage));
   const grund = testmodus() ? { grund: r.grund } : {};
   if (r.typ === "treffer") return await treffer(r.idx, r.korrigiert, r.grund);
   if (r.typ === "vorschlag" && b.ja === true) return await treffer(r.idx, true, `ja:${r.grund}`); // 65-03a: kod
@@ -1191,7 +1247,7 @@ async function aktionPreracun(uid: string, aal: string | null, b: any) {
 // 77-05/07 (Kresimir 10. 12. 2026): ruta nema datum – karta + start + kraj + kolodvori, šifra HR-R00042 (baza: rute; šifre dodjeljuje
 // rute_einfuegen). Generator: lib/trassen.ts (rutenErzeugen) – razmak polazišta i cilja po redoslijedu ruta (miješanje, ne kontrola).
 // Dan dobiva rutu kroz raspored (baza: admin_raspored_anwenden / admin_raspored_tag). Radnja se upisuje u dnevnik admina.
-const KARTA_RE = /^(?:[A-Z]{2}|IR-[A-Z0-9-]+)$/; // 87-05: Interrail karta = šifra regije (IR-DACH)
+const KARTA_RE = /^(?:[A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})$/; // 87-05: Interrail karta = šifra regije (IR-DACH); 87-14a: kontinent (KO-EU)
 const LAND_RE = /^[A-Z]{2}$/;
 // 87-05: države karte (IR karta → države dijelova regije, inače sama karta) – baza karta_laender
 async function kartaLaender(karta: string): Promise<string[]> {
@@ -1282,6 +1338,44 @@ async function aktionOrteKandidaten(uid: string, aal: string | null, b: any) {
   } catch (e) {
     throw new Fehler(502, `geonames: ${e instanceof Error ? e.message : String(e)}`);
   }
+}
+
+// 92-07: generator razlikovnih riječi – jedan dio (N pitanja) po pozivu (CPU Edge funkcije), upis samo promijenjenih redaka bez kurz_rucno
+const ZG_RE = /^[a-z]{2}-[A-Z]{2,8}$/;
+const SPR_RE = /^[a-z]{2,3}$/;
+// deno-lint-ignore no-explicit-any
+async function aktionRazlikovne(uid: string, aal: string | null, b: any) {
+  await adminPruefen(uid, aal);
+  const zielgruppe = typeof b.zielgruppe === "string" && ZG_RE.test(b.zielgruppe) ? b.zielgruppe : null;
+  const sprache = typeof b.sprache === "string" && SPR_RE.test(b.sprache) ? b.sprache : null;
+  if (!zielgruppe || !sprache) throw new Fehler(400, "anfrage_ungueltig");
+  const od = typeof b.od === "string" ? b.od.slice(0, 80) : "";
+  const limit = Number.isInteger(b.limit) ? Math.min(Math.max(b.limit, 1), 200) : 40;
+  // modul prepoznavanja = jezik sučelja tog jezika sadržaja (kao u igri: chi → it, brp → pt)
+  const jz = await admin.from("jezici").select("ui_sprache").eq("kod", sprache).maybeSingle();
+  if (jz.error) throw new Fehler(500, jz.error.message);
+  const modul = String(jz.data?.ui_sprache ?? sprache).slice(0, 2);
+  const q = await admin.rpc("admin_kurz_quelle", { p_zielgruppe: zielgruppe, p_sprache: sprache, p_od: od, p_limit: limit });
+  if (q.error) throw new Fehler(500, q.error.message);
+  const { fragen, weiter, kraj } = q.data as { fragen: { q: string; a: { e: string; c: string; n: string; a: string[]; h: boolean }[] }[]; weiter: string | null; kraj: boolean };
+  const daten: { e: string; c: string; r: string[] }[] = [];
+  let antworten = 0;
+  for (const f of fragen) {
+    const frage = { id: f.q, frage: "", grenzen: "", typ: "", bereich: "", sprache: modul, antworten: f.a.map((x) => ({ n: x.n, a: x.a, s: 0 })) } as Frage;
+    const R = razlikovneRijeci(frage);
+    f.a.forEach((x, i) => {
+      antworten++;
+      if (!x.h) daten.push({ e: x.e, c: x.c, r: R.get(i) ?? [] });
+    });
+  }
+  let geaendert = 0;
+  for (let i = 0; i < daten.length; i += 2000) {
+    const u = await admin.rpc("admin_kurz_setzen", { p_zielgruppe: zielgruppe, p_sprache: sprache, p_daten: daten.slice(i, i + 2000) });
+    if (u.error) throw new Fehler(500, u.error.message);
+    geaendert += Number(u.data ?? 0);
+  }
+  if (kraj) await admin.from("admin_protokoll").insert({ admin_id: uid, aktion: "razlikovne", ziel: `${zielgruppe}:${sprache}`, daten: {} });
+  return { fragen: fragen.length, antworten, geaendert, weiter: weiter ?? od, kraj };
 }
 
 // 78-00f (Kresimir 10. 12. 2026: sadržaj bez builda; O-2): „Objavi mrežu“ – geometrija karte iz obrisa i mreže u bazi (lib/karta.ts, isto kao
@@ -1470,6 +1564,8 @@ Deno.serve(async (req) => {
         return json(await aktionOrteKandidaten(uid, aal, b));
       case "karta_objavi":
         return json(await aktionKartaObjavi(uid, aal, b));
+      case "razlikovne":
+        return json(await aktionRazlikovne(uid, aal, b));
       case "testdaten":
         await adminPruefen(uid, aal);
         // 61-06: kod testnih podataka admin vidi pravi tekst greške (korak + poruka baze) umjesto „serverfehler“

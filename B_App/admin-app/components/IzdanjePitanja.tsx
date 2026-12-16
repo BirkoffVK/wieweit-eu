@@ -7,6 +7,7 @@ import { rpc, sb } from "@/lib/admin";
 import { zielName, type Pruefung } from "@/lib/uebersetzung";
 import PromptKorak from "./PromptKorak";
 import { fmtZahl, t } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Props = { izvor: string; sprache: string; ed: string; gotovo: () => Promise<void> };
 type Pitanje = { frage: string; grenzen: string | null; antworten: { name: string; aliase: string[]; razina: string }[] };
@@ -62,7 +63,7 @@ export default function IzdanjePitanja({ izvor, sprache, ed, gotovo }: Props) {
         <label>
           <span>{t("admin.inp_ug")}</span>
           <select value={ug} onChange={(e) => setUg(e.target.value)}>
-            {ugs.map((x) => (
+            {abc(ugs, (x) => x).map((x) => (
               <option key={x} value={x}>
                 {x}
               </option>

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..");
 const ZIEL = path.resolve(WEB, "../supabase/functions/_shared");
-const DATEIEN = ["typen.ts", "erkennen.ts", "erkennen/modul.ts", "erkennen/de.ts", "erkennen/allgemein.ts", "erkennen/suedslawisch.ts", "erkennen/hr.ts", "erkennen/sr.ts", "erkennen/bs.ts", "erkennen/sl.ts", "erkennen/en.ts", "netz.ts", "felder.ts", "fahrt.ts", "trassen.ts", "testdaten.ts", "karta.ts"]; // 61-03b: generator trasa; 61-06: testni podaci; 65-03a: moduli prepoznavanja po jeziku; 78-00f: geometrija karte
+const DATEIEN = ["typen.ts", "erkennen.ts", "erkennen/modul.ts", "erkennen/de.ts", "erkennen/allgemein.ts", "erkennen/suedslawisch.ts", "erkennen/hr.ts", "erkennen/sr.ts", "erkennen/bs.ts", "erkennen/sl.ts", "erkennen/en.ts", "erkennen/funktionswoerter.ts", "erkennen/pismo.ts", "erkennen/endungen.ts", "netz.ts", "felder.ts", "fahrt.ts", "trassen.ts", "testdaten.ts", "karta.ts"]; // 61-03b: generator trasa; 61-06: testni podaci; 65-03a: moduli prepoznavanja po jeziku; 92-02: članovi i veznici; 92-03: pismo; 92-04: nastavci; 78-00f: geometrija karte
 const KOPF = "// AUTOMATSKI KOPIRANO iz web/lib/ (npm run supabase:sync) – ne uređivati ovdje.\n";
 
 for (const f of DATEIEN) {

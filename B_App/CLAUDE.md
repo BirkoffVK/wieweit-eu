@@ -259,12 +259,28 @@ isti zvuk (Kölner Phonetik), dio višedijelnog naziva. **Kratke riječi (do 4 s
 Točan zapis uvijek pobjeđuje; ispravak nikad ne smije jedan točan odgovor pretvoriti u drugi.
 Aliasi su i dalje potrebni za ono što algoritam ne može (sinonimi, strani oblici, bitno drukčiji zapisi: Portmonee).
 
+**Sprint 92 (odluke Kresimira 15. 12. 2026, O1–O12) – unos, prepoznavanje i podrška za svaki jezik.** Redoslijed u `erkennen()`:
+1 exakt → (falsch) → 2 Schreibweise → 2b pismo → 2c točna razlikovna riječ → 2d pismo s tipfelerom → 3 kostur / nastavci → 4 tipfeler →
+5 razlikovna riječ s tipfelerom → 6 knapp → 7 klang. Točan naziv uvijek pobjeđuje.
+- **Članovi i veznici** (`erkennen/funktionswoerter.ts`, jedna lista po jeziku): član na početku i veznik u sredini igrač ne mora pisati
+  („Cid“ = „il Cid“, „Lago Garda“ = „Lago di Garda“). **Nastavci** (`erkennen/endungen.ts`): padež, množina, član na kraju („Москве“ = „Москва“).
+  **Pismo** (`erkennen/pismo.ts`): latinica za ćirilicu, grčki, armenski, gruzijski i obrnuto („Moskva“ = „Москва“), samo kad su pisma različita.
+  Ključ moderacije (`normalized`) se time ne mijenja – omotači čuvaju stari `schluessel`.
+- **Razlikovna riječ** = riječ (od 4 slova) koja se unutar pitanja pojavljuje samo u jednom odgovoru: „Garda“ → „Meinst du Lago di Garda?“;
+  zajednička riječ („Lago“, „Karamazov“) ne daje ništa (`teil:gemeinsam`). Lista u bazi `katalog_antworten_text.kurz` (+ `kurz_rucno`), igra je
+  dobiva kao `Antwort.r`; bez nje jezgra računa istim kodom (`razlikovneRijeci`). **Nakon svake dopune odgovora pokrenuti generator**
+  (admin › Inhalte › Izdanja › „Generiraj“, čarobnjaci korak „Izdanje gotovo“, ili `_tmp/razlikovna/generiraj.ts --upis`); ručno u Editoru › Katalog.
+- **Odbijeni unosi** (`answer_rules` `falsch`) nikad ne dobivaju prijedlog ni prihvaćanje (razlog `falsch`); popis ostaje na serveru.
+- Primjeri: `node scripts/erkennen-pruefen.ts` (web/). Sudari i provjere na podacima: `_tmp/razlikovna/` (`sudari.ts`, `razl_test.ts`).
+  Plan i stanje: `../A_Doku/AC_Sprint/Done/Sprint-92/92_Sprint_Razlikovna_rijec.md`.
+
 ## Prepoznavanje odgovora (lekcije iz Dokle?)
 
 Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiranja.
 - Male pogreške se priznaju odmah (vidi „Prepoznavanje pogrešaka“); veće ili dvosmislene → „Meinst du X?".
   **Nein** / Esc šalje točno ono što je upisano.
-- Unos od jedne riječi koji odgovara dijelu više naziva → ponudi najčešći (po `seltenheit_start`).
+- ~~Unos od jedne riječi koji odgovara dijelu više naziva → ponudi najčešći (po `seltenheit_start`).~~ Sprint 92: samo **razlikovna riječ**
+  (samo u tom odgovoru pitanja) → „Meinst du X?“; zajednička riječ ne daje ništa.
 - Dvosmislen unos (isti alias kod više odgovora) → traži dopunu, ne „nicht gefunden".
 - Odbijeni pokušaji prikazuju se odvojeno od priznatih, s razlogom (`grenzen`).
 - `grenzen` uvijek vidljivo i istaknuto ispod pitanja.

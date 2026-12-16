@@ -78,14 +78,15 @@ function Schalter({
   );
 }
 
-/** Izazivač prije prvog odgovora: Klassisch ◀ ▶ Weiche (ista skretnica kao u igri). */
+/** Izazivač prije prvog odgovora: Weiche ◀ ▶ Klassisch (ista skretnica kao u igri; 91: Skretnica prva). */
 export function VarianteWahl({ waehlen, gesperrt }: { waehlen: (weiche: boolean) => void; gesperrt?: boolean }) {
   return (
     <div data-vodic="weiche-wahl">
       <p>
         <b>{t("duell.v_waehlen")}</b> <Tipp text={t("tipp.weiche")} label={t("tipp.was_ist", { name: t("duell.v_weiche") })} />
       </p>
-      <Schalter links={t("duell.v_klassisch")} rechts={t("duell.v_weiche")} waehlen={waehlen} gesperrt={gesperrt} />
+      {/* 91 (O5): Skretnica na prvom mjestu (lijevo) */}
+      <Schalter links={t("duell.v_weiche")} rechts={t("duell.v_klassisch")} waehlen={(r) => waehlen(!r)} gesperrt={gesperrt} />
     </div>
   );
 }

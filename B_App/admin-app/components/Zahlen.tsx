@@ -9,6 +9,7 @@ import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, fmtDatum, fmtZahl, intlSprache, t, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Zeile = Record<string, number | string | null> & { periode: string };
 type Daten = {
@@ -196,7 +197,7 @@ export default function Zahlen() {
           <span>{t("admin.spiel")}</span>
           <select value={spiel ?? "alle"} onChange={(e) => setSpiel(e.target.value)}>
             <option value="alle">{t("admin.alle_spiele")}</option>
-            {spiele.map((s) => (
+            {abc(spiele, (s) => s.name).map((s) => (
               <option key={s.spiel} value={s.spiel}>
                 {s.name}
               </option>

@@ -8,6 +8,8 @@ import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthR
 
 import { t, tn, tx, type TextKey } from "@/lib/texte";
 import { useVersionSperre } from "@/lib/version";
+import { carobnjakStarten, carobnjaciPopis } from "./Vodic";
+import type { CarobnjakId } from "@/lib/carobnjaci";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Sprint 25-0: Google odbija prijavu u preglednicima unutar aplikacija (Instagram, TikTok, Facebook …) – ondje se gumb
@@ -129,16 +131,34 @@ export function kontoSpeicherLeeren() {
 }
 
 // 04e: upute („So funktioniert's“) – odluka Kresimira 19. 11. 2026: tekst s uputama makne se s Heute, ostaje samo „?“
+// Kresimir 15. 12. 2026: ❓ je izbornik (pravi <select> preko gumba, kao jezik) – „So funktioniert's“ i svi uključeni čarobnjaci; nema posebne stranice s popisom
 export function HilfeKnopf() {
+  const ansicht = (a: string) => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: a }));
   return (
-    <button
-      data-vodic="hilfe" className="thema hilfe-knopf"
-      title={t("hilfe.so_funktionierts")}
-      aria-label={t("hilfe.so_funktionierts")}
-      onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "regeln" }))}
-    >
-      ?
-    </button>
+    <label data-vodic="hilfe" className="thema hilfe-knopf" title={t("hilfe.so_funktionierts")}>
+      <span aria-hidden="true">?</span>
+      <select
+        value=""
+        aria-label={t("vodic.popis")}
+        onChange={(e) => {
+          const v = e.target.value;
+          if (v === "regeln") ansicht("regeln");
+          else if (v) carobnjakStarten(v as CarobnjakId, ansicht);
+        }}
+      >
+        <option value="" disabled hidden>
+          ?
+        </option>
+        <option value="regeln">{t("hilfe.so_funktionierts")}</option>
+        <optgroup label={t("vodic.popis")}>
+          {carobnjaciPopis().map((c) => (
+            <option key={c.id} value={c.id}>
+              {t(`vodic.n_${c.id}` as TextKey)}
+            </option>
+          ))}
+        </optgroup>
+      </select>
+    </label>
   );
 }
 

@@ -21,7 +21,7 @@ import { AboKarte } from "./FahrgastKarten";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
 import { D, landProzText } from "@/lib/spieldaten";
-import { L, LIGEN, ligaName, meineSpiele, meineSpieleSetzen, type Liga } from "@/lib/liga";
+import { L, irIzbor, ligaName, meineSpiele, meineSpieleSetzen, type Liga } from "@/lib/liga";
 import { heimatLaden, laender, laenderLaden, landName, regionName, type OrtEintrag } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
@@ -53,7 +53,6 @@ import { useVersionSperre } from "@/lib/version";
 import { bahnhofPfad } from "./BahnhofLink";
 import { animacijaSetzen, useAnimacijaGesetzt } from "@/lib/pozadina";
 import { SpielZnak } from "./SpielZnak";
-import { SpielOptionen } from "./SpielOptionen";
 import { vodicNeu } from "./Vodic";
 import { ANSICHT_EVENT } from "./Konto";
 import { reisenUrl } from "./Navi";
@@ -403,15 +402,16 @@ function EinstellungenZeile() {
 // Jezik sučelja (gumbi, natpisi) ≠ igra (karta, pitanja, tablica). Do 3 igre; „+ Sprache“ samo kad postoji igra koju igrač još nema
 // (pravilo dodirljivosti), uklanjanje samo kad ima više od jedne. Nazivi jezika na samom tom jeziku (sprachName).
 // 45-03 (odluka Kresimira 1. 12. 2026): jezik sučelja je u redu ispod naslova (EinstellungenZeile), ovdje ostaju igre.
+// 87-14e (Kresimir 15. 12. 2026): tri igre = kontinent, Interrail, zemlja – bez dodavanja i uklanjanja; izbor samo Interrail igre kad je zemlja
+// igrača u više IR karata (DE: DACH i Simplon).
 function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
-  const haupt = LIGEN.filter((s) => s.art === "haupt");
-  const gewaehlt = (profil.spiele ?? []).map((id) => haupt.find((s) => s.id === id)).filter((s): s is (typeof haupt)[number] => !!s);
-  const meine = gewaehlt.length ? gewaehlt : meineSpiele(); // 89: bez izbora tri zadane igre
-  const weitere = haupt.filter((s) => !meine.includes(s));
+  const meine = meineSpiele();
+  const irSve = irIzbor();
+  const ir = meine.find((s) => s.razina === "ir");
   // 77-08: igra = karta + jezik pitanja; 14. 12. 2026: naziv samo zemlja („Hrvatska“), jezik samo za CH, CA, BE (lib/liga.ts ligaName)
-  const name = (s: (typeof haupt)[number]) => ligaName(s);
+  const name = (s: (typeof meine)[number]) => ligaName(s);
 
   async function speichern(ui: string | null, spiele: string[]) {
     setLaeuft(true);
@@ -439,29 +439,21 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
                 <SpielZnak s={s} />
               </span>{" "}
               {name(s)}
-              {meine.length > 1 && (
-                <button
-                  className="link-knopf"
-                  type="button"
-                  disabled={laeuft}
-                  aria-label={t("fahrgast.spiel_entfernen", { name: name(s) })}
-                  onClick={() => speichern(profil.ui_sprache ?? null, meine.filter((x) => x !== s).map((x) => x.id))}
-                >
-                  ✕
-                </button>
-              )}
             </li>
           ))}
         </ul>
-        {weitere.length > 0 && meine.length < 3 && (
+        {ir && irSve.length > 1 && (
           <select
-            value=""
+            value={ir.id}
             disabled={laeuft}
-            aria-label={t("fahrgast.spiel_dazu")}
-            onChange={(e) => e.target.value && speichern(profil.ui_sprache ?? null, [...meine.map((x) => x.id), e.target.value])}
+            aria-label={t("razina.ir")}
+            onChange={(e) => speichern(profil.ui_sprache ?? null, meine.map((x) => (x === ir ? e.target.value : x.id)))}
           >
-            <option value="">{t("fahrgast.spiel_dazu")}</option>
-            <SpielOptionen liste={weitere} name={name} />
+            {irSve.map((s) => (
+              <option key={s.id} value={s.id}>
+                {name(s)}
+              </option>
+            ))}
           </select>
         )}
       </div>

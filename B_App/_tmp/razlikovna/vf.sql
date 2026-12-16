@@ -1,0 +1,1 @@
+vacuum full public.katalog_antworten_text

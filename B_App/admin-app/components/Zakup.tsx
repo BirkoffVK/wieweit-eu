@@ -10,6 +10,7 @@ import { Carobnjak, useKorak } from "./Carobnjak";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 const SCHRITTE: TextKey[] = ["admin.nv_igre", "admin.pa_fahrzeug", "admin.pa_wochen", "admin.pa_partner", "admin.pa_vereinbarung", "admin.start_s_pregled"];
 const WOCHEN = 26;
@@ -128,7 +129,7 @@ export default function Zakup() {
                 <span>{t("admin.start_s_igra")}</span>
                 <select value={spiel} onChange={(e) => (setSpiel(e.target.value), setVon(""))}>
                   <option value="">–</option>
-                  {d.spiele.map((s) => (
+                  {abc(d.spiele, (s) => s.id).map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.id} · {ligaName(d, s.id)}
                     </option>

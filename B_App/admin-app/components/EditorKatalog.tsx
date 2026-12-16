@@ -16,6 +16,7 @@ import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Zg = { id: string; name: string; sprache: string; fragen: number; izdanja: { edition: string; fragen: number }[] };
 // 74-09: nazivi grupa po ciljnoj skupini (namen[skupina][kod]); bez naziva = „nedostaje“, nikad njemački
@@ -25,7 +26,10 @@ type Zeile = {
   edition: string; code: string; gruppe: string; frage: string | null; geltung: string | null; art: string | null;
   freigabe: boolean; aktiv: boolean; antworten: number; inaktiv: number; ohne_pv: number; stufe: string | null; razina: string | null;
 };
-type Antwort = { code: string; name: string | null; aliase: string[]; pv: number | null; quelle: string | null; aktiv: boolean; neu: string | null; jackpot: boolean };
+type Antwort = {
+  code: string; name: string | null; aliase: string[]; pv: number | null; quelle: string | null; aktiv: boolean; neu: string | null; jackpot: boolean;
+  kurz: string[] | null; kurz_rucno: boolean; // 92-08: razlikovne riječi (null = nije generirano), ručno = generator ne dira
+};
 type Frage = {
   zielgruppe: string; sprache: string; edition: string; code: string; kat_id: string; gruppe: string; frage: string | null; grenzen: string | null;
   geltung: string | null; art: string | null; status: string; freigabe: boolean; aktiv: boolean; stufe: string | null; razina: string | null; antworten: Antwort[];
@@ -204,7 +208,7 @@ export default function EditorKatalog() {
             <label>
               <span>{t("admin.app_gen_pk_skupina")}</span>
               <select value={f.zg} onChange={(e) => setze({ zg: e.target.value, edition: "" })}>
-                {opt.zielgruppen.map((z) => (
+                {abc(opt.zielgruppen, (z) => z.id).map((z) => (
                   <option key={z.id} value={z.id}>
                     {t("admin.app_gen_pk_skupina_opt", { id: z.id, name: z.name, n: fmtZahl(z.fragen) })}
                   </option>
@@ -309,7 +313,7 @@ export default function EditorKatalog() {
                     <span className="a-leise">{t("admin.ed_sk_u_skupinu")}</span>{" "}
                     <select value={zielZg} disabled={laeuft} onChange={(e) => setZielZg(e.target.value)}>
                       <option value="">–</option>
-                      {opt?.zielgruppen
+                      {abc(opt?.zielgruppen, (z) => z.id)
                         .filter((z) => z.id !== f.zg)
                         .map((z) => (
                           <option key={z.id} value={z.id}>
@@ -470,11 +474,15 @@ function FrageEditor({
       if (prazan) throw new Error(t("admin.ed_naziv_prazan", { code: prazan.code }));
       for (const a of liste) {
         const w = entwurf[a.code];
+        const alt = werteVon(a);
         const pv = w.pv.trim() === "" ? null : Math.max(0, Math.round(Number(w.pv) || 0));
-        await rpc("admin_ed_antwort_speichern", {
-          p_zielgruppe: zg.id, p_edition: edition, p_code: a.code, p_name: w.name, p_aliase: aliasListe(w.aliase), p_pv: pv,
-          p_quelle: w.pv !== werteVon(a).pv ? "claude" : a.quelle,
-        });
+        if (w.name !== alt.name || w.aliase !== alt.aliase || w.pv !== alt.pv)
+          await rpc("admin_ed_antwort_speichern", {
+            p_zielgruppe: zg.id, p_edition: edition, p_code: a.code, p_name: w.name, p_aliase: aliasListe(w.aliase), p_pv: pv,
+            p_quelle: w.pv !== alt.pv ? "claude" : a.quelle,
+          });
+        // 92-08: ručna izmjena razlikovnih riječi (kurz_rucno – generator je više ne dira)
+        if (w.kurz !== alt.kurz) await rpc("admin_ed_antwort_kurz", { p_zielgruppe: zg.id, p_edition: edition, p_code: a.code, p_kurz: aliasListe(w.kurz) });
         setEntwurf((alt) => {
           const rest = { ...alt };
           delete rest[a.code];
@@ -641,6 +649,9 @@ function FrageEditor({
                 <th>{t("admin.ed_sifra")}</th>
                 <th>{t("admin.ed_naziv")}</th>
                 <th>{t("admin.ed_aliasi")}</th>
+                <th>
+                  {t("admin.ed_kurz")} <Tipp text={t("admin.ed_kurz_tipp")} label={t("tipp.was_ist", { name: t("admin.ed_kurz") })} />
+                </th>
                 <th>{t("admin.ed_razina")}</th>
                 <th>{t("admin.ed_pv")}</th>
                 <th>{t("admin.ed_izvor")}</th>
@@ -669,9 +680,11 @@ function FrageEditor({
   );
 }
 
-type Werte = { name: string; aliase: string; pv: string };
-const werteVon = (a: Antwort): Werte => ({ name: a.name ?? "", aliase: a.aliase.join(ALIAS_TRENN + " "), pv: a.pv == null ? "" : String(a.pv) });
-const gleich = (x: Werte, y: Werte) => x.name === y.name && x.aliase === y.aliase && x.pv === y.pv;
+type Werte = { name: string; aliase: string; pv: string; kurz: string };
+const werteVon = (a: Antwort): Werte => ({
+  name: a.name ?? "", aliase: a.aliase.join(ALIAS_TRENN + " "), pv: a.pv == null ? "" : String(a.pv), kurz: (a.kurz ?? []).join(ALIAS_TRENN + " "),
+});
+const gleich = (x: Werte, y: Werte) => x.name === y.name && x.aliase === y.aliase && x.pv === y.pv && x.kurz === y.kurz;
 
 function AntwortZeile({
   a, w, setW, zg, edition, dupli, laeuft, tun,
@@ -693,6 +706,25 @@ function AntwortZeile({
       </td>
       <td>
         <input value={w.aliase} disabled={!a.aktiv} onChange={(e) => setW({ ...w, aliase: e.target.value })} aria-label={t("admin.ed_aliasi")} placeholder={t("admin.ed_aliasi")} />
+      </td>
+      <td data-label={t("admin.ed_kurz")}>
+        {/* 92-08: razlikovne riječi; ✋ = ručno (generator ne dira), ↺ vraća generatoru */}
+        <input value={w.kurz} disabled={!a.aktiv} onChange={(e) => setW({ ...w, kurz: e.target.value })} aria-label={t("admin.ed_kurz")} placeholder={a.kurz == null ? t("admin.ed_kurz_auto") : ""} />
+        {a.kurz_rucno && (
+          <>
+            {" "}
+            <span title={t("admin.ed_kurz_rucno")}>✋</span>{" "}
+            <button type="button" className="a-link-knopf" disabled={laeuft} title={t("admin.ed_kurz_vrati")} aria-label={t("admin.ed_kurz_vrati")}
+              onClick={() =>
+                tun(async () => {
+                  await rpc("admin_ed_antwort_kurz", { p_zielgruppe: zg, p_edition: edition, p_code: a.code, p_kurz: null });
+                  return t("admin.ed_kurz_vraceno", { code: a.code });
+                })
+              }>
+              ↺
+            </button>
+          </>
+        )}
       </td>
       <td data-label={t("admin.ed_razina")}>
         <select value={razinaVon(w.pv === "" ? null : Number(w.pv))} disabled={!a.aktiv} onChange={(e) => e.target.value && setW({ ...w, pv: String(RAZINE.find(([r]) => r === e.target.value)?.[1]) })}>

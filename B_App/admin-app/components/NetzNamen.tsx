@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ZIELE, zielName } from "@/lib/uebersetzung";
 import { fmtZahl, t } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Ort = { id: string; name: string; wikidata?: string | null };
 type Texte = Record<string, Record<string, { name?: string | null }>>;
@@ -74,7 +75,7 @@ export function NetzNamen(p: { orte: Ort[]; texte: Texte; laeuft: boolean; speic
         <label>
           {t("admin.nz_text_sprache")}
           <select value={sprache} onChange={(e) => setSprache(e.target.value)}>
-            {sprachen.map((s) => (
+            {abc(sprachen, (s) => zielName(ZIELE.find((z) => z.startsWith(s)) ?? s)).map((s) => (
               <option key={s} value={s}>
                 {zielName(ZIELE.find((z) => z.startsWith(s)) ?? s)}
               </option>

@@ -11,6 +11,7 @@ function normalisieren(s: string): string {
   t = t.replace(/[ßæœøłđħıþð]/g, (c) => SONDER[c]);
   t = t.normalize("NFD").replace(/[̀-ͯ]/g, "");
   t = t.replace(/[-–—_/.,;:!?'"„“”‚‘’«»()[\]{}&*]/g, " "); // + i # ostaju (C, C++, C#)
+  t = t.replace(/[՝՛՞։·]/g, " "); // 92-05: armenska i grčka interpunkcija (zarez, naglasak, upitnik, točka; ano teleia)
   t = t.replace(/\s+/g, " ").trim();
   return t;
 }

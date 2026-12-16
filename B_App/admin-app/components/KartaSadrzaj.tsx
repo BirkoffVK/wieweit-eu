@@ -38,7 +38,8 @@ function Meldung({ m }: { m: { text: string; fehler?: boolean } | null }) {
 }
 
 // ---------- 4 nazivi ----------
-export function KartaNazivi({ karta, jezici, gotovo }: { karta: string; jezici: JezikKarte[]; gotovo: () => Promise<void> }) {
+// Kresimir 15. 12. 2026: jezici u tablici po 4 – u ćeliji stanje jezika (stand), ispod gumb za dopunu
+export function KartaNazivi({ karta, jezici, stand, gotovo }: { karta: string; jezici: JezikKarte[]; stand?: (kod: string) => string; gotovo: () => Promise<void> }) {
   const { orte } = useOrte(karta);
   const [laeuft, setLaeuft] = useState("");
   const [m, setM] = useState<{ text: string; fehler?: boolean } | null>(null);
@@ -66,11 +67,18 @@ export function KartaNazivi({ karta, jezici, gotovo }: { karta: string; jezici: 
   return (
     <div className="a-stapel">
       <Meldung m={m} />
-      <div className="a-zeile">
+      <div className="a-pakete">
         {jezici.map((j) => (
-          <button key={j.kod} type="button" className="a-knopf" disabled={!!laeuft || !orte} onClick={() => preuzmi(j)}>
-            {t("admin.kn_knopf", { jezik: j.kod })}
-          </button>
+          <div key={j.kod} className="a-stapel a-klein">
+            {stand && (
+              <span>
+                <b>{j.kod}</b>: {stand(j.kod)}
+              </span>
+            )}
+            <button type="button" className="a-knopf klein" disabled={!!laeuft || !orte} onClick={() => preuzmi(j)}>
+              {t("admin.kn_knopf", { jezik: j.kod })}
+            </button>
+          </div>
         ))}
       </div>
       <p className="a-leise a-klein">{t("admin.kn_h")}</p>

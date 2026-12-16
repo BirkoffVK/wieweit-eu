@@ -21,16 +21,16 @@ const POPIS: Unos[] = [
   // 78-00h1: podaci igre (isti oblik kao dosadašnje public/daten/<igra>.json, karte_<igra>.json, orte/<igra>_<jezik>.json)
   { re: /^\/daten\/igre\.json$/, bereich: ["igre", "karte"], poziv: () => ["igre_liste", {}] },
   // 80-02: jezik igre 2–3 slova (chd); 87-05: IR karta u šifri igre i karte (IR-DACH)
-  { re: /^\/daten\/igra\/(IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+)-L-[a-z]{2,3})\.json$/, bereich: ["igre", "karte", "regeln"], poziv: (m) => ["igra_daten", { p_igra: m[1] }] },
+  { re: /^\/daten\/igra\/(IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-[a-z]{2,3})\.json$/, bereich: ["igre", "karte", "regeln"], poziv: (m) => ["igra_daten", { p_igra: m[1] }] },
   // 78-00k: zavičaj igrača (države, pokrajine, mjesta) – heimat_regionen / heimat_orte
   { re: /^\/daten\/heimat\/index\.json$/, bereich: "postavke", poziv: () => ["heimat_laender", {}] },
   { re: /^\/daten\/heimat\/([A-Z]{2})\.json$/, bereich: "postavke", poziv: (m) => ["heimat_land", { p_land: m[1] }] },
-  { re: /^\/daten\/karta\/([A-Z]{2}|IR-[A-Z0-9-]+)\.json$/, bereich: "karte", poziv: (m) => ["karta_obris", { p_karta: m[1] }] },
+  { re: /^\/daten\/karta\/([A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})\.json$/, bereich: "karte", poziv: (m) => ["karta_obris", { p_karta: m[1] }] },
   // 86-02: pozadina karte (boje, područja krajolika, koji krajolici postoje)
-  { re: /^\/daten\/pozadina\/([A-Z]{2}|IR-[A-Z0-9-]+)\.json$/, bereich: "karte", poziv: (m) => ["karta_pozadina", { p_karta: m[1] }] },
+  { re: /^\/daten\/pozadina\/([A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})\.json$/, bereich: "karte", poziv: (m) => ["karta_pozadina", { p_karta: m[1] }] },
   // 82-02: šifre kategorija s ikonom (/kategorien/<kod>.webp) – igra traži sliku samo za njih
   { re: /^\/daten\/kategorien\.json$/, bereich: "kategorien", poziv: () => ["kategorien_liste", {}] },
-  { re: /^\/daten\/orte\/(IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+)-L-[a-z]{2,3})_([a-z]{2,3})\.json$/, bereich: "karte", poziv: (m) => ["orte_sprache", { p_igra: m[1], p_jezik: m[2] }] },
+  { re: /^\/daten\/orte\/(IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-[a-z]{2,3})_([a-z]{2,3})\.json$/, bereich: "karte", poziv: (m) => ["orte_sprache", { p_igra: m[1], p_jezik: m[2] }] },
 ];
 /** Koraci 78-00c … dodaju adrese (npr. tekstovi sučelja, podaci igre, karte). */
 export const datenAdresa = (u: Unos) => POPIS.push(u);

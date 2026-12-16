@@ -1,0 +1,1 @@
+vacuum public.katalog_antworten_text

@@ -11,6 +11,7 @@ import { rpc } from "@/lib/admin";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import IzvorJezici from "./IzvorJezici";
+import RazlikovneRijeci from "./RazlikovneRijeci";
 import { WeicheStand } from "./WeicheStand";
 import { ebeneText } from "./EditorKatalog";
 import { aktionFehler } from "./Protokoll";
@@ -20,10 +21,11 @@ import { fmtDatum, fmtZahl, t, textDa, tn } from "@web/lib/texte";
 type Status = "in_arbeit" | "fertig" | "archiv";
 type Izdanje = {
   edition: string; status: Status; fragen: number; inaktiv: number; freigegeben: number;
-  unvollstaendig: number; antworten_ohne_name: number; von: string | null; bis: string | null;
+  // 15. 12. 2026: pregled bez provjere naziva odgovora (antworten_ohne_name = null) – gumb „Provjeri“ po izdanju (admin_izdanje_provjera)
+  unvollstaendig: number; antworten_ohne_name: number | null; von: string | null; bis: string | null;
 };
 type Zg = { id: string; name: string; sprache: string; aktiv: boolean; spiele: string[]; razine: Record<string, number>; izdanja: Izdanje[] }; // 87-13: razine
-type Duell = { zielgruppe: string; edition: string; status: Status; fragen: number; aktiv: number; mit_text: number }; // 75-06b: po skupini
+type Duell = { zielgruppe: string; edition: string; status: Status; fragen: number; aktiv: number; mit_text: number | null }; // 75-06b: po skupini; 15. 12.: mit_text null – provjera kod „gotovo“
 type Pregled = { heute: string; editionen: { edition: string; name: string }[]; zielgruppen: Zg[]; duell: Duell[] };
 type Meldung = { text: string; fehler?: boolean };
 
@@ -42,6 +44,15 @@ export default function Izdanja() {
   const [laeuft, setLaeuft] = useState(false);
   // 87-13: filter po razini pitanja (zajednička / Interrail / nacionalna) i po regiji ili zemlji
   const [razina, setRazina] = useState("");
+  const [provjera, setProvjera] = useState<Record<string, { unvollstaendig: number; antworten_ohne_name: number }>>({});
+  const provjeri = async (zg: string, ed: string) => {
+    try {
+      const r = await rpc<{ unvollstaendig: number; antworten_ohne_name: number }>("admin_izdanje_provjera", { p_zielgruppe: zg, p_edition: ed });
+      setProvjera((x) => ({ ...x, [`${zg}|${ed}`]: r }));
+    } catch (e) {
+      setMeldung({ text: fehlerText(e), fehler: true });
+    }
+  };
 
   const laden = useCallback(() => {
     rpc<Pregled>("admin_izdanja_pregled")
@@ -149,7 +160,9 @@ export default function Izdanja() {
                 </thead>
                 <tbody>
                   {zg.izdanja.map((iz) => {
-                    const komplett = iz.fragen > 0 && iz.unvollstaendig === 0 && iz.freigegeben === iz.fragen;
+                    const pr = provjera[`${zg.id}|${iz.edition}`];
+                    const offen = pr ? pr.unvollstaendig : iz.unvollstaendig;
+                    const komplett = iz.fragen > 0 && offen === 0 && iz.freigegeben === iz.fragen;
                     return (
                       <tr key={iz.edition}>
                         <td>
@@ -170,12 +183,19 @@ export default function Izdanja() {
                           {iz.inaktiv > 0 && <div className="a-leise a-klein">{t("admin.izd_inaktiv", { n: fmtZahl(iz.inaktiv) })}</div>}
                         </td>
                         <td>
-                          {iz.unvollstaendig === 0 ? (
+                          {offen > 0 ? (
+                            <span className="a-warn" title={(pr?.antworten_ohne_name ?? 0) > 0 ? t("admin.izd_offen_antw", { n: fmtZahl(pr!.antworten_ohne_name) }) : undefined}>
+                              {t("admin.izd_offen", { n: fmtZahl(offen) })}
+                            </span>
+                          ) : pr ? (
                             "✓"
                           ) : (
-                            <span className="a-warn" title={iz.antworten_ohne_name > 0 ? t("admin.izd_offen_antw", { n: fmtZahl(iz.antworten_ohne_name) }) : undefined}>
-                              {t("admin.izd_offen", { n: fmtZahl(iz.unvollstaendig) })}
-                            </span>
+                            <>
+                              {t("admin.izd_pitanja_ok")}{" "}
+                              <button type="button" className="a-link-knopf" onClick={() => void provjeri(zg.id, iz.edition)}>
+                                {t("admin.izd_provjeri")}
+                              </button>
+                            </>
                           )}
                         </td>
                         <td>{tn("admin.izd_tage_n", Math.floor(iz.fragen / FRAGEN_PRO_TAG))}</td>
@@ -190,6 +210,8 @@ export default function Izdanja() {
               </table>
               {/* 81-06: igra s više jezika – stanje prijevoda dodatnih jezika (samo izvori koji ih imaju) */}
               <IzvorJezici izvor={zg.id} samoStanje />
+              {/* 92-07: razlikovne riječi po jeziku (generator) */}
+              <RazlikovneRijeci zielgruppe={zg.id} />
             </div>
           ))}
           {ohneFragen.length > 0 && <p className="a-leise a-klein">{t("admin.izd_ohne", { liste: ohneFragen.map((z) => z.id).join(", ") })}</p>}
@@ -214,7 +236,7 @@ export default function Izdanja() {
             </thead>
             <tbody>
               {p.duell.map((d) => {
-                const komplett = d.fragen > 0 && d.mit_text >= d.fragen;
+                const komplett = d.fragen > 0 && (d.mit_text == null || d.mit_text >= d.fragen); // null: provjerava se kod „gotovo“
                 return (
                   <tr key={d.zielgruppe + d.edition}>
                     <td>
@@ -232,7 +254,7 @@ export default function Izdanja() {
                     </td>
                     <td>{fmtZahl(d.fragen)}</td>
                     <td className={d.status === "fertig" && d.aktiv < d.fragen ? "a-warn" : undefined}>{fmtZahl(d.aktiv)}</td>
-                    <td className={komplett ? undefined : "a-warn"}>{komplett ? "✓" : t("admin.izd_offen", { n: fmtZahl(d.fragen - d.mit_text) })}</td>
+                    <td className={komplett ? undefined : "a-warn"}>{d.mit_text == null ? "–" : komplett ? "✓" : t("admin.izd_offen", { n: fmtZahl(d.fragen - d.mit_text) })}</td>
                   </tr>
                 );
               })}

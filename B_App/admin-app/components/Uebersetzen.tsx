@@ -13,6 +13,7 @@ import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, sprachNameIn, t, tn } from "@web/lib/texte";
 import { ARTEN, PAKET, SPEICHER, ZIELE, promptBauen, pruefen, type Art, type Pruefung, type Stand } from "@/lib/uebersetzung";
+import { abc } from "@/lib/abc";
 
 // 73-09: zaokruživanje nadolje na jednu decimalu – „100 %“ samo kad je sve prevedeno (prije 136.208 / 136.294 = „100 %“)
 const prozAbgerundet = (fertig: number, gesamt: number) => `${fmtZahl(Math.floor((1000 * fertig) / gesamt) / 10, { maximumFractionDigits: 1 })} %`;
@@ -105,7 +106,7 @@ export default function Uebersetzen() {
         <label>
           <span>{t("admin.app_ue_ziel")}</span>
           <select value={ziel} onChange={(e) => (setZiel(e.target.value), setPrompt(null), setPr(null))}>
-            {ZIELE.map((z) => (
+            {abc(ZIELE, sprachNameIn).map((z) => (
               <option key={z} value={z}>
                 {sprachNameIn(z)} ({z}){/* 73-09: na jeziku admina, kao Batch (zielName ostaje engleski – za prompt) */}
               </option>

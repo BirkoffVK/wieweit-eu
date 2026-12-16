@@ -1,6 +1,6 @@
 // AUTOMATSKI KOPIRANO iz web/lib/ (npm run supabase:sync) – ne uređivati ovdje.
 // p (Test 24. 11. 2026): udio igrača s tim odgovorom (0–1) – sa servera, konačno nakon ponoći
-export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number; k?: string; o?: string }; // k = šifra odgovora (63-03a, samo puni dan na serveru); o = izvorni naziv kad je n prijevod (65-02a)
+export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number; k?: string; o?: string; r?: string[] }; // k = šifra odgovora (63-03a, samo puni dan na serveru); o = izvorni naziv kad je n prijevod (65-02a); r = razlikovne riječi iz baze (92-06, `kurz`; bez njih računa jezgra)
 
 export type Frage = {
   id: string;

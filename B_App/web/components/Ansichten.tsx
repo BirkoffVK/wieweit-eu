@@ -17,8 +17,7 @@ import { heutigerTagFuer, speicherKeyFuer, useTestmodus } from "./spiel/allgemei
 import { PfadZeile } from "./Pfad";
 import { Kachel } from "./ui/Kachel";
 
-import { carobnjakStarten, carobnjaciPopis } from "./Vodic";
-import { t, tn, tx, fmtZahl, PSEUDO, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
+import { t, tn, tx, fmtZahl, PSEUDO, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 function useErgebnisse(): TagesErgebnis[] {
   const [liste, setListe] = useState<TagesErgebnis[]>([]);
   useEffect(() => {
@@ -222,19 +221,7 @@ export function RegelnAnsicht({ nav }: { nav: React.ReactNode }) {
           <li>{t("regeln.r3")}</li>
           <li>{t("regeln.r4")}</li>
         </ol>
-        {/* 88-07: ❓ – svi uključeni čarobnjaci; svaki ispočetka na svom ekranu */}
-        <h2 className="abschnitt-titel">{t("vodic.popis")}</h2>
-        <div className="chips vodic-popis">
-          {carobnjaciPopis().map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => carobnjakStarten(c.id, (a) => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: a })))}
-            >
-              {t(`vodic.n_${c.id}` as TextKey)}
-            </button>
-          ))}
-        </div>
+        {/* 15. 12. 2026: popis čarobnjaka je u izborniku ❓ u zaglavlju (Konto.tsx HilfeKnopf), ne na ovoj stranici */}
         <button className="knopf haupt" onClick={zumSpiel}>
           {t("regeln.zurueck_zum_spiel")}
         </button>

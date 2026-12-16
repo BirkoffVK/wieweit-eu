@@ -12,9 +12,12 @@ const CACHE = new Map<string, Promise<Netz>>();
 // 77-09: mreža je po KARTI – šifra igre nosi kartu (IG001-K-DE-L-de → DE); karta (DE/HR/GB) ostaje kakva jest
 export const kartaAus = (spielOderKarta: string | null | undefined): string => {
   const s = spielOderKarta ?? "";
-  const m = /^IG\d{3}-K-([A-Z]{2}|IR-[A-Z0-9-]+)-L-/.exec(s); // 87-05: IR karta (IR-DACH)
-  return m ? m[1] : /^([A-Z]{2}|IR-[A-Z0-9-]+)$/.test(s) ? s : /^[a-z]{2}$/.test(s) ? s.toUpperCase() : "DE";
+  const m = /^IG\d{3}-K-([A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-/.exec(s); // 87-05: IR karta (IR-DACH); 87-14a: kontinent (KO-EU)
+  return m ? m[1] : /^([A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})$/.test(s) ? s : /^[a-z]{2}$/.test(s) ? s.toUpperCase() : "DE";
 };
+
+// 87-14a: karta od više zemalja (Interrail ili kontinent) – obris, kolodvori i pozadina s karata zemalja
+export const viseZemalja = (karta: string) => /^(IR|KO)-/.test(karta);
 
 function laden(spielOderKarta: string): Promise<Netz> {
   const spiel = kartaAus(spielOderKarta);

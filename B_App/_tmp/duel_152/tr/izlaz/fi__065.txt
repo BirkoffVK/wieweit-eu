@@ -1,0 +1,265 @@
+Q	19.06.09_004	Mikä syöttö avaa pisteen, ennen kuin toinen mahdollisuus annetaan?
+1	*	Ensimmäinen syöttö	Ensimmäinen syöttö on alkuperäinen yritys ennen toista mahdollisuutta.
+2	-	Toinen syöttö	Toinen syöttö seuraa epäonnistunutta ensimmäistä yritystä.
+3	-	Tuplavirhe	Tuplavirhe tapahtuu kahden epäonnistuneen yrityksen jälkeen.
+4	-	Let	Let uusii pisteen eikä ole avaava yritys.
+
+Q	19.06.09_005	Mikä syöttö otetaan epäonnistuneen ensimmäisen yrityksen jälkeen?
+1	-	Tuplavirhe	Tuplavirhe on kahden epäonnistumisen tulos, ei syöttö.
+2	*	Toinen syöttö	Toinen syöttö on yritys ensimmäisen epäonnistumisen jälkeen.
+3	-	Ässä	Ässä on syöttö, jota vastustaja ei kosketa, ei toinen yritys.
+4	-	Let	Let uusii pisteen, ei ole toinen yritys.
+
+Q	19.06.09_006	Mitä kutsutaan tilanteeksi, jossa pelaaja epäonnistuu molemmilla syötöillään ja menettää pisteen?
+1	-	Let	Let uusii pisteen, joten sitä ei menetetä.
+2	-	Ässä	Ässä on voittava syöttö, ei kaksinkertainen epäonnistuminen.
+3	-	Jalkavirhe	Jalkavirhe on askelrikkomus, ei molempien syöttöjen epäonnistuminen.
+4	*	Tuplavirhe	Tuplavirhe menettää pisteen kahden epäonnistuneen syötön jälkeen.
+
+Q	19.06.09_008	Mikä lyönti tehdään oikeakätisen pelaajan forehandin vastakkaiselta puolelta?
+1	*	Backhand	Oikeakätisellä pelaajalla backhand on mailattoman puolen lyönti.
+2	-	Smashi	Smashi on ylhäältä tehtävä lyönti, ei sivulyönti.
+3	-	Lobi	Lobi on korkea lyönti, jota ei määritellä puolen mukaan.
+4	-	Volley	Volley lyödään ennen pallon kimpoamista, ei puolen mukaan.
+
+Q	19.06.09_009	Mikä lyönti tehdään ennen kuin pallo kimpoaa?
+1	-	Forehand	Forehand lyödään kimpoamisen jälkeen.
+2	-	Backhand	Backhand lyödään myös kimpoamisen jälkeen.
+3	-	Slice	Slice on leikkaava lyönti, joka tehdään yleensä kimpoamisen jälkeen.
+4	*	Volley	Volley lyödään ilmasta ennen kuin pallo kimpoaa.
+
+Q	19.06.09_010	Mikä korkea, kaareva lyönti tehdään vastustajan yli verkkoon tulevan pelaajan?
+1	-	Dropshot	Lyhyt lyönti, joka putoaa heti verkon yli.
+2	*	Lobi	Lobi on korkea kaari, joka kulkee verkkoon tulevan vastustajan yli.
+3	-	Tweener	Tweener on lyönti jalkojen välistä, ei korkea kaari.
+4	-	Drive	Drive on voimakas, matala lyönti, ei korkea kaari.
+
+Q	19.06.09_011	Mikä pehmeä lyönti menee juuri ja juuri verkon yli ja putoaa heti verkon taakse?
+1	-	Lobi	Lobi on korkea lyönti, joka menee vastustajan yli.
+2	-	Smashi	Smashi on voimakas ylälyönti.
+3	-	Slice	Slice on leikkaava lyönti taustakierteellä, ei lyhyt pudotus.
+4	*	Dropshot	Dropshot menee verkon yli ja putoaa lyhyeen juuri verkon yli.
+
+Q	19.06.09_016	Mikä kierre saa pallon putoamaan jyrkästi kimpoamisen jälkeen?
+1	-	Sivukierre	Sivukierre saa pallon kaartamaan sivulle, ei putoamaan.
+2	-	Backspin	Backspin saa pallon luistamaan matalana ja pysymään matalana.
+3	*	Topspin	Eteenpäin pyörivä kierre saa pallon putoamaan nopeasti.
+4	-	Knuckleball	Baseballin heitto, ei tennisin kierre.
+
+Q	19.06.09_017	Mikä lyönti tehdään taustakierteellä, leikaten pallon alta, jotta pallo pysyy matalana?
+1	-	Topspin	Topspin lyödään pallon yli, jotta se putoaa.
+2	-	Lobi	Lobi on korkea lyönti, ei matala leikkaus.
+3	*	Slice	Slice lyödään taustakierteellä leikaten pallon alta.
+4	-	Smashi	Smashi on voimakas ylälyönti.
+
+Q	19.06.09_018	Mitä kutsutaan tilanteeksi, jossa pelaaja voittaa vastustajan syöttöpelin?
+1	*	Murto	Murto on pelin voittaminen vastustajan syötöllä.
+2	-	Pito	Pito on oman syötön pelin voittaminen.
+3	-	Ässä	Ässä on syöttö, jota vastaanottaja ei kosketa.
+4	-	Tasatilanne	Tasatilanne on tasapistetilanne, ei voitettu peli syötöllä.
+
+Q	19.06.09_019	Mikä piste antaa vastaanottajalle mahdollisuuden voittaa vastustajan syöttöpeli?
+1	-	Pelipiste	Pelipiste antaa palvelijalle mahdollisuuden voittaa oman pelinsä.
+2	-	Erävoittopiste	Erävoittopiste koskee erän voittamista, ei syöttöpeliä.
+3	*	Murtopiste	Murtopiste antaa vastaanottajalle mahdollisuuden voittaa vastustajan syöttöpeli.
+4	-	Ottelupiste	Ottelupiste voittaa koko ottelun, ei syöttöpeliä.
+
+Q	19.06.09_020	Mikä piste, jos se voitetaan, voittaisi suuremman yksikön kuin pelin mutta ei koko ottelua?
+1	-	Ottelupiste	Ottelupiste voittaa koko ottelun.
+2	-	Murtopiste	Murtopiste antaa mahdollisuuden voittaa syöttöpeli.
+3	-	Pelipiste	Pelipiste voittaa vain yhden pelin.
+4	*	Erävoittopiste	Erävoittopiste voittaa erän, ei koko ottelua.
+
+Q	19.06.09_025	Mikä tulos tulee tasatilanteen jälkeen, kun pelaaja voittaa pisteen ja tarvitsee vielä yhden?
+1	-	Tasatilanne	Tasatilanne on tasapistetilanne ennen edun saamista.
+2	*	Etu	Etu tarkoittaa, että toinen pelaaja johtaa yhdellä pisteellä tasatilanteen jälkeen.
+3	-	Nolla	Nolla tarkoittaa nollapistettä, ei johtoa tasatilanteen jälkeen.
+4	-	Viisitoista	Viisitoista on varhainen pistetulos, ei tasatilanteen jälkeinen.
+
+Q	19.06.09_029	Mikä viiva merkitsee kentän takarajaa tennis-kentällä?
+1	-	Sivuviiva	Sivuviiva merkitsee vasemman ja oikean rajan.
+2	-	Verkko	Verkko kulkee kentän keskellä, ei takana.
+3	-	Syöttöviiva	Syöttöviiva rajaa syöttökentän, ei takarajaa.
+4	*	Pohjaviiva	Pohjaviiva merkitsee kentän takarajaa.
+
+Q	19.06.09_035	Mikä ottelumuoto on yksi pelaaja yhtä vastaan?
+1	-	Paripeli	Paripelissä on kaksi pelaajaa kummallakin puolella.
+2	-	Sekaparit	Sekaparit on parimuoto, jossa on kaksi pelaajaa puolella.
+3	*	Yksinpeli	Yksinpeli on ottelu yksi pelaaja yhtä vastaan.
+4	-	Lohkoturnaus	Lohkoturnaus on ryhmämuoto, ei yksi yhtä vastaan.
+
+Q	19.06.09_037	Mikä parimuoto yhdistää miehen ja naisen kummallekin puolelle?
+1	*	Sekaparit	Sekaparit yhdistää miehen ja naisen kummallekin puolelle.
+2	-	Yksinpeli	Yksinpelissä on yksi pelaaja puolella.
+3	-	Veteraanit	Veteraanit on ikäluokka, ei parimuoto.
+4	-	Juniori	Juniori viittaa ikään, ei parimuotoon.
+
+Q	19.06.09_038	Mikä lyönti palautetaan vastustajan syötön jälkeen?
+1	*	Paluu	Paluu on lyönti, joka palautetaan vastustajan syötön jälkeen.
+2	-	Volley	Volley lyödään ennen kimpoamista, ei palauteta syöttö.
+3	-	Lobi	Lobi on korkea lyönti, ei tietty vastaus syöttöön.
+4	-	Dropshot	Dropshot on pehmeä lyönti, ei syötön palautus.
+
+Q	19.06.09_040	Mikä termi kuvaa lyöntiä, joka voittaa pisteen suoraan vaihdon aikana, ilman että vastustaja koskettaa palloa?
+1	-	Virhe	Virhe on pisteen menettävä virhe.
+2	-	Let	Let uusii pisteen eikä voita sitä.
+3	*	Voittolyönti	Voittolyönti voittaa pisteen suoraan vaihdon aikana.
+4	-	Syöttövirhe	Syöttövirhe on epäonnistunut tai laiton syöttö.
+
+Q	19.06.09_041	Mikä virhe on nimeltään, kun pelaaja ei ole ollut vastustajan lyönnin paineessa?
+1	*	Pakotamaton virhe	Pakotamaton virhe tehdään ilman vastustajan painetta.
+2	-	Pakotettu virhe	Pakotettu virhe syntyy vastustajan paineesta.
+3	-	Ässä	Ässä on voittava syöttö, ei virhe.
+4	-	Let	Let uusii pisteen, ei ole virhe.
+
+Q	19.06.09_042	Mikä pyyntö pyytää tuomareita tarkistamaan linjapäätöksen Hawk-Eyen avulla?
+1	-	Vetoomus	Vetoomus on yleinen pyyntö, ei tennisin tarkistuspyyntö.
+2	*	Haaste	Haaste pyytää linjapäätöksen tarkistamista Hawk-Eyen avulla.
+3	-	Protesti	Protesti on virallinen vastustus, ei linjapäätöksen tarkistus.
+4	-	Vastalause	Vastalause on yleinen valitus, ei tarkistuspyyntö.
+
+Q	19.06.09_044	Kuka päättää, osuuko pallo sivuviivan sisään vai ulos?
+1	-	Pallopoika	Pallopoika noutaa palloja, ei tuomitse viivoja.
+2	*	Linjatuomari	Linjatuomarit päättävät, osuuko pallo viivojen sisään vai ulos.
+3	-	Kielittäjä	Kielittäjä kiristää mailoja, ei ole ottelun tuomari.
+4	-	Valmentaja	Valmentaja neuvoo pelaajia, ei ole viivatuomari.
+
+Q	19.06.09_045	Kuka istuu korkealla tuolilla, valvoo ottelua ja ilmoittaa pistetilanteen?
+1	*	Tuomari	Tuomari valvoo ottelua, ilmoittaa pistetilanteen ja tekee päätökset.
+2	-	Linjatuomari	Linjatuomari päättää palloista viivoilla, ei koko ottelusta.
+3	-	Pallopoika	Pallopoika noutaa palloja ja auttaa pelaajia, ei ole tuomari.
+4	-	Valmentaja	Valmentaja neuvoo pelaajaa sivulta, ei ole tuomari.
+
+Q	19.06.09_048	Millä pinnalla Australian Open pelataan?
+1	-	Savi	Savi on ranskalaisen avoimen pinta, ei Melbourne.
+2	-	Nurmi	Nurmi on Wimbledonin pinta, ei Australian Open.
+3	-	Matto	Sisäpinta, jota ei käytetä Grand Slam -turnauksissa.
+4	*	Kovakenttä	Australian Open pelataan kovakentillä.
+
+Q	19.06.09_049	Millä pinnalla Wimbledon pelataan?
+1	-	Kovakenttä	Käytetään Australiassa ja USA:ssa, ei Wimbledonissa.
+2	-	Savi	Käytetään ranskalaisessa avoimessa, ei Wimbledonissa.
+3	*	Nurmikenttä	Wimbledon pelataan nurmikentillä.
+4	-	Matto	Sisäpinta, jota ei käytetä Wimbledonissa.
+
+Q	19.06.09_051	Mikä Wimbledonin päänäyttämö on kuuluisin?
+1	*	Centre Court	Centre Court on Wimbledonin kuuluisin päänäyttämö.
+2	-	Court One	Court One on Wimbledonin tärkeä kenttä, mutta vähemmän kuuluisa.
+3	-	Court Philippe-Chatrier	Philippe-Chatrier on Roland Garrosin pääkenttä, ei Wimbledonin.
+4	-	Arthur Ashe Stadium	Arthur Ashe Stadium on US Openin pääkenttä.
+
+Q	19.06.09_052	Mikä nuori henkilö noutaa palloja pelaajille ottelun aikana?
+1	-	Linjatuomari	Linjatuomari tuomitsee palloja viivoilla, ei nouda palloja.
+2	*	Pallopoika	Pallopoika tai pallotyttö noutaa palloja ottelun aikana.
+3	-	Tuomari	Tuomari johtaa ottelua eikä nouda palloja.
+4	-	Erotuomari	Erotuomari valvoo sääntöjä ja turnauksia, ei nouda palloja.
+
+Q	19.06.09_053	Mikä tauko on pelien välillä, kun pelaajat vaihtavat puolta jokaisen parittoman pelin jälkeen?
+1	-	Tie-break	Tie-break on erityinen peli erän ratkaisemiseksi.
+2	-	Lämmittely	Lämmittely on harjoittelua ennen ottelua, ei pelin aikana.
+3	*	Vaihtopaussi	Vaihtopaussi on puolenvaihto parittoman pelin jälkeen.
+4	-	Vessataukko	Vessataukko on henkilökohtainen tauko, ei erävälin tauko.
+
+Q	19.06.09_054	Mikä on rangaistus, jos syöttäjä astuu pohjaviivan yli ennen pallon lyöntiä?
+1	-	Tuplavirhe	Tuplavirhe tarkoittaa kahta epäonnistunutta syöttöä, ei viivan ylitystä.
+2	*	Jalkavirhe	Jalkavirhe on syöttäjän askel pohjaviivan yli ennen pallon lyöntiä.
+3	-	Let	Let uusii pisteen eikä ole rangaistus.
+4	-	Käytösrikkomus	Käytösrikkomus on laajempi kurinpitorangaistus, ei jalkavirhe.
+
+Q	19.06.09_059	Mikä on vuosittainen miesten kansallisten joukkueiden kilpailu tennisissä, joka järjestettiin ensimmäisen kerran vuonna 1900?
+1	-	Ryder Cup	Golfin kilpailu Euroopan ja USA:n välillä, ei tennis.
+2	-	Walker Cup	Amatöörigolfin joukkuekilpailu, ei tennis.
+3	*	Davis Cup	Miesten kansainvälinen tennisjoukkuekilpailu, joka järjestettiin ensimmäisen kerran vuonna 1900.
+4	-	Solheim Cup	Naisten ammattigolfin joukkuekilpailu, ei tennis.
+
+Q	19.06.09_060	Mikä järjestö järjestää miesten ammattitennisin kiertueen?
+1	-	WTA	WTA järjestää naisten ammattikiertueen.
+2	-	FIFA	FIFA hallinnoi jalkapalloa, ei tennistä.
+3	-	UEFA	UEFA hallinnoi eurooppalaista jalkapalloa, ei tennistä.
+4	*	ATP	ATP järjestää miesten ammattitennisin kiertueen.
+
+Q	19.06.09_061	Mikä järjestö järjestää naisten ammattitennisin kiertueen?
+1	-	ATP	ATP hallinnoi miesten kiertuetta, ei naisten.
+2	*	WTA	Women's Tennis Association järjestää naisten ammattikiertueen.
+3	-	ITF	ITF hallinnoi kansainvälisiä joukkuekilpailuja ja juniorit, ei ammattikiertuetta.
+4	-	FIFA	Jalkapallon maailmanjärjestö, ei liity tennikseen.
+
+Q	19.06.09_062	Mikä lista järjestää pelaajat kokoamiensa pisteiden mukaan viimeisten 52 viikon ajalta?
+1	-	Tasoitus	Tasoitus on golfin mittari, ei tennislista.
+2	*	Maailmanranking	Pisteisiin perustuva lista, joka määrää siemenkohdat ja pääsyn turnauksiin.
+3	-	Indeksi	Indeksi on golfin tasoitusjärjestelmä, ei tennislista.
+4	-	Rating	Rating on shakin ja arviointijärjestelmien mittari, ei tennislista.
+
+Q	19.06.09_063	Mikä termi kuvaa järjestäjien myöntämää kutsua pelata turnauksen päälohkossa?
+1	-	Siemen	Ranking-pelaaja, jolla on suojattu paikka, ei kutsu.
+2	-	Vapaakierros	Automaattinen eteneminen kierroksen yli, ei kutsu.
+3	*	Villikortti	Järjestäjien kutsu päälohkoon ilman karsintaa.
+4	-	Karsija	Pääsee karsinnan kautta, ei järjestäjien kutsulla.
+
+Q	19.06.09_064	Mikä on alustava turnaus, jonka voittajat pääsevät päälohkoon?
+1	-	Näytösottelu	Ei-kilpailullinen ottelu, ei alustava turnaus.
+2	*	Karsinta	Alustavat kierrokset, jotka ratkaisevat, kuka pääsee päälohkoon.
+3	-	Lohkoturnaus	Muoto, jossa jokainen pelaa jokaista vastaan, ei alustava turnaus.
+4	-	Challenger	Alemman tason ammattikiertue, ei alustava vaihe.
+
+Q	19.06.09_079	Mitä kutsutaan syötöksi, joka laskeutuu syöttökentän ulkopuolelle?
+1	*	Virhe	Syöttö, joka laskeutuu syöttökentän ulkopuolelle, on virhe.
+2	-	Let	Let on syöttö, joka uusitaan häiriön takia, ei ulkopuolelle laskeutuminen.
+3	-	Ässä	Ässä on syöttö, jota vastaanottaja ei voi koskettaa, ja sen täytyy osua kentälle.
+4	-	Lobi	Korkea lyönti vastustajan yli, ei syöttö.
+
+Q	19.06.09_080	Mikä on yleinen termi pallon pyörimiselle?
+1	-	Vauhti	Kuvaa pallon nopeutta, ei pyörimistä.
+2	*	Kierre	Yleinen termi pallon pyörimiselle.
+3	-	Korkeus	Kuvaa lyönnin korkeutta, ei pyörimistä.
+4	-	Kaarre	Pallon liike lennossa, ei yleinen termi pyörimiselle.
+
+Q	19.06.09_081	Mikä kierre saa pallon luistamaan matalana ja pysymään matalana kimpoamisen jälkeen?
+1	*	Backspin	Taaksepäin pyörivä kierre saa pallon luistamaan ja pysymään matalana.
+2	-	Topspin	Topspin saa pallon putoamaan ja kimpoamaan korkeammalle.
+3	-	Sivukierre	Sivukierre saa pallon kaartamaan sivulle, ei pysymään matalana.
+4	-	Ilman kierrettä	Lyönti ilman kierrettä, ei kierteen tyyppi.
+
+Q	19.06.09_082	Mikä lyönti tehdään juuri pallon kimpoamisen aikana, samalla hetkellä?
+1	-	Volley	Lyödään ennen kimpoamista, ei kimpoamisen aikana.
+2	*	Puolivolley	Lyödään juuri kimpoamisen jälkeen samalla hetkellä.
+3	-	Smashi	Ylälyönti, yleensä lyödään ennen kimpoamista.
+4	-	Lobi	Korkea lyönti vastustajan yli, ei kimpoamiseen ajoitettu lyönti.
+
+Q	19.06.09_083	Mikä lyönti tehdään liikkuen eteenpäin verkkoa kohti?
+1	-	Lobi	Lyödään korkealle vastustajan yli, ei eteenpäin liikkuessa.
+2	-	Smashi	Hyökkäävä ylälyönti, ei eteenpäin liikkumista.
+3	*	Lähestymislyönti	Lyödään pelaajan liikkuessa eteenpäin verkkoa kohti.
+4	-	Tweener	Temppulyönti jalkojen välistä, ei eteenpäin liike.
+
+Q	19.06.09_084	Mikä pelaaja saa suojatun aseman lohkossa välttääkseen varhaiset kohtaamiset huippupelaajien kanssa?
+1	*	Siemen	Sijoitetut pelaajat, jotta he eivät kohtaa toisiaan aikaisin.
+2	-	Villikortti	Kutsu lohkoon, ei suojattu sijoitettu asema.
+3	-	Karsija	Pääsee paikalle karsinnan kautta, ei suojattu asema.
+4	-	Onnekas häviäjä	Korvaa vetäytyneen pelaajan karsinnan häviäjänä.
+
+Q	20.01.05_001	Mikä jyrsijä rakentaa patoja ja pesiä kaadetuista oksista?
+1	-	Piikkisika	Piikkipäinen jyrsijä, joka ei rakenna patoja.
+2	-	Hamsteri	Pieni maanalainen jyrsijä, ei patoja.
+3	*	Majava	Majavat rakentavat patoja ja pesiä kaadetuista oksista.
+4	-	Orava	Puissa elävä jyrsijä, ei patoja.
+
+Q	20.01.05_002	Mikä vesinisäkäs, mustelieläinten heimosta, kelluu usein selällään?
+1	-	Majava	Puoliksi vesieläin, mutta ei mustelieläin.
+2	*	Saukko	Mustelieläinten heimoon kuuluva, joka kelluu usein selällään.
+3	-	Siili	Hyönteissyöjä, ei vesieläin.
+4	-	Jänis	Maalla elävä nisäkäs, ei mustelieläin.
+
+Q	20.01.05_003	Mikä suuri pohjoisamerikkalainen puoliksi vesieläin jyrsijä on rotan muotoisella suomuisella hännällään?
+1	-	Piikkisika	Piikkipäinen jyrsijä, ei puoliksi vesieläin.
+2	-	Tamias	Pieni raidallinen oravalaji, ei puoliksi vesieläin.
+3	-	Hamsteri	Pieni maanalainen jyrsijä, ei puoliksi vesieläin.
+4	*	Piisami	Pohjoisamerikkalainen puoliksi vesieläin, jolla on suomuinen häntä.
+
+Q	20.01.05_009	Mikä sammakkoeläin on kuivaa, kyhmyistä ihoa ja kävelee sen sijaan, että hyppää?
+1	-	Vesilisko	Sammakkoeläin, jonka iho on sileä eikä kyhmyinen.
+2	-	Gekko	Matelija, ei sammakkoeläin.
+3	-	Iguaani	Matelija, ei sammakkoeläin.
+4	*	Rupikonna	Kuiva, kyhmyinen iho ja hidas kävely hyppimisen sijaan.
+
+Q	20.01.05_013a	Placeholder

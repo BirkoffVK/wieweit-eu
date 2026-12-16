@@ -80,11 +80,22 @@ export function zadano(obris: Obris, n: number) {
   return { min, max: Math.max(150, min * 4) };
 }
 
-/** Prijedlog: najprije najveće mjesto svake pokrajine, zatim po stanovnicima – svaki novi barem min km od već izabranih. */
+/** Razmak po veličini (Kresimir 15. 12. 2026: „izbor kolodvora mora uzimati u obzir veličinu grada“): grad veličine N-tog najvećeg
+ *  kandidata traži min km; veći grad manje (do 0,3 × min – Düsseldorf uz Köln), manji više (do 2 × min – selo samo u stvarno praznom kraju).
+ *  Dva grada smiju biti bliže od razmaka manjeg grada samo do razmaka većeg. */
+export function razmakPoVelicini(mjesta: { einwohner: number }[], n: number, minKm: number) {
+  const po = mjesta.map((m) => m.einwohner).sort((a, b) => b - a);
+  const ref = Math.max(1, po[Math.min(n, po.length) - 1] ?? 1);
+  const r = (m: { einwohner: number }) => minKm * Math.min(2, Math.max(0.3, Math.sqrt(ref / Math.max(1, m.einwohner))));
+  return (a: { lat: number; lon: number; einwohner: number }, b: { lat: number; lon: number; einwohner: number }) => hav(a, b) >= Math.min(r(a), r(b));
+}
+
+/** Prijedlog: najprije najveće mjesto svake pokrajine, zatim po stanovnicima – razmak od već izabranih ovisi o veličini (razmakPoVelicini). */
 export function predlozi(mjesta: Mjesto[], n: number, minKm: number): Set<string> {
   const po = [...mjesta].sort((a, b) => b.einwohner - a.einwohner);
   const izbor: Mjesto[] = [];
-  const slobodno = (m: Mjesto) => izbor.every((x) => hav(x, m) >= minKm);
+  const daleko = razmakPoVelicini(mjesta, n, minKm);
+  const slobodno = (m: Mjesto) => izbor.every((x) => daleko(x, m));
   const pokr = new Set<string>();
   for (const m of po) {
     if (izbor.length >= n) break;

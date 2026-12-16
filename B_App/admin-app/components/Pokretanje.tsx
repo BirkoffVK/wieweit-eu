@@ -19,6 +19,7 @@ import { aktionFehler } from "./Protokoll";
 import { imIzvoru } from "./Raspored";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Quelle = { quelle: string; izdanje: string };
 type Igra = { kod: string; naziv: string; kurz: string | null; karta: string; jezik: string; aktiv: boolean; quellen: Quelle[] | null; domain: string | null; prvi_dan_nr: number | null; einstieg: string | null };
@@ -510,7 +511,7 @@ export default function Pokretanje() {
               <label>
                 <span>{t("admin.start_s_igra")}</span>
                 <select value={igra} onChange={(e) => igraWaehlen(e.target.value)}>
-                  {(igre ?? []).map((g) => (
+                  {abc(igre, (g) => g.kod).map((g) => (
                     <option key={g.kod} value={g.kod}>
                       {g.kod} · {g.naziv}
                       {g.aktiv ? "" : ` (${t("admin.start_inaktiv")})`}
@@ -536,7 +537,7 @@ export default function Pokretanje() {
                 <span>{t("admin.ig_f_karta")}</span>
                 <select value={neuKarta} onChange={(e) => setNeuKarta(e.target.value)}>
                   <option value="">–</option>
-                  {Object.values(karten).map((k) => (
+                  {abc(Object.values(karten), (k) => k.kod).map((k) => (
                     <option key={k.kod} value={k.kod}>
                       {k.kod} · {k.naziv}
                       {k.aktiv ? "" : ` (${t("admin.start_inaktiv")})`}
@@ -548,7 +549,7 @@ export default function Pokretanje() {
                 <span>{t("admin.ig_f_jezik")}</span>
                 <select value={neuJezik} onChange={(e) => setNeuJezik(e.target.value)}>
                   <option value="">–</option>
-                  {jezici.map((j) => (
+                  {abc(jezici, (j) => j.kod).map((j) => (
                     <option key={j.kod} value={j.kod}>
                       {j.kod} · {j.naziv}
                     </option>

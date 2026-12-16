@@ -241,6 +241,7 @@ Kresimir: „da se ne desi da kod kreiranja igre izaberem IR kartu a stavim naci
 - Vremenska zona **na sredini kontinenta** (Europa ≈ Europe/Berlin, Sj. Amerika ≈ America/Chicago).
 - **Redoslijed (Kresimir):** najprije karte svih zemalja, zatim IR karte, tek onda kontinentalne. Zemlje bez karte nisu briga ovog koraka.
 - Dok kontinentalnih karata nema, zajednička vožnja (87-08) ostaje na karti zemlje; kontinentalna je kasnije zamjenjuje.
+- **15. 12.: plan podsprintova 87-14a … g** u `87-14_Kontinentalne_karte.md` (zemlje se dodaju i kasnije; čeka odluke O1–O7).
 
 ### Izvedeno 87-13 Pitanja prema igri (14. 12. 2026) ✅ baza; admin čeka build + deploy
 Odluka Kresimira: postojećih 7 nacionalnih igara (DE, HR, GB, AT, RS, BA, CH) **ostaje nacionalno s vidljivom privremenom iznimkom**.
@@ -332,7 +333,7 @@ Otvoreno (Kresimir): odobrenje (Editor) → izdanje → igre na IR kartama kad k
 Kresimir: „dodaj njih i dodaj i ruski“. `ui_sprachen` + `jezici`; sučelje igre (1.654 ključa) i Erfolgi prevedeni (Sonnet agenti, provjera zamjena i množine),
 u izborniku jezika. Alat `B_App/_tmp/ui_az_hy_ka_ru/`.
 - **Simplon (14. 12.) ✅ U BAZI:** izvor `tr-SIMPLON` (IR-TR, naziv Simplon; TR + DE, FR, NL, AT, BE), 161 pitanje, 2.727 odgovora × tr, de, at (= de), fr, nl.
-- **ca, lb (14. 12.) ✅:** jezici sučelja i sadržaja; IR Iberija + ca, Benelux + lb. **O12:** Cipar, Rusija, Bjelorusija se ne nude nigdje; ruski jezik drugdje ok.
+- **ca, lb (14. 12.) ✅:** jezici sučelja i sadržaja; IR Iberija + ca, Benelux + lb. **15. 12. (Kresimir): ca samo sučelje, sadržaj španjolski** – ca maknut iz IR-IBER i es-IBER. **O12:** Cipar, Rusija, Bjelorusija se ne nude nigdje; ruski jezik drugdje ok.
 
 ### IR liste produljene (14. 12. 2026) ✅ U BAZI
 Kresimir: „pusti Soneta da produži odgovore što je više moguće za svaku IR ligu, unutar tokena iz pretplate, ne batch“; prijevod Haiku Batch.
@@ -368,3 +369,10 @@ Alat `B_App/_tmp/duel_jezici/`: `prevedi.py posalji [--ponovo] | preuzmi | spoji
 - Provjera 3 (cijeli set, dvojezično, Haiku 4,22 $): izbačeno 1,3–7,5 % (`provjera/puna_<j>.tsv`).
 - **Ukupno 315.588 pitanja** (10.668 ka … 12.196 nl), trošak ≈ 29,5 $.
 Otvoreno: varijante (es-AR/CL/CO/MX/PE/VE, pt-BR, fr-BE) bez vlastitog duela – kopija ili pad na osnovni jezik kad dobiju igru; katalonski nema skupinu.
+
+### Duel ed_03 iz 152 zajednička pitanja (15. 12. 2026) ✅ U BAZI (aktivno, svih 42 skupine)
+Kresimir: „povećati broj pitanja u duelu za sve jezike – prvo engleski iz odgovora 152 zajednička pitanja, zatim samo prevodimo; sve ide u duel ed_03“; samo Haiku u Batchu, jezik po jezik (prvo veliki, DACH, Ex-YU, Simplon).
+Alat `B_App/_tmp/duel_152/`: `gen.py` (Haiku: po odgovoru liste s pv ≥ 2.000 pitanje s 4 odgovora – stil B trag / A pripadnost; cijela lista u ulazu da distraktor ne bude točan), `pr.py` (Haiku provjera + upis en-GB), `var.py` (us, au, cae – prilagodba), `tr.py` (prijevod + nadopuna + automatska + puna dvojezična Haiku provjera + upis; CH 1:1 chd/chf/chi).
+- en-GB: 7.798 ciljeva → 7.041 → provjera → **6.985**; pilot 5 lista 123/150.
+- 42 skupine, **274.309 pitanja** (5.892 ga … 6.985 en-GB); duel po skupini sada ≈ 16.000–20.500, Skretnica ≈ 16.600–18.800.
+- Trošak ≈ 27 $ (en 0,9 · varijante 1,15 · de 0,6 · 17 jezika 9,5 · 22 jezika 13,3). Izdanje ed_03 u `duell_izdanje_status` po skupini (admin može isključiti).

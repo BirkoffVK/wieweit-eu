@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { rpc, useAdmin } from "@/lib/admin";
 import { DialogWurzel } from "./Dialog";
 import { sprachGruppen, sprachName, t, uiSprache, uiSpracheSetzen, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 const pfadNorm = (p: string | null) => (p ?? "/").replace(/\/+$/, "") || "/";
 
@@ -217,7 +218,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               <span>{t("admin.app_spiel")}</span>
               <select value={spiel} onChange={(e) => spielSetzen(e.target.value)}>
                 <option value="">{t("admin.spiel_alle")}</option>
-                {ich.spiele.map((s) => (
+                {abc(ich.spiele, (s) => s.name).map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>
@@ -231,7 +232,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               <select value={uiSprache() || "de-DE"} onChange={(e) => spracheWaehlen(e.target.value)}>
                 {sprachGruppen(sprachen).map((g) => (
                   <optgroup key={g.titel} label={g.titel}>
-                    {g.sprachen.map((c) => (
+                    {abc(g.sprachen, sprachName).map((c) => (
                       <option key={c} value={c}>
                         {sprachName(c)}
                       </option>

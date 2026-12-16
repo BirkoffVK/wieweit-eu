@@ -9,6 +9,7 @@ import { zielName } from "@/lib/uebersetzung";
 import PromptKorak from "./PromptKorak";
 import { aktionFehler } from "./Protokoll";
 import { fmtZahl, t } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Props = { izvor: string; sprache: string; ed: string; von: string; gotovo: () => Promise<void> };
 const opis = (id: string) => zielName(id) + (id.startsWith("sr") ? ", Latin script" : "");
@@ -62,7 +63,7 @@ export default function IzvorPrilagodba({ izvor, sprache, ed, von, gotovo }: Pro
             <label>
               <span>{t("admin.ip_polazni")}</span>
               <select value={polazni} onChange={(e) => setPolazni(e.target.value)}>
-                {jezici.map((j) => (
+                {abc(jezici, (j) => j).map((j) => (
                   <option key={j} value={j}>
                     {j}
                   </option>

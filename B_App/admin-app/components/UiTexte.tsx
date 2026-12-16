@@ -9,6 +9,7 @@ import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Wert = string | Record<string, string>;
 type Bereich = "spiel" | "admin";
@@ -101,7 +102,7 @@ export default function UiTexte() {
           <label>
             {t("admin.nz_text_sprache")}
             <select value={sprache} onChange={(e) => setSprache(e.target.value)}>
-              {liste.map((s) => (
+              {abc(liste, (s) => s.code).map((s) => (
                 <option key={s.code} value={s.code}>
                   {s.code}
                   {s.basis ? ` ← ${s.basis}` : ""}

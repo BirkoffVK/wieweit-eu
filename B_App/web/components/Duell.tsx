@@ -28,13 +28,16 @@ import {
   duellAblehnen,
   duellAnnehmen,
   duellAntworten,
-  duellBestaetigen,
   duellDetail,
   duellEinladbareLigen,
   duellFrage,
   duellLigaEinladen,
   duellRevanche,
   duellOffenErstellen,
+  duellRed,
+  duellRedPrihvatiti,
+  duellThemenWaehlen,
+  type DuellRedZeile,
   duellLinkCode,
   duellLinkErstellen,
   duellLinkUrl,
@@ -42,8 +45,6 @@ import {
   weicheStarten,
   weicheZug,
   type WeicheZug,
-  duellSucheBeenden,
-  duellSuchen,
   meineDuelle,
   meinDuellJezik,
   SERVER_AKTIV,
@@ -53,7 +54,6 @@ import {
   type DuellFrage,
   type DuellListeZeile,
   type DuellRunde,
-  type DuellSuche,
   type EinladbareLigen,
   type MeineDuelle,
   gruppenName,
@@ -246,10 +246,8 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
           {fs.st?.angemeldet !== false && <FahrscheinZeile st={fs.st} laden={fs.laden} />}
           <SperreHinweis sperre={sperre} />
           {suche && !hart ? (
-            <DuellSucheBox
-              // 25. 11. 2026: već postoji otvoreni duel (baza dopušta 1) – nakon 6 s bez protivnika ne stvarati novi (greška),
-              // nego tražiti dalje uz kratku napomenu
-              offenDa={d.duelle.some((x) => x.art === "offen" && x.status === "offen" && !x.gegner)}
+            // 91-04 (Kresimir 15. 12. 2026): bez traženja – ponuda iz reda čekanja ili odmah novi duel
+            <DuellStartBox
               start={(id) => {
                 setSuche(false);
                 oeffnen(id);
@@ -267,7 +265,7 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
                 </div>
               ) : (
                 <div data-vodic="duel-start" className="zeile">
-                  {/* Sprint 30 (E1, odluka Kresimira 23. 11. 2026): jedan gumb – protivnika sustav nađe sam */}
+                  {/* 91-04: jedan gumb – ponuda iz reda čekanja ili novi duel (bez traženja protivnika) */}
                   <button className="knopf haupt" onClick={() => setSuche(true)} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)}>
                     {t("duell.starten")}
                   </button>
@@ -361,122 +359,104 @@ function statusText(x: DuellListeZeile): string {
   }
 }
 
-// ───────────────────────── nasumični protivnik ─────────────────────────
-// ekran šalje znak svakih 5 s (= „online“); par se potvrđuje u 30 s; otvoreni duel može odmah (odluka 23. 11. 2026)
-function DuellSucheBox({ start, schliessen, offenDa }: { start: (id: string) => void; schliessen: () => void; offenDa?: boolean }) {
-  const [s, setS] = useState<DuellSuche | null>(null);
+// ───────────────────────── pokretanje duela (91-04) ─────────────────────────
+// Kresimir 15. 12. 2026: dueli su asinkroni – nema traženja ni potvrde. Prvo do 3 najstarija duela iz reda čekanja
+// (ime autora i vrsta, bez tema i rezultata); prihvati → igraš ista pitanja; „Novi duel“ (ili prazan red) → vlastiti duel odmah.
+function DuellStartBox({ start, schliessen }: { start: (id: string) => void; schliessen: () => void }) {
+  const [red, setRed] = useState<DuellRedZeile[] | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
-  const [jetzt, setJetzt] = useState(Date.now());
-  useVersionSperre(true); // Sprint 40: traženje drži rezerviran Fahrschein
-  const gestartet = useRef(false);
-  // povratne funkcije u refu: ponovno iscrtavanje roditelja (osvježavanje popisa) ne smije prekinuti traženje
   const startRef = useRef(start);
   startRef.current = start;
-
-  const fragen = useCallback(async () => {
-    if (gestartet.current) return;
+  const novi = useCallback(async () => {
+    setLaeuft(true);
     try {
-      const r = await duellSuchen();
-      setS((alt) => (r.status === "gefunden" && !r.gegner && alt?.status === "gefunden" ? { ...r, gegner: alt.gegner } : r));
-      setFehler(null);
-      if (r.status === "start" && !gestartet.current) {
-        gestartet.current = true;
-        startRef.current(r.duell);
-      }
+      startRef.current(await duellOffenErstellen());
     } catch (e) {
       setFehler(text(e));
+      setLaeuft(false);
     }
   }, []);
-
   useEffect(() => {
-    fragen();
-    const t = window.setInterval(fragen, 3000); // Sprint 30: brže, jer se nakon ~6 s kreće bez protivnika
-    const u = window.setInterval(() => setJetzt(Date.now()), 1000);
+    let weg = false;
+    duellRed()
+      .then((r) => {
+        if (weg) return;
+        if (r.length) setRed(r);
+        else void novi(); // prazan red: odmah vlastiti duel
+      })
+      .catch((e) => !weg && setFehler(text(e)));
     return () => {
-      window.clearInterval(t);
-      window.clearInterval(u);
-      if (!gestartet.current) duellSucheBeenden().catch(() => {});
+      weg = true;
     };
-  }, [fragen]);
-
-  async function bestaetigen(ja: boolean) {
-    if (!s || s.status !== "gefunden") return;
+  }, [novi]);
+  async function prihvati(id: string) {
     setLaeuft(true);
     try {
-      const r = await duellBestaetigen(s.duell, ja);
-      if (r.status === "start") {
-        gestartet.current = true;
-        startRef.current(r.duell);
-      } else if (!ja || r.status === "abgebrochen" || r.status === "weg") {
-        gestartet.current = true; // odbio sam → server je već prekinuo traženje
-        schliessen();
-      } else setS((alt) => (r.status === "gefunden" && alt?.status === "gefunden" ? { ...r, gegner: r.gegner ?? alt.gegner } : r));
+      startRef.current(await duellRedPrihvatiti(id));
     } catch (e) {
       setFehler(text(e));
-    } finally {
       setLaeuft(false);
+      duellRed().then(setRed).catch(() => {});
     }
   }
-  // Sprint 30 (E1): nitko online u nekoliko sekundi → igrač odmah igra (otvoreni duel), protivnik dolazi kasnije
-  useEffect(() => {
-    if (s?.status === "warten" && s.sekunden >= 6 && !offenDa && !gestartet.current && !laeuft && !fehler) void offen();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [s]);
-  async function offen() {
-    setLaeuft(true);
-    try {
-      gestartet.current = true; // duell_offen_erstellen sam završava traženje
-      const id = await duellOffenErstellen();
-      startRef.current(id);
-    } catch (e) {
-      gestartet.current = false;
-      setFehler(text(e));
-      setLaeuft(false);
-    }
-  }
-
   return (
     <div className="duell-suche" aria-live="polite">
-      {fehler ? (
-        <p className="meldung">{fehler}</p>
-      ) : !s || s.status === "warten" ? (
+      {fehler && <p className="meldung">{fehler}</p>}
+      {!red ? (
+        !fehler && <p className="leise">{t("allgemein.laedt")}</p>
+      ) : (
         <>
           <p>
-            <span className="duell-suche-punkt" aria-hidden /> <b>{t("duell.suche")}</b>
-            {s?.status === "warten" ? <span className="leise klein"> · {t("einheit.sekunden", { n: s.sekunden })}</span> : null}
+            <b>{t("duell.red_titel")}</b>
           </p>
-          {offenDa && s?.status === "warten" && s.sekunden >= 6 && <p className="leise klein">{t("duell.offen_wartet_schon")}</p>}
-        </>
-      ) : s.status === "gefunden" ? (
-        <>
-          <p>
-            <b>{t("duell.gefunden", { name: s.gegner?.name ?? t("allgemein.fahrgast") })}</b>
-            {s.gegner ? <span className="leise klein"> · {t("duell.rang_text", { n: s.gegner.rating })}</span> : null}
-          </p>
-          {s.ich_bestaetigt ? (
-            <p className="leise klein">{t("duell.warte_bestaetigt", { name: s.gegner?.name ?? t("duell.dein_gegner") })}</p>
-          ) : (
-            <>
-              <p className="klein">
-                {t("duell.mitspielen_frage")} <span className="leise">{t("duell.noch_s", { n: Math.max(0, Math.round((Date.parse(s.bis) - jetzt) / 1000)) })}</span>
-              </p>
-              <div className="zeile">
-                <button className="knopf haupt" disabled={laeuft} onClick={() => bestaetigen(true)}>
-                  {t("einladung.mitspielen")}
+          <ul className="duell-liste">
+            {red.map((x) => (
+              <li key={x.id}>
+                <button disabled={laeuft} onClick={() => prihvati(x.id)}>
+                  <span className="duell-liste-name">
+                    <b>{x.name}</b>
+                    <span className="leise klein">{t(x.variante === "weiche" ? "duell.v_weiche" : "duell.v_klassisch")}</span>
+                  </span>
+                  <span>{t("duell.annehmen")} ›</span>
                 </button>
-                <button className="knopf" disabled={laeuft} onClick={() => bestaetigen(false)}>
-                  {t("allgemein.nein")}
-                </button>
-              </div>
-            </>
-          )}
+              </li>
+            ))}
+          </ul>
+          <div className="zeile">
+            <button className="knopf haupt" disabled={laeuft} onClick={novi}>
+              {t("duell.red_neu")}
+            </button>
+          </div>
         </>
-      ) : null}
+      )}
       <button className="link-knopf klein" onClick={schliessen}>
         {t("duell.suche_beenden")}
       </button>
     </div>
+  );
+}
+
+// 91-03: klasični duel – sve teme na početku (bira onaj koji pokreće duel)
+function ThemenWahl({ themen, anzahl, starten, gesperrt }: { themen: string[]; anzahl: number; starten: (t: string[]) => void; gesperrt?: boolean }) {
+  const [wahl, setWahl] = useState<string[]>([]);
+  const klick = (b: string) => setWahl((w) => (w.includes(b) ? w.filter((x) => x !== b) : w.length < anzahl ? [...w, b] : w));
+  return (
+    <>
+      <p>
+        <b>{t("duell.themen_waehlen", { n: anzahl })}</b>
+      </p>
+      <div className="chips weiche-bereiche" role="group" aria-label={t("duell.themen_waehlen", { n: anzahl })}>
+        {themen.map((b) => (
+          <button key={b} type="button" className={wahl.includes(b) ? "an" : ""} aria-pressed={wahl.includes(b)} onClick={() => klick(b)}>
+            <BereichMitIkona b={b} />
+          </button>
+        ))}
+      </div>
+      <button type="button" className="knopf haupt gross" disabled={gesperrt || wahl.length !== anzahl} onClick={() => starten(wahl)}>
+        {t("duell.los")}
+      </button>
+    </>
   );
 }
 
@@ -666,6 +646,8 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
               <VarianteWahl gesperrt={laeuft} waehlen={(w) => setVrsta(w ? "weiche" : "klassisch")} />
             ) : s.schritt === "waehlen" && vrsta === "weiche" ? (
               <WeicheBereiche gesperrt={laeuft} starten={(b) => aktion(async () => weicheWeiter(await weicheStarten(id, b)))} />
+            ) : s.schritt === "waehlen" && "vorab" in s && s.vorab ? (
+              <ThemenWahl themen={s.themen} anzahl={s.anzahl} gesperrt={laeuft} starten={(x) => aktion(async () => naechste(await duellThemenWaehlen(id, x)))} />
             ) : s.schritt === "weiche" ? (
               <>
                 <p>
@@ -681,7 +663,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
                   <b>{t("duell.runde_von", { r: s.runde })}</b> · {t("duell.gebiet_waehlen")}
                 </p>
                 <div className="duell-gebiete">
-                  {s.angebot.map((b) => (
+                  {(s.angebot ?? []).map((b) => (
                     <button key={b} className="knopf" disabled={laeuft} onClick={() => aktion(async () => naechste(await duellRundeWaehlen(id, b)))}>
                       <BereichMitIkona b={b} />
                     </button>
@@ -701,7 +683,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
             ) : d.status === "offen" ? (
               <>
                 <p className="leise">
-                  <b>{meinStand}</b> · {t("duell.z_wartet")}
+                  <b>{meinStand}</b> · {t(s.schritt === "warten" ? "duell.red_fertig" : "duell.z_wartet")}
                 </p>
                 {d.ich_eroeffne_runde_1 && s.schritt === "warten" && <LinkTeilen id={id} />}
               </>
@@ -1043,14 +1025,15 @@ const punkte = (xs: boolean[] | null, n = 3) =>
 
 function RundenTabelle({ d }: { d: DuellDetail }) {
   const [offen, setOffen] = useState<number | null>(null);
-  const runden: (DuellRunde | null)[] = Array.from({ length: 5 }, (_, i) => d.runden.find((r) => r.nr === i + 1) ?? null);
+  // 91-03: broj rundi i pitanja iz duela (novi: 3 teme × 5; stari: 5 × 3)
+  const runden: (DuellRunde | null)[] = Array.from({ length: d.runden_n ?? 5 }, (_, i) => d.runden.find((r) => r.nr === i + 1) ?? null);
   return (
     <ol className="duell-runden">
       {runden.map((r, i) => (
         <li key={i}>
           <button disabled={!r?.fragen} onClick={() => setOffen(offen === i ? null : i)} aria-expanded={offen === i}>
             <span className="duell-r-punkte" aria-label={t("duell.deine_antworten")}>
-              {punkte(r?.ich ?? []).map((p, k) => (
+              {punkte(r?.ich ?? [], r?.n).map((p, k) => (
                 <i key={k} className={p === "✓" ? "r" : p === "✗" ? "f" : ""}>
                   {p}
                 </i>
@@ -1061,7 +1044,7 @@ function RundenTabelle({ d }: { d: DuellDetail }) {
               <span className="klein">{r ? <BereichMitIkona b={r.bereich} groesse={18} /> : "–"}</span>
             </span>
             <span className="duell-r-punkte rechts" aria-label={t("duell.antworten_gegner")}>
-              {punkte(r ? r.gegner : []).map((p, k) => (
+              {punkte(r ? r.gegner : [], r?.n).map((p, k) => (
                 <i key={k} className={p === "✓" ? "r" : p === "✗" ? "f" : ""}>
                   {p}
                 </i>

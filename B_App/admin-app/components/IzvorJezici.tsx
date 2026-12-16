@@ -7,6 +7,7 @@ import { rpc } from "@/lib/admin";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Red = {
   sprache: string; edition: string; fragen: number; fragen_text: number; antworten: number; antworten_text: number; duel: number; duel_text: number;
@@ -60,8 +61,9 @@ export default function IzvorJezici(p: { izvor: string; samoStanje?: boolean }) 
             <h4 className="a-zwischentitel">{t("admin.iz_dodatni")}</h4>
             <Tipp text={t("admin.iz_dodatni_h")} label={t("tipp.was_ist", { name: t("admin.iz_dodatni") })} />
           </div>
-          <div className="a-zeile">
-            {d.moguci.map((j) => (
+          {/* 15. 12. 2026: ≈ 50 jezika – stupci po abecedi umjesto jednog reda preko ruba */}
+          <div className="a-kvacice">
+            {abc(d.moguci, (j) => j.kod).map((j) => (
               <label key={j.kod} className="a-klein">
                 <input
                   type="checkbox"

@@ -13,6 +13,8 @@ import ZonaIzbor from "./ZonaIzbor";
 import { Tipp } from "./Tipp";
 import { BildHochladen } from "./BildHochladen";
 import { fmtZahl, t } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
+import { viseZemalja } from "@/lib/orte";
 
 type Quelle = { quelle: string; izdanje: string };
 type Igra = { kod: string; nr: number; karta: string; jezik: string; naziv: string; kurz: string; aktiv: boolean; prvi_dan_nr: number; quellen: Quelle[]; einstieg: string | null; domain: string; reihenfolge: number; razina: string; znak: string | null; pitanja_prijelaz: boolean }; // 87-08: razina; 90-10: znak; 87-13: prijelaz
@@ -331,7 +333,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
   const [naziv, setNaziv] = useState("");
   // 87-08: razina – zajednička igra smije imati istu kartu i jezik kao nacionalna; IR karta je uvijek „ir“
   const [razinaIzbor, setRazina] = useState("nac");
-  const razina = karta.startsWith("IR-") ? "ir" : razinaIzbor;
+  const razina = karta.startsWith("IR-") ? "ir" : karta.startsWith("KO-") ? "zajednicko" : razinaIzbor; // 87-14a: kontinent = zajednička
   const doppelt = !!karta && !!jezik && p.d.igre.some((x) => x.karta === karta && x.jezik === jezik && x.razina === razina);
   return (
     <details className="a-karte a-test">
@@ -343,7 +345,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
             <span>{t("admin.ig_f_karta")}</span>
             <select value={karta} onChange={(e) => setKarta(e.target.value)}>
               <option value="">–</option>
-              {p.d.karte.map((k) => (
+              {abc(p.d.karte, (k) => k.kod).map((k) => (
                 <option key={k.kod} value={k.kod}>
                   {k.kod} · {k.naziv}
                 </option>
@@ -354,7 +356,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
             <span>{t("admin.ig_f_jezik")}</span>
             <select value={jezik} onChange={(e) => setJezik(e.target.value)}>
               <option value="">–</option>
-              {p.d.jezici.map((j) => (
+              {abc(p.d.jezici, (j) => j.kod).map((j) => (
                 <option key={j.kod} value={j.kod}>
                   {j.kod} · {j.naziv}
                 </option>
@@ -365,7 +367,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
             <span>{t("admin.ig_f_naziv")}</span>
             <input className="a-nz-text" value={naziv} onChange={(e) => setNaziv(e.target.value)} />
           </label>
-          {!karta.startsWith("IR-") && (
+          {!viseZemalja(karta) && (
             <label>
               <span>{t("admin.ed_ebene")}</span>
               <select value={razinaIzbor} onChange={(e) => setRazina(e.target.value)}>
@@ -414,6 +416,18 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
   const [quellen, setQuellen] = useState<Quelle[]>(igra.quellen);
   const [neuQ, setNeuQ] = useState("");
   const [neuEd, setNeuEd] = useState(p.d.izdanja[p.d.izdanja.length - 1] ?? "");
+  const [koPoruka, setKoPoruka] = useState<{ text: string; fehler?: boolean } | null>(null); // 87-14d
+  // 87-14d: igra kontinenta – po jedan izvor za svaki jezik kontinenta (admin_kontinent_izvori; zatim Spremi)
+  const koIzvori = async () => {
+    try {
+      const r = await rpc<{ quellen: Quelle[]; fali: string[]; jezika: number }>("admin_kontinent_izvori", { p_karta: igra.karta, p_jezik: igra.jezik });
+      setQuellen(r.quellen);
+      const ok = t("admin.ig_ko_izvori_ok", { n: fmtZahl(r.quellen.length), jezika: fmtZahl(r.jezika) });
+      setKoPoruka({ text: r.fali.length ? `${ok} ${t("admin.ig_ko_izvori_fali", { jezici: r.fali.join(", ") })}` : ok });
+    } catch (e) {
+      setKoPoruka({ text: aktionFehler(e), fehler: true });
+    }
+  };
 
   const nr = zahl(tagNr);
   const nrOk = Number.isInteger(nr) && nr >= 1000 && nr <= 9999;
@@ -515,6 +529,17 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
         </label>
         <div className="a-regel-wert a-stapel">
           {quellen.length === 0 && <span className="a-warn a-klein">{t("admin.ig_keine_quellen")}</span>}
+          {igra.karta.startsWith("KO-") && (
+            <div className="a-stapel">
+              <span className="a-leise a-klein">{t("admin.ig_ko_izvori_h")}</span>
+              <div className="a-zeile">
+                <button type="button" className="a-knopf" disabled={p.laeuft} onClick={koIzvori}>
+                  {t("admin.ig_ko_izvori")}
+                </button>
+              </div>
+              {koPoruka && <span className={koPoruka.fehler ? "a-warn a-klein" : "a-klein"}>{koPoruka.text}</span>}
+            </div>
+          )}
           {quellen.map((q, i) => (
             <div key={`${q.quelle}-${q.izdanje}`} className="a-zeile">
               <span>
@@ -536,7 +561,7 @@ function IgraBearbeiten(p: { igra: Igra; d: Daten; laeuft: boolean; schliessen: 
               <span>{t("admin.ig_quelle")}</span>
               <select value={neuQ} onChange={(e) => setNeuQ(e.target.value)}>
                 <option value="">–</option>
-                {p.d.izvori.map((z) => (
+                {abc(p.d.izvori, (z) => z.id).map((z) => (
                   <option key={z.id} value={z.id}>
                     {z.id} · {z.name}
                   </option>
@@ -630,7 +655,7 @@ function IgraLoeschen(p: { igra: Igra; laeuft: boolean; loeschen: (z: { fahrten:
                 <span>{t("admin.ig_lo_ligen_ziel")}</span>
                 <select value={liga} onChange={(e) => setLiga(e.target.value)}>
                   <option value="">–</option>
-                  {info.ziele.map((z) => (
+                  {abc(info.ziele, (z) => z.kod).map((z) => (
                     <option key={z.kod} value={z.kod}>
                       {z.kod} · {z.naziv}
                     </option>
@@ -733,7 +758,7 @@ function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; sc
           ) : (
             <select id="a-kt-jezik" value={jezik} onChange={(e) => setJezik(e.target.value)}>
               <option value="">–</option>
-              {p.d.jezici.map((j) => (
+              {abc(p.d.jezici, (j) => j.kod).map((j) => (
                 <option key={j.kod} value={j.kod}>
                   {j.kod} · {j.naziv}
                 </option>

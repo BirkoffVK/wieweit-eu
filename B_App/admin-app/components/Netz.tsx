@@ -13,6 +13,7 @@ import { aktionFehler } from "./Protokoll";
 import { NetzNamen } from "./NetzNamen";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Ort = {
   id: string;
@@ -62,7 +63,7 @@ type Daten = {
 const TYPEN = ["metropole", "grossstadt", "stadt", "natur"];
 const LEER: Ort = { id: "", name: "", typ: "stadt", lat: 0, lon: 0, land: null, einwohner_tsd: null, wikipedia: null, endpunkt: true, aktiv: true };
 // 77-09: šifra igre IG001-K-DE-L-de → karta DE (oblik šifre provjerava baza, igre_kod_slozen)
-const karteVonIgra = (igra: string) => /-K-([A-Z]{2}|IR-[A-Z0-9-]+)-L-/.exec(igra)?.[1] ?? ""; // 87-05: IR karta
+const karteVonIgra = (igra: string) => /-K-([A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-/.exec(igra)?.[1] ?? ""; // 87-05: IR karta
 
 // zračna udaljenost (km) – prijedlog za novu vezu
 function luftKm(a: Ort, b: Ort) {
@@ -179,7 +180,7 @@ export default function Netz() {
       <label>
         {t("admin.nz_karta_wahl")}
         <select value={kartaId} onChange={(e) => setWahl(e.target.value)}>
-          {karten.map((x) => (
+          {abc(karten, (x) => x.kod).map((x) => (
             <option key={x.kod} value={x.kod}>
               {x.kod} · {x.naziv}
             </option>
@@ -529,7 +530,7 @@ function OrtText(p: {
         <label>
           {t("admin.nz_text_sprache")}
           <select value={sprache} onChange={(e) => setSprache(e.target.value)}>
-            {[...new Set([...sprachen, sprache])].map((s) => (
+            {abc([...new Set([...sprachen, sprache])], (s) => s).map((s) => (
               <option key={s} value={s}>
                 {s}
                 {s === p.basis ? ` · ${t("admin.nz_text_basis")}` : ""}

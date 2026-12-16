@@ -294,25 +294,39 @@ export function eigeneMerken(id: string) {
 // 87-09 (Sprint 87, R8): igrač ima tri vožnje dnevno – zajedničku (karta i jezik njegove zemlje), Interrail (regija njegove zemlje; Švicarska:
 // regija po jeziku sučelja – IR igra koja ima taj jezik) i nacionalnu. Dok zajednička ili IR igra ne postoji (nije aktivna), mjesto popunjavaju
 // dosadašnje zadane igre (Njemačka, GB, Austrija) – uvijek tri kartice.
-function standardSpiele(h: SpielInfo[]): SpielInfo[] {
+// 87-14e (Kresimir 15. 12. 2026): tri zastave = tri veličine karte – kontinent, Interrail, zemlja; bez proizvoljnog izbora. Zajednička = igra
+// kontinenta zemlje igrača (karta KO-…), dok je nema zajednička igra na karti zemlje. Izbor samo za Interrail, kad je zemlja u više IR karata
+// (DE: DACH i Simplon) – izbor iz profila (hint), inače kao prije. Zemlja = nacionalna igra iz profila, inače prva igra s kojom je igrač došao.
+const nacionalna = (s: SpielInfo) => (s.razina ?? "nac") === "nac";
+function standardSpiele(h: SpielInfo[], hint: SpielInfo[] = []): SpielInfo[] {
   let eigene: string | null = null;
   try {
     eigene = localStorage.getItem(EIGENE_KLJUC);
   } catch {}
-  const nacionalne = h.filter((s) => (s.razina ?? "nac") === "nac");
-  const nac = h.find((s) => s.id === eigene && (s.razina ?? "nac") === "nac") ?? nacionalne[0] ?? h[0];
+  const nacionalne = h.filter(nacionalna);
+  const nac = hint.find(nacionalna) ?? h.find((s) => s.id === eigene && nacionalna(s)) ?? nacionalne[0] ?? h[0];
   if (!nac) return [];
-  const zaj = h.find((s) => s.razina === "zajednicko" && s.karta === nac.karta && s.jezik === nac.jezik) ?? h.find((s) => s.razina === "zajednicko" && s.karta === nac.karta);
-  const irSve = h.filter((s) => s.razina === "ir" && (s.laender ?? []).includes(nac.karta ?? ""));
-  const ir = irSve.find((s) => (s.sprachen ?? [s.sprache]).includes(nac.sprache ?? "")) ?? irSve[0];
+  const zaj =
+    h.find((s) => s.razina === "zajednicko" && s.karta?.startsWith("KO-") && (s.laender ?? []).includes(nac.karta ?? "")) ??
+    h.find((s) => s.razina === "zajednicko" && s.karta === nac.karta && s.jezik === nac.jezik) ??
+    h.find((s) => s.razina === "zajednicko" && s.karta === nac.karta);
+  const irSve = irZaZemlju(h, nac);
+  const ir = hint.find((s) => irSve.includes(s)) ?? irSve.find((s) => (s.sprachen ?? [s.sprache]).includes(nac.sprache ?? "")) ?? irSve[0];
   const karta = (k: string) => nacionalne.find((s) => s.karta === k);
   const liste = [zaj, ir, nac, karta("DE"), karta("GB"), karta("AT")].filter((s): s is SpielInfo => !!s);
   return [...new Set(liste)].slice(0, 3);
 }
+const irZaZemlju = (h: SpielInfo[], nac: SpielInfo) => h.filter((s) => s.razina === "ir" && (s.laender ?? []).includes(nac.karta ?? ""));
+// 87-14e: profil (MEINE) samo daje zemlju i izabranu Interrail igru – tri igre uvijek slaže standardSpiele
 export const meineSpiele = (): SpielInfo[] => {
   const h = HAUPTSPIELE();
   const m = MEINE.map((id) => h.find((s) => s.id === id)).filter((s): s is SpielInfo => !!s);
-  return m.length ? m : standardSpiele(h);
+  return standardSpiele(h, m);
+};
+/** 87-14e: Interrail igre zemlje igrača – izbor samo kad ih je više (DE: DACH i Simplon) */
+export const irIzbor = (): SpielInfo[] => {
+  const nac = meineSpiele().find(nacionalna);
+  return nac ? irZaZemlju(HAUPTSPIELE(), nac) : [];
 };
 /** sve objavljene igre (izbornik zemalja u zaglavlju) */
 export const alleSpiele = (): SpielInfo[] => HAUPTSPIELE();

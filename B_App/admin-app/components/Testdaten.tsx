@@ -14,6 +14,7 @@ import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { abc } from "@/lib/abc";
 
 type Stand = { heute: string; registriert: number; gaeste: number; fahrten: number; meine_fahrten: number; von: string | null; bis: string | null; ligen: number; duelle: number };
 type Fortschritt = { text: string; anteil: number };
@@ -308,7 +309,7 @@ export default function Testdaten() {
                 <span>{t("admin.start_s_igra")}</span>
                 <select value={igra} onChange={(e) => setIgra(e.target.value)}>
                   <option value="">–</option>
-                  {igre.map((g) => (
+                  {abc(igre, (g) => g.kod).map((g) => (
                     <option key={g.kod} value={g.kod}>
                       {g.kod} · {g.naziv}
                     </option>
