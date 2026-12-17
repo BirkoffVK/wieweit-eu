@@ -69,11 +69,13 @@ let REGELN: { t: number; d: Record<string, Regeln> } | null = null;
 async function regelnLaden(): Promise<void> {
   if (REGELN && Date.now() - REGELN.t < 60000) return;
   const { data, error } = await admin.from("spiel_regeln").select("spiel, regeln");
-  if (error || !data?.length) {
+  // 16. 12. 2026: bez igara (sve igre obrisane, ed_03) pogled je prazan – admin radnje (kandidati, objava mreže) moraju raditi;
+  // regeln_fehlen javlja regeln() tek kad radnja stvarno treba igru
+  if (error) {
     if (REGELN) return; // baza trenutačno ne odgovara – stara pravila vrijede još jedan krug
-    throw new Fehler(500, error?.message ?? "regeln_fehlen");
+    throw new Fehler(500, error.message);
   }
-  REGELN = { t: Date.now(), d: Object.fromEntries(data.map((x) => [x.spiel as string, x.regeln as Regeln])) };
+  REGELN = { t: Date.now(), d: Object.fromEntries((data ?? []).map((x) => [x.spiel as string, x.regeln as Regeln])) };
 }
 // 77-07 (Kresimir 10. 12. 2026): igre iz baze – karta, zona karte (dan igre, „jučer“, zatvaranje dana), jezik pitanja; 60 s cache.
 // sprache = jezik za prepoznavanje i moderaciju (dva slova; at / ch → de preko jezici.ui_sprache). 78-00g: uz igre i geometrija karata.
@@ -91,7 +93,7 @@ async function igrenLaden(): Promise<void> {
     admin.from("zielgruppen").select("id, sprache, dodatni_jezici"), // 81-03; 87-14d: sprache
     admin.from("jezici").select("kod, ui_sprache"),
   ]);
-  if (ig.error || ge.error || zg.error || jz.error || !ig.data?.length) {
+  if (ig.error || ge.error || zg.error || jz.error || !ig.data) { // 16. 12. 2026: prazan popis igara dopušten (spiel_fehlt kad radnja treba igru)
     if (IGRE) return;
     throw new Fehler(500, ig.error?.message ?? ge.error?.message ?? zg.error?.message ?? jz.error?.message ?? "igre_fehlen");
   }
@@ -122,7 +124,7 @@ async function igrenLaden(): Promise<void> {
     jezici: jeziciVon(x),
   }])) };
   // deno-lint-ignore no-explicit-any
-  STANDARD = (ig.data.find((x: any) => x.aktiv) ?? ig.data[0]).kod as string;
+  STANDARD = ((ig.data.find((x: any) => x.aktiv) ?? ig.data[0])?.kod ?? "") as string;
   GEO = Object.fromEntries(
     ((ge.data ?? []) as { karta: string; netz: Netz; felder: Feld[] }[]).map((g) => [
       g.karta,
@@ -1287,21 +1289,32 @@ async function rutenSpeichern(karta: string, neu: { von: string; ziel: string; t
   return (data ?? []) as string[];
 }
 
-// rute { karta, anzahl } → nove rute karte iza postojećih (generator)
+// rute { karta, od, dana, pregazi } → 95-01 (Kresimir 17. 12. 2026): jedna nova ruta po datumu u plan karte (rute_plan) i na dan svih igara
+// karte; datumi s vožnjama nikad, bez pregazi ni datumi koji već imaju rutu (baza: rute_plan_datumi / rute_plan_upisati). Pitanja se ne diraju.
 // deno-lint-ignore no-explicit-any
 async function aktionRuten(uid: string, aal: string | null, b: any) {
   await adminPruefen(uid, aal);
-  const anzahl = Math.max(1, Math.min(500, Math.floor(Number(b.anzahl) || 0)));
+  if (typeof b.od !== "string" || !DATUM.test(b.od)) throw new Fehler(400, "datum_fehlt");
+  const dana = Math.max(1, Math.min(60, Math.floor(Number(b.dana) || 0)));
   const n = await netzKarte(b);
+  const d = await admin.rpc("rute_plan_datumi", { p_karta: n.karta, p_od: b.od, p_dana: dana, p_pregazi: b.pregazi === true });
+  if (d.error) throw new Fehler(500, d.error.message);
+  const datumi = (d.data ?? []) as string[];
+  if (!datumi.length) return { neu: 0, kodovi: [], datumi: 0 };
   let neu;
   try {
-    neu = rutenErzeugen({ orte: n.orte, kanten: n.kanten, regeln: n.regeln, bisher: n.bisher, anzahl, karta: n.karta });
+    neu = rutenErzeugen({ orte: n.orte, kanten: n.kanten, regeln: n.regeln, bisher: n.bisher, anzahl: datumi.length, karta: n.karta });
   } catch {
     throw new Fehler(409, "regeln_zu_streng"); // 57-11: pravila rute (karta) prestroga za ovu mrežu
   }
   const kodovi = await rutenSpeichern(n.karta, neu, "generator");
-  await admin.from("admin_protokoll").insert({ admin_id: uid, aktion: "rute_erzeugt", ziel: n.karta, daten: { neu: kodovi.length, od: kodovi[0] ?? null, do: kodovi.at(-1) ?? null } });
-  return { neu: kodovi.length, kodovi };
+  const u = await admin.rpc("rute_plan_upisati", { p_karta: n.karta, p_datumi: datumi.slice(0, kodovi.length), p_rute: kodovi });
+  if (u.error) throw new Fehler(500, u.error.message);
+  await admin.from("admin_protokoll").insert({
+    admin_id: uid, aktion: "rute_erzeugt", ziel: n.karta,
+    daten: { neu: kodovi.length, od: datumi[0], do: datumi[kodovi.length - 1], pregazi: b.pregazi === true, status: u.data },
+  });
+  return { neu: kodovi.length, kodovi, datumi: kodovi.length };
 }
 
 // ruta_neu { karta, von?, ziel?, seed?, speichern } – ručna ruta iz admina (prozor s kartom): speichern = false → prijedlog; true → nova ruta

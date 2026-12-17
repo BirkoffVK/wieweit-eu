@@ -157,7 +157,7 @@ function zusammensetzen(st: Struktur, pakete: Paket[]): LernDaten {
     }
     return b;
   });
-  const stationen: LernStation[] = st.stationen.map(([id, linie, zone, nr, kods, ort]) => ({ id, linie, zone, nr, kods, ort: ort ?? {} }));
+  const stationen: LernStation[] = st.stationen.map(([id, linie, zone, nr, kods]) => ({ id, linie, zone, nr, kods }));
   const linien = [...new Set(stationen.map((s) => s.linie))].map((id) => ({ id }));
   return { linien, stationen, begriffe };
 }

@@ -3,9 +3,11 @@
 // kontinent) koja već ima kolodvore, i kad već ima rute. Kandidati s karata zemalja koji još nisu na karti (admin_netz_ir_kandidati, na_karti);
 // kontinent: prijedlog po stanovnicima uz razmak od postojećih kolodvora, IR: svi kolodvori zemlje. Veze iznova (lib/mreza.ts veze) –
 // sprema se samo veza s barem jednim novim kolodvorom (admin_netz_dodaj; ništa se ne briše).
+// 16. 12. 2026 (Kresimir: „za KO-EU dodati gradove veće od 100.000 za sve zemlje“): kontinent bez razmaka – svi gradovi s barem minEin
+// stanovnika koji još nisu na karti, i u zemljama koje su već na karti; izbor „Sve zemlje“ (*) za sve odjednom.
 import { useEffect, useMemo, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
-import { pokrajine, razmakPoVelicini, sifre, veze, zadano, type Mjesto } from "@/lib/mreza";
+import { pokrajine, sifre, veze, zadano, type Mjesto } from "@/lib/mreza";
 import { abc } from "@/lib/abc";
 import { aktionFehler } from "./Protokoll";
 import { projektor, type Obris } from "@web/lib/karta";
@@ -48,25 +50,23 @@ export default function KartaDodajZemlju({ karta, obris, minEin, gotovo }: Props
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, [karta, obris]);
 
-  const zemlje = useMemo(() => abc([...new Set((novi ?? []).map((m) => m.izvor!.karta))], (x) => x), [novi]);
-  const kandidati = useMemo(() => (novi ?? []).filter((m) => m.izvor!.karta === zemlja), [novi, zemlja]);
+  const zemlje = useMemo(
+    () => abc([...new Set((novi ?? []).filter((m) => !kontinent || m.einwohner >= minEin).map((m) => m.izvor!.karta))], (x) => x),
+    [novi, kontinent, minEin],
+  );
+  const SVE = "*";
+  const kandidati = useMemo(
+    () => (novi ?? []).filter((m) => (zemlja === SVE || m.izvor!.karta === zemlja) && (!kontinent || m.einwohner >= minEin)),
+    [novi, zemlja, kontinent, minEin],
+  );
 
   const izIzbora = (iz: Set<string>) => {
     const novi = kandidati.filter((m) => iz.has(m.gn));
     setKanten(sloziVeze(novi, sifre([...stari.map((s) => s.id), ...novi.map((m) => m.izvor!.ort)]).slice(stari.length)));
   };
+  // IR: svi kolodvori zemlje; kontinent (16. 12.): svi gradovi s barem minEin stanovnika, bez razmaka
   const pripremi = () => {
-    if (!kontinent) {
-      const iz = new Set(kandidati.map((m) => m.gn));
-      setIzbor(iz);
-      return izIzbora(iz);
-    }
-    // kontinent: po stanovnicima, razmak po veličini (kao predlozi) od postojećih i već izabranih kolodvora
-    const uzeti = stari.map((s) => ({ ...s, einwohner: s.einwohner ?? 0 }));
-    const daleko = razmakPoVelicini([...uzeti, ...kandidati], KO_N, z.min);
-    const iz = new Set<string>();
-    for (const m of [...kandidati].filter((m) => m.einwohner >= minEin).sort((a, b) => b.einwohner - a.einwohner))
-      if (uzeti.every((x) => daleko(x, m))) (iz.add(m.gn), uzeti.push({ id: m.gn, lat: m.lat, lon: m.lon, einwohner: m.einwohner }));
+    const iz = new Set(kandidati.map((m) => m.gn));
     setIzbor(iz);
     izIzbora(iz);
   };
@@ -107,6 +107,7 @@ export default function KartaDodajZemlju({ karta, obris, minEin, gotovo }: Props
     <div className="a-stapel">
       <h4 className="a-zwischentitel">{t("admin.km_dz_titel")}</h4>
       <p className="a-leise a-klein">{t("admin.km_dz_h")}</p>
+      {kontinent && <p className="a-leise a-klein">{t("admin.km_dz_ko_h", { n: fmtZahl(minEin) })}</p>}
       {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
       {!novi ? (
         !meldung && <p className="a-leise">{t("allgemein.laedt")}</p>
@@ -125,9 +126,14 @@ export default function KartaDodajZemlju({ karta, obris, minEin, gotovo }: Props
                 }}
               >
                 <option value="">–</option>
+                {zemlje.length > 1 && (
+                  <option value={SVE}>
+                    {t("admin.km_dz_sve")} · {fmtZahl((novi ?? []).filter((m) => !kontinent || m.einwohner >= minEin).length)}
+                  </option>
+                )}
                 {zemlje.map((x) => (
                   <option key={x} value={x}>
-                    {x} · {fmtZahl((novi ?? []).filter((m) => m.izvor!.karta === x).length)}
+                    {x} · {fmtZahl((novi ?? []).filter((m) => m.izvor!.karta === x && (!kontinent || m.einwohner >= minEin)).length)}
                   </option>
                 ))}
               </select>

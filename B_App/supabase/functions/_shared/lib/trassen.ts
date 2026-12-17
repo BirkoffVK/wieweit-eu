@@ -28,6 +28,37 @@ function rng(seed: number) {
   };
 }
 const seedAus = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 2166136261);
+// binarna hrpa (najmanja udaljenost na vrhu) za Dijkstru; jednake udaljenosti po id-u – ponovljiv redoslijed
+const manje = (a: [number, string], b: [number, string]) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+function hrpaStavi(h: [number, string][], x: [number, string]) {
+  h.push(x);
+  let i = h.length - 1;
+  while (i > 0) {
+    const r = (i - 1) >> 1;
+    if (!manje(h[i], h[r])) break;
+    [h[i], h[r]] = [h[r], h[i]];
+    i = r;
+  }
+}
+function hrpaVadi(h: [number, string][]): [number, string] {
+  const vrh = h[0];
+  const zadnji = h.pop()!;
+  if (h.length) {
+    h[0] = zadnji;
+    let i = 0;
+    for (;;) {
+      const l = 2 * i + 1;
+      const d = l + 1;
+      let m = i;
+      if (l < h.length && manje(h[l], h[m])) m = l;
+      if (d < h.length && manje(h[d], h[m])) m = d;
+      if (m === i) break;
+      [h[i], h[m]] = [h[m], h[i]];
+      i = m;
+    }
+  }
+  return vrh;
+}
 export function rutenErzeugen(opt: {
   orte: NetzOrt[];
   kanten: NetzKante[];
@@ -52,28 +83,36 @@ export function rutenErzeugen(opt: {
     nachbarn[b].push([a, km]);
     kmKante[a + "|" + b] = kmKante[b + "|" + a] = km;
   }
-  // najkraći putovi iz svake stanice (mreža je mala – ~100 stanica)
+  // najkraći putovi iz svake stanice – Dijkstra s binarnom hrpom. 16. 12. 2026: KO-EU 453 stanice – prije izbor minimuma prolazom kroz sve
+  // (O(n³)) prelazio je ograničenje procesora Edge funkcije (546 WORKER_LIMIT)
   const alle: Record<string, { dist: Record<string, number>; vor: Record<string, string> }> = {};
   for (const von of ids) {
     const dist: Record<string, number> = { [von]: 0 };
     const vor: Record<string, string> = {};
-    const offen = new Set(ids);
-    while (offen.size) {
-      let u: string | null = null;
-      for (const x of offen) if (dist[x] !== undefined && (u === null || dist[x] < dist[u])) u = x;
-      if (u === null) break;
-      offen.delete(u);
+    const gotovo = new Set<string>();
+    const hrpa: [number, string][] = [[0, von]];
+    while (hrpa.length) {
+      const [d, u] = hrpaVadi(hrpa);
+      if (gotovo.has(u) || d > dist[u]) continue;
+      gotovo.add(u);
       for (const [v, km] of nachbarn[u])
-        if (dist[u] + km < (dist[v] ?? Infinity)) {
-          dist[v] = dist[u] + km;
+        if (d + km < (dist[v] ?? Infinity)) {
+          dist[v] = d + km;
           vor[v] = u;
+          hrpaStavi(hrpa, [d + km, v]);
         }
     }
     alle[von] = { dist, vor };
   }
+  // 16. 12. 2026: mreža KO-EU ima nepovezane dijelove (otoci) – nedostižan cilj prije je značio beskonačnu petlju (Edge 546)
+  const dostizno = (a: string, b: string) => a === b || alle[a]?.dist[b] !== undefined;
   const pfad = (von: string, nach: string) => {
     const p = [nach];
-    while (p[0] !== von) p.unshift(alle[von].vor[p[0]]);
+    while (p[0] !== von) {
+      const v = alle[von].vor[p[0]];
+      if (v === undefined) return null;
+      p.unshift(v);
+    }
     return p;
   };
   const luft = (a: string, b: string) => {
@@ -122,16 +161,28 @@ export function rutenErzeugen(opt: {
     }
     return a;
   };
+  // k različitih nasumičnih elemenata (bez miješanja cijelog popisa – 16. 12. 2026: 450 kolodvora × tisuće pokušaja)
+  const uzorak = <T,>(arr: T[], k: number): T[] => {
+    const izbor = new Set<number>();
+    while (izbor.size < Math.min(k, arr.length)) izbor.add(Math.floor(rand() * arr.length));
+    return [...izbor].map((i) => arr[i]);
+  };
   const trasse = (von: string, nach: string): Trasse | null => {
     const direkt = alle[von].dist[nach];
-    if (!direkt) return null;
+    if (!direkt || direkt > regeln.max_km) return null; // nedostižno ili ni najkraći put ne stane u najviše km
     const gefunden = new Map<string, Trasse & { umweg: number }>();
+    const usputni = ueberKandidaten.filter((x) => x !== von && x !== nach && dostizno(von, x) && dostizno(x, nach));
+    if (!usputni.length) return null;
     for (let p = 0; p < 500; p++) {
-      const ueber = mischen(ueberKandidaten.filter((x) => x !== von && x !== nach)).slice(0, p < 250 ? 1 : 2);
+      const ueber = uzorak(usputni, p < 250 ? 1 : 2);
       ueber.sort((x, y) => alle[von].dist[x] - alle[von].dist[y]);
       const punkte = [von, ...ueber, nach];
-      let weg = [von];
-      for (let i = 1; i < punkte.length; i++) weg = weg.concat(pfad(punkte[i - 1], punkte[i]).slice(1));
+      let weg: string[] | null = [von];
+      for (let i = 1; i < punkte.length && weg; i++) {
+        const dio = pfad(punkte[i - 1], punkte[i]);
+        weg = dio ? weg.concat(dio.slice(1)) : null;
+      }
+      if (!weg) continue;
       const key = weg.join(">");
       if (!gefunden.has(key) && ok(weg)) gefunden.set(key, { ids: weg, ueber, km: Math.round(laenge(weg)), umweg: laenge(weg) / direkt });
     }
@@ -154,7 +205,7 @@ export function rutenErzeugen(opt: {
         .slice(0, 12)
         .sort((x, y) => einsatzVon[x] - einsatzVon[y])[0];
       if (!von) break;
-      const ziel = wunschZiel ?? mischen(kandidaten.filter((k) => k !== von && (wunschVon || !nachbarZiel.has(k)) && luft(von, k) >= regeln.min_luft))
+      const ziel = wunschZiel ?? mischen(kandidaten.filter((k) => k !== von && dostizno(von, k) && (wunschVon || !nachbarZiel.has(k)) && luft(von, k) >= regeln.min_luft))
         .slice(0, 12)
         .sort((x, y) => einsatzZiel[x] - einsatzZiel[y])[0];
       if (!ziel) continue;

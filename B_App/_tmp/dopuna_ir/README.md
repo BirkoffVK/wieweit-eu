@@ -99,3 +99,46 @@ SQL `supabase/migrations/Done/20261214200000_ir_exyu_24_05_85_zamjena.sql`. Pake
   sada čita i to (po nazivu / po redu); 19 ručno (`exyu/poznatost/ispravci.json`).
 - ✅ Prijevod sr/bs/sl/mk/sq Haiku Batch s razmišljanjem **0,508 $** (procjena 0,43 $); ispravci: mk 36 naziva s miješanim pismom, sr 3 ijekavice.
 - ✅ Provjera: hr/sr/bs/sl/mk/sq po **18.235**, pv jednak; generator razlikovnih riječi za svih 6 (85–87 %). **Ukupno API 0,65 $.** Liga spremna za objavu.
+
+## IR-V4 (pl-V4, izdanje 03) – 16. 12. 2026, dopuna gotova
+- Prije dopune 75 pitanja preoblikovano da uključe Ukrajinu (pl/cs/sk/hu; `v4/ukrajina/`, `Done/20261216230000_ir_v4_ukrajina_pitanja.sql`).
+- Val 1: 8 Sonnet agenata (`v4/odgovori/claude/`, 9.212 prijedloga) + val 2 samo Ukrajina, 4 agenta (`v4/odgovori/claude_ua/`, 640).
+  Claudeov pregled `v4/ciscenje/` (`spoji.mjs`, `izbaci.json`: 603 izbačena) → **9.149 novih**, pv 400 (`v4/sql_v4.mjs`, `Done/20261216233000_ir_v4_dopuna_01…04`).
+- Poznatost: `poznatost.py … v4` (poljski prompt, izdanje 03) za svih 16.885 → `Done/20261216235000_ir_v4_poznatost_*`; 37 rupa (max_tokens) zadržava stari pv.
+- Prijevod `prijevod_ir.py … v4`: cs/sk/hu novih + 4.684 iz 14. 12. koji nisu bili prevedeni (`v4/fali_csskhu.json`), uk cijela liga + 167 pitanja
+  (`v4/sql_uk_pitanja.mjs`); ispravci uk (miješano pismo) `v4/prijevod/ispravci_uk.tsv`. Pazi: `--fali` sada daje jedinstvene custom_id (prije prepisivao izlaze).
+- Provjera: pl/cs/sk/hu/uk po 16.885, pv jednak; pitanja 167 × 5; razlikovne riječi za 5 jezika (84–89 %); `ir_regije.dopuna_gotova` postavljen.
+- **API ukupno ≈ 0,84 $** (poznatost 0,12 · prijevod 0,71 · dopune 0,01).
+
+## IR-BRIT (en-BRIT, izdanje 03) – 16. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (brit/sonnet/uputa_agent.md, ulazi brit/sonnet/ulaz) → 12.429 prijedloga; dup 32; Claude pregled izbacio 1.546 (brit/ciscenje/izb1-4.txt → izbaci.json) → **10.851 novih** (brit/sql_brit.mjs) → 24.224 odgovora.
+- Linearna poznatost Haiku Batch (poznatost.py brit, engleski prompt): 0,145 $; 34 rupe (max_tokens) zadržavaju pv 400.
+- Samo engleski – bez prijevoda. Razlikovne riječi en-BRIT:en (83 %). `ir_regije.dopuna_gotova` postavljen.
+
+## IR-FR / FRMC (fr-FRMC, izdanje 03, fr + chf) – 16. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (frmc/sonnet/uputa_agent.md) → 7.465 prijedloga; dup 22; Claude pregled izbacio 1.003 (frmc/ciscenje/izb1-4.txt, `*` = cijelo pitanje) → **6.440 novih** → 18.020 odgovora.
+- chf = kopija fr (nazivi i pitanja jednaki) – frmc/sql_frmc.mjs upisuje oba teksta; bez prijevoda.
+- Linearna poznatost Haiku Batch (poznatost.py frmc, francuski prompt): 0,115 $. Razlikovne riječi fr-FRMC:fr i :chf (87 %). `dopuna_gotova` postavljen.
+
+## IR-IBER (es-IBER, izdanje 03, es + pt + en; ca samo stari retci) – 16. 12. 2026, dopuna gotova
+- 7 Sonnet agenata (iber/sonnet/uputa_agent.md, 154 pitanja) → 6.399 prijedloga; dup 28; Claude pregled izbacio 1.276 (iber/ciscenje/izb1-4.txt, `*` = cijelo pitanje, npr. 22.01.70) → **5.095 novih** (iber/sql_iber.mjs) → 15.440 odgovora.
+- Linearna poznatost Haiku Batch (poznatost.py iber, španjolski prompt, uključuje ca retke): 0,106 $; 67 rupa (max_tokens) zadržava pv 400.
+- Prijevod novih na pt (europski) i en (Gibraltar) Haiku Batch (prijevod_ir.py iber): 0,116 $; ispravci aliasa (doslovni prijevodi naziva, preopći aliasi) `iber/prijevod/ispravci_{pt,en}.tsv`. Novi odgovori bez ca.
+- Provjera: es/pt/en po 15.440, ca 10.345; pv jednak. Razlikovne riječi es 88 %, pt 85 %, en 84 %, ca 89 %. `ir_regije.dopuna_gotova` postavljen. **API ukupno ≈ 0,22 $.**
+
+## IR-BENELUX (nl-BENELUX, izdanje 03, nl + fr + de + lb) – 16. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (benelux/sonnet/uputa_agent.md, 174 pitanja; Valonija i Luksemburg posebno) → 6.133 prijedloga; dup 38; Claude pregled izbacio 984 (benelux/ciscenje/izb1-3.txt, `*` = cijelo pitanje: 01.03.206, 21.05.205, 21.06.70, 22.01.70, 22.01.71) → **5.111 novih** (benelux/sql_benelux.mjs, samo nl) → 14.205 odgovora.
+- Linearna poznatost Haiku Batch (poznatost.py benelux, nizozemski prompt, svi jezici): 0,098 $; 9 rupa (max_tokens), 11 odgovora ostaje na pv 400.
+- Prijevod novih na fr (belgijski), de (LU/Istočna Belgija) i lb Haiku Batch (prijevod_ir.py benelux): 0,159 $; ispravci `benelux/prijevod/ispravci_{fr,de,lb}.tsv` (preopći aliasi, okkernoot = orah, Pokémon u lb po njemačkom).
+- Provjera: nl/fr/de/lb po 14.205; pv jednak. Razlikovne riječi nl 92 %, fr 86 %, de 91 %, lb 93 %. `ir_regije.dopuna_gotova` postavljen. **API ukupno ≈ 0,26 $.**
+
+## IR-NORD (sv-NORD, izdanje 03, sv + nb + da + fi + is + et + lv + lt) – 17. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (nord/sonnet/uputa_agent.md, 170 pitanja; osam zemalja posebno, Island/Finska/Baltik posebno dopuniti) → 6.783 prijedloga; dup 49;
+  Claude pregled izbacio 503 (nord/ciscenje/izb1-4.txt, `*` = cijelo pitanje: 01.06.175 izmišljene „Xregionen“, 22.01.71) → **6.231 novih** (nord/sql_nord.mjs) → 15.289 odgovora.
+  `ciscenje/spoji.mjs` normalizira ø/æ/ð/þ.
+- Linearna poznatost Haiku Batch (poznatost.py nord, švedski prompt, svi jezici): 0,099 $; 30 rupa (max_tokens) ostaje na pv 400.
+- Prijevod novih na nb/da/fi/is/et/lv/lt Haiku Batch (prijevod_ir.py nord): 0,423 $ (procjena 0,356 $) + popravak 0,002 $ (et 31, lt 102 nedostajalo).
+  lv paket 12.03–13.02 dvaput vratio švedske nazive s finskim aliasima (ulazni aliasi agenata su višejezični) → `izlaz_odbaceno/`, Claude ručno
+  `prijevod/ispravci_lv.tsv` (cipele, tkanine, nakit, torbe, kape); et 23.02.70 (umjetnički pravci) `ispravci_et.tsv`.
+- Provjera: svih 8 jezika po 15.289, pv jednak (0 razlika). Razlikovne riječi sv 92 %, nb 91, da 90, fi 91, is 91, et 91, lv 87, lt 88 %. `ir_regije.dopuna_gotova` postavljen.
+  **API ukupno ≈ 0,52 $.**

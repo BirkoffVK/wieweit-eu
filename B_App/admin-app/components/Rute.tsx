@@ -5,6 +5,7 @@
 // „ruta_neu“ (ručna ruta u prozoru s kartom: prijedlog → spremanje kao nova šifra).
 import { useCallback, useEffect, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
+import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
@@ -15,9 +16,14 @@ import { abc } from "@/lib/abc";
 
 type Meldung = { text: string; fehler?: boolean };
 type Regeln = { min_km: number; max_km: number; min_luft: number };
-type KartaZeile = { kod: string; naziv: string; aktiv: boolean; reihenfolge: number | null; trasse: Regeln | null };
+export type KartaZeile = { kod: string; naziv: string; aktiv: boolean; reihenfolge: number | null; trasse: Regeln | null };
 type Ruta = { kod: string; von: string; ziel: string; km: number | null; ueber: string[]; ids: string[]; quelle: string };
 const SEITE = 50; // „Učitaj još“ po 50 ruta
+// 95-01: plan karte (karta + datum → ruta), admin_rute_stanje
+type Stanje = { rute: number; heute: string; plan_od: string | null; plan_do: string | null; plan_dana: number; plan_od_danas: number };
+const DIO = 14; // dana po pozivu Edge „rute“
+const plus = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const datum = (iso: string | null) => (iso ? fmtDatum(`${iso}T12:00:00Z`, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "–");
 
 // poziv Edge Function fahrt; greška dolazi kao JSON { fehler } (kod)
 async function fahrt<T>(body: Record<string, unknown>): Promise<T> {
@@ -34,38 +40,87 @@ const rtFehler = (e: unknown) => {
   return textDa(`admin.rt_fehler_${kod}`) ? t(`admin.rt_fehler_${kod}` as Parameters<typeof t>[0]) : aktionFehler(e);
 };
 
-function RutenDerKarte({ karta }: { karta: KartaZeile }) {
+// 95-01 (Kresimir 17. 12. 2026): „Složi rute“ – od datuma, broj dana, pregazi dane bez vožnji. Jedna nova ruta po datumu u plan karte i na dan
+// svih igara karte (Edge fahrt „rute“ po DIO dana). Isti poziv u Rute, čarobnjacima i Rasporedu.
+export async function rutenSlozen(karta: string, od: string, dana: number, pregazi: boolean, napredak?: (n: number, von: number) => void) {
+  const kodovi: string[] = [];
+  for (let n = 0; n < dana; n += DIO) {
+    napredak?.(n, dana);
+    const r = await fahrt<{ neu: number; kodovi: string[] }>({ aktion: "rute", karta, od: plus(od, n), dana: Math.min(DIO, dana - n), pregazi });
+    kodovi.push(...(r.kodovi ?? []));
+  }
+  return { neu: kodovi.length, kodovi };
+}
+
+// 16. 12. 2026 (Kresimir): isti dio u čarobnjaku Nova karta (korak Rute), čarobnjaku lige (korak Rute) i Inhalte › Rute – onChange osvježi čarobnjak.
+// 95-01: dva gumba – „Obriši rute“ (admin_rute_obrisati) i „Složi rute“ (rutenSlozen).
+export function RutenDerKarte({ karta, naziv, onChange }: { karta: string; naziv?: string; onChange?: () => void }) {
   const [rute, setRute] = useState<Ruta[] | null>(null);
+  const [stanje, setStanje] = useState<Stanje | null>(null);
+  const [regeln, setRegeln] = useState<Regeln | null>(null);
   const [zeigen, setZeigen] = useState(SEITE);
-  const [anzahl, setAnzahl] = useState(30);
+  const [od, setOd] = useState("");
+  const [dana, setDana] = useState(30);
+  const [pregazi, setPregazi] = useState(false);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
-  const netz = useNetz(karta.kod);
-  const ort = useOrtNamen(karta.kod);
+  const netz = useNetz(karta);
+  const ort = useOrtNamen(karta);
   const [wahl, setWahl] = useState<RutenWahl | null>(null); // nova ruta (prozor s kartom)
   const [ansicht, setAnsicht] = useState<Ruta | null>(null); // postojeća ruta na karti
 
   const laden = useCallback(() => {
-    rpc<Ruta[]>("admin_rute", { p_karta: karta.kod })
+    rpc<Ruta[]>("admin_rute", { p_karta: karta })
       .then((r) => setRute(r ?? []))
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
-  }, [karta.kod]);
+    rpc<Stanje>("admin_rute_stanje", { p_karta: karta })
+      .then((s) => {
+        setStanje(s);
+        // zadano: dan nakon zadnjeg u planu (ne prije danas), inače danas
+        setOd((x) => x || (s.plan_do && s.plan_do >= s.heute ? plus(s.plan_do, 1) : s.heute));
+      })
+      .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
+  }, [karta]);
   useEffect(() => {
     setRute(null);
+    setStanje(null);
+    setOd("");
     setZeigen(SEITE);
     setMeldung(null);
     laden();
-  }, [laden]);
+    sb()
+      .from("karte")
+      .select("trasse")
+      .eq("kod", karta)
+      .maybeSingle()
+      .then(({ data }) => setRegeln(((data as { trasse?: Regeln | null } | null)?.trasse ?? null)));
+  }, [laden, karta]);
 
-  async function erzeugen() {
+  async function loeschen() {
+    if (!(await frage(t("admin.rt_loeschen_frage", { karta: naziv ?? karta }), t("admin.rt_loeschen_knopf")))) return;
     setLaeuft(true);
     setMeldung(null);
     try {
-      const r = await fahrt<{ neu: number; kodovi: string[] }>({ aktion: "rute", karta: karta.kod, anzahl });
-      setMeldung({
-        text: r.neu ? t("admin.rt_erzeugt", { n: fmtZahl(r.neu), von: r.kodovi[0] ?? "", bis: r.kodovi.at(-1) ?? "" }) : t("admin.rt_erzeugt_nichts"),
-      });
+      const r = await rpc<{ rute: number; dana: number }>("admin_rute_obrisati", { p_karta: karta });
+      setMeldung({ text: t("admin.rt_loeschen_ok", { rute: fmtZahl(r.rute), dana: fmtZahl(r.dana) }) });
       laden();
+      onChange?.();
+    } catch (e) {
+      setMeldung({ text: rtFehler(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  async function erzeugen() {
+    if (!od) return;
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const r = await rutenSlozen(karta, od, dana, pregazi, (n, von) => setMeldung({ text: t("admin.rt_erzeugen_laeuft", { n: fmtZahl(n), von: fmtZahl(von) }) }));
+      setMeldung({ text: r.neu ? t("admin.rt_erzeugt", { n: fmtZahl(r.neu), von: r.kodovi[0] ?? "", bis: r.kodovi.at(-1) ?? "" }) : t("admin.rt_erzeugt_nichts") });
+      laden();
+      onChange?.();
     } catch (e) {
       setMeldung({ text: rtFehler(e), fehler: true });
     } finally {
@@ -74,7 +129,7 @@ function RutenDerKarte({ karta }: { karta: KartaZeile }) {
   }
 
   // prijedlog: isti izbor + seed → spremanje ponavlja isti upit, pa se sprema točno prikazana ruta
-  const wunsch = (w: RutenWahl) => ({ karta: karta.kod, von: w.von || null, ziel: w.ziel || null, seed: w.seed || null });
+  const wunsch = (w: RutenWahl) => ({ karta, von: w.von || null, ziel: w.ziel || null, seed: w.seed || null });
   async function vorschlagen(w: RutenWahl) {
     setLaeuft(true);
     setMeldung(null);
@@ -96,6 +151,7 @@ function RutenDerKarte({ karta }: { karta: KartaZeile }) {
       setMeldung({ text: t("admin.rt_neu_gespeichert", { kod: r.kod, von: ort(r.ruta.von), ziel: ort(r.ruta.ziel) }) });
       setWahl(null);
       laden();
+      onChange?.();
     } catch (e) {
       setMeldung({ text: rtFehler(e), fehler: true });
     } finally {
@@ -103,36 +159,51 @@ function RutenDerKarte({ karta }: { karta: KartaZeile }) {
     }
   }
 
-  const r = karta.trasse;
+  const r = regeln;
   return (
     <section className="a-karte a-stapel">
       <div className="a-werkzeuge">
         <h3 className="a-zwischentitel">{t("admin.app_gen_strecken_titel")}</h3>
-        <Tipp text={t("admin.rt_hinweis_karta")} label={t("tipp.was_ist", { name: t("admin.app_gen_strecken_titel") })} />
+        <Tipp text={t("admin.rt_hinweis_plan")} label={t("tipp.was_ist", { name: t("admin.app_gen_strecken_titel") })} />
       </div>
       <div className="a-kacheln a-kacheln-2">
         <div className="a-kachel">
           <span className="a-leise">{t("admin.app_gen_strecken_titel")}</span>
-          <b>{rute ? fmtZahl(rute.length) : "…"}</b>
-          <span className="a-leise">{karta.naziv}</span>
+          <b>{stanje ? fmtZahl(stanje.rute) : "…"}</b>
+          <span className="a-leise">{naziv ?? karta}</span>
         </div>
         <div className="a-kachel">
-          <span className="a-leise">{t("admin.rt_netz")}</span>
-          <b>{fmtZahl(netz.orte.length)}</b>
-          <span className="a-leise">{t("admin.app_gen_netz", { orte: fmtZahl(netz.orte.length), kanten: fmtZahl(netz.kanten.length) })}</span>
+          <span className="a-leise">{t("admin.rt_plan")}</span>
+          <b>{stanje ? (stanje.plan_dana ? `${datum(stanje.plan_od)} – ${datum(stanje.plan_do)}` : t("admin.rt_plan_leer")) : "…"}</b>
+          <span className="a-leise">{stanje ? t("admin.rt_plan_h", { n: fmtZahl(stanje.plan_od_danas), heute: datum(stanje.heute) }) : ""}</span>
         </div>
       </div>
 
       {meldung && !wahl && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
 
-      {/* složi N ruta (generator, iza postojećih šifri) */}
+      {/* gumb 1: obriši rute */}
+      <div className="a-zeile">
+        <button type="button" className="a-knopf" disabled={laeuft || !stanje?.rute} onClick={() => void loeschen()}>
+          {t("admin.rt_loeschen_knopf")}
+        </button>
+      </div>
+
+      {/* gumb 2: složi rute – od datuma, broj dana, pregazi dane bez vožnji */}
       <div className="a-filter">
         <label>
-          <span>{t("admin.rt_erzeugen_label")}</span>
-          <input className="a-schmal" type="number" min={1} max={500} value={anzahl} onChange={(e) => setAnzahl(Math.min(500, Math.max(1, Number(e.target.value) || 1)))} />
+          <span>{t("admin.rt_od")}</span>
+          <input type="date" value={od} onChange={(e) => setOd(e.target.value)} />
+        </label>
+        <label>
+          <span>{t("admin.rt_dana")}</span>
+          <input className="a-schmal" type="number" min={1} max={400} value={dana} onChange={(e) => setDana(Math.min(400, Math.max(1, Number(e.target.value) || 1)))} />
+        </label>
+        <label className="a-zeile">
+          <input type="checkbox" checked={pregazi} onChange={(e) => setPregazi(e.target.checked)} /> {t("admin.rt_pregazi")}
+          <Tipp text={t("admin.rt_pregazi_tipp")} label={t("tipp.was_ist", { name: t("admin.rt_pregazi") })} />
         </label>
         <div className="a-zeile-rechts">
-          <button type="button" className="a-knopf haupt" disabled={laeuft || !netz.orte.length} onClick={erzeugen}>
+          <button type="button" className="a-knopf haupt" disabled={laeuft || !od || !netz.orte.length} onClick={() => void erzeugen()}>
             {t("admin.rt_erzeugen_knopf")}
           </button>
           <button
@@ -200,10 +271,10 @@ function RutenDerKarte({ karta }: { karta: KartaZeile }) {
       {/* nova ruta u prozoru s kartom */}
       {wahl && (
         <RutenKarte
-          karta={karta.kod}
+          karta={karta}
           netz={netz}
           a={wahl}
-          titel={t("admin.rt_neu_titel", { karta: karta.naziv })}
+          titel={t("admin.rt_neu_titel", { karta: naziv ?? karta })}
           laeuft={laeuft}
           fehler={meldung?.fehler ? meldung.text : null}
           ort={ort}
@@ -216,7 +287,7 @@ function RutenDerKarte({ karta }: { karta: KartaZeile }) {
       {/* postojeća ruta na karti (samo prikaz) */}
       {ansicht && (
         <RutenKarte
-          karta={karta.kod}
+          karta={karta}
           netz={netz}
           a={{ von: ansicht.von, ziel: ansicht.ziel, seed: "", alt: ansicht.ids, vorschlag: null }}
           titel={t("admin.rt_ansicht_titel", { kod: ansicht.kod })}
@@ -248,8 +319,16 @@ export default function Rute() {
         if (k.error) throw k.error;
         const liste = (k.data ?? []) as KartaZeile[];
         setKarten(liste);
+        // 16. 12. 2026 (Kresimir): iz čarobnjaka Nova karta dolazi ?karta=IE – ta karta ima prednost pred igrom iz zaglavlja
+        const izAdrese = new URLSearchParams(window.location.search).get("karta")?.toUpperCase();
         const vonSpiel = (i.data as { karta?: string } | null)?.karta;
-        setKarta(vonSpiel && liste.some((x) => x.kod === vonSpiel) ? vonSpiel : (liste.find((x) => x.aktiv) ?? liste[0])?.kod ?? "");
+        setKarta(
+          izAdrese && liste.some((x) => x.kod === izAdrese)
+            ? izAdrese
+            : vonSpiel && liste.some((x) => x.kod === vonSpiel)
+              ? vonSpiel
+              : (liste.find((x) => x.aktiv) ?? liste[0])?.kod ?? "",
+        );
       })
       .catch((e) => aktiv && setFehler(aktionFehler(e)));
     return () => {
@@ -280,7 +359,7 @@ export default function Rute() {
           </label>
         </div>
       )}
-      {k && <RutenDerKarte key={k.kod} karta={k} />}
+      {k && <RutenDerKarte key={k.kod} karta={k.kod} naziv={k.naziv} />}
     </Gruppe>
   );
 }

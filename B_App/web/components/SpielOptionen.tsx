@@ -11,7 +11,7 @@ export function SpielOptionen({ liste, name, aus }: { liste: SpielInfo[]; name: 
   const abc = (l: SpielInfo[]) => [...l].sort((a, b) => name(a).localeCompare(name(b)));
   const gruppen: [string, SpielInfo[]][] = [
     [t("liga.gruppe_meine"), liste.filter((s) => meine.has(s.id))],
-    [t("razina.zajednicko"), abc(liste.filter((s) => !meine.has(s.id) && s.razina === "zajednicko"))],
+    [t("razina.zajednicko"), abc(liste.filter((s) => !meine.has(s.id) && s.razina === "ko"))],
     [t("razina.ir"), abc(liste.filter((s) => !meine.has(s.id) && s.razina === "ir"))],
     [t("liga.gruppe_laender"), abc(liste.filter((s) => !meine.has(s.id) && (s.razina ?? "nac") === "nac"))],
   ];

@@ -25,7 +25,7 @@ type Daten = { igre: Igra[]; karte: Karta[]; jezici: Jezik[]; izvori: { id: stri
 type Meldung = { text: string; fehler?: boolean };
 
 const zahl = (v: string) => (v.trim() === "" ? NaN : Number(v.replace(",", ".")));
-const razinaText = (r: string) => t(r === "zajednicko" ? "admin.ed_ebene_zaj" : r === "ir" ? "admin.ed_ebene_ir" : "admin.ed_ebene_nac"); // 87-08
+const razinaText = (r: string) => t(r === "ko" ? "admin.ed_ebene_zaj" : r === "ir" ? "admin.ed_ebene_ir" : "admin.ed_ebene_nac"); // 87-08
 const quelleText = (q: Quelle) => `${q.quelle} · ed_${q.izdanje}`;
 
 // 77-09: greške baze razumljivo (dvostruka igra, broj dana, karta bez jezika), ostalo kao i drugdje
@@ -333,7 +333,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
   const [naziv, setNaziv] = useState("");
   // 87-08: razina – zajednička igra smije imati istu kartu i jezik kao nacionalna; IR karta je uvijek „ir“
   const [razinaIzbor, setRazina] = useState("nac");
-  const razina = karta.startsWith("IR-") ? "ir" : karta.startsWith("KO-") ? "zajednicko" : razinaIzbor; // 87-14a: kontinent = zajednička
+  const razina = karta.startsWith("IR-") ? "ir" : karta.startsWith("KO-") ? "ko" : razinaIzbor; // 87-14a: kontinent = zajednička
   const doppelt = !!karta && !!jezik && p.d.igre.some((x) => x.karta === karta && x.jezik === jezik && x.razina === razina);
   return (
     <details className="a-karte a-test">
@@ -372,7 +372,7 @@ function IgraNeu(p: { d: Daten; laeuft: boolean; anlegen: (karta: string, jezik:
               <span>{t("admin.ed_ebene")}</span>
               <select value={razinaIzbor} onChange={(e) => setRazina(e.target.value)}>
                 <option value="nac">{t("admin.ed_ebene_nac")}</option>
-                <option value="zajednicko">{t("admin.ed_ebene_zaj")}</option>
+                <option value="ko">{t("admin.ed_ebene_zaj")}</option>
               </select>
             </label>
           )}

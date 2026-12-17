@@ -40,8 +40,9 @@ export default function Gruppen() {
   useEffect(() => {
     setJezik("");
     setJezici([]);
-    rpc<{ dodatni: string[] }>("admin_izvor_jezici", { p_id: zg })
-      .then((x) => setJezici(x.dodatni ?? []))
+    // 16. 12. 2026: jezici iz admin_stanje (bez brojanja; admin_izvor_jezici broji prijevode i pucao je na statement_timeout)
+    rpc<{ jezici: Record<string, string[]> }>("admin_stanje")
+      .then((x) => setJezici((x.jezici[zg] ?? []).slice(1)))
       .catch(() => setJezici([]));
   }, [zg]);
   const laden = useCallback(() => {

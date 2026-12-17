@@ -19,6 +19,15 @@ type HeuteDaten = {
   zahlen: { aktive: number; fahrten: number; duelle: number; antworten: number };
 };
 
+type VorratSpiel = {
+  id: string; name: string; aktiv: boolean; razina: string | null; karta: string | null; duel_jezik: string | null;
+  plan_bis: string | null; katalog: { pakete_frei: number }; duell: { aktiv: number }[];
+};
+// 16. 12. 2026 (Kresimir: 50+ nacionalnih igara): razine redom; zadaci rasporeda i zaliha grupirani po razini
+const RAZINE = ["ko", "ir", "nac"] as const;
+const razinaVon = (x: VorratSpiel) => (RAZINE as readonly string[]).includes(x.razina ?? "") ? (x.razina as (typeof RAZINE)[number]) : "nac";
+const PRAG = 14; // dana – ispod toga crveno (odluka Kresimira 8. 12. 2026)
+
 const TAG_MS = 86_400_000;
 const tageBis = (von: string, bis: string) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.parse(`${von}T12:00:00Z`)) / TAG_MS);
 const datum = (d: string) => fmtDatum(`${d}T12:00:00Z`, { day: "numeric", month: "long" });
@@ -60,24 +69,72 @@ export default function Heute() {
   const [d, setD] = useState<HeuteDaten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   // 73-10 / 78-01: rokovi zalihe (raspored, slobodni paketi, duel) za SVE aktivne igre (admin_bestand bez igre) – kartica Zaliha ukinuta
-  const [best, setBest] = useState<{ heute: string; spiele: { id: string; name: string; aktiv: boolean; plan_bis: string | null; katalog: { pakete_frei: number }; duell: { aktiv: number }[] }[] } | null>(null);
+  // 16. 12. 2026: po razini (kontinent / Interrail / nacionalno), jezik duela iz duel_jezik
+  const [best, setBest] = useState<{ heute: string; spiele: VorratSpiel[] } | null>(null);
+  // 16. 12. 2026 (Kresimir): bez upita pri otvaranju – pokazuje se snimka (admin_stanje_danas), „Osvježi stanje“ broji iznova
+  // (admin_stanje_snimi_danas = admin_heute + admin_vorrat)
+  type Snimka = { podaci: { heute: HeuteDaten; vorrat: NonNullable<typeof best> }; snimljeno: string } | null;
+  const [snimljeno, setSnimljeno] = useState<string | null>(null);
+  const [nema, setNema] = useState(false);
+  const [snima, setSnima] = useState(false);
+  const primijeni = (x: Snimka) => {
+    setNema(!x);
+    setD(x?.podaci.heute ?? null);
+    setBest(x?.podaci.vorrat ?? null);
+    setSnimljeno(x?.snimljeno ?? null);
+  };
   useEffect(() => {
     let weg = false;
     setD(null);
-    rpc<HeuteDaten>("admin_heute", { p_spiel: spiel || null })
-      .then((x) => !weg && setD(x))
+    setNema(false);
+    rpc<Snimka>("admin_stanje_danas", { p_spiel: spiel || null })
+      .then((x) => !weg && primijeni(x))
       .catch((e) => !weg && setFehler(e instanceof Error ? e.message : String(e)));
-    rpc<NonNullable<typeof best>>("admin_vorrat") // 78: admin_bestand traje > 8 s
-      .then((x) => !weg && setBest(x))
-      .catch(() => !weg && setBest(null));
-    offenNeu();
     return () => {
       weg = true;
     };
-  }, [spiel, offenNeu]);
+  }, [spiel]);
+  async function osvjezi() {
+    setSnima(true);
+    setFehler(null);
+    try {
+      primijeni(await rpc<Snimka>("admin_stanje_snimi_danas", { p_spiel: spiel || null }));
+      offenNeu();
+    } catch (e) {
+      setFehler(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSnima(false);
+    }
+  }
+  const knopf = (
+    <div className="a-werkzeuge">
+      <span className="a-leise a-klein">{snimljeno ? t("admin.st_vom", { datum: zeit(snimljeno) }) : nema ? t("admin.st_nema") : ""}</span>
+      <Tipp text={t("admin.st_danas_h")} label={t("tipp.was_ist", { name: t("admin.st_osvjezi") })} />
+      <div className="a-zeile-rechts">
+        <button type="button" className="a-knopf" disabled={snima} onClick={() => void osvjezi()}>
+          {snima ? t("allgemein.laedt") : t("admin.st_osvjezi")}
+        </button>
+      </div>
+    </div>
+  );
 
-  if (fehler) return <p className="a-meldung">{fehler}</p>;
-  if (!d) return <p className="a-leise">{t("allgemein.laedt")}</p>;
+  if (fehler)
+    return (
+      <div className="a-seite">
+        {knopf}
+        <p className="a-meldung">{fehler}</p>
+      </div>
+    );
+  if (!d)
+    return (
+      <div className="a-seite">
+        <div className="a-titel">
+          <h1>{t("admin.app_heute")}</h1>
+        </div>
+        {knopf}
+        {!nema && <p className="a-leise">{t("allgemein.laedt")}</p>}
+      </div>
+    );
   const s = semafor(d);
   // zahl: broj (odgovori, dani); 0 dana = „heute“
   const zadaci: { href: string; zahl: number; tage?: boolean; farbe: string; titel: string; info: string }[] = [];
@@ -98,17 +155,21 @@ export default function Heute() {
       titel: t("admin.app_aufgabe_partner", { name: p.name }),
       info: t("admin.app_aufgabe_partner_info", { fahrzeug: t(`fahrzeug.${p.fahrzeug}` as Parameters<typeof t>[0]), spiel: spielName(p.spiel), datum: datum(p.bis) }),
     });
-  // 78-01: zadatak „raspored“ za svaku aktivnu igru (ne samo izabranu)
-  for (const x of best?.spiele.filter((y) => y.aktiv !== false) ?? []) {
-    const pt = Math.max(x.plan_bis ? tageBis(best!.heute, x.plan_bis) : 0, 0);
-    if (pt < 30)
-      zadaci.push({
-        href: "/inhalte/spielplan/",
-        zahl: pt,
-        farbe: pt < 14 ? "rot" : "grau",
-        titel: tn("admin.app_aufgabe_plan", pt) + (best!.spiele.length > 1 ? ` · ${x.name}` : ""),
-        info: x.plan_bis ? t("admin.app_aufgabe_plan_info", { datum: datum(x.plan_bis) }) : t("admin.app_bs_plan_leer"),
-      });
+  // 78-01: zadatak „raspored“ za aktivne igre; 16. 12.: jedan zadatak po razini (broj = najkraći raspored u danima)
+  const aktivne = best?.spiele.filter((y) => y.aktiv !== false) ?? [];
+  const planT = (x: VorratSpiel) => Math.max(x.plan_bis ? tageBis(best!.heute, x.plan_bis) : 0, 0);
+  for (const r of RAZINE) {
+    const igre = aktivne.filter((x) => razinaVon(x) === r);
+    const kratki = igre.filter((x) => planT(x) < 30).sort((a, b) => planT(a) - planT(b));
+    if (!kratki.length) continue;
+    const min = kratki[0];
+    zadaci.push({
+      href: "/inhalte/spielplan/",
+      zahl: planT(min),
+      farbe: planT(min) < PRAG ? "rot" : "grau",
+      titel: t("admin.vr_aufgabe", { razina: t(`admin.vr_razina_${r}`), n: fmtZahl(kratki.length), von: fmtZahl(igre.length) }),
+      info: min.plan_bis ? t("admin.vr_aufgabe_info", { igra: min.name, datum: datum(min.plan_bis) }) : `${min.name} · ${t("admin.app_bs_plan_leer")}`,
+    });
   }
 
   return (
@@ -120,6 +181,7 @@ export default function Heute() {
         </span>
         <Tipp text={t("admin.app_tipp_heute")} label={t("tipp.was_ist", { name: t("admin.app_heute") })} />
       </div>
+      {knopf}
 
       <section className={`a-karte a-system ${s.stufe}`} aria-labelledby="a-h-system">
         <span className="a-ampel" aria-hidden="true" />
@@ -153,31 +215,54 @@ export default function Heute() {
       </section>
 
       {/* 73-10: dva roka zalihe po igri; ispod 14 dana upozorenje (prag: odluka Kresimira 8. 12. 2026) */}
-      {best && best.spiele.some((x) => x.aktiv !== false) && (
+      {/* 16. 12. 2026: jedna tablica po razini, jedan redak po igri (raspored · slobodni paketi · duel) – ne lomi se kod 50+ igara */}
+      {aktivne.length > 0 && (
         <section aria-labelledby="a-h-bestand" className="a-block">
-          <h2 id="a-h-bestand">{t("admin.app_bestand")}</h2>
-          <div className="a-kacheln">
-            {best.spiele
-              .filter((x) => x.aktiv !== false)
-              .flatMap((x) => {
-                const planT = x.plan_bis ? tageBis(best.heute, x.plan_bis) : -1;
-                const name = best.spiele.length > 1 ? ` · ${x.name}` : "";
-                return [
-                  <Link key={`${x.id}-p`} href="/inhalte/spielplan/" className="a-karte a-kachel">
-                    <span className="a-leise">{t("admin.app_bs_plan")}{name}</span>
-                    <b className={planT < 14 ? "a-warn" : undefined}>{planT < 0 ? "–" : tn("admin.app_bs_tage", planT)}</b>
-                  </Link>,
-                  <Link key={`${x.id}-k`} href="/inhalte/pakete/" className="a-karte a-kachel">
-                    <span className="a-leise">{t("admin.app_bs_katalog")}{name}</span>
-                    <b className={x.katalog.pakete_frei < 14 ? "a-warn" : undefined}>{tn("admin.app_bs_tage", x.katalog.pakete_frei)}</b>
-                  </Link>,
-                  <div key={`${x.id}-d`} className="a-karte a-kachel">
-                    <span className="a-leise">{t("admin.app_bs_duell")}{name}</span>
-                    <b>{fmtZahl((x.duell ?? []).reduce((n, y) => n + Number(y.aktiv), 0))}</b>
-                  </div>,
-                ];
-              })}
+          <div className="a-werkzeuge">
+            <h2 id="a-h-bestand">{t("admin.app_bestand")}</h2>
+            <Tipp text={t("admin.vr_tipp")} label={t("tipp.was_ist", { name: t("admin.app_bestand") })} />
           </div>
+          {RAZINE.map((r) => {
+            const igre = aktivne.filter((x) => razinaVon(x) === r);
+            if (!igre.length) return null;
+            return (
+              <div key={r} className="a-karte a-stapel">
+                <h3 className="a-zwischentitel">
+                  {t(`admin.vr_razina_${r}`)} <span className="a-leise a-klein">{fmtZahl(igre.length)}</span>
+                </h3>
+                <div className="a-tab-scroll">
+                  <table className="a-tab">
+                    <thead>
+                      <tr>
+                        <th style={{ textAlign: "left" }}>{t("admin.vr_igra")}</th>
+                        <th>{t("admin.vr_plan")}</th>
+                        <th>{t("admin.vr_pakete")}</th>
+                        <th>{t("admin.vr_duel")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {igre.map((x) => {
+                        const pt = x.plan_bis ? tageBis(best!.heute, x.plan_bis) : -1;
+                        const duel = (x.duell ?? []).reduce((n, y) => n + Number(y.aktiv), 0);
+                        return (
+                          <tr key={x.id}>
+                            <td style={{ textAlign: "left" }}>
+                              <Link href={`/carobnjaci/${r}/${x.karta ? `?karta=${encodeURIComponent(x.karta)}` : ""}`}>{x.name}</Link>
+                            </td>
+                            <td className={pt < PRAG ? "a-warn" : undefined}>{pt < 0 ? "–" : tn("admin.app_bs_tage", pt)}</td>
+                            <td className={x.katalog.pakete_frei < PRAG ? "a-warn" : undefined}>{tn("admin.app_bs_tage", x.katalog.pakete_frei)}</td>
+                            <td className={duel === 0 ? "a-warn" : undefined}>
+                              <span className="a-leise">{x.duel_jezik ?? "–"}</span> {fmtZahl(duel)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })}
         </section>
       )}
 

@@ -10,9 +10,9 @@ import Pozadina, { useLandFarben } from "./Pozadina";
 import { VodicHost } from "./Vodic";
 import { Willkommen } from "./Willkommen";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, spieleSetzen, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpiele, meineSpieleSetzen, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineGeaendert, meineSpiele, meineSpieleSetzen, sucheljeZa, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
@@ -153,13 +153,23 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
       await igrenListeLaden();
       const ziel = id === null ? ligaAusUrl(window.location.pathname, window.location.search) : id || LIGEN[0]?.id || "";
       const [l] = await Promise.all([ligaLaden(ziel), igrenLaden()]);
-      await spracheBereit(l.info.sprache, l.info.sprachen); // 44-01: jezik sučelja i jezik igre prije prvog prikaza; 84-01: sučelje samo iz jezika igre
-      await ortsSpracheLaden(l, uiSprache()); // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja
+      // 44-01: jezik sučelja i jezik igre prije prvog prikaza; 84-01: sučelje samo iz jezika igre; 16. 12.: KO / IR – jezici nacionalne igre igrača
+      const su = sucheljeZa(l.info);
+      await spracheBereit(su.sprache, su.sprachen);
+      // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja; 16. 12.: jezik koji se stvarno pokazuje (izbor ili jezik nacionalne igre) –
+      // prazan izbor („kao igra“) je na KO / IR ostavljao jezik karte (KO-EU: engleski)
+      await ortsSpracheLaden(l, uiSprache() || su.sprache || "");
       await tageLaden(l.id, l.D).catch(() => {}); // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
       eigeneMerken(l.id); // 89: prva igra = zemlja igrača (zadane tri igre)
       igraMerken(l.id); // 77-08: igra u profil (jezik duela)
+      // 16. 12. 2026: otvorena nacionalna igra je zemlja igrača – nova trojka (KO · IR · zemlja) odmah lokalno i u profil (duel, Erfolgi)
+      const nove = meineGeaendert();
+      if (nove) {
+        meineSpieleSetzen(nove);
+        if (SERVER_AKTIV) spieleSetzen(nove).catch(() => {});
+      }
       setFehler(null);
       setLiga(l.id);
       if (adresse) adresseSetzen(l);

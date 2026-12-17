@@ -6,7 +6,7 @@
 //                         lokalna pitanja s 3 najčešća odgovora (O5); indeksira se tek nakon prvog trokuta (O8, index iz baze)
 // Napomena na stranici: brojke su iz igre, nisu putnici Deutsche Bahna.
 import { t as T, aktuelleSprache, sprachName, type TextKey } from "./texte";
-import { aktuelleKarta, bahnhofBasis, kartaVon } from "./sprachpfad";
+import { aktuelleIgra, aktuelleKarta, bahnhofBasis, igraQuery, kartaVon } from "./sprachpfad";
 import { inhalt as sadrzaj, spiele as SPIELE, type SpielInfo } from "./inhalt";
 import { bildSrcset, bildUrl, kmHinweis, datumKurz, datumLang, esc, frageKarte, rahmen, reisenBasis, slug, zahl, zelle, type Frage, type Umgebung, type Zelle } from "./seiten";
 
@@ -37,12 +37,25 @@ function landName(k: string): string {
   const n = T(key);
   return n === key ? k : n;
 }
+function landName2(k: string): string {
+  const key = `land.${k}` as TextKey;
+  const n = T(key);
+  return n === key ? k : n;
+}
 const TYP: Record<string, TextKey> = { metropole: "bahnhof.typ_metropole", grossstadt: "bahnhof.typ_grossstadt", stadt: "bahnhof.typ_stadt", natur: "bahnhof.typ_natur" };
 const typ = (k: string) => (TYP[k] ? T(TYP[k]) : k);
 
 export const istBahnhof = (id: string) => !!O()[id];
 // 73-04 (odluka Kresimira 8. 12. 2026): jedna liga bez imena – gdje se igre razlikuju (više od jedne), razlikuju se po jeziku
-export const ligaName = (s: SpielInfo) => sprachName(s.sprache ?? "de-DE");
+// 16. 12. 2026: igre se razlikuju po NAZIVU kao kartice u igri – zemlja (Kosovo), KO-EU, IR-EXYU (prije jezik: „British English“ za KO-EU)
+export const ligaName = (s: SpielInfo) => {
+  if ((s.razina ?? "nac") === "nac" && s.karta) {
+    const k = `land.${s.karta}` as TextKey;
+    const n = T(k);
+    return n === k ? s.karta : n;
+  }
+  return s.karta ?? sprachName(s.sprache ?? "de-DE");
+};
 // lige u kojima je mjesto (Bundesliga prva)
 export const ligenVon = (id: string) => SPIELE().filter((s) => O()[id]?.s[s.id]);
 const nachbarn = (id: string, spiel: string) =>
@@ -56,7 +69,7 @@ const wikiUrl = (id: string) =>
   O()[id].q
     ? `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${aktuelleSprache().slice(0, 2)}wiki/${O()[id].q}`
     : `https://de.wikipedia.org/wiki/${encodeURIComponent((O()[id].w ?? O()[id].n).replace(/ /g, "_"))}`;
-const link = (id: string) => (O()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/">${esc(O()[id].n)}</a>` : esc(id));
+const link = (id: string) => (O()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/${igraQuery()}">${esc(O()[id].n)}</a>` : esc(id));
 // dan: stranica dana lige (/de/reisen/<datum>/)
 const tagLink = (s: SpielInfo, datum: string): string | null => `${reisenBasis(s)}${datum}/`;
 
@@ -92,8 +105,11 @@ function karte(id: string, s: SpielInfo): string {
 // ---------- /de/bahnhof/{slug}/ ----------
 export function seiteBahnhof(u: Umgebung, id: string, proLiga: Record<string, BahnhofDaten | null>): string {
   const o = O()[id];
-  const land = landName(o.l);
-  const ligen = ligenVon(id).filter((s) => proLiga[s.id]);
+  // 16. 12. 2026: područje = zemlja kolodvora (Kosovo); Njemačka i dalje savezna zemlja (o.l s karte DE) – prije sirova oznaka („X21~“)
+  const land = o.k && o.k !== "DE" ? landName2(o.k) : landName(o.l);
+  // 16. 12. 2026: s ?igra= samo otvorena igra (karta, susjedi, statistika te igre)
+  const sve = ligenVon(id).filter((s) => proLiga[s.id]);
+  const ligen = sve.some((s) => s.id === aktuelleIgra()) ? sve.filter((s) => s.id === aktuelleIgra()) : sve;
   const md = MEDIEN()[id];
   const titel = T("bahnhof.titel", { ort: o.n, land });
   const beschreibung = T("bahnhof.beschreibung", { ort: o.n, text: o.tx ?? T("bahnhof.typ_in_land", { typ: TYP[o.t] ? typ(o.t) : T("bahnhof.ort"), land }) }).slice(0, 300);
@@ -145,11 +161,11 @@ ${felder ? `<tr><td>${esc(T("bahnhof.feld"))}</td><td>${felder}</td></tr>` : ""}
 ${fakten}
 </table>
 ${quellenZeile}
-${ligenVon(id)
+${ligen
   .map((s) => {
     const nb = nachbarn(id, s.id);
     return nb.length
-      ? `<h3>${esc(T("bahnhof.nachbarn"))}${ligenVon(id).length > 1 ? ` · ${esc(ligaName(s))}` : ""}</h3><p>${nb.map((x) => `${link(x.id)} <span class="leise klein">${esc(T("einheit.km", { n: zahl(x.km) }))}</span>`).join(" · ")}</p>`
+      ? `<h3>${esc(T("bahnhof.nachbarn"))}${ligen.length > 1 ? ` · ${esc(ligaName(s))}` : ""}</h3><p>${nb.map((x) => `${link(x.id)} <span class="leise klein">${esc(T("einheit.km", { n: zahl(x.km) }))}</span>`).join(" · ")}</p>`
       : "";
   })
   .join("")}
@@ -233,7 +249,7 @@ ${fragen}`;
     url: `${u.origin}${bahnhofBasis(kartaVon(id))}${slug(id)}/`,
     ...(o.tx ? { description: o.tx } : {}),
     geo: { "@type": "GeoCoordinates", latitude: o.lat, longitude: o.lon },
-    address: { "@type": "PostalAddress", addressRegion: land, addressCountry: ligenVon(id)[0]?.land ?? "DE" },
+    address: { "@type": "PostalAddress", addressRegion: land, addressCountry: o.k ?? ligenVon(id)[0]?.land ?? "DE" },
     sameAs: [wikiUrl(id)],
     ...(md?.bild ? { image: md.bild.src.startsWith("http") ? md.bild.src : `${u.origin}${md.bild.src}` } : {}),
   };

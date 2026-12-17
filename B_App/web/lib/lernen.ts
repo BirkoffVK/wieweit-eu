@@ -20,7 +20,7 @@ export type LernBegriff = {
   s: Partial<Record<Sprache, LernSatz[]>>;
   b?: Partial<Record<Sprache, { text: string; ablenker: string[] }>>; // opis pojma (Sprint 55): tekst + 3 šifre distraktora
 };
-export type LernStation = { id: string; linie: string; zone: string; nr: number; kods: string[]; ort: Partial<Record<Sprache, string>> }; // ort: id grada u zemlji ciljnog jezika
+export type LernStation = { id: string; linie: string; zone: string; nr: number; kods: string[] }; // 94-07: bez grada (ime stanice s karte jezika)
 export type LernDaten = { linien: { id: string }[]; stationen: LernStation[]; begriffe: LernBegriff[] }; // ime linije: lernen.linie_<id>
 
 export type WortStand = { k: number; f: string; r: number; x: number }; // kutija, na redu (YYYY-MM-DD), točno, krivo

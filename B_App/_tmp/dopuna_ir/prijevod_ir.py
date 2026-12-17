@@ -21,7 +21,33 @@ REG['exyu'] = ('hr-EXYU', 'hr', 'EXYU (former Yugoslavia: HR, RS, BA, SI, ME, MK
     'sl': 'Slovenian (questions start with "Navedi"/"Naštej"); translate common nouns (plants, animals, dishes, objects, games) into Slovenian, keep proper names and brands; never leave Croatian common nouns',
     'mk': 'Macedonian in CYRILLIC script; translate common nouns into Macedonian, write proper names in Macedonian Cyrillic transliteration; add the Latin original as alias for brands and foreign names; never leave Croatian words or Latin script as the name',
     'sq': 'Albanian as used in Kosovo; translate common nouns (plants, animals, dishes, objects, games) into Albanian, keep proper names and brands; never leave Croatian common nouns'})
-IZVOR_IME = {'it': 'Italian', 'de': 'German', 'hr': 'Croatian'}
+REG['v4'] = ('pl-V4', 'pl', 'V4 + Ukraine (PL, CZ, SK, HU, UA)', {
+    'cs': 'Czech; translate common nouns (plants, animals, dishes, objects, games) into Czech, use the usual Czech form of places and historical names (Varšava, Krakov), keep proper names and brands; never leave Polish common nouns',
+    'sk': 'Slovak; translate common nouns (plants, animals, dishes, objects, games) into Slovak, use the usual Slovak form of places and historical names (Varšava, Krakov), keep proper names and brands; never leave Polish common nouns',
+    'hu': 'Hungarian; translate common nouns (plants, animals, dishes, objects, games) into Hungarian, use the usual Hungarian form of places and historical names (Varsó, Krakkó), keep proper names and brands; never leave Polish common nouns',
+    'uk': 'Ukrainian in CYRILLIC script; translate common nouns into Ukrainian, write places and people in their usual Ukrainian Cyrillic form; never leave Polish words or Latin script as the name (brands written in Latin may stay Latin)'})
+REG['iber'] = ('es-IBER', 'es', 'IBER (Spain, Portugal, Andorra, Gibraltar)', {
+    'pt': 'European Portuguese (Portugal); translate common nouns (plants, animals, dishes, objects, games) into Portuguese, use the usual Portuguese form of places and historical names (Sevilha, Corunha), keep proper names and brands; never leave Spanish common nouns',
+    'en': 'British English as used in Gibraltar (questions start with "Name"); translate common nouns into English, use the usual English form of places and historical names (Seville, Corunna), keep proper names, brands and Spanish dish names that English speakers use (paella, tapas); never leave Spanish common nouns'})
+REG['benelux'] = ('nl-BENELUX', 'nl', 'BENELUX (Netherlands, Belgium, Luxembourg)', {
+    'fr': 'French as used in Belgium and Luxembourg; translate common nouns (plants, animals, dishes, objects, games) into French, use the usual French form of places and historical names (Anvers, Bois-le-Duc, Malines), keep proper names and brands; never leave Dutch common nouns',
+    'de': 'Standard German as used in Luxembourg and East Belgium; translate common nouns (plants, animals, dishes, objects, games) into German, use the usual German form of places and historical names (Antwerpen, Lüttich, Herzogenbusch), keep proper names and brands; never leave Dutch common nouns',
+    'lb': 'Luxembourgish (Lëtzebuergesch, current official spelling); translate common nouns (plants, animals, dishes, objects, games) into Luxembourgish, use the usual Luxembourgish form of places (Lëtzebuerg, Esch-Uelzecht), keep proper names and brands; never leave Dutch common nouns'})
+REG['nord'] = ('sv-NORD', 'sv', 'NORD (Nordic and Baltic countries: SE, NO, DK, FI, IS, EE, LV, LT)', {
+    'nb': 'Norwegian Bokmål; translate common nouns (plants, animals, dishes, objects, games) into Norwegian, use the usual Norwegian form of places and historical names, keep proper names and brands; never leave Swedish common nouns',
+    'da': 'Danish; translate common nouns (plants, animals, dishes, objects, games) into Danish, use the usual Danish form of places and historical names, keep proper names and brands; never leave Swedish common nouns',
+    'fi': 'Finnish; translate common nouns (plants, animals, dishes, objects, games) into Finnish, use the usual Finnish form of places and historical names (Tukholma, Kööpenhamina), keep proper names and brands; never leave Swedish common nouns',
+    'is': 'Icelandic; translate common nouns (plants, animals, dishes, objects, games) into Icelandic, use the usual Icelandic form of places and historical names (Stokkhólmur, Kaupmannahöfn), keep proper names and brands; never leave Swedish common nouns',
+    'et': 'Estonian; translate common nouns (plants, animals, dishes, objects, games) into Estonian, use the usual Estonian form of places and historical names (Stockholm, Kopenhaagen), keep proper names and brands; never leave Swedish common nouns',
+    'lv': 'Latvian; translate common nouns (plants, animals, dishes, objects, games) into Latvian, use the usual Latvian form of places and people (Stokholma, Kopenhāgena; Latvian spelling of foreign personal names with the original as alias), keep brands; never leave Swedish common nouns',
+    'lt': 'Lithuanian; translate common nouns (plants, animals, dishes, objects, games) into Lithuanian, use the usual Lithuanian form of places and people (Stokholmas, Kopenhaga; Lithuanian form of foreign personal names with the original as alias), keep brands; never leave Swedish common nouns'})
+IZVOR_IME = {'nl': 'Dutch', 'es': 'Spanish', 'it': 'Italian', 'de': 'German', 'hr': 'Croatian', 'pl': 'Polish', 'sv': 'Swedish'}
+ED = '03' if sys.argv[2] in ('v4', 'iber', 'benelux', 'nord') else '02'   # V4: izdanje 03 (16. 12.)
+UP_PIT = """You translate quiz questions of the Interrail game "V4 + Ukraine" from Polish into Ukrainian (Cyrillic). Each question has its code, the question
+and the rules ("what counts"). Translate both naturally, as a Ukrainian quiz would say it (question starts with "Назви"). Keep the meaning and limits exactly.
+Output (only this, one line per question, tab between fields):
+<code>\t<question>\t<rules>
+"""
 cmd, reg = sys.argv[1], sys.argv[2]
 zg, jez, ime, prev = REG[reg]
 D = OV / reg / 'prijevod'
@@ -36,8 +62,23 @@ Q\\t<code>
 """
 
 
-def novi():
+def novi(j=None):
     """Novi odgovori (dopuna) iz sql_ir: spojeno.json + max.json → isti kodovi kao u bazi."""
+    if reg in ('iber', 'benelux', 'nord'):   # novi iz upisa 17. 12. (sql_<reg>.mjs → upis_novi.json)
+        po = {}
+        for x in json.loads((OV / reg / 'upis_novi.json').read_text(encoding='utf-8')):
+            po.setdefault(x['f'], []).append({'nr': x['c'].rsplit('_', 1)[1], 'name': x['n'], 'aliase': (x['a'] or [])[:5]})
+        return po
+    if reg == 'v4':   # cs/sk/hu: novi iz upisa 16. 12.; uk: cijela liga (ukrajinski još nema)
+        po = {}
+        if j == 'uk':
+            for x in json.loads((OV / 'v4' / 'uk_sve.json').read_text(encoding='utf-8')):
+                po.setdefault(x['f'], []).append({'nr': x['c'].rsplit('_', 1)[1], 'name': x['n'], 'aliase': (x['a'] or [])[:5]})
+        else:
+            fx = OV / 'v4' / 'fali_csskhu.json'   # 14. 12. Sonnet produljenje bez cs/sk/hu
+            for x in json.loads((OV / 'v4' / 'upis_novi.json').read_text(encoding='utf-8')) + (json.loads(fx.read_text(encoding='utf-8')) if fx.exists() else []):
+                po.setdefault(x['f'], []).append({'nr': x['c'].rsplit('_', 1)[1], 'name': x['n'], 'aliase': x['a']})
+        return po
     d = json.loads((OV / reg / ('konacno.json' if reg in ('dach', 'exyu') else 'spojeno.json')).read_text(encoding='utf-8'))
     mx = json.loads((OV / reg / 'max.json').read_text(encoding='utf-8'))
     po = {}
@@ -72,10 +113,16 @@ def kljuc():
 
 
 def posalji():
-    po = novi()
     fr = {p['code']: p['frage'] for p in json.loads((OV / reg / 'poznatost' / 'ulaz.json').read_text(encoding='utf-8'))}
     req = []
+    if reg == 'v4' and '--fali' not in sys.argv:   # pitanja na ukrajinski
+        pit = json.loads((OV / reg / 'poznatost' / 'ulaz.json').read_text(encoding='utf-8'))
+        for k in range(0, len(pit), 20):
+            txt = '\n'.join(f'{p["code"]}\t{p["frage"]}\t{p["grenzen"]}' for p in pit[k:k + 20])
+            req.append({'custom_id': f'ukpit__{k // 20 + 1:03d}', 'params': {'model': MODEL, 'max_tokens': 16000, 'output_config': {'effort': 'low'},
+                        'system': UP_PIT, 'messages': [{'role': 'user', 'content': txt}]}})
     for j, opis in prev.items():
+        po = novi(j)
         gotovo = ima(j) if '--fali' in sys.argv else {}
         paket, n, k = [], 0, 0
         kod = [c for c in po if any(f'{c}_{x["nr"]}' not in gotovo for x in po[c])]
@@ -85,7 +132,7 @@ def posalji():
                     k += 1
                     txt = '\n\n'.join(f'Q\t{cc}\t{fr.get(cc, "")}\n' + '\n'.join(
                         f'{x["nr"]}\t{x["name"]}\t{"; ".join(x["aliase"])}' for x in po[cc] if f'{cc}_{x["nr"]}' not in gotovo) for cc in paket)
-                    req.append({'custom_id': f'{j}__{"f" if "--fali" in sys.argv else ""}{k:03d}', 'params': {
+                    req.append({'custom_id': f'{j}__{"f" + datetime.datetime.now().strftime("%H%M%S") if "--fali" in sys.argv else ""}{k:03d}', 'params': {
                         'model': MODEL, 'max_tokens': 32000, 'output_config': {'effort': 'low'},
                         'system': UP.format(izvor=IZVOR_IME[jez], jezik=opis, regija=ime), 'messages': [{'role': 'user', 'content': txt}]}})
                 paket, n = [], 0
@@ -145,8 +192,8 @@ def preuzmi():
 
 
 def tsv():
-    po = novi()
     for j in prev:
+        po = novi(j)
         tr = ima(j); red, fali = [], 0
         for c, xs in po.items():
             for x in xs:
@@ -158,7 +205,6 @@ def tsv():
 
 
 def sql():
-    po = novi()
     isp = {}
     for j in prev:   # ručni ispravci pregleda: ispravci_<j>.tsv (kod, naziv, aliasi; naziv '-' = izbaci prijevod → odgovor ostaje bez retka)
         f = D / f'ispravci_{j}.tsv'
@@ -166,10 +212,11 @@ def sql():
             for l in f.read_text(encoding='utf-8').splitlines():
                 s = l.split('\t')
                 if len(s) >= 2: isp[(j, s[0])] = (s[1], [a.strip() for a in (s[2] if len(s) > 2 else '').split(';') if a.strip()])
-    pref = f'20261215160000_ir_{reg}_prijevod'
+    pref = f'{ {"v4": "20261216235500", "iber": "20261217032000", "benelux": "20261217042000", "nord": "20261217122000"}.get(reg, "20261215160000")}_ir_{reg}_prijevod'
     for f in MIG.glob(pref + '_*.sql'): f.unlink()
     dijelovi = []
     for j in prev:
+        po = novi(j)
         tr = ima(j); rows = []
         for c, xs in po.items():
             for x in xs:
@@ -182,9 +229,9 @@ def sql():
             data = json.dumps(rows[i:i + 3000], ensure_ascii=False).replace("'", "''")
             dijelovi.append(
                 f"insert into public.katalog_antworten_text (edition, zielgruppe, code, sprache, name, aliase, pv_monat, pv_quelle, pv_hinweis, version, qa)\n"
-                f"select '02', '{zg}', x.c, '{j}', x.n, coalesce(x.a, '{{}}'), i.pv_monat, i.pv_quelle, i.pv_hinweis, 1, '00'\n"
+                f"select '{ED}', '{zg}', x.c, '{j}', x.n, coalesce(x.a, '{{}}'), i.pv_monat, i.pv_quelle, i.pv_hinweis, 1, '00'\n"
                 f"from jsonb_to_recordset('{data}'::jsonb) as x(c text, n text, a text[])\n"
-                f"join public.katalog_antworten_text i on i.edition = '02' and i.zielgruppe = '{zg}' and i.code = x.c and i.sprache = '{jez}'\n"
+                f"join public.katalog_antworten_text i on i.edition = '{ED}' and i.zielgruppe = '{zg}' and i.code = x.c and i.sprache = '{jez}'\n"
                 f"on conflict (edition, zielgruppe, code, sprache) do nothing;\n")
         print(j, len(rows), 'prijevoda')
     fx = D / 'en_popravak.json'
@@ -206,12 +253,12 @@ def sql():
         data = json.dumps(rows, ensure_ascii=False).replace("'", "''")
         dijelovi.append(f"update public.katalog_antworten_text t set name = x.n, aliase = coalesce(x.a, '{{}}'), geaendert = now()\n"
                         f"from jsonb_to_recordset('{data}'::jsonb) as x(c text, n text, a text[])\n"
-                        f"where t.edition = '02' and t.zielgruppe = '{zg}' and t.sprache = 'en' and t.code = x.c;\n")
+                        f"where t.edition = '{ED}' and t.zielgruppe = '{zg}' and t.sprache = 'en' and t.code = x.c;\n")
         print('en popravak', len(rows))
     dijelovi.append(''.join(
         f"update public.katalog_antworten_text t set pv_monat = i.pv_monat, pv_quelle = i.pv_quelle, pv_hinweis = i.pv_hinweis, geaendert = now()\n"
         f"from public.katalog_antworten_text i where i.edition = t.edition and i.zielgruppe = t.zielgruppe and i.code = t.code and i.sprache = '{jez}'\n"
-        f"and t.edition = '02' and t.zielgruppe = '{zg}' and t.sprache = '{j}' and t.pv_monat is distinct from i.pv_monat;\n" for j in prev))
+        f"and t.edition = '{ED}' and t.zielgruppe = '{zg}' and t.sprache = '{j}' and t.pv_monat is distinct from i.pv_monat;\n" for j in prev))
     for i, s in enumerate(dijelovi, 1):
         p = MIG / f'{pref}_{i:02d}.sql'
         p.write_text(f'-- IR {zg}: prijevod dopune (Haiku Batch + pregled Claude) i pv s {jez} na ostale jezike. Generira _tmp/dopuna_ir/prijevod_ir.py\nbegin;\n{s}commit;\n', encoding='utf-8')

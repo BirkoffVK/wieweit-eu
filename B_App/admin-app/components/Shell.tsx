@@ -13,21 +13,21 @@ const pfadNorm = (p: string | null) => (p ?? "/").replace(/\/+$/, "") || "/";
 
 // 78-05 (Kresimir 10. 12. 2026: admin po POSLOVIMA, ne po tablicama): 9 grupa s karticama. Adrese stranica ostaju iste (poveznice ne pucaju);
 // grupu određuje adresa (kartica pripada točno jednoj grupi).
-export type GruppeKey = "heute" | "carobnjaci" | "igre" | "sadrzaj" | "karte" | "jezici" | "moderacija" | "igraci" | "rad";
+export type GruppeKey = "heute" | "carobnjaci" | "igre" | "sadrzaj" | "karte" | "jezici" | "lernen" | "moderacija" | "igraci" | "rad"; // 94-03: Lernen
 export type ReiterEintrag = { href: string; text: TextKey };
 export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: TextKey; reiter: ReiterEintrag[] }[] = [
   { key: "heute", href: "/", text: "admin.app_heute", hilfe: "admin.app_hilfe_heute", reiter: [] },
   {
-    key: "carobnjaci", href: "/inhalte/start/", text: "admin.nv_carobnjaci", hilfe: "admin.nv_hilfe_carobnjaci",
+    key: "carobnjaci", href: "/carobnjaci/ko/", text: "admin.nv_carobnjaci", hilfe: "admin.nv_hilfe_carobnjaci",
     reiter: [
-      { href: "/inhalte/start/", text: "admin.start_tab" }, // Č1 Pokretanje igre
+      { href: "/carobnjaci/ko/", text: "admin.lg_ko_tab" }, // 93-02: KO liga (kontinent)
+      { href: "/carobnjaci/ir/", text: "admin.lg_ir_tab" }, // 93-03: IR lige
+      { href: "/carobnjaci/nac/", text: "admin.lg_nac_tab" }, // 93-04: nacionalne lige (Č1 Pokretanje u _arhiva/admin_2026-12-16/)
+      { href: "/carobnjaci/duel/", text: "admin.dj_tab" }, // 16. 12.: duel i Skretnica po jeziku
       { href: "/carobnjaci/karta/", text: "admin.ka_tab" }, // Č2 Nova karta
-      { href: "/carobnjaci/izvor/", text: "admin.iz_tab" }, // Č3 Novi izvor pitanja
-      { href: "/carobnjaci/izdanje/", text: "admin.izn_tab" }, // Č5 Novo izdanje
-      { href: "/carobnjaci/jezik/", text: "admin.js_tab" }, // Č4 Novi jezik sučelja
+      // 16. 12. 2026 (Kresimir): Č3 Novi izvor i Č5 Novo izdanje uklonjeni (samo ed_03; izvore i prijevode radi Claude) – _arhiva/admin_2026-12-16/;
+      // Č4 jezik sučelja → Jezici, Č8 testni podaci → Rad, Č9 zakup → Igre
       { href: "/inhalte/spielplan/", text: "admin.rsp_tab" }, // Č6 Raspored
-      { href: "/betrieb/testdaten/", text: "admin.app_testdaten" }, // Č8 Testni podaci
-      { href: "/carobnjaci/zakup/", text: "admin.zk_tab" }, // Č9 Novi zakup partnera
     ],
   },
   {
@@ -37,6 +37,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
       { href: "/inhalte/igre/", text: "admin.ig_titel" }, // igre, karte, jezici (matični podaci)
       { href: "/igre/interrail/", text: "admin.ir_tab" }, // 87-03: Interrail regije (razina 2 Vožnje)
       { href: "/betrieb/partner/", text: "admin.app_partner" }, // zakupi po igri
+      { href: "/igre/zakup/", text: "admin.zk_tab" }, // Č9 Novi zakup partnera
     ],
   },
   {
@@ -61,10 +62,11 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
     reiter: [
       { href: "/uebersetzung/sprachen/", text: "admin.sp_titel" },
       { href: "/uebersetzung/oberflaeche/", text: "admin.ui_titel" },
-      { href: "/uebersetzung/", text: "admin.app_ue_batch" },
-      { href: "/uebersetzung/einzeln/", text: "admin.app_ue_einzeln" },
+      { href: "/uebersetzung/jezik/", text: "admin.js_tab" }, // Č4 jezik sučelja (bez prijevoda – prijevod radi Claude)
     ],
   },
+  // 94-03 (Kresimir 16. 12. 2026): Lernen – čarobnjaci za kartu linija po jeziku (Sprint 94)
+  { key: "lernen", href: "/lernen/karta/", text: "admin.nv_lernen", hilfe: "admin.nv_hilfe_lernen", reiter: [{ href: "/lernen/karta/", text: "admin.lk_tab" }] },
   {
     key: "moderacija", href: "/inhalte/antworten/", text: "admin.nv_moderacija", hilfe: "admin.nv_hilfe_moderacija",
     reiter: [
@@ -80,6 +82,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
       { href: "/betrieb/zahlen/", text: "admin.app_zahlen" },
       { href: "/betrieb/regeln/", text: "admin.app_regeln" },
       { href: "/betrieb/system/", text: "admin.app_system" },
+      { href: "/betrieb/testdaten/", text: "admin.app_testdaten" }, // Č8 Testni podaci
     ],
   },
 ];
@@ -145,6 +148,13 @@ function Symbol({ art }: { art: string }) {
       <svg {...p}>
         <path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3-3 5.5-6 7" />
         <path d="M13 21l4-9 4 9M14.5 18h5" />
+      </svg>
+    );
+  // 94-03: Lernen – otvorena knjiga
+  if (art === "lernen")
+    return (
+      <svg {...p}>
+        <path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5M12 6c2-1.5 5-2 8-1.5V19c-3-.5-6 0-8 1.5M12 6v14.5" />
       </svg>
     );
   // 72-12: Rad (betrieb) – ključ za vijke; prije zadana ikona slična suncu kod „Danas“

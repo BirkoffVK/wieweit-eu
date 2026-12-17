@@ -43,7 +43,7 @@ export function useOffeneLigenHeute(aktiv = true): { liga: (typeof LIGEN)[number
 // („–“ ili „83 % ✓“), izabrana kartica istaknuta; dodir = LIGA_EVENT. Izvor meineSpiele(); trenutna igra izvan mojih → četvrta kartica.
 // Stanje dana: server (meineFahrten – današnja vožnja, hin_result.proz) ili lokalno (ergebnisse igre za današnji dan; spremljena vožnja bez % → „✓“).
 // Priprema za 87-09: neobvezno info.razina (zajednicko | ir | nac) – kartice tim redom i s nazivom razine.
-const RAZINE = ["zajednicko", "ir", "nac"] as const;
+const RAZINE = ["ko", "ir", "nac"] as const;
 function lokalProz(id: string, start: string | undefined): number | null {
   try {
     const e = JSON.parse(localStorage.getItem(`wieweit:${id}:ergebnisse`) ?? "{}") as Record<string, { proz?: number }>;
@@ -70,7 +70,7 @@ export function LigaLeiste({ titel = false }: { titel?: boolean }) {
     const proz = server.get(id) ?? lokalProz(id, start);
     return { fertig: proz != null || server.has(id) || heuteGespielt(id, start), proz };
   };
-  const razinaText = { zajednicko: t("razina.zajednicko"), ir: t("razina.ir"), nac: t("razina.nac") };
+  const razinaText = { ko: t("razina.zajednicko"), ir: t("razina.ir"), nac: t("razina.nac") };
   const gefahren = meine.filter((s) => stand(s.id, s.start).fertig).length;
   return (
     <div className="liga-leiste">

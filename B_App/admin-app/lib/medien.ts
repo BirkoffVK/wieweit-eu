@@ -6,6 +6,16 @@ export type Fakten = { datei?: string; einwohner?: number; einwohner_stand?: str
 export type CommonsBild = { autor: string; lizenz: string; lizenz_url: string; seite: string; thumb: string; mime: string };
 
 type Claim = { rank?: string; mainsnak?: { datavalue?: { value?: unknown } }; qualifiers?: Record<string, { datavalue?: { value?: { time?: string } } }[]> };
+// 16. 12. 2026: Wikidata ponekad ima nepostojeći dan („2024-06-31“) – baza odbije cijeli upis; dan se spusti na zadnji dan mjeseca,
+// a nečitljiv datum se izostavi (broj stanovnika ostaje)
+function pravDatum(d: string): string | undefined {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  if (!m) return undefined;
+  const [g, mj, dan] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (mj < 1 || mj > 12) return undefined;
+  const zadnji = new Date(Date.UTC(g, mj, 0)).getUTCDate();
+  return `${m[1]}-${m[2]}-${String(Math.min(Math.max(dan, 1), zadnji)).padStart(2, "0")}`;
+}
 const wert = (c: Claim) => c.mainsnak?.datavalue?.value as Record<string, string> | string | undefined;
 const bester = (cs: Claim[] = []) => {
   const pref = cs.filter((c) => c.rank === "preferred");
@@ -37,7 +47,7 @@ export async function wikidataFakten(qids: string[]): Promise<Map<string, Fakten
       if (ew.length) {
         const z = ew[ew.length - 1];
         f.einwohner = Math.round(z.zahl);
-        if (z.datum) f.einwohner_stand = z.datum.slice(1, 11).replace(/-00/g, "-01");
+        if (z.datum) f.einwohner_stand = pravDatum(z.datum.slice(1, 11).replace(/-00/g, "-01"));
       }
       const h = bester(c.P2044).map(wert).find(Boolean) as Record<string, string> | undefined;
       if (h?.unit?.endsWith("/Q11573")) f.hoehe_m = Math.round(Number(h.amount));
@@ -107,8 +117,32 @@ export async function wikidataNazivi(qids: string[], jezik: string): Promise<Map
     if (!r.ok) throw new Error(`wikidata ${r.status}`);
     const d = (await r.json()) as { entities?: Record<string, { labels?: Record<string, { value: string }> }> };
     for (const [q, e] of Object.entries(d.entities ?? {})) {
-      const l = e.labels?.["sr-el"]?.value ?? (jezik === "sr" ? latinica(e.labels?.sr?.value) : e.labels?.[jezik]?.value);
+      const l = nazivCist(e.labels?.["sr-el"]?.value ?? (jezik === "sr" ? latinica(e.labels?.sr?.value) : e.labels?.[jezik]?.value));
       if (l) out.set(q, l);
+    }
+  }
+  return out;
+}
+
+// 16. 12. 2026: dodatak za razlikovanje („Albany (Australia)“, „Newman, Western Australia“) ne pripada nazivu kolodvora
+const nazivCist = (s?: string) => s?.replace(/\s*\(.*$/, "").replace(/,.*$/, "").trim() || undefined;
+
+/** 16. 12. 2026 (Kresimir): nazivi na SVIM zadanim jezicima jednim upitom po 50 šifri → Map<Q, Map<wiki jezik, naziv>>. sr = latinica. */
+export async function wikidataNaziviSvi(qids: string[], jezici: string[]): Promise<Map<string, Map<string, string>>> {
+  const out = new Map<string, Map<string, string>>();
+  const langs = [...new Set(jezici.flatMap((j) => (j === "sr" ? ["sr-el", "sr"] : [j])))].join("|");
+  for (const g of gruppen([...new Set(qids)])) {
+    const u = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&origin=*&languages=${langs}&ids=${g.join("|")}`;
+    const r = await fetch(u);
+    if (!r.ok) throw new Error(`wikidata ${r.status}`);
+    const d = (await r.json()) as { entities?: Record<string, { labels?: Record<string, { value: string }> }> };
+    for (const [q, e] of Object.entries(d.entities ?? {})) {
+      const m = new Map<string, string>();
+      for (const j of jezici) {
+        const l = nazivCist(j === "sr" ? (e.labels?.["sr-el"]?.value ?? latinica(e.labels?.sr?.value)) : e.labels?.[j]?.value);
+        if (l) m.set(j, l);
+      }
+      out.set(q, m);
     }
   }
   return out;

@@ -1831,7 +1831,6 @@ button.st-k-knopf { cursor: pointer; }
 .lernen-mini-zug { position: absolute; top: 0; font-size: 24px; margin-left: -14px; left: var(--bis); animation: lernen-zug 1.4s ease-in-out both; }
 @keyframes lernen-zug { from { left: var(--von); } to { left: var(--bis); } }
 @media (prefers-reduced-motion: reduce) { .lernen-mini-zug { animation: none; } .lernen-konfetti { display: none; } }
-.lernen-gruss { margin: 4px 0; padding: 10px 12px; border-radius: var(--r-m); background: var(--flaeche); border: 1px solid var(--linie); }
 /* Sprint 52 (1. 12. 2026, Kresimir): pregled učenja kao vožnja – karta lijevo / gore (zumirana na liniju), kartica linije s izbornikom */
 .lernen-seite .mini-karte .karte { height: 190px; }
 @media (min-width: 900px) { .lernen-seite .mini-karte .karte { height: auto; } }

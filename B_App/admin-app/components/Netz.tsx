@@ -14,6 +14,7 @@ import { NetzNamen } from "./NetzNamen";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
 import { abc } from "@/lib/abc";
+import { viseZemalja } from "@/lib/orte";
 
 type Ort = {
   id: string;
@@ -262,9 +263,12 @@ export default function Netz() {
           <h3 id="a-h-nz-orte" className="a-zwischentitel">
             {t("admin.nz_orte", { n: fmtZahl(daten.orte.length), aktiv: fmtZahl(aktiv), kanten: fmtZahl(daten.kanten.length) })}
           </h3>
-          <button type="button" className="a-knopf" onClick={() => setOrt({ ...LEER, neu: true })} disabled={laeuft}>
-            {t("admin.nz_neu")}
-          </button>
+          {/* 16. 12. 2026: IR/KO karta ima samo kolodvore karata država – novi kolodvor ide na kartu države */}
+          {!viseZemalja(kartaId) && (
+            <button type="button" className="a-knopf" onClick={() => setOrt({ ...LEER, neu: true })} disabled={laeuft}>
+              {t("admin.nz_neu")}
+            </button>
+          )}
         </div>
         <div className="a-filter">
           <label>
@@ -324,8 +328,8 @@ export default function Netz() {
             [
               ["id", ort.id, "text", !ort.neu],
               ["name", ort.name, "text", false],
-              ["lat", String(ort.lat), "number", false],
-              ["lon", String(ort.lon), "number", false],
+              ["lat", String(ort.lat), "number", viseZemalja(kartaId)], // IR/KO: položaj s karte države
+              ["lon", String(ort.lon), "number", viseZemalja(kartaId)],
               ["land", ort.land ?? "", "text", false],
               ["einwohner_tsd", ort.einwohner_tsd == null ? "" : String(ort.einwohner_tsd), "number", false],
               ["wikipedia", ort.wikipedia ?? "", "text", false],

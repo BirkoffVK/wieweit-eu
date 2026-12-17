@@ -5,7 +5,7 @@
 // 6 slike – Wikidata P18 + Commons (autor, licenca) → Storage „bahnhof“, čeka odobrenje; činjenice (stanovnici, visina) usput.
 import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
-import { commonsBilder, wikidataFakten, wikidataNazivi } from "@/lib/medien";
+import { commonsBilder, wikidataFakten, wikidataNazivi, wikidataNaziviSvi } from "@/lib/medien";
 import { netzNeuPromptBauen, netzPromptBauen, zielName, type NetzNeuPaket, type NetzPaket, type Zeile } from "@/lib/uebersetzung";
 import PromptKorak from "./PromptKorak";
 import { aktionFehler } from "./Protokoll";
@@ -63,10 +63,47 @@ export function KartaNazivi({ karta, jezici, stand, gotovo }: { karta: string; j
       setLaeuft("");
     }
   };
+  // 16. 12. 2026 (Kresimir): svi jezici jednim klikom – Wikidata jednim upitom po 50 kolodvora; upisuje se samo naziv koji NEDOSTAJE
+  // (postojeći, i ručno ispravljen, ostaje), i samo ako se razlikuje od izvornog
+  const sviJezici = async () => {
+    if (!orte) return;
+    setLaeuft("*");
+    setM(null);
+    try {
+      const { data, error } = await sb().from("netz_texte").select("ort, sprache").eq("karta", karta).not("name", "is", null).neq("name", "").range(0, 49999);
+      if (error) throw new Error(error.message);
+      const ima = new Set((data ?? []).map((r) => `${r.ort}|${r.sprache}`));
+      const l = await wikidataNaziviSvi(orte.filter((o) => o.wikidata).map((o) => o.wikidata!), [...new Set(jezici.map(wikiJezik))]);
+      let ukupno = 0, jez = 0;
+      for (const j of jezici) {
+        const namen: Record<string, string> = {};
+        for (const o of orte) {
+          const n = o.wikidata ? l.get(o.wikidata)?.get(wikiJezik(j)) : undefined;
+          if (n && !ima.has(`${o.id}|${j.kod}`) && !isti(n, o.name) && n.length <= 80) namen[o.id] = n;
+        }
+        const k = Object.keys(namen).length;
+        if (!k) continue;
+        await rpc("admin_netz_namen_speichern", { p_spiel: karta, p_sprache: j.kod, p_namen: namen });
+        ukupno += k;
+        jez++;
+      }
+      setM({ text: t("admin.kn_svi_ok", { n: fmtZahl(ukupno), j: fmtZahl(jez) }) });
+      await gotovo();
+    } catch (e) {
+      setM({ text: aktionFehler(e), fehler: true });
+    } finally {
+      setLaeuft("");
+    }
+  };
   if (!jezici.length) return <p className="a-leise a-klein">{t("admin.kn_nema")}</p>;
   return (
     <div className="a-stapel">
       <Meldung m={m} />
+      <div className="a-zeile-rechts">
+        <button type="button" className="a-knopf haupt" disabled={!!laeuft || !orte} onClick={sviJezici}>
+          {t("admin.kn_svi")}
+        </button>
+      </div>
       <div className="a-pakete">
         {jezici.map((j) => (
           <div key={j.kod} className="a-stapel a-klein">

@@ -10,6 +10,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { useOrtNamen } from "@/lib/orte";
 import { Carobnjak, useKorak } from "./Carobnjak";
+import { rutenSlozen } from "./Rute";
 import { frage } from "./Dialog";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
@@ -17,7 +18,7 @@ import { fmtDatum, fmtZahl, t, textDa } from "@web/lib/texte";
 
 type Quelle = { quelle: string; izdanje: string };
 type Igra = { kod: string; karta: string; jezik: string; quellen: Quelle[] | null; prvi_dan_nr: number | null };
-type Tag = { datum: string; tag: number; ruta: string; paket: string | null; von: string; ziel: string; km: number | null; status: string; fahrten: number };
+type Tag = { datum: string; tag: number; ruta: string | null; paket: string | null; von: string | null; ziel: string | null; km: number | null; status: string; fahrten: number }; // 95-01: dan bez rute
 type Ruta = { kod: string; von: string; ziel: string; km: number | null };
 type Paket = { kod: string; quelle: string; izdanje: string; runde: number; nr: number; fragen: string[] };
 type Meldung = { text: string; fehler?: boolean; link?: { href: string; text: string } };
@@ -27,7 +28,6 @@ const TAG_MS = 86_400_000;
 const DIO = 10; // dana po pozivu admin_raspored_anwenden
 const MAX_TAGE = 400;
 const VORHER = 7; // tablica: od danas − 7
-const RUTE_NEU = 30; // 78-06: „Složi rute“ kad karta nema nijednu
 const datum = (iso: string | null) => (iso ? fmtDatum(`${iso}T12:00:00Z`, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "–");
 const plus = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * TAG_MS).toISOString().slice(0, 10);
 const tageZwischen = (von: string, bis: string) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.parse(`${von}T12:00:00Z`)) / TAG_MS);
@@ -179,9 +179,10 @@ export default function Raspored({ igra }: { igra: string }) {
     setMeldung(null);
     try {
       if (art === "rute") {
-        const { data, error } = await sb().functions.invoke("fahrt", { body: { aktion: "rute", karta: ig!.karta, anzahl: RUTE_NEU } });
-        if (error) throw new Error(error.message);
-        setMeldung({ text: t("admin.rsp_rute_neu_ok", { n: fmtZahl((data as { neu?: number })?.neu ?? 0) }) });
+        // 95-01: jedna ruta po datumu raspona čarobnjaka (isti generator kao Rute)
+        const r = await rutenSlozen(ig!.karta, ab || heute, anzahl, false, (n, von) => setFortschritt({ n, von }));
+        setFortschritt(null);
+        setMeldung({ text: t("admin.rsp_rute_neu_ok", { n: fmtZahl(r.neu) }) });
       } else {
         const r = await rpc<{ krugovi: { pakete: number }[] }>("admin_pakete_igra", { p_igra: igra });
         setMeldung({ text: t("admin.rsp_pakete_neu_ok", { n: fmtZahl((r?.krugovi ?? []).reduce((a, k) => a + (k.pakete ?? 0), 0)) }) });
@@ -273,7 +274,7 @@ export default function Raspored({ igra }: { igra: string }) {
               <div className="a-zeile">
                 {!rute.length && (
                   <button type="button" className="a-knopf" disabled={laeuft} onClick={() => vorratSlozi("rute")}>
-                    {t("admin.rsp_rute_slozi", { n: RUTE_NEU })}
+                    {t("admin.rsp_rute_slozi", { n: anzahl })}
                   </button>
                 )}
                 {rute.length > 0 && !pakete.length && (
@@ -404,9 +405,15 @@ export default function Raspored({ igra }: { igra: string }) {
                     </td>
                     <td>{fmtZahl(d.tag)}</td>
                     <td className="a-rt-strecke">
-                      <span className="a-leise a-klein">{d.ruta}</span>
-                      <br />
-                      <b>{ort(d.von)}</b> → <b>{ort(d.ziel)}</b>
+                      {d.ruta ? (
+                        <>
+                          <span className="a-leise a-klein">{d.ruta}</span>
+                          <br />
+                          <b>{ort(d.von!)}</b> → <b>{ort(d.ziel!)}</b>
+                        </>
+                      ) : (
+                        <span className="a-warn">{t("admin.rt_bez_rute")}</span>
+                      )}
                     </td>
                     <td className="a-nw">{d.km != null ? fmtZahl(d.km) : "–"}</td>
                     <td className="a-nw">{d.paket ?? "–"}</td>
@@ -417,7 +424,7 @@ export default function Raspored({ igra }: { igra: string }) {
                           type="button"
                           className="a-knopf klein"
                           disabled={laeuft}
-                          onClick={() => (setMeldung(null), setAendern(aendern?.datum === d.datum ? null : { datum: d.datum, ruta: d.ruta, paket: d.paket ?? "" }))}
+                          onClick={() => (setMeldung(null), setAendern(aendern?.datum === d.datum ? null : { datum: d.datum, ruta: d.ruta ?? "", paket: d.paket ?? "" }))}
                         >
                           {t("admin.rt_aendern")}
                         </button>

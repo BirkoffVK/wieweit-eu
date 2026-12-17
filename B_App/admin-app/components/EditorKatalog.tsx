@@ -38,7 +38,7 @@ type Meldung = { text: string; fehler?: boolean };
 
 // 87-02: razina vožnje kratko (zajedničko · IR-DACH · nacionalno HR)
 export const ebeneText = (r: string | null) =>
-  !r ? "–" : r === "zajednicko" ? t("admin.ed_ebene_zaj") : r.startsWith("ir:") ? r.slice(3) : `${t("admin.ed_ebene_nac")} ${r.slice(4)}`;
+  !r ? "–" : r === "ko" ? t("admin.ed_ebene_zaj") : r.startsWith("ir:") ? r.slice(3) : `${t("admin.ed_ebene_nac")} ${r.slice(4)}`;
 
 // razine učestalosti (dogovor 7. 12. 2026) – pv na mjesečnoj ljestvici kao Wikipedija
 const RAZINE: [string, number][] = [["A", 20000], ["B", 6000], ["C", 2000], ["D", 600], ["E", 150], ["F", 40]];
@@ -251,7 +251,7 @@ export default function EditorKatalog() {
               <span>{t("admin.ed_ebene")}</span>
               <select value={f.razina} onChange={(e) => setze({ razina: e.target.value })}>
                 <option value="">{t("admin.ed_ebene_alle")}</option>
-                <option value="zajednicko">{t("admin.ed_ebene_zaj")}</option>
+                <option value="ko">{t("admin.ed_ebene_zaj")}</option>
                 <option value="ir">{t("admin.ed_ebene_ir")}</option>
                 <option value="nac">{t("admin.ed_ebene_nac")}</option>
               </select>

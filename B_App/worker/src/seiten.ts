@@ -3,7 +3,7 @@
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
 import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
-import { aktuelleKarta, bahnhofBasis, kartaSprachen, kartaVon } from "./sprachpfad";
+import { aktuelleIgra, aktuelleKarta, bahnhofBasis, igraQuery, kartaSprachen, kartaVon, seitenKarta } from "./sprachpfad";
 import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
 
 export type Zelle = number | string;
@@ -89,7 +89,7 @@ const proz = (x: number | null | undefined) => (x == null ? "–" : T("allgemein
 export const zelle = (z: Zelle | undefined) => (typeof z === "number" ? zahl(z) : esc(z ?? "–"));
 // 05c: poveznica na stranicu stanice (slug = ID s „-“)
 export const slug = (id: string) => id.replace(/_/g, "-");
-export const bahnhofLink = (id: string) => (ORTE()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
+export const bahnhofLink = (id: string) => (ORTE()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/${igraQuery()}">${esc(name(id))}</a>` : esc(name(id)));
 
 export function datumLang(iso: string) {
   return new Intl.DateTimeFormat(intlSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
@@ -114,8 +114,11 @@ type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean;
 const ZNAK: Record<string, string> = { "la-VA": "🏛️" }; // 45-03k: latinski (la-VA) – antički hram umjesto zastave Vatikana; isto kao web/lib/liga.ts
 const flagge = (s: string) => ZNAK[s] ?? String.fromCodePoint(...(s.split("-")[1] ?? "DE").toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 // 84-03 (Kresimir 12. 12. 2026): jezik slijedi zemlju – izbor samo kad karta stranice ima više jezika (Švicarska), kao web SprachKnopf
+// 16. 12. 2026: s otvorenom igrom (?igra=) jezici te igre ako je nacionalna (Švicarska: de · fr · it); KO i IR bez izbora –
+// jezik slijedi nacionalnu igru igrača (inhaltUi u igri); bez parametra jezici karte adrese
 function sprachKnopf(): string {
-  const liste = kartaSprachen();
+  const igra = spiele().find((s) => s.id === aktuelleIgra());
+  const liste = igra ? ((igra.razina ?? "nac") === "nac" ? (igra.sprachen ?? []) : []) : kartaSprachen();
   const jetzt = uiJetzt();
   if (liste.length < 2 && jetzt !== PSEUDO) return "";
   const anzeige = jetzt === PSEUDO ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`;
@@ -127,13 +130,15 @@ function sprachKnopf(): string {
 // 86-04 (Kresimir 12. 12. 2026: „unutar jedne zemlje korisnik ne smije primijetiti promjenu“): pozadina koju je igra nacrtala za kartu
 // (spremljena u pregledniku, web/components/Pozadina.tsx) – ista na stranicama Workera te karte; bez nje stranica ostaje bez pozadine.
 const pozadinaJs = () =>
-  `(function(){try{var h=localStorage.getItem("wieweit:pozadina:${aktuelleKarta().toUpperCase()}");if(h&&h.indexOf('<div class="pozadina"')===0)document.body.insertAdjacentHTML("afterbegin",h)}catch(e){}})();` +
+  `(function(){try{var h=localStorage.getItem("wieweit:pozadina:${seitenKarta().toUpperCase()}");if(h&&h.indexOf('<div class="pozadina"')===0)document.body.insertAdjacentHTML("afterbegin",h)}catch(e){}})();` +
   // 90-15: naglasak u boji zemlje (90-14) – boje koje je igra spremila za kartu
-  `(function(){try{var f=JSON.parse(localStorage.getItem("wieweit:land:${aktuelleKarta().toUpperCase()}")||"null");if(f&&f.a){var s=document.documentElement.style;s.setProperty("--land-a",f.a);s.setProperty("--land-b",f.b);s.setProperty("--land-c",f.c)}}catch(e){}})();`;
+  `(function(){try{var f=JSON.parse(localStorage.getItem("wieweit:land:${seitenKarta().toUpperCase()}")||"null");if(f&&f.a){var s=document.documentElement.style;s.setProperty("--land-a",f.a);s.setProperty("--land-b",f.b);s.setProperty("--land-c",f.c)}}catch(e){}})();`;
 // 90-15: znakovi mojih igara u zaglavlju kao poveznice (iz pohrane preglednika – igra ih upisuje u SpielFlaggen; profil se ne čita);
 // zastava iz jezika sučelja igre ili slika /znakovi/<znak>.webp (greška → ništa); igra ove karte istaknuta
+// 16. 12. 2026: pozadina, boje i istaknuta zastava po karti otvorene igre (?igra=), inače karte adrese
+// 16. 12. 2026: igra kontinenta bez znaka – zastava kontinenta iz karte (KO-EU → EU), kao SpielZnak u igri (ne zastava jezika en-GB → GB)
 const meineJs = () =>
-  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(aktuelleKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.s||"").split("-")[1];if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
+  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(seitenKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.k||"").indexOf("KO-")===0?x.k.slice(3):(x.s||"").split("-")[1];if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
 const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru

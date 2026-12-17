@@ -10,14 +10,15 @@ import { PfadZeile } from "./Pfad";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlWort, zahlenFahrt } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { aktuelleSprache, t } from "@/lib/texte";
-import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, mutterspracheSetzen, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
-import { ZIEL_KLJUC, LINIE_KLJUC, ortName, zahlAntwort, linienFarbe, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
+import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, mutterspracheSetzen, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
+import { ZIEL_KLJUC, LINIE_KLJUC, zahlAntwort, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
 import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
-import { LinienKarte } from "./lernen/LinienKarte";
+import { LernKartaFeld, type LernKartaIgra } from "./lernen/LernKartaFeld";
 import { KartenFeld } from "./ui/KartenFeld";
 import { lernDatenLaden, lernSaetzeLaden, lernSprachenGespeichert, lernSprachenLaden, lernSprachenUi } from "@/lib/lernenDaten";
+import { lernRpc } from "@/lib/server";
 import { LernenUvod, lernenUvodOffen } from "./lernen/LernenUvod";
 import { LernFahrt } from "./lernen/LernFahrt";
 
@@ -53,6 +54,18 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   const [fahrtRichtig, setFahrtRichtig] = useState(0); // točni odgovori u ovoj vožnji (točno +1, krivo −1)
   // 60-10 (odluka Kresimira 4. 12. 2026): prvo izbornik linija (bez karte), zatim otvorena linija (karta: vlak do spremljene točke)
   const [menu, setMenu] = useState(true);
+  // 94-05: objavljena karta jezika koji se uči (94-07: jedina karta Lernena; null = jezik bez karte)
+  const [lernKarta, setLernKarta] = useState<LernKartaIgra | null>(null);
+  useEffect(() => {
+    let aktiv = true;
+    setLernKarta(null);
+    lernRpc<LernKartaIgra | null>("lern_karta_lesen", { p_jezik: ziel })
+      .then((k) => aktiv && setLernKarta(k?.daten ? k : null))
+      .catch(() => {});
+    return () => {
+      aktiv = false;
+    };
+  }, [ziel]);
   const [ankunft, setAnkunft] = useState<{ richtig: number; von: number } | null>(null);
   const [kontrolle, setKontrolle] = useState<{ linie: string; zone: string } | null>(null); // vožnja je Kontrolni kolodvor
   const [kErgebnis, setKErgebnis] = useState<{ linie: string; zone: string; richtig: number; von: number } | null>(null);
@@ -167,12 +180,13 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
     );
   else if (kErgebnis) inhalt = <KontrolleErgebnis {...kErgebnis} weiter={() => setKErgebnis(null)} />;
   else if (ankunft && vorFahrt)
-    inhalt = <LernAnkunft daten={daten} stand={stand} ziel={ziel} vor={vorFahrt} ergebnis={ankunft} weiter={() => setAnkunft(null)} />;
+    inhalt = <LernAnkunft daten={daten} stand={stand} karta={lernKarta} vor={vorFahrt} ergebnis={ankunft} weiter={() => setAnkunft(null)} />;
   else
     inhalt = (
       <Uebersicht
         daten={daten}
         stand={stand}
+        karta={lernKarta}
         linie={linie}
         linieSetzen={linieSetzen}
         menu={menu}
@@ -209,19 +223,25 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         }}
       />
     );
-  // 60-10 (odluka Kresimira 4. 12. 2026): karta samo između lekcija – otvorena linija (vlak od početka do spremljene točke) i dolazak
-  // nakon lekcije (vlak od stare do nove točke); izbornik linija i pitanja bez karte. Karta zemlje ciljnog jezika – danas samo Njemačka.
-  const kartenStationen = daten && ziel === "de" && linie !== ZAHLEN_LINIE ? daten.stationen.filter((s) => s.linie === linie) : [];
-  const kartenOk = kartenStationen.length > 0 && kartenStationen.every((s) => s.ort.de && ortName(s.ort.de));
-  const kartePhase = !daten || fahrt || kErgebnis || !kartenOk ? null : ankunft && vorFahrt ? "ankunft" : !menu ? "linie" : null;
-  const aktStation = kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)] ?? null;
-  const vonIdx = kartePhase === "ankunft" && vorFahrt?.linie === linie ? vorFahrt.zug : 0;
+  // 60-10 / 94-05…07: karta jezika (lern_karta) – izbornik linija (cijela mreža), otvorena linija, dolazak i (94-06, O6) tijekom učenja,
+  // lijevo kao u Vožnji: vlak ide od prethodne stanice prema stanici lekcije po točnim odgovorima. Stara karta Njemačke s gradovima uklonjena (94-07).
+  const kartePhase = !daten || kErgebnis || !lernKarta ? null : fahrt ? "fahrt" : ankunft && vorFahrt ? "ankunft" : !menu ? "linie" : "mreza";
+  const zugFahrt = kartePhase === "fahrt" && !kontrolle && vorFahrt?.linie === linie && fahrt?.length ? fahrtRichtig / fahrt.length : undefined;
   return (
     <main className={`${kartePhase ? "seite lernen-seite" : "seite ohne-karte lernen-seite"}${fahrt ? " lernen-faehrt" : ""}`}>
       <Kopf nav={nav} />
-      {kartePhase && (
+      {kartePhase && lernKarta && daten && (
         <KartenFeld mini klasse="lernen-karte">
-          <LinienKarte key={`${linie}|${kartePhase}`} stationen={kartenStationen} stand={stand} akt={aktStation} farbe={linienFarbe(linie)} vonIdx={vonIdx} />
+          <LernKartaFeld
+            karta={lernKarta}
+            daten={daten}
+            stand={stand}
+            linie={linie}
+            cijela={kartePhase === "mreza"}
+            oznaka={t("lernen.titel")}
+            akt={zugFahrt !== undefined ? vorFahrt!.akt : undefined}
+            zug={zugFahrt}
+          />
         </KartenFeld>
       )}
       <section className="karte-text lernen">

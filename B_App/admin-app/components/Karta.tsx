@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
+import { ligaUrl } from "./Liga";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import KartaMreza from "./KartaMreza";
@@ -20,6 +21,7 @@ import { obrisSpoji, type IzvorObris } from "@/lib/obrisSpoji";
 import { fmtDatum, fmtZahl, t, textDa, type TextKey } from "@web/lib/texte";
 import { abc } from "@/lib/abc";
 import { viseZemalja } from "@/lib/orte";
+import { RutenDerKarte } from "./Rute";
 
 type St = { stanje: "gotovo" | "nedostaje" | "ceka" };
 type Sp = {
@@ -41,7 +43,7 @@ type Sp = {
 type Obris = { land: string; iso3: string; naziv: string; regije: number; kb: number };
 type IrRegija = { sifra: string; vrsta: "ir" | "kontinent"; naziv: Record<string, string>; jezici: string[]; dijelovi: string[] }; // 87-05; 87-14b: vrsta
 
-const SCHRITTE: TextKey[] = ["admin.ka_s_osnovno", "admin.ka_s_obris", "admin.ka_s_mreza", "admin.js_s_nazivi", "admin.js_k_tekstovi", "admin.ka_s_slike", "admin.ka_s_rute", "admin.ka_s_objava", "admin.ka_s_pozadina", "admin.ka_s_aktiv"]; // 86-02: + Pozadina
+const SCHRITTE: TextKey[] = ["admin.ka_s_osnovno", "admin.ka_s_obris", "admin.ka_s_mreza", "admin.js_s_nazivi", "admin.js_k_tekstovi", "admin.ka_s_slike", "admin.ka_s_pravila", "admin.app_gen_strecken_titel", "admin.ka_s_objava", "admin.ka_s_pozadina", "admin.ka_s_aktiv"]; // 86-02: + Pozadina
 const znak = (x: KorakStanje) => (x === "gotovo" ? "✅" : x === "nedostaje" ? "⚠️" : x === "ceka" ? "⏳" : "");
 const fehlerText = (e: unknown) => {
   const m = (e instanceof Error ? e.message : String(e)).replace(/^.*?karta:(\w+).*$/, "$1");
@@ -51,12 +53,23 @@ const fehlerText = (e: unknown) => {
 
 export default function Karta() {
   const [korak, setKorak] = useKorak(SCHRITTE.length);
-  const [karten, setKarten] = useState<{ kod: string; naziv: string; aktiv: boolean }[]>([]);
+  type KartaRed = { kod: string; naziv: string; aktiv: boolean; zeitzone: string | null; jezik: string; bahnhof_pfad: string | null };
+  const [karten, setKarten] = useState<KartaRed[]>([]);
   const [jezici, setJezici] = useState<{ kod: string; naziv: string; ui_sprache: string | null }[]>([]);
   const [obrisi, setObrisi] = useState<Obris[]>([]);
   const [karta, setKarta] = useState("");
   const [sp, setSp] = useState<Sp | null>(null);
   const [neu, setNeu] = useState({ kod: "", naziv: "", zona: "", jezik: "", pfad: "" });
+  // 16. 12. 2026 (Kresimir): upis nove karte isprazni izbor postojeće – kvačice koraka ne smiju pokazivati drugu kartu
+  const neuSetzen = (x: typeof neu) => {
+    setNeu(x);
+    setKarta("");
+  };
+  // 16. 12. 2026 (Kresimir): podaci postojeće karte (naziv, zona, jezik, adresa) mogu se ispraviti; šifra ostaje
+  const [ured, setUred] = useState<{ naziv: string; zona: string; jezik: string; pfad: string } | null>(null);
+  const kr = karten.find((x) => x.kod === karta);
+  const u = ured ?? { naziv: kr?.naziv ?? "", zona: kr?.zeitzone ?? "", jezik: kr?.jezik ?? "", pfad: kr?.bahnhof_pfad ?? "" };
+  const uredPromijenjen = !!kr && (u.naziv.trim() !== kr.naziv || u.zona !== (kr.zeitzone ?? "") || u.jezik !== kr.jezik || u.pfad.trim() !== (kr.bahnhof_pfad ?? ""));
   const [regije, setRegije] = useState<IrRegija[]>([]);
   const [irNeu, setIrNeu] = useState({ sifra: "", zona: "", jezik: "" }); // 87-05: nova Interrail karta
   const [koNeu, setKoNeu] = useState({ sifra: "", zona: "Europe/Berlin", jezik: "en" }); // 87-14b: nova kontinentalna karta (zona sredine kontinenta)
@@ -67,7 +80,7 @@ export default function Karta() {
 
   const grund = useCallback(async () => {
     const [k, j, o, r] = await Promise.all([
-      sb().from("karte").select("kod, naziv, aktiv").order("reihenfolge").order("kod"),
+      sb().from("karte").select("kod, naziv, aktiv, zeitzone, jezik, bahnhof_pfad").order("reihenfolge").order("kod"),
       sb().from("jezici").select("kod, naziv, ui_sprache").order("kod"), // izbornik jezika karte po abecedi
       rpc<Obris[]>("admin_obrisi_zemalja"),
       sb().from("ir_regije").select("sifra, vrsta, naziv, jezici, dijelovi").order("reihenfolge"),
@@ -76,7 +89,7 @@ export default function Karta() {
     if (j.error) throw new Error(j.error.message);
     if (r.error) throw new Error(r.error.message);
     setRegije((r.data ?? []) as IrRegija[]);
-    setKarten((k.data ?? []) as { kod: string; naziv: string; aktiv: boolean }[]);
+    setKarten((k.data ?? []) as KartaRed[]);
     setJezici((j.data ?? []) as { kod: string; naziv: string; ui_sprache: string | null }[]);
     setObrisi(o ?? []);
   }, []);
@@ -91,10 +104,12 @@ export default function Karta() {
     setSp(null);
     setTrasa(null);
     setObrisLand(karta);
+    setUred(null);
     spLaden(karta).catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, [karta, spLaden]);
   const s = sp?.karta === karta ? sp : null;
-  const tr = trasa ?? { min_km: String(s?.trasa.pravila?.min_km ?? ""), max_km: String(s?.trasa.pravila?.max_km ?? ""), min_luft: String(s?.trasa.pravila?.min_luft ?? "") };
+  // 16. 12. 2026 (Kresimir): karta bez pravila dobiva zadano 100 / 1000 / 120 km (spremaju se tek klikom na Spremi)
+  const tr = trasa ?? { min_km: String(s?.trasa.pravila?.min_km ?? 100), max_km: String(s?.trasa.pravila?.max_km ?? 1000), min_luft: String(s?.trasa.pravila?.min_luft ?? 120) };
 
   async function radnja(f: () => Promise<string>) {
     setLaeuft(true);
@@ -120,6 +135,15 @@ export default function Karta() {
       setKarta(kod);
       setNeu({ kod: "", naziv: "", zona: "", jezik: "", pfad: "" });
       return t("admin.ka_neu_ok", { kod });
+    });
+  const uredSpremi = () =>
+    radnja(async () => {
+      await rpc("admin_karta_speichern", {
+        p_karta: karta,
+        p: { naziv: u.naziv.trim(), zeitzone: u.zona || null, jezik: u.jezik, bahnhof_pfad: u.pfad.trim() },
+      });
+      setUred(null);
+      return t("admin.ka_uredi_ok", { kod: karta });
     });
   // 87-05: nova Interrail karta – šifra i naziv iz regije, jezik karte = jezik regije koji već ima oznaku
   const irKartaNeu = (x = irNeu, kontinent = false) =>
@@ -173,7 +197,7 @@ export default function Karta() {
 
   const jezikList = s ? Object.entries(s.jezici) : [];
   const stanja: KorakStanje[] = s
-    ? [s.osnovno.stanje, s.obris.stanje, s.mreza.stanje, null, s.tekstovi.stanje, s.slike.stanje, s.trasa.stanje === "gotovo" && s.rute.stanje === "gotovo" ? "gotovo" : "nedostaje", s.objava.stanje, null, s.aktiv ? "gotovo" : "nedostaje"]
+    ? [s.osnovno.stanje, s.obris.stanje, s.mreza.stanje, null, s.tekstovi.stanje, s.slike.stanje, s.trasa.stanje, s.rute.stanje, s.objava.stanje, null, s.aktiv ? "gotovo" : "nedostaje"]
     : [];
   const netz = `/inhalte/netz/?karta=${encodeURIComponent(karta)}`;
   const jk = (kod: string): JezikKarte => ({ kod, ui: jezici.find((j) => j.kod === kod)?.ui_sprache ?? kod });
@@ -216,23 +240,57 @@ export default function Karta() {
                 </select>
               </label>
             </div>
+            {kr && (
+              <>
+                <h4 className="a-zwischentitel">{t("admin.ka_uredi_titel", { kod: kr.kod })}</h4>
+                <div className="a-filter">
+                  <label>
+                    <span>{t("admin.ig_f_naziv")}</span>
+                    <input value={u.naziv} onChange={(e) => setUred({ ...u, naziv: e.target.value })} />
+                  </label>
+                  <label>
+                    <span>{t("admin.ka_f_zona")}</span>
+                    <ZonaIzbor value={u.zona} onChange={(z) => setUred({ ...u, zona: z })} />
+                  </label>
+                  <label>
+                    <span>{t("admin.ka_f_jezik")}</span>
+                    <select value={u.jezik} onChange={(e) => setUred({ ...u, jezik: e.target.value })}>
+                      {jezici.map((j) => (
+                        <option key={j.kod} value={j.kod}>
+                          {j.kod} · {j.naziv}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    <span>{t("admin.ka_f_pfad")}</span>
+                    <input value={u.pfad} onChange={(e) => setUred({ ...u, pfad: e.target.value })} />
+                  </label>
+                  <div className="a-zeile-rechts">
+                    <button type="button" className="a-knopf" disabled={laeuft || !uredPromijenjen || !u.naziv.trim() || !u.jezik} onClick={uredSpremi}>
+                      {t("allgemein.speichern")}
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
             <h4 className="a-zwischentitel">{t("admin.ka_neu_titel")}</h4>
             <div className="a-filter">
               <label>
                 <span>{t("admin.ka_f_kod")}</span>
-                <input className="a-schmal" maxLength={2} value={neu.kod} placeholder="AT" onChange={(e) => setNeu({ ...neu, kod: e.target.value.toUpperCase() })} />
+                <input className="a-schmal" maxLength={2} value={neu.kod} placeholder="AT" onChange={(e) => neuSetzen({ ...neu, kod: e.target.value.toUpperCase() })} />
               </label>
               <label>
                 <span>{t("admin.ig_f_naziv")}</span>
-                <input value={neu.naziv} placeholder="Österreich" onChange={(e) => setNeu({ ...neu, naziv: e.target.value })} />
+                <input value={neu.naziv} placeholder="Österreich" onChange={(e) => neuSetzen({ ...neu, naziv: e.target.value })} />
               </label>
               <label>
                 <span>{t("admin.ka_f_zona")}</span>
-                <ZonaIzbor value={neu.zona} onChange={(z) => setNeu({ ...neu, zona: z })} />
+                <ZonaIzbor value={neu.zona} onChange={(z) => neuSetzen({ ...neu, zona: z })} />
               </label>
               <label>
                 <span>{t("admin.ka_f_jezik")}</span>
-                <select value={neu.jezik} onChange={(e) => setNeu({ ...neu, jezik: e.target.value })}>
+                <select value={neu.jezik} onChange={(e) => neuSetzen({ ...neu, jezik: e.target.value })}>
                   <option value="">–</option>
                   {jezici.map((j) => (
                     <option key={j.kod} value={j.kod}>
@@ -243,7 +301,7 @@ export default function Karta() {
               </label>
               <label>
                 <span>{t("admin.ka_f_pfad")}</span>
-                <input value={neu.pfad} placeholder="/at/bahnhof/" onChange={(e) => setNeu({ ...neu, pfad: e.target.value })} />
+                <input value={neu.pfad} placeholder="/at/bahnhof/" onChange={(e) => neuSetzen({ ...neu, pfad: e.target.value })} />
               </label>
               <div className="a-zeile-rechts">
                 <button
@@ -483,7 +541,7 @@ export default function Karta() {
           </>
         )}
 
-        {/* 7 – pravila rute i rute */}
+        {/* 7 – pravila rute (16. 12. 2026: rute su korak 8) */}
         {korak === 7 && s && (
           <>
             <div className="a-filter">
@@ -494,24 +552,29 @@ export default function Karta() {
                 </label>
               ))}
               <div className="a-zeile-rechts">
-                <button type="button" className="a-knopf" disabled={laeuft || !trasa || !trasaOk} onClick={trasaSpremi}>
+                <button type="button" className="a-knopf" disabled={laeuft || (!trasa && !!s.trasa.pravila) || !trasaOk} onClick={trasaSpremi}>
                   {t("allgemein.speichern")}
                 </button>
               </div>
             </div>
             <ul className="a-klein">
               <li>{znak(s.trasa.stanje)} {t("admin.start_k_trasa")}</li>
-              <li>{znak(s.rute.stanje)} {t("admin.ka_rute", { n: fmtZahl(s.rute.n) })}</li>
             </ul>
-            <p className="a-leise a-klein">{t("admin.ka_rute_h")}</p>
-            <Link className="a-knopf klein" href="/inhalte/rute/">
-              {t("admin.app_gen_strecken_titel")}
-            </Link>
           </>
         )}
 
-        {/* 8 – objava mreže */}
+        {/* 8 – rute (16. 12. 2026, Kresimir: isto kao Sadržaj › Rute, u istom čarobnjaku) */}
         {korak === 8 && s && (
+          <>
+            <ul className="a-klein">
+              <li>{znak(s.rute.stanje)} {t("admin.ka_rute", { n: fmtZahl(s.rute.n) })}</li>
+            </ul>
+            <RutenDerKarte key={karta} karta={karta} naziv={s.naziv} onChange={osvjezi} />
+          </>
+        )}
+
+        {/* 9 – objava mreže */}
+        {korak === 9 && s && (
           <>
             <ul className="a-klein">
               <li>
@@ -531,11 +594,11 @@ export default function Karta() {
           </>
         )}
 
-        {/* 9 – pozadina (86-02): boje zemlje i krajolici */}
-        {korak === 9 && s && <KartaPozadina key={karta} karta={karta} />}
+        {/* 10 – pozadina (86-02): boje zemlje i krajolici */}
+        {korak === 10 && s && <KartaPozadina key={karta} karta={karta} />}
 
-        {/* 10 – pregled i aktiviranje */}
-        {korak === 10 && s && (
+        {/* 11 – pregled i aktiviranje */}
+        {korak === 11 && s && (
           <>
             <ul className="a-stapel a-klein">
               {SCHRITTE.slice(0, 9).map((k, i) => (
@@ -548,7 +611,7 @@ export default function Karta() {
               <button type="button" className={s.aktiv ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={() => aktiv(!s.aktiv)}>
                 {t(s.aktiv ? "admin.ka_aktiv_aus_knopf" : "admin.ka_aktiv_an_knopf")}
               </button>
-              <Link className="a-knopf klein" href="/inhalte/start/">
+              <Link className="a-knopf klein" href={ligaUrl(karta)}>
                 {t("admin.iz_igra_nova")}
               </Link>
             </div>

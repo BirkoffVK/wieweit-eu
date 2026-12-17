@@ -50,6 +50,9 @@ const bekannt = (s: string) => !!(SPRACHEN[s] || BASIS[s]);
 function neuBerechnen() {
   SPRACHE = UI && (UI === PSEUDO || bekannt(UI)) ? UI : SPIEL_SPRACHE;
   FORMAT = SPRACHE === PSEUDO ? SPIEL_SPRACHE : SPRACHE;
+  // 16. 12. 2026 (Kresimir): Worker (kolodvori, Reisen) bira jezik po kolačiću – uvijek jezik koji igra stvarno pokazuje,
+  // i kad je to jezik igre (slovenska igra bez izbora → sl-SI, ne stari ručni izbor de-DE); ručni izbor ostaje u pohrani preglednika
+  if (typeof document !== "undefined") document.cookie = `${UI_COOKIE}=${encodeURIComponent(SPRACHE)}; path=/; max-age=31536000; SameSite=Lax`;
 }
 
 export function spracheSetzen(sprache?: string, zeitzone?: string) {

@@ -17,9 +17,16 @@ MODEL, CIJENA = 'claude-haiku-5-5', (0.05, 0.25)
 PROLAZA, KOMAD = 3, 250
 REG = {'apen': ('it-APEN', 'it', ['it', 'chi'], 'Italia, San Marino, Città del Vaticano, Malta e Canton Ticino'),
        'dach': ('de-DACH', 'de', ['de', 'at', 'chd'], 'Deutschland, Österreich, der Schweiz und Liechtenstein'),
-       'exyu': ('hr-EXYU', 'hr', ['hr'], 'Hrvatskoj, Srbiji, Bosni i Hercegovini, Sloveniji, Crnoj Gori, Sjevernoj Makedoniji i na Kosovu')}   # sr/bs/sl/mk/sq: pv s hr u prijevod_ir.py sql   # chf/chi: pv s de u prijevod_ir.py sql
+       'exyu': ('hr-EXYU', 'hr', ['hr'], 'Hrvatskoj, Srbiji, Bosni i Hercegovini, Sloveniji, Crnoj Gori, Sjevernoj Makedoniji i na Kosovu'),
+       'iber': ('es-IBER', 'es', ['es', 'pt', 'en', 'ca'], 'en España, Portugal, Andorra y Gibraltar'),
+       'frmc': ('fr-FRMC', 'fr', ['fr', 'chf'], 'en France, à Monaco et en Suisse romande'),
+       'brit': ('en-BRIT', 'en', ['en'], 'the United Kingdom and Ireland'),
+       'benelux': ('nl-BENELUX', 'nl', ['nl', 'fr', 'de', 'lb'], 'Nederland, België en Luxemburg'),
+       'nord': ('sv-NORD', 'sv', ['sv', 'nb', 'da', 'fi', 'is', 'et', 'lv', 'lt'], 'Sverige, Norge, Danmark, Finland, Island, Estland, Lettland och Litauen'),
+       'v4': ('pl-V4', 'pl', ['pl'], 'Polsce, Czechach, na Słowacji, na Węgrzech i na Ukrainie')}   # sr/bs/sl/mk/sq: pv s hr u prijevod_ir.py sql   # chf/chi: pv s de u prijevod_ir.py sql
 cmd, reg = sys.argv[1], sys.argv[2]
 zg, jez, jezici, podrucje = REG[reg]
+ED = '02' if reg in ('apen', 'dach', 'exyu') else '03'   # V4: izdanje 03 (16. 12.)
 D = OV / reg / 'poznatost'
 D.mkdir(parents=True, exist_ok=True)
 
@@ -37,11 +44,11 @@ def kljuc():
 
 def izvoz():
     pit = upit("select t.code, t.frage, t.grenzen from katalog_fragen_text t join katalog_fragen f on f.zielgruppe=t.zielgruppe "
-               f"and f.edition=t.edition and f.code=t.code where t.zielgruppe='{zg}' and t.edition='02' and t.sprache='{jez}' "
+               f"and f.edition=t.edition and f.code=t.code where t.zielgruppe='{zg}' and t.edition='{ED}' and t.sprache='{jez}' "
                f"and f.razina like 'ir:%' order by t.code")
     odg = upit("select a.frage_code f, a.code c, t.name n, t.pv_monat pv from katalog_antworten a join katalog_antworten_text t "
                f"on t.zielgruppe=a.zielgruppe and t.edition=a.edition and t.code=a.code and t.sprache='{jez}' "
-               f"where a.zielgruppe='{zg}' and a.edition='02' and a.aktiv order by a.code")
+               f"where a.zielgruppe='{zg}' and a.edition='{ED}' and a.aktiv order by a.code")
     po = {}
     for o in odg:
         po.setdefault(o['f'], []).append({'c': o['c'], 'n': o['n'], 'pv': o['pv']})
@@ -64,6 +71,48 @@ Schätze für JEDE Antwort der Liste, wie viel Prozent dieser 100 Personen sie a
 - Bewerte jede Antwort für sich (eine Person kann mehrere Antworten schreiben; die Summe muss NICHT 100 sein).
 - Denke an normale Leute, nicht an Fachleute. Eine richtige, aber unbekannte Antwort bekommt einen niedrigen Wert und wird nicht ausgeschlossen.
 Format: eine Zeile pro Antwort, genau «Nummer<TAB>Prozent», in derselben Reihenfolge, ohne weiteren Text. Punkt als Dezimaltrennzeichen."""
+SUSTAV_PL = f"""Bardzo dobrze znasz wiedzę codzienną i kulturę popularną w {podrucje}.
+Do quizu: na podane pytanie 100 dorosłych z regionu swobodnie wypisuje wszystkie odpowiedzi, które przyjdą im do głowy (kilka minut).
+Dla KAŻDEJ odpowiedzi z listy oszacuj, jaki procent tych 100 osób napisałby właśnie ją.
+- Skala od 0 do 100. Oczywiste, bardzo znane odpowiedzi: 50–95. Znane wielu: 10–50. Znane nielicznym: 1–10. Tylko dla specjalistów lub bardzo rzadkie: poniżej 1, w krokach co 0,1 (0,1 – 0,9). Nigdy ujemnie.
+- Oceniaj każdą odpowiedź osobno (jedna osoba może napisać wiele odpowiedzi; suma NIE musi wynosić 100).
+- Myśl o zwykłych ludziach z całego regionu (wszystkich pięciu krajów), nie o specjalistach. Poprawna, ale nieznana odpowiedź dostaje niską wartość i nie jest wykluczana.
+Format: jeden wiersz na odpowiedź, dokładnie «numer<TAB>procent», w tej samej kolejności, bez innego tekstu. Kropka jako separator dziesiętny."""
+SUSTAV_ES = f"""Conoces muy bien la cultura general y la cultura popular {podrucje}.
+Para un concurso: ante la pregunta dada, 100 adultos de la región escriben libremente todas las respuestas que se les ocurren (unos minutos).
+Para CADA respuesta de la lista, estima qué porcentaje de esas 100 personas escribiría exactamente esa respuesta.
+- Escala de 0 a 100. Respuestas evidentes y muy conocidas: 50–95. Conocidas por muchos: 10–50. Conocidas por pocos: 1–10. Solo para expertos o muy raras: menos de 1, en pasos de 0,1 (0.1 – 0.9). Nunca negativo.
+- Evalúa cada respuesta por separado (una persona puede escribir varias respuestas; la suma NO tiene que dar 100).
+- Piensa en gente corriente de toda la región (España, Portugal, Andorra, Gibraltar), no en expertos. Una respuesta correcta pero desconocida recibe un valor bajo y no se excluye.
+Formato: una línea por respuesta, exactamente «número<TAB>porcentaje», en el mismo orden, sin otro texto. Usa el punto como separador decimal."""
+SUSTAV_NL = f"""Je kent de algemene kennis en de populaire cultuur in {podrucje} heel goed.
+Voor een quiz: bij de gegeven vraag schrijven 100 volwassenen uit de regio vrij alle antwoorden op die bij hen opkomen (een paar minuten).
+Schat voor ELK antwoord op de lijst welk percentage van die 100 mensen precies dat antwoord zou opschrijven.
+- Schaal van 0 tot 100. Voor de hand liggende, zeer bekende antwoorden: 50–95. Bekend bij velen: 10–50. Bekend bij weinigen: 1–10. Alleen voor kenners of heel zeldzaam: onder 1, in stappen van 0,1 (0.1 – 0.9). Nooit negatief.
+- Beoordeel elk antwoord apart (één persoon kan meerdere antwoorden schrijven; de som hoeft NIET 100 te zijn).
+- Denk aan gewone mensen uit de hele regio (Nederland, Vlaanderen, Wallonië, Brussel en Luxemburg), niet aan experts. Een juist maar onbekend antwoord krijgt een lage waarde en wordt niet uitgesloten.
+Formaat: één regel per antwoord, precies «nummer<TAB>percentage», in dezelfde volgorde, zonder andere tekst. Gebruik een punt als decimaalteken."""
+SUSTAV_SV = f"""Du känner mycket väl till allmänbildning och populärkultur i {podrucje}.
+Till ett quiz: på den givna frågan skriver 100 vuxna från regionen fritt ner alla svar som de kommer på (några minuter).
+Uppskatta för VARJE svar på listan hur många procent av dessa 100 personer som skulle skriva just det svaret.
+- Skala från 0 till 100. Självklara, mycket kända svar: 50–95. Kända för många: 10–50. Kända för få: 1–10. Bara för experter eller mycket sällsynta: under 1, i steg om 0,1 (0.1 – 0.9). Aldrig negativt.
+- Bedöm varje svar för sig (en person kan skriva flera svar; summan behöver INTE bli 100).
+- Tänk på vanliga människor i hela regionen (alla åtta länder), inte på experter. Ett korrekt men okänt svar får ett lågt värde och utesluts inte.
+Format: en rad per svar, exakt «nummer<TAB>procent», i samma ordning, utan annan text. Använd punkt som decimaltecken."""
+SUSTAV_FR = f"""Tu connais très bien la culture générale et la culture populaire en {podrucje}.
+Pour un quiz : pour la question donnée, 100 adultes de la région écrivent librement toutes les réponses qui leur viennent à l'esprit (quelques minutes).
+Pour CHAQUE réponse de la liste, estime quel pourcentage de ces 100 personnes écrirait exactement cette réponse.
+- Échelle de 0 à 100. Réponses évidentes et très connues : 50–95. Connues de beaucoup : 10–50. Connues de peu : 1–10. Seulement pour des experts ou très rares : moins de 1, par pas de 0,1 (0.1 – 0.9). Jamais négatif.
+- Évalue chaque réponse séparément (une personne peut écrire plusieurs réponses ; la somme ne doit PAS faire 100).
+- Pense à des gens ordinaires de toute la région (France, Monaco, Suisse romande), pas à des experts. Une réponse correcte mais inconnue reçoit une valeur basse et n'est pas exclue.
+Format : une ligne par réponse, exactement «numéro<TAB>pourcentage», dans le même ordre, sans autre texte. Utilise le point comme séparateur décimal."""
+SUSTAV_EN = f"""You know everyday knowledge and popular culture in {podrucje} very well.
+For a quiz: for the given question, 100 adults from the region freely write down every answer that comes to mind (a few minutes).
+For EACH answer in the list, estimate what percentage of these 100 people would write exactly that answer.
+- Scale 0 to 100. Obvious, very well-known answers: 50–95. Known to many: 10–50. Known to few: 1–10. Only for experts or very rare: below 1, in steps of 0.1 (0.1 – 0.9). Never negative.
+- Rate each answer on its own (one person can write several answers; the sum does NOT have to be 100).
+- Think of ordinary people from the whole region (UK and Ireland), not experts. A correct but unknown answer gets a low value and is not excluded.
+Format: one line per answer, exactly «number<TAB>percentage», in the same order, no other text. Use a dot as decimal separator."""
 SUSTAV_HR = f"""Odlično poznaješ svakodnevno znanje i popularnu kulturu u {podrucje}.
 Za kviz: na zadano pitanje 100 odraslih iz regije slobodno napiše sve odgovore koji im padnu na pamet (nekoliko minuta).
 Za SVAKI odgovor s popisa procijeni koliki bi postotak tih 100 ljudi napisao baš njega.
@@ -85,6 +134,21 @@ def zahtjevi():
             if jez == 'hr':
                 dio_txt = f' (dio {k // KOMAD + 1}: cijeli popis ima {len(o)} odgovora)' if len(o) > KOMAD else ''
                 txt = f'Pitanje: {p["frage"]}\nŠto vrijedi: {p["grenzen"]}\n\nOdgovori{dio_txt}:\n{lst}'
+            elif jez == 'es':
+                dio_txt = f' (parte {k // KOMAD + 1}: la lista completa tiene {len(o)} respuestas)' if len(o) > KOMAD else ''
+                txt = f'Pregunta: {p["frage"]}\nQué vale: {p["grenzen"]}\n\nRespuestas{dio_txt}:\n{lst}'
+            elif jez == 'fr':
+                dio_txt = f' (partie {k // KOMAD + 1} : la liste complète a {len(o)} réponses)' if len(o) > KOMAD else ''
+                txt = f'Question : {p["frage"]}\nCe qui compte : {p["grenzen"]}\n\nRéponses{dio_txt} :\n{lst}'
+            elif jez == 'en':
+                dio_txt = f' (part {k // KOMAD + 1}: the full list has {len(o)} answers)' if len(o) > KOMAD else ''
+                txt = f'Question: {p["frage"]}\nWhat counts: {p["grenzen"]}\n\nAnswers{dio_txt}:\n{lst}'
+            elif jez == 'pl':
+                dio_txt = f' (część {k // KOMAD + 1}: cała lista ma {len(o)} odpowiedzi)' if len(o) > KOMAD else ''
+                txt = f'Pytanie: {p["frage"]}\nCo się liczy: {p["grenzen"]}\n\nOdpowiedzi{dio_txt}:\n{lst}'
+            elif jez == 'nl':
+                dio_txt = f' (deel {k // KOMAD + 1}: de hele lijst heeft {len(o)} antwoorden)' if len(o) > KOMAD else ''
+                txt = f'Vraag: {p["frage"]}\nWat telt: {p["grenzen"]}\n\nAntwoorden{dio_txt}:\n{lst}'
             elif jez == 'de':
                 dio_txt = f' (Teil {k // KOMAD + 1}: die ganze Liste hat {len(o)} Antworten)' if len(o) > KOMAD else ''
                 txt = f'Frage: {p["frage"]}\nWas gilt: {p["grenzen"]}\n\nAntworten{dio_txt}:\n{lst}'
@@ -93,7 +157,7 @@ def zahtjevi():
                 txt = f'Domanda: {p["frage"]}\nCosa vale: {p["grenzen"]}\n\nRisposte{dio_txt}:\n{lst}'
             for pr in range(PROLAZA):
                 req.append({'custom_id': f'{p["code"].replace(".", "_")}__{k // KOMAD}__{pr}', 'params': {
-                    'model': MODEL, 'max_tokens': 8 * len(dio) + 300, 'thinking': {'type': 'disabled'}, 'system': {'de': SUSTAV_DE, 'hr': SUSTAV_HR}.get(jez, SUSTAV),
+                    'model': MODEL, 'max_tokens': 8 * len(dio) + 300, 'thinking': {'type': 'disabled'}, 'system': {'de': SUSTAV_DE, 'hr': SUSTAV_HR, 'pl': SUSTAV_PL, 'en': SUSTAV_EN, 'fr': SUSTAV_FR, 'es': SUSTAV_ES, 'nl': SUSTAV_NL, 'sv': SUSTAV_SV}.get(jez, SUSTAV),
                     'messages': [{'role': 'user', 'content': txt}]}})
     return req
 
@@ -207,14 +271,15 @@ def sql():
     isp = json.loads(pr.read_text(encoding='utf-8')) if pr.exists() else {}
     sv = {c: r['p'] for c, r in rez.items()}; sv.update(isp)
     red = [{'c': c, 'pv': round(400 + 1000 * p)} for c, p in sv.items()]
-    pref = f'20261215140000_ir_{reg}_poznatost'
+    pref = f'{ {"v4": "20261216235000", "brit": "20261217011000", "frmc": "20261217021000", "iber": "20261217031000", "benelux": "20261217041000", "nord": "20261217121000"}.get(reg, "20261215140000") }_ir_{reg}_poznatost'
+    DAN = {'v4': '2026-12-16', 'brit': '2026-12-17', 'frmc': '2026-12-17', 'iber': '2026-12-17', 'benelux': '2026-12-17', 'nord': '2026-12-17'}.get(reg, '2026-12-15')
     for f in MIG.glob(pref + '_*.sql'): f.unlink()
     for i in range(0, len(red), 6000):
         data = json.dumps(red[i:i + 6000])
         s = ''.join(f"update public.katalog_antworten_text t set pv_monat = x.pv, pv_quelle = 'schaetzung', "
-                    f"pv_hinweis = 'Haiku linearna procjena 0–100 %, medijan {PROLAZA}, 2026-12-15', geaendert = now()\n"
+                    f"pv_hinweis = 'Haiku linearna procjena 0–100 %, medijan {PROLAZA}, {DAN}', geaendert = now()\n"
                     f"from jsonb_to_recordset('{data}'::jsonb) as x(c text, pv int)\n"
-                    f"where t.edition = '02' and t.zielgruppe = '{zg}' and t.sprache = '{j}' and t.code = x.c;\n" for j in jezici)
+                    f"where t.edition = '{ED}' and t.zielgruppe = '{zg}' and t.sprache = '{j}' and t.code = x.c;\n" for j in jezici)
         p = MIG / f'{pref}_{i // 6000 + 1:02d}.sql'
         p.write_text(f'-- IR {zg}: linearna poznatost (Haiku, medijan {PROLAZA}). Generira _tmp/dopuna_ir/poznatost.py\nbegin;\n{s}commit;\n',
                      encoding='utf-8')

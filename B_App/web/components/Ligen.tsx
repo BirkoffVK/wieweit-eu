@@ -570,7 +570,7 @@ function MitspielerTeil({ daten, ohneTitel }: { daten: MeineLigen; ohneTitel?: b
 // 87-09b: ključevi zbirnih pogleda tablice (liga_tabelle) – zajednička, Interrail, ukupno
 const zbirSpiel = (id: string) => id.startsWith("razina:") || id === "ukupno";
 function spielAuswahlName(id: string): string {
-  if (id === "razina:zajednicko") return t("razina.zajednicko");
+  if (id === "razina:ko") return t("razina.zajednicko");
   if (id === "razina:ir") return t("razina.ir");
   if (id === "ukupno") return t("ligen.ukupno");
   return ligaName(ligaInfo(id)) || id;

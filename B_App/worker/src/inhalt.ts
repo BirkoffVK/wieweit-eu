@@ -20,6 +20,7 @@ export type SpielInfo = {
   karta?: string; // 77-07
   jezik?: string;
   sprachen?: string[]; // 84-01: jezici sučelja igre (Švicarska: de-CH, fr-CH, it-CH)
+  razina?: string; // 87: ko | ir | nac
 };
 export type Ort = {
   n: string;
@@ -32,6 +33,7 @@ export type Ort = {
   tx?: string;
   g?: string;
   s: Record<string, [number, number, number | null]>; // po igri: x, y na karti igre, površina polja
+  k?: string; // 16. 12. 2026: zemlja kolodvora (karta s 2 slova) – adresa stranice kolodvora
 };
 export type Karte = { w: number; h: number; box: number[]; laender: string[]; seen: string[] };
 export type Medien = {

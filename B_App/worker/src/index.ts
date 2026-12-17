@@ -45,7 +45,7 @@ import {
   type Umgebung,
 } from "./seiten";
 import { t as T, aktuelleSprache, mitUiSprache, texteVorbereiten, uiAusAnfrage } from "./texte";
-import { bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitKarta, pfadHatKarta, uiFuerBahnhof, uiFuerKarta } from "./sprachpfad";
+import { aktuelleIgra, bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitIgra, mitKarta, pfadHatKarta, uiFuerBahnhof, uiFuerKarta } from "./sprachpfad";
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
 export interface Env {
@@ -184,8 +184,9 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   if (b) {
     const id = b[2].replace(/-/g, "_");
     if (!istBahnhof(id)) return antwort(seiteNichtGefunden(u, pfad, T("worker.bahnhof_fehlt")), "text/html", STUNDE, 404);
-    // jedna stranica po mjestu: podaci iz svake lige u kojoj je mjesto (jedan poziv po igri)
-    const ligen = ligenVon(id);
+    // jedna stranica po mjestu: podaci iz svake lige u kojoj je mjesto (jedan poziv po igri); 16. 12.: s ?igra= samo otvorena igra
+    const sve = ligenVon(id);
+    const ligen = sve.some((s) => s.id === aktuelleIgra()) ? sve.filter((s) => s.id === aktuelleIgra()) : sve;
     const r = await Promise.all(ligen.map((s) => rpc<BahnhofDaten | null>(env, "bahnhof_seite", mitSpiel({ p_id: id }, s.id)).catch(() => null)));
     const proLiga = Object.fromEntries(ligen.map((s, i) => [s.id, r[i]]));
     if (!r.some(Boolean)) return antwort(seiteNichtGefunden(u, pfad, T("worker.bahnhof_fehlt")), "text/html", 2 * MIN, 404);
@@ -264,9 +265,14 @@ export default {
     const keks = uiAusAnfrage(req);
     const karta = kartaAusPfad(pfad);
     // 84-03: stranice karte (Reisen, kolodvori, ljuska igre) samo na jezicima te zemlje; ostale (impressum …) po kolačiću
-    const ui = pfadHatKarta(pfad) ? uiFuerKarta(karta, keks) : bahnhofPfad().test(pfad) ? uiFuerBahnhof(karta, keks) : keks;
+    // 16. 12. 2026: kolodvor prvi – /de/bahnhof/… počinje kartom pa je padao u „samo jezici karte“ (hr-HR igrač dobivao njemački);
+    // stranica kolodvora je na jeziku posjetitelja (77-07 O3: karta HR, sučelje en – može)
+    const ui = bahnhofPfad().test(pfad) ? uiFuerBahnhof(karta, keks) : pfadHatKarta(pfad) ? uiFuerKarta(karta, keks) : keks;
     await texteVorbereiten(env, ui).catch(() => {});
-    return mitUiSprache(ui, () => mitKarta(karta, () => anfrage(req, env, ctx, ui, keks)));
+    // 16. 12. 2026: otvorena igra iz poveznice igre (?igra=) – samo poznata igra
+    const igraParam = url.searchParams.get("igra") ?? "";
+    const igra = igraParam && spiele().some((s) => s.id === igraParam) ? igraParam : "";
+    return mitUiSprache(ui, () => mitKarta(karta, () => mitIgra(igra, () => anfrage(req, env, ctx, ui, keks))));
   },
 } satisfies ExportedHandler<Env>;
 
@@ -358,7 +364,7 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     // 44-01: drugi jezik sučelja (kolačić) = druga stranica u cacheu
     // 78-00i: i verzija sadržaja (karte.igre.regeln + tekstovi + Erfolgi) – promjena u adminu ne ostaje iza starog cachea
     const iv = `${inhalt().v}.${await verzija(env, "texte").catch(() => 0)}.${await verzija(env, "erfolge").catch(() => 0)}`;
-    const kljuc = new Request(`${url.origin}${pfad}?v=${daten.version}&i=${iv}${liga ? `&liga=${liga}` : ""}${ui ? `&ui=${encodeURIComponent(ui)}` : ""}`, { method: "GET" });
+    const kljuc = new Request(`${url.origin}${pfad}?v=${daten.version}&i=${iv}${liga ? `&liga=${liga}` : ""}${ui ? `&ui=${encodeURIComponent(ui)}` : ""}${aktuelleIgra() ? `&igra=${encodeURIComponent(aktuelleIgra())}` : ""}`, { method: "GET" });
     const pogodak = await cache.match(kljuc);
     if (pogodak) return fuerBrowser(pogodak);
     try {

@@ -28,10 +28,10 @@ Razina 3 (lokalno) je uvijek **cijela država** – i za SAD, Kanadu, Brazil i A
 | 5 | IR-IBER | Iberija | ES (s Balearima i Kanarima), PT (s Azorima i Madeirom), AD, GI (Gibraltar) | 59 | en (GI) | es, pt, ca (ES, AD) | eu, gl |
 | 6 | IR-APEN | Apenini i Malta | IT, SM, VA, MT + **talijanski dio CH**: CH-TI | 60 (+0,4) | it, chi, en (MT) | mt | – |
 | 7 | IR-NORD | Sjever i Baltik | SE, NO (sa Svalbardom), DK, FO, FI (s Ålandom), IS, EE, LV, LT | 34 | – | sv (SE, FI), no, da, fi, is, et, lv, lt | fo, se (sámi) |
-| 8 | IR-V4 | Srednja Europa (V4) | PL, CZ, SK, HU | 63 | – | pl, cs, sk, hu | – |
+| 8 | IR-V4 | Srednja Europa i Ukrajina (O13) | PL, CZ, SK, HU, UA | 100 | – | pl, cs, sk, hu, uk | – |
 | 9 | IR-EXYU | Ex-YU | HR, SI, BA, RS, ME, MK, XK | 20 (+ dijaspora DACH) | hr, sr, bs | sl, mk, sq (XK, MK) | crnogorski (= sr-ME, sučelje) |
 | 10 | IR-JIE | Jugoistok | RO, MD, BG, GR, AL (bez CY – O10) | 51 | – | ro (RO, MD), bg, el, sq (AL) | – |
-| 11 | IR-ISTOK | Istok i Kavkaz | UA, GE, AM, AZ | 52 | – | uk, ka, hy, az | – |
+| 11 | IR-ISTOK | Kavkaz (O13) | AZ, GE, AM | 17 | – | az, ka, hy | – |
 | 12 | IR-TR | Turska | TR | 85 | – | tr | ku |
 
 Napomene:
@@ -111,3 +111,4 @@ Napomena: **caf samo u Québecu i New Brunswicku** (NB službeno dvojezična, ~�
 - Nove oznake jezika kad regija dođe na red: es, pt, br, nl, … (redoslijed prema planu jezika).
 
 | O12 (14. 12.) | Cipar, Rusija, Bjelorusija | **Ne nude se nigdje** (ni IR, ni nacionalna igra). Ruski jezik u drugim državama je u redu (sučelje ru-RU postoji). |
+| O13 (16. 12.) | Ukrajina | **Van iz IR-ISTOK, u IR-V4** („Srednja Europa i Ukrajina“, jezici pl, cs, sk, hu, uk). IR-ISTOK = **Kavkaz** (AZ, GE, AM), osnovni jezik **az**; skupina uk-ISTOK → **az-ISTOK** (161 pitanje ostaje, uk tekstovi u `B_App/_arhiva/ir_istok_uk_2026-12-16/`). Šifre regija ostaju. Baza: `Done/20261216300000_ir_kavkaz_v4_ukrajina.sql`. Otvoreno: pregled pitanja Kavkaza (bez Ukrajine), uk prijevod i dopuna odgovora za pl-V4, obris i kolodvori obje karte u adminu. |

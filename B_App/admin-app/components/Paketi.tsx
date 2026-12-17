@@ -58,7 +58,7 @@ function PaketiIgra({ igra }: { igra: string }) {
       const i = data as Igra;
       const [alle, r] = await Promise.all([rpc<Paket[]>("admin_pakete", { p_jezik: i.jezik }), rpc<string[]>("igra_razine", { p_igra: igra })]);
       const izIzvora = (alle ?? []).filter((p) => imIzvoru(p, i.quellen));
-      const zaj = r?.length === 1 && r[0] === "zajednicko"; // zajednička igra: paketi plana (krug 0)
+      const zaj = r?.length === 1 && r[0] === "ko"; // zajednička igra: paketi plana (krug 0)
       const eigene = izIzvora.filter((p) => (p.runde > 0 || zaj) && p.razine.every((x) => (r ?? []).includes(x)));
       setIg(i);
       setRazine(r ?? []);

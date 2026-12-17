@@ -1,23 +1,29 @@
 // 56-01 (odluka Kresimira 2. 12. 2026): dio modula „Lernen“ izdvojen iz components/Lernen.tsx – vidi Sprint 52.
 // Zajedničke konstante, pomoćne funkcije i hook useAbo.
 import { useEffect, useState } from "react";
-import { HAUPT } from "@/lib/liga";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, ZAHL_FERTIG } from "@/lib/zahlen";
+import { BROJEVI_FARBE, LINIEN_FARBEN } from "@/lib/lernKarta";
 import { meinStatus, SERVER_AKTIV } from "@/lib/server";
-import { type TextKey } from "@/lib/texte";
+import { t, type TextKey } from "@/lib/texte";
+import type { LernKartaIgra } from "./LernKartaFeld";
 import { heute, stationFertig, type LernDaten, type LernFrage, type LernStand, type Sprache } from "@/lib/lernen";
 
 export const ZIEL_KLJUC = "wieweit:lernen:ziel";
 
 export const LINIE_KLJUC = "wieweit:lernen:linie";
 
-// 78-00h2: nazivi kolodvora glavne igre (iz Workera) – funkcija, čita se pri iscrtavanju (prije konstanta na razini modula)
-export const ortName = (id: string): string | undefined => HAUPT.ST[id]?.name;
+// 94-07 (Kresimir 17. 12. 2026): ime stanice s karte jezika (riječ lekcije, Brojevi: matematički naziv) umjesto grada Njemačke;
+// „?“ dok stanica nije osvojena ni na redu (O1); bez objavljene karte „Stanica N“
+export function stanicaIme(karta: LernKartaIgra | null, s: { id: string; nr: number }, vidljivo: boolean): string {
+  const ime = karta?.stanice[s.id]?.[2];
+  if (!ime) return t("lernen.station", { n: s.nr });
+  return vidljivo ? ime.charAt(0).toLocaleUpperCase() + ime.slice(1) : "?";
+}
 
-// boje linija kao na planu S-Bahna (linija = tema)
-export const FARBEN = ["#e2001a", "#0072bc", "#00a651", "#f39200", "#7b2c83", "#c8102e", "#00968f", "#8a6d3b", "#e5007d", "#4d5d6b"];
+// boje linija kao na planu S-Bahna (linija = tema); 94-03: jedan izvor s kartom Lernena (lib/lernKarta.ts)
+export const FARBEN = LINIEN_FARBEN;
 
-export const ZAHLEN_FARBE = "#1d1d1b";
+export const ZAHLEN_FARBE = BROJEVI_FARBE;
 
 export const zahlAntwort = (st: LernStand, id: string, richtig: boolean): LernStand => {
   const alt = st.z?.[id] ?? { r: 0, x: 0 };
@@ -105,8 +111,8 @@ export function useAbo(): boolean | null {
 
 export type VorFahrt = { linie: string; fertig: string[]; akt: string | null; stufen: Record<string, number>; zug: number };
 
-export const stationenDer = (d: LernDaten, linie: string): { id: string; ort?: string; nr: number }[] =>
-  linie === ZAHLEN_LINIE ? ZAHLEN_STATIONEN.map((s) => ({ id: s.id, nr: s.nr })) : d.stationen.filter((s) => s.linie === linie).map((s) => ({ id: s.id, ort: s.ort.de, nr: s.nr }));
+export const stationenDer = (d: LernDaten, linie: string): { id: string; nr: number }[] =>
+  linie === ZAHLEN_LINIE ? ZAHLEN_STATIONEN.map((s) => ({ id: s.id, nr: s.nr })) : d.stationen.filter((s) => s.linie === linie).map((s) => ({ id: s.id, nr: s.nr }));
 
 export const istFertig = (d: LernDaten, st: LernStand, id: string) => {
   if (id.startsWith(`${ZAHLEN_LINIE}-`)) return zahlFertig(st, id);

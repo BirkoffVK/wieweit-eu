@@ -1,25 +1,26 @@
 "use client";
 // 56-01 (odluka Kresimira 2. 12. 2026): dio modula „Lernen“ izdvojen iz components/Lernen.tsx – vidi Sprint 52.
 import { useEffect } from "react";
-import { HAUPT } from "@/lib/liga";
 import { ZAHLEN_LINIE } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { t, tn } from "@/lib/texte";
-import { SAVLADANO, savladano, type LernDaten, type LernStand, type Sprache } from "@/lib/lernen";
-import { ortName, stationenDer, istFertig, KONFETTI, type VorFahrt } from "./konstanten";
+import { SAVLADANO, savladano, type LernDaten, type LernStand } from "@/lib/lernen";
+import { stanicaIme, stationenDer, istFertig, KONFETTI, type VorFahrt } from "./konstanten";
+import type { LernKartaIgra } from "./LernKartaFeld";
 
-// dolazak: vlak se vozi po maloj traci do aktualne stanice; nova osvojena stanica = konfeti, zvuk i (njemački) pozdrav grada
+// dolazak: vlak se vozi po maloj traci do aktualne stanice; nova osvojena stanica = konfeti i zvuk
+// 94-07: imena stanica s karte jezika (stanicaIme) – bez gradova i pozdrava grada
 export function LernAnkunft({
   daten,
   stand,
-  ziel,
+  karta,
   vor,
   ergebnis,
   weiter,
 }: {
   daten: LernDaten;
   stand: LernStand;
-  ziel: Sprache;
+  karta: LernKartaIgra | null;
   vor: VorFahrt;
   ergebnis: { richtig: number; von: number };
   weiter: () => void;
@@ -30,10 +31,7 @@ export function LernAnkunft({
   const vonIdx = Math.min(vor.zug, liste.length - 1);
   const aktIdx = Math.min(stand.zug?.[vor.linie] ?? 0, liste.length - 1);
   const vorwaerts = aktIdx > vonIdx;
-  const name = (s?: { ort?: string; nr: number }) =>
-    s && ziel === "de" && s.ort && ortName(s.ort) ? ortName(s.ort) : s ? t("lernen.station", { n: s.nr }) : "";
   const gefeiert = neu[neu.length - 1];
-  const gruss = gefeiert && ziel === "de" && gefeiert.ort ? HAUPT.D.texte[gefeiert.ort] : undefined;
   const proz = Math.round((ergebnis.richtig / Math.max(1, ergebnis.von)) * 100);
   useEffect(() => {
     klang(neu.length || proz >= 70 ? "erfolg" : "ziel");
@@ -46,6 +44,9 @@ export function LernAnkunft({
   const aktS = liste[aktIdx];
   const offenAkt = aktS && !aktS.id.startsWith(`${ZAHLEN_LINIE}-`) ? daten.stationen.find((x) => x.id === aktS.id) : undefined;
   const fehlen = offenAkt ? offenAkt.kods.filter((k) => !savladano(stand, k)).length : 0;
+  // ime vidljivo za osvojene i stanicu na redu (kao na karti)
+  const naRedu = liste.find((s) => !istFertig(daten, stand, s.id))?.id;
+  const name = (s?: { id: string; nr: number }) => (s ? stanicaIme(karta, s, istFertig(daten, stand, s.id) || s.id === naRedu) : "");
   return (
     <div className="lernen-ende">
       {/* mala proslava svake vožnje (odluka Kresimira 2. 12. 2026): postotak točnih; konfeti uz ≥ 70 % ili novu osvojenu stanicu */}
@@ -72,11 +73,6 @@ export function LernAnkunft({
           🚆
         </span>
       </div>
-      {gruss && (
-        <p className="lernen-gruss">
-          <b>{gruss.gruss}</b> {gruss.text}
-        </p>
-      )}
       <p>{tn("lernen.ergebnis", ergebnis.richtig, { von: ergebnis.von })}</p>
       {(() => {
         const geaendert = Object.entries(stand.w).filter(([k, w]) => w.k !== (vor.stufen[k] ?? -1));

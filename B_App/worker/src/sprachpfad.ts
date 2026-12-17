@@ -31,7 +31,13 @@ const standardKarta = () => (hauptSpiel()?.karta ?? "DE").toLowerCase();
 const kartaUi = (karta: string) => spiele().find((s) => s.karta?.toLowerCase() === karta)?.sprache;
 
 /** karta (de / hr / gb …) kolodvora – iz igara u kojima je kolodvor */
-export const kartaVon = (id: string): string => (spiele().find((s) => inhalt().orte[id]?.s[s.id])?.karta ?? standardKarta()).toLowerCase();
+// 16. 12. 2026 (Kresimir: „kolodvor je uvijek unutar svoje zemlje“): zemlja kolodvora (worker_daten k) kad ima adresu kolodvora –
+// Napulj → /it/stazione/, Metković → /hr/kolodvor/; prije prva igra kolodvora (KO-EU / IR bez adrese → /de/bahnhof/)
+export const kartaVon = (id: string): string => {
+  const k = inhalt().orte[id]?.k?.toLowerCase();
+  if (k && bahnhofBasen()[k]) return k;
+  return (spiele().find((s) => inhalt().orte[id]?.s[s.id])?.karta ?? standardKarta()).toLowerCase();
+};
 /** karta iz adrese (prvi dio putanje), inače karta zadane igre */
 export const kartaAusPfad = (pfad: string): string => {
   const k = pfad.split("/")[1] ?? "";
@@ -43,6 +49,15 @@ export const kartaAusPfad = (pfad: string): string => {
 const KARTA = new AsyncLocalStorage<string>(); // karta ovog zahtjeva
 export const mitKarta = <R>(karta: string, f: () => R): R => KARTA.run(karta, f);
 export const aktuelleKarta = (): string => KARTA.getStore() ?? standardKarta();
+// 16. 12. 2026 (Kresimir): otvorena igra igrača (?igra=<id> iz poveznice igre) – kolodvor je u više igara (KO, IR, zemlja);
+// stranica pokazuje kartu i podatke te igre, pozadinu i istaknutu zastavu njezine karte. Bez parametra (tražilica) sve igre kolodvora.
+const IGRA = new AsyncLocalStorage<string>();
+export const mitIgra = <R>(igra: string, f: () => R): R => IGRA.run(igra, f);
+export const aktuelleIgra = (): string => IGRA.getStore() ?? "";
+/** karta prikaza: karta otvorene igre, inače karta adrese */
+export const seitenKarta = (): string => spiele().find((s) => s.id === aktuelleIgra())?.karta?.toLowerCase() || aktuelleKarta();
+/** ?igra= za poveznice unutar stranica (ostaje se u igri igrača) */
+export const igraQuery = (): string => (aktuelleIgra() ? `?igra=${encodeURIComponent(aktuelleIgra())}` : "");
 
 /** adresa popisa kolodvora karte (zadano: karta ovog zahtjeva) */
 export const bahnhofBasis = (karta = aktuelleKarta()) => {

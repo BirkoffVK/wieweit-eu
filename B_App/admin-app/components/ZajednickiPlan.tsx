@@ -20,7 +20,8 @@ function fehlerText(e: unknown): string {
   return /zajednicko:zaliha/.test(m) ? t("admin.zp_fehler_zaliha") : aktionFehler(e);
 }
 
-export default function ZajednickiPlan() {
+// 93-02: onPromjena – čarobnjak KO osvježava stanje koraka nakon „Složi plan“
+export default function ZajednickiPlan(p: { onPromjena?: () => void } = {}) {
   const [st, setSt] = useState<Stand | null>(null);
   const [ab, setAb] = useState("");
   const [tage, setTage] = useState("30");
@@ -46,6 +47,7 @@ export default function ZajednickiPlan() {
       setMeldung({ text: t("admin.zp_ok", { n: fmtZahl(n) }) });
       setAb("");
       laden();
+      p.onPromjena?.();
     } catch (e) {
       setMeldung({ text: fehlerText(e), fehler: true });
     } finally {

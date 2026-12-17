@@ -103,7 +103,12 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
     posao(async () => {
       if (!obris) return;
       const { data, error } = await sb().functions.invoke("fahrt", { body: { aktion: "orte_kandidaten", land: karta } });
-      if (error) throw new Error(error.message);
+      if (error) {
+        // 16. 12. 2026: pravi razlog iz odgovora Edgea (status + kod), ne samo „non-2xx“
+        const ctx = (error as { context?: Response }).context;
+        const kod = ctx ? await ctx.json().then((x: { fehler?: string; code?: string }) => x.fehler ?? x.code).catch(() => null) : null;
+        throw new Error(ctx ? `${ctx.status}: ${kod ?? error.message}` : error.message);
+      }
       const pk = pokrajine(obris, viseZemalja(karta)); // 87-05: IR karta – kandidati svih država regije, izvan obrisa otpadaju
       const sve: Mjesto[] = [];
       let van = 0;
@@ -216,6 +221,16 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
   };
 
   if (!obris) return <p className="a-meldung">{t("admin.km_bez_obrisa")}</p>;
+  // 16. 12. 2026 (Kresimir: „jednom zauvijek“): IR/KO karta se puni s karata država samo jednom – poslije samo „Dodaj zemlju“
+  // (baza to isto provjerava: admin_netz_uvoz › netz_ir_ponovno, okidač netz_orte_ir_izvor)
+  if (ir && postojeci > 0)
+    return (
+      <div className="a-stapel">
+        {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
+        <p className="a-hinweisbox">{t("admin.km_ir_zakljucano")}</p>
+        <KartaDodajZemlju karta={karta} obris={obris} minEin={minEin} gotovo={gotovo} />
+      </div>
+    );
   const P = projektor(obris.proj);
   const popis = (mjesta ?? []).filter((m) => svi || izbor.has(m.gn));
   const bezQ = izabrani.filter((m) => !dopuna.get(m.gn)?.q).length;
@@ -225,8 +240,6 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
       {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
       {wdFehler && <p className="a-hinweisbox">{t("admin.km_wd_fehler", { fehler: wdFehler })}</p>}
       {rute > 0 &&<p className="a-hinweisbox">{t("admin.km_ima_rute", { n: fmtZahl(rute) })}</p>}
-      {/* 87-14c: karta od više zemalja – dodaj zemlju (bez brisanja, i uz rute) */}
-      {ir && postojeci > 0 && <KartaDodajZemlju karta={karta} obris={obris} minEin={minEin} gotovo={gotovo} />}
       <p className="a-leise a-klein">{t(kontinent ? "admin.km_ko_h" : ir ? "admin.km_ir_h" : "admin.km_h")}</p>
       {ir && (
         <div className="a-zeile-rechts">
@@ -254,8 +267,9 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
           <input className="a-schmal" inputMode="numeric" value={minEin} onChange={(e) => setMinEin(Number(e.target.value.replace(/\D/g, "")) || 0)} />
         </label>
         <div className="a-zeile-rechts">
-          {!kontinent && (
-            <button type="button" className={mjesta || ir ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={ucitaj}>
+          {/* 16. 12. 2026: IR/KO bez GeoNamesa – samo kolodvori karata država */}
+          {!ir && (
+            <button type="button" className={mjesta ? "a-knopf" : "a-knopf haupt"} disabled={laeuft} onClick={ucitaj}>
               {t(mjesta && !izDrzava ? "admin.km_ucitaj_opet" : "admin.km_ucitaj")}
             </button>
           )}
@@ -337,7 +351,7 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
           </div>
 
           <div className="a-zeile-rechts">
-            <button type="button" className="a-knopf haupt" disabled={laeuft || rute > 0 || izabrani.length < 2} onClick={spremi}>
+            <button type="button" className="a-knopf haupt" disabled={laeuft || rute > 0 || izabrani.length < 2 || (ir && !izDrzava)} onClick={spremi}>
               {t("admin.km_spremi")}
             </button>
           </div>

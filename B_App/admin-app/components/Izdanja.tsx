@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
+import { snimkaKljuc, type Snimka, type Stanje } from "@/lib/stanje";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import IzvorJezici from "./IzvorJezici";
@@ -54,12 +55,55 @@ export default function Izdanja() {
     }
   };
 
+  // 16. 12. 2026: teška brojanja (prijevod, razlikovne riječi, Skretnica) samo iz snimke; „Snimi stanje“ broji skupinu po skupinu i jezik po jezik
+  const [stanje, setStanje] = useState<Stanje | null>(null);
+  const [snima, setSnima] = useState(false);
+  const snimkaUpisi = useCallback((s: Snimka) => {
+    setStanje((x) => (x ? { ...x, snimke: [...x.snimke.filter((y) => snimkaKljuc(y) !== snimkaKljuc(s)), s] } : x));
+  }, []);
+
   const laden = useCallback(() => {
     rpc<Pregled>("admin_izdanja_pregled")
       .then(setP)
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
+    rpc<Stanje>("admin_stanje")
+      .then(setStanje)
+      .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
   }, []);
   useEffect(() => laden(), [laden]);
+
+  async function stanjeSnimi() {
+    if (!p || !stanje) return;
+    setSnima(true);
+    setMeldung(null);
+    try {
+      const izvor = p.zielgruppen.filter((z) => z.izdanja.length).flatMap((z) => (stanje.jezici[z.id] ?? [z.sprache]).map((j) => ({ zg: z.id, j })));
+      const weiche = await rpc<string[]>("admin_weiche_jezici");
+      const n = izvor.length + weiche.length;
+      let i = 0;
+      for (const x of izvor) {
+        setMeldung({ text: t("admin.st_laeuft", { i: fmtZahl(++i), n: fmtZahl(n), was: `${x.zg} · ${x.j}` }) });
+        snimkaUpisi(await rpc<Snimka>("admin_stanje_snimi_izvor", { p_zielgruppe: x.zg, p_sprache: x.j }));
+      }
+      for (const j of weiche) {
+        setMeldung({ text: t("admin.st_laeuft", { i: fmtZahl(++i), n: fmtZahl(n), was: `${t("admin.wei_titel")} · ${j}` }) });
+        snimkaUpisi(await rpc<Snimka>("admin_stanje_snimi_weiche", { p_jezik: j }));
+      }
+      setMeldung({ text: t("admin.st_ok", { n: fmtZahl(n) }) });
+    } catch (e) {
+      setMeldung({ text: fehlerText(e), fehler: true });
+    } finally {
+      setSnima(false);
+    }
+  }
+  const snimka = (vrsta: Snimka["vrsta"], kljuc: string, sprache: string) =>
+    stanje?.snimke.find((s) => s.vrsta === vrsta && s.kljuc === kljuc && s.sprache === sprache);
+  const izvorSnimka = (zg: string, j: string) => {
+    const s = snimka("izvor", zg, j);
+    return s?.vrsta === "izvor" ? s.podaci : undefined;
+  };
+  const najstarija = stanje?.snimke.reduce<string | null>((m, s) => (!m || s.snimljeno < m ? s.snimljeno : m), null);
+  const weicheStand = (stanje?.snimke ?? []).flatMap((s) => (s.vrsta === "weiche" ? [{ jezik: s.sprache, red: s.podaci }] : [])).sort((a, b) => a.jezik.localeCompare(b.jezik));
 
   const edName = (e: string) => p?.editionen.find((x) => x.edition === e)?.name ?? e;
   const stName = (s: Status) => t(`admin.izd_st_${s}`);
@@ -99,7 +143,7 @@ export default function Izdanja() {
 
   const imaRazinu = (z: Zg) => !razina || Object.keys(z.razine ?? {}).some((r) => r === razina || r.startsWith(`${razina}:`));
   const mitFragen = p?.zielgruppen.filter((z) => z.izdanja.length && imaRazinu(z)) ?? [];
-  const sveRazine = [...new Set((p?.zielgruppen ?? []).flatMap((z) => Object.keys(z.razine ?? {})))].filter((r) => r !== "zajednicko").sort();
+  const sveRazine = [...new Set((p?.zielgruppen ?? []).flatMap((z) => Object.keys(z.razine ?? {})))].filter((r) => r !== "ko").sort();
   const ohneFragen = p?.zielgruppen.filter((z) => !z.izdanja.length) ?? [];
 
   return (
@@ -108,6 +152,13 @@ export default function Izdanja() {
         <div className="a-werkzeuge">
           <h2 className="a-zwischentitel">{t("admin.izd_titel")}</h2>
           <Tipp text={t("admin.izd_hinweis")} label={t("tipp.was_ist", { name: t("admin.izd_titel") })} />
+          <div className="a-zeile-rechts">
+            <span className="a-leise a-klein">{najstarija ? t("admin.st_vom", { datum: fmtDatum(najstarija, { dateStyle: "short", timeStyle: "short" }) }) : stanje ? t("admin.st_nema") : ""}</span>
+            <Tipp text={t("admin.st_hinweis")} label={t("tipp.was_ist", { name: t("admin.st_snimi") })} />
+            <button type="button" className="a-knopf" disabled={!p || !stanje || snima || laeuft} onClick={() => void stanjeSnimi()}>
+              {snima ? t("allgemein.laedt") : t("admin.st_snimi")}
+            </button>
+          </div>
         </div>
         <p className="a-leise a-klein">{t("admin.izd_ablauf")}</p>
         <div className="a-filter">
@@ -115,7 +166,7 @@ export default function Izdanja() {
             <span>{t("admin.ed_ebene")}</span>
             <select value={razina} onChange={(e) => setRazina(e.target.value)}>
               <option value="">{t("admin.ed_ebene_alle")}</option>
-              <option value="zajednicko">{t("admin.ed_ebene_zaj")}</option>
+              <option value="ko">{t("admin.ed_ebene_zaj")}</option>
               <option value="ir">{t("admin.ed_ebene_ir")}</option>
               <option value="nac">{t("admin.ed_ebene_nac")}</option>
               {sveRazine.map((r) => (
@@ -209,9 +260,21 @@ export default function Izdanja() {
                 </tbody>
               </table>
               {/* 81-06: igra s više jezika – stanje prijevoda dodatnih jezika (samo izvori koji ih imaju) */}
-              <IzvorJezici izvor={zg.id} samoStanje />
-              {/* 92-07: razlikovne riječi po jeziku (generator) */}
-              <RazlikovneRijeci zielgruppe={zg.id} />
+              {stanje && (() => {
+                const jezici = stanje.jezici[zg.id] ?? [zg.sprache];
+                return (
+                  <>
+                    <IzvorJezici dodatni={jezici.slice(1)} stand={Object.fromEntries(jezici.map((j) => [j, izvorSnimka(zg.id, j)?.editionen]))} />
+                    {/* 92-07: razlikovne riječi po jeziku (generator) */}
+                    <RazlikovneRijeci
+                      zielgruppe={zg.id}
+                      jezici={jezici}
+                      stand={Object.fromEntries(jezici.map((j) => [j, izvorSnimka(zg.id, j)?.kurz]))}
+                      onSnimka={snimkaUpisi}
+                    />
+                  </>
+                );
+              })()}
             </div>
           ))}
           {ohneFragen.length > 0 && <p className="a-leise a-klein">{t("admin.izd_ohne", { liste: ohneFragen.map((z) => z.id).join(", ") })}</p>}
@@ -263,7 +326,7 @@ export default function Izdanja() {
         </section>
       )}
       {/* 85-04: Skretnica iz duel-pitanja */}
-      <WeicheStand />
+      {stanje && <WeicheStand stand={weicheStand} onSnimka={snimkaUpisi} />}
     </Gruppe>
   );
 }

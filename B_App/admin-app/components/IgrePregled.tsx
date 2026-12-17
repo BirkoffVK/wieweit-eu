@@ -1,12 +1,14 @@
 "use client";
 // Sprint 78-05 (kartica igre): Igre › Pregled – svaka igra sa stanjem svih koraka iz baze (admin_igra_spremnost): karta, pitanja i duel,
-// pravila, rute, paketi, raspored, postavke i aktivna. Klik otvara taj korak u čarobnjaku „Pokretanje igre“ (/inhalte/start/?igra=…&korak=N).
+// pravila, rute, paketi, raspored, postavke i aktivna. Klik otvara taj korak u čarobnjaku lige (93-04: KO / IR / nac, /carobnjaci/<vrsta>/?karta=…&korak=N;
+// Č1 Pokretanje u arhivi).
 // 87-13: na vrhu „Pitanja po razinama“ (admin_razine_pregled) – zajednička, IR regije, zemlje: pitanja, odobreno, dana, igre koje ih voze;
 // uz igru razine koje prima i privremena iznimka (nacionalna igra i sa zajedničkim pitanjima).
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { ebeneText } from "./EditorKatalog";
+import { ligaTab, ligaUrl, type LigaKorak } from "./Liga";
 import { aktionFehler } from "./Protokoll";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
@@ -121,17 +123,17 @@ export default function IgrePregled() {
       {!igre && !fehler && <p className="a-leise">{t("allgemein.laedt")}</p>}
       {(igre ?? []).map((g) => {
         const s = sp[g.kod];
-        const korak = (n: number) => `/inhalte/start/?igra=${encodeURIComponent(g.kod)}&korak=${n}`;
-        const stavke: [TextKey, string, number, string?][] = s
+        const korak = (x?: LigaKorak | "pravila") => (x === "pravila" ? "/betrieb/regeln/" : ligaUrl(g.karta, x === "paketi" && g.karta.startsWith("KO-") ? "plan" : x));
+        const stavke: [TextKey, string, LigaKorak | "pravila", string?][] = s
           ? [
-              ["admin.start_s_karta", s.karta_stanje.stanje, 2],
-              ["admin.start_s_izvori", schlecht(s.izvori, s.duel), 3, t("admin.igp_duel", { n: fmtZahl(s.duel.pitanja) })],
-              ["admin.start_s_pravila", s.pravila.stanje, 4],
-              ["admin.start_s_rute", s.rute.stanje, 6, fmtZahl(s.rute.n)],
-              ["admin.start_s_pakete", s.paketi.stanje, 7, t("admin.igp_pakete", { n: fmtZahl(s.paketi.n), frei: fmtZahl(s.paketi.frei) })],
-              ["admin.rsp_tab", s.raspored.stanje, 5, s.raspored.do ? t("admin.igp_plan", { datum: datum(s.raspored.do), n: fmtZahl(s.raspored.dana) }) : "–"],
-              ["admin.start_s_postavke", schlecht(s.postavke, s.sucelje), 8],
-              ["admin.ig_f_aktiv", s.aktivna.stanje, 8],
+              ["admin.start_s_karta", s.karta_stanje.stanje, "karta"],
+              ["admin.start_s_izvori", schlecht(s.izvori, s.duel), "izvori", t("admin.igp_duel", { n: fmtZahl(s.duel.pitanja) })],
+              ["admin.start_s_pravila", s.pravila.stanje, "pravila"],
+              ["admin.start_s_rute", s.rute.stanje, "rute", fmtZahl(s.rute.n)],
+              ["admin.start_s_pakete", s.paketi.stanje, "paketi", t("admin.igp_pakete", { n: fmtZahl(s.paketi.n), frei: fmtZahl(s.paketi.frei) })],
+              ["admin.rsp_tab", s.raspored.stanje, "raspored", s.raspored.do ? t("admin.igp_plan", { datum: datum(s.raspored.do), n: fmtZahl(s.raspored.dana) }) : "–"],
+              ["admin.start_s_postavke", schlecht(s.postavke, s.sucelje), "postavke"],
+              ["admin.ig_f_aktiv", s.aktivna.stanje, "aktiv"],
             ]
           : [];
         return (
@@ -159,8 +161,8 @@ export default function IgrePregled() {
               </div>
             )}
             <div className="a-zeile">
-              <Link className="a-knopf klein" href={korak(1)}>
-                {t("admin.start_tab")}
+              <Link className="a-knopf klein" href={korak()}>
+                {t(ligaTab(g.karta))}
               </Link>
               <Link className="a-knopf klein" href="/betrieb/regeln/">
                 {t("admin.app_regeln")}

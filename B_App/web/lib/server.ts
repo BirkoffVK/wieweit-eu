@@ -8,6 +8,7 @@ import type { Ende } from "./fahrt";
 import { D, SPIEL_ID, startPfad } from "./spieldaten";
 
 import { aktuelleSprache, t, textDa } from "./texte";
+import { inhaltUi } from "./liga";
 import { testmodusSetzen } from "./testmodus";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
@@ -27,11 +28,13 @@ export const tagAnzeige = (n: number) => n + (D.spiel?.prvi_dan_nr ?? 1) - 1;
 
 // Sprint 61-04 / 77-08: dani igre iz rasporeda (daily_offers po igri, public_day – bez popisa odgovora; RLS: objavljeni dani do danas).
 // Pitanja su već na jeziku igre (paket na jeziku igre) – bez skupina i bez prijevoda. Upisuje ih u podatke igre (D.tage[tag − 1]). Jednom po igri.
-const tageGeladen = new WeakSet<Spieldaten>();
+// 16. 12. 2026: jednom po igri I jeziku sadržaja – KO-EU učitan dok je nacionalna igra bila CH (chf) ostajao je na chf i nakon prelaska na HR
+const tageGeladen = new WeakMap<Spieldaten, string>();
 const MEHRSPRACHIG = new Set<string>(); // 81-04: igre s više jezika sadržaja (dan nosi „jezici“)
 const DAN_MS = 86400000;
 export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void> {
-  if (!SERVER_AKTIV || tageGeladen.has(daten)) return;
+  const jezikKljuc = inhaltUi(aktuelleSprache());
+  if (!SERVER_AKTIV || tageGeladen.get(daten) === jezikKljuc) return;
   await sitzung();
   const [{ data, error }] = await Promise.all([
     sb().from("daily_offers").select("day_no, game_date, public_day").eq("igra", spiel).order("game_date"),
@@ -45,7 +48,8 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
   // 81-04: igra s više jezika (Švicarska) – pitanje na jeziku sadržaja igrača (baza: igra_jezik_za po jeziku sučelja); bez prijevoda osnovni
   const mehr = zeilen.some((r) => ((r.public_day as Tag & { jezici?: string[] }).jezici?.length ?? 0) > 1);
   if (mehr) MEHRSPRACHIG.add(spiel);
-  const kod = mehr ? await rpc<string>("igra_jezik_za", { p_igra: spiel, p_ui: aktuelleSprache() }).catch(() => "") : "";
+  // 16. 12. 2026: jezik nacionalne igre igrača (inhaltUi), ne samo sučelje – ista igra kontinenta / IR na jeziku zemlje igrača
+  const kod = mehr ? await rpc<string>("igra_jezik_za", { p_igra: spiel, p_ui: jezikKljuc }).catch(() => "") : "";
   // 81-12: nazivi grupa i tema na jeziku sadržaja igrača (gruppen_namen_text); bez prijevoda osnovni naziv
   if (kod && daten.spiel?.quelle) {
     const { data: gn } = await sb().from("gruppen_namen_text").select("kod, name").eq("zielgruppe", daten.spiel.quelle).eq("sprache", kod);
@@ -62,7 +66,7 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
     tage[n - 1] = { ...r.public_day, tag: n, fragen };
   }
   daten.tage = tage;
-  tageGeladen.add(daten);
+  tageGeladen.set(daten, jezikKljuc);
 }
 
 // 75-06 / 77-08: nazivi grupa (teme duela 01–24, podgrupe) za izvor pitanja igre (gruppen_namen) – "" kad izvor nema naziv
@@ -220,8 +224,10 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   void _s;
   // 77-08: pitanja su na jeziku igre; sprache = jezik upisa igrača (sprema se uz vožnju i moderaciju)
   // 81-04: igra s više jezika – igrač piše na jeziku svog sučelja (fr-CH → fr); ui bira jezik sadržaja na serveru
-  const upis = MEHRSPRACHIG.has(spiel) ? aktuelleSprache() : (D.spiel?.sprache ?? aktuelleSprache());
-  const tijelo = { ...rest, sprache: upis.slice(0, 2), ui: aktuelleSprache(), igra: spiel };
+  // 16. 12. 2026: ui = jezik sadržaja po nacionalnoj igri igrača (inhaltUi) – Edge po njemu bira jezik igre kontinenta / IR
+  const ui = inhaltUi(aktuelleSprache());
+  const upis = MEHRSPRACHIG.has(spiel) ? ui : (D.spiel?.sprache ?? aktuelleSprache());
+  const tijelo = { ...rest, sprache: upis.slice(0, 2), ui, igra: spiel };
   const { data, error } = await sb().functions.invoke("fahrt", { body: tijelo });
   if (error) {
     let msg = t("fehler.keine_verbindung");
@@ -833,6 +839,8 @@ export const spielerKarte = (user: string) => rpc<SpielerKarteDaten>("spieler_ka
 export const statistikPrivatEinstellen = (an: boolean) => rpc<boolean>("statistik_privat_einstellen", { p_an: an });
 // 44-05: jezik sučelja i igre igrača (Fahrgast → Sprache); baza provjerava (najviše 3, samo postojeće glavne igre)
 // 68-05: jezik pitanja u profil (duel, grupe, statistika u bazi ga čitaju preko anzeige_sprache)
+// 16. 12. 2026: samo tri igre u profil (jezik sučelja ostaje) – otvorena nacionalna igra promijenila trojku
+export const spieleSetzen = (spiele: string[]) => rpc<string[]>("spiele_setzen", { p_spiele: spiele });
 export const sprachenEinstellen = (ui: string | null, spiele: string[]) =>
   rpc<{ ui_sprache: string | null; spiele: string[] }>("sprachen_einstellen", { p_ui: ui, p_spiele: spiele });
 export const SPIELER_GEAENDERT = "wieweit:spieler-geaendert"; // blokada iz kartice – popis Mitspieler se osvježi
@@ -1424,7 +1432,7 @@ export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p
 
 // Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije
 // 73-08b: lern_paket_basis = paket jezika bez rečenica, lern_saetze = rečenice jedne linije
-type LernFunktion = "lern_sprachen" | "lern_sprachen_ui" | "lern_version" | "lern_struktur" | "lern_paket" | "lern_paket_basis" | "lern_saetze";
+type LernFunktion = "lern_sprachen" | "lern_sprachen_ui" | "lern_version" | "lern_struktur" | "lern_paket" | "lern_paket_basis" | "lern_saetze" | "lern_karta_lesen"; // 94-05: karta jezika
 export async function lernRpc<T>(name: LernFunktion, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await sb().rpc(name, args);
   if (error) throw dbFehler(error); // 65-01: i ovdje kod → tekst na jeziku igrača

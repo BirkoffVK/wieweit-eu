@@ -11,7 +11,7 @@ import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, sprachNameIn, t, textDa } from "@web/lib/texte";
 
-type Sprache = { sprache: string; duell: number; katalog: number; lernen: number };
+type Sprache = { sprache: string; naziv: string | null; duell: number; katalog: number; lernen: number }; // 16. 12.: naziv iz tablice jezici
 type DuellZeile = { gruppe: string; name: string; bereich: string | null; aktiv: number; nie: number; leicht: number; mittel: number; schwer: number; master: number };
 type KatalogZeile = { gruppe: string; name: string; bereich: string | null; fragen: number; bereit: number; text: number; antworten: number; antworten_text: number };
 type CodeZeile = { code: string; teil: string; sprache: string; text: string; zusatz: string | null; qa: string; edition?: string };
@@ -24,7 +24,9 @@ const SPEICHER = "wieweit-admin:inhalt-sprache";
 const bereichName = (b: string | null) => (b && textDa(`duell.bereich_${b}`) ? t(`duell.bereich_${b}` as Parameters<typeof t>[0]) : (b ?? "–"));
 const linieName = (l: string) => (textDa(`lernen.linie_${l}`) ? t(`lernen.linie_${l}` as Parameters<typeof t>[0]) : l);
 // 72-11: jezik sučelja admina (prije lang dokumenta = jezik builda, pa „Englisch“ i u hrvatskom sučelju)
-function spracheName(code: string): string {
+// 16. 12. 2026: naš kod varijante (chi, cls, cos, pes, at, us …) Intl ne zna ili ga čita kao drugi jezik (chi = kineski) – naziv iz tablice jezici ima prednost
+function spracheName(code: string, naziv?: string | null): string {
+  if (naziv) return `${naziv} (${code})`;
   const n = sprachNameIn(code);
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
@@ -106,7 +108,7 @@ export default function Fragen() {
         <div className="a-reiter a-sprachen" role="tablist" aria-label={t("admin.app_fr_sprache")}>
           {sprachen.map((s) => (
             <button key={s.sprache} type="button" role="tab" aria-selected={s.sprache === sprache} className={s.sprache === sprache ? "a-reiter-punkt an" : "a-reiter-punkt"} onClick={() => setSprache(s.sprache)}>
-              {spracheName(s.sprache)}
+              {spracheName(s.sprache, s.naziv)}
             </button>
           ))}
         </div>
@@ -267,7 +269,7 @@ export default function Fragen() {
                       <tr>
                         <th>{t("admin.app_fr_code")}</th>
                         {tabelle.sprachen.map((s) => (
-                          <th key={s}>{spracheName(s)}</th>
+                          <th key={s}>{spracheName(s, sprachen?.find((x) => x.sprache === s)?.naziv)}</th>
                         ))}
                       </tr>
                     </thead>

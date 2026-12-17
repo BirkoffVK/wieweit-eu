@@ -1,15 +1,14 @@
 "use client";
 // Sprint 78-09 (Č4 Novi jezik sučelja, do 49 jezika): 1 jezik (postojeći ili novi: admin_ui_sprache_neu) · 2 stanje (sučelje igre, Erfolgi,
-// nazivi i tekstovi kolodvora PO KARTI – admin_ui_sprache_stand) · 3 prijevod (izvoz / povrat ili chat) · 4 provjera (nedostaje, zamjene {…}) ·
-// 5 nazivi kolodvora: prijedlog iz Wikidate za SVE aktivne karte odjednom (kao NetzNamen: samo egzonimi, prazno = izvorni naziv) · 6 u izborniku.
+// nazivi i tekstovi kolodvora PO KARTI – admin_ui_sprache_stand) · 3 provjera (nedostaje, zamjene {…}) ·
+// 4 nazivi kolodvora: prijedlog iz Wikidate za SVE aktivne karte odjednom (kao NetzNamen: samo egzonimi, prazno = izvorni naziv) · 5 u izborniku.
+// 16. 12. 2026 (Kresimir): prijevod sučelja radi Claude, ne admin – korak „prijevod“ (prompt) uklonjen; stranica je u Jezici, ne među čarobnjacima.
 // Tekstovi su u bazi – izbornik vrijedi bez builda (Worker /daten/texte/index.json).
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { Gruppe } from "./Gruppe";
-import PromptKorak from "./PromptKorak";
-import { uiPromptBauen, uiPruefen, type UiPaket, type UiPruef } from "@/lib/uebersetzung";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, sprachName, t, textDa, type TextKey } from "@web/lib/texte";
@@ -19,7 +18,7 @@ type Karta = { karta: string; naziv: string; jezik: string; kolodvori: number; n
 type Stand = { code: string; basis: string | null; im_menue: boolean; ui: { gesamt: number; n: number; zamjene: string[] }; erfolge: { gesamt: number; n: number }; karte: Karta[] };
 type Vorschlag = Record<string, { id: string; name: string; neu: string }[]>; // po karti
 
-const SCHRITTE: TextKey[] = ["admin.js_s_jezik", "admin.js_s_stanje", "admin.iz_s_prijevod", "admin.js_s_provjera", "admin.js_s_nazivi", "admin.js_s_izbornik"];
+const SCHRITTE: TextKey[] = ["admin.js_s_jezik", "admin.js_s_stanje", "admin.js_s_provjera", "admin.js_s_nazivi", "admin.js_s_izbornik"];
 const WD_SPRACHE: Record<string, string> = { sr: "sr-el" }; // srpski u igri latinicom
 const ohneKlammer = (x: string) => x.replace(/\s*\([^)]*\)\s*$/, "").trim();
 const znak = (x: KorakStanje) => (x === "gotovo" ? "✅" : x === "nedostaje" ? "⚠️" : "");
@@ -57,7 +56,6 @@ export default function JezikSucelja() {
     standLaden(code).catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, [code, standLaden]);
   const s = stand?.code === code ? stand : null;
-  const uiPruef = useRef<Record<string, UiPruef>>({});
   const l = code.slice(0, 2);
   // nazivi: karta na jeziku karte ima izvorne nazive (potpuno)
   const naziviOk = (k: Karta) => k.jezik === l || k.nazivi > 0;
@@ -145,7 +143,6 @@ export default function JezikSucelja() {
     ? [
         "gotovo",
         s.ui.n >= s.ui.gesamt && s.erfolge.n >= s.erfolge.gesamt && s.karte.every((k) => k.tekstovi >= k.kolodvori) ? "gotovo" : "nedostaje",
-        s.ui.n >= s.ui.gesamt ? "gotovo" : "nedostaje",
         s.ui.n >= s.ui.gesamt && !s.ui.zamjene.length ? "gotovo" : "nedostaje",
         s.karte.every(naziviOk) ? "gotovo" : "nedostaje",
         s.im_menue ? "gotovo" : "nedostaje",
@@ -248,39 +245,6 @@ export default function JezikSucelja() {
 
         {korak === 3 && s && (
           <>
-            <p className="a-leise a-klein">{t("admin.js_prijevod_h", { code: s.code })}</p>
-            {/* 79-05: sučelje igre i Erfolgi promptom (isti prompt i provjera kao Übersetzung › Batch) */}
-            {(["spiel", "erfolge"] as const).map((b) => {
-              return (
-                <PromptKorak
-                  key={b + s.code}
-                  naslov={t(b === "spiel" ? "admin.jsp_spiel" : "admin.jsp_erfolge", { code: s.code })}
-                  laden={async () => {
-                    const d = await rpc<UiPaket>("admin_ui_offen", { p_bereich: b, p_sprache: s.code, p_limit: 120, p_nach: null });
-                    if (!d.length) return null;
-                    const p = uiPromptBauen(s.code, d);
-                    uiPruef.current[b] = p.pruef;
-                    return p;
-                  }}
-                  pruefen={(a, codes) => uiPruefen(a, codes, uiPruef.current[b])}
-                  spremi={async (zeilen) => (await rpc<{ gespeichert: number }>("admin_ui_uebersetzung_speichern", { p_bereich: b, p_sprache: s.code, p_zeilen: zeilen.map((z) => z.ui) })).gespeichert}
-                  gotovo={() => standLaden(s.code)}
-                />
-              );
-            })}
-            <div className="a-zeile">
-              <Link className="a-knopf klein" href="/uebersetzung/">
-                {t("admin.app_ue_batch")}
-              </Link>
-              <Link className="a-knopf klein" href="/uebersetzung/oberflaeche/">
-                {t("admin.ui_titel")}
-              </Link>
-            </div>
-          </>
-        )}
-
-        {korak === 4 && s && (
-          <>
             <ul className="a-stapel a-klein">
               <li>{znak(s.ui.n >= s.ui.gesamt ? "gotovo" : "nedostaje")} {t("admin.js_fehlt", { n: fmtZahl(s.ui.gesamt - s.ui.n) })}</li>
               <li>{znak(!s.ui.zamjene.length ? "gotovo" : "nedostaje")} {t("admin.js_zamjene", { n: fmtZahl(s.ui.zamjene.length) })}</li>
@@ -292,7 +256,7 @@ export default function JezikSucelja() {
           </>
         )}
 
-        {korak === 5 && s && (
+        {korak === 4 && s && (
           <>
             <p className="a-leise a-klein">{t("admin.js_nazivi_h")}</p>
             <div className="a-zeile">
@@ -321,7 +285,7 @@ export default function JezikSucelja() {
           </>
         )}
 
-        {korak === 6 && s && (
+        {korak === 5 && s && (
           <>
             <ul className="a-klein">
               <li>{znak(s.im_menue ? "gotovo" : "nedostaje")} {t(s.im_menue ? "admin.js_menue_ist" : "admin.js_menue_nicht")}</li>
@@ -331,7 +295,7 @@ export default function JezikSucelja() {
                 {t(s.im_menue ? "admin.js_menue_aus_knopf" : "admin.js_menue_an_knopf")}
               </button>
             </div>
-            {!s.im_menue && stanja.slice(1, 5).includes("nedostaje") && <p className="a-hinweisbox">{t("admin.js_menue_warn")}</p>}
+            {!s.im_menue && stanja.slice(1, 4).includes("nedostaje") && <p className="a-hinweisbox">{t("admin.js_menue_warn")}</p>}
           </>
         )}
       </Carobnjak>

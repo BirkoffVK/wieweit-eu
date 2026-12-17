@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Tipp } from "../Tipp";
 import { Kachel } from "../ui/Kachel";
-import { BahnhofLink } from "../BahnhofLink";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN } from "@/lib/zahlen";
 import { sprachName, t } from "@/lib/texte";
 import { flagge } from "@/lib/liga";
@@ -24,13 +23,15 @@ import {
   type LernStation,
   type Sprache,
 } from "@/lib/lernen";
-import { ortName as ortNameDe, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
+import { stanicaIme, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
+import type { LernKartaIgra } from "./LernKartaFeld";
 import { WortListe } from "./WortListe";
 import { ZahlenStrecke } from "./ZahlenStrecke";
 
 export function Uebersicht({
   daten,
   stand,
+  karta,
   linie,
   linieSetzen,
   mutter,
@@ -51,6 +52,7 @@ export function Uebersicht({
 }: {
   daten: LernDaten;
   stand: LernStand;
+  karta: LernKartaIgra | null; // 94-07: imena stanica s karte jezika
   linie: string;
   linieSetzen: (l: string) => void;
   mutter: Sprache;
@@ -82,7 +84,8 @@ export function Uebersicht({
   const akt = aktuelleStation(daten, stand, linie);
   const zAkt = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? null;
   const gesperrt = istZahlen ? !!zAkt && zAkt.nr > PROBE_STATIONEN && !abo : !!akt && !offen(akt);
-  const ortName = (s: LernStation) => (ziel === "de" && s.ort.de ? ortNameDe(s.ort.de) : undefined);
+  // 94-07: ime s karte jezika – vidljivo za osvojene i stanicu na redu (kao na karti), inače „?“
+  const ime = (s: LernStation) => stanicaIme(karta, s, stationFertig(stand, s) || s.id === akt?.id);
   const zonen = [...new Set(stationen.map((s) => s.zone))];
   const aktZone = akt?.zone ?? zonen[0];
   const zoneAuf = (zone: string) => (zone === aktZone) !== offeneZonen.has(zone);
@@ -95,8 +98,7 @@ export function Uebersicht({
     });
   // vlak na liniji = dekoracija (broj uspješnih vožnji), učenje u pozadini bira riječi neovisno o tome
   const zug = stationen[Math.min(zugPosition(stand, linie), Math.max(0, stationen.length - 1))];
-  const naechste = stationen[Math.min(zugPosition(stand, linie) + 1, Math.max(0, stationen.length - 1))];
-  const aktName = naechste ? ortName(naechste) : undefined;
+  const aktName = akt && karta?.stanice[akt.id]?.[2] ? ime(akt) : undefined; // „Vožnja do …“ samo s imenom s karte
   const farbe = istZahlen ? ZAHLEN_FARBE : linienFarbe(linie);
   const lFertig = stationen.filter((s) => stationFertig(stand, s)).length;
   const zFertig = ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length;
@@ -273,7 +275,6 @@ export function Uebersicht({
                           const n = s.kods.filter((k) => savladano(stand, k)).length;
                           const zu = !offen(s);
                           const status = s.id === zug?.id ? "aktuell" : stationFertig(stand, s) ? "fertig" : zu ? "zu" : "";
-                          const name = ortName(s);
                           const auf = offeneStation === s.id;
                           return (
                             <li key={s.id} className={status}>
@@ -281,7 +282,7 @@ export function Uebersicht({
                                 {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : zu ? "🔒" : ""}
                               </span>
                               <span className="lernen-halt">
-                                {name && s.ort.de ? <BahnhofLink id={s.ort.de} name={name} /> : t("lernen.station", { n: s.nr })}
+                                {ime(s)}
                                 <button className="lernen-woerter-knopf leise klein" aria-expanded={auf} onClick={() => setOffeneStation(auf ? null : s.id)}>
                                   {t("lernen.station_stand", {
                                     n,
