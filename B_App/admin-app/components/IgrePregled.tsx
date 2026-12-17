@@ -96,15 +96,16 @@ export default function IgrePregled() {
                       <b>{ebeneText(r.razina)}</b>
                     </td>
                     <td>{r.izvori.join(", ")}</td>
-                    <td className={r.odobreno < r.pitanja ? "a-warn" : undefined}>
+                    <td className={r.odobreno < r.pitanja ? "a-warn a-nw" : "a-nw"}>
                       {fmtZahl(r.odobreno)} / {fmtZahl(r.pitanja)}
                     </td>
                     <td>{fmtZahl(r.dana)}</td>
-                    <td>
+                    {/* 17. 12. 2026 (Kresimir): šifra igre u jednom redu (bez lomljenja), više igara jedna ispod druge */}
+                    <td className="a-nw">
                       {r.igre.length ? (
                         r.igre.map((g, i) => (
                           <span key={g.kod} className={g.aktiv ? undefined : "a-leise"}>
-                            {i > 0 && ", "}
+                            {i > 0 && <br />}
                             {g.kod}
                             {g.prijelaz && <span className="a-warn a-klein"> ({t("admin.ig_prijelaz_kurz")})</span>}
                           </span>
