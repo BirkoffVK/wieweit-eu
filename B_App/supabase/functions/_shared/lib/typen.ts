@@ -67,6 +67,7 @@ export type Tag = {
 export type SpielInfo = {
   id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[]; sprache?: string; zeitzone?: string;
   karta?: string; jezik?: string; prvi_dan_nr?: number; quelle?: string | null; // 77-07: igra = karta + jezik pitanja; broj prvog dana; izvor pitanja
+  land?: string; // 96-13: zemlja lige (MT, IS, LU voze na karti IR lige – karta = IR-APEN, land = MT); inače = karta
   sprachen?: string[]; // 84-01: jezici sučelja igre (jedan; Švicarska: de-CH, fr-CH, it-CH) – sučelje slijedi zemlju
   znak?: string; // 90-10: znak igre (slika /znakovi/<znak>.webp); bez polja zastava iz jezika sučelja
   razina?: "ko" | "ir" | "nac"; // 90-07: razina igre (puni Sprint 87 – igre.json); bez polja = nacionalna, kartice bez naziva razine

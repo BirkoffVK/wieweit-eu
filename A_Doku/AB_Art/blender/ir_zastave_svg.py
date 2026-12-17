@@ -9,7 +9,7 @@ exec(_src[:_src.index('base = os.path.dirname')])  # pomoćne funkcije i boje (G
 ZASTAVA_FARBE = {
     'ir-dach': '#2F5FA8', 'ir-nord': '#4FA9CF', 'ir-exyu': '#14998F', 'ir-brit': '#3C8D46', 'ir-istok': '#6F8A26',
     'ir-apen': '#C2553D', 'ir-iber': '#E07F22', 'ir-benelux': '#CF4F7C', 'ir-frmc': '#7B52B5', 'ir-jie': '#8B5E3C',
-    'ir-simplon': '#9E2F4F',
+    'ir-simplon': '#9E2F4F', 'ir-v4': '#C9A227',
 }
 
 def vrh_vijadukt():  # DACH: alpski vrhovi i jela
@@ -82,7 +82,13 @@ def suncokret():  # Istok i Kavkaz: suncokret
     out.append(C(50, 50, 3, G))
     return out
 
+def tulipan():  # Visegrád (V4): narodni tulipan s dva lista (vez PL, CZ, SK, HU)
+    return [SEG(50, 92, 50, 48, 5, D), LEAF(37, 72, 15, 6, 35, W), LEAF(63, 72, 15, 6, -35, W),
+            P('M28 18 C40 24 48 38 50 52 C38 52 26 44 28 18 Z', W), P('M72 18 C60 24 52 38 50 52 C62 52 74 44 72 18 Z', W),
+            P('M50 8 C61 20 62 38 50 52 C38 38 39 20 50 8 Z', W), C(50, 40, 5, G), R(30, 90, 40, 6, D, 3)]
+
 ZASTAVE = {
+    'ir-v4': tulipan(),
     'ir-dach': vrh_vijadukt(), 'ir-exyu': jedrilica(), 'ir-brit': svjetionik(), 'ir-frmc': grozd(), 'ir-iber': sunce_more(),
     'ir-apen': maslina(), 'ir-benelux': vjetrenjaca(), 'ir-jie': amfora(), 'ir-nord': pahulja(), 'ir-simplon': caj(), 'ir-istok': suncokret(),
 }

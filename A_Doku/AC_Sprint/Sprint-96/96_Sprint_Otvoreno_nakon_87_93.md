@@ -75,6 +75,31 @@ Wikidata QID-u, „Dopuni automatski“ (`statistik_regije_dopuni`: regija veći
 SQL `Done/20261217180000_sprint96_12_regije_admin.sql`. Prijevod `karte.pogled_reset` na 36 jezika (Haiku) – `Done/20261217112324_sprint96_09_karte_prijevod.sql`.
 Napomena: nakon dodavanja kolodvora na IR kartu (objava mreže) pokrenuti „Dopuni automatski“.
 
+## 96-13 Nacionalne lige MT, IS, LU na karti IR lige (Kresimir 17. 12. 2026)
+
+Kresimir: „malta, island i luxemburg … ne možemo pronaći dovoljno trasa. pitanja i pakete imamo ali nemamo trase … predlažem da igraju na
+pripadnim IR ligama ali svoja nacionalna pitanja“.
+
+| Što | Izvedba |
+|---|---|
+| Karta vožnje zemlje | `karte.nac_karta` (MT → IR-APEN, IS → IR-NORD, LU → IR-BENELUX); bira se u čarobnjaku nacionalnih liga, korak Karta („Vožnja na karti“) – `admin_karta_nac_karta` premješta i postojeće igre |
+| Igra | `igre.karta` = karta IR lige (rute, kolodvori, karta, raspored, statistika – sve kao IR igra), `igre.zemlja` = zemlja lige (kod `IG032-K-MT-L-en`, putanja `/mt/`, naziv, KO / IR po zemlji); provjera koda i jedinstvenost po `coalesce(zemlja, karta)` |
+| Rute (96-13b) | Kresimir: „treba složiti odvojene rute za iste dane da ne bude da voze isto“ – **posebne rute** na mreži IR karte: plan ruta (`rute_plan.karta`) = zemlja (MT / IS / LU), rute `rute.karta` = IR karta; `plan_mapa(plan)`; funkcije plana i rasporeda biraju igre po `coalesce(zemlja, karta)`; „Obriši rute“ zemlje briše samo njezine rute, nijedna ruta iz tuđeg plana se ne briše; Edge `fahrt` (rute) mreža iz `plan_mapa`; admin `RutenDerKarte` (`plan`), `Raspored.tsx` – SQL `Done/20261217252000_sprint96_13b_rute_zemlje_na_ir_karti.sql` |
+| Baza | `igre_liste` (`land`, `pfad` po zemlji), `igra_fuer_geraet`, `admin_igra_neu` (nova igra LU odmah na IR-BENELUX) |
+| Kod | admin `Liga.tsx`; igra `liga.ts` (`zemljaIgre`), `LigaWahl.tsx`, `Willkommen.tsx`, `Tagesbilanz.tsx`; Worker `bahnhof.ts` |
+
+SQL `Done/20261217250000_sprint96_13_nac_na_ir_karti.sql`, tekstovi `Done/20261217251000_sprint96_13_nac_karta_texte.sql` (de / en / hr) – izvedeno 17. 12.
+Stanje: MT (`IG032`) i IS (`IG036`) premješteni (bez rasporeda, ništa nije trebalo brisati); LU igru složi čarobnjak. Čeka build / deploy igre, Workera i admina.
+**96-13c (hitno, 17. 12.):** strani ključ `igre.zemlja → karte` uklonjen (`Done/20261217253000_sprint96_13c_igre_zemlja_bez_fk.sql`) – druga veza igre → karte
+učinila je upit Edgea `igre … karte(zeitzone)` dvosmislenim (PGRST201), igra je javljala „Izvan mreže. Nešto nije uspjelo.“
+
+**96-13d (17. 12., Kresimir): rute male zemlje kreću iz nje.** Prve rute LU bile su po cijelom Beneluxu (1 od 30 kroz Luksemburg). Generator
+(`web/lib/trassen.ts`, opcija `domaci`) za plan zemlje na tuđoj karti (Edge `aktionRuten`: `plan_mapa(plan) ≠ plan`, kolodvori `netz_orte.land like '<ZEMLJA>-%'`)
+najprije traži rutu s domaćim kolodvorom među prva tri (polazište u zemlji, bez razmaka Von, bez ponavljanja para), inače obična ruta – slaganje ne staje.
+Bez novog polja u bazi i bez popisa zemalja u kodu. Dnevnik `rute_erzeugt` bilježi `domaci` (broj takvih ruta). Proba na mreži: LU 30/30, MT 26/30,
+IS 0/30 – jedini izlaz s Islanda (trajekt Akureyri – Ålesund 1.222 km) je dulji od max_km 1.000; Kresimir: Island vozi bez svojih kolodvora, MT i IS
+smiju imati i obične rute. Edge `fahrt` objavljen 17. 12.; zatim za LU „Obriši rute“ + „Složi rute“ u čarobnjaku (30 starih ruta, igra LU još ne postoji).
+
 ## Zatvoreno 17. 12. (Kresimir)
 
 - Znakovi IR liga - riješeno.

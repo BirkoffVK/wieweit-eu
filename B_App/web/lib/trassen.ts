@@ -70,6 +70,9 @@ export function rutenErzeugen(opt: {
   wunschVon?: string;
   wunschZiel?: string;
   seed?: string;
+  // 17. 12. 2026 (Kresimir): mala zemlja na karti IR lige (MT, IS, LU – karte.nac_karta) – kolodvori te zemlje; ruta po mogućnosti ima barem
+  // jedan od njih među prva tri kolodvora trase. Ako takve rute nema, obična ruta (slaganje nikad ne staje zbog ovog pravila).
+  domaci?: string[];
 }): Ruta[] {
   const { orte: liste, kanten, regeln, bisher } = opt;
   const orte = Object.fromEntries(liste.map((o) => [o.id, o]));
@@ -166,7 +169,12 @@ export function rutenErzeugen(opt: {
     while (izbor.size < Math.min(k, arr.length)) izbor.add(Math.floor(rand() * arr.length));
     return [...izbor].map((i) => arr[i]);
   };
-  const trasse = (von: string, nach: string): Trasse | null => {
+  // mala zemlja: domaći kolodvori i kolodvori do 2 veze od njih (polazište s kojeg trasa može imati domaći kolodvor među prva tri)
+  const dom = new Set((opt.domaci ?? []).filter((id) => orte[id]));
+  const blizu = new Set(dom);
+  for (let k = 0; k < 2; k++) for (const id of [...blizu]) for (const [v] of nachbarn[id]) blizu.add(v);
+  const domaciNaPocetku = (w: string[]) => w.slice(0, 3).some((id) => dom.has(id));
+  const trasse = (von: string, nach: string, strogo = false): Trasse | null => {
     const direkt = alle[von].dist[nach];
     if (!direkt || direkt > regeln.max_km) return null; // nedostižno ili ni najkraći put ne stane u najviše km
     const gefunden = new Map<string, Trasse & { umweg: number }>();
@@ -183,7 +191,7 @@ export function rutenErzeugen(opt: {
       }
       if (!weg) continue;
       const key = weg.join(">");
-      if (!gefunden.has(key) && ok(weg)) gefunden.set(key, { ids: weg, ueber, km: Math.round(laenge(weg)), umweg: laenge(weg) / direkt });
+      if (!gefunden.has(key) && ok(weg) && (!strogo || domaciNaPocetku(weg))) gefunden.set(key, { ids: weg, ueber, km: Math.round(laenge(weg)), umweg: laenge(weg) / direkt });
     }
     const l = [...gefunden.values()];
     if (!l.length) return null;
@@ -197,19 +205,29 @@ export function rutenErzeugen(opt: {
     const nahVon = new Set(niz.slice(-SPERRE_VON).map((x) => x.von));
     const nachbarZiel = new Set(niz.slice(-1).map((x) => x.ziel));
     let gewaehlt: Ruta | null = null;
-    // 74-06d: oba izabrana → jedan pokušaj (trasse() sam isproba 500 kombinacija usputnih gradova)
-    const versuche = wunschVon && wunschZiel ? 1 : 4000;
-    for (let p = 0; p < versuche && !gewaehlt; p++) {
-      const von = wunschVon ?? mischen(kandidaten.filter((k) => !nahVon.has(k) && (!wunschZiel || (k !== wunschZiel && luft(k, wunschZiel) >= regeln.min_luft))))
-        .slice(0, 12)
-        .sort((x, y) => einsatzVon[x] - einsatzVon[y])[0];
-      if (!von) break;
-      const ziel = wunschZiel ?? mischen(kandidaten.filter((k) => k !== von && dostizno(von, k) && (wunschVon || !nachbarZiel.has(k)) && luft(von, k) >= regeln.min_luft))
-        .slice(0, 12)
-        .sort((x, y) => einsatzZiel[x] - einsatzZiel[y])[0];
-      if (!ziel) continue;
-      const t = trasse(von, ziel);
-      if (t) gewaehlt = { von, ziel, trasse: t };
+    // mala zemlja (domaci): najprije strogo (domaći kolodvor među prva tri; polazište u zemlji, a ako zemlja nema polazišta, do 2 veze od nje;
+    // bez razmaka Von – zemlja ima malo kolodvora, ruta se dalje grana), zatim obična ruta. Ručna ruta iz admina (wunschVon / wunschZiel)
+    // bez ovog pravila – bira admin.
+    const stupnjevi = dom.size && !wunschVon && !wunschZiel ? [true, false] : [false];
+    for (const strogo of stupnjevi) {
+      // 74-06d: oba izabrana → jedan pokušaj (trasse() sam isproba 500 kombinacija usputnih gradova); strogo manje pokušaja (procesor Edgea)
+      const versuche = wunschVon && wunschZiel ? 1 : strogo ? 300 : 4000;
+      const uZemlji = kandidaten.filter((k) => dom.has(k));
+      const pocetni = !strogo ? kandidaten : uZemlji.length ? uZemlji : kandidaten.filter((k) => blizu.has(k));
+      for (let p = 0; p < versuche && !gewaehlt; p++) {
+        const von = wunschVon ?? mischen(pocetni.filter((k) => (strogo || !nahVon.has(k)) && (!wunschZiel || (k !== wunschZiel && luft(k, wunschZiel) >= regeln.min_luft))))
+          .slice(0, 12)
+          .sort((x, y) => einsatzVon[x] - einsatzVon[y])[0];
+        if (!von) break;
+        const ziel = wunschZiel ?? mischen(kandidaten.filter((k) => k !== von && dostizno(von, k) && (wunschVon || !nachbarZiel.has(k)) && luft(von, k) >= regeln.min_luft
+          && (!strogo || !niz.some((x) => x.von === von && x.ziel === k))))
+          .slice(0, 12)
+          .sort((x, y) => einsatzZiel[x] - einsatzZiel[y])[0];
+        if (!ziel) continue;
+        const t = trasse(von, ziel, strogo);
+        if (t) gewaehlt = { von, ziel, trasse: t };
+      }
+      if (gewaehlt) break;
     }
     if (!gewaehlt) throw new Error(`keine Strecke ${regeln.min_km}–${regeln.max_km} km`);
     einsatzVon[gewaehlt.von]++;

@@ -1,0 +1,1223 @@
+# Topic bank 97-04 – NAC – area `kultur`
+
+You write a bank of NEW quiz topics for the daily game "WieWeit?" ("Name …" – the player types one answer; rarer correct answers
+earn more). The bank feeds the next three editions (ed_04, ed_05, ed_06). Later a cheaper model writes the actual questions and answer
+lists from your topics, so each topic must be clear and unambiguous.
+
+**National template bank – one country.** Write each topic as a TEMPLATE with the placeholder {COUNTRY}. It must produce answers that are
+SPECIFIC to that country: test – "would a German, a French person or an American give the same answers?" → if yes, the topic is NOT national.
+Narrow, local, everyday topics are welcome (local brands, TV shows, dishes, places, customs, institutions). It must work for most of ~45
+European and American countries (big and small); mark topics that only fit some countries in the note.
+
+## Task
+Write **about 81 topics** for area `kultur`, spread over its 18 subgroups below (≈ 4.5 per subgroup; more where the subgroup is rich,
+fewer where it is thin – every subgroup at least 3).
+
+Every topic:
+1. **Open category**: many correct answers (at least ~30 possible, ideally 100+); everybody knows at least 3–5. No small closed sets,
+   no trick or expert questions.
+2. **NEW**: not on the forbidden list below and not a rewording of one (also not the same kind of answers under another name).
+   Topics in your own list must not repeat each other either.
+3. Clear limits: what counts and what does not, in one short sentence.
+4. Expected difficulty: L (easy – obvious answers), M (medium), S (hard – needs knowledge, but no expert terms).
+   Aim for roughly L : M : S = 5 : 2 : 1.
+Subgroup names come from the British edition – read them as generic categories.
+
+## Output
+Write ONE file with the Write tool: `C:\B_U_26\wieweit-eu\B_App\content\izdanja\banka\izlaz\nac_kultur.tsv`
+Tab-separated, header line exactly as below, one topic per line, nothing else:
+
+```
+podgrupa	tema	granice	tezina	napomena
+01.02	cities with a famous cathedral in {COUNTRY}	only cities, not villages; the cathedral must be well known	M	
+```
+- `tema` in English, 3–10 words, with {COUNTRY}; `granice` in English; `napomena` optional (e.g. "not for small countries").
+- Do not write anything else, no other files.
+
+## Subgroups of `kultur`
+- 13.01 – TV, Series & Cinema › TV Detectives & Crime Dramas
+- 13.02 – TV, Series & Cinema › Fairy Tales & Children's Classics
+- 13.03 – TV, Series & Cinema › British TV Shows & Quizzes
+- 13.04 – TV, Series & Cinema › Film Genres & Cinema
+- 13.05 – TV, Series & Cinema › Famous Directors & Stars
+- 13.06 – TV, Series & Cinema › Series & Cult Classics
+- 14.01 – Music & Festivals › British Bands & Stars
+- 14.02 – Music & Festivals › Orchestra & Band Instruments
+- 14.03 – Music & Festivals › Music Styles & Genres
+- 14.04 – Music & Festivals › Festivals & Concerts
+- 14.05 – Music & Festivals › Classical Composers
+- 14.06 – Music & Festivals › International Music Legends
+- 24.01 – Language, Sayings & Books › British Writers
+- 24.02 – Language, Sayings & Books › British Accents & Dialects
+- 24.03 – Language, Sayings & Books › Literary Genres & Books
+- 24.04 – Language, Sayings & Books › Grammar & Punctuation
+- 24.05 – Language, Sayings & Books › Languages of Europe
+- 24.06 – Language, Sayings & Books › Idioms & Proverbs
+
+## Forbidden – topics that already exist (1166)
+- actores y actrices españoles
+- actors
+- actors from kosovo
+- actors from luxembourg
+- albanian actors
+- albanian animated characters
+- albanian books and literary works
+- albanian composers
+- albanian eurovision performers
+- albanian folk dances
+- albanian folk instruments
+- albanian grammar and spelling terms
+- albanian language dialects
+- albanian music festivals
+- albanian music venues and festivals
+- albanian newspapers and magazines
+- albanian singers
+- albanian television channels
+- albanian traditional music instruments
+- albanian traditional music styles
+- albanian tv presenters
+- albanian tv series characters
+- albanian tv shows
+- albanian writers and poets
+- american actors
+- american children's books
+- american children's cartoon characters
+- american classical composers
+- american english dialects and accents
+- american english vs british english words
+- american film directors
+- american films made before 1991
+- american music festivals and concert venues
+- american music genres
+- american musicians known by one name
+- american newspapers and magazines
+- american singers and bands
+- american traditional folk instruments
+- american tv channels
+- american tv game and entertainment shows
+- american tv hosts and anchors
+- american tv series
+- american writers and poets
+- ancient greek months
+- andalusian dialect words
+- animals in albanian proverbs
+- animals in american proverbs and sayings
+- animals in armenian proverbs
+- animals in australian sayings
+- animals in azerbaijani proverbs
+- animals in bosnian proverbs
+- animals in bulgarian proverbs
+- animals in croatian proverbs
+- animals in czech legends and proverbs
+- animals in danish proverbs
+- animals in dutch proverbs
+- animals in english idioms
+- animals in english sayings
+- animals in estonian proverbs and idioms
+- animals in finnish proverbs and sayings
+- animals in french expressions
+- animals in georgian proverbs and sayings
+- animals in german idioms
+- animals in german proverbs and idioms
+- animals in greek proverbs
+- animals in hungarian proverbs and idioms
+- animals in italian proverbs
+- animals in latvian proverbs and sayings
+- animals in lithuanian proverbs and sayings
+- animals in luxembourgish proverbs
+- animals in norwegian proverbs
+- animals in polish proverbs
+- animals in portuguese proverbs
+- animals in proverbs
+- animals in romanian proverbs
+- animals in serbian proverbs
+- animals in slovak proverbs
+- animals in spanish proverbs
+- animals in swedish proverbs
+- animals in turkish proverbs
+- animals in ukrainian proverbs
+- animals slovenian proverbs
+- armenian actors
+- armenian books and folk works
+- armenian children's books and fairy tales
+- armenian classical composers
+- armenian eurovision entrants
+- armenian film directors
+- armenian films before 1991
+- armenian folk instruments
+- armenian grammar concepts
+- armenian language dialects
+- armenian literary characters
+- armenian music genres
+- armenian national dances
+- armenian national ensemble instruments
+- armenian national instruments
+- armenian singers
+- armenian singers and bands
+- armenian tv channels
+- armenian wedding songs
+- armenian writers and poets
+- artists who represented estonia at eurovision
+- australian actors
+- australian books, poems and songs
+- australian children's books
+- australian children's cartoons
+- australian classical composers
+- australian clipped slang words
+- australian eurovision acts
+- australian film directors
+- australian films before 1991
+- australian literary characters
+- australian music festivals and venues
+- australian music genres
+- australian newspapers and magazines
+- australian sing-along songs
+- australian singers and bands
+- australian single-name musicians
+- australian slang words
+- australian tv channels
+- australian tv entertainment shows
+- australian tv presenters
+- australian tv series
+- australian tv series characters
+- australian writers and poets
+- austrian actors
+- austrian children's books
+- austrian classical composers
+- austrian entertainment and quiz shows
+- austrian eurovision performers
+- austrian film directors
+- austrian films before 1991
+- austrian folk dances
+- austrian folk instruments
+- austrian german dialects
+- austrian german regional words
+- austrian german word differences
+- austrian musicians known by one name
+- austrian newspapers and magazines
+- austrian singers and bands
+- austrian tv channels
+- austrian tv presenters
+- austrian tv series
+- austrian writers
+- azerbaijani actors
+- azerbaijani composers
+- azerbaijani dialects
+- azerbaijani eurovision performers
+- azerbaijani film directors
+- azerbaijani folk dances
+- azerbaijani folk instruments
+- azerbaijani grammar terms
+- azerbaijani literary characters
+- azerbaijani literary works
+- azerbaijani mugham ensemble instruments
+- azerbaijani music genres
+- azerbaijani music venues and festivals
+- azerbaijani national instruments
+- azerbaijani newspapers and magazines
+- azerbaijani singers
+- azerbaijani singers and bands
+- azerbaijani tv channels
+- azerbaijani words differing from turkish
+- azerbaijani writers and poets
+- bailes populares españoles
+- belgian actors
+- belgian and swiss french words
+- belgian animated characters
+- belgian books, works and songs
+- belgian children's book characters
+- belgian classical composers
+- belgian comic characters
+- belgian composers
+- belgian crowd songs
+- belgian dialects and regional languages
+- belgian eurovision entrants
+- belgian film directors
+- belgian mononym musicians
+- belgian music festivals and venues
+- belgian newspapers and magazines
+- belgian singers and bands
+- belgian television channels
+- belgian tv game shows
+- belgian tv presenters
+- belgian tv series
+- belgian writers and poets
+- books by writers from kosovo
+- bosnian actors
+- bosnian books and poems taught in school
+- bosnian dialects and speech varieties
+- bosnian eurovision performers
+- bosnian film directors
+- bosnian singers and bands
+- bosnian tv series
+- bosnian words differing from croatian or serbian
+- brass band instruments
+- british actors
+- british children's books
+- british children's cartoons
+- british classical composers
+- british film directors
+- british films before 1991
+- british football songs
+- british music genres
+- british music venues and festivals
+- british musicians known by one name
+- british newspapers and magazines
+- british school literature and folk songs
+- british singers and bands
+- british soap operas
+- british tv channels
+- british tv entertainment shows
+- british tv presenters
+- british tv series
+- british vs american english words
+- british vs american spelling words
+- british writers and poets
+- bulgarian animated films and characters
+- bulgarian books and works taught at school
+- bulgarian classical composers
+- bulgarian dialects
+- bulgarian eurovision performers
+- bulgarian film directors
+- bulgarian folk dances
+- bulgarian folk instruments
+- bulgarian grammar terms
+- bulgarian mononymous musicians
+- bulgarian music festivals and concert venues
+- bulgarian singers and bands
+- bulgarian tv channels
+- bulgarian tv entertainment shows
+- bulgarian writers and poets
+- cadenas de televisión españolas
+- canadian actors
+- canadian books, poems and songs
+- canadian children's books
+- canadian children's cartoons
+- canadian classical composers
+- canadian film directors
+- canadian mononymous musicians
+- canadian music festivals and venues
+- canadian music genres
+- canadian newspapers and magazines
+- canadian party and wedding songs
+- canadian singers and bands
+- canadian tv channels
+- canadian tv hosts
+- canadian tv series
+- canadian tv series characters
+- canadian tv shows
+- canadian writers and poets
+- canales de televisión españoles
+- canciones populares españolas de celebración
+- cantantes y grupos musicales españoles
+- characters from american tv series
+- characters from austrian tv series
+- characters from belgian literature
+- characters from british literature
+- characters from british tv series
+- characters from canadian literature
+- characters from croatian literature
+- characters from croatian tv series
+- characters from czech literature
+- characters from danish literature
+- characters from icelandic tv shows
+- characters from polish tv series
+- characters from swedish tv series
+- characters from swiss literature
+- characters in american literature
+- characters in bosnian literature
+- characters in dutch literature
+- characters in estonian literature
+- characters in finnish literature
+- characters in french literature
+- characters in georgian literature
+- characters in greek literature
+- characters in icelandic literature
+- characters in irish literature
+- characters in italian literature
+- characters in polish literature
+- characters in portuguese literature
+- characters in romanian literature
+- characters in romanian tv series
+- characters in swedish literature
+- characters in turkish literature
+- characters in ukrainian literature
+- characters of lithuanian folklore and literature
+- characters of serbian epic poetry
+- characters of spanish literature
+- characters slovenian literature
+- children's books
+- children's books and fairy tales
+- classic irish films
+- classical composers
+- classical composers from moldova
+- co-official and regional languages of spain
+- composers from luxembourg
+- compositores españoles de música clásica
+- concert venues and music festivals in luxembourg
+- concert venues in moldova
+- croatian actors
+- croatian books and poems read in school
+- croatian cartoons and cartoon characters
+- croatian children's books
+- croatian classical composers
+- croatian dialects
+- croatian eurovision performers
+- croatian film directors
+- croatian films before 1991
+- croatian folk dances
+- croatian folk instruments
+- croatian grammar terms
+- croatian music genres
+- croatian musicians known by one name
+- croatian names of months
+- croatian newspapers and magazines
+- croatian singers and bands
+- croatian tv channels
+- croatian tv entertainment shows
+- croatian tv presenters
+- croatian tv series
+- croatian words differing from serbian standard
+- croatian writers and poets
+- czech actors
+- czech animated characters for children
+- czech children's books and fairy tales
+- czech classical composers
+- czech dialects and language varieties
+- czech eurovision performers
+- czech film directors
+- czech films
+- czech films before 1993
+- czech folk dances
+- czech folk instruments
+- czech folk songs
+- czech grammar terms
+- czech mononymous musicians
+- czech month names
+- czech music festivals and venues
+- czech music genres
+- czech newspapers and magazines
+- czech singers
+- czech singers and bands
+- czech tv channels
+- czech tv entertainment shows
+- czech tv presenters
+- czech tv series
+- czech tv series characters
+- czech words differing from slovak
+- czech words of german origin
+- czech words of italian origin
+- czech works read in school
+- czech writers and poets
+- dalmatian words of italian origin
+- danish actors
+- danish children's books
+- danish children's books and characters
+- danish classical composers
+- danish dialects
+- danish film directors
+- danish films before 1991
+- danish folk dances
+- danish folk ensemble instruments
+- danish folk instruments
+- danish grammatical terms
+- danish music festivals
+- danish music festivals and venues
+- danish music genres
+- danish musicians with stage names
+- danish newspapers and magazines
+- danish patriotic and school songs
+- danish school books and songs
+- danish singers and bands
+- danish tv channels
+- danish tv entertainment shows
+- danish tv series
+- danish tv series characters
+- danish words differing from swedish
+- danish writers and poets
+- dialect words for grandparents
+- dialects of montenegrin
+- dibujos animados españoles
+- directores de cine españoles
+- dutch actors
+- dutch books read at school
+- dutch cartoon characters
+- dutch children's books
+- dutch children's cartoons
+- dutch classical composers
+- dutch dialects and regional languages
+- dutch eurovision entrants
+- dutch film directors
+- dutch films before 1990
+- dutch grammar terms
+- dutch mononymous musicians
+- dutch music venues and festivals
+- dutch newspapers and magazines
+- dutch singers and bands
+- dutch tv channels
+- dutch tv entertainment shows
+- dutch tv presenters
+- dutch tv series
+- dutch tv series characters
+- dutch writers and poets
+- english grammar terms taught in us schools
+- english regional accents in britain
+- estilos musicales nacidos en españa
+- estonian actors
+- estonian books read in school
+- estonian children's literature
+- estonian classical composers
+- estonian dialects
+- estonian entertainment shows
+- estonian feature films before 1991
+- estonian film directors
+- estonian folk dances
+- estonian folk instruments
+- estonian grammar terms
+- estonian music festivals and venues
+- estonian musicians known by one name
+- estonian newspapers and magazines
+- estonian singers and bands
+- estonian song and music events
+- estonian tv channels
+- estonian tv series
+- estonian writers and poets
+- european portuguese words differing from brazilian
+- eurovision entrants for denmark
+- eurovision entrants for turkey
+- eurovision entrants from germany
+- eurovision entrants from luxembourg
+- eurovision performers from the uk
+- eurovision performers representing ukraine
+- eurovision swiss performers
+- everyday expressions heard in prishtina
+- famous american books and songs
+- famous estonian literary works and songs
+- famous french songs
+- famous irish works
+- famous italian works
+- famous latvian literary works and songs
+- famous lithuanian books, works and songs
+- famous romanian literary works
+- famous turkish books and songs
+- festivales y salas de conciertos en españa
+- figures from austrian literature
+- film directors
+- film directors from moldova
+- films
+- films before 1993
+- finnish actors
+- finnish bands and artists
+- finnish children's books
+- finnish classical composers
+- finnish dialects and speech varieties
+- finnish eurovision performers
+- finnish film directors
+- finnish films
+- finnish films before 1991
+- finnish folk dances
+- finnish folk instruments
+- finnish grammar terms
+- finnish literary works
+- finnish month names
+- finnish music festivals
+- finnish music venues and festivals
+- finnish newspapers and magazines
+- finnish singers and bands
+- finnish single-name musicians
+- finnish tv channels
+- finnish tv entertainment shows
+- finnish tv presenters
+- finnish tv series
+- finnish words differing from swedish
+- finnish writers and poets
+- flemish words differing from netherlands dutch
+- folk band instruments
+- folk dances
+- folk ensemble instruments
+- folk music instruments
+- folk musical instruments
+- folk singers from kosovo
+- franco-belgian comic characters
+- french actors
+- french animated characters
+- french children's stories
+- french classical composers
+- french eurovision entrants
+- french film directors
+- french folk dances
+- french folk instruments
+- french grammar terms
+- french loanwords in turkish
+- french mononymous musicians
+- french music genres
+- french music venues and festivals
+- french newspapers and magazines
+- french popular songs and classic works
+- french singers and groups
+- french slang words
+- french tv channels
+- french tv game shows
+- french tv presenters
+- french tv series
+- french tv series characters
+- french writers and poets
+- georgian actors
+- georgian classical composers
+- georgian dialects
+- georgian feast songs
+- georgian film directors
+- georgian folk dances
+- georgian folk ensemble instruments
+- georgian folk instruments
+- georgian grammar terms
+- georgian literary works taught in school
+- georgian music styles
+- georgian national dances
+- georgian national string instruments
+- georgian newspapers and magazines
+- georgian performers and ensembles
+- georgian poets and writers
+- georgian singers
+- georgian tv channels
+- georgian tv game shows
+- georgian writers and poets
+- german actors
+- german children's books and stories
+- german children's cartoon characters
+- german classical composers
+- german comedians and cabaret artists
+- german dialects
+- german film directors
+- german films before 1991
+- german folk dances
+- german grammar terms
+- german literary characters
+- german loanwords in bosnian
+- german loanwords in bulgarian
+- german loanwords in danish
+- german loanwords in dutch
+- german loanwords in estonian
+- german loanwords in everyday language
+- german loanwords in irish english
+- german loanwords in norwegian
+- german loanwords in serbian
+- german loanwords in slovak
+- german music festivals and venues
+- german musicians known by single name
+- german newspapers and magazines
+- german regional words bread rolls
+- german schlager singers
+- german school books songs works
+- german singers and bands
+- german songs sung at celebrations
+- german tv channels
+- german tv entertainment shows
+- german tv presenters
+- german tv series
+- german tv series characters
+- german writers poets
+- german-origin finnish words
+- german-origin words in belgian dutch
+- german-origin words in croatian
+- german-origin words in hungarian
+- german-origin words in latvian
+- german-origin words in spanish
+- germanisms colloquial slovenian
+- grammar and spelling terms taught in school
+- grammar terms
+- grammar terms taught in bosnian schools
+- greek actors
+- greek bouzouki orchestra instruments
+- greek children's books
+- greek classical composers
+- greek dialects
+- greek film directors
+- greek films before 1991
+- greek grammar terms
+- greek mononymous musicians
+- greek music festivals and venues
+- greek music genres
+- greek newspapers and magazines
+- greek singers
+- greek singers and bands
+- greek tv channels
+- greek tv entertainment shows
+- greek works taught in school
+- greek writers and poets
+- géneros musicales españoles
+- hip-hop artists from kosovo
+- hungarian actors
+- hungarian bands and singers
+- hungarian books taught in school
+- hungarian children's books and tales
+- hungarian classical composers
+- hungarian dialects
+- hungarian entertainment shows and quizzes
+- hungarian eurovision performers
+- hungarian feature films before 1991
+- hungarian festivals
+- hungarian film directors
+- hungarian films before 1991
+- hungarian folk dances
+- hungarian folk instruments
+- hungarian grammar terms taught in school
+- hungarian literary characters
+- hungarian music festivals and venues
+- hungarian music genres
+- hungarian newspapers and magazines
+- hungarian party songs
+- hungarian series characters
+- hungarian singers and bands
+- hungarian singers known by one name
+- hungarian tv channels
+- hungarian tv presenters
+- hungarian tv series
+- hungarian words of italian origin
+- hungarian writers and poets
+- icelandic actors
+- icelandic composers
+- icelandic dialects and pronunciations
+- icelandic eurovision performers
+- icelandic film directors
+- icelandic films before 1991
+- icelandic grammar terms
+- icelandic literary works
+- icelandic music festivals
+- icelandic music festivals and venues
+- icelandic musicians known by single names
+- icelandic newspapers and magazines
+- icelandic singers and bands
+- icelandic tv channels
+- icelandic tv presenters
+- icelandic tv series
+- icelandic tv shows and quiz programmes
+- icelandic writers and poets
+- instrumentos de la música tradicional española
+- instrumentos de la rondalla española
+- instrumentos tradicionales españoles
+- instruments in hungarian gypsy bands
+- instruments in moldovan folk orchestra
+- instruments in romanian taraf ensembles
+- instruments of kosovar folk ensemble
+- irish actors
+- irish children's stories
+- irish classical composers
+- irish dialects and accents
+- irish english words
+- irish eurovision performers
+- irish film directors
+- irish music genres
+- irish music venues and festivals
+- irish newspapers and magazines
+- irish regional family words
+- irish singers and bands
+- irish single-name musicians
+- irish tv channels
+- irish tv entertainment shows
+- irish tv presenters
+- irish tv series
+- irish tv series characters
+- irish words in english
+- irish writers and poets
+- irish-language month names
+- italian actors
+- italian celebration songs
+- italian children's books
+- italian children's cartoons
+- italian classical composers
+- italian dialects and regional varieties
+- italian film directors
+- italian folk dances
+- italian folk instruments
+- italian grammar terms
+- italian loanwords in bulgarian
+- italian loanwords in danish
+- italian loanwords in dutch
+- italian loanwords in greek
+- italian loanwords in slovak
+- italian music festivals and venues
+- italian music genres
+- italian newspapers and magazines
+- italian singers and bands
+- italian single-name musicians
+- italian tv channels
+- italian tv entertainment shows
+- italian tv presenters
+- italian tv series
+- italian tv series characters
+- italian writers and poets
+- italian-origin words in latvian
+- kosovar films
+- languages spoken in albania
+- languages spoken in armenia
+- languages spoken in australia
+- languages spoken in austria
+- languages spoken in azerbaijan
+- languages spoken in belgium
+- languages spoken in britain
+- languages spoken in canada
+- languages spoken in czech republic
+- languages spoken in denmark
+- languages spoken in france
+- languages spoken in georgia
+- languages spoken in germany
+- languages spoken in greece
+- languages spoken in hungary
+- languages spoken in iceland
+- languages spoken in ireland
+- languages spoken in italy
+- languages spoken in latvia
+- languages spoken in luxembourg
+- languages spoken in malta
+- languages spoken in moldova
+- languages spoken in norway
+- languages spoken in poland
+- languages spoken in romania
+- languages spoken in slovakia
+- languages spoken in sweden
+- languages spoken in the country
+- languages spoken in the united states
+- languages spoken in turkey
+- languages spoken or learned in bosnia
+- languages spoken or learned in portugal
+- languages spoken or learned in switzerland
+- languages spoken or studied in bulgaria
+- languages spoken or studied in croatia
+- languages spoken or studied in estonia
+- languages spoken or studied in lithuania
+- languages spoken or taught in finland
+- languages spoken or taught in kosovo
+- languages spoken or taught in serbia
+- languages spoken or taught in the netherlands
+- languages spoken taught slovenia
+- languages used in ukraine
+- latvian composers
+- latvian dialects and regional varieties
+- latvian eurovision performers
+- latvian film directors
+- latvian folk dances
+- latvian folk instruments
+- latvian folk instruments and folk ensembles
+- latvian grammar terms
+- latvian musicians and bands
+- latvian newspapers and magazines
+- latvian pop and rock artists
+- latvian song festival traditions
+- latvian tv channels
+- latvian tv entertainment shows and quizzes
+- latvian words differing from lithuanian
+- latvian writers and poets
+- libros infantiles de autores españoles
+- literary characters
+- literary characters in bulgarian literature
+- lithuanian actors
+- lithuanian classical composers
+- lithuanian dialects
+- lithuanian eurovision acts
+- lithuanian film directors
+- lithuanian folk dances
+- lithuanian folk instruments
+- lithuanian grammar terms
+- lithuanian month names
+- lithuanian music festivals and venues
+- lithuanian newspapers and magazines
+- lithuanian singers and bands
+- lithuanian single-name performers
+- lithuanian tv channels
+- lithuanian tv entertainment shows
+- lithuanian tv presenters
+- lithuanian tv series characters
+- lithuanian wedding and festive songs
+- lithuanian writers and poets
+- luxembourgish dialects and variants
+- luxembourgish grammar terms
+- luxembourgish literary characters
+- luxembourgish literary works
+- luxembourgish newspapers and magazines
+- luxembourgish writers and poets
+- macedonian dialects
+- macedonian words differing from serbian or croatian
+- maltese composers
+- maltese dialects and varieties
+- maltese eurovision singers
+- maltese folk instruments
+- maltese music genres
+- maltese names of months
+- maltese newspapers and magazines
+- maltese singers and bands
+- maltese traditional music voices and instruments
+- maltese tv entertainment shows
+- maltese tv presenters
+- maltese tv stations
+- maltese words for grandparents
+- maltese words of italian origin
+- maltese writers and poets
+- moldovan eurovision performers
+- moldovan folk dances
+- moldovan folk instruments
+- moldovan romanian-language writers
+- moldovan writers and poets
+- montenegrin eurovision performers
+- montenegrin films
+- montenegrin folk dances
+- montenegrin newspapers and magazines
+- montenegrin tv channels
+- months of the year in catalan
+- music festivals and concert venues
+- music festivals and concert venues in austria
+- music festivals and concert venues in bih
+- music festivals and concert venues in latvia
+- music festivals and concert venues in montenegro
+- music festivals and venues
+- music festivals and venues in croatia
+- music genres from belgium
+- music genres from bulgaria
+- music genres from finland
+- music genres from germany
+- music genres from netherlands
+- music genres from norway
+- music genres from poland
+- music genres from romania
+- music genres from sweden
+- music genres from turkey
+- music genres originating in or developed in bih
+- music styles from austria
+- music venues and festivals in armenia
+- music venues and festivals in malta
+- music venues and festivals in turkey
+- music venues in georgia
+- music, film and cultural festivals in kosovo
+- musicians known by one name
+- músicos españoles de nombre artístico
+- newspapers and magazines
+- newspapers and magazines from kosovo
+- newspapers and magazines in bih
+- newspapers and magazines in moldova
+- norwegian actors
+- norwegian artists and bands
+- norwegian authors
+- norwegian authors and poets
+- norwegian bokmål and nynorsk word differences
+- norwegian dialects
+- norwegian film directors
+- norwegian films before 1991
+- norwegian folk dances
+- norwegian grammar terms taught in school
+- norwegian music festivals
+- norwegian musicians
+- norwegian school literature works
+- norwegian singers and bands
+- norwegian tv series
+- official languages of latvia
+- old dutch month names
+- old hungarian month names
+- películas españolas anteriores a 1991
+- periódicos y revistas españolas
+- personajes de series de televisión españolas
+- polish actors
+- polish children's books
+- polish children's cartoons
+- polish classical composers
+- polish composers
+- polish eurovision performers
+- polish film directors
+- polish folk and national dances
+- polish folk instruments
+- polish grammar terms
+- polish month names
+- polish music festivals
+- polish music festivals and venues
+- polish musicians known by one name
+- polish newspapers and magazines
+- polish party songs
+- polish pop performers
+- polish regional dialects
+- polish school literature works
+- polish singers and bands
+- polish tv channels
+- polish tv game shows
+- polish tv presenters
+- polish tv series
+- polish words of german origin
+- polish words of italian origin
+- polish writers and poets
+- popular bulgarian folk songs
+- popular croatian party songs
+- popular serbian party songs
+- popular turkish songs
+- portuguese actors
+- portuguese books read in school
+- portuguese children's books
+- portuguese classical composers
+- portuguese eurovision performers
+- portuguese film directors
+- portuguese films before 1991
+- portuguese folk group instruments
+- portuguese grammar concepts taught in school
+- portuguese literary works and songs
+- portuguese music festivals and venues
+- portuguese music genres
+- portuguese musicians known by one name
+- portuguese newspapers and magazines
+- portuguese singers and bands
+- portuguese singers and groups
+- portuguese tv channels
+- portuguese tv game and entertainment shows
+- portuguese tv presenters
+- portuguese tv series
+- portuguese words of germanic origin
+- portuguese words of italian origin
+- portuguese writers and poets
+- pre-1989 bulgarian feature films
+- pre-1989 polish films
+- pre-1990 romanian films
+- pre-1991 albanian films
+- pre-1991 azerbaijani feature films
+- pre-1991 canadian films
+- pre-1991 french films
+- pre-1991 georgian films
+- pre-1991 italian films
+- pre-1991 latvian feature films
+- pre-1991 turkish films
+- pre-1991 yugoslav films
+- pre-1992 bosnian films
+- presentadores de televisión españoles
+- programas de concurso de televisión españoles
+- regional american slang words
+- regional belgian words for grandparents
+- regional british slang words
+- regional british words for grandparents
+- regional czech words for grandparents
+- regional finnish words for grandparents
+- regional languages of france
+- regional turkish words for grandparents
+- regional word variants in italian
+- regional words for grandmother
+- regional words for grandparents
+- regional words for grandparents spain
+- representantes españoles en eurovisión
+- romanian actors
+- romanian children's books
+- romanian classical composers
+- romanian eurovision performers
+- romanian film directors
+- romanian folk dances
+- romanian folk instruments
+- romanian folk names for months
+- romanian grammar terms
+- romanian language dialects
+- romanian literary characters
+- romanian music festivals
+- romanian music venues and festivals
+- romanian newspapers and magazines
+- romanian regional words for grandparents
+- romanian singers and bands
+- romanian singers known by one name
+- romanian tv channels
+- romanian tv entertainment shows
+- romanian tv presenters
+- romanian tv series
+- romanian wedding and party songs
+- romanian words of german origin
+- romanian words of italian origin
+- romanian words of turkish origin
+- romanian writers and poets
+- sanremo festival winners
+- school readings and famous poems
+- serbian actors
+- serbian books and poems
+- serbian children's books
+- serbian classical composers
+- serbian dialects
+- serbian eurovision performers
+- serbian film directors
+- serbian folk dances
+- serbian folk instruments
+- serbian grammar terms
+- serbian mononymous musicians
+- serbian music festivals and venues
+- serbian music genres
+- serbian newspapers and magazines
+- serbian singers and bands
+- serbian tv channels
+- serbian tv entertainment shows
+- serbian tv series
+- serbian words differing from croatian
+- serbian writers and poets
+- series de televisión españolas
+- sevdalinka songs and performers
+- singers and bands
+- singers and bands from moldova
+- singers and groups from kosovo
+- slovak dialects
+- slovak grammar terms
+- slovak words differing from czech
+- slovak writers and poets
+- slovenian actors
+- slovenian children's books and fairy tales
+- slovenian classical composers
+- slovenian dialect words
+- slovenian dialects
+- slovenian eurovision performers
+- slovenian film directors
+- slovenian folk dances
+- slovenian folk instruments
+- slovenian folk music ensembles
+- slovenian grammar terms
+- slovenian music festivals and venues
+- slovenian newspapers and magazines
+- slovenian school literature works
+- slovenian singers and bands
+- slovenian television channels
+- slovenian tv entertainment shows
+- slovenian writers poets
+- songs sung at american celebrations
+- songs sung at austrian celebrations
+- songs sung at weddings and parties in bih
+- songs swedes sing at midsummer and parties
+- songs swedes sing at parties
+- spain spanish words differing in latin america
+- spanish literary works read in school
+- spanish writers
+- spanish writers and poets
+- swedish actors
+- swedish authors and poets
+- swedish cartoon characters
+- swedish children's books
+- swedish classical composers
+- swedish dialects
+- swedish eurovision entrants
+- swedish film directors
+- swedish films before 1991
+- swedish folk dances
+- swedish folk music instruments
+- swedish grammar terms
+- swedish loanwords from german
+- swedish loanwords from italian
+- swedish mononymous musicians
+- swedish music festivals
+- swedish music festivals and venues
+- swedish newspapers and magazines
+- swedish singers and bands
+- swedish singers and groups
+- swedish tv channels
+- swedish tv entertainment shows
+- swedish tv hosts
+- swedish tv series
+- swedish words differing from norwegian
+- swedish-origin finnish words
+- swiss actors
+- swiss books, plays and songs
+- swiss cartoon and comic characters
+- swiss children's books
+- swiss classical composers
+- swiss film directors
+- swiss films before 1991
+- swiss folk instruments
+- swiss folk songs
+- swiss mononymous musicians
+- swiss music festivals and venues
+- swiss music genres
+- swiss newspapers and magazines
+- swiss singers and bands
+- swiss tv channels
+- swiss tv entertainment shows
+- swiss tv presenters
+- swiss tv series
+- swiss writers and poets
+- tamburica ensemble instruments and voices
+- tamburica ensemble parts
+- tamburitza ensemble voices and instruments
+- television channels in kosovo
+- theatres and cinemas in kosovo
+- traditional australian instruments
+- traditional belgian folk dances
+- traditional belgian folk instruments
+- traditional british folk instruments
+- traditional canadian instruments
+- traditional dutch instruments
+- traditional folk ensemble instruments
+- traditional folk instruments
+- traditional folk instruments from bih
+- traditional folk instruments from kosovo
+- traditional german folk instruments
+- traditional greek dances
+- traditional greek instruments
+- traditional icelandic instruments
+- traditional irish dances
+- traditional irish instruments
+- traditional irish session instruments
+- traditional latvian string instruments
+- traditional polish folk instruments
+- traditional portuguese dances
+- traditional portuguese instruments
+- traditional swedish folk instruments
+- turkish actors
+- turkish classical composers
+- turkish dialects
+- turkish film directors
+- turkish folk dances
+- turkish folk instruments
+- turkish grammar and spelling terms
+- turkish loanwords in bosnian
+- turkish loanwords in everyday language
+- turkish loanwords in greek
+- turkish loanwords in macedonian
+- turkish musicians known by single names
+- turkish newspapers and magazines
+- turkish singers and bands
+- turkish tv channels
+- turkish tv entertainment shows
+- turkish tv presenters
+- turkish tv series
+- turkish tv series characters
+- turkish words of arabic or persian origin
+- turkish writers and poets
+- turkisms in serbian language
+- tv broadcasters in luxembourg
+- tv channels
+- tv channels in bih
+- tv channels in moldova
+- tv entertainment shows
+- tv game and entertainment shows
+- tv presenters
+- tv series
+- tv stations
+- ukrainian actors
+- ukrainian children's books and tales
+- ukrainian classical composers
+- ukrainian dialects
+- ukrainian film directors
+- ukrainian films before 1991
+- ukrainian folk and patriotic songs
+- ukrainian folk dances
+- ukrainian folk ensemble instruments
+- ukrainian folk instruments
+- ukrainian grammar terms
+- ukrainian mononymous musicians
+- ukrainian month names
+- ukrainian music festivals
+- ukrainian music festivals and venues
+- ukrainian music genres and styles
+- ukrainian newspapers and magazines
+- ukrainian school literature works
+- ukrainian singers and bands
+- ukrainian tv channels
+- ukrainian tv entertainment shows
+- ukrainian tv presenters
+- ukrainian tv series
+- ukrainian words differing from russian
+- ukrainian words of german origin
+- ukrainian words of italian origin
+- ukrainian writers and poets
+- varieties of portuguese spoken in portugal
+- viennese dialect words
+- wedding and party songs in moldova
+- well-known austrian works and songs
+- well-known finnish songs
+- well-known swedish books and songs
+- words used differently in kosovo than in albania
+- writers and poets
+- writers and poets from bosnia and herzegovina
+- writers and poets from kosovo

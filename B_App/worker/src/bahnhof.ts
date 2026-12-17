@@ -49,10 +49,11 @@ export const istBahnhof = (id: string) => !!O()[id];
 // 73-04 (odluka Kresimira 8. 12. 2026): jedna liga bez imena – gdje se igre razlikuju (više od jedne), razlikuju se po jeziku
 // 16. 12. 2026: igre se razlikuju po NAZIVU kao kartice u igri – zemlja (Kosovo), KO-EU, IR-EXYU (prije jezik: „British English“ za KO-EU)
 export const ligaName = (s: SpielInfo) => {
-  if ((s.razina ?? "nac") === "nac" && s.karta) {
-    const k = `land.${s.karta}` as TextKey;
+  const z = s.land ?? s.karta; // 96-13: nacionalna liga na karti IR lige (Malta na IR-APEN) – naziv zemlje
+  if ((s.razina ?? "nac") === "nac" && z) {
+    const k = `land.${z}` as TextKey;
     const n = T(k);
-    return n === k ? s.karta : n;
+    return n === k ? z : n;
   }
   return s.karta ?? sprachName(s.sprache ?? "de-DE");
 };

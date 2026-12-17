@@ -23,6 +23,21 @@ Pročitaj ga prije većih odluka.
 - Stari kod, YAML, generirani podaci: `B_App/_arhiva/kod_2026-12-10/`; veliki izvozi (duel/katalog ed_01, slike, stari podaci): `../_arhiva/` (nije u gitu).
 - Popis i stanje: `../A_Doku/AC_Sprint/Done/Sprint-78/78-00_Sadrzaj_bez_builda_popis.md`.
 
+## Rad na bazi dok igrači igraju (Sprint 98, Kresimir 17. 12. 2026)
+
+Nova izdanja i sadržaj pripremaju se uz igru u tijeku. Instanca ima ≈ 1 GB RAM-a (shared_buffers 256 MB) uz bazu od 4,5+ GB: puni prolaz
+kroz veliku tablicu ide s diska i istiskuje iz memorije podatke igrača. Prostor je jeftin, procesor i memorija nisu.
+- **Uvijek po izvoru (i izdanju), nikad cijela tablica** – u funkcijama, preračunima, brojanjima i skriptama. Filtar mora pogoditi indeks
+  ili particiju prozora (`zielgruppe`, `edition`). Primjer: `katalog_stufen_aktualisieren(izvor, izdanje)`; cijela verzija bez argumenata samo
+  iznimno.
+- **Nikad `VACUUM FULL` dok igra radi** (zaključa cijelu tablicu i za čitanje – 44 s na `katalog_antworten_text`). Nakon velikih upisa
+  `VACUUM (ANALYZE)`; FULL samo uz dogovor s Kresimirom, noću.
+- **Veliki UPDATE / INSERT po izvoru i u obrocima** (≤ 1 MB SQL-a po zahtjevu), ne jedna naredba preko svih izvora.
+- **Teške admin funkcije s `pg_advisory_xact_lock`** (dvije iste se ne vrte istodobno); igrači nikad ne čekaju na takvo zaključavanje.
+- Nova ili promijenjena funkcija nad velikim tablicama: prije predaje `EXPLAIN (ANALYZE)` za jedan izvor; ako se pojavi milijunski međurezultat
+  ili sort na disk, prepisati redoslijed spoja. Potrošnja: `extensions.pg_stat_statements` (samo čitanje).
+- Plan i mjerenja: `../A_Doku/AC_Sprint/Sprint-98/98_Sprint_Zdravlje_baze_admin_funkcije.md`.
+
 ## Sučelje (Sprint 90, 12.–13. 12. 2026) – vrijedi ispred starijih odlomaka o Fahrgastu, Statistici i naslovnici
 
 - **Putnik (Fahrgast)** u 6 blokova + „Moj napredak“ (Erfolgi, putni dnevnik, statistika); 🔊 samo u Putnik › Postavke, ne u zaglavlju.

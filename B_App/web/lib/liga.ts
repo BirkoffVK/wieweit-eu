@@ -262,26 +262,41 @@ export const LIGA_EVENT = "wieweit:liga";
 // varijante at / ch s punim nazivom „Deutsch (Österreich)“)
 // 14. 12. 2026 (Kresimir): samo zemlja – jezik još samo u zemljama s više službenih jezika (CH, CA, BE), gdje razlikuje igre
 const VISE_JEZIKA = new Set(["CH", "CA", "BE"]);
+// 96-13: zemlja lige – nacionalna liga koja vozi na karti IR lige (Malta na IR-APEN) ostaje Malta
+export const zemljaIgre = (s: SpielInfo | undefined) => s?.land ?? s?.karta;
+// 17. 12. 2026 (Kresimir): KO i IR igre – naziv igre iz baze (igre.kurz: Europe, DACH, Balkan …), isti na svim jezicima;
+// dok je u bazi još šifra igre, nema naziva (prikaz kao prije)
+const nazivKoIr = (s: SpielInfo) => ((s.razina === "ko" || s.razina === "ir") && s.kurz && s.kurz !== s.id ? s.kurz : null);
+// kratki naziv igre bez jezika: KO / IR = naziv igre, nacionalna = zemlja (kartice vožnji, „Sljedeća vožnja“)
+export const igraKratko = (s: SpielInfo | undefined) => {
+  if (!s) return "";
+  const z = zemljaIgre(s);
+  return nazivKoIr(s) ?? (z ? landName(z) : ligaName(s));
+};
 export const ligaName = (s: SpielInfo | undefined) => {
   if (!s) return "";
   const sprache = s.sprache ?? "de-DE";
-  if (!s.karta) return sprachName(sprache);
-  if (!VISE_JEZIKA.has(s.karta)) return landName(s.karta);
+  const z = zemljaIgre(s);
+  const ime = nazivKoIr(s);
+  if (ime) return ime;
+  if (!z) return sprachName(sprache);
+  if (!VISE_JEZIKA.has(z)) return landName(z);
   // 80-02: ch → chd (švicarski njemački); „ch“ ostaje dok baza nije prepisana (80-03)
   const jezik = ["at", "ch", "chd"].includes(s.jezik ?? "") ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
-  return `${landName(s.karta)} - ${jezik}`;
+  return `${landName(z)} - ${jezik}`;
 };
 // 17. 12. 2026 (Kresimir): izbornik igara gore desno – naziv zemlje NA JEZIKU TE IGRE (Ελλάδα, Hrvatska, Deutschland), ne preveden na jezik
 // sučelja: igrač prepozna svoju zemlju i jezik i kad ne razumije trenutno sučelje (kao izbor jezika u ozbiljnim aplikacijama).
 // Zemlje s više jezika: „Suisse - Français“. Interrail i kontinent kao ligaName.
 export const ligaNameIzvorno = (s: SpielInfo | undefined) => {
-  if (!s?.karta || !/^[A-Z]{2}$/.test(s.karta)) return ligaName(s);
+  const z = zemljaIgre(s);
+  if (!s || !z || !/^[A-Z]{2}$/.test(z)) return ligaName(s);
   const sprache = s.sprache ?? "de-DE";
-  let land = s.karta;
+  let land = z;
   try {
-    land = new Intl.DisplayNames([intlCode(sprache)], { type: "region" }).of(s.karta) ?? s.karta;
+    land = new Intl.DisplayNames([intlCode(sprache)], { type: "region" }).of(z) ?? z;
   } catch {}
-  return VISE_JEZIKA.has(s.karta) ? `${land} - ${sprachKurzName(sprache)}` : land;
+  return VISE_JEZIKA.has(z) ? `${land} - ${sprachKurzName(sprache)}` : land;
 };
 
 // liga iz adrese: ?liga=<id>; inače glavna igra – 78-00h2: radi za svaku putanju karte iz popisa igara (/at/ …), tek nakon igrenListeLaden()
@@ -339,17 +354,18 @@ function standardSpiele(h: SpielInfo[], hint: SpielInfo[] = []): SpielInfo[] {
   const nac =
     otvorena ?? hint.find(nacionalna) ?? h.find((s) => s.id === zadnja && nacionalna(s)) ?? h.find((s) => s.id === eigene && nacionalna(s)) ?? nacionalne[0] ?? h[0];
   if (!nac) return [];
+  const zemlja = zemljaIgre(nac) ?? "";
   const zaj =
-    h.find((s) => s.razina === "ko" && s.karta?.startsWith("KO-") && (s.laender ?? []).includes(nac.karta ?? "")) ??
-    h.find((s) => s.razina === "ko" && s.karta === nac.karta && s.jezik === nac.jezik) ??
-    h.find((s) => s.razina === "ko" && s.karta === nac.karta);
+    h.find((s) => s.razina === "ko" && s.karta?.startsWith("KO-") && (s.laender ?? []).includes(zemlja)) ??
+    h.find((s) => s.razina === "ko" && s.karta === zemlja && s.jezik === nac.jezik) ??
+    h.find((s) => s.razina === "ko" && s.karta === zemlja);
   const irSve = irZaZemlju(h, nac);
   const ir = hint.find((s) => irSve.includes(s)) ?? irSve.find((s) => (s.sprachen ?? [s.sprache]).includes(nac.sprache ?? "")) ?? irSve[0];
-  const karta = (k: string) => nacionalne.find((s) => s.karta === k);
+  const karta = (k: string) => nacionalne.find((s) => zemljaIgre(s) === k);
   const liste = [zaj, ir, nac, karta("DE"), karta("GB"), karta("AT")].filter((s): s is SpielInfo => !!s);
   return [...new Set(liste)].slice(0, 3);
 }
-const irZaZemlju = (h: SpielInfo[], nac: SpielInfo) => h.filter((s) => s.razina === "ir" && (s.laender ?? []).includes(nac.karta ?? ""));
+const irZaZemlju = (h: SpielInfo[], nac: SpielInfo) => h.filter((s) => s.razina === "ir" && (s.laender ?? []).includes(zemljaIgre(nac) ?? ""));
 // 87-14e: profil (MEINE) samo daje zemlju i izabranu Interrail igru – tri igre uvijek slaže standardSpiele
 export const meineSpiele = (): SpielInfo[] => {
   const h = HAUPTSPIELE();

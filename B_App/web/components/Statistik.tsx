@@ -314,7 +314,7 @@ function StatistikTeil() {
           <Kachel wert={zahl(u.geblitzt)} text={t("stat.geblitzt")} onClick={() => springe("blitz")} />
           <Kachel wert={prozText(u.schnitt)} text={t("stat.schnitt_tag")} onClick={() => springe("verlauf")} />
           <Kachel wert={prozText(u.bester)} text={t("stat.bester_tag")} unter={tagText(u.bester_d)} onClick={() => springe("beste")} />
-          <Kachel wert={s.wissen_kurz.stark ? <KategorieIkona kod={s.wissen_kurz.stark} groesse={32} /> : "🧠"} text={t("stat2.wissen_kachel")} onClick={() => springe("wissen")} />
+          <Kachel wert={s.wissen_kurz.stark ? <KategorieIkona kod={s.wissen_kurz.stark} groesse={40} /> : "🧠"} text={t("stat2.wissen_kachel")} onClick={() => springe("wissen")} />
           {/* 27. 11. 2026 (Kresimir): statistika duela na istoj stranici */}
           <Kachel wert="💬" text={t("stat2.antworten_kachel")} onClick={() => springe("antworten")} />
           <Kachel wert="⚔️" text={t("stat2.s_duell")} onClick={() => springe("duell")} />

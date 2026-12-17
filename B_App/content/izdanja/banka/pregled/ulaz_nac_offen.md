@@ -1,0 +1,1265 @@
+# Review of topic bank 97-04 – NAC – area `offen`
+
+Quiz game "WieWeit?": "Name …" questions, the player types one answer, rarer correct answers score more. NAC = template for one country; every topic MUST contain {COUNTRY}; answers must be specific to that country (would a German, French and American give the same answers? then not national).
+
+Below are 84 NEW candidate topics (TSV: podgrupa, tema, granice, tezina, napomena) and the list of topics that ALREADY EXIST.
+Review every candidate and decide:
+- `ok` – keep as is;
+- `fix` – keep, but rewrite `tema`/`granice` (e.g. add the missing {COUNTRY}, sharpen limits, widen a too-narrow topic);
+- `drop` – remove if: it is the same as an existing topic or a rewording of it (same kind of answers under another name – be strict but fair:
+  "hunting dog breeds" vs existing "dog breeds" = drop; "mountain passes" vs "mountains" = keep), it duplicates another candidate in this list
+  (keep the better one), it has too few possible answers (< ~30) or nobody knows 3–5 answers, it is expert/trick, or it does not fit the level rules above.
+Also correct `tezina` (L/M/S) if clearly wrong.
+
+Write ONE file with the Write tool: `C:\B_U_26\wieweit-eu\B_App\content\izdanja\banka\pregled\nac_offen.tsv` – TSV with header exactly
+`odluka	podgrupa	tema	granice	tezina	razlog`
+one line per candidate in the same order (all 84 lines), `razlog` short English (empty for ok). Nothing else.
+
+## Candidates
+podgrupa	tema	granice	tezina	napomena
+03.01	road tunnels in {COUNTRY}	road tunnels only, not rail or metro tunnels; the tunnel must have a known name	M	not for tiny or very flat countries
+03.01	petrol station and fuel brands in {COUNTRY}	brands of filling stations found on the roads of {COUNTRY}, local or international	L	
+03.01	famous streets and avenues in the capital of {COUNTRY}	streets, boulevards and avenues in the capital city only	L	
+03.01	scenic roads and road trip stops in {COUNTRY}	towns, viewpoints or roads tourists drive to on a road trip	M	
+03.01	towns on the border of {COUNTRY}	towns or villages directly at the national border; crossings are fine, countries are not	M	not for island countries
+03.02	towns with a railway junction in {COUNTRY}	towns where several train lines meet and people change trains	M	
+03.02	foods and drinks sold at stations and on trains in {COUNTRY}	snacks and drinks commonly bought at a station kiosk or on a train	L	
+03.02	places people travel to by train from the capital of {COUNTRY}	towns and sights reachable by train from the capital	L	
+03.02	names of famous trains or train routes in {COUNTRY}	named trains, tourist railways or well-known lines, historic or current	S	not for small countries
+03.03	car models popular in {COUNTRY}	car models (not only brands) that many people in {COUNTRY} drive or know	L	
+03.03	places that have their own number plate code in {COUNTRY}	districts, counties or cities with a registration code; the code itself is not needed	M	only for countries with regional plate codes
+03.03	road signs and traffic rules in {COUNTRY}	signs, rules and obligations that drivers in {COUNTRY} must follow	L	
+03.03	things a driver must carry or have on the car in {COUNTRY}	documents and equipment required or usual in the car	L	
+03.03	wild animals that appear on road signs or cross roads in {COUNTRY}	animals living wild in {COUNTRY}, not pets or farm animals	L	
+03.04	airlines flying to {COUNTRY}	airlines with scheduled flights to {COUNTRY}, current or former	L	
+03.04	holiday destinations people from {COUNTRY} fly to	towns, islands and countries that people from {COUNTRY} often fly to for holidays	L	
+03.04	aviators, pilots and aircraft makers from {COUNTRY}	people or companies of {COUNTRY} linked to flying or aircraft	S	not for small countries
+03.04	cities with direct flights from the capital of {COUNTRY}	cities worldwide with a direct scheduled flight from the capital's main airport	M	
+03.05	neighbourhoods and districts of the capital of {COUNTRY}	official or well-known districts and quarters of the capital	L	
+03.05	cities with trams or trolleybuses in {COUNTRY}	cities that have a tram or trolleybus network, current or earlier	M	not for countries without trams
+03.05	squares and well-known stops in the capital of {COUNTRY}	squares, bridges-free hubs and stops that locals use for public transport	M	
+03.05	taxi, ride and scooter companies in {COUNTRY}	taxi firms, ride apps and sharing services used in {COUNTRY}	M	
+03.05	things people do on a commute in {COUNTRY}	everyday activities and objects of commuters, not the vehicle names	L	
+03.06	islands and places reached by ferry in {COUNTRY}	places where a ferry is the normal way to arrive	L	not for landlocked countries
+03.06	rivers of {COUNTRY}	rivers only, large or small, flowing at least partly in {COUNTRY}	L	
+03.06	lakes of {COUNTRY}	natural or large artificial lakes in {COUNTRY}	L	
+03.06	famous ships and boats of {COUNTRY}	named ships, ferries, sailing ships or yachts connected with {COUNTRY}	S	
+03.06	lighthouses and canals of {COUNTRY}	named lighthouses and navigable canals; either counts	S	not for landlocked countries
+17.01	foods eaten at Christmas in {COUNTRY}	dishes and sweets eaten on Christmas Eve, Christmas Day or in Advent	L	
+17.01	Christmas songs and carols known in {COUNTRY}	songs sung or played at Christmas in {COUNTRY}, in any language	M	
+17.01	films and TV shows watched at Christmas in {COUNTRY}	films, series or shows that people traditionally watch at Christmas	L	
+17.01	Christmas presents people in {COUNTRY} give	typical gift items, not shops	L	
+17.01	hot drinks and snacks sold at winter markets in {COUNTRY}	drinks and street foods from stalls at Christmas or winter markets	L	
+17.02	foods sold at fairs and festivals in {COUNTRY}	street food and sweets typically sold at funfairs, fairs and festivals	L	
+17.02	funfair rides and attractions in {COUNTRY}	rides and stalls at a funfair	L	
+17.02	folk dances of {COUNTRY}	named traditional dances, not modern dance styles	M	
+17.02	folk songs and traditional songs of {COUNTRY}	titles of songs everyone in {COUNTRY} knows, traditional or old	M	
+17.02	traditional musical instruments of {COUNTRY}	instruments used in the folk music of {COUNTRY}	S	
+17.03	spring flowers in {COUNTRY}	flowers and blossoms that appear in spring	L	
+17.03	vegetables and herbs eaten in spring in {COUNTRY}	seasonal spring produce used in cooking	L	
+17.03	Easter chocolate and sweets brands in {COUNTRY}	brands or products of chocolate and sweets sold for Easter	M	
+17.03	places people visit on spring weekends in {COUNTRY}	parks, hills, lakes and excursion places visited in spring	L	
+17.04	places people go on a day trip on a day off in {COUNTRY}	towns, parks, beaches and sights for a holiday excursion	L	
+17.04	patriotic songs and national day songs of {COUNTRY}	songs played or sung on national days	M	
+17.04	memorials and monuments visited on national days in {COUNTRY}	named monuments, memorials or squares where ceremonies take place	M	
+17.04	supermarket and grocery chains in {COUNTRY}	chains where people shop for groceries, current ones	L	
+17.05	popular first names for girls in {COUNTRY}	names that are or were common in {COUNTRY}	L	
+17.05	popular first names for boys in {COUNTRY}	names that are or were common in {COUNTRY}	L	
+17.05	foods and drinks served on New Year's Eve in {COUNTRY}	dishes, snacks and drinks eaten or drunk at midnight or the party	L	
+17.05	dishes served at weddings in {COUNTRY}	foods and drinks at a traditional wedding feast	M	
+17.05	good luck charms and superstitions in {COUNTRY}	objects, signs and beliefs believed to bring luck or bad luck	M	
+17.05	places where New Year's Eve is celebrated in {COUNTRY}	squares, parks and city spots known for New Year's Eve parties	S	
+17.06	crops grown in {COUNTRY}	plants cultivated on farms in {COUNTRY}, harvested in any season	L	
+17.06	fruit varieties and orchard fruits of {COUNTRY}	fruits, also named apple or pear varieties, grown in orchards	L	
+17.06	foods preserved in autumn in {COUNTRY}	jams, pickles, dried and stored foods prepared after harvest	M	
+17.06	dishes people eat in autumn in {COUNTRY}	typical autumn soups, stews, cakes and meals	L	
+17.06	customs on All Saints' Day and Halloween in {COUNTRY}	customs, objects and foods connected to 31 October to 2 November	M	
+17.06	wine-growing regions of {COUNTRY}	regions or places known for wine	S	only for wine-producing countries
+23.01	ruling houses and dynasties of {COUNTRY}	named families or dynasties that once ruled {COUNTRY}	M	
+23.01	palaces and residences of rulers in {COUNTRY}	palaces, castles and residences used by monarchs or heads of state	L	
+23.01	famous female politicians of {COUNTRY}	women who held political office, past or present	M	
+23.01	mayors of large cities in {COUNTRY}	current or past mayors of larger cities	S	
+23.02	wars and conflicts {COUNTRY} took part in	wars, battles-free: the war as a whole, with dates or names	M	
+23.02	empires and states that once ruled parts of {COUNTRY}	named empires, kingdoms and foreign powers	M	
+23.02	castles and fortresses of {COUNTRY}	named castles, forts and fortresses	L	
+23.02	uprisings and revolutions in the history of {COUNTRY}	named uprisings, revolts and revolutions	S	
+23.02	old towns and historic city centres in {COUNTRY}	towns known for an old town or historic centre	L	
+23.03	official documents and papers in {COUNTRY}	identity papers, certificates, permits and forms issued by authorities	L	
+23.03	taxes and fees paid in {COUNTRY}	taxes, duties and fees paid to the state or city	L	
+23.03	state-owned and former state-owned companies of {COUNTRY}	companies owned by the state now or in the past, not transport	S	
+23.03	universities and colleges of {COUNTRY}	public or well-known universities and colleges	L	
+23.04	famous writers and poets of {COUNTRY}	writers who are no longer alive, from any century	L	
+23.04	famous painters and sculptors of {COUNTRY}	artists from {COUNTRY}, no longer alive	M	
+23.04	famous composers and musicians of {COUNTRY}	historical composers, singers and musicians from {COUNTRY}	L	
+23.04	scientists, inventors and explorers from {COUNTRY}	people from {COUNTRY} known for discoveries, inventions or expeditions	M	
+23.04	famous women in the history of {COUNTRY}	women of the past known across {COUNTRY}	M	
+23.05	ancient peoples and tribes of {COUNTRY}	named peoples that lived in the area before the Middle Ages	M	
+23.05	prehistoric sites and caves in {COUNTRY}	caves, stone monuments and prehistoric places	M	not for all countries
+23.05	legendary heroes and mythical figures of {COUNTRY}	figures from myths, legends and old tales of {COUNTRY}	L	
+23.05	museums with ancient finds in {COUNTRY}	archaeological and history museums, with city names allowed	S	
+23.06	famous singers and bands from {COUNTRY} since 1950	musicians who made hits in {COUNTRY} after 1950	L	
+23.06	TV shows and films of the 1970s to 1990s in {COUNTRY}	series, shows and films that people of that era remember	L	
+23.06	strikes, protests and movements in {COUNTRY} since 1945	named protests, strikes and civic movements	M	
+23.06	international organisations {COUNTRY} joined since 1945	organisations such as unions, pacts and sport or trade bodies, with names	S	
+
+## Existing topics (1160)
+- 19th century romanian politicians
+- 19th-century american politicians and leaders
+- 19th-century australian politicians
+- 19th-century austrian statesmen and rulers
+- 19th-century belgian kings
+- 19th-century belgian politicians
+- 19th-century bosnian political figures
+- 19th-century british politicians
+- 19th-century canadian politicians
+- 19th-century dutch politicians
+- 19th-century estonian politicians and leaders
+- 19th-century finnish politicians
+- 19th-century georgian politicians and leaders
+- 19th-century hungarian politicians
+- 19th-century icelandic politicians
+- 19th-century irish political leaders
+- 19th-century irish politicians
+- 19th-century latvian politicians and leaders
+- 19th-century maltese politicians
+- 19th-century moldavian politicians
+- 19th-century norwegian politicians and statesmen
+- 19th-century portuguese statesmen
+- 19th-century revolutionaries and statesmen
+- 19th-century rulers and politicians
+- 19th-century slovak politicians
+- 19th-century swiss politicians
+- 19th-century turkish statesmen
+- aeropuertos comerciales de españa
+- airports
+- airports in bih
+- airports in luxembourg
+- airports in moldova
+- airports in turkey
+- airports of north macedonia
+- airports with scheduled flights
+- albanian annual festivals
+- albanian celebration cakes
+- albanian christmas decorations
+- albanian cities near motorway
+- albanian easter customs
+- albanian easter foods
+- albanian grape harvest terms
+- albanian historical rulers and leaders
+- albanian holidays
+- albanian national symbols
+- albanian political parties
+- albanian ports
+- albanian railway stations
+- albanian religious holidays
+- albanian rulers and military leaders
+- albanian state holidays
+- albanian state ministries and offices
+- albanian traditional costume parts
+- albanian transport companies
+- albanian word for bus stop
+- alpine mountain passes
+- american airports
+- american apple harvest terms
+- american birthday party desserts
+- american bridges
+- american christmas decorations
+- american cities on interstate highways
+- american easter customs
+- american easter foods
+- american national symbols and products
+- american political parties
+- american ports
+- american railroad stations
+- american transportation companies
+- ancient and archaeological sites in georgia
+- ancient archaeological sites in canada
+- ancient armenian kings and generals
+- ancient cities and archaeological sites
+- ancient cities and sites in bulgaria
+- ancient greek archaeological sites
+- ancient settlements and archaeological sites
+- ancient sites germany
+- ancient sites in armenia
+- ancient sites in austria
+- ancient sites in france
+- ancient sites in georgia
+- ancient sites in italy
+- ancient sites in serbia
+- ancient sites in the united states
+- ancient sites in turkey
+- ancient sites in ukraine
+- ancient sites on croatian territory
+- ancient sites slovenia
+- annual fairs and festivals in luxembourg towns
+- annual festivals
+- annual festivals held in a city in bih
+- annual festivals in bulgarian cities
+- annual festivals in dutch cities
+- annual festivals in latvian cities
+- annual festivals in luxembourg towns
+- annual icelandic festivals
+- annual portuguese city festivals
+- annual romanian city festivals
+- annual swedish events in the same city
+- annual town festivals in moldova
+- archaeological sites
+- archaeological sites in armenia
+- archaeological sites in lithuania
+- armenian cities on highways
+- armenian easter customs
+- armenian festivals
+- armenian festive sweets
+- armenian government ministries and agencies
+- armenian historical rulers and commanders
+- armenian political parties
+- armenian post-1945 historical events
+- armenian presidents and prime ministers
+- armenian public holidays
+- armenian railway stations
+- armenian words for bus stop
+- armenian words for roundabout
+- australian airports
+- australian archaeological sites
+- australian bridges
+- australian celebration cakes and desserts
+- australian christmas decorations
+- australian colonial governors and military leaders
+- australian easter foods
+- australian government agencies
+- australian highway towns
+- australian historical periods and state forms
+- australian national symbols
+- australian outback clothing
+- australian political parties
+- australian ports
+- australian prime ministers since 1990
+- australian public holidays
+- australian railway stations
+- australian transport companies
+- austrian advent and winter customs
+- austrian airports with scheduled flights
+- austrian carnival masks and events
+- austrian celebration desserts
+- austrian christmas decorations
+- austrian cities on motorways
+- austrian easter customs
+- austrian easter foods
+- austrian historical periods and states
+- austrian ministries and federal authorities
+- austrian national symbols and products
+- austrian political parties
+- austrian presidents and chancellors since 1990
+- austrian railway stations
+- austrian rulers and generals
+- austrian towns with christmas markets
+- austrian transport companies
+- austrian wine harvest and winemaking terms
+- autumn grape harvest and winemaking
+- autumn grape harvest terms
+- azerbaijani airports
+- azerbaijani celebration sweets
+- azerbaijani cities on roads
+- azerbaijani festivals held in cities
+- azerbaijani government ministries and agencies
+- azerbaijani historical states and periods
+- azerbaijani major holiday
+- azerbaijani music festivals
+- azerbaijani national clothing items
+- azerbaijani political parties
+- azerbaijani ports and harbors
+- azerbaijani presidents and prime ministers
+- azerbaijani public holidays
+- azerbaijani railway stations
+- azerbaijani rulers and military commanders
+- azerbaijani term for roundabout
+- azerbaijani transport companies
+- azerbaijani wine and grape terms
+- azerbaijani word for bus stop
+- battle sites in hungarian history
+- battle sites of the estonian war of independence
+- battles of the american civil war
+- belgian airports
+- belgian annual city festivals
+- belgian bridges
+- belgian carnival parades
+- belgian celebration cakes
+- belgian cities on motorways
+- belgian cities with christmas markets
+- belgian city carnivals
+- belgian easter customs
+- belgian easter foods
+- belgian government ministries
+- belgian heads of state and government
+- belgian monarchs and historical figures
+- belgian national symbols
+- belgian political parties
+- belgian prime ministers
+- belgian public holidays
+- belgian railway stations
+- belgian seaports
+- belgian transport companies
+- belgian transport operators
+- berlin wall inner german border sites
+- bih cities on motorways
+- birthday and celebration desserts
+- birthday cakes and desserts
+- birthday cakes and desserts in luxembourg
+- birthday cakes and desserts in moldova
+- birthday desserts in portugal
+- birthday desserts spain
+- border crossings of kosovo
+- bosnian national symbols and inventions
+- bosnian sites known for tombstones or castles
+- bosnian term for traffic roundabout
+- bridges
+- bridges in austria
+- bridges in georgia
+- bridges in luxembourg
+- bridges in moldova
+- bridges in portugal
+- bridges in romania
+- bridges in turkey
+- british airports
+- british birthday foods
+- british bridges
+- british christmas market towns
+- british easter customs
+- british easter foods
+- british government departments and agencies
+- british historical periods and states
+- british monarchs and military leaders
+- british national symbols
+- british political parties
+- british ports
+- british prime ministers since 1990
+- british railway stations
+- british towns on motorways
+- british transport companies
+- budapest railway stations
+- bulgarian 19th-century political figures
+- bulgarian airports
+- bulgarian annual festivals
+- bulgarian birthday desserts
+- bulgarian cities with advent fairs
+- bulgarian easter customs
+- bulgarian masquerade festivals
+- bulgarian ministries and state bodies
+- bulgarian national and church holidays
+- bulgarian national symbols and products
+- bulgarian political parties
+- bulgarian ports
+- bulgarian presidents and prime ministers since 1990
+- bulgarian public holidays
+- bulgarian public transport stop terms
+- bulgarian railway stations
+- bulgarian rulers and military leaders
+- bulgarian towns on motorways
+- bunad parts
+- bus and tram stop terms
+- bus or tram stop term in romanian
+- bus stop terms
+- cakes and desserts
+- cakes and desserts served at birthdays
+- canadian airports
+- canadian bridges
+- canadian cities on major highways
+- canadian cities with christmas markets
+- canadian federal government agencies
+- canadian historical events after 1945
+- canadian historical periods and states
+- canadian historical rulers and military leaders
+- canadian national symbols
+- canadian political parties since 1990
+- canadian ports
+- canadian prime ministers since 1990
+- canadian public holidays
+- canadian railway stations
+- canadian transport companies
+- carnival and masquerade feasts
+- carnival and shrovetide events
+- carnival cries and terms
+- carnival events in luxembourg
+- carnivals with costumes in spain
+- celebration desserts in canada
+- celebration sweets
+- christmas and new year customs in moldova
+- christmas customs
+- christmas decoration items in romania
+- christmas decorations
+- christmas decorations and symbols
+- christmas decorations in bosnian homes
+- christmas decorations in britain
+- christmas decorations in bulgaria
+- christmas decorations in estonian homes
+- christmas decorations in greece
+- christmas decorations in moldova
+- christmas decorations in poland
+- christmas decorations in portuguese homes
+- christmas traditions
+- cities in moldova with christmas markets
+- cities on major highways
+- cities on motorways
+- cities on the highway
+- ciudades españolas con autovía
+- ciudades españolas con mercado navideño
+- croatian 19th-century political figures
+- croatian airports
+- croatian annual festivals
+- croatian bridges
+- croatian bus and tram stop terms
+- croatian carnival celebrations
+- croatian government ministries and state bodies
+- croatian medieval rulers and commanders
+- croatian national symbols and inventions
+- croatian political parties
+- croatian ports
+- croatian presidents and prime ministers since 1990
+- croatian public holidays
+- croatian railway stations
+- croatian terms for roundabouts
+- croatian towns on motorways
+- croatian towns with christmas markets
+- croatian traditional costume parts
+- croatian transport companies
+- customs and foods for bajram, christmas or easter in bih
+- customs and parts of a kosovar wedding
+- czech 19th century politicians and statesmen
+- czech airports
+- czech annual festivals
+- czech bridges
+- czech cakes for celebrations
+- czech carnival and masquerade events
+- czech christmas cookies
+- czech christmas decorations
+- czech easter customs
+- czech easter foods
+- czech historical monarchs
+- czech national symbols and products
+- czech political parties
+- czech presidents and prime ministers since 1993
+- czech public holidays
+- czech railway stations
+- czech river ports
+- czech rulers and military leaders
+- czech state ministries and agencies
+- czech term for roundabout
+- czech term for transit stop
+- czech towns on motorways
+- czech towns with christmas markets
+- czech transport companies
+- danish 19th-century politicians
+- danish airports
+- danish annual festivals
+- danish birthday cakes and desserts
+- danish bridges
+- danish bus and train stop terms
+- danish carnival and costume events
+- danish christmas decorations
+- danish cities on motorways
+- danish easter customs
+- danish easter customs and figures
+- danish easter foods
+- danish government ministries and agencies
+- danish harbours
+- danish monarchs from the past
+- danish political parties
+- danish prime ministers since 1990
+- danish public holidays
+- danish railway stations
+- danish roundabout terms
+- danish rulers from the past
+- danish towns with christmas markets
+- danish transport companies
+- decoración navideña en hogares españoles
+- desserts served at celebrations
+- dublin bridges
+- dutch airports with scheduled flights
+- dutch annual festivals
+- dutch bridges
+- dutch celebration cakes
+- dutch christmas markets
+- dutch cities on motorways
+- dutch easter customs
+- dutch government ministries and agencies
+- dutch harbours
+- dutch historical rulers and generals
+- dutch name for bus stop
+- dutch name for roundabout
+- dutch national symbols
+- dutch prime ministers since 1990
+- dutch public holidays
+- dutch railway stations
+- dutch terms for bus or tram stops
+- dutch terms for roundabouts
+- dutch transport companies
+- dutch wwii locations
+- easter customs
+- easter customs and games
+- easter customs and games in estonia
+- easter customs and rituals
+- easter customs in bih
+- easter customs in luxembourg
+- easter customs in moldova
+- easter foods
+- easter foods and customs
+- easter foods croatia
+- easter foods in italy
+- easter foods in portugal
+- easter processions in portugal
+- easter traditions in portugal
+- elements of traditional ukrainian costume
+- empresas de transporte en españa
+- estaciones de tren en españa
+- estonian airports
+- estonian airports with scheduled flights
+- estonian cakes and baked goods
+- estonian government ministries and agencies
+- estonian historical leaders
+- estonian national symbols and landmarks
+- estonian political parties
+- estonian ports
+- estonian presidents and prime ministers
+- estonian public holidays
+- estonian railway stations
+- estonian term for roundabout
+- estonian towns with christmas markets
+- estonian transport companies
+- estonian word for bus or tram stop
+- european car country codes
+- european car nationality codes
+- european vehicle country codes
+- european vehicle nationality codes
+- european vehicle registration codes
+- events in czech history after 1945
+- events in icelandic history
+- events in post-1945 danish history
+- events in post-1945 polish history
+- events of post-1945 greek history
+- famous alpine driving passes
+- famous alpine passes
+- famous battlefields in turkish history
+- famous battles in serbian history
+- famous bridges in bih
+- famous danish national symbols and inventions
+- festivals
+- festivals and feasts in malta
+- festivals in turkey
+- finnish airports with scheduled flights
+- finnish annual festivals
+- finnish birthday party desserts
+- finnish bridges
+- finnish christmas decorations
+- finnish christmas traditions
+- finnish cities with christmas markets
+- finnish easter customs
+- finnish easter foods
+- finnish easter traditions
+- finnish government agencies and ministries
+- finnish harbours
+- finnish holidays and festivals
+- finnish national symbols and icons
+- finnish patron saints
+- finnish political parties
+- finnish post-war historical events
+- finnish presidents
+- finnish presidents and prime ministers since 1990
+- finnish public holidays
+- finnish railway stations
+- finnish towns on motorways
+- finnish transport companies
+- finnish war sites of wwii
+- finnish wild berries and mushrooms
+- finnish word for bus or tram stop
+- finnish word for roundabout
+- french 19th-century politicians and heads of state
+- french airports
+- french bridges
+- french carnivals
+- french celebration cakes
+- french christmas decorations
+- french christmas markets
+- french cities on motorways
+- french easter customs
+- french easter foods
+- french kings, dukes and military leaders
+- french national symbols and inventions
+- french political parties
+- french ports
+- french presidents and prime ministers since 1990
+- french public holidays
+- french railway stations
+- french state ministries and services
+- french traditional costume items
+- french transport companies
+- gdr era terms
+- georgian airports
+- georgian bus and tram stops terms
+- georgian carnivals and masquerades
+- georgian cities with christmas markets
+- georgian city festivals
+- georgian easter customs
+- georgian easter foods
+- georgian festive sweets
+- georgian government ministries and agencies
+- georgian international airports
+- georgian national symbols and inventions
+- georgian new year and christmas decorations
+- georgian political parties since 1990
+- georgian presidents and prime ministers since 1990
+- georgian public holidays
+- georgian railway stations
+- georgian saints
+- georgian seaports
+- georgian traditional clothing parts
+- georgian transport companies
+- german 19th century politicians
+- german airports
+- german birthday cakes desserts
+- german bridges
+- german carnival celebrations
+- german christmas decorations
+- german cities on motorways
+- german cities with famous christmas markets
+- german easter customs
+- german easter foods
+- german federal chancellors presidents
+- german federal ministries agencies
+- german historical rulers dukes generals
+- german history eras state forms
+- german national symbols products
+- german political parties
+- german ports
+- german post-1945 historical events
+- german public holidays
+- german public holidays regional only
+- german railway stations
+- german transport companies
+- german winemaking terms
+- government ministries and agencies
+- government ministries and agencies in luxembourg
+- grape harvest and winemaking terms
+- greek 19th-century statesmen
+- greek airports
+- greek annual festivals
+- greek bridges
+- greek carnival events
+- greek carnival towns
+- greek cities with christmas markets
+- greek easter customs
+- greek government ministries and offices
+- greek national symbols and contributions
+- greek national symbols and products
+- greek political parties
+- greek ports
+- greek presidents and prime ministers
+- greek public and religious holidays
+- greek public holidays
+- greek railway stations
+- greek rulers and heroes of the past
+- greek term for roundabout
+- greek towns on motorways
+- greek transport companies
+- greek wine harvest terms
+- greek word for bus or tram stop
+- harbours
+- heads of bosnian state institutions
+- heads of state and government
+- historic sites in irish history
+- historical armenian political leaders
+- historical events since 1945
+- historical figures of kosovo
+- historical finnish figures
+- historical finnish rulers and commanders
+- historical georgian kings and commanders
+- historical maltese rulers and commanders
+- historical periods and state formations of kosovo
+- historical periods and state forms
+- historical rulers and military leaders
+- holidays celebrated in armenia
+- holidays observed in moldova
+- holy week customs and rites
+- holy week easter foods
+- holy week traditions
+- hungarian airports
+- hungarian annual festivals in one town
+- hungarian bridges
+- hungarian celebration cakes and desserts
+- hungarian christmas decorations
+- hungarian cities on motorways
+- hungarian easter customs
+- hungarian easter foods
+- hungarian folk costume pieces
+- hungarian historical rulers and leaders
+- hungarian national holidays
+- hungarian national symbols and inventions
+- hungarian political parties
+- hungarian prime ministers and presidents since 1990
+- hungarian prime ministers since 1990
+- hungarian public holidays
+- hungarian state institutions and offices
+- hungarian terms for bus and tram stops
+- hungarian terms for roundabout
+- hungarian towns with christmas markets
+- hungarian transport companies
+- hungarian wine harvest and winemaking terms
+- icelandic airports
+- icelandic airports with scheduled flights
+- icelandic birthday cakes and desserts
+- icelandic bridges
+- icelandic christmas decorations
+- icelandic christmas traditions and figures
+- icelandic government ministries and agencies
+- icelandic harbours
+- icelandic historical events after 1945
+- icelandic historical leaders and chieftains
+- icelandic historical leaders and settlers
+- icelandic political parties
+- icelandic presidents and prime ministers
+- icelandic public holidays
+- icelandic towns with christmas markets
+- icelandic transport companies
+- important events in hungarian history after 1945
+- important events since 1945
+- important lithuanian historical events after 1945
+- important us events since 1945
+- irish airports
+- irish airports with scheduled flights
+- irish ancient monuments
+- irish annual festivals
+- irish annual town festivals
+- irish christmas customs
+- irish christmas decorations
+- irish easter customs
+- irish easter foods
+- irish historical rulers and leaders
+- irish history events and periods
+- irish history periods and states
+- irish national symbols
+- irish political parties
+- irish presidents and taoisigh
+- irish public holidays
+- irish railway stations
+- irish road terms
+- irish state agencies and services
+- irish towns on motorways
+- irish towns with christmas markets
+- irish transport companies
+- italian 19th-century statesmen
+- italian airports
+- italian bridges
+- italian carnivals
+- italian celebration desserts
+- italian christmas markets
+- italian cities on motorways
+- italian easter traditions
+- italian historical rulers and generals
+- italian national symbols and exports
+- italian patron saints
+- italian political parties
+- italian ports
+- italian presidents and prime ministers
+- italian public holidays
+- italian railway stations
+- italian regional costume items
+- italian state agencies and offices
+- italian transport companies
+- key events and dates in kosovo's history
+- key events in estonian history after 1945
+- key events in georgian history since 1945
+- key events in latvian history after 1945
+- key events in portuguese history after 1945
+- key events in post-1945 swiss history
+- key events in ukrainian history after 1945
+- key events of post-1945 spanish history
+- latvian airports
+- latvian bridges
+- latvian christmas decorations
+- latvian easter customs
+- latvian easter egg customs
+- latvian historical rulers and leaders
+- latvian international airports
+- latvian midsummer traditions
+- latvian ministries and state institutions
+- latvian national symbols
+- latvian political parties
+- latvian ports
+- latvian presidents and prime ministers since 1990
+- latvian public and religious holidays
+- latvian railway stations
+- latvian towns on state roads
+- latvian towns with christmas markets
+- latvian transport companies
+- latvian word for bus or tram stop
+- latvian word for roundabout
+- lithuanian bridges
+- lithuanian carnival festivals
+- lithuanian celebration cakes
+- lithuanian celebration desserts
+- lithuanian christmas decorations
+- lithuanian cities on highways
+- lithuanian city festivals
+- lithuanian easter customs
+- lithuanian easter foods
+- lithuanian ministries and state institutions
+- lithuanian political parties
+- lithuanian politicians of the 19th century
+- lithuanian ports
+- lithuanian presidents and prime ministers since 1990
+- lithuanian public holidays
+- lithuanian railway stations
+- lithuanian rulers and grand dukes
+- lithuanian rulers and leaders from history
+- lithuanian state periods and forms
+- lithuanian term for bus stop
+- lithuanian term for roundabout
+- lithuanian towns with christmas markets
+- lithuanian traditional costume parts
+- lithuanian transport companies
+- luxembourg 19th-century politicians
+- luxembourg historical figures
+- luxembourg monarchs and nobles
+- luxembourgish term for roundabout
+- major british events since 1945
+- major events in norwegian history after 1945
+- major events in post-1945 french history
+- major events in post-1945 turkey
+- major post-1945 albanian historical events
+- major swedish events since 1945
+- maltese birthday cakes and desserts
+- maltese bus stop terms
+- maltese carnival events
+- maltese christmas decorations
+- maltese easter customs
+- maltese easter foods
+- maltese grape harvest terms
+- maltese national symbols and products
+- maltese political parties
+- maltese ports and harbours
+- maltese prime ministers and presidents
+- maltese public holidays
+- maltese road terms
+- maltese rulers and leaders
+- maltese state bodies and authorities
+- maltese sweets
+- maltese town festivals
+- maltese towns with christmas markets
+- medieval bosnian rulers and commanders
+- medieval georgian kings
+- moldavian rulers
+- moldavian rulers and generals
+- montenegrin airports
+- montenegrin annual festivals
+- montenegrin bridges
+- montenegrin ports
+- montenegrin public holidays
+- montenegrin railway stations
+- montenegrin transport companies
+- nagorno-karabakh war towns and villages
+- national and official holidays in luxembourg
+- national symbols
+- national symbols and crafts of azerbaijan
+- national symbols and famous products of moldova
+- national symbols of luxembourg
+- national symbols of turkey
+- new year decorations
+- norwegian government agencies and directorates
+- norwegian medieval kings and warlords
+- norwegian political parties since 1990
+- norwegian prime ministers since 1990
+- novruz holiday foods
+- parts of armenian traditional costume
+- parts of austrian traditional costume
+- parts of estonian folk costume
+- parts of finnish national costume
+- parts of folk costume
+- parts of icelandic national costume
+- parts of latvian folk costume
+- parts of slovenian folk costume
+- parts of traditional bosnian costume
+- parts of traditional bulgarian costume
+- parts of traditional czech folk costume
+- parts of traditional german costume
+- parts of traditional greek costume
+- parts of traditional kosovar clothing
+- parts of traditional serbian costume
+- parts of traditional swedish folk costume
+- parts of traditional turkish clothing
+- past american presidents and military leaders
+- patron saints in armenia
+- patron saints of belgian cities
+- patron saints of croatian towns
+- patron saints of czech towns
+- patron saints of dutch cities
+- patron saints of greek towns
+- patron saints of lithuanian towns
+- patron saints of luxembourg towns
+- patron saints of maltese towns
+- patron saints of montenegrin towns
+- patron saints of portuguese cities
+- patron saints of romanian cities
+- patron saints of slovenian towns
+- patron saints of spanish cities
+- patron saints of ukrainian cities
+- periods and forms of romanian state
+- periods and forms of state
+- periods and forms of state in portuguese history
+- periods and regimes of french history
+- periods and state forms in bosnian history
+- periods and state forms in croatian history
+- periods and state forms in luxembourg history
+- periods and state forms in moldovan history
+- periods and state forms in norwegian history
+- periods and state forms of hungarian history
+- periods and state systems in latvian history
+- periods and states in ukrainian history
+- periods and states of georgian history
+- periods and states of lithuanian history
+- periods in danish history
+- periods in icelandic history
+- periods in swedish history
+- periods of albanian history
+- periods of american history
+- periods of armenian statehood
+- periods of belgian history
+- periods of bulgarian history
+- periods of czech history
+- periods of dutch history
+- periods of estonian history
+- periods of finnish history
+- periods of greek history
+- periods of maltese history
+- periods of polish history
+- periods of serbian history
+- periods of slovak history
+- periods of spanish history
+- periods of turkish history
+- pieces of traditional moldovan costume
+- places important in czech 20th century history
+- places important in the homeland war
+- places important in the january 13 events
+- places important in world war ii in luxembourg
+- places in 1990s georgian conflicts
+- places in greco-italian war
+- places in the karabakh conflict
+- places of 1989 romanian revolution
+- places of spanish civil war
+- places of the 1877–1878 liberation war
+- polish 19th-century politicians and leaders
+- polish airports
+- polish birthday cakes and desserts
+- polish bridges
+- polish carnival and pre-lent traditions
+- polish christmas customs
+- polish cities with christmas markets
+- polish easter customs
+- polish easter foods
+- polish government ministries and agencies
+- polish historical war sites
+- polish medieval rulers
+- polish national holidays
+- polish national symbols
+- polish political parties since 1990
+- polish presidents and prime ministers
+- polish presidents since 1990
+- polish public holidays
+- polish railway stations
+- polish seaports
+- polish term for bus stop
+- polish term for roundabout
+- polish towns on motorways
+- polish transport companies
+- political parties
+- political parties in kosovo
+- political parties in luxembourg
+- political parties in moldova since 1990
+- political parties of bosnia and herzegovina
+- ports and harbours in luxembourg
+- ports in malta
+- ports in moldova
+- ports in turkey
+- portuguese airports
+- portuguese carnival celebrations
+- portuguese cities on motorways
+- portuguese kings and rulers of the past
+- portuguese political parties
+- portuguese ports
+- portuguese presidents and prime ministers since 1990
+- portuguese railway stations
+- portuguese rulers and military leaders of the past
+- portuguese state bodies and institutions
+- portuguese symbols and products known worldwide
+- portuguese term for bus or tram stop
+- portuguese term for roundabout
+- portuguese towns with christmas markets
+- portuguese transport companies
+- post-1945 australian historical events
+- post-1945 austrian historical events
+- post-1945 azerbaijani historical events
+- post-1945 bulgarian historical events
+- post-1945 dutch historical events
+- post-1945 events in bosnian history
+- post-1945 events in croatian history
+- post-1945 events in serbian history
+- post-1945 irish history events
+- post-1945 italian historical events
+- post-1945 luxembourg events
+- post-1945 maltese historical events
+- post-1945 moldovan history events
+- post-1945 romanian historical events
+- post-1945 slovak historical events
+- postwar belgian historical events
+- presidents and prime ministers of kosovo
+- presidents and prime ministers of moldova since 1990
+- presidents and prime ministers since 1991
+- prime ministers of luxembourg since 1990
+- public and church holidays in luxembourg
+- public and religious holidays in bih
+- public holidays
+- public holidays and feasts
+- public holidays in austria
+- public holidays in malta
+- public holidays in moldova
+- public holidays in portugal
+- public holidays in turkey
+- puentes españoles
+- puertos españoles
+- railway stations
+- railway stations in bih
+- railway stations in luxembourg
+- railway stations in moldova
+- railway stations in romania
+- railway stations in turkey
+- railway stations of north macedonia
+- recurring festivals in polish cities
+- river ports
+- road roundabout terms
+- roman and ancient sites in portugal
+- roman sites in belgium
+- roman sites in britain
+- roman sites in hungary
+- roman sites in luxembourg
+- roman sites in slovakia
+- roman sites in spain
+- roman sites in switzerland
+- roman sites in the netherlands
+- romanian airports
+- romanian ancient cities archaeological sites
+- romanian christmas customs and carols
+- romanian cities with christmas markets
+- romanian easter customs
+- romanian masked winter customs
+- romanian national holidays
+- romanian national symbols
+- romanian political parties
+- romanian ports
+- romanian presidents and prime ministers
+- romanian public holidays
+- romanian rulers and military leaders
+- romanian rulers and voivodes
+- romanian state ministries institutions
+- romanian term for roundabout
+- romanian transport companies
+- roundabout term in romanian
+- roundabout terms
+- roundabout terms in bulgarian
+- rulers and warlords from history
+- rulers of slovak lands
+- serbian 19th-century politicians
+- serbian airports
+- serbian annual festivals
+- serbian bridges
+- serbian celebration desserts
+- serbian christmas customs
+- serbian christmas decorations
+- serbian cities on highways
+- serbian easter customs
+- serbian easter foods
+- serbian government ministries and agencies
+- serbian national symbols and exports
+- serbian patron saints (slava)
+- serbian political parties
+- serbian presidents and prime ministers
+- serbian public and religious holidays
+- serbian railway stations
+- serbian river ports
+- serbian roundabout terms
+- serbian rulers and military leaders
+- serbian transport companies
+- sinterklaas treats
+- sites linked to the 25 april 1974 revolution
+- slovak ministries
+- slovak national symbols
+- slovak national symbols and products
+- slovak political parties
+- slovak presidents and prime ministers
+- slovenian 19th century politicians
+- slovenian airports with scheduled flights
+- slovenian bridges
+- slovenian christmas decorations
+- slovenian easter customs
+- slovenian easter foods
+- slovenian government institutions
+- slovenian historical states periods
+- slovenian medieval rulers commanders
+- slovenian national symbols inventions
+- slovenian political parties
+- slovenian ports
+- slovenian post-1945 historical events
+- slovenian presidents prime ministers
+- slovenian public holidays
+- slovenian railway stations
+- slovenian towns on motorway
+- slovenian transport companies
+- spanish 19th century political leaders
+- spanish holidays and feast days
+- spanish medieval kings and military leaders
+- spanish national public holidays
+- spanish national symbols and products
+- spanish political parties
+- spanish popular festivals
+- spanish prime ministers since 1976
+- spanish state ministries and agencies
+- state and religious holidays in kosovo
+- state institutions of bosnia and herzegovina
+- state ministries and bodies
+- state ministries and institutions in moldova
+- state ministries, bodies and agencies of kosovo
+- swedish 19th-century politicians
+- swedish airports
+- swedish bridges
+- swedish christmas decorations
+- swedish christmas decorations and symbols
+- swedish cities on motorways
+- swedish cities with christmas markets
+- swedish city patron saints
+- swedish easter customs
+- swedish easter traditions
+- swedish government agencies
+- swedish harbours
+- swedish historical kings and commanders
+- swedish holidays and festivals
+- swedish national symbols and inventions
+- swedish party desserts
+- swedish political parties
+- swedish prime ministers since 1990
+- swedish public holidays
+- swedish railway stations
+- swedish transport companies
+- swedish words for public transport stops
+- swedish words for roundabout
+- sweets served at birthdays and feasts in kosovo
+- sweets served at celebrations in bih
+- swiss alpine passes
+- swiss bridges
+- swiss celebration desserts
+- swiss christmas decorations
+- swiss christmas markets
+- swiss cities on motorways
+- swiss customs and folk festivals
+- swiss easter customs
+- swiss easter foods
+- swiss federal authorities and offices
+- swiss federal council members
+- swiss federal presidents since 1990
+- swiss historical epochs and state forms
+- swiss mountain railways
+- swiss national symbols and iconic products
+- swiss political parties
+- swiss public airports
+- swiss public holidays
+- swiss railway stations
+- swiss rulers and military leaders
+- swiss transport companies
+- swiss winemaking terms
+- symbols and products iceland is known for
+- symbols of armenia
+- terms for roundabouts
+- thanksgiving dishes
+- towns along route 1
+- towns on georgian highways
+- towns on motorways
+- towns on motorways in luxembourg
+- towns on or near the motorway in kosovo
+- towns on tallinn–tartu road
+- towns with christmas markets
+- towns with christmas markets in luxembourg
+- traditional american clothing
+- traditional british dress
+- traditional canadian clothing
+- traditional celebration desserts
+- traditional danish folk costume parts
+- traditional dutch costume accessories
+- traditional dutch easter foods
+- traditional easter foods in estonia
+- traditional easter foods in luxembourg
+- traditional easter foods in moldova
+- traditional greek celebration sweets
+- traditional greek easter foods
+- traditional icelandic easter foods
+- traditional irish dress items
+- traditional latvian cakes and sweet dishes
+- traditional maltese dress items
+- traditional montenegrin costume parts
+- traditional polish folk costume items
+- traditional portuguese costume pieces
+- traditional romanian costume pieces
+- traditional romanian desserts
+- traditional romanian easter foods
+- traditional spanish clothing items
+- traditional swedish easter foods
+- traditional ukrainian cakes and desserts
+- traditional ukrainian sweets
+- transnistria war towns
+- transport companies
+- transport companies in bih
+- transport companies in luxembourg
+- transport companies in malta
+- transport companies in moldova
+- turkish cities on motorways
+- turkish cities with christmas markets
+- turkish desserts for celebrations
+- turkish government ministries and agencies
+- turkish grape harvest terms
+- turkish holiday traditions
+- turkish political parties since 1990
+- turkish presidents and prime ministers since 1990
+- turkish rulers and commanders
+- turkish term for roundabout
+- turkish terms for transit stops
+- turkish transport companies
+- términos españoles para parada de transporte
+- términos españoles para rotonda
+- uk bank holidays and national days
+- ukrainian 19th-century public figures
+- ukrainian airports
+- ukrainian annual fairs
+- ukrainian bridges
+- ukrainian cities with christmas fairs
+- ukrainian easter customs
+- ukrainian government ministries and agencies
+- ukrainian masquerade and carnival rites
+- ukrainian national symbols
+- ukrainian political parties
+- ukrainian presidents and prime ministers since 1991
+- ukrainian presidents since 1991
+- ukrainian railway stations
+- ukrainian rulers, hetmans and commanders
+- ukrainian seaports
+- ukrainian state and religious holidays
+- ukrainian state holidays
+- ukrainian towns in the war with russia
+- ukrainian transport companies
+- ukrainian winter holidays and rituals
+- us federal government agencies
+- us federal holidays
+- us presidents since 1990
+- vineyard and winemaking terms
+- wine harvest and winemaking terms
+- wine harvest terms
+- wine production terms
+- winemaking and grape harvest terms
+- winemaking terms
+- word for bus or tram stop
+- wwi and wwii sites in belgium
+- wwii places in malta

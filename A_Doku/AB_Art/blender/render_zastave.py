@@ -23,9 +23,10 @@ def ploca():  # pravokutnik 3:2 s obljenim rubovima (kao disk ikona, ali oblik z
     return o
 
 def zastava(znak):
-    o = ploca(); P(o.data.materials[0]).inputs['Base Color'].default_value = (*lin(ZASTAVA_FARBE[znak]), 1)
+    o = ploca(); o.data.materials[0] = siva()  # 17. 12. 2026: siva ploča, simbol u boji lige (render_ikone.py › oboji)
     zeige('zastava')
-    e, ob = ikona(os.path.join(BASE, 'svg', 'zastave', znak + '.svg'), 1.18, -0.12); render('zastave', znak); weg(e, ob)
+    e, ob = ikona(os.path.join(BASE, 'svg', 'zastave', znak + '.svg'), 1.18, -0.12); oboji(ob, ZASTAVA_FARBE[znak])
+    render('zastave', znak); weg(e, ob)
 
 def zastave_webp_pregled(S=128, cols=6):
     import numpy as np

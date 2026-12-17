@@ -1,0 +1,1135 @@
+# Review of topic bank 97-04 – NAC – area `geografie`
+
+Quiz game "WieWeit?": "Name …" questions, the player types one answer, rarer correct answers score more. NAC = template for one country; every topic MUST contain {COUNTRY}; answers must be specific to that country (would a German, French and American give the same answers? then not national).
+
+Below are 84 NEW candidate topics (TSV: podgrupa, tema, granice, tezina, napomena) and the list of topics that ALREADY EXIST.
+Review every candidate and decide:
+- `ok` – keep as is;
+- `fix` – keep, but rewrite `tema`/`granice` (e.g. add the missing {COUNTRY}, sharpen limits, widen a too-narrow topic);
+- `drop` – remove if: it is the same as an existing topic or a rewording of it (same kind of answers under another name – be strict but fair:
+  "hunting dog breeds" vs existing "dog breeds" = drop; "mountain passes" vs "mountains" = keep), it duplicates another candidate in this list
+  (keep the better one), it has too few possible answers (< ~30) or nobody knows 3–5 answers, it is expert/trick, or it does not fit the level rules above.
+Also correct `tezina` (L/M/S) if clearly wrong.
+
+Write ONE file with the Write tool: `C:\B_U_26\wieweit-eu\B_App\content\izdanja\banka\pregled\nac_geografie.tsv` – TSV with header exactly
+`odluka	podgrupa	tema	granice	tezina	razlog`
+one line per candidate in the same order (all 84 lines), `razlog` short English (empty for ok). Nothing else.
+
+## Candidates
+podgrupa	tema	granice	tezina	napomena
+01.01	famous bridges in {COUNTRY}	only bridges that carry a road, rail line or footpath over water; well known by name or by the place they stand in	M	
+01.01	waterfalls in {COUNTRY}	natural waterfalls only, named or located at a known place	M	not for flat countries
+01.01	canals in {COUNTRY}	artificial waterways only, shipping, drainage or old canals; not rivers	M	
+01.01	dams and reservoirs in {COUNTRY}	artificial lakes behind a dam, or the dams themselves	M	not for very small flat countries
+01.01	river ports and harbour towns inland in {COUNTRY}	towns with a port on a river or canal, not on the open sea	S	
+01.02	university cities in {COUNTRY}	cities with at least one university	L	
+01.02	cities with a first-division football club in {COUNTRY}	home city of a club that plays or has played in the top national league	L	
+01.02	cities with a zoo in {COUNTRY}	only cities with a zoo or animal park inside or right next to the city	M	
+01.02	industrial and mining towns of {COUNTRY}	towns known for heavy industry, factories or mining, now or in the past	M	
+01.02	cities with a tram or metro system in {COUNTRY}	only cities with a tram, metro or light rail network	M	
+01.03	place names in {COUNTRY} that contain an animal	the animal must be recognisable in the local-language name	M	
+01.03	place names in {COUNTRY} that contain a colour	a colour word must be part of the name (white, black, red, green ...)	M	
+01.03	place names in {COUNTRY} named after a person	towns, villages or cities named after a real person other than a saint	S	
+01.03	place names in {COUNTRY} that contain a word for water	names containing the local word for river, lake, spring, sea or well	M	
+01.03	place names in {COUNTRY} that contain a word for mountain or hill	names containing the local word for mountain, hill, rock or peak	M	
+01.04	national parks and nature parks in {COUNTRY}	officially protected parks or nature reserves, big or small	M	
+01.04	forests and woodlands in {COUNTRY}	named forests, woods or wooded hill areas	M	
+01.04	valleys in {COUNTRY}	named valleys or river valleys	M	
+01.04	caves and gorges in {COUNTRY}	named caves, canyons or gorges that visitors know	S	not for very flat countries
+01.04	wine-growing and fruit-growing areas in {COUNTRY}	named areas known for wine, orchards or another crop	M	
+01.05	lighthouses in {COUNTRY}	named lighthouses or the place where they stand	S	only for countries with a coast
+01.05	fishing villages and harbour towns in {COUNTRY}	small coastal places with a fishing tradition or a harbour	M	only for countries with a coast
+01.05	theme parks and amusement parks in {COUNTRY}	parks with rides or attractions, big or small	L	
+01.05	holiday villages and mountain resorts in {COUNTRY} for summer	places known for summer holidays by the lake, in the hills or in the mountains, not seaside and not ski	M	
+01.06	airports in {COUNTRY}	civil airports with scheduled or charter flights	L	
+01.06	main railway stations in {COUNTRY}	stations of towns and cities, named by the place	L	
+01.06	football and sports stadiums in {COUNTRY}	named stadiums or arenas of clubs or national teams	M	
+01.06	shopping centres and department stores in {COUNTRY}	well-known malls and shop chains with big stores, by name	M	
+01.06	motorways and major roads in {COUNTRY}	motorways and national roads by their number or name	M	
+02.01	towns in {COUNTRY} known for a brewery or a famous drink	towns where a known beer, wine or spirit is made	M	
+02.01	towns in {COUNTRY} famous for a craft or a product	places known for one product, such as porcelain, glass, cloth or cheese	M	
+02.01	places in {COUNTRY} where well-known films or TV series were shot	real places used as a setting or location	S	
+02.01	birthplaces of famous people from {COUNTRY}	towns or villages where well-known people were born	M	
+02.02	foods and dishes named after a place in {COUNTRY}	the place name must be part of the dish or product name	M	
+02.02	football clubs from {COUNTRY} named after a place	clubs from any league whose name includes a town or district	L	
+02.02	towns with a famous carnival or Christmas market in {COUNTRY}	towns known for one of these events	L	
+02.02	small towns in {COUNTRY} with a well-preserved old town	places with a historic centre that people visit for a walk	M	
+02.03	parks and gardens in the capital of {COUNTRY}	named parks, gardens or green spaces	L	
+02.03	bridges in the capital of {COUNTRY}	named bridges within the city	M	
+02.03	theatres, opera houses and concert halls in the capital of {COUNTRY}	named venues for stage or music in the capital	M	
+02.03	markets and shopping streets in the capital of {COUNTRY}	named markets and named shopping areas in the capital	M	
+02.03	monuments and statues in the capital of {COUNTRY}	named monuments, memorials or statues in the capital	M	
+02.04	islands abroad where people from {COUNTRY} go on holiday	foreign islands popular as holiday places	L	
+02.04	beach resorts abroad popular with people from {COUNTRY}	foreign seaside towns or areas	L	
+02.04	cruise and ferry ports abroad known to people from {COUNTRY}	foreign ports from which ships leave or call	S	
+02.04	foreign seas, gulfs and bays known by name in {COUNTRY}	named seas, gulfs or bays abroad	S	
+02.05	mountain passes in {COUNTRY}	named passes or saddles on roads or paths	S	only for countries with mountains
+02.05	hiking and cycling trails in {COUNTRY}	named long or well-known marked routes	M	
+02.05	lookout towers and viewpoints in {COUNTRY}	named places with a famous view	M	
+02.05	mountains and hills in {COUNTRY} with a cable car or lift	peaks reached by cable car, lift or rack railway	M	only for countries with mountains
+02.06	border crossings and border towns of {COUNTRY}	towns or crossings right at a national border	M	
+02.06	foreign cities with a different name in the language of {COUNTRY}	foreign cities that have their own local-language form of the name	S	
+02.06	foreign cities that people from {COUNTRY} visit for weekend trips	cities abroad, not holiday islands	L	
+02.06	foreign ski resorts that people from {COUNTRY} visit	named ski resorts in other countries	M	
+02.06	foreign places that people from {COUNTRY} visit for shopping or day trips	towns abroad near the border or in neighbouring areas	M	
+05.01	things people from {COUNTRY} pack for a beach holiday	everyday items one puts in the suitcase	L	
+05.01	foods that people from {COUNTRY} take along when travelling abroad	food and drink from home carried in the luggage	M	
+05.01	snacks and sweets for a long car or train trip in {COUNTRY}	snacks and sweets bought for a trip, local brands included	L	
+05.01	brands of sun cream, insect repellent and travel items sold in {COUNTRY}	brand names sold in shops there	M	
+05.01	board and card games that families from {COUNTRY} take on holiday	games and toys taken on a holiday trip	M	
+05.02	foreign countries that people from {COUNTRY} visit on holiday	any foreign country	L	
+05.02	tour operators and travel agencies in {COUNTRY}	well-known firms selling holidays	M	
+05.02	foreign winter holiday destinations popular with people from {COUNTRY}	foreign places for skiing or winter trips, not beach	M	
+05.02	famous holiday destinations at home for people from {COUNTRY}	places where locals themselves go on holiday, not hotels	L	
+05.03	wild berries and mushrooms found in forests of {COUNTRY}	edible or well-known wild berries and mushrooms	L	
+05.03	birds that people can see on a camping trip in {COUNTRY}	wild birds common in the country	L	
+05.03	fish found in lakes and rivers of {COUNTRY}	fish that anglers and swimmers know there	M	
+05.03	outdoor and clothing brands sold in {COUNTRY}	brands for hiking, camping or outdoor clothes	M	
+05.03	campfire songs known by people from {COUNTRY}	songs that people sing around a fire or on youth trips	S	
+05.04	ruins and archaeological sites in {COUNTRY}	named ruins, ancient sites or old fortress remains	M	
+05.04	UNESCO World Heritage Sites in {COUNTRY}	listed sites, by their well-known name	M	
+05.04	famous towers in {COUNTRY}	named towers of any kind (church, castle, TV, clock, water)	L	
+05.04	palaces and mansions in {COUNTRY}	named palaces and manor houses, not castles	M	
+05.04	famous parks and botanical gardens in {COUNTRY}	named gardens outside the capital too	S	
+05.05	fish and seafood eaten in {COUNTRY}	fish and sea animals people eat there	L	
+05.05	ice cream flavours popular in {COUNTRY}	common flavours of ice cream	L	
+05.05	water sports popular in {COUNTRY}	activities on or in water	L	
+05.05	water parks and indoor swimming pools in {COUNTRY}	named water parks, spas with pools or aquatic centres	M	
+05.05	drinks and snacks sold at the beach or pool in {COUNTRY}	typical foods and drinks sold there	L	
+05.06	airlines flying to and from {COUNTRY}	airlines with regular flights to the country, local or foreign	L	
+05.06	destinations reachable by flight from the main airport of {COUNTRY}	cities and places with direct flights	L	
+05.06	famous hotels in {COUNTRY}	single hotels known by name, not chains	M	
+05.06	online booking sites and apps used in {COUNTRY}	travel, hotel and flight booking websites or apps	M	
+05.06	mountain huts and lodges in {COUNTRY}	named huts or lodges for hikers	S	only for countries with mountains
+
+## Existing topics (1030)
+- adriatic/albanian seaside resorts
+- albanian beach resorts
+- albanian castle towns
+- albanian cities
+- albanian coastal cities
+- albanian cooking vessels dishes
+- albanian districts
+- albanian festivals
+- albanian islands
+- albanian museums and galleries
+- albanian religious buildings
+- albanian rivers
+- albanian souvenir products
+- american cities
+- american cities starting with new
+- american coastal cities
+- american festivals and events
+- american hot spring towns
+- american islands
+- american landmarks
+- american museums and art galleries
+- american regions
+- american rivers
+- american souvenir sweets and treats
+- american stews, chili and barbecue dishes
+- amsterdam neighbourhoods
+- amsterdam streets and squares
+- armenian cauldron dishes
+- armenian churches and monasteries
+- armenian cities
+- armenian cities with fortresses
+- armenian festivals
+- armenian historical monuments
+- armenian hotel chains
+- armenian landmarks
+- armenian provinces and yerevan
+- armenian souvenirs and sweets
+- armenian thermal and mineral springs
+- athens neighbourhoods
+- athens streets and squares
+- australian churches and cathedrals
+- australian cities
+- australian coastal towns and cities
+- australian festivals and events
+- australian islands
+- australian landmarks
+- australian museums and galleries
+- australian regions by name
+- australian rivers
+- australian souvenirs and gifts
+- australian state and territory capitals
+- australian states and territories
+- australian towns on the murray river
+- australian towns with hot springs
+- austrian bathing lakes
+- austrian churches and pilgrimage sites
+- austrian cities
+- austrian cities on the danube
+- austrian federal states
+- austrian festivals and events
+- austrian museums and galleries
+- austrian pan and pot dishes
+- austrian places starting with neu
+- austrian regions not federal states
+- austrian sights and landmarks
+- austrian ski areas
+- austrian ski resorts
+- austrian souvenir products
+- austrian spa towns
+- austrian state capitals
+- austrian towns with castles or walls
+- azerbaijani cauldron dishes
+- azerbaijani cities
+- azerbaijani cities with fortress walls
+- azerbaijani districts (administrative regions)
+- azerbaijani festivals and events
+- azerbaijani gift souvenirs and sweets
+- azerbaijani historical geographic regions
+- azerbaijani islands
+- azerbaijani museums and galleries
+- azerbaijani religious buildings
+- azerbaijani tourist attractions
+- baku central streets and squares
+- baku districts and neighborhoods
+- baku historical monuments
+- baltic sea coastal cities
+- barrios y distritos de madrid
+- bathing spots on lakes and rivers in bih
+- beach games in croatia
+- beaches and bathing places
+- beaches and bays in malta
+- beaches and resorts in armenia
+- beaches in iceland
+- beaches in moldova
+- belgian campsites
+- belgian churches and cathedrals
+- belgian cities
+- belgian cities on rivers
+- belgian coastal resorts
+- belgian coastal towns
+- belgian festivals and events
+- belgian landmarks
+- belgian museums and galleries
+- belgian places starting with nieuw
+- belgian places starting with sint
+- belgian pot dishes
+- belgian provinces
+- belgian regions and landscapes
+- belgian rivers
+- belgian souvenir foods
+- belgian spa towns
+- belgian towns with citadels
+- belgrade city districts
+- belgrade streets and squares
+- berlin districts
+- bern city districts
+- bern old town streets and squares
+- bih places starting with "nova/novi"
+- black and azov sea coastal towns
+- black sea resorts and beaches
+- bosnian dishes cooked in a pot over open fire
+- bosnian souvenirs and gift foods
+- boulevards in central chișinău
+- british churches and cathedrals
+- british cities
+- british coastal towns and cities
+- british counties
+- british festivals and events
+- british islands
+- british landmarks and attractions
+- british museums and galleries
+- british regions and areas
+- british rivers
+- british seaside resorts
+- british souvenir foods
+- british spa towns
+- british stately homes and palaces
+- british towns named new
+- brussels districts and municipalities
+- brussels squares and streets
+- bucharest districts and neighborhoods
+- budapest districts and neighborhoods
+- budapest streets and squares
+- bulgarian administrative regions
+- bulgarian beaches and sea bays
+- bulgarian black sea towns
+- bulgarian churches and monasteries
+- bulgarian cities
+- bulgarian dishes cooked in a kazan
+- bulgarian festivals and events
+- bulgarian historical and geographic regions
+- bulgarian islands
+- bulgarian landmarks
+- bulgarian mineral and thermal spa towns
+- bulgarian museums and galleries
+- bulgarian places starting with nova/novi
+- bulgarian rivers
+- bulgarian souvenirs and gift products
+- bulgarian towns with fortresses
+- cadenas hoteleras españolas
+- calles y plazas del centro de madrid
+- campsites in luxembourg
+- canadian beaches
+- canadian churches and cathedrals
+- canadian cities
+- canadian comfort foods
+- canadian festivals and events
+- canadian fortified cities
+- canadian hot springs spa towns
+- canadian islands
+- canadian landmarks and attractions
+- canadian museums and galleries
+- canadian provinces and territories
+- canadian provincial territorial capitals
+- canadian regions
+- canadian rivers
+- canadian seaside cities
+- canadian souvenirs and gifts
+- canadian towns named new
+- canberra streets and squares
+- cantons and districts of luxembourg
+- cantons of luxembourg
+- caspian sea coastal towns
+- caspian sea resorts and beaches
+- castle towns and walled cities
+- castles and chateaux
+- central streets and squares of kyiv
+- central tbilisi streets and squares
+- chișinău districts and neighbourhoods
+- churches and cathedrals
+- churches and monasteries
+- churches and monasteries in moldova
+- churches and pilgrimage sites in luxembourg
+- churches and stave churches
+- cities and towns in california
+- cities in austria
+- cities in bih
+- cities in british columbia
+- cities in moldova
+- cities of austria
+- cities of kosovo
+- cities of north macedonia
+- cities of the country
+- cities of vojvodina
+- cities of šumadija and pomoravlje
+- cities on drini i bardhë/ibër
+- cities on kura or araz river
+- cities on mureș or olt rivers
+- cities on sava, drina, bosna, vrbas, una or neretva rivers
+- cities on swiss lakes
+- cities on the loire
+- cities on the mississippi river
+- cities on the st. lawrence river
+- cities on the vardar
+- cities with castle or walls
+- city districts of bratislava
+- ciudades de españa
+- ciudades españolas a orillas de ríos
+- ciudades españolas con muralla o fortaleza
+- ciudades españolas costeras
+- classic australian pub meals
+- coastal towns
+- coastal towns in iceland
+- comarcas y regiones naturales de españa
+- copenhagen districts
+- counties
+- countries of origin of australian migrants
+- countries where many americans live
+- countries with albanian diaspora
+- countries with armenian diaspora
+- countries with austrian diaspora
+- countries with belgian diaspora
+- countries with bulgarian diaspora
+- countries with czech diaspora
+- countries with diaspora
+- countries with french communities
+- countries with georgian diaspora
+- countries with german diaspora
+- countries with icelandic diaspora
+- countries with irish diaspora
+- countries with italian diaspora
+- countries with large azerbaijani communities
+- countries with large bosnian diaspora
+- countries with large british communities
+- countries with large bulgarian diaspora
+- countries with large croatian diaspora
+- countries with large danish diaspora
+- countries with large dutch communities
+- countries with large estonian diaspora
+- countries with large finnish diaspora
+- countries with large greek diaspora
+- countries with large hungarian communities
+- countries with large kosovar diaspora
+- countries with large latvian diaspora
+- countries with large luxembourgish diaspora
+- countries with large moldovan diaspora
+- countries with large portuguese communities
+- countries with large romanian diaspora
+- countries with large serbian diaspora
+- countries with large turkish diasporas
+- countries with large ukrainian diaspora
+- countries with lithuanian diaspora
+- countries with macedonian diaspora
+- countries with maltese diaspora
+- countries with many swedes
+- countries with montenegrin diaspora
+- countries with norwegian diaspora
+- countries with polish diaspora
+- countries with slovene diaspora
+- countries with swiss expatriates
+- croatian "nova/novi" settlements
+- croatian "sveti" settlements
+- croatian beaches
+- croatian campsites
+- croatian cauldron dishes
+- croatian churches and cathedrals
+- croatian cities
+- croatian coastal resorts
+- croatian coastal towns
+- croatian counties
+- croatian county seats
+- croatian festivals
+- croatian fortified towns
+- croatian hotel chains
+- croatian island ferry companies
+- croatian islands
+- croatian landmarks
+- croatian museums and galleries
+- croatian regions
+- croatian river cities
+- croatian rivers
+- croatian rivers' cities
+- croatian souvenirs and gifts
+- croatian spa towns
+- czech beaches and swimming spots
+- czech castles and chateaux
+- czech churches and pilgrimage sites
+- czech cities
+- czech festivals and cultural events
+- czech historical and geographic regions
+- czech monuments
+- czech museums and galleries
+- czech places named saint
+- czech regional dialect regions
+- czech regions
+- czech rivers
+- czech spa resorts
+- czech spa towns
+- czech towns known for castles
+- czech towns named nová/nový/nové
+- dalmatian towns
+- danish administrative regions
+- danish beaches
+- danish churches
+- danish cities
+- danish coastal towns
+- danish festivals
+- danish fortresses and fortified towns
+- danish hotel chains
+- danish island ferry companies
+- danish islands
+- danish landmarks
+- danish museums and galleries
+- danish regions and islands
+- danish rivers
+- danish towns starting with ny
+- dishes cooked in a cauldron over open fire
+- dishes cooked in a kazan
+- districts of ankara
+- districts of reykjavík
+- districts of sarajevo
+- districts of skopje
+- dublin districts
+- dublin streets and squares
+- dulces y productos españoles para regalo
+- dutch beach resorts
+- dutch churches and basilicas
+- dutch cities
+- dutch coastal towns
+- dutch ferry operators
+- dutch festivals and events
+- dutch fortified towns
+- dutch hotel chains
+- dutch islands
+- dutch landmarks
+- dutch landscape regions
+- dutch museums
+- dutch provinces
+- dutch regions
+- dutch rivers
+- dutch souvenirs
+- dutch spa towns
+- dutch towns starting with nieuw
+- dutch towns starting with sint
+- dutch-speaking belgian regions
+- edificios emblemáticos de españa
+- english cathedral cities
+- entities, cantons and districts of bih
+- estonian campsites
+- estonian counties
+- estonian festivals and events
+- estonian hotel chains
+- estonian island ferry companies
+- estonian islands
+- estonian landmarks
+- estonian museums and galleries
+- estonian rivers
+- estonian seaside towns
+- estonian spa towns and resorts
+- estonian sweets and souvenir foods
+- estonian towns
+- estonian towns by fortress
+- estonian towns on rivers
+- european hotel chains
+- european rivers
+- european rivers with different german names
+- european rivers with different latvian names
+- european rivers with different serbian names
+- european rivers with different swedish names
+- european rivers with different ukrainian names
+- european rivers with dutch names
+- european rivers with german names
+- european rivers with polish names
+- european rivers with portuguese names
+- european rivers with turkish names
+- famous american beach towns
+- famous american churches and shrines
+- famous australian beaches
+- famous austrian cities
+- famous churches, monasteries and tombs in turkey
+- famous cities of austria
+- famous georgian churches
+- famous greek beaches
+- famous greek churches and monasteries
+- famous greek landmarks
+- famous italian beaches
+- famous latvian churches and cathedrals
+- famous latvian landmarks
+- famous mosques, churches and monasteries in bih
+- famous slovenian churches
+- famous streets and squares in berlin
+- famous streets and squares in turkish cities
+- federal states of germany
+- ferry and coastal shipping companies
+- festivals
+- festivals and events
+- festivals and events in bih
+- festivals and events in luxembourg
+- festivals and events in malta
+- festivals in georgia
+- festivals in moldova
+- festivals in turkey
+- festivals of north macedonia
+- fiestas y festivales de españa
+- finnish beaches
+- finnish churches
+- finnish cities
+- finnish coastal cities
+- finnish dishes cooked over open fire
+- finnish festivals
+- finnish gift products
+- finnish historical provinces
+- finnish hotel chains
+- finnish island ferry companies
+- finnish islands
+- finnish landmarks
+- finnish municipalities starting with "pyhä"
+- finnish municipalities starting with "uusi"
+- finnish museums and art galleries
+- finnish outdoor games
+- finnish regions
+- finnish regions with dialects
+- finnish rivers
+- finnish towns on a river
+- finnish towns with castles
+- finnish towns with spas
+- former hanseatic cities
+- fortified towns
+- fortified towns and walls
+- fortified towns in germany
+- fortified towns of france
+- fortified towns of montenegro
+- fortress towns
+- fortress towns of romania
+- fortresses and town walls
+- fortresses in georgian cities
+- french beaches
+- french churches and cathedrals
+- french cities
+- french coastal cities
+- french communes starting with saint
+- french departments
+- french festivals
+- french historical regions
+- french islands
+- french landmarks
+- french museums
+- french prefectures
+- french rivers
+- french ski resorts
+- french souvenirs
+- french spa towns
+- french stews
+- french tourist sites
+- geographical regions of turkey
+- georgian beaches and resorts
+- georgian black sea coastal towns
+- georgian cities
+- georgian festivals
+- georgian historical regions
+- georgian mineral spa towns
+- georgian museums and galleries
+- georgian rivers with foreign names
+- georgian souvenir foods
+- georgian spa resorts
+- geothermal spas in iceland
+- german and european hotel chains
+- german bathing lakes and beaches
+- german churches and cathedrals
+- german cities
+- german coastal towns
+- german federal states
+- german festivals and fairs
+- german islands
+- german landmarks
+- german landscapes and regions
+- german museums and galleries
+- german or european hotel chains
+- german places starting with neu
+- german rivers
+- german souvenir sweets and foods
+- german spa towns
+- german stews
+- greek cities
+- greek dishes cooked in cauldron
+- greek ferry companies
+- greek festivals
+- greek gift products
+- greek hotel chains
+- greek islands
+- greek museums and galleries
+- greek prefectures
+- greek regions outside crete and peloponnese
+- greek rivers
+- greek seaside cities
+- greek spa towns and hot springs
+- greek towns named nea
+- greek towns on rivers
+- greek towns with castles
+- greek villages named agios
+- helsinki city centre streets and squares
+- helsinki districts
+- historical regions of albania
+- historical regions of armenia
+- historical regions of romania
+- historical regions of ukraine
+- home counties towns
+- hotel chains
+- hotel chains in europe
+- hotel chains in malta
+- hotel groups in turkey
+- hungarian churches and cathedrals
+- hungarian cities
+- hungarian festivals
+- hungarian kettle-cooked dishes
+- hungarian landmarks
+- hungarian museums and galleries
+- hungarian place names starting with "új"
+- hungarian regions and landscapes
+- hungarian regions with folk culture
+- hungarian rivers
+- hungarian souvenir products
+- hungarian spas and baths
+- hungarian spas and thermal baths
+- hungarian towns known for castles
+- hungarian towns with thermal water
+- icelandic attractions
+- icelandic campsites
+- icelandic churches
+- icelandic counties
+- icelandic ferry operators
+- icelandic festivals and events
+- icelandic hotel chains
+- icelandic islands
+- icelandic landmarks
+- icelandic museums
+- icelandic rivers
+- icelandic souvenirs
+- iglesias y santuarios de españa
+- irish beaches
+- irish churches and cathedrals
+- irish coastal towns
+- irish festivals and events
+- irish gaeltacht regions
+- irish island ferry companies
+- irish islands
+- irish landmarks
+- irish museums and galleries
+- irish regions and areas
+- irish rivers
+- irish souvenirs and gifts
+- irish spa towns
+- irish towns named new
+- island ferry companies in turkey
+- islands
+- islas españolas
+- istrian and kvarner towns
+- italian churches and cathedrals
+- italian cities
+- italian coastal cities
+- italian festivals
+- italian gift products
+- italian islands
+- italian lakeside towns
+- italian monuments and attractions
+- italian monuments and symbols
+- italian museums and galleries
+- italian pasta shapes
+- italian provinces
+- italian provincial capitals
+- italian regions
+- italian rivers
+- italian ski resorts
+- italian spa towns
+- italian towns named san
+- italian towns with fortresses
+- kajkavian regions in croatia
+- kyiv districts
+- lakes in bih
+- lakes of the country
+- landmarks and monuments
+- landmarks and monuments of kosovo
+- landmarks and symbols of switzerland
+- landmarks in bih
+- landmarks in malta
+- landmarks of georgia
+- landmarks of north macedonia
+- landmarks of switzerland
+- latvian administrative regions
+- latvian baltic sea coastal towns
+- latvian beaches and resorts
+- latvian cities
+- latvian festivals and mass events
+- latvian historical regions
+- latvian museums and galleries
+- latvian places starting with jaun-
+- latvian rivers
+- latvian souvenirs and sweets
+- latvian spa resorts
+- latvian towns with castles
+- lisbon metropolitan municipalities
+- lisbon neighbourhoods
+- lisbon squares and streets
+- lithuanian beaches
+- lithuanian castle towns
+- lithuanian cauldron dishes
+- lithuanian churches
+- lithuanian cities
+- lithuanian counties
+- lithuanian festivals and events
+- lithuanian historical regions
+- lithuanian landmarks
+- lithuanian museums
+- lithuanian place names naujoji
+- lithuanian place names šventa
+- lithuanian rivers
+- lithuanian seaside towns
+- lithuanian souvenirs and gifts
+- lithuanian spa resorts
+- ljubljana city districts
+- localidades españolas con balnearios
+- localidades españolas con nombre nueva o nuevo
+- localities near valletta
+- london districts
+- london streets and squares
+- luxembourg castles and fortresses
+- luxembourgish gift products and sweets
+- maltese churches and shrines
+- maltese cities
+- maltese coastal towns and villages
+- maltese fortified towns
+- maltese islands
+- maltese local councils
+- maltese localities named saint
+- maltese localities named ħal
+- maltese museums and galleries
+- maltese open-fire dishes
+- maltese passenger ferry companies
+- maltese souvenirs and sweets
+- maltese towns and villages
+- manhattan streets and squares
+- mediterranean french resorts
+- melbourne suburbs
+- metropolitan municipalities of turkey
+- milan hinterland towns
+- moldovan dishes cooked outdoors over open fire
+- moldovan historical or geographic regions
+- moldovan raions and municipalities
+- moldovan towns on nistru or prut
+- moldovan towns with fortresses
+- monasteries and churches
+- montenegrin beaches
+- montenegrin cauldron dishes
+- montenegrin churches and monasteries
+- montenegrin coastal towns
+- montenegrin festivals
+- montenegrin islands
+- montenegrin landmarks
+- montenegrin municipalities
+- montenegrin museums and galleries
+- montenegrin regions and districts
+- montenegrin rivers
+- montenegrin souvenir products
+- montenegrin spa towns
+- montenegrin towns
+- montreal neighbourhoods and suburbs
+- mountainous regions of georgia
+- mountains and peaks in kosovo and albania
+- mountains in bih
+- mountains of serbia
+- mountains of the country
+- municipalities around athens
+- municipalities around brussels
+- municipalities around helsinki
+- municipalities around luxembourg city
+- municipalities around oslo
+- municipalities around reykjavík
+- municipalities around tallinn
+- municipalities near amsterdam
+- municipalities near prishtina
+- municipalities near stockholm
+- municipalities of kosovo
+- municipalities of north macedonia
+- municipios cercanos a madrid
+- municipios españoles con nombre san o santa
+- museos y galerías de españa
+- museums and art galleries in moldova
+- museums and galleries
+- museums and galleries in bih
+- museums and galleries in kosovo
+- museums and galleries in luxembourg
+- museums and galleries in turkey
+- museums in armenia
+- navieras españolas de pasajeros
+- neighbourhoods of prishtina
+- neighbourhoods of tirana
+- new york city boroughs and neighborhoods
+- north sea coastal cities
+- norwegian souvenir foods
+- notable estonian churches and cathedrals
+- novi sad neighborhoods
+- old riga streets and squares
+- old town streets of tallinn
+- oslo districts and areas
+- ottawa and montreal streets squares
+- paris districts
+- paris squares and streets
+- paris suburbs
+- países con comunidades de origen español
+- places in bih on the neretva river
+- places in salzkammergut
+- places near ljubljana
+- places starting with novo
+- places starting with ny
+- platos españoles en caldero
+- playas de españa
+- playas y calas de españa
+- podgorica city districts
+- podgorica streets and squares
+- points of interest in tirana
+- polish beaches
+- polish castle or fortified towns
+- polish cities
+- polish cities on rivers
+- polish dishes cooked over fire
+- polish festivals and events
+- polish islands
+- polish landmarks
+- polish regions and landscapes
+- polish regions with dialects
+- polish rivers
+- polish seaside towns
+- polish spa towns
+- polish towns starting with nowa
+- polish voivodeships
+- portuguese beaches
+- portuguese campsites
+- portuguese churches and shrines
+- portuguese cities
+- portuguese cities with castles
+- portuguese coastal cities
+- portuguese districts
+- portuguese districts and autonomous regions
+- portuguese festivals and folk celebrations
+- portuguese hotel groups
+- portuguese island ferry companies
+- portuguese islands
+- portuguese museums and galleries
+- portuguese rivers
+- portuguese souvenirs and gift products
+- portuguese spa towns
+- portuguese tourist monuments
+- portuguese towns named são or santa
+- prague districts
+- prague streets and squares
+- provinces of turkey
+- provincias de españa
+- quarters of luxembourg city
+- queensland towns and cities
+- regions and districts of malta
+- regions and historical areas
+- regions and landscapes of luxembourg
+- regions and valleys
+- regions of bih other than herzegovina and posavina
+- regions of iceland
+- regions of kosovo besides dukagjini and drenica
+- regions of moldova
+- regions of portugal
+- regions of the country
+- regions where luxembourgish dialects are spoken
+- riga districts
+- rivers
+- rivers and cities in netherlands
+- rivers and cities of turkey
+- rivers and towns in bulgaria
+- rivers and towns of albania
+- rivers and towns of latvia
+- rivers and towns of lithuania
+- rivers and towns of the czech republic
+- rivers flowing into black or mediterranean sea
+- rivers flowing into gulf of riga or through latvia
+- rivers in austria
+- rivers in bih
+- rivers in luxembourg
+- rivers in sweden
+- rivers near yerevan
+- rivers of armenia
+- rivers of azerbaijan
+- rivers of denmark
+- rivers of georgia
+- rivers of hungary cities
+- rivers of ireland
+- rivers of italy
+- rivers of kosovo
+- rivers of moldova
+- rivers of montenegro towns
+- rivers of north macedonia
+- rivers of portugal's cities
+- rivers of serbia
+- rivers of the country
+- rivers of turkey
+- rivers with differing german names
+- rivers' cities
+- romanian churches and monasteries
+- romanian cities
+- romanian counties
+- romanian festivals
+- romanian islands
+- romanian landmarks and attractions
+- romanian museums
+- romanian rivers
+- romanian souvenir foods
+- rome districts
+- rome streets and squares
+- ruhr area cities
+- ríos de españa
+- sami-speaking regions
+- serbian beaches and bathing spots
+- serbian cities
+- serbian districts
+- serbian festivals
+- serbian fortress towns
+- serbian kettle dishes
+- serbian landmarks
+- serbian monasteries and churches
+- serbian museums and galleries
+- serbian regions and historical areas
+- serbian river islands
+- serbian rivers' cities
+- serbian ski and mountain resorts
+- serbian souvenir foods and products
+- serbian spa resorts
+- serbian spa towns
+- serbian towns named nova/novi
+- sights in luxembourg
+- sights in switzerland
+- ski resorts and mountain getaways in bih
+- slavonian towns
+- slovenian bathing beaches
+- slovenian coastal towns
+- slovenian festivals and events
+- slovenian kettle dishes
+- slovenian lakes
+- slovenian landmarks
+- slovenian mountains and hills
+- slovenian museums and galleries
+- slovenian places named saint
+- slovenian places starting with nova
+- slovenian regions except primorska prekmurje
+- slovenian rivers
+- slovenian rivers and cities
+- slovenian souvenir food products
+- slovenian statistical regions
+- slovenian thermal spa towns
+- slovenian towns
+- sofia central streets and squares
+- sofia city districts
+- souvenirs and gift products
+- souvenirs and gifts
+- spa towns
+- spa towns and resorts
+- spa towns in slovenia
+- spas and health resorts in bih
+- spas with thermal springs in bih
+- stockholm districts and areas
+- stockholm streets and squares
+- streets and squares in bucharest
+- streets and squares in central chișinău
+- streets and squares in central ljubljana
+- streets and squares in central sarajevo
+- streets and squares in central vienna
+- streets and squares in city center
+- streets and squares in copenhagen
+- streets and squares in luxembourg city centre
+- streets and squares in oslo
+- streets and squares in prishtina
+- streets and squares in reykjavík
+- streets and squares in yerevan
+- streets and squares of skopje
+- streets and squares of tirana
+- streets and squares of valletta
+- swedish beaches and seaside resorts
+- swedish churches and cathedrals
+- swedish cities
+- swedish coastal cities
+- swedish counties
+- swedish dialect regions
+- swedish dishes cooked in pot over fire
+- swedish festivals and events
+- swedish fortified towns
+- swedish hotel chains
+- swedish island ferry companies
+- swedish islands
+- swedish museums and galleries
+- swedish places starting with nya
+- swedish provinces and regions
+- swedish rivers
+- swedish souvenirs and treats
+- swedish spas and health springs
+- swedish tourist attractions
+- sweets and products bought as gifts
+- swimming spots and beaches
+- swimming spots and lakes in luxembourg
+- swiss bathing lakes
+- swiss cantonal capitals
+- swiss cantons
+- swiss castle towns
+- swiss cheese dishes
+- swiss churches and pilgrimage sites
+- swiss cities
+- swiss festivals
+- swiss lakeside towns
+- swiss landmarks
+- swiss landmarks and sights
+- swiss landmarks and symbols
+- swiss landscapes and regions
+- swiss museums and galleries
+- swiss places starting with neu
+- swiss rivers
+- swiss ski areas
+- swiss ski resorts
+- swiss souvenir products
+- swiss thermal bath resorts
+- swiss tourist attractions
+- sydney suburbs
+- tallinn streets and squares
+- tbilisi districts
+- toronto neighbourhoods
+- tourist and natural sites in kosovo
+- tourist attractions
+- tourist landmarks in turkey
+- tourist sights in moldova
+- tourist sites of albania
+- towns
+- towns and cities in britain
+- towns and cities in scotland
+- towns and cities on the river thames
+- towns and villages on rivers
+- towns around ankara
+- towns around bucharest
+- towns around sarajevo
+- towns around skopje
+- towns around vienna
+- towns around vilnius
+- towns around warsaw
+- towns in bih known for fortress or city walls
+- towns in herzegovina
+- towns in iceland
+- towns in luxembourg
+- towns in styria
+- towns in tyrol
+- towns named nova
+- towns named sviato
+- towns near baku
+- towns near belgrade
+- towns near bratislava
+- towns near budapest
+- towns near chișinău
+- towns near copenhagen
+- towns near dublin
+- towns near kyiv
+- towns near podgorica
+- towns near prague
+- towns near riga
+- towns near sofia
+- towns near tbilisi
+- towns near yerevan
+- towns near zagreb
+- towns of kosovo
+- towns on rivers
+- towns on the alzette and sauer rivers
+- towns on the dniester
+- towns on the neretva
+- towns on the sava river
+- towns with "nová" names
+- towns with fortress or walls
+- towns with saint names
+- traditional british pies and puddings
+- traditional cauldron dishes
+- traditional estonian campfire dishes
+- traditional icelandic dishes
+- traditional irish one-pot dishes
+- traditional luxembourgish pot dishes
+- traditional portuguese stewed dishes
+- traditional romanian cauldron dishes
+- traditional stew dishes
+- traditional turkish cauldron dishes
+- turkish beaches and swimming spots
+- turkish cities with walls or castles
+- turkish coastal cities
+- turkish gift sweets and products
+- turkish islands
+- turkish settlements starting with "yeni"
+- turkish thermal spring towns
+- ukrainian beaches and resorts
+- ukrainian cauldron dishes
+- ukrainian churches and cathedrals
+- ukrainian cities
+- ukrainian festivals
+- ukrainian islands
+- ukrainian landmarks
+- ukrainian museums and galleries
+- ukrainian oblasts
+- ukrainian rivers
+- ukrainian souvenir sweets and gifts
+- ukrainian spa towns
+- us state capitals
+- us states
+- vienna districts and quarters
+- villages of the country
+- vilnius districts
+- warsaw city centre streets
+- warsaw districts and areas
+- warsaw streets and squares
+- washington d.c. area suburbs
+- well-known austrian cities
+- yerevan administrative districts
+- zagreb city districts
+- zagreb streets and squares
+- zurich agglomeration towns

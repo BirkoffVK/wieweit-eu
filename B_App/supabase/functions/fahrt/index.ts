@@ -1291,28 +1291,44 @@ async function rutenSpeichern(karta: string, neu: { von: string; ziel: string; t
 
 // rute { karta, od, dana, pregazi } → 95-01 (Kresimir 17. 12. 2026): jedna nova ruta po datumu u plan karte (rute_plan) i na dan svih igara
 // karte; datumi s vožnjama nikad, bez pregazi ni datumi koji već imaju rutu (baza: rute_plan_datumi / rute_plan_upisati). Pitanja se ne diraju.
+// 96-13b: karta = plan; plan zemlje koja vozi na karti IR lige (MT → IR-APEN, baza plan_mapa) – rute na mreži IR karte, posebne za zemlju
 // deno-lint-ignore no-explicit-any
 async function aktionRuten(uid: string, aal: string | null, b: any) {
   await adminPruefen(uid, aal);
   if (typeof b.od !== "string" || !DATUM.test(b.od)) throw new Fehler(400, "datum_fehlt");
   const dana = Math.max(1, Math.min(60, Math.floor(Number(b.dana) || 0)));
-  const n = await netzKarte(b);
-  const d = await admin.rpc("rute_plan_datumi", { p_karta: n.karta, p_od: b.od, p_dana: dana, p_pregazi: b.pregazi === true });
+  const plan = typeof b.karta === "string" && KARTA_RE.test(b.karta) ? b.karta : null;
+  if (!plan) throw new Fehler(400, "karta_ungueltig");
+  const m = await admin.rpc("plan_mapa", { p_plan: plan });
+  if (m.error) throw new Fehler(500, m.error.message);
+  const mapa = (m.data as string | null) ?? plan;
+  const n = await netzKarte({ karta: mapa });
+  // 17. 12. 2026 (Kresimir): mala zemlja na tuđoj karti (plan ≠ karta) – rute po mogućnosti s kolodvorom te zemlje među prva tri (lib/trassen.ts)
+  let domaci: string[] | undefined;
+  if (mapa !== plan) {
+    const o = await admin.from("netz_orte").select("id").eq("karta", mapa).eq("aktiv", true).like("land", `${plan}-%`).range(0, 9999);
+    if (o.error) throw new Fehler(500, o.error.message);
+    domaci = (o.data ?? []).map((x: { id: string }) => x.id);
+  }
+  const d = await admin.rpc("rute_plan_datumi", { p_karta: plan, p_od: b.od, p_dana: dana, p_pregazi: b.pregazi === true });
   if (d.error) throw new Fehler(500, d.error.message);
   const datumi = (d.data ?? []) as string[];
   if (!datumi.length) return { neu: 0, kodovi: [], datumi: 0 };
   let neu;
   try {
-    neu = rutenErzeugen({ orte: n.orte, kanten: n.kanten, regeln: n.regeln, bisher: n.bisher, anzahl: datumi.length, karta: n.karta });
+    neu = rutenErzeugen({ orte: n.orte, kanten: n.kanten, regeln: n.regeln, bisher: n.bisher, anzahl: datumi.length, karta: n.karta, domaci });
   } catch {
     throw new Fehler(409, "regeln_zu_streng"); // 57-11: pravila rute (karta) prestroga za ovu mrežu
   }
   const kodovi = await rutenSpeichern(n.karta, neu, "generator");
-  const u = await admin.rpc("rute_plan_upisati", { p_karta: n.karta, p_datumi: datumi.slice(0, kodovi.length), p_rute: kodovi });
+  const u = await admin.rpc("rute_plan_upisati", { p_karta: plan, p_datumi: datumi.slice(0, kodovi.length), p_rute: kodovi });
   if (u.error) throw new Fehler(500, u.error.message);
   await admin.from("admin_protokoll").insert({
-    admin_id: uid, aktion: "rute_erzeugt", ziel: n.karta,
-    daten: { neu: kodovi.length, od: datumi[0], do: datumi[kodovi.length - 1], pregazi: b.pregazi === true, status: u.data },
+    admin_id: uid, aktion: "rute_erzeugt", ziel: plan,
+    daten: {
+      neu: kodovi.length, od: datumi[0], do: datumi[kodovi.length - 1], pregazi: b.pregazi === true, status: u.data,
+      ...(domaci ? { domaci: neu.filter((r) => r.trasse.ids.slice(0, 3).some((id) => domaci!.includes(id))).length } : {}),
+    },
   });
   return { neu: kodovi.length, kodovi, datumi: kodovi.length };
 }

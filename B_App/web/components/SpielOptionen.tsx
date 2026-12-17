@@ -6,7 +6,8 @@ import { t } from "@/lib/texte";
 import type { SpielInfo } from "@/lib/typen";
 import { spielZnakText } from "./SpielZnak";
 
-export function SpielOptionen({ liste, name, aus }: { liste: SpielInfo[]; name: (s: SpielInfo) => string; aus?: (s: SpielInfo) => boolean }) {
+/** skupine igara (Moje - Zajedničke - Interrail - Zemlje), bez praznih – za <select> (SpielOptionen) i izbornik sa znakovima (SpieleMenue) */
+export function spielGruppen(liste: SpielInfo[], name: (s: SpielInfo) => string): [string, SpielInfo[]][] {
   const meine = new Set(meineSpiele().map((s) => s.id));
   const abc = (l: SpielInfo[]) => [...l].sort((a, b) => name(a).localeCompare(name(b)));
   const gruppen: [string, SpielInfo[]][] = [
@@ -15,10 +16,13 @@ export function SpielOptionen({ liste, name, aus }: { liste: SpielInfo[]; name: 
     [t("razina.ir"), abc(liste.filter((s) => !meine.has(s.id) && s.razina === "ir"))],
     [t("liga.gruppe_laender"), abc(liste.filter((s) => !meine.has(s.id) && (s.razina ?? "nac") === "nac"))],
   ];
+  return gruppen.filter(([, l]) => l.length);
+}
+
+export function SpielOptionen({ liste, name, aus }: { liste: SpielInfo[]; name: (s: SpielInfo) => string; aus?: (s: SpielInfo) => boolean }) {
   return (
     <>
-      {gruppen
-        .filter(([, l]) => l.length)
+      {spielGruppen(liste, name)
         .map(([titel, l]) => (
           <optgroup key={titel} label={titel}>
             {l.map((s) => (

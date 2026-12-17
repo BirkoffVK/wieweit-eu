@@ -1,0 +1,82 @@
+odluka	podgrupa	tema	granice	tezina	razlog
+ok	04.01	lakes with a well-known town on the shore in {REGION}	only natural or large lakes with a named town on the shore; the lake name counts	M
+drop	04.01	lakes popular for sailing and boat trips in {REGION}	lakes where boats, ferries or sailing are well known; no rivers or sea bays	L	overlaps existing lake topics
+drop	04.01	lakes shared by two or more countries in {REGION}	lakes whose shore belongs to more than one country; the lake may be anywhere in the region	S	too few answers
+ok	04.01	man-made reservoirs and dammed lakes in {REGION}	artificial lakes created by a dam; natural lakes do not count	S
+ok	04.02	ski resorts and winter sports areas in {REGION}	places where people ski or snowboard; village or resort name counts	L
+ok	04.02	mountain passes crossed by roads or railways in {REGION}	named passes only, not whole mountain ranges or single peaks	M
+drop	04.02	mountains with a cable car or mountain railway in {REGION}	single mountains reachable by cable car, cog railway or funicular	M	overlaps mountains
+drop	04.02	volcanoes and volcanic mountains in {REGION}	active or extinct volcanoes and volcanic peaks; craters and lava fields do not count	M	too few known answers
+ok	04.02	gorges, canyons and caves visited by tourists in {REGION}	named natural gorges, canyons and caves; man-made tunnels and mines do not count	S
+ok	04.03	popular holiday islands in {REGION}	islands known as holiday destinations; sea or large lake islands	L
+drop	04.03	islands with famous beaches in {REGION}	islands, not mainland beaches; the beach must be well known	L	duplicate of holiday islands
+drop	04.03	islands in lakes and rivers in {REGION}	named islands in lakes or rivers, not sea islands	M	too few known answers
+ok	04.03	peninsulas and capes in {REGION}	named peninsulas, capes and headlands only; islands do not count	M
+ok	04.04	large forests and woodland areas in {REGION}	named forests, woods or forest regions; single trees and parks do not count	M
+drop	04.04	hills and low mountains popular for walks in {REGION}	named hills or low mountains used for walking; not high Alpine peaks	L	overlaps mountains
+drop	04.04	moors, bogs and heaths in {REGION}	named moorland, peat bog or heath areas	S	too few known answers
+drop	04.04	lookout towers and viewpoints in {REGION}	named places with a well-known view or tower; mountain summits only if known as a viewpoint	M	too vague and local
+ok	04.04	valleys and river valleys in {REGION}	named valleys only; whole regions or mountain ranges do not count	M
+ok	04.05	nature parks and biosphere reserves in {REGION}	named protected areas that are not national parks	S
+drop	04.05	natural heritage sites and protected landscapes in {REGION}	UNESCO-listed or otherwise famous protected natural landscapes	S	too few and expert
+ok	04.05	endangered animals protected in {REGION}	wild animals known as endangered or protected; no pets or farm animals	M
+drop	04.05	long-distance hiking trails and nature trails in {REGION}	named trails or routes known for walking; roads and cycling routes do not count	M	few well-known answers
+drop	04.05	wetlands, marshes and delta areas in {REGION}	named wetland or delta nature areas	S	too few known answers
+ok	04.06	waterfalls in {REGION}	named waterfalls only; fountains and rapids do not count	L
+ok	04.06	famous bridges over rivers in {REGION}	named well-known bridges; the river may be anywhere in the region	L
+ok	04.06	seas, bays and gulfs known to holidaymakers in {REGION}	named seas, bays and gulfs; lakes and rivers do not count	M
+ok	04.06	spa towns and thermal springs in {REGION}	towns or places known for baths, spas or hot springs	M
+drop	20.01	animals that hibernate in {REGION}	wild animals that sleep through the winter; pets do not count	M	too few answers
+ok	20.01	small wild mammals seen in gardens and parks in {REGION}	small wild mammals only, no birds, no pets	L
+ok	20.01	reptiles and amphibians living wild in {REGION}	frogs, toads, newts, snakes and lizards found in the wild; no zoo animals	M
+ok	20.01	fish found in rivers, lakes and the sea in {REGION}	fish species that live wild; aquarium fish do not count	L
+drop	20.01	wild hoofed game animals in {REGION}	deer, boar, goats and similar hoofed wild animals; no farm animals	M	too few answers
+drop	20.02	hunting dog breeds known in {REGION}	breeds used for hunting, tracking or retrieving	M	subset of dog breeds
+drop	20.02	guard and police dog breeds known in {REGION}	breeds used for guarding, police or rescue work	L	subset of dog breeds
+drop	20.02	terrier breeds known in {REGION}	only terrier breeds	S	subset of dog breeds
+drop	20.02	dog breeds with a long or fluffy coat in {REGION}	breeds known for long, thick or curly fur	M	subset of dog breeds
+drop	20.02	dog breeds with a short snout or flat face in {REGION}	breeds with a flat or short muzzle	M	subset of dog breeds
+ok	20.03	water birds on lakes and rivers in {REGION}	ducks, swans, geese, herons and other birds living on fresh water	L
+ok	20.03	migratory birds that fly south for the winter in {REGION}	birds that leave in autumn and return in spring	M
+ok	20.03	seabirds and shore birds in {REGION}	gulls, terns and other birds of coasts and seas	M
+ok	20.03	colourful wild birds in {REGION}	wild birds known for bright colours; zoo and pet birds do not count	M
+drop	20.03	wading and long-legged birds in {REGION}	storks, herons, cranes and similar birds with long legs	S	too few answers, overlaps water birds
+ok	20.04	monkeys and apes in zoos in {REGION}	any monkey or ape species a visitor could see in a zoo	L
+ok	20.04	big cats and wild cats in zoos in {REGION}	lions, tigers and other wild cats seen in zoos	L
+drop	20.04	snakes and lizards in zoos in {REGION}	reptiles seen in zoos or terrariums	M	overlaps reptiles and zoo animals
+drop	20.04	animals of the polar regions in {REGION}	animals from the Arctic and Antarctic seen in zoos or known from pictures	M	too few answers
+drop	20.04	sea animals in large aquariums in {REGION}	fish and sea creatures seen in aquariums	M	overlaps large sea creatures and fish
+ok	20.05	butterflies and moths in {REGION}	named species or well-known kinds of butterflies and moths	M
+ok	20.05	beetles in {REGION}	any beetle species or kind, including common garden beetles	M
+drop	20.05	insects that bite or sting in {REGION}	insects and tiny creatures that bite or sting people	L	too few answers
+drop	20.05	small creatures of soil and under stones in {REGION}	worms, snails, woodlice and other small non-flying creatures of the ground	L	too vague
+ok	20.06	horse breeds known in {REGION}	any horse or pony breed	M
+drop	20.06	cattle breeds known in {REGION}	cow, bull and ox breeds	S	nobody knows 3-5 breeds
+drop	20.06	products made from farm animals in {REGION}	foods and materials such as milk, wool, eggs, leather, honey	L	too few answers
+drop	20.06	fish and small animals kept at home in {REGION}	aquarium fish and small cage animals only	M	overlaps existing pet topics
+ok	21.01	fruit trees growing in {REGION}	trees that give edible fruit; berries and nut trees do not count	L
+ok	21.01	trees in parks and city streets in {REGION}	trees planted along streets and in parks	M
+ok	21.01	wood types used for furniture and building in {REGION}	tree species whose wood is well known for use	M
+drop	21.01	flowering trees and shrubs in {REGION}	trees or shrubs known for their flowers	M	overlaps park trees and shrubs
+drop	21.01	trees from other continents grown in {REGION}	exotic trees planted in gardens, parks or plantations	S	too few and hard
+ok	21.02	poisonous garden and wild plants in {REGION}	plants that are dangerous if eaten	M
+drop	21.02	flowers with a strong scent in {REGION}	garden or wild flowers known for smell	M	too vague
+ok	21.02	weeds and common wild plants of fields and roadsides in {REGION}	plants that grow by themselves in fields, verges and gardens	L
+drop	21.02	climbing plants and water plants in {REGION}	climbers on walls and fences, and plants of ponds and lakes	S	two mixed topics, too few
+drop	21.03	poisonous and inedible mushrooms in {REGION}	wild mushrooms known to be dangerous or not to eat	S	too few known answers
+drop	21.03	mushrooms sold in shops and markets in {REGION}	mushroom kinds that are bought in supermarkets or at markets	L	too few answers
+drop	21.03	dishes and foods made with mushrooms in {REGION}	dishes or foods in which mushrooms are a main part	L	belongs to food, too few
+drop	21.03	things found on the forest floor in {REGION}	natural things lying in woods such as moss, cones, acorns	L	too few and vague
+ok	21.04	cacti and succulents grown at home in {REGION}	kinds of cacti and succulent plants	M
+drop	21.04	flowering houseplants in {REGION}	plants kept indoors for their flowers	L	overlaps popular houseplants
+drop	21.04	hanging and trailing plants for rooms in {REGION}	indoor plants with long hanging or climbing stems	M	overlaps popular houseplants
+drop	21.04	plants given as gifts at Christmas and Easter in {REGION}	potted or cut plants traditionally given at these times	M	too few answers
+drop	21.04	easy-care plants for offices and bathrooms in {REGION}	indoor plants that need little light or care	S	overlaps popular houseplants
+ok	21.05	spices used in cooking in {REGION}	dried spices, not fresh herbs	L
+ok	21.05	herbs used for tea in {REGION}	plants whose leaves or flowers are used for herbal tea	M
+ok	21.05	medicinal plants and healing herbs in {REGION}	plants known for traditional healing use	M
+ok	21.05	pulses, beans and seeds grown for food in {REGION}	lentils, peas, beans, sunflower and similar seed crops; cereals do not count	L
+ok	21.06	soft berries eaten fresh in {REGION}	berries that are eaten raw or in jam; no tree nuts	L
+drop	21.06	poisonous berries in {REGION}	berries that are dangerous to eat	S	too few answers
+ok	21.06	shrubs used for hedges and gardens in {REGION}	bushes planted as hedges or ornamental shrubs	L
+drop	21.06	wild fruits and seeds of forest and hedgerow in {REGION}	wild fruits such as rose hips, sloes or elderberries	S	too few and expert

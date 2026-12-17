@@ -239,8 +239,6 @@ export default function Karte({
     return () => el.removeEventListener("wheel", h);
   }, [hand]);
 
-  // 89 (Kresimir 12. 12. 2026: „u zoomu još debele linije“): linije u zoomu tanje od ostalog (krugovi i natpisi ostaju)
-  const lw = zoom ? s * 0.6 : s;
 
   const erreicht = (id: string) => {
     if (hin.has(id)) return true;
@@ -255,6 +253,10 @@ export default function Karte({
   // 72-02: jedinica karte po px ekrana (preserveAspectRatio meet = manje mjerilo, slice = veće); bez mjere (prerender) stari izračun
   const [, , vbW, vbH] = viewBox.split(" ").map(Number);
   const proPx = px ? 1 / (fuellen ? Math.max(px.w / vbW, px.h / vbH) : Math.min(px.w / vbW, px.h / vbH)) : null;
+  // 89 (Kresimir 12. 12. 2026: „u zoomu još debele linije“): linije u zoomu tanje od ostalog (krugovi i natpisi ostaju)
+  // 96-13d (Kresimir 17. 12. 2026: „linije na karti su predebele … opet se pojavilo“): na velikim kartama (KO, IR) i u ručnom zoomu ista
+  // širina u jedinicama karte je na ekranu deblja – najviše 0,8 px ekrana po jedinici (trasa ≤ 4 px, segment ≤ 4,4 px, kolosijek ≤ 2,4 px)
+  const lw = Math.min(zoom ? s * 0.6 : s, proPx != null ? 0.8 * proPx : Infinity);
   const radius = (o: { id: string }) => {
     const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
     return (gew ? 9 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 7.5 : naPfadu.has(o.id) ? 6 : 3.4) * s;

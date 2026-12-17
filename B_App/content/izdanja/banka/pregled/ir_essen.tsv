@@ -1,0 +1,107 @@
+odluka	podgrupa	tema	granice	tezina	razlog
+ok	08.01	household appliance brands sold across {REGION}	only brand names of appliances, not shops	L
+ok	08.01	things you can heat or cook in a microwave in {REGION}	foods and drinks only, not objects	L
+ok	08.01	dishes baked or roasted in an oven known across {REGION}	only dishes, not ingredients alone	L
+drop	08.01	things you can make in a blender or food processor	foods and drinks that are blended or chopped	M	too few answers
+drop	08.01	things usually plugged in on a kitchen counter	only electrical devices used in kitchens	L	same as existing modern kitchen appliances
+drop	08.01	electric kitchen brands that make coffee machines, kettles or mixers	only brand names	M	overlaps appliance brands candidate
+ok	08.02	things you cook in a frying pan across {REGION}	foods only, not whole recipes	L
+ok	08.02	foods cooked in boiling water known across {REGION}	foods that are boiled or simmered	L
+drop	08.02	pieces of cutlery, crockery and glassware on a laid table	only items on a table, not cooking tools	L	too few answers
+drop	08.02	baking tins, moulds and trays for the oven	only tools used in baking, not ingredients	M	too few answers
+drop	08.02	stews and one-pot dishes cooked in a big pot in {REGION}	cooked mainly in one pot or casserole	L	duplicates stews and meat dishes candidate
+drop	08.02	types of knives and cutting tools in a kitchen	only blades and cutting devices	M	too few answers
+ok	08.03	garden flowers grown across {REGION}	only flowers, not trees or vegetables	L
+ok	08.03	trees and shrubs planted in gardens and parks of {REGION}	only plants that people recognise as trees or bushes	L
+fix	08.03	vegetables grown in a home garden in {REGION}	only vegetables, not herbs or fruit	L	narrowed to vegetables to avoid overlap with herb topics
+ok	08.03	insects and small animals found in a garden of {REGION}	animals that live or appear in gardens	L	added REGION
+drop	08.03	things you find in a garden besides plants	furniture, structures and objects, not tools	M	too few answers, no region
+ok	08.03	fruit trees and berry bushes grown in {REGION}	only plants bearing edible fruit	M
+fix	08.03	houseplants and balcony plants grown in {REGION}	only pot plants and balcony plants	M	added REGION
+fix	08.04	bedroom furniture and bedding items in homes of {REGION}	only things found in a bedroom	L	added REGION
+fix	08.04	kitchen and dining room furniture and fittings in homes of {REGION}	furniture and fixed parts of kitchens or dining areas	L	added REGION
+fix	08.04	types of lamps and lighting in homes of {REGION}	only lights and light fittings	M	added REGION
+drop	08.04	rooms and spaces of a house or flat	only named rooms or spaces	L	too few answers
+fix	08.04	things hung on walls or placed as home decoration in {REGION}	decorative objects only	M	added REGION
+fix	08.04	fabrics and soft furnishings in homes of {REGION}	curtains, cushions, rugs and similar textiles	M	added REGION
+ok	08.05	household chores people do in {REGION}	only recurring chores at home	L
+drop	08.05	clothing items you wash in a washing machine	only clothes and textiles	L	same as existing laundry and washing items
+drop	08.05	types of stains on clothes and tablecloths	only things that leave a stain	M	too few answers
+fix	08.05	things sorted into household waste and recycling bins in {REGION}	only objects thrown away or recycled	L	added REGION
+fix	08.05	fabrics and materials clothes are made from in {REGION}	only textile materials	M	added REGION
+drop	08.05	things you tidy and put away in a home	objects usually stored in cupboards or drawers	L	vague, no clear answer set
+ok	08.06	types of pasta shapes sold in shops of {REGION}	only pasta shapes or names	M
+ok	08.06	nuts and seeds known across {REGION}	only edible nuts and seeds	L
+fix	08.06	types of flour, grain and cereal used in cooking in {REGION}	only plant-based grains and flours	M	added REGION
+drop	08.06	oils, fats and vinegars used in cooking	only cooking fats, oils and vinegars	M	too few answers
+ok	08.06	beans, lentils and pulses eaten in {REGION}	only dried or fresh legumes	M
+fix	08.06	ingredients you need for baking a cake in {REGION}	only ingredients, not tools	L	added REGION
+ok	09.01	things people put on a sandwich across {REGION}	fillings and toppings only	L
+fix	09.01	spreads for bread known in {REGION}	only things spread on bread	L	added REGION in correct form
+ok	09.01	foods people eat for breakfast across {REGION}	breakfast foods and drinks, not only bread	L
+ok	09.01	pizza toppings popular in {REGION}	only toppings	L
+fix	09.01	dishes made with bread as the main ingredient in {REGION}	cooked or prepared dishes, not bread types	S	added REGION
+drop	09.01	breakfast cereals and porridge grains	only cereals and similar breakfast grains	M	too few answers, overlaps breakfast foods
+drop	09.02	dairy products sold in {REGION}	milk-based products only, not cheese varieties	L	too few answers, cheeses exist
+drop	09.02	kinds of meat people eat across {REGION}	animals eaten as meat	L	too few answers
+fix	09.02	cuts and parts of beef, pork or poultry in {REGION}	only named meat cuts	M	added REGION
+fix	09.02	egg dishes known across {REGION}	only dishes where egg is the main ingredient	L
+drop	09.02	foods that are smoked or cured	only smoked or cured foods, not sausages	M	same as existing cured meats
+drop	09.02	items found on a cold platter or buffet	cold foods served as a spread	L	overlaps cold cuts and salads
+drop	09.03	pies and baked pastry dishes of {REGION}	savoury or sweet pies, not breads	M	same as existing savory pastries
+ok	09.03	traditional stews and meat dishes of {REGION}	national or regional main dishes	L
+ok	09.03	street food and takeaway dishes sold across {REGION}	foods sold at stalls or takeaways	L
+ok	09.03	festive and holiday dishes eaten in {REGION}	only dishes tied to holidays or celebrations	M
+drop	09.03	fried dishes and fast foods known in {REGION}	deep fried or pan fried foods	L	overlaps frying pan and street food
+drop	09.03	sauces and gravies served with meat	only sauces, not seasonings	M	same as existing sauces
+ok	09.03	fish and seafood dishes of {REGION}	cooked dishes, not raw fish names	M
+ok	09.04	fruits sold in supermarkets across {REGION}	whole fruits only	L
+drop	09.04	berries and small wild fruits	only berries and small fruits	M	too few answers
+ok	09.04	tropical and exotic fruits sold in {REGION}	imported or warm-climate fruits	M
+ok	09.04	edible mushrooms known in {REGION}	only edible mushrooms people know	S
+drop	09.04	flavours of jam and fruit preserves	only fruit flavours	M	overlaps fruit topics
+fix	09.04	fruits and vegetables made into juices and smoothies in {REGION}	fruits and vegetables turned into drinks	L	added REGION
+ok	09.05	soft drink brands sold across {REGION}	only brand names of non-alcoholic drinks	L
+ok	09.05	mineral and bottled water brands of {REGION}	only brand names	M
+fix	09.05	cocktails and mixed drinks served in bars of {REGION}	only drinks with alcohol mixed in a glass	L	added REGION
+fix	09.05	kinds of tea and herbal tea drunk in {REGION}	only tea types and flavours	L	added REGION
+ok	09.05	wine regions and wine types known in {REGION}	wine-growing areas or well-known wine types	S
+drop	09.05	snacks served in a pub or bar	only foods served with drinks	M	overlaps other snack topics
+ok	09.06	biscuit and cookie brands sold in {REGION}	only brand names	M
+fix	09.06	salty snacks and crisp flavours sold in {REGION}	chips, nuts and similar snacks	L	added REGION
+ok	09.06	chewing gum, lollies and hard sweets sold in {REGION}	sweets that are not chocolate	M
+drop	09.06	sweet spreads and toppings for desserts	only sweet spreads and sauces	M	too few answers
+drop	09.06	ice cream and frozen dessert brands	only brand names	S	too few brands, ice cream flavours exist
+drop	09.06	snacks eaten at a cinema, party or fair	only foods and drinks	L	overlaps other snack topics
+fix	11.01	common illnesses and diseases known to everyone in {REGION}	not rare diseases	L	added REGION
+drop	11.01	childhood diseases and ailments	diseases mainly of children	M	too few answers
+fix	11.01	vitamins and minerals the body needs, known in {REGION}	only vitamins and minerals	M	added REGION
+ok	11.01	pharmacy brands and medicine names sold across {REGION}	only well-known brands of tablets and creams	S
+fix	11.01	medical instruments and devices in a doctor's office in {REGION}	only tools and devices	M	added REGION
+drop	11.01	different forms of medicine	tablets, syrups and similar forms	L	too few answers
+drop	11.02	parts of the head and face	only visible or named parts	L	overlaps existing body parts
+drop	11.02	things the body does without thinking	reflexes and body reactions	M	vague, too few answers
+drop	11.02	measurements and values taken at a medical check-up	only things measured or tested	M	too few answers
+drop	11.02	parts of the torso and trunk	only named parts of the middle body	M	overlaps existing body parts
+drop	11.02	body features that make people look different	hair, eye colour and similar	L	too few answers
+fix	11.03	healthcare and medical professions in {REGION}	only jobs in health care	L	added REGION
+fix	11.03	medical treatments and therapies known in {REGION}	only treatments or therapies	L	added REGION
+fix	11.03	medical tests, scans and examinations done in {REGION}	only tests or imaging	M	added REGION
+fix	11.03	operations and surgeries known to the public in {REGION}	only operations	M	added REGION
+ok	11.03	famous doctors and medical pioneers known across {REGION}	only people who were doctors or medical scientists	S
+fix	11.04	foods considered healthy in {REGION}	only foods, not supplements	L	added REGION
+drop	11.04	foods people eat when they are ill	foods and drinks given when sick	L	overlaps home remedies and healthy foods
+drop	11.04	wellness and spa activities	activities or treatments found in spas	M	too few answers
+drop	11.04	scents and aromas used in aromatherapy	only plant scents and oils	M	expert level, too few
+fix	11.04	things people do to relax and reduce stress in {REGION}	activities for calming down	L	added REGION
+drop	11.05	sports injuries and conditions	only injuries or conditions caused by sport	M	same as existing sports injury topics
+drop	11.05	symptoms of a cold or the flu	only symptoms people feel	L	too few answers
+fix	11.05	protective gear worn in sport in {REGION}	equipment that protects the body	L	added REGION
+fix	11.05	stretching and fitness exercises known in {REGION}	named exercises only	L	added REGION
+drop	11.05	types of pain a person can feel	named kinds of pain	M	same as existing types of pain
+fix	11.06	items found in a bathroom in homes of {REGION}	objects only	L	added REGION
+fix	11.06	makeup and cosmetic items sold in {REGION}	only products for the face	L	added REGION
+ok	11.06	personal care brands sold across {REGION}	only well-known brand names of soap, shampoo or creams	M
+fix	11.06	hairstyles and haircuts popular in {REGION}	named hairstyles only	L	added REGION
+fix	11.06	perfume and fragrance brands sold across {REGION}	only brand names	S	added REGION
+drop	11.06	items for dental and oral care	only items for the mouth and teeth	L	too few answers

@@ -1,0 +1,90 @@
+odluka	podgrupa	tema	granice	tezina	razlog
+fix	13.01	objects and clues in detective stories read or watched in {REGION}	things a detective finds, uses or follows at a crime scene in books and films; not real police jobs	L	missing {REGION}
+ok	13.01	real gangsters and outlaws known across {REGION}	real historical criminals or folk outlaws; not fictional characters	M
+fix	13.01	courtroom and lawyer dramas on screen known in {REGION}	titles of films or series about lawyers, judges or trials	M	missing {REGION}
+fix	13.01	spy and secret agent films and series known in {REGION}	titles of spy films and series; characters alone do not count	L	missing {REGION}
+drop	13.01	famous stolen artworks, jewels and heists	real or well-known fictional thefts of art, jewels or money	S	too few answers, expert
+fix	13.02	magical beings and creatures in fairy tales told in {REGION}	witches, dwarfs, giants, fairies, trolls, werewolves and similar creatures from tales and legends	L	missing {REGION}; absorbs folklore creatures
+fix	13.02	objects and places in fairy tales told in {REGION}	magic items and settings such as glass slipper, enchanted forest, tower, castle	M	missing {REGION}
+drop	13.02	villains in children's stories and films	bad characters from children's books, fairy tales, cartoons and films	L	subset of existing children's characters topics
+drop	13.02	animals as heroes in children's stories	animal characters or animal species starring in children's stories or cartoons	L	subset of existing children's characters topics
+fix	13.02	hand-drawn animated classics for children known in {REGION}	titles of classic cartoon films, not computer-animated ones	M	missing {REGION}
+drop	13.02	toys featured in children's stories and films	toys that are main characters or key items in stories and films	M	too few answers
+ok	13.03	sitcoms and comedy series known across {REGION}	series titles built on humour; not drama or news	L
+fix	13.03	TV talent and singing competitions shown in {REGION}	titles of talent, singing and dance contest shows	M	missing {REGION}
+ok	13.03	TV presenters and hosts known across {REGION}	people who present shows, news or quizzes on television	M
+fix	13.03	cooking, baking and home-makeover TV shows in {REGION}	titles or hosts of cooking, baking or renovation programmes	L	missing {REGION}
+fix	13.03	soap operas and telenovelas shown in {REGION}	long-running daily or weekly drama serials	L	missing {REGION}
+ok	13.03	TV channels and broadcasters known across {REGION}	TV channels or public broadcasters; not streaming apps	M
+fix	13.04	famous film franchises and sequels known in {REGION}	film series with at least three parts	L	missing {REGION}
+fix	13.04	jobs and roles on a film set in {REGION}	people who work on making a film, such as director, cameraman, make-up artist	M	missing {REGION}
+fix	13.04	horror film monsters and villains known in {REGION}	creatures or villains from horror films	L	missing {REGION}
+drop	13.04	film festivals and film awards	named festivals and prizes for films, worldwide	S	too few answers
+fix	13.04	disaster and catastrophe films known in {REGION}	titles of films about natural or technical disasters	M	missing {REGION}
+ok	13.05	comedians and humorists known across {REGION}	people famous for comedy on stage, TV or film	M
+drop	13.05	action heroes and martial arts stars	film stars known for action or martial arts roles	M	overlaps existing film actors topics
+fix	13.05	songs from famous film soundtracks known in {REGION}	songs that became famous through a film	M	missing {REGION}
+drop	13.05	film composers and soundtrack makers	people who wrote famous film music	S	too few answers, expert
+fix	13.05	supermodels and fashion icons known in {REGION}	models and style icons known worldwide	M	missing {REGION}
+fix	13.06	series from streaming platforms watched in {REGION}	international series titles of the last 15 years	L	missing {REGION}
+fix	13.06	fantasy and science-fiction series and franchises known in {REGION}	titles of fantasy and sci-fi series and film worlds	M	missing {REGION}
+fix	13.06	children's TV series and cartoons from childhood in {REGION}	titles of series made for children, from any decade	L	missing {REGION}
+fix	13.06	workplace and school series shown in {REGION}	series set in hospitals, schools, offices, police stations or restaurants	M	missing {REGION}
+fix	13.06	TV series based on books shown in {REGION}	series adapted from novels or comics	M	missing {REGION}
+drop	13.06	historical and costume dramas	series or films set in past centuries	S	too few answers
+fix	14.01	international rock bands known in {REGION}	rock bands from anywhere in the world	L	missing {REGION}
+fix	14.01	boy bands and girl bands known in {REGION}	pop groups made of young singers	M	missing {REGION}
+fix	14.01	female solo singers famous in {REGION}	women who sing as solo artists, from any country	L	missing {REGION}
+fix	14.01	Eurovision winners and well-known entries from {REGION}	artists or songs that won or are well known from the contest	M	missing {REGION}
+fix	14.01	rappers and hip-hop artists known in {REGION}	rappers from any country	M	missing {REGION}
+fix	14.01	DJs and electronic music producers known in {REGION}	DJs, producers and electronic acts	M	missing {REGION}
+fix	14.02	percussion instruments played in {REGION}	instruments that are hit, shaken or scraped, including drum parts	M	missing {REGION}
+drop	14.02	instruments children learn at school	instruments commonly taught to children	L	overlaps existing orchestra and band instruments, too few
+drop	14.02	famous instrument makers and brands	companies or makers of guitars, pianos, violins and others	S	too few answers, expert
+fix	14.02	famous instrumentalists known in {REGION}	violinists, pianists, guitarists and other players known worldwide	M	missing {REGION}
+fix	14.03	dance styles known in {REGION}	ballroom, folk, club and stage dances	L	missing {REGION}
+drop	14.03	music subcultures and youth movements	groups defined by music and look, such as punk or goth	M	too few answers
+drop	14.03	music formats and listening devices	vinyl, cassette, radio, streaming device and similar	M	too few answers
+drop	14.03	famous songs about cities and places	songs whose title or theme is a place	M	too vague, hard to verify
+drop	14.03	record labels and music producers	named labels or producers	S	expert
+ok	14.04	carnivals and folk festivals known in {REGION}	traditional popular festivals, not music-only events	M
+fix	14.04	things people bring to a festival in {REGION}	camping gear, clothes and items for outdoor events	L	missing {REGION}
+fix	14.04	opera houses and theatres in {REGION}	well-known buildings for opera and stage plays	M	missing {REGION}
+fix	14.04	circus acts and street performers seen in {REGION}	performers and acts such as juggler, clown, mime, fire eater	L	missing {REGION}
+fix	14.04	New Year's Eve traditions and activities in {REGION}	customs and things people do or use on New Year's Eve	M	missing {REGION}
+fix	14.05	famous operas known in {REGION}	opera titles	M	missing {REGION}
+drop	14.05	famous ballets	ballet titles	M	too few answers
+drop	14.05	famous orchestras and ensembles	named orchestras, choirs or chamber groups worldwide	S	too few answers, expert
+fix	14.05	famous opera singers known in {REGION}	singers known from opera, from any period	M	missing {REGION}
+drop	14.06	legendary guitarists	guitar players known worldwide	M	duplicate of instrumentalists
+fix	14.06	musicians who died young known in {REGION}	famous artists who died in their twenties or thirties	M	missing {REGION}
+fix	14.06	famous albums of all time known in {REGION}	album titles known worldwide	M	missing {REGION}
+drop	14.06	songwriters and band leaders	people known for writing songs or leading bands	S	vague, expert
+drop	14.06	tenors and famous male voices	male singers known for their voices	S	too few answers
+fix	24.01	science-fiction and fantasy authors read in {REGION}	writers of sci-fi or fantasy, from any country	M	missing {REGION}
+fix	24.01	famous poets read in {REGION}	poets from any country and period	S	missing {REGION}
+drop	24.01	playwrights and dramatists	people who wrote plays	S	too few answers
+fix	24.01	philosophers and thinkers known in {REGION}	philosophers and essayists from any period	M	missing {REGION}
+ok	24.02	regional dialects and minority languages in {REGION}	named local varieties and minority languages of the region	S
+fix	24.02	gestures used in everyday communication in {REGION}	hand and body gestures with a clear meaning	M	missing {REGION}
+fix	24.02	nicknames of cities and regions in {REGION}	well-known nicknames, not official names	M	missing {REGION}
+ok	24.02	newspapers and magazines known across {REGION}	titles of news and magazine publications	M
+fix	24.03	classic novels read in school in {REGION}	novel titles of world literature that students read	M	missing {REGION}
+fix	24.03	books turned into films known in {REGION}	book titles that became films	L	missing {REGION}
+fix	24.03	types of books and publications in {REGION}	atlas, cookbook, encyclopedia, comic and similar kinds	L	missing {REGION}
+fix	24.03	famous comics and graphic novels known in {REGION}	comic series and graphic novel titles	M	missing {REGION}
+fix	24.03	fantasy worlds and imaginary places in books known in {REGION}	invented places from novels and stories	M	missing {REGION}
+fix	24.04	typefaces and fonts known in {REGION}	named fonts and typeface types	M	missing {REGION}
+fix	24.04	writing tools and materials used in {REGION}	things used to write or draw	L	missing {REGION}
+fix	24.04	keys and symbols on a keyboard used in {REGION}	keys, signs and symbols found on keyboards	L	missing {REGION}
+fix	24.04	emoji and emoticons used in {REGION}	names of well-known emoji or emoticon types	L	missing {REGION}
+fix	24.04	abbreviations known worldwide and used in {REGION}	short forms used in many countries, such as USB, UN, ATM	M	missing {REGION}
+fix	24.05	world languages from outside Europe known in {REGION}	languages of Asia, Africa and the Americas	M	missing {REGION}
+drop	24.05	extinct and ancient languages	languages no longer spoken in daily life	S	too few answers, expert
+fix	24.05	foreign languages learned at school in {REGION}	languages that pupils study as a second language	L	missing {REGION}
+fix	24.05	international words understood in {REGION} and elsewhere	words such as taxi, pizza, hotel that are used almost everywhere	L	missing {REGION}
+fix	24.06	superstitions and lucky charms in {REGION}	beliefs and objects linked to luck or bad luck	L	missing {REGION}
+drop	24.06	folklore creatures and legendary figures	werewolves, trolls, vampires and similar figures from folk tales	M	same kind of answers as magical beings in fairy tales
+fix	24.06	animals in fables told in {REGION}	animal characters or species that appear in fables with a moral	M	missing {REGION}
+fix	24.06	gods and heroes of myths known in {REGION}	mythological figures from any culture	M	missing {REGION}
+fix	24.06	customs and rituals at weddings in {REGION}	traditional steps or items at weddings	M	missing {REGION}

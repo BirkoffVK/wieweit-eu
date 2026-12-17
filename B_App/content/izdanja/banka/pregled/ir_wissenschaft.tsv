@@ -1,0 +1,102 @@
+odluka	podgrupa	tema	granice	tezina	razlog
+ok	10.01	things people keep in the glove compartment in {REGION}	physical objects only, not documents' legal details; must be commonly kept there	L
+ok	10.01	car accessories sold in shops across {REGION}	items to fit or add inside a car; not spare parts of the engine	L
+drop	10.01	items hanging from a rear-view mirror in {REGION}	only things people really hang there; no mirrors types	M	too few possible answers
+drop	10.01	car navigation and map apps used in {REGION}	apps or brands for driving navigation; not smartphone brands	M	too few possible answers
+ok	10.01	car audio and sound equipment brands known in {REGION}	brands of car radios, speakers, amplifiers	S
+ok	10.02	car makes sold in {REGION}	manufacturer brands, current or past; not single models	L
+ok	10.02	car makes originating from countries of {REGION}	brand must have been founded in one of the region's countries	M
+ok	10.02	small city car models known across {REGION}	model names of compact cars; one answer per model	L
+ok	10.02	family car and estate models known across {REGION}	model names of estates, vans, MPVs	M
+ok	10.02	sports car models known in {REGION}	model names or makes' famous sports cars; not racing cars	M
+ok	10.02	famous classic cars of the past in {REGION}	model names of cars no longer produced and widely remembered	M
+ok	10.02	electric car models sold in {REGION}	only fully electric models; one answer per model	M
+ok	10.02	commercial vehicle and truck makes in {REGION}	brands of vans, lorries, buses	S
+fix	10.03	car engine parts that drivers in {REGION} know by name	parts inside or directly on the engine; not body parts	M	missing {REGION}
+fix	10.03	car parts that wear out and need replacing, as known in {REGION}	parts with limited lifetime; not fluids	M	missing {REGION}
+drop	10.03	car lights and signals on a vehicle	any lamp or light type on a car	L	too few possible answers, no {REGION}
+ok	10.03	motor oil and fuel brands in {REGION}	brands sold at petrol stations; not car makes	M
+drop	10.03	types of fuel and drive systems of vehicles	petrol, diesel, hybrid and similar; closed set must be wider than 30 with brand-free names	S	too few possible answers
+drop	10.03	winter driving equipment and measures	things used to drive in snow and ice; not general emergency items	L	too few answers, overlaps emergency equipment
+ok	10.04	things you find in a car boot in {REGION}	objects people typically keep in boot	L
+fix	10.04	tools found in a home garage or workshop in {REGION}	hand and power tools; not car parts	L	missing {REGION}
+drop	10.04	car repair workshop services and jobs	services a garage performs	M	too few possible answers
+drop	10.04	reasons a car may fail the technical inspection	typical faults checked at inspection	S	expert, too few answers
+ok	10.04	roadside assistance and car rental companies in {REGION}	company names or clubs; not car makes	M
+ok	10.04	car wash and care products	things used for cleaning or caring for a car	M
+drop	10.05	electrical cables and connectors found at home	cables or plugs types people use at home; no brand names	M	too few answers, expert
+fix	10.05	things you plug into a socket in a household in {REGION}	appliances or devices that use mains power	L	missing {REGION}
+drop	10.05	battery types and sizes in everyday use	batteries or cells sold in shops	M	too few possible answers
+ok	10.05	power tool and charger brands sold in {REGION}	brand names only	M
+fix	10.05	things charged by USB in {REGION} households	devices charged or powered by USB	L	missing {REGION}
+drop	10.05	extension, adapter and travel gadgets for electricity	items used to adapt power	S	too few possible answers
+ok	10.06	home electronics brands known in {REGION}	brands of TVs, audio, appliances electronics	L
+fix	10.06	electronic devices in a typical living room in {REGION}	devices in typical living room	L	missing {REGION}
+ok	10.06	electronics and appliance shops in {REGION}	chain or well-known store names	M
+drop	10.06	gadgets people use at home to keep fit or healthy	electronic gadgets only	M	too few possible answers
+ok	10.06	headphone and speaker brands sold in {REGION}	brand names only	M
+drop	10.06	sensors and detectors in a home	devices that detect something automatically	S	too few possible answers
+ok	16.01	smartphone brands sold in {REGION}	manufacturers of phones, current or past	L
+drop	16.01	free apps most people have on their phone	apps by name; not features	L	duplicate of existing smartphone apps
+ok	16.01	mobile payment and banking apps used in {REGION}	app names used by banks or payments	M
+drop	16.01	weather and travel apps used in {REGION}	app names	M	overlaps existing smartphone apps
+drop	16.01	built-in tools on a smartphone	features like torch, calculator, compass	L	duplicate of existing smartphone functions
+drop	16.01	fitness, health and sleep apps	app names	M	overlaps existing smartphone apps
+drop	16.02	social networks used in {REGION}	platform names, current or past	L	duplicate of existing social media platforms
+drop	16.02	popular online influencer types or content genres	genres of social content, not named people	M	too few answers, vague
+drop	16.02	things you can do on a social platform	actions: like, share, follow; not brand names	L	overlaps existing social media terms
+drop	16.02	online forums and community sites in {REGION}	site names	S	nobody knows 3-5 across region
+drop	16.02	popular internet memes and online trends	named trends; must be known across several countries	S	expert, unstable
+ok	16.03	video game titles known across {REGION}	game titles from any era; not characters	L
+ok	16.03	video game developers and publishers	company names	M
+drop	16.03	video game genres and types	genres like platform, shooter	M	too few possible answers
+ok	16.03	mobile games played on phones	game titles	L
+ok	16.03	board and card games played in {REGION} families	only games, can be traditional or modern	L
+drop	16.03	esports games and gaming streamers' games	game titles used in competitions	S	too few answers, niche
+drop	16.04	computer parts and peripherals	hardware items on or around a computer	L	duplicate of existing computer hardware components
+fix	16.04	computer software programs everybody in {REGION} has used	program names	L	missing {REGION}
+drop	16.04	web browsers, search engines and email services	service names	L	too few possible answers
+fix	16.04	computer file types and extensions known in {REGION}	file extensions or type names	M	missing {REGION}
+fix	16.04	programming languages known in {REGION}	languages by name	M	missing {REGION}
+fix	16.04	tech companies known in {REGION}	well-known internet or tech firms founded in the last 50 years	M	missing {REGION}
+drop	16.05	streaming services for films and series available in {REGION}	service names current or past	L	duplicate of existing streaming video services
+ok	16.05	music streaming and radio platforms	platform names	L
+ok	16.05	TV series known across {REGION}	titles of well-known series; not films	L
+ok	16.05	television channels and broadcasters in {REGION}	channel names; no radio	M
+drop	16.05	podcast and video content genres	genre names of audio or video content	M	too few possible answers
+drop	16.05	video sharing and live streaming platforms	platform names	S	duplicate of existing photo and video platforms
+drop	16.06	passwords that are very weak and often used	categories or examples of weak passwords; not real accounts	M	not a clean answer set
+fix	16.06	online scams and cyber threats known in {REGION}	named types of scams or attacks	M	missing {REGION}
+drop	16.06	security measures for protecting a phone or computer	measures or tools people use	M	too few possible answers
+drop	16.06	everyday tech gadgets in daily life	gadgets used daily, not luxury	L	vague, overlaps other topics
+drop	16.06	cloud and file sharing services	service names	S	too few possible answers
+drop	22.01	chemical elements that are metals	element names only	M	duplicate of existing chemical elements
+drop	22.01	chemical elements with a symbol not matching their English name	elements whose symbol differs from their name's first letters	S	expert, subset of chemical elements
+drop	22.01	chemical elements named after places or people	elements named after a place or person	M	expert, subset of chemical elements
+drop	22.01	chemical elements found in everyday objects	elements in common things around the home	L	duplicate of existing chemical elements
+drop	22.01	noble gases and halogens	elements in these groups only; small closed set not valid so include all elements named from gas or nonmetal	S	too few answers
+drop	22.02	celestial objects visible with naked eye	planets, stars, moon and well-known stars by name	M	overlaps existing celestial bodies and constellations
+drop	22.02	moons of planets in the solar system	moons by name	S	expert
+fix	22.02	famous astronomers and space explorers known in {REGION}	named people	M	missing {REGION}
+drop	22.02	space agencies, missions and companies	organisations or missions by name	M	overlaps existing space missions and spacecraft
+drop	22.02	names of well-known stars and star clusters	proper names of stars or clusters	S	expert
+drop	22.03	physical units and quantities	named units like metre, volt	L	duplicate of existing physical units
+fix	22.03	measuring instruments known in {REGION}	devices used for measurements	M	missing {REGION}
+fix	22.03	physics concepts and phenomena taught in schools in {REGION}	named concepts in school physics	M	missing {REGION}
+drop	22.03	forms of energy and energy sources	names of energy forms or sources	L	too few possible answers
+ok	22.03	famous physicists and chemists from {REGION}	people from countries of the region	S
+drop	22.04	inventions that changed daily life	inventions by name	L	duplicate of existing groundbreaking inventions
+drop	22.04	household items invented in the last 200 years	items by name	M	overlaps existing inventions
+drop	22.04	famous scientists in history	people by name	L	duplicate of existing inventors and scientists
+drop	22.04	machines and engines in history	named machines or engine types	S	too few answers, expert
+fix	22.04	Nobel prize winners known in {REGION}	laureates by name; from any country, known to people in the region	S	sharpen limits
+drop	22.05	types of weather and precipitation	weather terms	L	duplicate of existing weather phenomena
+fix	22.05	natural disasters remembered in {REGION}	named events or disaster types	L	missing {REGION}
+drop	22.05	natural phenomena people can observe in the sky	phenomena in the sky	M	duplicate of existing weather phenomena
+fix	22.05	named winds and storms of {REGION}	regional names of winds and well-known named storms	S	missing {REGION}
+drop	22.05	rivers' floods and weather events remembered in {REGION}	named events or years	S	expert, merged into disasters
+fix	22.06	geometric shapes known in {REGION}	two dimensional shapes and everyday shape names	L	missing {REGION}
+drop	22.06	mathematical terms and operations	terms from school	L	duplicate of existing school math terms
+drop	22.06	famous mathematicians	people by name	M	duplicate of existing mathematicians topics
+drop	22.06	mathematical symbols and notations	symbols by name or sign	M	too few possible answers
+drop	22.06	numbers with special meaning or names	named numbers	S	too few answers

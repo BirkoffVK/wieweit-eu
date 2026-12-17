@@ -168,10 +168,24 @@ def _hex(h, s, l):
 # 24 grupe: krug boja bez žute (70° … 400°), 01 plava, susjedne šifre udaljene; 9 starih područja: prigušeni, tamniji tonovi
 KATEGORIE_FARBE = {f'{i + 1:02d}': _hex(70 + ((i * 7) % 24 * 330 / 24 + 145) % 330, 0.48, 0.42) for i in range(24)}
 KATEGORIE_FARBE.update({k: _hex(80 + i * 37, 0.32, 0.38) for i, k in enumerate(KATEGORIEN_KODOVI[24:])})
+# 17. 12. 2026 (Kresimir, varijanta B): podloga svima ista siva, simbol u boji – bijeli dijelovi u boji kategorije / lige,
+# žuti u tamnijoj nijansi iste boje, tamni ostaju (simbol jednobojan, mirno)
+SIVA = '#8A8F97'
+def tamnije(h, f=0.62):
+    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    hh, l, s = colorsys.rgb_to_hls(r, g, b); r, g, b = colorsys.hls_to_rgb(hh, l * f, min(1, s * 1.1))
+    return '#%02X%02X%02X' % (round(r * 255), round(g * 255), round(b * 255))
+def siva(): return mat('siva', lin(SIVA), 0, 0.45)
+def oboji(objs, boja):
+    mw = mat('sim_' + boja, lin(boja), 0, 0.35); mg = mat('sim_t_' + boja, lin(tamnije(boja)), 0, 0.35)
+    for o in objs:
+        n = o.data.materials[0].name
+        if n == 'k_w': o.data.materials[0] = mw
+        elif n == 'k_g': o.data.materials[0] = mg
 def kategorie(kod):
-    m = mat('kat_' + kod, lin(KATEGORIE_FARBE[kod]), 0, 0.35)
-    bpy.data.objects['scheibe'].data.materials[0] = m; zeige('scheibe')
-    e, o = ikona(os.path.join(BASE, 'svg', 'kategorien', kod + '.svg'), 1.2, -0.175); render('kategorien', kod); weg(e, o)
+    bpy.data.objects['scheibe'].data.materials[0] = siva(); zeige('scheibe')
+    e, o = ikona(os.path.join(BASE, 'svg', 'kategorien', kod + '.svg'), 1.2, -0.175); oboji(o, KATEGORIE_FARBE[kod])
+    render('kategorien', kod); weg(e, o)
 def kategorien_webp():
     sc = bpy.context.scene; s = sc.render.image_settings; alt = (s.file_format, s.quality)
     os.makedirs(os.path.join(BASE, 'render', 'kategorien', 'webp'), exist_ok=True)

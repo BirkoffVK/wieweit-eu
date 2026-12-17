@@ -17,7 +17,7 @@ import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, textDa } from "@web/lib/texte";
 
 type Quelle = { quelle: string; izdanje: string };
-type Igra = { kod: string; karta: string; jezik: string; quellen: Quelle[] | null; prvi_dan_nr: number | null };
+type Igra = { kod: string; karta: string; zemlja: string | null; jezik: string; quellen: Quelle[] | null; prvi_dan_nr: number | null };
 type Tag = { datum: string; tag: number; ruta: string | null; paket: string | null; von: string | null; ziel: string | null; km: number | null; status: string; fahrten: number }; // 95-01: dan bez rute
 type Ruta = { kod: string; von: string; ziel: string; km: number | null };
 type Paket = { kod: string; quelle: string; izdanje: string; runde: number; nr: number; fragen: string[] };
@@ -70,7 +70,7 @@ export default function Raspored({ igra }: { igra: string }) {
 
   const laden = useCallback(async () => {
     try {
-      const { data, error } = await sb().from("igre").select("kod, karta, jezik, quellen, prvi_dan_nr").eq("kod", igra).maybeSingle();
+      const { data, error } = await sb().from("igre").select("kod, karta, zemlja, jezik, quellen, prvi_dan_nr").eq("kod", igra).maybeSingle();
       if (error) throw new Error(error.message);
       if (!data) throw new Error("igra:nicht_gefunden");
       const i = data as Igra;
@@ -78,7 +78,7 @@ export default function Raspored({ igra }: { igra: string }) {
       const h = heuteIn((k as { zeitzone?: string } | null)?.zeitzone ?? null);
       const [ts, rs, ps] = await Promise.all([
         rpc<Tag[]>("admin_raspored", { p_igra: igra, p_ab: null, p_bis: null }),
-        rpc<Ruta[]>("admin_rute", { p_karta: i.karta }),
+        rpc<Ruta[]>("admin_rute", { p_karta: i.zemlja ?? i.karta }),
         rpc<Paket[]>("admin_pakete", { p_jezik: i.jezik }),
       ]);
       const alle = ts ?? [];
@@ -180,7 +180,8 @@ export default function Raspored({ igra }: { igra: string }) {
     try {
       if (art === "rute") {
         // 95-01: jedna ruta po datumu raspona čarobnjaka (isti generator kao Rute)
-        const r = await rutenSlozen(ig!.karta, ab || heute, anzahl, false, (n, von) => setFortschritt({ n, von }));
+        // 96-13b: plan ruta zemlje (MT na IR-APEN)
+        const r = await rutenSlozen(ig!.zemlja ?? ig!.karta, ab || heute, anzahl, false, (n, von) => setFortschritt({ n, von }));
         setFortschritt(null);
         setMeldung({ text: t("admin.rsp_rute_neu_ok", { n: fmtZahl(r.neu) }) });
       } else {

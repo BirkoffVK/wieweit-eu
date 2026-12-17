@@ -1,0 +1,464 @@
+# Topic bank 97-04 – NAC – area `wissenschaft`
+
+You write a bank of NEW quiz topics for the daily game "WieWeit?" ("Name …" – the player types one answer; rarer correct answers
+earn more). The bank feeds the next three editions (ed_04, ed_05, ed_06). Later a cheaper model writes the actual questions and answer
+lists from your topics, so each topic must be clear and unambiguous.
+
+**National template bank – one country.** Write each topic as a TEMPLATE with the placeholder {COUNTRY}. It must produce answers that are
+SPECIFIC to that country: test – "would a German, a French person or an American give the same answers?" → if yes, the topic is NOT national.
+Narrow, local, everyday topics are welcome (local brands, TV shows, dishes, places, customs, institutions). It must work for most of ~45
+European and American countries (big and small); mark topics that only fit some countries in the note.
+
+## Task
+Write **about 81 topics** for area `wissenschaft`, spread over its 18 subgroups below (≈ 4.5 per subgroup; more where the subgroup is rich,
+fewer where it is thin – every subgroup at least 3).
+
+Every topic:
+1. **Open category**: many correct answers (at least ~30 possible, ideally 100+); everybody knows at least 3–5. No small closed sets,
+   no trick or expert questions.
+2. **NEW**: not on the forbidden list below and not a rewording of one (also not the same kind of answers under another name).
+   Topics in your own list must not repeat each other either.
+3. Clear limits: what counts and what does not, in one short sentence.
+4. Expected difficulty: L (easy – obvious answers), M (medium), S (hard – needs knowledge, but no expert terms).
+   Aim for roughly L : M : S = 5 : 2 : 1.
+Subgroup names come from the British edition – read them as generic categories.
+
+## Output
+Write ONE file with the Write tool: `C:\B_U_26\wieweit-eu\B_App\content\izdanja\banka\izlaz\nac_wissenschaft.tsv`
+Tab-separated, header line exactly as below, one topic per line, nothing else:
+
+```
+podgrupa	tema	granice	tezina	napomena
+01.02	cities with a famous cathedral in {COUNTRY}	only cities, not villages; the cathedral must be well known	M	
+```
+- `tema` in English, 3–10 words, with {COUNTRY}; `granice` in English; `napomena` optional (e.g. "not for small countries").
+- Do not write anything else, no other files.
+
+## Subgroups of `wissenschaft`
+- 10.01 – Cars, Technology & the Garage › Interior & Dashboard
+- 10.02 – Cars, Technology & the Garage › Car Makes & Models
+- 10.03 – Cars, Technology & the Garage › Engine, Suspension & Tyres
+- 10.04 – Cars, Technology & the Garage › Boot, Garage & Breakdowns
+- 10.05 – Cars, Technology & the Garage › Cables, Plugs & Sockets
+- 10.06 – Cars, Technology & the Garage › Home Electronics & Gadgets
+- 16.01 – Digital, Internet & Gaming › Smartphone Apps & Tools
+- 16.02 – Digital, Internet & Gaming › Social Media & Messaging
+- 16.03 – Digital, Internet & Gaming › Video Games & Consoles
+- 16.04 – Digital, Internet & Gaming › Computers, Hardware & the Web
+- 16.05 – Digital, Internet & Gaming › Streaming Services & Platforms
+- 16.06 – Digital, Internet & Gaming › Online Security & Everyday Tech
+- 22.01 – Science, Chemistry & Space › Chemical Elements
+- 22.02 – Science, Chemistry & Space › Planets & Space
+- 22.03 – Science, Chemistry & Space › Units of Measurement & Physics
+- 22.04 – Science, Chemistry & Space › Inventions & History of Technology
+- 22.05 – Science, Chemistry & Space › Weather & Natural Phenomena
+- 22.06 – Science, Chemistry & Space › Maths & Geometry
+
+## Forbidden – topics that already exist (407)
+- adriatic winds
+- albanian e-government services
+- albanian internet portals
+- albanian names for sky objects
+- albanian supermarket chains
+- albanian vehicle plate codes
+- american inventions and inventors
+- american machinery and vehicle brands
+- american news and entertainment websites
+- american pharmaceutical and chemical companies
+- american scientists and inventors
+- american sky names and phenomena
+- american supermarket chains
+- american technology companies
+- armenian news websites
+- armenian scientists and inventors
+- armenian supermarket chains
+- armenian tech companies
+- armenian tech startups
+- australian inventions
+- australian machinery and vehicle brands
+- australian news websites
+- australian pharmaceutical companies
+- australian scientists and inventors
+- australian sky features
+- australian supermarket chains
+- australian tech companies
+- austrian internet portals
+- austrian inventions and inventors
+- austrian machinery and vehicle brands
+- austrian number plate codes
+- austrian pharmaceutical and chemical companies
+- austrian scientists and inventors
+- austrian supermarket chains
+- austrian tech companies and start-ups
+- austrian vehicle brands
+- automóviles españoles históricos
+- azerbaijani astronomy terms
+- azerbaijani government e-services
+- azerbaijani manufacturing companies
+- azerbaijani news websites
+- azerbaijani supermarket chains
+- azerbaijani winds
+- belgian chemical and pharma companies
+- belgian government online services
+- belgian inventions and inventors
+- belgian inventors and scientists
+- belgian machinery and vehicle makers
+- belgian news websites
+- belgian scientists and inventors
+- belgian supermarket chains
+- belgian tech companies
+- black sea winds
+- bosnian machinery and vehicle manufacturers
+- bosnian news websites
+- bosnian pharmaceutical and chemical companies
+- british folk sky names
+- british high-street shops
+- british inventions and inventors
+- british machinery and vehicle brands
+- british news and entertainment websites
+- british pharmaceutical chemical companies
+- british scientists and inventors
+- british supermarkets
+- british technology companies
+- bulgarian e-government services
+- bulgarian folk names of sky objects
+- bulgarian internet portals
+- bulgarian pharmaceutical and chemical companies
+- bulgarian scientists and inventors
+- bulgarian supermarket chains
+- bulgarian tech companies
+- bulgarian vehicle registration codes
+- cadenas de supermercados españolas
+- canadian grocery chains
+- canadian inventions and inventors
+- canadian machinery and vehicle companies
+- canadian news websites
+- canadian pharmaceutical companies
+- canadian scientists and inventors
+- canadian tech companies
+- cars built in netherlands
+- cars from yugoslavia
+- cars of the past
+- celestial bodies and sky phenomena
+- celestial bodies and sky phenomena in folk names
+- celestial bodies and sky phenomena in romanian
+- celestial bodies and sky phenomena with croatian names
+- celestial bodies and sky terms spanish
+- celestial bodies with albanian popular names
+- celestial bodies with danish names
+- celestial bodies with dutch names
+- celestial objects with bosnian folk names
+- celestial objects with polish names
+- celestial objects with serbian names
+- celestial phenomena and weather terms in luxembourgish
+- classic american car models
+- classic australian cars
+- classic british car brands
+- classic french cars
+- classic italian cars
+- coastal winds
+- croatian internet portals
+- croatian machinery and vehicle manufacturers
+- croatian pharmaceutical and chemical companies
+- croatian scientists and inventors
+- croatian supermarket chains
+- croatian tech companies and startups
+- croatian vehicle registration codes
+- czech folk names for sky objects
+- czech inventors and inventions
+- czech inventors and scientists
+- czech manufacturing brands
+- czech pharmaceutical and chemical companies
+- czech scientists and inventors
+- czech state e-services
+- czech tech companies
+- czech web portals
+- czechoslovak cars
+- códigos de provincia de matrículas españolas
+- danish internet portals
+- danish inventions and inventors
+- danish machinery and equipment makers
+- danish pharmaceutical companies
+- danish public digital services
+- danish scientists and inventors
+- danish supermarket chains
+- danish tech companies
+- dutch government apps and services
+- dutch internet portals
+- dutch machinery and vehicle brands
+- dutch pharmaceutical and chemical companies
+- dutch political parties since 1990
+- dutch scientists and inventors
+- dutch supermarket chains
+- dutch tech companies
+- early domestic turkish cars
+- empresas tecnológicas españolas
+- estonian companies and brands
+- estonian government e-services
+- estonian inventions and inventors
+- estonian scientists and inventors
+- estonian supermarket chains
+- estonian tech companies and startups
+- estonian towns with christmas markets
+- faculties of the university of prishtina
+- finnish celestial names and phenomena
+- finnish grocery chains
+- finnish internet portals
+- finnish inventions and inventors
+- finnish machinery and vehicle manufacturers
+- finnish pharmaceutical and chemical companies
+- finnish public e-services
+- finnish scientists and inventors
+- finnish tech companies
+- finnish vehicle registration codes
+- french department numbers
+- french machine and vehicle brands
+- french names of sky phenomena
+- french news and entertainment websites
+- french pharmaceutical and chemical companies
+- french scientists and inventors
+- french supermarket chains
+- french tech companies
+- gdr cars
+- georgian e-government services
+- georgian scientists and inventors
+- georgian supermarket chains
+- german celestial phenomena folk names
+- german engineering electronics brands
+- german folk names for celestial objects
+- german internet portals
+- german inventions inventors
+- german pharmaceutical chemical companies
+- german scientists inventors
+- german supermarket chains
+- german tech companies and startups
+- german vehicle registration codes
+- greek celestial names folklore
+- greek inventions and inventors
+- greek manufacturing brands
+- greek news websites
+- greek pharmaceutical companies
+- greek public e-government services
+- greek scientists and inventors
+- greek supermarket chains
+- greek tech companies
+- grocery store chains in turkey
+- historic belgian car makes
+- hungarian folk names of celestial objects
+- hungarian inventions and inventors
+- hungarian inventors
+- hungarian manufacturing brands
+- hungarian news websites
+- hungarian pharmaceutical and chemical companies
+- hungarian scientists and inventors
+- hungarian state e-services and apps
+- hungarian tech companies and startups
+- icelandic folk sky names
+- icelandic government e-services apps
+- icelandic news and entertainment websites
+- icelandic pharmaceutical companies
+- icelandic scientists and inventors
+- icelandic supermarket chains
+- icelandic tech companies
+- icelandic technology companies
+- industrial companies from luxembourg
+- industrial manufacturers from luxembourg
+- internet portals
+- internet portals from luxembourg
+- internet portals in moldova
+- inventions and inventors linked to bulgaria
+- inventions and inventors linked to croatia
+- inventions and inventors linked to lithuania
+- inventions linked to portugal
+- inventions linked to serbia
+- inventions linked to the netherlands
+- inventions linked to ukraine
+- irish internet portals
+- irish inventions and inventors
+- irish pharmaceutical companies
+- irish scientists and inventors
+- irish state e-services
+- irish supermarket chains
+- irish tech companies
+- irish vehicle registration county codes
+- italian news portals
+- italian pharmaceutical companies
+- italian scientists and inventors
+- italian sky phenomena and stars
+- italian supermarket chains
+- italian tech companies
+- italian vehicle and machinery brands
+- latvian electronics and device makers
+- latvian government e-services and apps
+- latvian internet portals
+- latvian inventions and inventors
+- latvian machinery and vehicle manufacturers
+- latvian names of celestial bodies
+- latvian pharmaceutical and chemical companies
+- latvian scientists and inventors
+- latvian supermarket chains
+- latvian tech companies and startups
+- lithuanian e-government services
+- lithuanian folk names of celestial bodies
+- lithuanian machinery and equipment brands
+- lithuanian news websites
+- lithuanian pharmaceutical and chemical companies
+- lithuanian scientists and inventors
+- lithuanian supermarket chains
+- lithuanian tech companies
+- luxembourg number plate codes
+- maltese government e-services
+- maltese news websites
+- minerals and ores mined in kosovo
+- mines and industrial plants in kosovo
+- moldovan e-government services
+- moldovan state e-services
+- montenegrin e-government services
+- montenegrin license plate codes
+- montenegrin news portals
+- montenegrin supermarket chains
+- named winds of hungary
+- news portals from kosovo
+- news web portals
+- norwegian inventions and inventors
+- norwegian machinery and vehicle manufacturers
+- norwegian names for celestial phenomena
+- norwegian pharmaceutical and chemical companies
+- online shopping and delivery platforms in kosovo
+- pharmaceutical and chemical companies
+- polish cars of the past
+- polish government e-services apps
+- polish internet portals
+- polish inventors and scientists
+- polish manufacturing brands
+- polish pharmaceutical and chemical companies
+- polish supermarket chains
+- polish tech companies
+- polish vehicle registration codes
+- popular portuguese names for sky phenomena
+- portales de internet españoles
+- portuguese government e-services
+- portuguese manufacturing companies and brands
+- portuguese pharmaceutical and chemical companies
+- portuguese scientists and inventors
+- portuguese supermarket chains
+- portuguese tech companies
+- portuguese web portals
+- power plants and wind farms in kosovo
+- public digital services
+- regional winds of turkey
+- romanian car makes
+- romanian folk names for celestial bodies
+- romanian manufacturing brands
+- romanian news websites
+- romanian pharmaceutical chemical companies
+- romanian scientists and inventors
+- romanian state e-services
+- romanian tech companies
+- romanian vehicle brands
+- romanian vehicle plate letters
+- scientists and inventors from moldova
+- serbian e-government services
+- serbian license plate codes
+- serbian machinery and vehicle manufacturers
+- serbian news portals
+- serbian pharmaceutical and chemical companies
+- serbian scientists and inventors
+- serbian supermarket chains
+- serbian tech companies
+- servicios electrónicos públicos españoles
+- sky bodies and phenomena
+- sky phenomena and star names
+- sky phenomena known in iceland
+- slovak inventions and inventors
+- slovak inventors
+- slovak machinery and vehicle manufacturers
+- slovak pharmaceutical and chemical companies
+- slovak scientists and inventors
+- slovenian government e-services
+- slovenian manufacturing companies brands
+- slovenian names for celestial bodies
+- slovenian news portals
+- slovenian pharmaceutical chemical companies
+- slovenian scientists inventors
+- slovenian supermarket chains
+- slovenian tech companies and startups
+- slovenian vehicle registration codes
+- socialist-era cars in bulgaria
+- socialist-era cars in hungary
+- soviet cars
+- soviet cars driven in moldova
+- soviet cars in armenia
+- soviet cars in ukraine
+- soviet-era cars
+- soviet-era cars in azerbaijan
+- soviet-era cars in georgia
+- soviet-era cars used across estonia
+- spanish inventions and inventors
+- spanish machinery and vehicle brands
+- spanish pharmaceutical and chemical companies
+- spanish scientists and inventors
+- state e-government services in luxembourg
+- state e-services and apps
+- state e-services and apps used by citizens
+- supermarket chains
+- supermarket chains in bih
+- supermarket chains in luxembourg
+- supermarket chains in malta
+- supermarket chains in moldova
+- supermarket chains in romania
+- supermarket chains in turkey
+- swedish cars of the 1960s–80s
+- swedish folk names for sky objects
+- swedish government e-services and apps
+- swedish grocery chains
+- swedish industrial companies and brands
+- swedish internet portals
+- swedish inventions and inventors
+- swedish pharmaceutical and chemical companies
+- swedish scientists and inventors
+- swedish tech companies
+- swiss canton codes
+- swiss inventions and inventors
+- swiss machinery and vehicle manufacturers
+- swiss news and entertainment portals
+- swiss pharmaceutical and chemical companies
+- swiss scientists and inventors
+- swiss supermarket chains
+- swiss tech companies
+- tech companies
+- tech companies and startups
+- turkish government e-services
+- turkish inventions and inventors
+- turkish manufacturing brands
+- turkish names for celestial objects
+- turkish pharmaceutical and chemical companies
+- turkish scientists and inventors
+- turkish tech companies
+- turkish vehicle plate province codes
+- turkish websites
+- turkish-made vehicle and electronics brands
+- ukrainian internet portals
+- ukrainian it companies
+- ukrainian license plate codes
+- ukrainian manufacturing brands
+- ukrainian pharmaceutical and chemical companies
+- ukrainian scientists and inventors
+- ukrainian state e-services
+- ukrainian supermarket chains
+- ukrainian tech companies
+- universities and colleges in kosovo
+- vehicle registration codes
+- winds blowing in moldova
+- winds blowing near denmark
+- winds of the aegean
+- winds of the aegean and ionian
+- winds of the albanian coast
+- winds on the portuguese coast
+- winds over malta
+- winds with names
+- yugoslav cars
+- yugoslav cars driven in bih
+- yugoslav cars driven in croatia
+- yugoslav cars in slovenia
+- yugoslav-era car models in kosovo

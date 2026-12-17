@@ -7,7 +7,7 @@
 // Vidi ga samo novi igrač (bez starog uvoda i bez vodiča); dialog (aria-modal) blokira tiho osvježavanje verzije.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SPIEL_ID, alleSpiele, flagge } from "@/lib/liga";
+import { SPIEL_ID, alleSpiele, flagge, zemljaIgre } from "@/lib/liga";
 import { landName } from "@/lib/regionen";
 import { sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 import { otvoren, oznaciVidjen } from "@/lib/carobnjaci";
@@ -49,12 +49,12 @@ export function Willkommen() {
   // zemlje = nacionalne igre; uz svaku jezici sučelja njezinih igara (igra + jezik)
   const zemlje = useMemo(() => {
     const m = new Map<string, Izbor[]>();
-    for (const s of alleSpiele().filter((s) => (s.razina ?? "nac") === "nac" && s.karta)) {
-      const l = m.get(s.karta!) ?? [];
+    for (const s of alleSpiele().filter((s) => (s.razina ?? "nac") === "nac" && zemljaIgre(s))) {
+      const l = m.get(zemljaIgre(s)!) ?? [];
       for (const ui of s.sprachen?.length ? s.sprachen : [s.sprache ?? "de-DE"]) if (!l.some((x) => x.ui === ui)) l.push({ spiel: s, ui });
-      m.set(s.karta!, l);
+      m.set(zemljaIgre(s)!, l);
     }
-    const jetzt = alleSpiele().find((s) => s.id === SPIEL_ID)?.karta;
+    const jetzt = zemljaIgre(alleSpiele().find((s) => s.id === SPIEL_ID));
     return [...m.entries()]
       .map(([karta, izbori]) => ({ karta, izbori, naziv: landName(karta) }))
       .sort((a, b) => (a.karta === jetzt ? -1 : b.karta === jetzt ? 1 : a.naziv.localeCompare(b.naziv)));

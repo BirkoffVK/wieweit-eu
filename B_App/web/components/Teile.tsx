@@ -5,11 +5,11 @@ import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
 import { useSponsoren } from "@/lib/sponsoren";
 import { tagAnzeige } from "@/lib/server";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LIGA_EVENT, MEINE_SPIELE_EVENT, alleSpiele, ligaName, ligaNameIzvorno, meineSpiele, startPfad } from "@/lib/liga";
-
+import type { SpielInfo } from "@/lib/typen";
 import { SpielZnak } from "./SpielZnak";
-import { SpielOptionen } from "./SpielOptionen";
+import { spielGruppen } from "./SpielOptionen";
 import { t } from "@/lib/texte";
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
 // Logo i naziv vode na „Heute“ (18. 11. 2026, odluka Kresimira) – bez ponovnog učitavanja, igra dana ostaje
@@ -71,18 +71,83 @@ export function SpielFlaggen() {
           </button>
         );
       })}
-      {alle.length > meine.length && (
-        <label className="flagge flaggen-alle" title={t("kopf.alle_spiele")}>
-          <span aria-hidden="true">▾</span>
-          <select
-            value=""
-            aria-label={t("kopf.alle_spiele")}
-            onChange={(e) => e.target.value && window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: e.target.value }))}
-          >
-            <option value="">{t("kopf.alle_spiele")}</option>
-            <SpielOptionen liste={alle} name={ligaNameIzvorno} aus={(s) => startPfad() === s.pfad} />
-          </select>
-        </label>
+      {alle.length > meine.length && <SpieleMenue alle={alle} />}
+    </div>
+  );
+}
+
+// 17. 12. 2026 (Kresimir): izbornik svih igara sa znakom igre (IR i zajedničke imaju sliku, ne emoji) – <select> ne može prikazati sliku,
+// pa vlastiti popis: iste skupine kao SpielOptionen; Esc / dodir izvan zatvara, strelice gore-dolje kroz stavke
+function SpieleMenue({ alle }: { alle: SpielInfo[] }) {
+  const [offen, setOffen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!offen) return;
+    const el = ref.current;
+    const stavke = () => [...(el?.querySelectorAll<HTMLButtonElement>(".sm-stavka:not([disabled])") ?? [])];
+    stavke()[0]?.focus();
+    const izvan = (e: PointerEvent) => {
+      if (el && !el.contains(e.target as Node)) setOffen(false);
+    };
+    const tipka = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOffen(false);
+        el?.querySelector<HTMLButtonElement>(".flaggen-alle")?.focus();
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        const l = stavke();
+        const i = l.indexOf(document.activeElement as HTMLButtonElement);
+        l[(i + (e.key === "ArrowDown" ? 1 : l.length - 1)) % l.length]?.focus();
+        e.preventDefault();
+      }
+    };
+    document.addEventListener("pointerdown", izvan);
+    document.addEventListener("keydown", tipka);
+    return () => {
+      document.removeEventListener("pointerdown", izvan);
+      document.removeEventListener("keydown", tipka);
+    };
+  }, [offen]);
+  return (
+    <div className="flaggen-menue" ref={ref}>
+      <button
+        type="button"
+        className="flagge flaggen-alle"
+        title={t("kopf.alle_spiele")}
+        aria-label={t("kopf.alle_spiele")}
+        aria-haspopup="true"
+        aria-expanded={offen}
+        onClick={() => setOffen(!offen)}
+      >
+        <span aria-hidden="true">▾</span>
+      </button>
+      {offen && (
+        <div className="spiele-menue" role="group" aria-label={t("kopf.alle_spiele")}>
+          {spielGruppen(alle, ligaNameIzvorno).map(([titel, l]) => (
+            <div key={titel} className="sm-gruppe">
+              <div className="sm-titel">{titel}</div>
+              {l.map((s) => {
+                const an = startPfad() === s.pfad;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={an ? "sm-stavka an" : "sm-stavka"}
+                    disabled={an}
+                    onClick={() => {
+                      setOffen(false);
+                      window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }));
+                    }}
+                  >
+                    <span className="sm-znak">
+                      <SpielZnak s={s} groesse={20} />
+                    </span>
+                    {ligaNameIzvorno(s)}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

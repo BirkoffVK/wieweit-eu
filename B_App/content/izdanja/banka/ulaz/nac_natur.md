@@ -1,0 +1,853 @@
+# Topic bank 97-04 – NAC – area `natur`
+
+You write a bank of NEW quiz topics for the daily game "WieWeit?" ("Name …" – the player types one answer; rarer correct answers
+earn more). The bank feeds the next three editions (ed_04, ed_05, ed_06). Later a cheaper model writes the actual questions and answer
+lists from your topics, so each topic must be clear and unambiguous.
+
+**National template bank – one country.** Write each topic as a TEMPLATE with the placeholder {COUNTRY}. It must produce answers that are
+SPECIFIC to that country: test – "would a German, a French person or an American give the same answers?" → if yes, the topic is NOT national.
+Narrow, local, everyday topics are welcome (local brands, TV shows, dishes, places, customs, institutions). It must work for most of ~45
+European and American countries (big and small); mark topics that only fit some countries in the note.
+
+## Task
+Write **about 81 topics** for area `natur`, spread over its 18 subgroups below (≈ 4.5 per subgroup; more where the subgroup is rich,
+fewer where it is thin – every subgroup at least 3).
+
+Every topic:
+1. **Open category**: many correct answers (at least ~30 possible, ideally 100+); everybody knows at least 3–5. No small closed sets,
+   no trick or expert questions.
+2. **NEW**: not on the forbidden list below and not a rewording of one (also not the same kind of answers under another name).
+   Topics in your own list must not repeat each other either.
+3. Clear limits: what counts and what does not, in one short sentence.
+4. Expected difficulty: L (easy – obvious answers), M (medium), S (hard – needs knowledge, but no expert terms).
+   Aim for roughly L : M : S = 5 : 2 : 1.
+Subgroup names come from the British edition – read them as generic categories.
+
+## Output
+Write ONE file with the Write tool: `C:\B_U_26\wieweit-eu\B_App\content\izdanja\banka\izlaz\nac_natur.tsv`
+Tab-separated, header line exactly as below, one topic per line, nothing else:
+
+```
+podgrupa	tema	granice	tezina	napomena
+01.02	cities with a famous cathedral in {COUNTRY}	only cities, not villages; the cathedral must be well known	M	
+```
+- `tema` in English, 3–10 words, with {COUNTRY}; `granice` in English; `napomena` optional (e.g. "not for small countries").
+- Do not write anything else, no other files.
+
+## Subgroups of `natur`
+- 04.01 – Nature, Mountains & Water › Lakes & Lochs
+- 04.02 – Nature, Mountains & Water › Mountains & Peaks
+- 04.03 – Nature, Mountains & Water › British & Irish Islands
+- 04.04 – Nature, Mountains & Water › Hills, Moors & Forests
+- 04.05 – Nature, Mountains & Water › National Parks & Protected Areas
+- 04.06 – Nature, Mountains & Water › Rivers & Canals in Britain
+- 20.01 – Animals & Pets › British Wildlife
+- 20.02 – Animals & Pets › Popular Dog Breeds
+- 20.03 – Animals & Pets › British Birds
+- 20.04 – Animals & Pets › Zoo Animals & Exotic Species
+- 20.05 – Animals & Pets › Insects, Beetles & Spiders
+- 20.06 – Animals & Pets › Pets & Farm Animals
+- 21.01 – Plants, Trees & Woodland › Trees in the Woods
+- 21.02 – Plants, Trees & Woodland › Garden & Wild Flowers
+- 21.03 – Plants, Trees & Woodland › Woodland Mushrooms
+- 21.04 – Plants, Trees & Woodland › Houseplants & Balcony Plants
+- 21.05 – Plants, Trees & Woodland › Cereals & Kitchen Herbs
+- 21.06 – Plants, Trees & Woodland › Berries, Nuts & Shrubs
+
+## Forbidden – topics that already exist (796)
+- aare tributaries
+- adriatic seafood
+- adriatic shellfish and sea creatures
+- aegean and mediterranean coastal flowers
+- albanian caves and canyons
+- albanian cornmeal dishes
+- albanian lakes
+- albanian mountain peaks
+- albanian mountains
+- albanian rivers flowing to adriatic
+- albanian sea fish
+- american caves, pits and canyons
+- american farm animal breeds
+- american islands connected by bridge or causeway
+- american lakes
+- american mountain peaks
+- american mountain ranges
+- american peninsulas
+- american protected natural areas
+- american waterfalls
+- animals associated with malta
+- animals endemic to iberia
+- animals famous in the netherlands
+- animals native to romania
+- animals of poland
+- animals specific to croatia
+- animals typical of czech republic
+- animals typical of portugal
+- animals typical of slovakia
+- animals typical of sweden
+- animals unique to finland
+- animals unique to georgia
+- animals特 native to or especially associated with bih
+- australian bush berries
+- australian caves and gorges
+- australian dog breeds
+- australian farm animal breeds
+- australian forest trees
+- australian forest wildlife
+- australian lakes
+- australian mountain peaks
+- australian mountain ranges
+- australian peninsulas
+- australian place names with trees
+- australian protected natural areas
+- australian seafood
+- australian tidal islands
+- australian waterfalls
+- austrian autochthonous livestock breeds
+- austrian caves, gorges and ravines
+- austrian lakes
+- austrian low mountain ranges
+- austrian mountain peaks
+- austrian places named after trees
+- austrian waterfalls
+- autochthonous domestic animal breeds of bosnia
+- azerbaijani animals
+- azerbaijani caves, canyons and natural landmarks
+- azerbaijani dog breeds
+- azerbaijani forest trees
+- azerbaijani high mountain peaks
+- azerbaijani horse breeds
+- azerbaijani lakes
+- azerbaijani mountain peaks
+- azerbaijani mountain ranges
+- azerbaijani native livestock breeds
+- azerbaijani place names with tree names
+- azerbaijani protected natural areas
+- azerbaijani wild animals
+- azerbaijani wild berries
+- azerbaijani wildflowers
+- balkan-endemic animals
+- baltic and west coast seafood
+- belgian caves
+- belgian lakes and reservoirs
+- belgian mountain peaks
+- belgian mountains and uplands
+- belgian native livestock breeds
+- belgian nature reserves
+- belgian places named after trees
+- belgian rivers
+- belgian rivers flowing to north sea
+- belgian upland regions
+- belgian waterfalls
+- bih rivers flowing into the sava
+- birds living in kosovo's mountains and plains
+- black sea fish
+- black sea fish species
+- black sea molluscs and crustaceans
+- black sea seafood
+- black sea shellfish and seafood
+- bosnian corn dishes
+- british caves and gorges
+- british dog breeds
+- british lakes
+- british mountains
+- british native farm breeds
+- british peninsulas
+- british towns named after trees
+- british upland ranges
+- british waterfalls
+- british woodland wildlife
+- bulgarian caves, chasms and gorges
+- bulgarian corn or semolina dishes
+- bulgarian lakes
+- bulgarian low mountains and highlands
+- bulgarian mountain peaks
+- bulgarian mountain ranges
+- bulgarian place names with tree names
+- bulgarian protected natural areas
+- bulgarian rivers flowing into the black sea
+- canadian caves canyons
+- canadian forest trees
+- canadian islands linked to mainland
+- canadian lakes
+- canadian mountain peaks
+- canadian mountain ranges
+- canadian native farm animal breeds
+- canadian peninsulas
+- canadian place names with trees
+- canadian protected natural areas
+- canadian rivers
+- canadian seafood
+- canadian waterfalls
+- canadian wild animals
+- canadian wild berries
+- canadian wild mushrooms
+- canadian-origin dog breeds
+- cascadas de españa
+- caspian sea fish
+- caves
+- caves and canyons in turkey
+- caves and canyons of georgia
+- caves and gorges in armenia
+- caves and gorges of romania
+- caves in moldova
+- caves, gorges and canyons
+- caves, gorges and canyons in bih
+- caves, grottoes and ravines in malta
+- coastal and archipelago flowers of finland
+- coastal and tidal terms
+- coastal and upland plants
+- coastal dune flowers
+- coastal flowers
+- coastal flowers and shrubs
+- coastal flowers of iceland
+- coastal flowers of latvia
+- coastal flowers of malta
+- coastal flowers of norway
+- coastal flowers of portugal
+- coastal plants of denmark
+- croatian caves, pits and canyons
+- croatian islands connected by bridge
+- croatian karst fields
+- croatian lakes
+- croatian maize dishes
+- croatian mountain peaks
+- croatian mountain ranges
+- croatian native livestock breeds
+- croatian peninsulas
+- croatian place names containing tree names
+- croatian protected natural areas
+- croatian rivers flowing into the adriatic
+- croatian waterfalls
+- crops widely cultivated in kosovo's plains
+- cuevas, simas y cañones de españa
+- czech caves and gorges
+- czech dog breeds
+- czech hospitals and clinics
+- czech lakes
+- czech mountain peaks
+- czech mountain ranges
+- czech native livestock breeds
+- czech place names containing tree names
+- czech protected natural areas
+- czech river islands
+- czech waterfalls
+- danish hills and peaks
+- danish hills and ridges
+- danish islands connected by bridges
+- danish lakes
+- danish livestock breeds
+- danish marine invertebrates
+- danish place names with tree names
+- danish protected nature areas
+- danish rivers reaching the sea
+- danish shellfish and molluscs
+- denmark's highest peaks
+- dog breeds from austria
+- dog breeds from belgium
+- dog breeds from bulgaria
+- dog breeds from croatia
+- dog breeds from denmark
+- dog breeds from france
+- dog breeds from georgia
+- dog breeds from greece
+- dog breeds from latvia
+- dog breeds from lithuania
+- dog breeds from malta
+- dog breeds from norway
+- dog breeds from poland
+- dog breeds from portugal
+- dog breeds from serbia
+- dog breeds from slovakia
+- dog breeds from slovenia
+- dog breeds from spain
+- dog breeds from sweden
+- dog breeds from the netherlands
+- dog breeds from the us
+- dog breeds originating in bih
+- dune and coastal flowers
+- dutch caves
+- dutch dune plants
+- dutch hill ranges
+- dutch hills and peaks
+- dutch lakes
+- dutch native livestock breeds
+- dutch nature reserves and national parks
+- dutch place names containing tree names
+- dutch protected nature areas
+- edible fish
+- edible mushrooms in luxembourg forests
+- edible mushrooms of estonian forests
+- edible mushrooms of latvian forests
+- edible mushrooms of lithuanian forests
+- edible mushrooms of lithuanian meadows
+- edible wild forest mushrooms
+- edible wild mushrooms
+- edible wild mushrooms in britain
+- edible wild mushrooms in denmark
+- edible wild mushrooms in moldova
+- edible wild mushrooms in sweden
+- edible wild mushrooms of bulgaria
+- edible wild mushrooms of czech forests
+- edible wild mushrooms of finland
+- edible wild mushrooms of france
+- edible wild mushrooms of hungary
+- edible wild mushrooms of portugal
+- edible wild mushrooms of romania
+- edible wild mushrooms of serbia
+- edible wild mushrooms of slovakia
+- edible wild mushrooms of turkey
+- edible wild mushrooms spain
+- espacios naturales protegidos de españa
+- estonian caves, gorges and canyons
+- estonian dog breeds
+- estonian islands connected to mainland
+- estonian lakes
+- estonian national parks and reserves
+- estonian native livestock breeds
+- estonian peninsulas
+- estonian place names containing tree names
+- estonian protected natural areas
+- estonian rapids and waterfalls
+- estonian rivers flowing into the baltic sea
+- estonian uplands and hill ridges
+- estonian waterfalls and rapids
+- famous latvian waterfalls
+- fields and plains in herzegovina and western bih
+- finnish boardwalk or walking islands
+- finnish caves, sinkholes or ravines
+- finnish corn-based dishes
+- finnish crustaceans and mussels
+- finnish dog breeds
+- finnish edible wild mushrooms
+- finnish fells and hills
+- finnish fells and hilltops
+- finnish forest and bog plants
+- finnish headlands
+- finnish karst areas
+- finnish lakes
+- finnish municipalities named after trees
+- finnish native livestock breeds
+- finnish protected areas
+- finnish rapids
+- finnish rapids and waterfalls
+- finnish ridges and hill areas
+- finnish rivers flowing into the baltic
+- finnish trees
+- finnish wild animals
+- finnish wild berries
+- fish caught around iceland
+- fish eaten in armenia
+- fish eaten in britain
+- fish eaten in czech republic
+- fish eaten in dalmatia
+- fish eaten in denmark
+- fish eaten in estonia
+- fish eaten in finland
+- fish eaten in france
+- fish eaten in greece
+- fish eaten in kosovo
+- fish eaten in latvia
+- fish eaten in malta
+- fish eaten in montenegro
+- fish eaten in poland
+- fish eaten in romania
+- fish eaten in slovakia
+- fish eaten in spain
+- fish eaten in sweden
+- fish eaten in the netherlands
+- fish eaten on the coast
+- fish eaten on the slovenian coast
+- fish in austrian lakes and rivers
+- fish in icelandic cuisine
+- flowering shrubs of the coast
+- flowers and shrubs in armenia
+- flowers near lake balaton
+- flowers of baltic coast and dunes
+- flowers of the adriatic coast
+- flowers on the black sea coast
+- flowers on the coast
+- forest and mountain animals
+- forest trees
+- forest trees of italy
+- forested and hilly areas of moldova
+- french caves and gorges
+- french lakes
+- french mountain peaks
+- french mountain ranges
+- french native livestock breeds
+- french peninsulas
+- french protected natural areas
+- french seafood
+- french tidal islands
+- french waterfalls
+- freshwater fish eaten in moldova
+- freshwater fish of romania
+- game animals hunted in kosovo
+- georgian indigenous livestock breeds
+- german caves and gorges
+- german forest trees
+- german forest wildlife animals
+- german islands connected by bridge or causeway
+- german lakes
+- german low mountain ranges
+- german mountain peaks
+- german native livestock breeds
+- german popular fish
+- german towns named after trees
+- german waterfalls
+- german wild berries
+- german wild edible mushrooms
+- german-origin dog breeds
+- gorges and ravines in luxembourg
+- gorges, valleys and plains in kosovo
+- greek caves and gorges
+- greek cornmeal dishes
+- greek indigenous livestock breeds
+- greek islands connected to mainland or other islands
+- greek lakes
+- greek maquis plants
+- greek mountain ranges
+- greek mountains
+- greek peninsulas
+- greek place names from trees
+- greek rivers flowing to ionian or aegean
+- greek waterfalls
+- highest latvian hills
+- highest points in estonia
+- hill landscapes in luxembourg
+- hills and peaks in malta
+- hungarian caves
+- hungarian dishes made from cornmeal
+- hungarian dog breeds
+- hungarian lakes
+- hungarian mountain ranges
+- hungarian national parks
+- hungarian native livestock breeds
+- hungarian place names with tree names
+- hungarian-origin dog breeds
+- icelandic animals
+- icelandic caves and canyons
+- icelandic glacial rivers
+- icelandic lakes
+- icelandic lava fields
+- icelandic livestock breeds
+- icelandic mountain ranges
+- icelandic mountains
+- icelandic mountains and volcanoes
+- icelandic national parks and reserves
+- icelandic peninsulas
+- icelandic waterfalls
+- irish animals
+- irish caves and gorges
+- irish dog breeds
+- irish lakes
+- irish mountain peaks
+- irish native farm breeds
+- irish peninsulas
+- irish place names with trees
+- irish rivers flowing to sea
+- irish seafood
+- islands connected to mainland
+- italian caves and gorges
+- italian dog breeds
+- italian lakes
+- italian mountain peaks
+- italian mountain ranges
+- italian national parks and protected areas
+- italian native livestock breeds
+- italian peninsulas and headlands
+- italian tidal and causeway islands
+- italian waterfalls
+- karst areas in the czech republic
+- karst fields in montenegro
+- karst limestone massifs in portugal
+- karst plateaus
+- karst poljes in slovenia
+- lagos y lagunas de españa
+- lakes
+- lakes and reservoirs in luxembourg
+- lakes in austria
+- lakes in bih
+- lakes in kosovo
+- lakes in moldova
+- lakes in the uk
+- lakes in the united states
+- lakes in turkey
+- lakes of armenia
+- lakes of australia
+- lakes of georgia
+- lakes of north macedonia
+- lakes of turkey
+- largest latvian lakes
+- latvian caves and canyons
+- latvian hills and peaks
+- latvian lakes
+- latvian national parks and protected areas
+- latvian native livestock breeds
+- latvian rivers flowing into the sea
+- latvian towns and districts named after trees
+- latvian towns named after trees
+- latvian uplands and plains
+- latvian waterfalls
+- lithuanian hills and highest points
+- lithuanian lakes
+- lithuanian native domestic animals
+- lithuanian native livestock breeds
+- lithuanian protected areas
+- lithuanian rivers flowing to baltic sea
+- lithuanian towns named after trees
+- lithuanian uplands
+- loire tributaries
+- low and medium mountains in kosovo
+- luxembourg place names containing tree names
+- maize dishes from kosovo
+- maltese place names containing trees
+- maltese seafood
+- mediterranean flowers and shrubs
+- mediterranean karst plants
+- mediterranean maquis and karst plants
+- mediterranean maquis plants
+- mediterranean scrub plants
+- mediterranean scrub plants of portugal
+- montenegrin caves and canyons
+- montenegrin islands connected to land
+- montenegrin lakes
+- montenegrin mountain peaks
+- montenegrin mountain ranges
+- montenegrin rivers
+- montenegrin rivers flowing to the adriatic
+- mountain lakes and pools
+- mountain peaks
+- mountain peaks in bih
+- mountain peaks in turkey
+- mountain peaks of armenia
+- mountain peaks of georgia
+- mountain peaks of north macedonia
+- mountain plants of tatras
+- mountain plateaus
+- mountain ranges
+- mountain ranges in bih
+- mountain ranges of armenia
+- mountain ranges of georgia
+- mountain ranges of turkey
+- mountains and peaks in luxembourg
+- mountains in turkey
+- mountains of armenia
+- mountains of north macedonia
+- national animals of ukraine
+- national parks
+- native australian animals
+- native british woodland trees
+- native forest trees of france
+- native livestock breeds
+- native maltese farm animal breeds
+- native portuguese livestock breeds
+- natural landscapes in luxembourg
+- nature spots for weekend outings in kosovo
+- north sea shellfish
+- peaks and hills in moldova
+- peninsulas
+- peninsulas in luxembourg
+- peninsulas of denmark
+- peninsulas of turkey
+- penínsulas españolas
+- picos y cumbres de españa
+- plants of lithuanian forests and meadows
+- plants of maltese garrigue
+- plants of slovak mountains
+- plants of the baltic coast dunes
+- plants of the black sea coast
+- plants typical of swedish forests or coast
+- po tributaries
+- polish lakes
+- polish mountain peaks
+- polish mountain ranges
+- polish native livestock breeds
+- polish protected areas
+- polish rivers flowing into baltic
+- polish towns named after trees
+- polish waterfalls
+- popular italian fish
+- portuguese atlantic rivers
+- portuguese caves and gorges
+- portuguese lakes and lagoons
+- portuguese maize-based dishes
+- portuguese mountain peaks
+- portuguese mountain ranges
+- portuguese peninsulas
+- portuguese place names with trees
+- portuguese protected natural areas
+- portuguese seafood
+- portuguese waterfalls
+- protected areas in austria
+- protected areas in germany
+- protected areas in portugal
+- protected areas of armenia
+- protected areas of georgia
+- protected natural areas
+- protected natural areas in armenia
+- protected natural areas in bih
+- protected natural areas in greece
+- protected natural areas in kosovo
+- protected natural areas in latvia
+- protected natural areas in luxembourg
+- protected natural areas in malta
+- protected natural areas in moldova
+- protected natural areas in montenegro
+- protected natural areas in slovenia
+- protected natural areas in the uk
+- protected natural areas in turkey
+- protected natural areas of albania
+- protected natural areas of romania
+- reservoirs and lakes in luxembourg
+- rhine tributaries
+- ridges and uplands of malta
+- river fish eaten in bih
+- river fish eaten in serbia
+- rivers flowing into the black sea
+- rivers flowing into the caspian sea
+- rivers flowing into the north sea
+- rivers flowing through luxembourg
+- rivers in scotland and wales
+- rivers in the uk
+- rivers in the united states
+- rivers of australia
+- rivers of queensland and new south wales
+- rivers reaching the sea
+- romanian corn meal dishes
+- romanian lakes
+- romanian mountain peaks
+- romanian mountain ranges
+- romanian native dog breeds
+- romanian native livestock breeds
+- romanian steppe and limestone plants
+- romanian towns named after trees
+- romanian waterfalls
+- ríos que desembocan en el mediterráneo
+- sea fish eaten
+- sea fish eaten in portugal
+- sea fish of the black sea
+- sea shellfish and seafood
+- sea snails and shellfish
+- seafood eaten in malta
+- seafood eaten in the us
+- seine tributaries
+- serbian caves and gorges
+- serbian corn dishes
+- serbian lakes
+- serbian mountain peaks
+- serbian mountain ranges
+- serbian native livestock breeds
+- serbian place names with trees
+- serbian protected natural areas
+- serbian tributary rivers
+- shellfish and molluscs of spain
+- shellfish and seafood of iceland
+- shoreline and tidal words
+- sierras y cordilleras de españa
+- slovak corn dishes
+- slovak livestock breeds
+- slovak towns named after trees
+- slovenian caves and canyons
+- slovenian cornmeal dishes
+- slovenian hill ranges
+- slovenian lakes
+- slovenian mountain peaks
+- slovenian native livestock breeds
+- slovenian towns named after trees
+- slovenian waterfalls
+- spanish maize flour dishes
+- spanish municipalities named after trees
+- spanish native livestock breeds
+- st. lawrence river tributaries
+- swedish hills and ridges
+- swedish islands connected by bridge
+- swedish islands connected to mainland
+- swedish lakes
+- swedish mountains
+- swedish mountains and peaks
+- swedish native livestock breeds
+- swedish nature reserves
+- swedish place names with tree names
+- swedish rivers flowing into baltic
+- swedish waterfalls and rapids
+- swedish wild berries
+- swiss caves and gorges
+- swiss dog breeds
+- swiss forest trees
+- swiss forest wildlife
+- swiss freshwater fish
+- swiss lakes
+- swiss low mountain ranges
+- swiss mountain peaks
+- swiss municipalities with tree names
+- swiss native livestock breeds
+- swiss protected areas
+- swiss waterfalls
+- tidal and sea terms
+- tidal and shoreline terms
+- tidal flat and tide terms
+- tidal flats and tide terms
+- tidal islands in britain
+- tidal shoreline terms
+- tidal terms
+- tidal terms (tide, ebb, flood)
+- towns named after trees
+- towns or villages named after trees
+- traditional corn dishes
+- traditional danish dishes
+- traditional ukrainian maize dishes
+- tree species in bosnian forests
+- trees growing in estonian forests
+- trees growing in kosovo's forests
+- trees in austrian forests
+- trees in danish forests
+- trees in luxembourg forests
+- trees in norwegian place names
+- trees in swedish forests
+- trees native to iceland
+- trees of albanian forests
+- trees of american forests
+- trees of armenian forests
+- trees of belgian forests
+- trees of bulgarian forests
+- trees of croatian forests
+- trees of czech forests
+- trees of dutch forests
+- trees of finnish forests
+- trees of georgian forests
+- trees of greek forests
+- trees of hungarian forests
+- trees of irish woods
+- trees of latvian forests
+- trees of lithuanian forests
+- trees of moldovan forests
+- trees of montenegrin forests
+- trees of norwegian forests
+- trees of polish forests
+- trees of portuguese forests
+- trees of romanian forests
+- trees of serbian forests
+- trees of slovak forests
+- trees of slovenian forests
+- trees of the maltese countryside
+- trees of turkish forests
+- tributaries of the danube
+- tributaries of the danube in austria
+- tributaries of the mississippi river
+- tributaries of the rhine
+- tributaries of the sava
+- tributaries of the vardar
+- turkish cornmeal dishes
+- turkish dog breeds
+- turkish native animals
+- turkish native livestock breeds
+- turkish place names with tree names
+- turkish rivers flowing into black sea
+- typical czech trees and shrubs
+- ukrainian caves and canyons
+- ukrainian karst plateaus
+- ukrainian lakes
+- ukrainian mountain peaks
+- ukrainian mountain ranges
+- ukrainian mountains and peaks
+- ukrainian native livestock breeds
+- ukrainian peninsulas
+- ukrainian protected areas
+- ukrainian steppe and carpathian plants
+- ukrainian towns named after trees
+- ukrainian waterfalls
+- us towns named after trees
+- wadden sea terms
+- waterfalls
+- waterfalls in bih
+- waterfalls in luxembourg
+- waterfalls in turkey
+- waterfalls of armenia
+- waterfalls of georgia
+- waterfalls, springs and caves in kosovo
+- well-known lakes in austria
+- wild animals in austrian forests
+- wild animals in forests
+- wild animals in luxembourg forests
+- wild animals in polish forests
+- wild animals in swedish forests
+- wild animals living in kosovo's forests
+- wild animals of albanian forests
+- wild animals of american forests
+- wild animals of armenia
+- wild animals of belgian forests
+- wild animals of bosnian forests
+- wild animals of bulgarian forests
+- wild animals of croatian forests
+- wild animals of dutch forests
+- wild animals of estonian forests
+- wild animals of finland
+- wild animals of georgian forests
+- wild animals of greek forests
+- wild animals of hungarian forests
+- wild animals of iceland
+- wild animals of latvian forests
+- wild animals of lithuanian forests
+- wild animals of moldovan forests
+- wild animals of montenegrin forests
+- wild animals of romanian forests
+- wild animals of serbian forests
+- wild animals of slovak forests
+- wild animals of slovenian forests
+- wild animals of the forest
+- wild animals of the maltese countryside
+- wild animals of turkey
+- wild animals of turkish mountains
+- wild berries
+- wild berries and fruits
+- wild berries and hedge fruits
+- wild berries in armenia
+- wild berries in luxembourg
+- wild berries of american forests
+- wild berries of bosnia
+- wild berries of bulgarian forests
+- wild berries of estonian forests
+- wild berries of france
+- wild berries of georgia
+- wild berries of greece
+- wild berries of hungary
+- wild berries of iceland
+- wild berries of italy
+- wild berries of latvian forests
+- wild berries of lithuania
+- wild berries of norway
+- wild berries of portugal
+- wild berries of romania
+- wild berries of slovakia
+- wild berries of spain
+- wild berries of the forest
+- wild berries of the netherlands
+- wild berries of ukraine
+- wild berries with croatian names
+- wild berries with serbian names
+- wild british hedgerow berries
+- wild edible mushrooms
+- wild edible mushrooms of albania
+- wild edible mushrooms of croatia
+- wild edible mushrooms of norway
+- wild forest and hedge berries
+- wild forest animals
+- wild forest animals of czech republic
+- wild forest animals of france
+- wild forest animals of portugal
+- wild forest animals of spain
+- wild forest berries
+- wild forest berries in czech
+- wild forest fruits in moldova
+- wild fruits of albania
+- wild fruits of turkey
+- wild fruits with albanian names
+- wild herbs and fruits gathered in kosovo
+- wild mammals in danish forests
+- wild meadow flowers of czech republic
+- wild mushrooms of american forests
+- wild plants of iceland
+- wildflowers in luxembourg meadows
+- wildflowers of iceland

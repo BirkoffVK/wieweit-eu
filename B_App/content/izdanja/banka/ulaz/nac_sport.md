@@ -1,0 +1,566 @@
+# Topic bank 97-04 – NAC – area `sport`
+
+You write a bank of NEW quiz topics for the daily game "WieWeit?" ("Name …" – the player types one answer; rarer correct answers
+earn more). The bank feeds the next three editions (ed_04, ed_05, ed_06). Later a cheaper model writes the actual questions and answer
+lists from your topics, so each topic must be clear and unambiguous.
+
+**National template bank – one country.** Write each topic as a TEMPLATE with the placeholder {COUNTRY}. It must produce answers that are
+SPECIFIC to that country: test – "would a German, a French person or an American give the same answers?" → if yes, the topic is NOT national.
+Narrow, local, everyday topics are welcome (local brands, TV shows, dishes, places, customs, institutions). It must work for most of ~45
+European and American countries (big and small); mark topics that only fit some countries in the note.
+
+## Task
+Write **about 81 topics** for area `sport`, spread over its 18 subgroups below (≈ 4.5 per subgroup; more where the subgroup is rich,
+fewer where it is thin – every subgroup at least 3).
+
+Every topic:
+1. **Open category**: many correct answers (at least ~30 possible, ideally 100+); everybody knows at least 3–5. No small closed sets,
+   no trick or expert questions.
+2. **NEW**: not on the forbidden list below and not a rewording of one (also not the same kind of answers under another name).
+   Topics in your own list must not repeat each other either.
+3. Clear limits: what counts and what does not, in one short sentence.
+4. Expected difficulty: L (easy – obvious answers), M (medium), S (hard – needs knowledge, but no expert terms).
+   Aim for roughly L : M : S = 5 : 2 : 1.
+Subgroup names come from the British edition – read them as generic categories.
+
+## Output
+Write ONE file with the Write tool: `C:\B_U_26\wieweit-eu\B_App\content\izdanja\banka\izlaz\nac_sport.tsv`
+Tab-separated, header line exactly as below, one topic per line, nothing else:
+
+```
+podgrupa	tema	granice	tezina	napomena
+01.02	cities with a famous cathedral in {COUNTRY}	only cities, not villages; the cathedral must be well known	M	
+```
+- `tema` in English, 3–10 words, with {COUNTRY}; `granice` in English; `napomena` optional (e.g. "not for small countries").
+- Do not write anything else, no other files.
+
+## Subgroups of `sport`
+- 15.01 – Childhood, School & Games › School Subjects & Lessons
+- 15.02 – Childhood, School & Games › School Bag & Pencil Case
+- 15.03 – Childhood, School & Games › Board & Card Games
+- 15.04 – Childhood, School & Games › Classic Toys
+- 15.05 – Childhood, School & Games › Packed Lunch & Playground
+- 15.06 – Childhood, School & Games › Childhood Memories (1970s–2000s)
+- 18.01 – Football & the Premier League › Premier League Clubs
+- 18.02 – Football & the Premier League › Championship & League Clubs
+- 18.03 – Football & the Premier League › British Football Grounds
+- 18.04 – Football & the Premier League › World Cup Winners & National Teams
+- 18.05 – Football & the Premier League › British Football Legends
+- 18.06 – Football & the Premier League › Football Rules & Tactics
+- 19.01 – Sports & the Olympics › Summer Olympic Sports
+- 19.02 – Sports & the Olympics › Classic Winter Sports
+- 19.03 – Sports & the Olympics › Sports Equipment & Kit
+- 19.04 – Sports & the Olympics › Athletics & Swimming
+- 19.05 – Sports & the Olympics › Ball Sports Around the World
+- 19.06 – Sports & the Olympics › Motorsport, Cycling & Tennis
+
+## Forbidden – topics that already exist (509)
+- afl clubs
+- albanian football clubs
+- albanian football stadiums
+- albanian footballers abroad
+- american atp tennis players
+- american basketball players who played overseas
+- american basketball teams
+- american card games
+- american elementary school subjects
+- american female track and field athletes
+- american nursery rhymes and children's songs
+- american olympic medalists
+- american soccer clubs
+- american soccer coaches
+- american soccer players at world cups
+- american soccer players who played abroad
+- american soccer stadiums
+- armenian football clubs
+- armenian footballers abroad
+- asignaturas de primaria españolas
+- australian basketball clubs
+- australian basketball players abroad
+- australian children's songs and rhymes
+- australian female athletes
+- australian male tennis players
+- australian olympic medallists
+- australian soccer clubs
+- australian soccer players abroad
+- australian soccer stadiums
+- australian world cup soccer players
+- australian-born afl coaches
+- austrian alpine skiers
+- austrian atp tennis players
+- austrian basketball and handball players abroad
+- austrian basketball clubs
+- austrian female athletes
+- austrian football clubs
+- austrian football coaches
+- austrian football stadiums
+- austrian footballers abroad
+- austrian olympic medalists
+- austrian primary school subjects
+- austrian world cup footballers
+- azerbaijani card games
+- azerbaijani football clubs
+- azerbaijani football stadiums
+- azerbaijani school subjects
+- baku football clubs
+- baku national stadium
+- basketball clubs from bih
+- basketball clubs from kosovo
+- basketball clubs in luxembourg
+- basketball clubs in moldova
+- basketball clubs of the country
+- belgian athletes
+- belgian atp tennis players
+- belgian basketball clubs
+- belgian card games
+- belgian children's songs
+- belgian football clubs
+- belgian football coaches
+- belgian football stadiums
+- belgian footballers abroad
+- belgian olympic medallists
+- belgian primary school subjects
+- belgian world cup footballers
+- bosnian basketball or handball players who played abroad
+- bosnian counting rhymes and children's songs
+- bosnian footballers who played abroad
+- bosnian footballers who played at world cup for bih
+- bosnian tennis players who played atp tournaments
+- bosnian-born football coaches
+- boxers, wrestlers and martial artists from kosovo
+- british basketball clubs
+- british female athletes
+- british football clubs
+- british football managers
+- british footballers abroad
+- british male tennis players
+- british nursery rhymes
+- british olympic medallists
+- british primary school subjects
+- british world cup footballers
+- bulgarian atp tennis players
+- bulgarian basketball clubs
+- bulgarian female athletes
+- bulgarian football clubs
+- bulgarian football coaches
+- bulgarian football stadiums
+- bulgarian footballers who played abroad
+- bulgarian players at world cups
+- bulgarian school subjects
+- canadian atp tennis players
+- canadian basketball players abroad
+- canadian basketball teams
+- canadian card games
+- canadian female athletes
+- canadian hockey coaches
+- canadian men's world cup players
+- canadian olympic medalists
+- canadian soccer clubs
+- canadian soccer players abroad
+- canadian soccer stadiums
+- canciones infantiles españolas
+- card and board games in turkey
+- card and table games played in kosovo
+- card games
+- card games in iceland
+- card games in turkey
+- card games played in australia
+- card games played in austria
+- card games played in bih
+- card games played in britain
+- card games played in bulgaria
+- card games played in denmark
+- card games played in estonia
+- card games played in finland
+- card games played in hungary
+- card games played in latvia
+- card games played in luxembourg
+- card games played in malta
+- card games played in moldova
+- card games played in poland
+- card games played in romania
+- card games played in serbia
+- card games played in slovenia
+- card games played in sweden
+- children's riddles and songs in moldova
+- croatian atp tennis players
+- croatian basketball and handball players abroad
+- croatian basketball clubs
+- croatian card games
+- croatian children's rhymes
+- croatian fan groups
+- croatian female athletes
+- croatian football clubs
+- croatian football coaches
+- croatian football stadiums
+- croatian footballers abroad
+- croatian olympic medallists
+- croatian primary school subjects
+- croatian water polo clubs
+- croatian world cup footballers
+- czech atp tennis players
+- czech basketball and handball players abroad
+- czech basketball clubs
+- czech card games
+- czech female athletes
+- czech football clubs
+- czech football coaches
+- czech football stadiums
+- czech football ultras groups
+- czech footballers abroad
+- czech hockey clubs
+- czech nursery rhymes
+- czech olympic medalists
+- czech primary school subjects
+- czech world cup footballers
+- danish atp tennis players
+- danish atp tour tennis players
+- danish basketball clubs
+- danish children's songs and rhymes
+- danish football clubs
+- danish football coaches
+- danish football stadiums
+- danish football supporter groups
+- danish footballers abroad
+- danish handball clubs
+- danish handball players abroad
+- danish school subjects
+- danish world cup squad players
+- dutch atp tennis players
+- dutch basketball clubs
+- dutch card games
+- dutch children's songs
+- dutch female athletes
+- dutch football clubs
+- dutch football coaches
+- dutch football stadiums
+- dutch football supporter groups
+- dutch footballers abroad
+- dutch footballers at world cups
+- dutch olympic medal winners
+- dutch primary school subjects
+- estonian basketball clubs
+- estonian female athletes in track and field
+- estonian football clubs
+- estonian football coaches
+- estonian footballers who played abroad
+- estonian olympic medal winners
+- estonian school subjects with estonian names
+- european football stadiums
+- european soccer stadiums
+- famous european football stadiums
+- famous european football stadiums (outside germany)
+- fan groups from bih
+- female athletes
+- finnish basketball and volleyball players abroad
+- finnish basketball teams
+- finnish female athletes
+- finnish football clubs
+- finnish football coaches
+- finnish football stadiums
+- finnish footballers abroad
+- finnish national football team players
+- finnish nursery rhymes
+- finnish school subjects
+- finnish tennis players
+- football clubs
+- football clubs from bih
+- football clubs from kosovo
+- football clubs in luxembourg
+- football clubs in moldova
+- football clubs of the country
+- football coaches
+- football coaches from luxembourg
+- football players abroad
+- football players at world cup
+- football stadiums
+- football stadiums in armenia
+- football stadiums in bih
+- football stadiums in estonia
+- football stadiums in kosovo
+- football stadiums in luxembourg
+- football stadiums in malta
+- football stadiums in moldova
+- football stadiums in portugal
+- football stadiums of the country
+- footballers from kosovo who played abroad
+- footballers of kosovar origin who played for other national teams
+- footballers who played abroad
+- footballers who played at world cup
+- french atp tennis players
+- french basketball and handball players abroad
+- french basketball clubs
+- french card games
+- french children's songs
+- french female athletes
+- french football clubs
+- french football stadiums
+- french footballers abroad
+- french olympic medallists
+- french rugby clubs
+- french-born football coaches
+- georgian atp tennis players
+- georgian basketball clubs
+- georgian basketball players abroad
+- georgian football clubs
+- georgian football stadiums
+- georgian footballers abroad
+- georgian olympic medalists
+- georgian school subjects
+- german atp tennis players
+- german basketball clubs
+- german basketball handball players abroad
+- german card games
+- german female athletes
+- german football clubs
+- german football coaches
+- german football stadiums
+- german footballers abroad
+- german nursery rhymes and children's songs
+- german olympic medalists
+- german primary school subjects
+- german world cup footballers
+- greek atp tennis players
+- greek basketball clubs
+- greek basketball players abroad
+- greek card and board games
+- greek card games for gambling
+- greek female athletes
+- greek football clubs
+- greek football coaches
+- greek football fan groups
+- greek football stadiums
+- greek footballers abroad
+- greek olympic medalists
+- greek players at world cup
+- greek primary school subjects
+- greek water polo clubs
+- handball and basketball players
+- high schools and gymnasiums in kosovo
+- hungarian atp tennis players
+- hungarian basketball and handball clubs
+- hungarian basketball and handball players abroad
+- hungarian basketball clubs
+- hungarian fan groups
+- hungarian football clubs
+- hungarian football coaches
+- hungarian football stadiums
+- hungarian footballers who played abroad
+- hungarian olympic champions
+- hungarian school subjects
+- hungarian water polo clubs
+- hungarian women athletes
+- hungarian world cup footballers
+- icelandic basketball and handball players abroad
+- icelandic basketball clubs
+- icelandic female athletes
+- icelandic football clubs
+- icelandic football coaches
+- icelandic football stadiums
+- icelandic footballers abroad
+- icelandic lullabies and rhymes
+- icelandic world cup footballers
+- irish basketball clubs
+- irish card games
+- irish female athletes
+- irish football clubs
+- irish football managers
+- irish football stadiums
+- irish footballers abroad
+- irish male tennis players
+- irish olympic medallists
+- irish world cup footballers
+- italian atp tennis players
+- italian basketball players abroad
+- italian basketball teams
+- italian card games
+- italian children's nursery rhymes
+- italian female athletes
+- italian football clubs
+- italian football managers
+- italian football stadiums
+- italian footballers abroad
+- italian olympic medalists
+- italian school subjects
+- italian world cup players
+- juegos de cartas españoles
+- kosovar athletes who won olympic medals
+- latvian basketball and handball players abroad
+- latvian basketball clubs
+- latvian female athletes
+- latvian football clubs
+- latvian football coaches
+- latvian football stadiums
+- latvian footballers who played abroad
+- latvian primary school subjects
+- latvian school subjects
+- latvian tennis players
+- league of ireland clubs
+- lithuanian athletes abroad
+- lithuanian atp tennis players
+- lithuanian basketball clubs
+- lithuanian basketball coaches
+- lithuanian children's rhymes and songs
+- lithuanian female athletes
+- lithuanian football clubs
+- lithuanian football stadiums
+- lithuanian footballers abroad
+- lithuanian nba basketball players
+- lithuanian olympic medallists
+- lithuanian primary school subjects
+- luxembourgish olympic medallists
+- major league baseball teams
+- maltese football clubs
+- maltese school subjects
+- montenegrin basketball clubs
+- montenegrin football clubs
+- montenegrin football stadiums
+- montenegrin footballers abroad
+- montenegrin national team footballers
+- montenegrin school subjects
+- montenegrin water polo clubs
+- nfl teams
+- nhl teams
+- nrl rugby league clubs
+- olympic winter sports champions
+- players of kosovo national football team
+- polish atp tennis players
+- polish basketball and handball players
+- polish basketball clubs
+- polish children's rhymes and songs
+- polish female athletes
+- polish football clubs
+- polish football coaches
+- polish football fan groups
+- polish football stadiums
+- polish footballers abroad
+- polish olympic medalists
+- polish primary school subjects
+- portuguese athletics athletes
+- portuguese basketball clubs
+- portuguese card games
+- portuguese children's songs and rhymes
+- portuguese football clubs
+- portuguese football coaches
+- portuguese football supporter groups
+- portuguese footballers abroad
+- portuguese olympic medallists
+- portuguese primary school subjects
+- portuguese tennis players
+- portuguese water polo clubs
+- portuguese world cup players
+- primary school subjects
+- romania world cup footballers
+- romanian atp tennis players
+- romanian basketball clubs
+- romanian basketball handball players abroad
+- romanian children's rhymes and songs
+- romanian female athletes
+- romanian football clubs
+- romanian football coaches
+- romanian football stadiums
+- romanian footballers abroad
+- romanian olympic medalists
+- romanian primary school subjects
+- school subjects
+- school subjects in armenia
+- school subjects in moldova
+- school subjects specific to turkey
+- serbian atp tennis players
+- serbian basketball and handball players abroad
+- serbian basketball clubs
+- serbian children's rhymes
+- serbian fan groups
+- serbian female athletes
+- serbian football clubs
+- serbian football coaches
+- serbian football stadiums
+- serbian footballers abroad
+- serbian olympic medalists
+- serbian players at world cup
+- serbian primary school subjects
+- serbian water polo clubs
+- slovak atp tennis players
+- slovak basketball clubs
+- slovak football coaches
+- slovak football stadiums
+- slovak football ultra groups
+- slovak players at world cup
+- slovak players in foreign leagues
+- slovenian atp tennis players
+- slovenian basketball and handball players abroad
+- slovenian basketball clubs
+- slovenian fan groups
+- slovenian female athletes
+- slovenian football clubs
+- slovenian football coaches
+- slovenian football stadiums
+- slovenian footballers abroad
+- slovenian olympic medallists
+- slovenian school subjects
+- slovenian skiers and ski jumpers
+- slovenian world cup footballers
+- spanish atp tennis players
+- spanish basketball and handball players abroad
+- spanish basketball clubs
+- spanish female athletes
+- spanish football clubs
+- spanish football coaches
+- spanish football stadiums
+- spanish football ultra groups
+- spanish footballers abroad
+- spanish olympic medalists
+- spanish players at world cup
+- spanish waterpolo clubs
+- sports kosovo has competed in at the olympics
+- stadiums in moldova
+- stadiums in slovakia
+- swedish atp tennis players
+- swedish basketball and handball players abroad
+- swedish basketball clubs
+- swedish card and board games
+- swedish female athletes
+- swedish football clubs
+- swedish football coaches
+- swedish football stadiums
+- swedish footballers abroad
+- swedish nursery rhymes and children's songs
+- swedish olympic medalists
+- swedish school subjects
+- swedish world cup footballers
+- swiss athletes
+- swiss basketball and handball players abroad
+- swiss basketball clubs
+- swiss card games
+- swiss football clubs
+- swiss football coaches
+- swiss football stadiums
+- swiss footballers abroad
+- swiss olympic medallists
+- swiss tennis players
+- swiss traditional sports
+- swiss world cup players
+- tennis players
+- turkish basketball clubs
+- turkish basketball players abroad
+- turkish female athletes
+- turkish football clubs
+- turkish football coaches
+- turkish football stadiums
+- turkish football ultras groups
+- turkish footballers abroad
+- turkish olympic medalists
+- turkish water polo clubs
+- turkish world cup players
+- uk football stadiums
+- ukrainian atp tennis players
+- ukrainian basketball clubs
+- ukrainian children's rhymes and lullabies
+- ukrainian female athletes
+- ukrainian football clubs
+- ukrainian football coaches
+- ukrainian football fan groups
+- ukrainian football stadiums
+- ukrainian footballers abroad
+- ukrainian olympic medalists
+- ukrainian world cup footballers

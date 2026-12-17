@@ -9,7 +9,7 @@ function Balken({ z }: { z: BaumZeile }) {
   return (
     <>
       <span className="bb-name">
-        <KategorieIkona kod={z.key} groesse={18} />
+        <KategorieIkona kod={z.key} groesse={24} />
         {z.name}
       </span>
       <span className="bb-spur" aria-hidden>

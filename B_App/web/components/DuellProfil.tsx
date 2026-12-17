@@ -110,7 +110,7 @@ function ThemaZeile({ x, themaText }: { x: DuellThemaStat; themaText: ThemaText 
   return (
     <li className="dp-thema" title={t("duell.st_thema_title", { r: x.r, n: x.n })}>
       <span className="dp-thema-name">
-        <KategorieIkona kod={x.bereich} groesse={18} />
+        <KategorieIkona kod={x.bereich} groesse={24} />
         {themaText(x.bereich)}
       </span>
       <span className="dp-thema-balken" aria-hidden>

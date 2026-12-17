@@ -4,10 +4,9 @@
 // (glavne igre igrača), ✓ = danas odvoženo. Stari izbornik: B_App/_tmp/liga_wahl_alt/LigaWahl.tsx.
 // Odabir šalje LIGA_EVENT – Spiel.tsx učita ligu i iznova složi igru (bez ponovnog učitavanja stranice).
 import { useEffect, useState } from "react";
-import { LIGA_EVENT, LIGEN, SPIEL_ID, ligaInfo, ligaName, meineSpiele } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, SPIEL_ID, igraKratko, ligaInfo, ligaName, meineSpiele } from "@/lib/liga";
 import { fahrgastOeffnen } from "./Konto";
 import { SpielZnak } from "./SpielZnak";
-import { landName } from "@/lib/regionen";
 import { prozText } from "@/lib/spieldaten";
 import { heutigerTagFuer, speicherKeyFuer } from "./spiel/allgemein";
 import { SERVER_AKTIV, meineFahrten } from "@/lib/server";
@@ -80,7 +79,7 @@ export function LigaLeiste({ titel = false }: { titel?: boolean }) {
         {karten.map((s) => {
           const an = s.id === SPIEL_ID;
           const st = stand(s.id, s.start);
-          const name = s.karta ? landName(s.karta) : ligaName(s);
+          const name = igraKratko(s);
           return (
             <button
               key={s.id}

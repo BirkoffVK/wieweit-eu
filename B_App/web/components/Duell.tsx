@@ -1041,7 +1041,7 @@ function RundenTabelle({ d }: { d: DuellDetail }) {
             </span>
             <span className="duell-r-mitte">
               <span className="leise klein">{t("duell.runde_n", { n: i + 1 })}</span>
-              <span className="klein">{r ? <BereichMitIkona b={r.bereich} groesse={18} /> : "–"}</span>
+              <span className="klein">{r ? <BereichMitIkona b={r.bereich} groesse={24} /> : "–"}</span>
             </span>
             <span className="duell-r-punkte rechts" aria-label={t("duell.antworten_gegner")}>
               {punkte(r ? r.gegner : [], r?.n).map((p, k) => (

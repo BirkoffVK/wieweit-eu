@@ -127,8 +127,9 @@
       trag.className = "trag";
       g.appendChild(trag);
       g.appendChild(svg(36, 15, "0 0 28 12",
-        '<path class="trup" d="M1 6 L4 5 L10 5 L14 0.5 L16.5 0.5 L14.5 5 L23 5 C26 5 27.5 5.6 27.5 6 C27.5 6.4 26 7 23 7 L14.5 7 L16.5 11.5 L14 11.5 L10 7 L4 7Z"/>' +
-        '<circle class="sv" cx="15.5" cy="1.2" r="1"/><circle class="sv bijelo" cx="2" cy="6" r="0.9"/>'));
+        // nos desno (crtež gleda nadesno, krila zakošena unatrag); let nalijevo zrcali .pz-akter.lijevo .pz-lik
+        '<path class="trup" d="M27 6 L24 5 L18 5 L14 0.5 L11.5 0.5 L13.5 5 L5 5 C2 5 0.5 5.6 0.5 6 C0.5 6.4 2 7 5 7 L13.5 7 L11.5 11.5 L14 11.5 L18 7 L24 7Z"/>' +
+        '<circle class="sv" cx="12.5" cy="1.2" r="1"/><circle class="sv bijelo" cx="1.5" cy="6" r="0.9"/>'));
       akter(g, { sirina: 36, visina: 15, y: os([2, 3, 5], 15), t: rnd(42, 58), amp: 1, per: 6, dy: -rnd(5, 25) });
     },
     sismisi: function () {

@@ -13,9 +13,8 @@ import { fahrtFaktor, kmFuer, type Ende } from "@/lib/fahrt";
 import { ergebnisseLaden } from "@/lib/speicher";
 import { SERVER_AKTIV, datumFuerTag } from "@/lib/server";
 import { D, DE_KM2, FM, ST, kmText, prozText } from "@/lib/spieldaten";
-import { LIGA_EVENT, L, ligaName } from "@/lib/liga";
+import { LIGA_EVENT, L, igraKratko } from "@/lib/liga";
 import { SpielZnak } from "../SpielZnak";
-import { landName } from "@/lib/regionen";
 import { ANSICHT_EVENT, KontoBox } from "../Konto";
 import { LigaLeiste, useOffeneLigenHeute } from "../LigaWahl";
 import { LEER, REPLAY_SCHRITT_MS, TAG_EVENT, heutigerTag, neueFelder, segmenteAus, useTestmodus, type Speicher } from "./allgemein";
@@ -52,7 +51,7 @@ function NochLust({ aktiv, zuHeute }: { aktiv: boolean; zuHeute: boolean }) {
       <div className="zeile duell-zeile" data-vodic="duell">
         {naechste && (
           <button className="knopf haupt gross" data-vodic="naechste" onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: naechste.id }))}>
-            {tx("bilanz.naechste_fahrt", { znak: <SpielZnak key="z" s={naechste} />, naziv: naechste.karta ? landName(naechste.karta) : ligaName(naechste) })}
+            {tx("bilanz.naechste_fahrt", { znak: <SpielZnak key="z" s={naechste} />, naziv: igraKratko(naechste) })}
           </button>
         )}
         <DuellStartenKnopf aktiv={aktiv} haupt={!naechste} />

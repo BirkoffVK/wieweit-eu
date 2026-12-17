@@ -54,7 +54,8 @@ export async function rutenSlozen(karta: string, od: string, dana: number, prega
 
 // 16. 12. 2026 (Kresimir): isti dio u čarobnjaku Nova karta (korak Rute), čarobnjaku lige (korak Rute) i Inhalte › Rute – onChange osvježi čarobnjak.
 // 95-01: dva gumba – „Obriši rute“ (admin_rute_obrisati) i „Složi rute“ (rutenSlozen).
-export function RutenDerKarte({ karta, naziv, onChange }: { karta: string; naziv?: string; onChange?: () => void }) {
+// 96-13b: plan = zemlja nacionalne lige koja vozi na karti IR lige (MT na IR-APEN) – mreža s karte, plan, popis i brisanje ruta zemlje
+export function RutenDerKarte({ karta, plan = karta, naziv, onChange }: { karta: string; plan?: string; naziv?: string; onChange?: () => void }) {
   const [rute, setRute] = useState<Ruta[] | null>(null);
   const [stanje, setStanje] = useState<Stanje | null>(null);
   const [regeln, setRegeln] = useState<Regeln | null>(null);
@@ -70,17 +71,17 @@ export function RutenDerKarte({ karta, naziv, onChange }: { karta: string; naziv
   const [ansicht, setAnsicht] = useState<Ruta | null>(null); // postojeća ruta na karti
 
   const laden = useCallback(() => {
-    rpc<Ruta[]>("admin_rute", { p_karta: karta })
+    rpc<Ruta[]>("admin_rute", { p_karta: plan })
       .then((r) => setRute(r ?? []))
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
-    rpc<Stanje>("admin_rute_stanje", { p_karta: karta })
+    rpc<Stanje>("admin_rute_stanje", { p_karta: plan })
       .then((s) => {
         setStanje(s);
         // zadano: dan nakon zadnjeg u planu (ne prije danas), inače danas
         setOd((x) => x || (s.plan_do && s.plan_do >= s.heute ? plus(s.plan_do, 1) : s.heute));
       })
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
-  }, [karta]);
+  }, [plan]);
   useEffect(() => {
     setRute(null);
     setStanje(null);
@@ -101,7 +102,7 @@ export function RutenDerKarte({ karta, naziv, onChange }: { karta: string; naziv
     setLaeuft(true);
     setMeldung(null);
     try {
-      const r = await rpc<{ rute: number; dana: number }>("admin_rute_obrisati", { p_karta: karta });
+      const r = await rpc<{ rute: number; dana: number }>("admin_rute_obrisati", { p_karta: plan });
       setMeldung({ text: t("admin.rt_loeschen_ok", { rute: fmtZahl(r.rute), dana: fmtZahl(r.dana) }) });
       laden();
       onChange?.();
@@ -117,7 +118,7 @@ export function RutenDerKarte({ karta, naziv, onChange }: { karta: string; naziv
     setLaeuft(true);
     setMeldung(null);
     try {
-      const r = await rutenSlozen(karta, od, dana, pregazi, (n, von) => setMeldung({ text: t("admin.rt_erzeugen_laeuft", { n: fmtZahl(n), von: fmtZahl(von) }) }));
+      const r = await rutenSlozen(plan, od, dana, pregazi, (n, von) => setMeldung({ text: t("admin.rt_erzeugen_laeuft", { n: fmtZahl(n), von: fmtZahl(von) }) }));
       setMeldung({ text: r.neu ? t("admin.rt_erzeugt", { n: fmtZahl(r.neu), von: r.kodovi[0] ?? "", bis: r.kodovi.at(-1) ?? "" }) : t("admin.rt_erzeugt_nichts") });
       laden();
       onChange?.();

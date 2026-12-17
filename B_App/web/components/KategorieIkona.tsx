@@ -7,7 +7,7 @@ import { kategorienLaden } from "@/lib/liga";
 
 let BEKANNT: Set<string> | null = null;
 
-export function KategorieIkona({ kod, groesse = 22 }: { kod: string | null | undefined; groesse?: number }) {
+export function KategorieIkona({ kod, groesse = 30 }: { kod: string | null | undefined; groesse?: number }) {
   const [mit, setMit] = useState<Set<string> | null>(BEKANNT);
   const [fehler, setFehler] = useState(false);
   useEffect(() => {

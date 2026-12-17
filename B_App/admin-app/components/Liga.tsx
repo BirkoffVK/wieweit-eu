@@ -129,6 +129,8 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
   const [ir, setIr] = useState<string | null>(null); // nac: izabrana IR liga ("" = bez IR lige)
   const irOd = (k: string) => irZemlje.find((r) => r.zemlje.includes(k))?.sifra ?? "";
   const vidljive = vrsta === "nac" && ir !== null ? lige.filter((k) => irOd(k) === ir) : lige;
+  const [voznja, setVoznja] = useState<string | null>(null); // 96-13: nac – karta IR lige na kojoj liga vozi (null = vlastita)
+  const kartaIgre = voznja ?? karta;
   const [korak, setKorak] = useKorak(koraci.length);
   const [ks, setKs] = useState<KartaSp | null>(null);
   const [iz, setIz] = useState<LigaIzvori | null>(null);
@@ -163,14 +165,20 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
 
   const laden = useCallback(
     async (k: string) => {
+      // 96-13: nacionalna liga male zemlje vozi na karti IR lige (karte.nac_karta) – karta, rute i igra s te karte (igre.zemlja = k)
+      const nk =
+        vrsta === "nac" ? (((await sb().from("karte").select("nac_karta").eq("kod", k).maybeSingle()).data as { nac_karta: string | null } | null)?.nac_karta ?? null) : null;
+      let q = sb().from("igre").select("kod, naziv, kurz, jezik, aktiv, quellen, prvi_dan_nr").eq("karta", nk ?? k).eq("razina", vrsta);
+      if (nk) q = q.eq("zemlja", k);
       const [a, b, c, d] = await Promise.all([
-        rpc<KartaSp>("admin_karta_spremnost", { p_karta: k }),
+        rpc<KartaSp>("admin_karta_spremnost", { p_karta: nk ?? k }),
         rpc<LigaIzvori>("admin_liga_izvori", { p_vrsta: vrsta, p_liga: k }),
-        sb().from("igre").select("kod, naziv, kurz, jezik, aktiv, quellen, prvi_dan_nr").eq("karta", k).eq("razina", vrsta).order("nr").limit(1),
+        q.order("nr").limit(1),
         vrsta === "ko" ? rpc<Plan>("admin_zajednicki_plan") : Promise.resolve(null),
       ]);
       if (c.error) throw new Error(c.error.message);
       const g = ((c.data ?? []) as Igra[])[0] ?? null;
+      setVoznja(nk);
       setKs(a);
       setIz(b);
       setIgra(g);
@@ -259,6 +267,13 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
       return null;
     });
   }
+
+  // ---- karta vožnje (nac, 96-13)
+  const voznjaSetzen = (nk: string) =>
+    radnja(async () => {
+      await rpc("admin_karta_nac_karta", { p_karta: karta, p_nac: nk || null });
+      return null;
+    });
 
   // ---- odobrenje
   const odobri = (lista: Izvor[], da: boolean) =>
@@ -441,8 +456,20 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
               jeziciBezTeksta.length ? t("admin.lg_ka_tekstovi_fali", { liste: jeziciBezTeksta.join(", ") }) : t("admin.lg_ka_tekstovi", { n: fmtZahl(jeziciKarte.length) }),
             )}
             <li>
-              <Link href={`/carobnjaci/karta/?karta=${karta}`}>{t("admin.lg_ka_link")}</Link>
+              <Link href={`/carobnjaci/karta/?karta=${kartaIgre}`}>{t("admin.lg_ka_link")}</Link>
             </li>
+            {vrsta === "nac" && irOd(karta) && (
+              <li className="a-werkzeuge">
+                <label>
+                  <span>{t("admin.lg_ka_voznja")}</span>{" "}
+                  <select value={voznja ?? ""} disabled={laeuft} onChange={(e) => voznjaSetzen(e.target.value)}>
+                    <option value="">{t("admin.lg_ka_vlastita", { karta })}</option>
+                    <option value={irOd(karta)}>{irOd(karta)}</option>
+                  </select>
+                </label>
+                <Tipp text={t("admin.lg_ka_voznja_tipp")} label={t("tipp.was_ist", { name: t("admin.lg_ka_voznja") })} />
+              </li>
+            )}
           </ul>
         );
       case "dopuna":
@@ -529,7 +556,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
         return <ZajednickiPlan onPromjena={osvjezi} />;
       case "rute":
         // 95-01: rute su karte (ne igre) – isti dio kao Nova karta i Inhalte › Rute
-        return <RutenDerKarte key={karta} karta={karta} onChange={osvjezi} />;
+        return <RutenDerKarte key={`${kartaIgre}|${karta}`} karta={kartaIgre} plan={karta} onChange={osvjezi} />;
       case "paketi":
         return bezIgre ? (
           bezIgreHinweis
