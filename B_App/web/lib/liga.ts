@@ -15,7 +15,7 @@ import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 import { landName } from "./regionen";
 
-import { PSEUDO, intlSprache, spracheSetzen, sprachName, t } from "./texte";
+import { PSEUDO, intlCode, intlSprache, spracheSetzen, sprachKurzName, sprachName, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -270,6 +270,18 @@ export const ligaName = (s: SpielInfo | undefined) => {
   // 80-02: ch → chd (švicarski njemački); „ch“ ostaje dok baza nije prepisana (80-03)
   const jezik = ["at", "ch", "chd"].includes(s.jezik ?? "") ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
   return `${landName(s.karta)} - ${jezik}`;
+};
+// 17. 12. 2026 (Kresimir): izbornik igara gore desno – naziv zemlje NA JEZIKU TE IGRE (Ελλάδα, Hrvatska, Deutschland), ne preveden na jezik
+// sučelja: igrač prepozna svoju zemlju i jezik i kad ne razumije trenutno sučelje (kao izbor jezika u ozbiljnim aplikacijama).
+// Zemlje s više jezika: „Suisse - Français“. Interrail i kontinent kao ligaName.
+export const ligaNameIzvorno = (s: SpielInfo | undefined) => {
+  if (!s?.karta || !/^[A-Z]{2}$/.test(s.karta)) return ligaName(s);
+  const sprache = s.sprache ?? "de-DE";
+  let land = s.karta;
+  try {
+    land = new Intl.DisplayNames([intlCode(sprache)], { type: "region" }).of(s.karta) ?? s.karta;
+  } catch {}
+  return VISE_JEZIKA.has(s.karta) ? `${land} - ${sprachKurzName(sprache)}` : land;
 };
 
 // liga iz adrese: ?liga=<id>; inače glavna igra – 78-00h2: radi za svaku putanju karte iz popisa igara (/at/ …), tek nakon igrenListeLaden()

@@ -155,9 +155,100 @@ a.sponsor:hover .sp-name, a.sponsor:focus-visible .sp-name { text-decoration: un
 [data-theme="dunkel"] .pz-land { fill: color-mix(in srgb, var(--pz-a) 14%, var(--pz-bg)); stroke: color-mix(in srgb, var(--pz-a) 45%, var(--pz-bg)); }
 [data-theme="dunkel"] .pz-kante { stroke: color-mix(in srgb, var(--pz-a) 50%, var(--pz-bg)); }
 @media (prefers-reduced-motion: reduce) { .pz-krajolik { transition: none; } }
-@media print { .pozadina { display: none; } }
+@media print { .pozadina, .pz-zivot { display: none; } }
 html:has(> body > .pozadina) { background: var(--bg); }
 body:has(> .pozadina) { background: transparent; }
+
+/* 17. 12. 2026 (Kresimir, smjer A „nebo i dubina“ + malo života): nebo iza krajolika – svijetla tema dan (plavo gore, toplo na obzoru, sjaj zemlje),
+   tamna noć (crno → tamnoplavo, nepomične zvijezde + nekoliko koje trepere). Stalno: oblaci danju, treperenje noću (samo opacity/transform).
+   Povremeno (30–60 s): ptice, leptiri, avion danju; šišmiši, zvijezda padalica, avion noću – public/pozadina-zivot.js, sloj .pz-zivot (izvan .pozadina,
+   da ne ulazi u spremljenu pozadinu za Worker). Bez animacije (Putnik: data-anim="0" / sustav „manje kretanja“) sve stoji. */
+.pz-nebo { position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 42% at 50% 100%, color-mix(in srgb, var(--pz-a) 13%, transparent), transparent 72%),
+    linear-gradient(to bottom, color-mix(in srgb, #8FC3DC 34%, var(--pz-bg)) 0%, color-mix(in srgb, #8FC3DC 12%, var(--pz-bg)) 32%, var(--pz-bg) 58%, color-mix(in srgb, #F4D9A8 32%, var(--pz-bg)) 100%); }
+.pz-nebo::after { content: ""; position: absolute; left: 0; right: 0; bottom: clamp(40px, 9vh, 110px); height: 26vh;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, #fff 40%, transparent)); }
+[data-theme="dunkel"] .pz-nebo {
+  background:
+    radial-gradient(1px 1px at 8% 12%, #fff9 99%, transparent), radial-gradient(1px 1px at 19% 31%, #fff6 99%, transparent),
+    radial-gradient(1.4px 1.4px at 27% 7%, #fffa 99%, transparent), radial-gradient(1px 1px at 36% 22%, #fff5 99%, transparent),
+    radial-gradient(1px 1px at 44% 40%, #fff4 99%, transparent), radial-gradient(1.4px 1.4px at 52% 15%, #fff8 99%, transparent),
+    radial-gradient(1px 1px at 61% 33%, #fff5 99%, transparent), radial-gradient(1px 1px at 69% 9%, #fff7 99%, transparent),
+    radial-gradient(1.4px 1.4px at 78% 26%, #fff8 99%, transparent), radial-gradient(1px 1px at 86% 44%, #fff4 99%, transparent),
+    radial-gradient(1px 1px at 93% 17%, #fff7 99%, transparent), radial-gradient(1px 1px at 13% 48%, #fff3 99%, transparent),
+    radial-gradient(1px 1px at 57% 52%, #fff3 99%, transparent), radial-gradient(1px 1px at 74% 55%, #fff3 99%, transparent),
+    radial-gradient(120% 40% at 50% 100%, color-mix(in srgb, var(--pz-a) 17%, transparent), transparent 72%),
+    linear-gradient(to bottom, #04060B 0%, #080C14 42%, #0F1828 100%); }
+[data-theme="dunkel"] .pz-nebo::after { background: linear-gradient(to bottom, transparent, color-mix(in srgb, #2A3B5C 35%, transparent)); }
+/* zvijezde koje trepere (samo noć) */
+.pz-zv { display: none; position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px 1px #fff8;
+  animation: pz-trepni 4s ease-in-out infinite; }
+[data-theme="dunkel"] .pz-zv { display: block; }
+.pz-zv::before, .pz-zv::after { content: ""; position: absolute; left: 50%; top: 50%; background: linear-gradient(to right, transparent, #fffc, transparent); }
+.pz-zv::before { width: 12px; height: 1px; transform: translate(-50%, -50%); }
+.pz-zv::after { width: 1px; height: 12px; transform: translate(-50%, -50%); background: linear-gradient(to bottom, transparent, #fffc, transparent); }
+.pz-zv:nth-of-type(1) { left: 14%; top: 9%; animation-duration: 3.6s; }
+.pz-zv:nth-of-type(2) { left: 33%; top: 27%; animation-duration: 5.2s; animation-delay: -1.3s; }
+.pz-zv:nth-of-type(3) { left: 48%; top: 6%; animation-duration: 4.4s; animation-delay: -2.7s; }
+.pz-zv:nth-of-type(4) { left: 66%; top: 19%; animation-duration: 6s; animation-delay: -0.6s; }
+.pz-zv:nth-of-type(5) { left: 82%; top: 8%; animation-duration: 4.8s; animation-delay: -3.4s; }
+.pz-zv:nth-of-type(6) { left: 91%; top: 34%; animation-duration: 5.6s; animation-delay: -2s; }
+@keyframes pz-trepni { 0%, 100% { opacity: 0.25; transform: scale(0.6); } 45% { opacity: 1; transform: scale(1); } 55% { opacity: 0.9; transform: scale(1.1); } }
+/* oblaci (samo dan): polagano plove slijeva nadesno, krug ≈ 3–4 min; bez animacije stoje na --x */
+.pz-oblak { position: absolute; left: var(--x); top: var(--y); width: 220px; height: 54px; opacity: 0.85;
+  background: radial-gradient(closest-side, #fffd, #fff0) 0 14px / 120px 40px no-repeat, radial-gradient(closest-side, #fffe, #fff0) 60px 0 / 110px 54px no-repeat,
+    radial-gradient(closest-side, #fffd, #fff0) 110px 12px / 110px 42px no-repeat;
+  animation: pz-plovi var(--t) linear infinite; animation-delay: var(--d); }
+.pz-oblak:nth-of-type(1) { --x: 12vw; --y: 9vh; --t: 210s; --d: -40s; }
+.pz-oblak:nth-of-type(2) { --x: 58vw; --y: 22vh; --t: 260s; --d: -150s; opacity: 0.6; }
+[data-theme="dunkel"] .pz-oblak { display: none; }
+@keyframes pz-plovi { from { transform: translateX(calc(-1 * var(--x) - 240px)); } to { transform: translateX(calc(100vw - var(--x) + 20px)); } }
+
+/* povremeni prolasci (public/pozadina-zivot.js): vanjski element putuje (--x0/--y0 → --x1/--y1), .pz-val njiše gore-dolje, .pz-lik okreće smjer */
+.pz-zivot { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.pz-akter { position: absolute; left: 0; top: 0; will-change: transform; animation: pz-preko var(--t) linear forwards; }
+@keyframes pz-preko { from { transform: translate(var(--x0), var(--y0)); } to { transform: translate(var(--x1), var(--y1)); } }
+.pz-val { animation: pz-val var(--v, 3s) ease-in-out infinite alternate; }
+@keyframes pz-val { from { transform: translateY(calc(-1 * var(--a, 8px))); } to { transform: translateY(var(--a, 8px)); } }
+.pz-akter.lijevo .pz-lik { transform: scaleX(-1); }
+.pz-lik { position: relative; display: block; }
+.pz-lik svg { display: block; overflow: visible; }
+/* ptica: krila mašu (scaleY oko tijela) */
+.pz-ptica { position: absolute; }
+.pz-ptica path { fill: none; stroke: color-mix(in srgb, var(--tinte) 55%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  transform-box: view-box; transform-origin: 11px 6px; animation: pz-mah 0.45s ease-in-out infinite alternate; }
+@keyframes pz-mah { to { transform: scaleY(-0.55); } }
+/* leptir: krila se sklapaju prema tijelu */
+.pz-leptir .krila { transform-box: view-box; transform-origin: 8px 7px; animation: pz-sklopi 0.16s ease-in-out infinite alternate; }
+.pz-leptir .krila path { fill: var(--lb, var(--pz-a)); }
+.pz-leptir .krila path + path { fill: color-mix(in srgb, var(--lb, var(--pz-a)) 70%, #fff); }
+.pz-leptir .tijelo { stroke: color-mix(in srgb, var(--tinte) 70%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+@keyframes pz-sklopi { to { transform: scaleX(0.2); } }
+/* avion: obris, bijeli trag danju, trepćuća svjetla (noću jasnija) */
+.pz-avion .trup { fill: color-mix(in srgb, var(--tinte) 42%, transparent); }
+.pz-avion .trag { position: absolute; right: 100%; top: 5px; width: 34vw; max-width: 340px; height: 2px; border-radius: 2px;
+  background: linear-gradient(to left, color-mix(in srgb, #fff 85%, transparent), transparent); }
+.pz-avion .sv { fill: #E84545; animation: pz-bljesak 1.3s steps(1) infinite; }
+.pz-avion .sv.bijelo { fill: #fff; animation-delay: 0.65s; }
+[data-theme="dunkel"] .pz-avion .trup { fill: color-mix(in srgb, #fff 10%, transparent); }
+[data-theme="dunkel"] .pz-avion .trag { display: none; }
+[data-theme="dunkel"] .pz-avion .sv { filter: drop-shadow(0 0 2px currentColor); }
+@keyframes pz-bljesak { 0% { opacity: 1; } 14% { opacity: 0; } }
+/* šišmiš: brzi zamah, cik-cak let */
+.pz-sismis { position: absolute; }
+.pz-sismis path { fill: color-mix(in srgb, var(--leise) 55%, #000); transform-box: view-box; transform-origin: 10px 5px; animation: pz-mah-s 0.13s ease-in-out infinite alternate; }
+@keyframes pz-mah-s { to { transform: scaleY(-0.6) scaleX(0.85); } }
+/* zvijezda padalica: svijetla glava dolje lijevo, rep gore desno */
+.pz-padalica { position: absolute; left: 0; top: 0; width: 150px; height: 2px; border-radius: 2px; transform-origin: 0 50%;
+  background: linear-gradient(to right, #fff, color-mix(in srgb, #BFD8FF 50%, transparent) 30%, transparent); box-shadow: 0 0 6px #fff8;
+  animation: pz-pada 1.2s ease-out forwards; }
+@keyframes pz-pada {
+  0% { opacity: 0; transform: translate(var(--x0), var(--y0)) rotate(-26.5deg) scaleX(0.2); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x0) - 320px), calc(var(--y0) + 160px)) rotate(-26.5deg) scaleX(1); } }
+.pozadina[data-anim="0"] *, .pozadina[data-anim="0"] *::before, .pozadina[data-anim="0"] *::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .pozadina *, .pz-zivot { animation: none !important; } .pz-zivot { display: none; } }
 /* 89: zastave zemalja (emoji) na Windowsu – font samo za znakove zastava (unicode-range), s naše domene; igra i Worker (kopf.css). Licenca: public/fonts/TwemojiCountryFlags-LICENSE.txt */
 @font-face { font-family: "Twemoji Country Flags"; src: url("/fonts/TwemojiCountryFlags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F; font-display: swap; }
 html body, html body select, html body button, html body input { font-family: "Twemoji Country Flags", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }

@@ -6,7 +6,7 @@ import { D, SPIEL_ID } from "@/lib/spieldaten";
 import { useSponsoren } from "@/lib/sponsoren";
 import { tagAnzeige } from "@/lib/server";
 import { useEffect, useState } from "react";
-import { LIGA_EVENT, MEINE_SPIELE_EVENT, alleSpiele, ligaName, meineSpiele, startPfad } from "@/lib/liga";
+import { LIGA_EVENT, MEINE_SPIELE_EVENT, alleSpiele, ligaName, ligaNameIzvorno, meineSpiele, startPfad } from "@/lib/liga";
 
 import { SpielZnak } from "./SpielZnak";
 import { SpielOptionen } from "./SpielOptionen";
@@ -80,7 +80,7 @@ export function SpielFlaggen() {
             onChange={(e) => e.target.value && window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: e.target.value }))}
           >
             <option value="">{t("kopf.alle_spiele")}</option>
-            <SpielOptionen liste={alle} name={ligaName} aus={(s) => startPfad() === s.pfad} />
+            <SpielOptionen liste={alle} name={ligaNameIzvorno} aus={(s) => startPfad() === s.pfad} />
           </select>
         </label>
       )}

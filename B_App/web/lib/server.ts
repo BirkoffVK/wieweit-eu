@@ -1337,7 +1337,7 @@ export type MeineStatistik = {
   tageszeit?: { morgen: number; mittag: number; abend: number; nacht: number };
   dauer_s?: number | null;
   beste?: { d: string; spiel: string; von: string; nach: string; km: number; proz: number }[];
-  karte_info?: { spiel: string; proz: number; bahnhoefe: number; bahnhoefe_alle: number; laender: { bl: string; proz: number }[]; von: { id: string; n: number }[]; nach: { id: string; n: number }[] };
+  karte_info?: { spiel: string; proz: number; bahnhoefe: number; bahnhoefe_alle: number; laender: { bl: string; name?: string | null; proz: number }[]; /* 96-10: name = službena regija (IR karte) */ von: { id: string; n: number }[]; nach: { id: string; n: number }[] };
   serien?: { von: string; bis: string; tage: number }[];
   blitz?: { d: string; spiel: string; von: string; nach: string }[];
   verlauf?: { woche: string; ich: number; alle: number | null }[];

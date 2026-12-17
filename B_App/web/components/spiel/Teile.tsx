@@ -60,8 +60,11 @@ export function KartenRahmen(props: {
   klasse?: string; // dodatna klasa okvira (npr. bilanz-karte: na mobitelu niža karta)
   verdeckt?: boolean; // Sprint 60: tijekom vožnje trasa samo do vlaka (cilj na kraju)
   nah?: number; // 69: blizak zum za „folgt“ (visina isječka u jedinicama karte, oblik kao okvir) – vozilo / logo partnera vidljivi
+  hand?: boolean; // 96-09: pan i zoom (samo kad vožnja nije u tijeku)
+  auto?: boolean;
+  onHand?: (aktiv: boolean) => void;
 }) {
-  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse, verdeckt, nah } = props;
+  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse, verdeckt, nah, hand, auto, onHand } = props;
   return (
     <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
       {/* 56-02 (odluka Kresimira 2. 12. 2026): „cijela trasa“ = kadar zumiran na trasu (kao dnevni trokut), ne cijela Njemačka */}
@@ -79,6 +82,9 @@ export function KartenRahmen(props: {
         fuellen={mini}
         verdeckt={verdeckt}
         nah={nah}
+        hand={hand}
+        auto={auto}
+        onHand={onHand}
       />
       {extra}
       <div className="k-ortsschild">

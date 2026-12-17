@@ -22,7 +22,10 @@ REG = {'apen': ('it-APEN', 'it', ['it', 'chi'], 'Italia, San Marino, Città del 
        'frmc': ('fr-FRMC', 'fr', ['fr', 'chf'], 'en France, à Monaco et en Suisse romande'),
        'brit': ('en-BRIT', 'en', ['en'], 'the United Kingdom and Ireland'),
        'benelux': ('nl-BENELUX', 'nl', ['nl', 'fr', 'de', 'lb'], 'Nederland, België en Luxemburg'),
+       'jie': ('ro-JIE', 'ro', ['ro', 'bg', 'el', 'sq'], 'România, Republica Moldova, Bulgaria, Grecia și Albania'),
        'nord': ('sv-NORD', 'sv', ['sv', 'nb', 'da', 'fi', 'is', 'et', 'lv', 'lt'], 'Sverige, Norge, Danmark, Finland, Island, Estland, Lettland och Litauen'),
+       'istok_az': ('az-ISTOK', 'az', ['az', 'ka', 'hy'], 'Azərbaycan, Gürcüstan və Ermənistan'),
+       'simplon': ('tr-SIMPLON', 'tr', ['tr', 'de', 'at', 'fr', 'nl'], "Türkiye ve Almanya, Avusturya, Hollanda, Belçika ile Fransa'daki Türk toplumu"),
        'v4': ('pl-V4', 'pl', ['pl'], 'Polsce, Czechach, na Słowacji, na Węgrzech i na Ukrainie')}   # sr/bs/sl/mk/sq: pv s hr u prijevod_ir.py sql   # chf/chi: pv s de u prijevod_ir.py sql
 cmd, reg = sys.argv[1], sys.argv[2]
 zg, jez, jezici, podrucje = REG[reg]
@@ -99,6 +102,27 @@ Uppskatta för VARJE svar på listan hur många procent av dessa 100 personer so
 - Bedöm varje svar för sig (en person kan skriva flera svar; summan behöver INTE bli 100).
 - Tänk på vanliga människor i hela regionen (alla åtta länder), inte på experter. Ett korrekt men okänt svar får ett lågt värde och utesluts inte.
 Format: en rad per svar, exakt «nummer<TAB>procent», i samma ordning, utan annan text. Använd punkt som decimaltecken."""
+SUSTAV_RO = f"""Cunoști foarte bine cultura generală și cultura populară din {podrucje}.
+Pentru un quiz: la întrebarea dată, 100 de adulți din regiune scriu liber toate răspunsurile care le vin în minte (câteva minute).
+Estimează pentru FIECARE răspuns din listă câte procente din cei 100 ar scrie exact acel răspuns.
+- Scală de la 0 la 100. Răspunsuri evidente, foarte cunoscute: 50–95. Cunoscute de mulți: 10–50. Cunoscute de puțini: 1–10. Doar pentru experți sau foarte rare: sub 1, în pași de 0,1 (0.1 – 0.9). Niciodată negativ.
+- Evaluează fiecare răspuns separat (o persoană poate scrie mai multe răspunsuri; suma NU trebuie să fie 100).
+- Gândește-te la oameni obișnuiți din toată regiunea (toate cele cinci țări), nu la experți. Un răspuns corect dar puțin cunoscut primește o valoare mică și nu este exclus.
+Format: un rând pe răspuns, exact «număr<TAB>procent», în aceeași ordine, fără alt text. Folosește punctul ca separator zecimal."""
+SUSTAV_AZ = f"""Sən {podrucje} üzrə gündəlik bilikləri və populyar mədəniyyəti çox yaxşı bilirsən.
+Viktorina üçün: verilmiş suala regiondan 100 yetkin insan ağlına gələn bütün cavabları sərbəst yazır (bir neçə dəqiqə vaxt).
+Siyahıdakı HƏR cavab üçün bu 100 nəfərdən neçə faizinin məhz həmin cavabı yazacağını təxmin et.
+- Şkala 0-dan 100-ə qədər. Aşkar, çox məşhur cavablar: 50–95. Çoxlarına məlum: 10–50. Azlarına məlum: 1–10. Yalnız mütəxəssislər üçün və ya çox nadir: 1-dən aşağı, 0,1 addımlarla (0.1 – 0.9). Heç vaxt mənfi deyil.
+- Hər cavabı ayrıca qiymətləndir (bir nəfər bir neçə cavab yaza bilər; cəm 100 olmalı DEYİL).
+- Ekspertləri deyil, bütün regionun (hər üç ölkənin) adi insanlarını düşün. Düzgün, amma az tanınan cavab aşağı dəyər alır və çıxarılmır.
+Format: hər cavab üçün bir sətir, dəqiq «nömrə<TAB>faiz», eyni ardıcıllıqla, başqa mətn olmadan. Onluq ayırıcı kimi nöqtədən istifadə et."""
+SUSTAV_TR = f"""{podrucje} hakkındaki gündelik bilgiyi ve popüler kültürü çok iyi biliyorsun.
+Bir bilgi yarışması için: verilen soruya bölgeden 100 yetişkin aklına gelen tüm cevapları serbestçe yazıyor (birkaç dakika süre).
+Listedeki HER cevap için bu 100 kişiden yüzde kaçının tam olarak bu cevabı yazacağını tahmin et.
+- Ölçek 0'dan 100'e. Bariz, çok bilinen cevaplar: 50–95. Pek çok kişinin bildiği: 10–50. Az kişinin bildiği: 1–10. Yalnızca uzmanların bildiği ya da çok nadir: 1'in altında, 0,1'lik adımlarla (0.1 – 0.9). Asla negatif değil.
+- Her cevabı ayrı değerlendir (bir kişi birden fazla cevap yazabilir; toplam 100 olmak ZORUNDA DEĞİL).
+- Uzmanları değil, sıradan insanları düşün: Türkiye'dekileri ve Avrupa'daki Türk toplumunu. Doğru ama az bilinen bir cevap düşük değer alır ve çıkarılmaz.
+Biçim: her cevap için bir satır, tam olarak «numara<TAB>yüzde», aynı sırayla, başka metin olmadan. Ondalık ayırıcı olarak nokta kullan."""
 SUSTAV_FR = f"""Tu connais très bien la culture générale et la culture populaire en {podrucje}.
 Pour un quiz : pour la question donnée, 100 adultes de la région écrivent librement toutes les réponses qui leur viennent à l'esprit (quelques minutes).
 Pour CHAQUE réponse de la liste, estime quel pourcentage de ces 100 personnes écrirait exactement cette réponse.
@@ -149,6 +173,12 @@ def zahtjevi():
             elif jez == 'nl':
                 dio_txt = f' (deel {k // KOMAD + 1}: de hele lijst heeft {len(o)} antwoorden)' if len(o) > KOMAD else ''
                 txt = f'Vraag: {p["frage"]}\nWat telt: {p["grenzen"]}\n\nAntwoorden{dio_txt}:\n{lst}'
+            elif jez == 'az':
+                dio_txt = f' (hissə {k // KOMAD + 1}: tam siyahıda {len(o)} cavab var)' if len(o) > KOMAD else ''
+                txt = f'Sual: {p["frage"]}\nNə sayılır: {p["grenzen"]}\n\nCavablar{dio_txt}:\n{lst}'
+            elif jez == 'tr':
+                dio_txt = f' (bölüm {k // KOMAD + 1}: listenin tamamında {len(o)} cevap var)' if len(o) > KOMAD else ''
+                txt = f'Soru: {p["frage"]}\nNe sayılır: {p["grenzen"]}\n\nCevaplar{dio_txt}:\n{lst}'
             elif jez == 'de':
                 dio_txt = f' (Teil {k // KOMAD + 1}: die ganze Liste hat {len(o)} Antworten)' if len(o) > KOMAD else ''
                 txt = f'Frage: {p["frage"]}\nWas gilt: {p["grenzen"]}\n\nAntworten{dio_txt}:\n{lst}'
@@ -157,7 +187,7 @@ def zahtjevi():
                 txt = f'Domanda: {p["frage"]}\nCosa vale: {p["grenzen"]}\n\nRisposte{dio_txt}:\n{lst}'
             for pr in range(PROLAZA):
                 req.append({'custom_id': f'{p["code"].replace(".", "_")}__{k // KOMAD}__{pr}', 'params': {
-                    'model': MODEL, 'max_tokens': 8 * len(dio) + 300, 'thinking': {'type': 'disabled'}, 'system': {'de': SUSTAV_DE, 'hr': SUSTAV_HR, 'pl': SUSTAV_PL, 'en': SUSTAV_EN, 'fr': SUSTAV_FR, 'es': SUSTAV_ES, 'nl': SUSTAV_NL, 'sv': SUSTAV_SV}.get(jez, SUSTAV),
+                    'model': MODEL, 'max_tokens': 8 * len(dio) + 300, 'thinking': {'type': 'disabled'}, 'system': {'de': SUSTAV_DE, 'hr': SUSTAV_HR, 'pl': SUSTAV_PL, 'en': SUSTAV_EN, 'fr': SUSTAV_FR, 'es': SUSTAV_ES, 'nl': SUSTAV_NL, 'sv': SUSTAV_SV, 'ro': SUSTAV_RO, 'az': SUSTAV_AZ, 'tr': SUSTAV_TR}.get(jez, SUSTAV),
                     'messages': [{'role': 'user', 'content': txt}]}})
     return req
 
@@ -271,8 +301,8 @@ def sql():
     isp = json.loads(pr.read_text(encoding='utf-8')) if pr.exists() else {}
     sv = {c: r['p'] for c, r in rez.items()}; sv.update(isp)
     red = [{'c': c, 'pv': round(400 + 1000 * p)} for c, p in sv.items()]
-    pref = f'{ {"v4": "20261216235000", "brit": "20261217011000", "frmc": "20261217021000", "iber": "20261217031000", "benelux": "20261217041000", "nord": "20261217121000"}.get(reg, "20261215140000") }_ir_{reg}_poznatost'
-    DAN = {'v4': '2026-12-16', 'brit': '2026-12-17', 'frmc': '2026-12-17', 'iber': '2026-12-17', 'benelux': '2026-12-17', 'nord': '2026-12-17'}.get(reg, '2026-12-15')
+    pref = f'{ {"v4": "20261216235000", "brit": "20261217011000", "frmc": "20261217021000", "iber": "20261217031000", "benelux": "20261217041000", "nord": "20261217121000", "jie": "20261217141000", "istok_az": "20261217211000", "simplon": "20261217221000"}.get(reg, "20261215140000") }_ir_{reg}_poznatost'
+    DAN = {'v4': '2026-12-16', 'brit': '2026-12-17', 'frmc': '2026-12-17', 'iber': '2026-12-17', 'benelux': '2026-12-17', 'nord': '2026-12-17', 'jie': '2026-12-17', 'istok_az': '2026-12-17', 'simplon': '2026-12-17'}.get(reg, '2026-12-15')
     for f in MIG.glob(pref + '_*.sql'): f.unlink()
     for i in range(0, len(red), 6000):
         data = json.dumps(red[i:i + 6000])

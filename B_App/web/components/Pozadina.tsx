@@ -124,6 +124,15 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
     return () => mo.disconnect();
   });
   useEffect(() => setDa(true), []);
+  // 17. 12. 2026: povremeni prolasci (ptice, leptiri, šišmiši, padalice, avion) – ista skripta kao na stranicama Workera (public/pozadina-zivot.js)
+  useEffect(() => {
+    if (document.getElementById("pz-zivot-js")) return;
+    const s = document.createElement("script");
+    s.id = "pz-zivot-js";
+    s.src = "/pozadina-zivot.js";
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
   useEffect(() => {
     if (!karta) return;
     let aktiv = true;
@@ -164,7 +173,24 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
   const obris = KARTE.laender.map((l, i) => <path key={i} d={l.d} className="pz-land" />);
 
   return createPortal(
-    <div ref={korijen} className="pozadina" aria-hidden="true" style={{ "--pz-a": a, "--pz-b": b, "--pz-c": c, "--pz-b4": b4 } as React.CSSProperties}>
+    <div
+      ref={korijen}
+      className="pozadina"
+      aria-hidden="true"
+      data-anim={anim ? undefined : "0"}
+      style={{ "--pz-a": a, "--pz-b": b, "--pz-c": c, "--pz-b4": b4 } as React.CSSProperties}
+    >
+      {/* 17. 12. 2026: nebo (dan / noć po temi) – zvijezde koje trepere (i) i oblaci (b), izgled u kopf.css */}
+      <div className="pz-nebo">
+        <i className="pz-zv" />
+        <i className="pz-zv" />
+        <i className="pz-zv" />
+        <i className="pz-zv" />
+        <i className="pz-zv" />
+        <i className="pz-zv" />
+        <b className="pz-oblak" />
+        <b className="pz-oblak" />
+      </div>
       <svg className="pz-mreza" viewBox={`0 0 ${w} ${h}`}>
         {obris}
         {D.netz.kanten.map(([x, y], i) => {

@@ -1,0 +1,168 @@
+// 17. 12. 2026 (Kresimir, smjer A „nebo i dubina“ + malo života): povremeni prolasci iza sadržaja – jedan izvor za igru (Pozadina.tsx ga učitava)
+// i stranice Workera (seiten.ts, isti put /pozadina-zivot.js iz web/out). Izgled je u web/app/kopf.css (.pz-zivot, .pz-akter …).
+// Svakih 30–60 s jedan prolazak (nikad dva ista zaredom): dan (svijetla tema) – jato ptica, ptica, leptir, avion; noć (tamna) – šišmiši,
+// zvijezda padalica, avion sa svjetlima. Samo dok na stranici postoji pozadina (body > .pozadina; na velikoj karti je nema).
+// Ništa kad: prekidač animacije u Putniku (wieweit:animacija = "0" / data-anim="0"), sustav „manje kretanja“, kartica u pozadini.
+// Samo transform/opacity, jedan element odjednom; element se uklanja nakon prolaska.
+(function () {
+  if (window.__pzZivot) return;
+  window.__pzZivot = true;
+
+  var NS = "http://www.w3.org/2000/svg";
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var zadnji = "";
+
+  function pozadina() { return document.querySelector("body > .pozadina"); }
+  function smije() {
+    var p = pozadina();
+    if (!p || document.hidden || p.getAttribute("data-anim") === "0") return false;
+    try { if (localStorage.getItem("wieweit:animacija") === "0") return false; } catch (e) {}
+    return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function sloj() {
+    var z = document.querySelector("body > .pz-zivot");
+    if (!z) {
+      z = document.createElement("div");
+      z.className = "pz-zivot";
+      z.setAttribute("aria-hidden", "true");
+      var p = pozadina();
+      if (p) p.after(z); else document.body.prepend(z);
+    }
+    // boje zemlje (--pz-a, --pz-b4) su na .pozadina, a sloj je izvan nje – prenesi ih (IR karta mijenja boje po zemlji)
+    var pz = pozadina();
+    if (pz) ["--pz-a", "--pz-b4"].forEach(function (k) { var v = pz.style.getPropertyValue(k); if (v) z.style.setProperty(k, v); });
+    return z;
+  }
+  function svg(w, h, vb, html) {
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("viewBox", vb);
+    s.innerHTML = html;
+    return s;
+  }
+  // akter: putuje vodoravno preko ekrana na visini y (px), t sekundi; lijevo = zdesna nalijevo
+  function akter(lik, o) {
+    var vw = window.innerWidth, lijevo = Math.random() < 0.5;
+    var a = document.createElement("div");
+    a.className = "pz-akter" + (lijevo ? " lijevo" : "");
+    var x0 = -o.sirina - 40, x1 = vw + 40;
+    var dy = o.dy || 0;
+    a.style.setProperty("--x0", (lijevo ? x1 : x0) + "px");
+    a.style.setProperty("--x1", (lijevo ? x0 : x1) + "px");
+    a.style.setProperty("--y0", o.y + "px");
+    a.style.setProperty("--y1", o.y + dy + "px");
+    a.style.setProperty("--t", o.t + "s");
+    var val = document.createElement("div");
+    val.className = "pz-val";
+    val.style.setProperty("--a", (o.amp || 6) + "px");
+    val.style.setProperty("--v", (o.per || 3) + "s");
+    var l = document.createElement("div");
+    l.className = "pz-lik";
+    l.style.width = o.sirina + "px";
+    l.style.height = (o.visina || 12) + "px";
+    l.appendChild(lik);
+    val.appendChild(l);
+    a.appendChild(val);
+    pusti(a, o.t);
+  }
+  function pusti(el, t) {
+    var z = sloj();
+    z.appendChild(el);
+    var gotovo = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    el.addEventListener("animationend", function (e) { if (e.target === el) gotovo(); });
+    setTimeout(gotovo, (t + 2) * 1000);
+  }
+
+  var vh = function () { return window.innerHeight; };
+  var tloV = function () { return Math.min(200, Math.max(90, vh() * 0.18)); }; // visina krajolika (kopf.css .pz-krajolik)
+
+  // 17. 12. 2026 (Kresimir): svaki prolazak ima svoju os visine – vodoravnu crtu oko koje se njiše i malo pomiče (dy).
+  // Nebo od vrha do krajolika dijeli se na tri pojasa; gornja polovina je pod sadržajem, pa donji pojas dobiva najviše prolazaka.
+  // Pojasi u udjelu visine ekrana (dolje = od 55 % do krajolika). Težine [gore, sredina, dolje] po liku; pojas prethodnog prolaska dobiva pola težine.
+  var POJASI = [[0.04, 0.33], [0.33, 0.55], [0.55, 1]];
+  var zadnjiPojas = -1;
+  function os(tezine, visinaLika) {
+    var izbor = tezine.map(function (t, i) { return i === zadnjiPojas ? t / 2 : t; });
+    var zbroj = izbor.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * zbroj, i = 0;
+    while (i < 2 && r >= izbor[i]) { r -= izbor[i]; i++; }
+    zadnjiPojas = i;
+    var dno = vh() - tloV() - visinaLika - 12; // najniža os: tik iznad krajolika
+    var od = POJASI[i][0] * vh(), d = Math.min(POJASI[i][1] * vh(), dno);
+    return rnd(Math.min(od, dno), d);
+  }
+
+  function ptica(x, y, s, kasni) {
+    var p = svg(22 * s, 10 * s, "0 0 22 10", '<path d="M1 3 Q6 -1 11 6 Q16 -1 21 3" style="animation-delay:' + kasni + 's"/>');
+    p.setAttribute("class", "pz-ptica");
+    p.style.left = x + "px"; p.style.top = y + "px";
+    return p;
+  }
+  var LIKOVI = {
+    jato: function () {
+      var g = document.createElement("div"), n = 3 + Math.floor(Math.random() * 3);
+      for (var i = 0; i < n; i++) {
+        var k = i === 0 ? 0 : Math.ceil(i / 2) * (i % 2 ? 1 : -1);
+        g.appendChild(ptica(60 - Math.abs(k) * 16 + rnd(-3, 3), 18 + k * 11 + rnd(-2, 2), rnd(0.8, 1), -rnd(0, 0.45)));
+      }
+      akter(g, { sirina: 90, visina: 50, y: os([1, 3, 6], 50), t: rnd(20, 28), amp: 6, per: 4, dy: rnd(-25, 15) });
+    },
+    ptica: function () {
+      var g = document.createElement("div");
+      g.appendChild(ptica(0, 0, 1.1, 0));
+      akter(g, { sirina: 26, visina: 12, y: os([1, 3, 6], 12), t: rnd(13, 18), amp: 10, per: 2.5, dy: rnd(-30, 20) });
+    },
+    leptir: function () {
+      var boje = ["var(--pz-a)", "var(--gelb)", "var(--pz-b4)", "#E9A3C9"];
+      var s = svg(22, 19, "0 0 16 14",
+        '<g class="krila"><path d="M8 7 C4 0 0 1 1 6 C1.5 8 5 8 8 7Z M8 7 C12 0 16 1 15 6 C14.5 8 11 8 8 7Z"/>' +
+        '<path d="M8 7.5 C5 9 3 13 5.5 13 C7 13 8 10 8 7.5Z M8 7.5 C11 9 13 13 10.5 13 C9 13 8 10 8 7.5Z"/></g>' +
+        '<line class="tijelo" x1="8" y1="4.5" x2="8" y2="11"/>');
+      s.setAttribute("class", "pz-leptir");
+      s.style.setProperty("--lb", boje[Math.floor(Math.random() * boje.length)]);
+      akter(s, { sirina: 22, visina: 19, y: os([0, 1, 5], 19), t: rnd(22, 30), amp: 16, per: 1.1, dy: rnd(-20, 20) });
+    },
+    avion: function () {
+      var g = document.createElement("div");
+      g.className = "pz-avion";
+      var trag = document.createElement("span");
+      trag.className = "trag";
+      g.appendChild(trag);
+      g.appendChild(svg(36, 15, "0 0 28 12",
+        '<path class="trup" d="M1 6 L4 5 L10 5 L14 0.5 L16.5 0.5 L14.5 5 L23 5 C26 5 27.5 5.6 27.5 6 C27.5 6.4 26 7 23 7 L14.5 7 L16.5 11.5 L14 11.5 L10 7 L4 7Z"/>' +
+        '<circle class="sv" cx="15.5" cy="1.2" r="1"/><circle class="sv bijelo" cx="2" cy="6" r="0.9"/>'));
+      akter(g, { sirina: 36, visina: 15, y: os([2, 3, 5], 15), t: rnd(42, 58), amp: 1, per: 6, dy: -rnd(5, 25) });
+    },
+    sismisi: function () {
+      var g = document.createElement("div"), n = Math.random() < 0.5 ? 1 : 2;
+      for (var i = 0; i < n; i++) {
+        var b = svg(20, 10, "0 0 20 10", '<path style="animation-delay:-' + rnd(0, 0.13).toFixed(2) + 's" d="M10 3 L11 1.5 L11.5 3.2 C13 2 16 1 19.5 2.5 C17.5 3.5 17 5 17.5 7 C16 5.8 14.5 6 13.5 7.5 C12.5 6.2 11 6.5 10 8 C9 6.5 7.5 6.2 6.5 7.5 C5.5 6 4 5.8 2.5 7 C3 5 2.5 3.5 0.5 2.5 C4 1 7 2 8.5 3.2 L9 1.5Z"/>');
+        b.setAttribute("class", "pz-sismis");
+        b.style.left = i * 34 + "px"; b.style.top = i * 14 + "px";
+        g.appendChild(b);
+      }
+      akter(g, { sirina: 60, visina: 30, y: os([1, 3, 6], 30), t: rnd(8, 12), amp: 22, per: 0.7, dy: rnd(-30, 30) });
+    },
+    padalica: function () {
+      var p = document.createElement("div");
+      p.className = "pz-padalica";
+      p.style.setProperty("--x0", rnd(0.35, 0.95) * window.innerWidth + "px");
+      p.style.setProperty("--y0", Math.max(0, os([2, 3, 5], 0) - 160) + "px"); // pada 160 px – os je visina na kojoj se gasi
+      pusti(p, 1.2);
+    },
+  };
+  var DAN = ["jato", "jato", "ptica", "leptir", "leptir", "avion"];
+  var NOC = ["sismisi", "sismisi", "padalica", "padalica", "padalica", "avion"];
+
+  function prolaz() {
+    if (smije()) {
+      var popis = document.documentElement.getAttribute("data-theme") === "dunkel" ? NOC : DAN;
+      var izbor = popis.filter(function (x) { return x !== zadnji; });
+      zadnji = izbor[Math.floor(Math.random() * izbor.length)];
+      try { LIKOVI[zadnji](); } catch (e) {}
+    } else if (!pozadina()) {
+      var z = document.querySelector("body > .pz-zivot");
+      if (z) z.remove();
+    }
+    setTimeout(prolaz, rnd(30, 60) * 1000);
+  }
+  setTimeout(prolaz, rnd(8, 15) * 1000);
+})();

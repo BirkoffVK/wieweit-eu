@@ -2,6 +2,8 @@
 // Kresimir 13. 12. 2026: „onboarding wizard za Lernen i omogućiti restart tutoriala“ – pri prvom ulasku u Lernen tri koraka:
 // 1 materinji jezik (zadano: jezik sučelja) → 2 jezik koji učim (bez materinjeg) → 3 kako se uči (linije, stanice, vožnja, kontrola) → Kreni.
 // Izbor ide u postojeće postavke Lernena (mutterWaehlen, zielSetzen – isto kao par jezika u pregledu). Ponovno: „Uvod u Lernen“ u pregledu Lernena.
+// 96-06 (Kresimir 17. 12. 2026): još dva koraka – 4 karta (zone, „?“, pan i zoom, 🚆) i 5 odgovaranje (klik / 1 2 3 4 / A B C D, Enter,
+// na dva jezika, traka napretka); korak 3 i stupnjevi stanice 1/5 → 5/5 u bojama semafora.
 import { useEffect, useRef, useState } from "react";
 import { aktivanSetzen, otvoren, oznaciVidjen } from "@/lib/carobnjaci";
 import { flagge } from "@/lib/liga";
@@ -42,7 +44,8 @@ export function LernenUvod({
   zielSetzen: (z: Sprache) => void;
   fertig: () => void;
 }) {
-  const [korak, setKorak] = useState<1 | 2 | 3>(1);
+  const [korak, setKorak] = useState(1);
+  const ZADNJI = 5;
   const naslov = useRef<HTMLHeadingElement>(null);
   useEffect(() => naslov.current?.focus(), [korak]);
   const name = (s: Sprache) => (SPRACH_NAME[s] ? t(SPRACH_NAME[s]) : sprachName(s));
@@ -56,9 +59,11 @@ export function LernenUvod({
   );
   return (
     <section className="kasten lernen-uvod" aria-labelledby="lu-titel">
-      <p className="leise klein">{t("vodic.schritt", { i: korak, n: 3 })}</p>
+      <p className="leise klein">{t("vodic.schritt", { i: korak, n: ZADNJI })}</p>
       <h2 id="lu-titel" ref={naslov} tabIndex={-1}>
-        {t(korak === 1 ? "lernen_uvod.mutter" : korak === 2 ? "lernen_uvod.ziel" : "lernen_uvod.wie")}
+        {t(
+          korak === 1 ? "lernen_uvod.mutter" : korak === 2 ? "lernen_uvod.ziel" : korak === 3 ? "lernen_uvod.wie" : korak === 4 ? "lernen_uvod.karte" : "lernen_uvod.antworten"
+        )}
       </h2>
       {korak === 1 && (
         <div className="willkommen-liste">
@@ -91,17 +96,54 @@ export function LernenUvod({
             <span aria-hidden>📍</span> {t("lernen_uvod.t2")}
           </li>
           <li>
+            <span aria-hidden>🚦</span>
+            <span>
+              {t("lernen_uvod.t4")}{" "}
+              {[1, 2, 3, 4, 5].map((n) => (
+                <span key={n} className={`lernen-stupanj s${n}`}>
+                  {n}/5
+                </span>
+              ))}
+            </span>
+          </li>
+          <li>
             <span aria-hidden>✅</span> {t("lernen_uvod.t3")}
+          </li>
+        </ol>
+      )}
+      {korak === 4 && (
+        <ol className="lernen-uvod-tocke">
+          <li>
+            <span aria-hidden>🎯</span> {t("lernen_uvod.k1")}
+          </li>
+          <li>
+            <span aria-hidden>❓</span> {t("lernen_uvod.k2")}
+          </li>
+          <li>
+            <span aria-hidden>🔍</span> {t("lernen_uvod.k3")}
+          </li>
+        </ol>
+      )}
+      {korak === 5 && (
+        <ol className="lernen-uvod-tocke">
+          <li>
+            <span aria-hidden>👆</span> {t("lernen_uvod.a1")}
+          </li>
+          <li>
+            <span aria-hidden>⏎</span> {t("lernen_uvod.a2")}
+          </li>
+          <li>
+            <span aria-hidden>●○</span> {t("lernen_uvod.a3")}
           </li>
         </ol>
       )}
       <div className="vodic-zeile">
         {korak > 1 && (
-          <button type="button" className="link-knopf" onClick={() => setKorak((k) => (k === 3 ? 2 : 1))}>
+          <button type="button" className="link-knopf" onClick={() => setKorak((k) => Math.max(1, k - 1))}>
             {t("willkommen.natrag")}
           </button>
         )}
-        {korak === 3 ? (
+        {korak === ZADNJI ? (
           <button
             type="button"
             className="knopf haupt"
@@ -113,7 +155,7 @@ export function LernenUvod({
             {t("vodic.fertig")}
           </button>
         ) : (
-          <button type="button" className="knopf" onClick={() => setKorak((k) => (k === 1 ? 2 : 3))}>
+          <button type="button" className="knopf" onClick={() => setKorak((k) => Math.min(ZADNJI, k + 1))}>
             {t("vodic.dalje")}
           </button>
         )}

@@ -111,8 +111,8 @@ def ima():
     for f in sorted((OV / 'izlaz').glob('lb__*.txt')):
         for red in f.read_text(encoding='utf-8').splitlines():
             s = red.split('\t')
-            if len(s) >= 2 and re.fullmatch(r'\d+', s[0].strip()) and s[1].strip():
-                out[int(s[0].strip())] = s[1].strip()
+            if len(s) >= 2 and re.fullmatch(r'\d+', s[0].strip()) and s[-1].strip():
+                out[int(s[0].strip())] = s[-1].strip()   # i oblik «ID, kolodvor, tekst»; zadnje pojavljivanje pobjeđuje
     isp = OV / 'ispravci.tsv'
     if isp.exists():
         for red in isp.read_text(encoding='utf-8').splitlines():
@@ -127,7 +127,7 @@ def provjera():
     fali = [x['i'] for x in d if x['i'] not in tr]
     isto = [x['i'] for x in d if tr.get(x['i'], '').strip() == x['text'].strip()]
     kratko = [x['i'] for x in d if x['i'] in tr and len(tr[x['i']]) < 0.5 * len(x['text'])]
-    de = [x['i'] for x in d if x['i'] in tr and re.search(r'\b(und|die|der|das|ist|wird|sich|nicht|eine|the|and|is)\b', tr[x['i']])]
+    de = [x['i'] for x in d if x['i'] in tr and re.search(r'\b(und|die|das|ist|wird|sich|nicht|eine|einen|auch|the|and|is|of)\b', tr[x['i']])]
     print('tekstova', len(d), '· prevedeno', len(tr), '· fali', len(fali), '· isto kao izvor', len(isto), '· prekratko', len(kratko), '· de/en riječi', len(de))
     for n, l in (('fali', fali), ('isto', isto), ('kratko', kratko), ('de_en', de)):
         if l: print(n, l[:40])

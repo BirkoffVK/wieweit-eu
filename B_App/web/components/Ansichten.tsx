@@ -87,7 +87,7 @@ export function KarteInhalt() {
   return (
     <>
       <div className="karte-rahmen">
-        <Karte netz={D.netz} felder={D.felder} zustand={{ hin: ids }} pfad={null} kamera="ganz" />
+        <Karte netz={D.netz} felder={D.felder} zustand={{ hin: ids }} pfad={null} kamera="ganz" hand />
         {/* 73-06: legenda – ista boja kao „heute erobert“ u Tagesbilanzu */}
         <p className="k-legende">
           <span className="kl-feld hin" aria-hidden /> {t("karte.leg_erobert")}

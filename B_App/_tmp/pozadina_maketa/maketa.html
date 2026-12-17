@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Wie weit? – pozadina, tri smjera</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* boje Hrvatske (približno, kao --pz-a/b na snimkama) */
+  :root { --a: #D2504E; --b: #2A4C9A; font-family: Poppins, "Segoe UI", system-ui, sans-serif; }
+  body { margin: 0; background: #1b1d1f; color: #e8eaeb; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .uvod { color: #a9b1b4; max-width: 900px; margin: 0 0 24px; font-size: 14px; }
+  section { margin-bottom: 40px; }
+  section h2 { font-size: 18px; margin: 0 0 4px; }
+  section p.opis { color: #a9b1b4; font-size: 13px; margin: 0 0 12px; max-width: 1000px; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .par { grid-template-columns: 1fr; } }
+
+  /* jedan „ekran“ igre */
+  .ekran { position: relative; height: 430px; border-radius: 12px; overflow: hidden; isolation: isolate; --bg: #F5F6F3; --fl: #fff; --tinte: #14191B; --leise: #5C676B; --linie: #DCE1DF; }
+  .ekran.tamno { --bg: #0A0A0A; --fl: #141618; --tinte: #EDEFF0; --leise: #9AA3A6; --linie: #242829; }
+  .ekran .oznaka { position: absolute; top: 8px; right: 10px; font-size: 11px; color: var(--leise); z-index: 3; }
+  .sloj { position: absolute; inset: 0; z-index: 0; background: var(--bg); }
+  .krajolik { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; z-index: 1; }
+  .k1 { fill: color-mix(in srgb, var(--a) 16%, var(--bg)); }
+  .k2 { fill: color-mix(in srgb, var(--a) 30%, var(--bg)); }
+  .k3 { fill: color-mix(in srgb, var(--a) 46%, var(--bg)); }
+  .k4 { fill: color-mix(in srgb, var(--a) 72%, var(--bg)); }
+  .tamno .k1 { fill: color-mix(in srgb, #3a5a8a 30%, var(--bg)); }
+  .tamno .k2 { fill: color-mix(in srgb, #3a5a8a 42%, var(--bg)); }
+  .tamno .k3 { fill: color-mix(in srgb, #3a5a8a 55%, var(--bg)); }
+  .tamno .k4 { fill: color-mix(in srgb, var(--a) 80%, var(--bg)); }
+
+  /* sadržaj */
+  .sadrzaj { position: relative; z-index: 2; padding: 18px 22px; color: var(--tinte); font-size: 13px; }
+  .sadrzaj .kopf { display: flex; gap: 14px; font-weight: 600; margin-bottom: 12px; }
+  .sadrzaj .kopf b { color: #F4B41E; }
+  .kartice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kartica { background: var(--fl); border: 1px solid var(--linie); border-radius: 10px; padding: 10px; text-align: center; font-size: 11px; color: var(--leise); }
+  .kartica strong { display: block; color: var(--tinte); font-size: 13px; }
+  .kasten { background: var(--fl); border: 1px solid var(--linie); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .kasten .n { font-size: 10px; letter-spacing: .05em; color: var(--leise); }
+  .knopf { background: #F4B41E; color: #1d1600; text-align: center; font-weight: 600; padding: 10px; border-radius: 10px; margin-bottom: 8px; }
+  .tekst { color: var(--tinte); }
+  .tekst span { color: var(--leise); }
+
+  /* ===== A: nebo i dubina (sve statično, samo CSS gradijenti) ===== */
+  .A .sloj {
+    background:
+      radial-gradient(120% 60% at 50% 105%, color-mix(in srgb, var(--a) 14%, transparent), transparent 70%),
+      linear-gradient(to bottom, color-mix(in srgb, #8FC3DC 30%, var(--bg)) 0%, var(--bg) 55%, color-mix(in srgb, #F4D9A8 35%, var(--bg)) 100%);
+  }
+  .A.tamno .sloj {
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff8 99%, transparent), radial-gradient(1px 1px at 34% 9%, #fff6 99%, transparent),
+      radial-gradient(1.5px 1.5px at 58% 22%, #fff9 99%, transparent), radial-gradient(1px 1px at 76% 12%, #fff5 99%, transparent),
+      radial-gradient(1px 1px at 88% 30%, #fff7 99%, transparent), radial-gradient(1px 1px at 22% 36%, #fff4 99%, transparent),
+      radial-gradient(1px 1px at 66% 40%, #fff4 99%, transparent), radial-gradient(1.5px 1.5px at 45% 30%, #fff6 99%, transparent),
+      radial-gradient(120% 55% at 50% 105%, color-mix(in srgb, var(--a) 18%, transparent), transparent 70%),
+      linear-gradient(to bottom, #05070B 0%, #0A0D14 45%, #101A2A 100%);
+  }
+  .A .magla { position: absolute; left: 0; right: 0; bottom: 70px; height: 90px; z-index: 1;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 70%, transparent)); }
+
+  /* ===== B: papir i karta (šum + izohipse, statično) ===== */
+  .B .sloj { background-color: var(--bg); }
+  .B .sloj::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .B.tamno .sloj::before { opacity: .35; filter: invert(1); }
+  .B .izohipse { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .B .izohipse path { fill: none; stroke: color-mix(in srgb, var(--a) 22%, var(--bg)); stroke-width: 1; }
+  .B .izohipse .mr { stroke: color-mix(in srgb, var(--b) 12%, var(--bg)); stroke-dasharray: 2 6; }
+  .B.tamno .izohipse path { stroke: color-mix(in srgb, #6FC3E0 14%, var(--bg)); }
+  .B.tamno .izohipse .mr { stroke: color-mix(in srgb, #6FC3E0 10%, var(--bg)); }
+  .B .sloj::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 55%, color-mix(in srgb, #8a6a3a 10%, transparent)); }
+  .B.tamno .sloj::after { background: radial-gradient(ellipse at 50% 40%, transparent 50%, #0006); }
+
+  /* ===== C: nebo po dobu dana + oblaci ===== */
+  .C .sloj { background: linear-gradient(to bottom, var(--n1), var(--n2) 60%, var(--n3)); transition: background .6s; }
+  .C .sunce { position: absolute; width: 46px; height: 46px; border-radius: 50%; z-index: 0; left: var(--sx); bottom: var(--sy);
+    background: var(--sc); box-shadow: 0 0 40px 14px color-mix(in srgb, var(--sc) 40%, transparent); }
+  .C .oblak { position: absolute; z-index: 0; height: 16px; border-radius: 16px; background: var(--ob); opacity: .9; animation: plovi 90s linear infinite; }
+  .C .oblak::before { content: ""; position: absolute; left: 22%; top: -9px; width: 40%; height: 20px; border-radius: 20px; background: inherit; }
+  .C .o1 { top: 70px; width: 110px; left: -120px; }
+  .C .o2 { top: 140px; width: 80px; left: -120px; animation-duration: 130s; animation-delay: -60s; opacity: .7; }
+  .C .o3 { top: 40px; width: 70px; left: -120px; animation-duration: 160s; animation-delay: -110s; opacity: .6; }
+  @keyframes plovi { to { transform: translateX(calc(100cqw + 260px)); } }
+  .C .ekran { container-type: inline-size; }
+  @media (prefers-reduced-motion: reduce) { .C .oblak { animation: none; left: 30%; } }
+  .sat { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #a9b1b4; margin-bottom: 10px; }
+  .sat input { width: 280px; }
+</style>
+</head>
+<body>
+<h1>Pozadina igre – tri smjera</h1>
+<p class="uvod">Svaki smjer prikazan je u svijetloj i tamnoj temi, s krajolikom u bojama Hrvatske i karticama kao na stranici Danas. Kartice ostaju neprozirne, pa tekst ostaje jednako čitljiv. Pozadinska mreža zemlje desno i mala putujuća karta ostaju kakve jesu; ovdje se mijenja samo podloga.</p>
+
+<template id="kr">
+  <svg class="krajolik" viewBox="0 0 1080 200" preserveAspectRatio="xMidYMax slice">
+    <path class="k1" d="M0 120 C150 70 300 90 420 105 C560 120 700 60 860 80 C960 92 1030 100 1080 95 V200 H0Z"/>
+    <path class="k2" d="M0 150 C120 120 260 130 380 140 C520 152 640 115 780 125 C900 135 1000 140 1080 130 V200 H0Z"/>
+    <path class="k3" d="M0 175 C180 160 340 168 520 172 C700 176 860 160 1080 168 V200 H0Z"/>
+    <g class="k2"><circle cx="90" cy="140" r="14"/><rect x="88" y="145" width="4" height="20"/><circle cx="950" cy="128" r="16"/><rect x="948" y="134" width="4" height="22"/><circle cx="990" cy="136" r="11"/></g>
+    <path class="k4" d="M470 172 V150 L485 140 L500 150 V172Z M505 172 V112 L515 92 L525 112 V172Z M530 172 V146 L545 136 L560 146 V172Z M565 172 V152 L578 144 L591 152 V172Z"/>
+  </svg>
+</template>
+<template id="sad">
+  <div class="sadrzaj">
+    <div class="kopf"><span>Wie<b>Weit?</b></span><span>Danas</span><span>Prijatelji</span><span>Duel</span><span>Učenje</span></div>
+    <div class="kartice"><div class="kartica">ZAJEDNIČKA<strong>KO-EU</strong></div><div class="kartica">INTERRAIL<strong>IR-EXYU</strong></div><div class="kartica">ZEMLJA<strong>Hrvatska</strong></div></div>
+    <div class="kasten"><div class="n">VOŽNJA DANA · DAN 2</div><div><b>Danas polazak: Virovitica</b></div></div>
+    <div class="knopf">Polazak: Virovitica</div>
+    <div class="tekst">Podnevni vlak 12:31–12:43 <span>· tekst izravno na podlozi</span></div>
+  </div>
+</template>
+
+<section class="A">
+  <h2>A – Nebo i dubina</h2>
+  <p class="opis">Podloga postaje nebo: gore blago plavo, prema krajoliku toplije, s laganom izmaglicom iznad brda u boji zemlje, pa krajolik dobiva dubinu. U tamnoj temi je noćno nebo od crne prema tamnoplavoj, s dvadesetak sitnih nepomičnih zvijezda i slabim sjajem zemlje na obzoru. Nema animacije, samo CSS gradijenti, pa je najlakše za mobitel.</p>
+  <div class="par"><div class="ekran"><div class="sloj"></div><div class="magla"></div><span class="oznaka">svijetla</span></div><div class="ekran tamno"><div class="sloj"></div><div class="magla"></div><span class="oznaka">tamna</span></div></div>
+</section>
+
+<section class="B">
+  <h2>B – Papir i karta</h2>
+  <p class="opis">Podloga izgleda kao stari putni zemljovid: vrlo fino zrno papira, nekoliko izohipsa u boji zemlje i isprekidana mreža meridijana, s laganim zatamnjenjem rubova. U tamnoj temi je to nacrt na tamnom papiru: hladne plavkaste linije i jače zatamnjenje rubova. Sve je statično, a tekstura je jedna mala pločica koja se ponavlja.</p>
+  <div class="par"><div class="ekran"><div class="sloj"></div><svg class="izohipse" viewBox="0 0 600 430" preserveAspectRatio="none"><path class="mr" d="M0 100 H600 M0 220 H600 M150 0 V430 M300 0 V430 M450 0 V430"/><path d="M-20 260 C80 200 160 240 240 210 S420 150 520 190 S640 230 640 230"/><path d="M-20 290 C90 240 170 270 250 245 S430 190 530 225 S640 260 640 260"/><path d="M380 60 C440 40 520 70 510 110 C500 150 420 150 390 120 C365 95 350 70 380 60Z"/><path d="M400 78 C440 66 490 85 484 108 C478 130 430 130 412 112 C398 98 390 84 400 78Z"/><path d="M60 40 C120 20 180 60 150 90 C120 120 50 100 40 70 C35 55 45 45 60 40Z"/></svg><span class="oznaka">svijetla</span></div><div class="ekran tamno"><div class="sloj"></div><svg class="izohipse" viewBox="0 0 600 430" preserveAspectRatio="none"><path class="mr" d="M0 100 H600 M0 220 H600 M150 0 V430 M300 0 V430 M450 0 V430"/><path d="M-20 260 C80 200 160 240 240 210 S420 150 520 190 S640 230 640 230"/><path d="M-20 290 C90 240 170 270 250 245 S430 190 530 225 S640 260 640 260"/><path d="M380 60 C440 40 520 70 510 110 C500 150 420 150 390 120 C365 95 350 70 380 60Z"/><path d="M400 78 C440 66 490 85 484 108 C478 130 430 130 412 112 C398 98 390 84 400 78Z"/><path d="M60 40 C120 20 180 60 150 90 C120 120 50 100 40 70 C35 55 45 45 60 40Z"/></svg><span class="oznaka">tamna</span></div></div>
+</section>
+
+<section class="C">
+  <h2>C – Nebo po dobu dana</h2>
+  <p class="opis">Nebo prati sat igrača: jutro je ružičasto-zlatno, dan svijetloplav, zalazak narančast, a noć tamnoplava. Sunce ili mjesec stoje nisko iznad brda, a dva ili tri oblaka polako plove, jedan prijelaz traje 1,5–2 minute (samo transform, gasi se uz „manje kretanja“ i prekidač animacije u Putniku). Tamna tema uvijek koristi tamniju inačicu istog doba. U svijetloj temi noć je sumrak, a ne crno nebo, da tekst ostane čitljiv.</p>
+  <div class="sat">Sat igrača: <input type="range" id="sat" min="0" max="23" value="12"> <b id="satT">12:00</b></div>
+  <div class="par"><div class="ekran" id="cS"><div class="sloj"></div><div class="sunce"></div><div class="oblak o1"></div><div class="oblak o2"></div><div class="oblak o3"></div><span class="oznaka">svijetla</span></div><div class="ekran tamno" id="cT"><div class="sloj"></div><div class="sunce"></div><div class="oblak o1"></div><div class="oblak o2"></div><div class="oblak o3"></div><span class="oznaka">tamna</span></div></div>
+</section>
+
+<script>
+  document.querySelectorAll(".ekran").forEach((e) => {
+    e.insertAdjacentHTML("beforeend", document.getElementById("kr").innerHTML + document.getElementById("sad").innerHTML);
+  });
+  // doba dana: [nebo gore, sredina, obzor, sunce/mjesec, oblak] za svijetlu i tamnu temu
+  const DOBA = {
+    noc:    { s: ["#2B3554", "#56618A", "#C9A9B8", "#F1EBD8", "#8A93B488"], t: ["#03050B", "#070C18", "#142038", "#D9DCE6", "#1A243A"] },
+    jutro:  { s: ["#F7D9D4", "#F9EBDD", "#FCE3B6", "#FFD27A", "#FFFFFFcc"], t: ["#0B0C16", "#1A1630", "#3A2638", "#E7A35A", "#2A2238"] },
+    dan:    { s: ["#BFDDEE", "#E3EFF3", "#F5F6F3", "#FFE69A", "#FFFFFFdd"], t: ["#06090F", "#0B1420", "#12233A", "#C9B26A", "#1A2638"] },
+    zalazak:{ s: ["#E9C8C9", "#F6D9B8", "#F7B988", "#F08A4B", "#FFF2E6cc"], t: ["#08070D", "#1A1020", "#3A1E22", "#C8663A", "#2A1A22"] },
+  };
+  const doba = (h) => (h < 5 || h >= 21 ? "noc" : h < 9 ? "jutro" : h < 18 ? "dan" : "zalazak");
+  function postavi(h) {
+    document.getElementById("satT").textContent = String(h).padStart(2, "0") + ":00";
+    const d = DOBA[doba(h)];
+    // sunce putuje po luku 6–20 h, mjesec noću
+    const t = ((h + 24 - 6) % 24) / 14, dan = t <= 1;
+    const x = dan ? 10 + t * 75 : 70, y = dan ? 150 + Math.sin(t * Math.PI) * 170 : 260;
+    [["cS", d.s], ["cT", d.t]].forEach(([id, n]) => {
+      const e = document.getElementById(id).style;
+      e.setProperty("--n1", n[0]); e.setProperty("--n2", n[1]); e.setProperty("--n3", n[2]);
+      e.setProperty("--sc", n[3]); e.setProperty("--ob", n[4]);
+      e.setProperty("--sx", x + "%"); e.setProperty("--sy", y + "px");
+    });
+  }
+  const r = document.getElementById("sat");
+  r.value = new Date().getHours(); postavi(+r.value);
+  r.addEventListener("input", () => postavi(+r.value));
+</script>
+</body>
+</html>

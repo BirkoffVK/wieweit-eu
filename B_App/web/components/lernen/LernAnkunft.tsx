@@ -27,9 +27,13 @@ export function LernAnkunft({
 }) {
   const liste = stationenDer(daten, vor.linie);
   const neu = liste.filter((s) => istFertig(daten, stand, s.id) && !vor.fertig.includes(s.id));
-  // vlak = dekoracija (odluka Kresimira 2. 12. 2026): uspješna vožnja (≥ 70 %) = stanica naprijed na liniji
-  const vonIdx = Math.min(vor.zug, liste.length - 1);
-  const aktIdx = Math.min(stand.zug?.[vor.linie] ?? 0, liste.length - 1);
+  // 96-04: vlak stoji na stanici koja se uči (prva neusvojena) – prije vožnje (vor.akt) i sada; sve usvojeno = zadnja stanica
+  const naRedu = (fertig: (id: string) => boolean) => {
+    const i = liste.findIndex((s) => !fertig(s.id));
+    return i < 0 ? liste.length - 1 : i;
+  };
+  const vonIdx = vor.akt ? Math.max(0, liste.findIndex((s) => s.id === vor.akt)) : liste.length - 1;
+  const aktIdx = naRedu((id) => istFertig(daten, stand, id));
   const vorwaerts = aktIdx > vonIdx;
   const gefeiert = neu[neu.length - 1];
   const proz = Math.round((ergebnis.richtig / Math.max(1, ergebnis.von)) * 100);
@@ -45,8 +49,7 @@ export function LernAnkunft({
   const offenAkt = aktS && !aktS.id.startsWith(`${ZAHLEN_LINIE}-`) ? daten.stationen.find((x) => x.id === aktS.id) : undefined;
   const fehlen = offenAkt ? offenAkt.kods.filter((k) => !savladano(stand, k)).length : 0;
   // ime vidljivo za osvojene i stanicu na redu (kao na karti)
-  const naRedu = liste.find((s) => !istFertig(daten, stand, s.id))?.id;
-  const name = (s?: { id: string; nr: number }) => (s ? stanicaIme(karta, s, istFertig(daten, stand, s.id) || s.id === naRedu) : "");
+  const name = (s?: { id: string; nr: number }) => (s ? stanicaIme(karta, s, istFertig(daten, stand, s.id) || s.id === liste[aktIdx]?.id) : "");
   return (
     <div className="lernen-ende">
       {/* mala proslava svake vožnje (odluka Kresimira 2. 12. 2026): postotak točnih; konfeti uz ≥ 70 % ili novu osvojenu stanicu */}

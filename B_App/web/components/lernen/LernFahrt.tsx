@@ -1,13 +1,14 @@
 "use client";
 // 56-01 (odluka Kresimira 2. 12. 2026): dio modula „Lernen“ izdvojen iz components/Lernen.tsx – vidi Sprint 52.
 import { EnterTaste } from "../ui/EnterTaste";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Tipp } from "../Tipp";
 import { AbcdAntworten } from "../ui/AbcdAntworten";
 import { klang } from "@/lib/klang";
 import { t } from "@/lib/texte";
 import { STUFEN, type LernFrage, type LernStand } from "@/lib/lernen";
 import { TYP_TEXT } from "./konstanten";
+import { LernTraka } from "./LernTraka";
 
 const PARALLEL_KLJUC = "wieweit:lernen:zweisprachig";
 
@@ -16,22 +17,22 @@ export function LernFahrt({
   stand,
   onAntwort,
   onEnde,
-  onRichtig,
   onAbbrechen,
+  farbe,
 }: {
   fragen: LernFrage[];
   stand: LernStand;
   onAntwort: (kod: string, richtig: boolean) => void;
   onEnde: (richtig: number) => void;
-  onRichtig?: (pos: number) => void; // položaj vlaka na liniji: točno = stanica naprijed, krivo = stanica natrag (ne ispod 0)
   onAbbrechen?: () => void; // 72-07: „✕ Prekini“
+  farbe: string; // 96-03: boja linije (traka napretka)
 }) {
   // prekidač „Zweisprachig“ je stalno vidljiv kad bilo koje pitanje vožnje ima drugi jezik (ispravak 2. 12., Kresimir)
   const zweiMoeglich = fragen.some((q) => q.parallel);
   const [i, setI] = useState(0);
   const [gewaehlt, setGewaehlt] = useState<number | null>(null);
   const [richtigZahl, setRichtigZahl] = useState(0);
-  const posRef = useRef(0);
+  const [odgovori, setOdgovori] = useState<boolean[]>([]); // 96-03: točno / krivo po pitanju (traka)
   const [zweisprachig, setZweisprachig] = useState(() => {
     try {
       return localStorage.getItem(PARALLEL_KLJUC) === "1";
@@ -66,17 +67,14 @@ export function LernFahrt({
     if (beantwortet) return;
     const ok = k === f.richtige;
     setGewaehlt(k);
+    setOdgovori((a) => [...a, ok]);
     if (ok) setRichtigZahl((n) => n + 1);
-    posRef.current = Math.max(0, posRef.current + (ok ? 1 : -1));
-    onRichtig?.(posRef.current);
     klang(ok ? "duell_richtig" : "duell_falsch");
     onAntwort(f.kod, ok);
   };
   return (
     <div className="duell-frage lernen-frage">
-      <div className="lernen-fortschritt" role="progressbar" aria-valuemin={0} aria-valuemax={fragen.length} aria-valuenow={i}>
-        <span style={{ width: `${(i / fragen.length) * 100}%` }} />
-      </div>
+      <LernTraka odgovori={odgovori} n={fragen.length} farbe={farbe} oznaka={t("lernen.frage_nr", { n: i + 1, von: fragen.length })} />
       <p className="leise klein lernen-frage-kopf">
         {onAbbrechen && (
           <button type="button" className="knopf-pille lernen-abbrechen" onClick={onAbbrechen}>

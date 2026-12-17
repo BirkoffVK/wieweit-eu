@@ -142,3 +142,39 @@ SQL `supabase/migrations/Done/20261214200000_ir_exyu_24_05_85_zamjena.sql`. Pake
   `prijevod/ispravci_lv.tsv` (cipele, tkanine, nakit, torbe, kape); et 23.02.70 (umjetnički pravci) `ispravci_et.tsv`.
 - Provjera: svih 8 jezika po 15.289, pv jednak (0 razlika). Razlikovne riječi sv 92 %, nb 91, da 90, fi 91, is 91, et 91, lv 87, lt 88 %. `ir_regije.dopuna_gotova` postavljen.
   **API ukupno ≈ 0,52 $.**
+
+## IR-JIE (ro-JIE, izdanje 03, ro + bg + el + sq) – 17. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (jie/sonnet/uputa_agent.md, 171 pitanje; pet zemalja posebno, MD/BG/GR/AL posebno dopuniti) → 5.518 prijedloga; dup 1.332, naziv na ćirilici/grčkom 28;
+  Claude pregled izbacio 636 (jie/ciscenje/izb.txt → izbaci.json; `*` = 13.01.190 gradovi iz krimića, 17.02.190 karnevali – generički gradovi) → **3.522 novih** → 11.425 odgovora.
+  `ciscenje/spoji.mjs`: ćirilični/grčki aliasi OSTAJU (naziv mora biti latinica).
+- Poznatost (poznatost.py jie, rumunjski prompt, SVI odgovori – liga je prije imala samo 5 pv): 0,079 $; 0 rupa.
+- Prijevod novih na bg/el/sq (prijevod_ir.py jie): 0,137 $ (procjena 0,093 $ – izlaz opet veći od procjene). 1 el redak (Velniș) ručno.
+- Provjera: 4 jezika po 11.425, pv jednak. Razlikovne riječi ro 89 %, bg 87, el 88, sq 88 %. `dopuna_gotova` postavljen. **API ukupno ≈ 0,22 $.**
+
+## IR-ISTOK = Kavkaz (az-ISTOK, izdanje 03, az + ka + hy) – 17. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (istok_az/sonnet/uputa_agent.md, 161 pitanje, AZ/GE/AM posebno) → 4.042 prijedloga; spajanje `alati_sonnet/spoji_reg.mjs istok_az` (dup 7, pismo 14);
+  Claude pregled izbacio 174 (istok_az/ciscenje/izbaci.json) → **3.847 novih** (`alati_sonnet/sql_reg.mjs`) → 9.321 aktivnih.
+- Poznatost (poznatost.py istok_az, azerbajdžanski prompt, svi odgovori): 0,074 $; 13 rupa (max_tokens) ostaje na pv 400.
+- Prijevod na ka/hy (prijevod_ir.py istok_az): 0,111 $. **Haiku je u dijelu izlaza vratio 4 stupca (nr, izvor, prijevod, aliasi)** → `ima()` za istok_az/v4 pomiče stupac;
+  ka paket 007 vraćen neprevedeno → Claude ručno `istok_az/prijevod/ispravci_ka.tsv` (~140 redaka: sredstva za čišćenje, začini, kobasice, salate, kava, kolači).
+- Usput: 15 zaostalih ukrajinskih odgovora isključeno (kartice Kijev/Lavov, ukrajinski alati, predmeti, .укр, Kyivstar TV), 9 hy i 3 ka naziva s krivim pismom ispravljeno
+  (Done/20261217230000_ir_istok_az_ostaci_ua.sql). Aktivno 9.306.
+- Provjera: az/ka/hy po 9.306, pv jednak. Razlikovne riječi az/ka/hy 88 %. `dopuna_gotova` postavljen. **API ukupno ≈ 0,19 $.**
+- Kratka lista i dalje: 13.01.220 (2 odgovora), 22.04.220 (5).
+
+## IR-TR = Simplon (tr-SIMPLON, izdanje 03, tr + de + at + fr + nl) – 17. 12. 2026, dopuna gotova
+- 8 Sonnet agenata (simplon/sonnet/uputa_agent.md, Turska + turska dijaspora DE/AT/NL/BE/FR) → 8.009 prijedloga; dup 85;
+  Claude pregled izbacio 376 (simplon/ciscenje/izbaci.json; brane umjesto jezera, mješavine začina, top-lige u 2./3. ligi, US/UK slatkiši, igrači bez nastupa na SP …)
+  → **7.548 novih** → 16.457 odgovora.
+- Poznatost (poznatost.py simplon, turski prompt, svi odgovori): 0,114 $; 223 rupe (max_tokens) ostaju na pv 400.
+- Prijevod na de/fr/nl (prijevod_ir.py simplon): 0,220 $ (+ nl popravak 63 retka ≈ 0 $). Ispravci `simplon/prijevod/ispravci_{fr,nl}.tsv` (zračne luke fr ostale „Havalimanı“, doline nl, otoci).
+  Turska mjesta, jela i serije ostaju na turskom (namjerno).
+- **at = kopija de** (prijevod_ir ne pokriva at): Done/20261217223500_ir_simplon_at_iz_de.sql (novi retci + pv s tr).
+- Provjera: tr/de/at/fr/nl po 16.457, pv jednak. Razlikovne riječi tr 89 %, de/at 91, fr 88, nl 91 %. `dopuna_gotova` postavljen. **API ukupno ≈ 0,33 $.**
+
+## Usput 17. 12.: IR-V4 prijevodi s pomaknutim stupcem
+- Isti 4-stupčani Haiku izlaz u v4: 61 hu i 9 cs redaka imali poljski/mađarski izvorni naziv (Done/20261217233000_ir_v4_prijevod_pomak.sql);
+  cs i sk za 11.03.160_029–065 i 11.03.71_025–048 bili neprevedeni poljski → Claude ručno (Done/20261217233500_ir_v4_cs_sk_medicina.sql).
+- exyu/jie 4-stupčani retci su u redu (2. stupac = prijevod, 3. = dodatak), ne diraju se.
+- 17./18. 12. (Kresimir): Kavkaz 13.01.220 prošireno na „autor krimića/trilera koji se čita u GE/AM/AZ“ (az/ka/hy); 7 autora rođenih u regiji = raketa (jackpot),
+  +61 prevođeni autor (svjetski i ruski) → 68 odgovora (Done/20261217235500_…, 20261218000000_ir_istok_az_13_01_220_prosireno.sql).

@@ -11,7 +11,7 @@ import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlWort, zahlenFahrt } from "@/lib/zah
 import { klang } from "@/lib/klang";
 import { aktuelleSprache, t } from "@/lib/texte";
 import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, mutterspracheSetzen, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
-import { ZIEL_KLJUC, LINIE_KLJUC, zahlAntwort, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
+import { ZIEL_KLJUC, LINIE_KLJUC, ZAHLEN_FARBE, linienFarbe, zahlAntwort, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
 import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
 import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
@@ -51,7 +51,6 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   const [stand, setStand] = useState<LernStand>(() => standLaden(ziel));
   const [fahrt, setFahrt] = useState<LernFrage[] | null>(null);
   const [vorFahrt, setVorFahrt] = useState<VorFahrt | null>(null); // stanje prije vožnje (za dolazak: što je novo osvojeno)
-  const [fahrtRichtig, setFahrtRichtig] = useState(0); // točni odgovori u ovoj vožnji (točno +1, krivo −1)
   // 60-10 (odluka Kresimira 4. 12. 2026): prvo izbornik linija (bez karte), zatim otvorena linija (karta: vlak do spremljene točke)
   const [menu, setMenu] = useState(true);
   // 94-05: objavljena karta jezika koji se uči (94-07: jedina karta Lernena; null = jezik bez karte)
@@ -138,7 +137,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
       <LernFahrt
         fragen={fahrt}
         stand={stand}
-        onRichtig={setFahrtRichtig}
+        farbe={linie === ZAHLEN_LINIE ? ZAHLEN_FARBE : linienFarbe(linie)}
         onAntwort={(kod, richtig) => {
           if (kod.startsWith("K:")) return; // Kontrolni kolodvor ne mijenja stupnjeve riječi – rezultat se sprema na kraju
           setStand((st) => {
@@ -167,12 +166,10 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
             setAnkunft({ richtig, von: fahrt.length });
           }
           setFahrt(null);
-          setFahrtRichtig(0);
         }}
         // 72-07: izlaz iz vožnje u svakom trenutku – odgovori su već spremljeni, vožnja se ne broji (ni Kontrolni kolodvor)
         onAbbrechen={() => {
           setFahrt(null);
-          setFahrtRichtig(0);
           setKontrolle(null);
           setVorFahrt(null);
         }}
@@ -223,10 +220,9 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         }}
       />
     );
-  // 60-10 / 94-05…07: karta jezika (lern_karta) – izbornik linija (cijela mreža), otvorena linija, dolazak i (94-06, O6) tijekom učenja,
-  // lijevo kao u Vožnji: vlak ide od prethodne stanice prema stanici lekcije po točnim odgovorima. Stara karta Njemačke s gradovima uklonjena (94-07).
-  const kartePhase = !daten || kErgebnis || !lernKarta ? null : fahrt ? "fahrt" : ankunft && vorFahrt ? "ankunft" : !menu ? "linie" : "mreza";
-  const zugFahrt = kartePhase === "fahrt" && !kontrolle && vorFahrt?.linie === linie && fahrt?.length ? fahrtRichtig / fahrt.length : undefined;
+  // 60-10 / 94-05…07 / 96 (Kresimir 17. 12. 2026): karta jezika (lern_karta) s pan i zoom samo u izborniku linija (cijela mreža) i na otvorenoj
+  // liniji; tijekom pitanja traka (LernTraka), na dolasku bez karte. Stara karta Njemačke s gradovima uklonjena (94-07).
+  const kartePhase = !daten || fahrt || kErgebnis || ankunft || !lernKarta ? null : !menu ? "linie" : "mreza";
   return (
     <main className={`${kartePhase ? "seite lernen-seite" : "seite ohne-karte lernen-seite"}${fahrt ? " lernen-faehrt" : ""}`}>
       <Kopf nav={nav} />
@@ -239,8 +235,6 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
             linie={linie}
             cijela={kartePhase === "mreza"}
             oznaka={t("lernen.titel")}
-            akt={zugFahrt !== undefined ? vorFahrt!.akt : undefined}
-            zug={zugFahrt}
           />
         </KartenFeld>
       )}

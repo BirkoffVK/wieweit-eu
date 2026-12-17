@@ -107,7 +107,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
   return (
     <>
       <div className="karte-rahmen liga-karte">
-        <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} />
+        <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} hand />
         <span className="karte-liga">{ligaName(lt.liga.info)}</span>
       </div>
       <div className="chips liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
@@ -284,7 +284,7 @@ function LigaStatistikKarte({ s }: { s: LigaStatistik }) {
   return (
     <>
       <div className="karte-rahmen liga-karte">
-        <Karte netz={L.D.netz} felder={L.D.felder} karte={L.karte} zustand={{}} pfad={null} strecken={[]} kamera="ganz" feldFarben={feldFarben} />
+        <Karte netz={L.D.netz} felder={L.D.felder} karte={L.karte} zustand={{}} pfad={null} strecken={[]} kamera="ganz" feldFarben={feldFarben} hand />
         <span className="karte-liga">{ligaName(L.info)}</span>
       </div>
       {daten.zusammen != null && (

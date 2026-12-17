@@ -13,7 +13,6 @@ import {
   savladano,
   serie,
   stationFertig,
-  zugPosition,
   zoneFertig,
   zoneKey,
   kontrolleBestanden,
@@ -96,8 +95,8 @@ export function Uebersicht({
       else neu.add(zone);
       return neu;
     });
-  // vlak na liniji = dekoracija (broj uspješnih vožnji), učenje u pozadini bira riječi neovisno o tome
-  const zug = stationen[Math.min(zugPosition(stand, linie), Math.max(0, stationen.length - 1))];
+  // 96-04 (Kresimir 17. 12. 2026): vlak stoji na stanici koja se uči (prva neusvojena) – kao na karti; brojač vožnji samo za statistiku
+  const zug = akt;
   const aktName = akt && karta?.stanice[akt.id]?.[2] ? ime(akt) : undefined; // „Vožnja do …“ samo s imenom s karte
   const farbe = istZahlen ? ZAHLEN_FARBE : linienFarbe(linie);
   const lFertig = stationen.filter((s) => stationFertig(stand, s)).length;
@@ -273,6 +272,8 @@ export function Uebersicht({
                         .filter((s) => s.zone === zone)
                         .map((s) => {
                           const n = s.kods.filter((k) => savladano(stand, k)).length;
+                          // 96-08: stupanj stanice = najniži stupanj njezinih riječi (5/5 = sve savladano = usvojena), boje semafora
+                          const stupanj = s.kods.length ? Math.min(...s.kods.map((k) => Math.min(stand.w[k]?.k ?? 0, SAVLADANO))) : 0;
                           const zu = !offen(s);
                           const status = s.id === zug?.id ? "aktuell" : stationFertig(stand, s) ? "fertig" : zu ? "zu" : "";
                           const auf = offeneStation === s.id;
@@ -283,6 +284,9 @@ export function Uebersicht({
                               </span>
                               <span className="lernen-halt">
                                 {ime(s)}
+                                <span className={`lernen-stupanj s${stupanj}`} aria-label={t("lernen.stupanj_aria", { n: stupanj, von: SAVLADANO })}>
+                                  {stupanj}/{SAVLADANO}
+                                </span>
                                 <button className="lernen-woerter-knopf leise klein" aria-expanded={auf} onClick={() => setOffeneStation(auf ? null : s.id)}>
                                   {t("lernen.station_stand", {
                                     n,

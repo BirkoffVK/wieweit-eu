@@ -194,6 +194,7 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 </head>
 <body>
 <script>${pozadinaJs()}</script>
+<script src="/pozadina-zivot.js?v=${daten.version}" defer></script>${/* 17. 12. 2026: ptice, leptiri, šišmiši, padalice, avion – isto kao u igri (web/public) */ ""}
 <header class="kopf">
   <a class="marke" href="${start()}" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span class="marke-name">WieWeit<span class="gelb">?</span><span class="marke-quiz"> – Quiz</span></span></a>
   <nav class="navi" aria-label="${esc(T("navi.aria"))}">

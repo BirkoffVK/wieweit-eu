@@ -1354,7 +1354,7 @@ async function aktionOrteKandidaten(uid: string, aal: string | null, b: any) {
 }
 
 // 92-07: generator razlikovnih riječi – jedan dio (N pitanja) po pozivu (CPU Edge funkcije), upis samo promijenjenih redaka bez kurz_rucno
-const ZG_RE = /^[a-z]{2}-[A-Z]{2,8}$/;
+const ZG_RE = /^[a-z]{2}-[A-Z0-9]{2,8}$/; // i znamenke (IR izvor pl-V4)
 const SPR_RE = /^[a-z]{2,3}$/;
 // deno-lint-ignore no-explicit-any
 async function aktionRazlikovne(uid: string, aal: string | null, b: any) {

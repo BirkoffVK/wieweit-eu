@@ -1,0 +1,1 @@
+select sprache, wert #>> '{}' as wert from ui_texte where bereich='spiel' and schluessel='lernen.zweisprachig'

@@ -41,8 +41,19 @@ REG['nord'] = ('sv-NORD', 'sv', 'NORD (Nordic and Baltic countries: SE, NO, DK, 
     'et': 'Estonian; translate common nouns (plants, animals, dishes, objects, games) into Estonian, use the usual Estonian form of places and historical names (Stockholm, Kopenhaagen), keep proper names and brands; never leave Swedish common nouns',
     'lv': 'Latvian; translate common nouns (plants, animals, dishes, objects, games) into Latvian, use the usual Latvian form of places and people (Stokholma, Kopenhāgena; Latvian spelling of foreign personal names with the original as alias), keep brands; never leave Swedish common nouns',
     'lt': 'Lithuanian; translate common nouns (plants, animals, dishes, objects, games) into Lithuanian, use the usual Lithuanian form of places and people (Stokholmas, Kopenhaga; Lithuanian form of foreign personal names with the original as alias), keep brands; never leave Swedish common nouns'})
-IZVOR_IME = {'nl': 'Dutch', 'es': 'Spanish', 'it': 'Italian', 'de': 'German', 'hr': 'Croatian', 'pl': 'Polish', 'sv': 'Swedish'}
-ED = '03' if sys.argv[2] in ('v4', 'iber', 'benelux', 'nord') else '02'   # V4: izdanje 03 (16. 12.)
+REG['jie'] = ('ro-JIE', 'ro', 'JIE (South-East Europe: RO, MD, BG, GR, AL)', {
+    'bg': 'Bulgarian (Cyrillic); translate common nouns (plants, animals, dishes, objects, games) into Bulgarian, use the usual Bulgarian form of places and people (Букурещ, Солун, Тирана), keep brands; Latin-script original as alias; never leave Romanian common nouns',
+    'el': 'Modern Greek (Greek script); translate common nouns (plants, animals, dishes, objects, games) into Greek, use the usual Greek form of places and people (Βουκουρέστι, Σόφια, Τίρανα), keep brands; Latin-script original as alias; never leave Romanian common nouns',
+    'sq': 'Albanian (standard, Latin script); translate common nouns (plants, animals, dishes, objects, games) into Albanian, use the usual Albanian form of places and people (Bukuresht, Selanik, Sofje), keep brands; never leave Romanian common nouns'})
+REG['istok_az'] = ('az-ISTOK', 'az', 'Caucasus (AZ, GE, AM)', {
+    'ka': 'Georgian (Georgian script); translate common nouns (plants, animals, dishes, objects, games) into Georgian, use the usual Georgian form of places and people (ბაქო, ერევანი, განჯა), keep brands; Latin-script original as alias; never leave Azerbaijani common nouns',
+    'hy': 'Armenian (Armenian script, Eastern Armenian); translate common nouns (plants, animals, dishes, objects, games) into Armenian, use the usual Armenian form of places and people (Բաքու, Թբիլիսի, Գյանջա), keep brands; Latin-script original as alias; never leave Azerbaijani common nouns'})
+REG['simplon'] = ('tr-SIMPLON', 'tr', 'Simplon (Turkey and the Turkish community in DE, AT, NL, BE, FR)', {
+    'de': 'Standard German (Germany); translate common nouns (plants, animals, dishes, objects, games) into German, use the usual German form of places and people (Istanbul, Izmir, Antalya), keep brands and Turkish dish names German speakers use (Döner, Baklava, Lahmacun); never leave Turkish common nouns',
+    'fr': 'French (France and Belgium); translate common nouns (plants, animals, dishes, objects, games) into French, use the usual French form of places and people (Istanbul, Smyrne/Izmir, Ankara), keep brands and Turkish dish names French speakers use (kebab, baklava); never leave Turkish common nouns',
+    'nl': 'Dutch (Netherlands and Flanders); translate common nouns (plants, animals, dishes, objects, games) into Dutch, use the usual Dutch form of places and people (Istanboel, Izmir, Ankara), keep brands and Turkish dish names Dutch speakers use (döner, baklava, lahmacun); never leave Turkish common nouns'})
+IZVOR_IME = {'nl': 'Dutch', 'es': 'Spanish', 'it': 'Italian', 'de': 'German', 'hr': 'Croatian', 'pl': 'Polish', 'sv': 'Swedish', 'ro': 'Romanian', 'az': 'Azerbaijani', 'tr': 'Turkish'}
+ED = '03' if sys.argv[2] in ('v4', 'iber', 'benelux', 'nord', 'jie', 'istok_az', 'simplon') else '02'   # V4: izdanje 03 (16. 12.)
 UP_PIT = """You translate quiz questions of the Interrail game "V4 + Ukraine" from Polish into Ukrainian (Cyrillic). Each question has its code, the question
 and the rules ("what counts"). Translate both naturally, as a Ukrainian quiz would say it (question starts with "Назви"). Keep the meaning and limits exactly.
 Output (only this, one line per question, tab between fields):
@@ -64,7 +75,7 @@ Q\\t<code>
 
 def novi(j=None):
     """Novi odgovori (dopuna) iz sql_ir: spojeno.json + max.json → isti kodovi kao u bazi."""
-    if reg in ('iber', 'benelux', 'nord'):   # novi iz upisa 17. 12. (sql_<reg>.mjs → upis_novi.json)
+    if reg in ('iber', 'benelux', 'nord', 'jie', 'istok_az', 'simplon'):   # novi iz upisa 17. 12. (sql_<reg>.mjs → upis_novi.json)
         po = {}
         for x in json.loads((OV / reg / 'upis_novi.json').read_text(encoding='utf-8')):
             po.setdefault(x['f'], []).append({'nr': x['c'].rsplit('_', 1)[1], 'name': x['n'], 'aliase': (x['a'] or [])[:5]})
@@ -99,6 +110,7 @@ def ima(j):
             if s[0].strip() == 'Q' and len(s) >= 2:
                 q = s[1].strip()
             elif q and re.fullmatch(r"\d{3,4}", s[0].strip()) and len(s) >= 2 and s[1].strip():
+                if reg in ('istok_az', 'v4') and len(s) >= 4 and s[2].strip(): s = [s[0], s[2], s[3]]   # tu je Haiku vratio i izvorni naziv: nr, izvor, prijevod, aliasi (exyu/jie: 2. stupac je prijevod)
                 out[f'{q}_{s[0].strip()}'] = (s[1].strip()[:200], [a.strip() for a in (s[2] if len(s) > 2 else '').split(';') if a.strip()])
     return out
 
@@ -212,7 +224,7 @@ def sql():
             for l in f.read_text(encoding='utf-8').splitlines():
                 s = l.split('\t')
                 if len(s) >= 2: isp[(j, s[0])] = (s[1], [a.strip() for a in (s[2] if len(s) > 2 else '').split(';') if a.strip()])
-    pref = f'{ {"v4": "20261216235500", "iber": "20261217032000", "benelux": "20261217042000", "nord": "20261217122000"}.get(reg, "20261215160000")}_ir_{reg}_prijevod'
+    pref = f'{ {"v4": "20261216235500", "iber": "20261217032000", "benelux": "20261217042000", "nord": "20261217122000", "jie": "20261217142000", "istok_az": "20261217212000", "simplon": "20261217222000"}.get(reg, "20261215160000")}_ir_{reg}_prijevod'
     for f in MIG.glob(pref + '_*.sql'): f.unlink()
     dijelovi = []
     for j in prev:

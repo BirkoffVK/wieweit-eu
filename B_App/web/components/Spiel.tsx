@@ -18,7 +18,7 @@ import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
 import { ErfolgeAnsicht } from "./Erfolge";
-import { StatistikAnsicht, statistikOeffnen } from "./Statistik";
+import { StatistikAnsicht, statistikNachWechsel, statistikOeffnen } from "./Statistik";
 import { Fuss, Kopf, Marke, TestTag } from "./Teile";
 import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
@@ -264,7 +264,8 @@ function SpielAnsicht() {
   // 04e: stranice Workera (Reisen) vode natrag u igru s ?ansicht=karte|mehr|fahrgast|regeln|ligen
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const a = q.get("ansicht");
+    // 96-11: promjena igre iz Statistike – Statistika ostaje otvorena (izabrana igra i kartica u Statistik.tsx)
+    const a = statistikNachWechsel() ? "statistik" : q.get("ansicht");
     if (a && (ANSICHTEN as string[]).includes(a)) {
       setAnsicht(a as Ansicht);
       setPfad(standardPfad(a as Ansicht));

@@ -14,7 +14,7 @@ import { KategorieIkona } from "./KategorieIkona";
 import { FahrzeugBild } from "./FahrzeugBild";
 import { aboGeaendert } from "./Abo";
 import { BereichBaum } from "./BereichBaum";
-import { HAUPT, L, ligaInfo, ligaLaden, ligaName, meineSpiele } from "@/lib/liga";
+import { HAUPT, L, LIGA_EVENT, ligaInfo, ligaLaden, ligaName, meineSpiele } from "@/lib/liga";
 import { fahrtenbuchOeffnen, fahrtZeilen } from "./Fahrgast";
 import Fahrtenbuch from "./Fahrtenbuch";
 import { MeldungenKarte } from "./FahrgastKarten";
@@ -29,11 +29,26 @@ import { t, tn, fmtDatum, fmtZahl, type TextKey } from "@/lib/texte";
 
 // 90-05: „kalender“ = putni dnevnik (kalendar vožnji, prije u Putniku)
 export type StatAbschnitt = "uebersicht" | "kalender" | "fahrten" | "beste" | "karte" | "serien" | "blitz" | "verlauf" | "wissen" | "antworten" | "duell";
-let wunsch: { abschnitt?: StatAbschnitt; spiel?: string | null } | null = null;
+let wunsch: { abschnitt?: StatAbschnitt; spiel?: string | null; tab?: StatTab } | null = null;
 /** otvori stranicu Statistik (iz pločice u Fahrgastu): odjeljak i liga pločice */
 export function statistikOeffnen(abschnitt?: StatAbschnitt, spiel?: string | null) {
   wunsch = { abschnitt, spiel };
   window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "statistik" }));
+}
+
+// 96-11 (Kresimir 17. 12. 2026): izbor jedne igre u Statistici mijenja i aktivnu igru (zaglavlje, karta u kartici Karta – crta aktivnu igru);
+// promjena igre iznova složi prikaz, pa se Statistika nakon nje ponovno otvara s istom igrom i karticom (statistikNachWechsel u Spiel.tsx)
+let nachWechsel = false;
+function spielWechseln(spiel: string, tab: StatTab) {
+  if (spiel === L.id) return;
+  wunsch = { spiel, tab };
+  nachWechsel = true;
+  window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: spiel }));
+}
+export function statistikNachWechsel(): boolean {
+  const x = nachWechsel;
+  nachWechsel = false;
+  return x;
 }
 
 const zahl = (n: number | null | undefined) => fmtZahl(Math.round(n ?? 0));
@@ -121,7 +136,7 @@ function StatistikTeil() {
   const [fehler, setFehler] = useState(false);
   const [namen, setNamen] = useState<Record<string, { name: string }>>(HAUPT.ST as Record<string, { name: string }>);
   const [ziel, setZiel] = useState<StatAbschnitt | undefined>(w?.abschnitt);
-  const [tab, setTabRoh] = useState<StatTab>(() => (w?.abschnitt ? TAB_VON[w.abschnitt] : (tabAusUrl() ?? "pregled")));
+  const [tab, setTabRoh] = useState<StatTab>(() => w?.tab ?? (w?.abschnitt ? TAB_VON[w.abschnitt] : (tabAusUrl() ?? "pregled")));
   // kartica se otvara s otvorenim odjeljcima (inače bi kartica Karta / Putni dnevnik pokazala samo sklopljene naslove)
   const setTab = (x: StatTab) => {
     setTabRoh(x);
@@ -233,7 +248,7 @@ function StatistikTeil() {
             {t("stat2.alle")}
           </button>
           {meine.map((x) => (
-            <button key={x} type="button" className={spiel === x ? "an" : ""} aria-pressed={spiel === x} onClick={() => setSpiel(x)}>
+            <button key={x} type="button" className={spiel === x ? "an" : ""} aria-pressed={spiel === x} onClick={() => (setSpiel(x), spielWechseln(x, tab))}>
               <span aria-hidden="true">
                 <SpielZnak s={ligaInfo(x)} />
               </span>{" "}
@@ -245,7 +260,7 @@ function StatistikTeil() {
               className="st-ostale"
               value={spiel && ostale.includes(spiel) ? spiel : ""}
               aria-label={t("stat2.ostale")}
-              onChange={(e) => e.target.value && setSpiel(e.target.value)}
+              onChange={(e) => e.target.value && (setSpiel(e.target.value), spielWechseln(e.target.value, tab))}
             >
               <option value="">{t("stat2.ostale")}</option>
               <SpielOptionen liste={ostale.map((x) => ligaInfo(x)).filter((x): x is NonNullable<typeof x> => !!x)} name={(x) => spielName(x.id)} />
@@ -656,7 +671,7 @@ function StatistikTeil() {
               <ul className="st-balken">
                 {s.karte_info.laender.map((l) => (
                   <li key={l.bl}>
-                    <span className="st-b-name">{regionName(l.bl.includes("-") ? l.bl.replace("-", "|") : `${HAUPT.info.id.toUpperCase()}|${l.bl}`) || l.bl}</span>
+                    <span className="st-b-name">{l.name || regionName(l.bl.includes("-") ? l.bl.replace("-", "|") : `${HAUPT.info.id.toUpperCase()}|${l.bl}`) || l.bl}</span>
                     <span className="st-b-spur" aria-hidden>
                       <i style={{ width: `${Math.max(2, Math.min(100, l.proz))}%` }} />
                     </span>

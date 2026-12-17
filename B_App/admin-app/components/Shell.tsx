@@ -55,6 +55,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
     reiter: [
       { href: "/inhalte/netz/", text: "admin.app_netz" },
       { href: "/inhalte/rute/", text: "admin.app_gen_strecken_titel" },
+      { href: "/inhalte/regije/", text: "admin.sr_tab" }, // 96-12: kolodvor IR karte → službena regija (statistika)
     ],
   },
   {

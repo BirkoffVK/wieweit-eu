@@ -229,7 +229,9 @@ export default function Tagesbilanz(props: {
   const SCHRITT_MS = REPLAY_SCHRITT_MS * 2.4; // polako (≈ 1,8 s po odgovoru)
   const PAUSE_MS = 2500; // na kraju trase kratko stoji, zatim ispočetka
   const gesamtMs = schritte.length * SCHRITT_MS;
-  const replayAn = aktiv && !ruhig && schritte.length > 0 && !!hinEnde && !hinEnde.radar;
+  // 96-09 (Kresimir 17. 12. 2026): igrač pomiče / zumira kartu → Replay staje; nakon 1 minute mirovanja karta ga sama ponovno pokreće
+  const [ruka, setRuka] = useState(false);
+  const replayAn = aktiv && !ruhig && !ruka && schritte.length > 0 && !!hinEnde && !hinEnde.radar;
   // dva prolaza u krug (Kresimir 4. 12. 2026): 1. cijela trasa u kadru, 2. zumirano na vlak i malo sporije
   const ZOOM_FAKTOR = 1.35;
   const [replayT, setReplayT] = useState(0);
@@ -298,6 +300,9 @@ export default function Tagesbilanz(props: {
         // upola niža (bilanz-karte), da se rezultat i „Ergebnis teilen“ vide bez skrolanja
         kamera={replayAn && zoomPass ? "folgt" : "dreieck"}
         nah={120}
+        hand
+        auto
+        onHand={setRuka}
         setKamera={undefined}
         hier={karteProps.hier}
         schild={karteProps.schild}

@@ -125,6 +125,11 @@ button.kachel:hover { border-color: var(--teal); }
 
 /* ---------- karta (Netzplan) ---------- */
 .karte-rahmen { position: relative; border-radius: var(--r-l); overflow: hidden; background: var(--k-meer); border: 1px solid var(--linie); box-shadow: var(--schatten); }
+/* 96-09 (Kresimir 17. 12. 2026): gumbi pan / zoom na gotovoj karti – gore desno, kao u Lernenu */
+.k-zoom { position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; flex-direction: column; gap: 6px; }
+.k-zoom button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: var(--schatten); }
+.k-zoom button:hover { border-color: var(--tinte); }
+.karte:active { cursor: grabbing; }
 .karte { width: 100%; aspect-ratio: 3 / 4; max-height: 62dvh; display: block; margin: 0 auto; }
 .k-meer { fill: var(--k-meer); }
 .k-nachbar { fill: var(--k-nachbar); stroke: var(--k-nachbar-rand); stroke-width: 1; }
@@ -1794,6 +1799,20 @@ button.st-k-knopf { cursor: pointer; }
 /* 2. 12. 2026 (Kresimir): na mobitelu se tijekom odgovaranja karta ne prikazuje – nema mjesta; pregled linije je i dalje ima */
 @media (max-width: 599px), (max-height: 500px) { .lernen-faehrt .lernen-karte { display: none; } }
 .lernen-karte { margin: 0 0 12px; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--linie); }
+/* 96-03 / 96-05 / 96-08 (Kresimir 17. 12. 2026): okvir karte Lernena s pan i zoom (trećina ekrana na mobitelu), gumbi + / − / 🚆;
+   traka napretka tijekom pitanja; stupanj stanice N/5 u bojama semafora */
+.lern-karta-okvir { position: relative; height: clamp(220px, 34dvh, 340px); overflow: hidden; cursor: grab; user-select: none; }
+.lern-karta-okvir:active { cursor: grabbing; }
+@media (min-width: 900px) { .lern-karta-okvir { height: min(46dvh, 460px); } }
+.lern-karta-knopfe { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 6px; }
+.lern-karta-knopfe .knopf-pille { min-width: 40px; min-height: 40px; padding: 0; justify-content: center; font-size: 20px; font-weight: 700; background: var(--flaeche); }
+.lernen-traka { margin: 0 0 var(--sp-2); }
+.lernen-stupanj { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: var(--fs-s); font-weight: 800; color: #fff; background: #8a8f98; vertical-align: 1px; }
+.lernen-stupanj.s1 { background: #d7263d; }
+.lernen-stupanj.s2 { background: #e8590c; }
+.lernen-stupanj.s3 { background: #f08c00; }
+.lernen-stupanj.s4 { background: #f2c200; color: #1d1d1b; }
+.lernen-stupanj.s5 { background: #2f9e44; }
 .lernen-zone { margin: 10px 0 4px; font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .06em; color: var(--leise, inherit); }
 /* 56-05 (3. 12. 2026): zona = redak koji se otvara; otvorena samo zona u kojoj se uči */
 .lernen-zone { margin: 0; border-bottom: 1px solid var(--linie); }

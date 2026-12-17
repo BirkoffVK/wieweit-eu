@@ -4,7 +4,7 @@
 // 94-02b: zone su pravokutni prstenovi; natpis stanice na vodoravnom dijelu linije ide ukoso (-40°), da se susjedni ne preklapaju.
 // 94-05 (Kresimir 16. 12.): linija se crta po SEGMENTIMA (dio između dviju stanica) – s napretkom (osvojeno) prijeđeni dio debeo i u boji,
 // ostatak tanak i blijed; imena = „napredak“: samo osvojene i aktualna (sljedeća) stanica, ostale samo točka. Admin: sve pune, sva imena.
-// 94-06 (O6): tijekom učenja vlak (🚆, kao u Vožnji) na liniji – položaj računa LernKartaFeld, pomak je animiran (CSS transition).
+// 94-06 / 96-04: vlak (🚆, kao u Vožnji) na stanici koja se uči – položaj daje LernKartaFeld. 96-05: `ausfuellen` = SVG ispunja okvir (pan i zoom).
 import { linijaBoja, type LernKartaDaten, type Tocka } from "../../lib/lernKarta"; // relativno: komponentu uvozi i admin (@/ je ondje admin)
 
 export type KartaStanica = { x: number; y: number; linie: string; ime?: string | null };
@@ -21,6 +21,7 @@ export function LernKartaSvg({
   className,
   oznaka,
   zug,
+  ausfuellen,
 }: {
   daten: LernKartaDaten;
   stanice: Record<string, KartaStanica>;
@@ -35,6 +36,8 @@ export function LernKartaSvg({
   oznaka?: string;
   /** 94-06: položaj vlaka (tijekom učenja) */
   zug?: Tocka | null;
+  /** 96-05: visina 100 % okvira (pan i zoom) umjesto visine po omjeru */
+  ausfuellen?: boolean;
 }) {
   const [cx, cy] = daten.centar;
   const prstenovi = [...daten.zonen].reverse();
@@ -69,7 +72,7 @@ export function LernKartaSvg({
       viewBox={(viewBox ?? [0, 0, daten.w, daten.h]).join(" ")}
       role="img"
       aria-label={oznaka}
-      style={{ width: "100%", height: "auto", display: "block" }}
+      style={{ width: "100%", height: ausfuellen ? "100%" : "auto", display: "block", touchAction: ausfuellen ? "none" : undefined }}
     >
       {prstenovi.map((z, i) => (
         <g key={z.zone}>

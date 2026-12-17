@@ -1,0 +1,1 @@
+select karta, id, name, land from public.netz_orte where aktiv and karta like 'IR-%' and land is not null order by karta, id

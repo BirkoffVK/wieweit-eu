@@ -37,7 +37,14 @@ type Props = {
   // 69 (Kresimir 6. 12. 2026): blizak zum za „folgt“ – visina isječka u jedinicama karte, širina po stvarnom obliku okvira
   // (niska široka karta rezultata); vozilo, a kasnije logo partnera, mora se jasno vidjeti
   nah?: number;
+  // 96-09 (Kresimir 17. 12. 2026): pan i zoom kad je karta „gotova“ (ne tijekom vožnje) – povlačenje (miš; na mobitelu vodoravno jednim prstom,
+  // dva prsta pomak i zoom; okomito jednim prstom ostaje listanje stranice), kotačić, gumbi + / − / ⟲ početni pogled. Karta ostaje gdje ju je
+  // igrač ostavio; `auto` (animirana karta, Replay): nakon 1 minute mirovanja vraća se početni kadar i animacija (onHand(false)).
+  hand?: boolean;
+  auto?: boolean;
+  onHand?: (aktiv: boolean) => void;
 };
+const MIRUJE_MS = 60_000;
 
 const SEITE = 3 / 4;
 
@@ -69,6 +76,9 @@ export default function Karte({
   feldFarben,
   verdeckt = false,
   nah,
+  hand = false,
+  auto = false,
+  onHand,
 }: Props) {
   const K = karte ?? KARTE;
   const clipId = "de-" + useId().replace(/:/g, "");
@@ -153,6 +163,81 @@ export default function Karte({
     const minX = Math.min(...xs) - 20, maxX = Math.max(...xs) + 70, minY = Math.min(...ys) - 25, maxY = Math.max(...ys) + 25;
     viewBox = rahmen((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, (maxY - minY) * SEITE), K);
   }
+
+  // ---------- 96-09: pan i zoom ----------
+  const [rucno, setRucno] = useState<number[] | null>(null);
+  if (hand && rucno) viewBox = rucno.map((n) => n.toFixed(1)).join(" ");
+  const vbRef = useRef(viewBox);
+  vbRef.current = viewBox;
+  const mirujeRef = useRef<number | undefined>(undefined);
+  const onHandRef = useRef(onHand);
+  onHandRef.current = onHand;
+  useEffect(() => () => window.clearTimeout(mirujeRef.current), []);
+  const natrag = () => {
+    window.clearTimeout(mirujeRef.current);
+    setRucno(null);
+    onHandRef.current?.(false);
+  };
+  const dirnuto = () => {
+    onHandRef.current?.(true);
+    window.clearTimeout(mirujeRef.current);
+    if (auto) mirujeRef.current = window.setTimeout(natrag, MIRUJE_MS);
+  };
+  // jedinica karte po px i pomak slike u okviru (meet: cijela slika stane, slice: izrezana)
+  const mjera = () => {
+    const r = svgRef.current!.getBoundingClientRect();
+    const [x, y, w, h] = vbRef.current.split(" ").map(Number);
+    const k = fuellen ? Math.min(w / r.width, h / r.height) : Math.max(w / r.width, h / r.height);
+    return { r, x, y, w, h, k, ox: (r.width - w / k) / 2, oy: (r.height - h / k) / 2 };
+  };
+  // zoom za faktor f (< 1 = bliže) oko točke okvira (px, py) i pomak (dx, dy) u px – jedan korak
+  const pomak = (f: number, px: number | null, py: number | null, dx = 0, dy = 0) => {
+    const m = mjera();
+    const tx = px ?? m.r.width / 2;
+    const ty = py ?? m.r.height / 2;
+    const ux = m.x + (tx - m.ox) * m.k;
+    const uy = m.y + (ty - m.oy) * m.k;
+    const w = Math.min(K.w * 1.4, Math.max(60, m.w * f));
+    const g = w / m.w;
+    setRucno([ux - (tx - m.ox) * m.k * g - dx * m.k * g, uy - (ty - m.oy) * m.k * g - dy * m.k * g, w, m.h * g]);
+    dirnuto();
+  };
+  const prsti = useRef(new Map<number, [number, number]>());
+  const dolje = (e: React.PointerEvent<SVGSVGElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    prsti.current.set(e.pointerId, [e.clientX, e.clientY]);
+  };
+  const vuci = (e: React.PointerEvent<SVGSVGElement>) => {
+    const m = prsti.current;
+    const staro = m.get(e.pointerId);
+    if (!staro) return;
+    const novo: [number, number] = [e.clientX, e.clientY];
+    const r = svgRef.current!.getBoundingClientRect();
+    if (m.size === 1) pomak(1, null, null, novo[0] - staro[0], novo[1] - staro[1]);
+    else if (m.size === 2) {
+      const drugi = [...m.entries()].find(([id]) => id !== e.pointerId)![1];
+      const d0 = Math.hypot(staro[0] - drugi[0], staro[1] - drugi[1]);
+      const d1 = Math.hypot(novo[0] - drugi[0], novo[1] - drugi[1]);
+      const sx = (novo[0] + drugi[0]) / 2 - r.left;
+      const sy = (novo[1] + drugi[1]) / 2 - r.top;
+      if (d0 > 0 && d1 > 0) pomak(d0 / d1, sx, sy, (novo[0] - staro[0]) / 2, (novo[1] - staro[1]) / 2);
+    }
+    m.set(e.pointerId, novo);
+  };
+  const gore = (e: React.PointerEvent<SVGSVGElement>) => prsti.current.delete(e.pointerId);
+  const pomakRef = useRef(pomak);
+  pomakRef.current = pomak;
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || !hand) return;
+    const h = (e: WheelEvent) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      pomakRef.current(Math.exp(e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+    };
+    el.addEventListener("wheel", h, { passive: false });
+    return () => el.removeEventListener("wheel", h);
+  }, [hand]);
 
   // 89 (Kresimir 12. 12. 2026: „u zoomu još debele linije“): linije u zoomu tanje od ostalog (krugovi i natpisi ostaju)
   const lw = zoom ? s * 0.6 : s;
@@ -252,7 +337,20 @@ export default function Karte({
   const rang = (id: string) => (moeglich.has(id) && !hin.has(id) ? 2 : hin.has(id) ? 1 : 0);
 
   return (
-    <svg ref={svgRef} className="karte" viewBox={viewBox} preserveAspectRatio={fuellen ? "xMidYMid slice" : "xMidYMid meet"} role="img" aria-label={t("karte.netzplan")}>
+    <>
+    <svg
+      ref={svgRef}
+      className="karte"
+      viewBox={viewBox}
+      preserveAspectRatio={fuellen ? "xMidYMid slice" : "xMidYMid meet"}
+      role="img"
+      aria-label={t("karte.netzplan")}
+      style={hand ? { touchAction: "pan-y", cursor: "grab" } : undefined}
+      onPointerDown={hand ? dolje : undefined}
+      onPointerMove={hand ? vuci : undefined}
+      onPointerUp={hand ? gore : undefined}
+      onPointerCancel={hand ? gore : undefined}
+    >
       <defs>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="b" />
@@ -352,5 +450,21 @@ export default function Karte({
         </g>
       )}
     </svg>
+    {hand && (
+      <div className="k-zoom">
+        <button type="button" aria-label={t("lernen.karta_plus")} onClick={() => pomak(1 / 1.5, null, null)}>
+          +
+        </button>
+        <button type="button" aria-label={t("lernen.karta_minus")} onClick={() => pomak(1.5, null, null)}>
+          −
+        </button>
+        {rucno && (
+          <button type="button" aria-label={t("karte.pogled_reset")} onClick={natrag}>
+            ⟲
+          </button>
+        )}
+      </div>
+    )}
+    </>
   );
 }
