@@ -53,3 +53,90 @@ Izvor **en-BRIT** (en), razina `ir:IR-BRIT`, 173 postojećih pitanja (sva izdanj
 
 ## Korak 4 – strojna provjera (17. 12. 2026 18:30)
 208 kandidata → **180 dalje** (27 sumnjivih u pregled), 28 izbačeno (`pregled/izbaceno_strojno.json`).
+
+## Korak 5 – pregled (17. 12. 2026 19:15)
+180 → **150** (izbačeno 30; odgovora maknuto 59).
+
+## Korak 6 – dugi rep (17. 12. 2026 20:38)
+8801 novih odgovora; ukupno 12844.
+
+## Batch poznatost_ir-BRIT poslan (18. 12. 2026 08:19)
+- msgbatch_018BYbt64ZPfdUJF6LNe99Qy: 450 zahtjeva, procjena 0.07 $
+
+## Batch poznatost_ir-BRIT_20261218_0818 preuzet (18. 12. 2026 08:25)
+- ulaz 484,407 · izlaz 169,067 tokena · **0.066 $**
+- greške: ['z__K1501_01__0__2: prekinuto (max_tokens)', 'z__K1501_01__0__1: prekinuto (max_tokens)', 'z__K1501_01__0__0: prekinuto (max_tokens)']
+
+## Korak 7 – poznatost (18. 12. 2026 08:25)
+pv = 400 + 1000 × medijan %; rupa (bez procjene, pv iz stupnja 1–5): 33.
+
+## Korak 8 – odabir po matrici (18. 12. 2026 08:30)
+146 pitanja u izdanje, 4 u rezervu (`final/rezerva.json`), kratkih lista 0.
+
+| Područje | L | M | S | Ukupno | Fali |
+|---|---|---|---|---|---|
+| geografie | 8 | 3 | 2 | 13 | 8 |
+| natur | 12 | 4 | 2 | 18 | 3 |
+| essen | 13 | 5 | 2 | 20 | 1 |
+| sport | 12 | 4 | 2 | 18 | 3 |
+| kultur | 13 | 5 | 3 | 21 | – |
+| wissenschaft | 12 | 4 | 2 | 18 | 3 |
+| alltag | 13 | 5 | 3 | 21 | – |
+| offen | 11 | 4 | 2 | 17 | 4 |
+
+Simulacija generatora paketa (medijan 15 izvlačenja): **13 dana** bez ponavljanja.
+
+**Manjak (O4, javiti Kresimiru):** {'geografie': 8, 'natur': 3, 'essen': 1, 'sport': 3, 'wissenschaft': 3, 'offen': 4}
+
+## Korak 8 – odabir po matrici (18. 12. 2026 09:55)
+161 pitanja u izdanje, 6 u rezervu (`final/rezerva.json`), kratkih lista 0.
+
+| Područje | L | M | S | Ukupno | Fali |
+|---|---|---|---|---|---|
+| geografie | 11 | 4 | 2 | 17 | 4 |
+| natur | 12 | 5 | 2 | 19 | 2 |
+| essen | 13 | 5 | 3 | 21 | – |
+| sport | 13 | 5 | 2 | 20 | 1 |
+| kultur | 13 | 5 | 3 | 21 | – |
+| wissenschaft | 13 | 5 | 3 | 21 | – |
+| alltag | 13 | 5 | 3 | 21 | – |
+| offen | 13 | 5 | 3 | 21 | – |
+
+Simulacija generatora paketa (medijan 15 izvlačenja): **17 dana** bez ponavljanja.
+
+**Manjak (O4, javiti Kresimiru):** {'geografie': 4, 'natur': 2, 'sport': 1}
+
+## Korak 8 – odabir po matrici (18. 12. 2026 11:48)
+168 pitanja u izdanje, 37 u rezervu (`final/rezerva.json`), kratkih lista 0.
+
+| Područje | L | M | S | Ukupno | Fali |
+|---|---|---|---|---|---|
+| geografie | 13 | 5 | 3 | 21 | – |
+| natur | 13 | 5 | 3 | 21 | – |
+| essen | 13 | 5 | 3 | 21 | – |
+| sport | 13 | 5 | 3 | 21 | – |
+| kultur | 13 | 5 | 3 | 21 | – |
+| wissenschaft | 13 | 5 | 3 | 21 | – |
+| alltag | 13 | 5 | 3 | 21 | – |
+| offen | 13 | 5 | 3 | 21 | – |
+
+Simulacija generatora paketa (medijan 15 izvlačenja): **20 dana** bez ponavljanja (najmanje u 50 izvlačenja: 20).
+
+## Korak 8 – odabir po matrici (18. 12. 2026 11:50)
+192 pitanja u izdanje, 13 u rezervu (`final/rezerva.json`), kratkih lista 0.
+
+| Područje | L | M | S | Ukupno | Fali |
+|---|---|---|---|---|---|
+| geografie | 15 | 6 | 3 | 24 | – |
+| natur | 15 | 6 | 3 | 24 | – |
+| essen | 15 | 6 | 3 | 24 | – |
+| sport | 15 | 6 | 3 | 24 | – |
+| kultur | 15 | 6 | 3 | 24 | – |
+| wissenschaft | 15 | 6 | 3 | 24 | – |
+| alltag | 15 | 6 | 3 | 24 | – |
+| offen | 15 | 6 | 3 | 24 | – |
+
+Simulacija generatora paketa (medijan 15 izvlačenja): **24 dana** bez ponavljanja (najmanje u 50 izvlačenja: 24).
+
+## Korak 11 – SQL (18. 12. 2026 13:35)
+12 datoteka `20261218133525_ed04_ir_brit_*.sql` u supabase/migrations/ (izvesti redom, zatim `Done/`; nakon velikog upisa `VACUUM (ANALYZE)` po tablici, nikad FULL).

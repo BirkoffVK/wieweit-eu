@@ -10,7 +10,9 @@ Write the requested number of **new** questions in **{JEZIK}**, each with a **co
 2. **Open category** with many correct answers; everybody knows at least 3–5. No small closed sets, no trick questions.
 3. **New**: not the same as an existing question and not a rewording of one – also not the same kind of answers under a different text
    (if most answers of your list would also fit an existing question, choose another topic).
-4. Short, clear, everyday language; all questions start with the same imperative ("Name …" in {JEZIK}).
+4. Short, clear, everyday language; all questions start with the same imperative – the word for "Name …" **translated into {JEZIK}**
+   (never the English word "Name", never German). Question, limits and answers are entirely in {JEZIK}; subgroup names in the request
+   may be German – they are only labels.
    **Limits** in one sentence: what counts and what does not.
 5. Not about words, letters, spelling or sayings (they do not survive translation) unless the game is national.
 

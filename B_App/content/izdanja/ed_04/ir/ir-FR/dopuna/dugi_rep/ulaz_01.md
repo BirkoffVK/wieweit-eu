@@ -1,0 +1,99 @@
+# Dugi rep odgovora (Sonnet agent) – korak 6
+
+Igra: the Interrail league "France and Monaco" (countries: CH, FR, MC). Questions are valid for the WHOLE region – never only one country – and not bound to one language. Answers come from several countries of the region.
+Jezik odgovora: Français.
+
+Za svako pitanje dopiši odgovore koji **još nisu na popisu** – dugi rep: manje poznate, ali točne stvari koje bi netko u igri
+ipak napisao. Bez granice broja: piši dok ti pada na pamet još jedan točan odgovor. Samo stvarne činjenice; u dvojbi izostavi.
+IR: odgovori iz svih zemalja regije (drugi prolaz zemlju po zemlju). Nac: jedno produljenje, kratke liste ostaju kratke.
+
+Izlaz: za svako pitanje datoteka **C:\B_U_26\wieweit-eu\B_App\content\izdanja\ed_04\ir\ir-FR\dopuna\dugi_rep\izlaz/<id>.txt** (alat Write), jedan odgovor po retku:
+
+```
+naziv|alias|alias|stupanj
+```
+
+`stupanj` = poznatost 1–5 (5 = svi to kažu). Bez postojećih odgovora, bez komentara.
+
+
+## Pitanja
+
+### D0402_01 – Cite un glacier européen.
+Granice: Tout glacier nommé d'Europe compte (Alpes, Pyrénées, Scandinavie, Islande, Autriche, etc.) ; les glaciers hors d'Europe, les lacs glaciaires et les sommets seuls ne comptent pas.
+Postojeći odgovori (14): Aletsch; Mer de Glace; Vatnajökull; Glacier des Bossons; Glacier du Rhône; Argentière; Pasterze; Gorner; Morteratsch; Jostedalsbreen; Hintereisferner; Glacier Blanc; Glacier de Tré-la-Tête; Unteraargletscher
+
+### D0403_01 – Cite une île située dans un fleuve, une rivière ou un lac en France, en Suisse ou à Monaco.
+Granice: Seules les îles d'eau douce comptent (fleuve, rivière, lac) ; les îles de mer ou côtières ne comptent pas.
+Postojeći odgovori (10): Île de la Cité; Île Saint-Louis; Île Barbe; Île de la Barthelasse; Île Saint-Pierre; Île Rousseau; Île de Vassivière; Île de la Jatte; Île de Nantes; Île des Impressionnistes
+
+### D0406_01 – Nommez une rivière de la région (France, Suisse ou Monaco) réputée pour le rafting, le canoë ou le kayak.
+Granice: Seuls les noms de cours d'eau situés en France ou en Suisse et pratiqués pour le rafting, le canoë ou le kayak comptent. Les lacs, les rapides isolés, les sections sans nom propre et les simples ruisseaux ne comptent pas.
+Postojeći odgovori (15): Ardèche; Durance; Verdon; Tarn; Dordogne; Isère; Drôme; Allier; Ariège; Ubaye; Hérault; Aude; Gave de Pau; Ticino; Vorderrhein
+
+### D0505_01 – Nommez un sport ou une activité nautique que l'on pratique au bord de la mer pendant les vacances.
+Granice: Compte tout sport ou toute activité pratiqués dans ou sur l'eau de mer ; ne comptent pas la simple baignade, la natation en piscine ni les activités uniquement sur un lac.
+Postojeći odgovori (22): Planche à voile; Surf; Kitesurf; Plongée sous-marine; Snorkeling; Ski nautique; Jet-ski; Wakeboard; Paddle; Kayak de mer; Voile; Canoë; Bodyboard; Pédalo; Bouée tractée; Parachute ascensionnel; Plongée en apnée; Banana boat; Pêche sous-marine; Motonautisme; Longe-côte; Flyboard
+
+### D0506_01 – Nomme un grand aéroport d'Europe connu des voyageurs français et monégasques, par son nom ou par sa ville.
+Granice: Aéroport international très fréquenté d'Europe, cité par son nom ou sa ville ; les petits aéroports régionaux et de loisirs ne comptent pas.
+Postojeći odgovori (38): Paris-Charles-de-Gaulle; Paris-Orly; Nice Côte d'Azur; Genève-Cointrin; Zurich; Lyon-Saint-Exupéry; Marseille-Provence; Bâle-Mulhouse; Londres-Heathrow; Londres-Gatwick; Francfort; Munich; Amsterdam-Schiphol; Bruxelles-National; Madrid-Barajas; Barcelone-El Prat; Rome-Fiumicino; Milan-Malpensa; Milan-Linate; Venise-Marco-Polo; Lisbonne-Portela; Vienne-Schwechat; Istanbul; Dublin; Copenhague-Kastrup; Helsinki-Vantaa; Stockholm-Arlanda; Varsovie-Chopin; Berlin-Brandebourg; Düsseldorf; Cologne-Bonn; Athènes; Malte-Luqa; Oslo-Gardermoen; Prague-Ruzyně; Budapest-Ferenc-Liszt; Rome-Ciampino; Bergame-Orio al Serio
+
+### D0605_01 – Cite un type de bâtiment.
+Granice: Un type de bâtiment défini par son usage ou sa forme (maison, église, usine) ; pas un monument précis avec un nom propre, pas une partie de bâtiment, pas un engin de chantier.
+Postojeći odgovori (46): maison; église; usine; école; hôpital; château; mairie; gare; théâtre; musée; bibliothèque; hôtel; immeuble; ferme; grange; chapelle; cathédrale; temple; mosquée; synagogue; entrepôt; hangar; garage; stade; caserne; prison; tour; monastère; abbaye; palais; villa; chalet; cabane; lycée; collège; université; marché couvert; serre; moulin; phare; aéroport; supermarché; restaurant; café; lavoir; pigeonnier
+
+### D0901_01 – Cite une garniture de pizza courante en France, à Monaco ou en Suisse.
+Granice: Seuls les ingrédients qui garnissent la pizza comptent ; les noms de pizzas, les pâtes et les sauces de base ne comptent pas.
+Postojeći odgovori (31): Jambon; Champignons; Mozzarella; Fromage; Olives; Chorizo; Anchois; Poivrons; Oignons; Thon; Oeuf; Merguez; Chèvre; Lardons; Poulet; Gorgonzola; Roquette; Artichauts; Câpres; Pepperoni; Crème fraîche; Saumon fumé; Ananas; Pommes de terre; Raclette; Viande hachée; Kebab; Piment; Basilic; Origan; Thym
+
+### D1002_01 – Cite un modèle de break, de monospace ou de véhicule utilitaire familial vendu en France et à Monaco.
+Granice: Compte uniquement les break, monospaces (MPV) et utilitaires/ludospaces de série ; les SUV, citadines et berlines classiques ne comptent pas. Le nom du modèle suffit, sans version ni finition.
+Postojeći odgovori (50): Renault Espace; Renault Scénic; Renault Kangoo; Renault Trafic; Renault Master; Renault Mégane Estate; Peugeot 308 SW; Peugeot 508 SW; Peugeot Rifter; Peugeot Partner; Peugeot Traveller; Peugeot Expert; Citroën Berlingo; Citroën C4 Picasso; Citroën Spacetourer; Citroën Jumpy; Volkswagen Touran; Volkswagen Sharan; Volkswagen Passat Variant; Volkswagen Golf Variant; Volkswagen Caddy; Volkswagen Transporter; Volkswagen Multivan; Volkswagen Caravelle; Skoda Octavia Combi; Skoda Superb Combi; Ford Galaxy; Ford S-Max; Ford Transit; Ford Tourneo Connect; Ford Focus Break; Opel Zafira; Opel Astra Sports Tourer; Mercedes-Benz Classe V; Mercedes-Benz Vito; Mercedes-Benz Sprinter; Mercedes-Benz Classe E Break; Audi A4 Avant; Audi A6 Avant; BMW Série 3 Touring; Volvo V90; Toyota Corolla Touring Sports; Toyota Proace Verso; Fiat Ducato; Fiat Scudo; Dacia Logan MCV; Dacia Jogger; Dacia Lodgy; Dacia Dokker; Seat Alhambra
+
+### D1003_01 – Cite une pièce du moteur d'une voiture.
+Granice: Pièce située à l'intérieur du moteur ou fixée directement sur le bloc moteur ; ne comptent pas les pièces de carrosserie, de freinage, de transmission ni d'échappement.
+Postojeći odgovori (22): Piston; Vilebrequin; Culasse; Soupape; Arbre à cames; Bloc-moteur; Carter d'huile; Bielle; Segment; Injecteur; Turbo; Collecteur d'admission; Pompe à eau; Pompe à huile; Cylindre; Volant moteur; Démarreur; Alternateur; Carburateur; Jauge d'huile; Culbuteur; Joint de culasse
+
+### D1101_01 – Nommez un instrument ou un appareil médical qu'on trouve dans un cabinet médical en France, à Monaco ou en Suisse.
+Granice: Seuls les outils et appareils utilisés pour examiner ou soigner un patient comptent ; pas les médicaments, pas le mobilier (table d'examen, fauteuil), pas les consommables (gants, compresses) et pas les équipements réservés aux hôpitaux ou aux blocs opératoires.
+Postojeći odgovori (23): Stéthoscope; Tensiomètre; Thermomètre; Seringue; Otoscope; Marteau réflexe; Abaisse-langue; Pèse-personne; Oxymètre de pouls; Glucomètre; Bistouri; Échographe; Électrocardiographe; Ophtalmoscope; Toise; Spéculum; Pince; Spiromètre; Nébuliseur; Défibrillateur; Doppler fœtal; Dermatoscope; Lampe d'examen
+
+### D1205_01 – Cite une pierre précieuse ou fine utilisée en bijouterie ou collectionnée.
+Granice: Pierres naturelles (minéraux ou roches) connues et utilisées en bijouterie ou collectionnées; ne comptent pas les perles, l'ambre, le corail, les métaux et les matières artificielles.
+Postojeći odgovori (29): diamant; rubis; saphir; émeraude; topaze; améthyste; opale; turquoise; grenat; jade; aigue-marine; tourmaline; lapis-lazuli; onyx; agate; quartz; citrine; morganite; péridot; zircon; spinelle; tanzanite; malachite; jaspe; cornaline; obsidienne; hématite; labradorite; sodalite
+
+### D1501_01 – Cite un instrument de musique que les élèves apprennent ou jouent en cours de musique.
+Granice: Compte tout instrument que des élèves apprennent ou jouent à l'école, au collège, au lycée ou au conservatoire, en France, en Suisse ou à Monaco ; le chant ne compte pas, ni les objets qui ne sont pas des instruments.
+Postojeći odgovori (32): piano; flûte à bec; guitare; violon; batterie; xylophone; trompette; clarinette; saxophone; flûte traversière; violoncelle; triangle; tambourin; trombone; tuba; accordéon; harpe; contrebasse; ukulélé; harmonica; glockenspiel; métallophone; djembé; maracas; cymbales; alto; cor d'harmonie; basson; hautbois; orgue; mélodica; ocarina
+
+### D1502_01 – Cite un matériel ou un outil utilisé en cours d'arts plastiques à l'école.
+Granice: Compte les matériaux et outils servant à créer des œuvres en cours d'arts plastiques ou de dessin ; ne compte pas les simples fournitures de papeterie comme la gomme, la règle, la colle, les ciseaux ou le taille-crayon.
+Postojeći odgovori (20): pinceau; peinture à la gouache; aquarelle; pastel; fusain; pâte à modeler; argile; chevalet; palette; toile; papier canson; éponge; craie grasse; encre de Chine; papier mâché; estompe; gouge à linogravure; tampon encreur; pochoir; plâtre
+
+### D1504_01 – Cite un animal en peluche ou en tissu que les enfants aimaient beaucoup en France, à Monaco ou en Suisse romande.
+Granice: Compte uniquement un animal représenté comme jouet en peluche ou en tissu ; ne comptent pas les poupées, les figurines en plastique ou en résine, les personnages humains, les animaux vivants ni les animaux réels sans forme de jouet.
+Postojeći odgovori (28): ours; lapin; chien; chat; éléphant; girafe; singe; lion; panda; mouton; cochon; hippopotame; pingouin; tigre; koala; renard; loup; grenouille; vache; tortue; canard; dinosaure; hibou; crocodile; requin; hérisson; pieuvre; lama
+
+### D1506_01 – Cite une activité sportive que les enfants pratiquaient pendant les grandes vacances d'été (années 70 à 2000) dans au moins deux des pays de la région (France, Monaco, Suisse romande).
+Granice: Activité sportive pratiquée par les enfants pendant les vacances d'été entre les années 70 et 2000, en France, à Monaco ou en Suisse romande ; les sports d'hiver et les cours de gym scolaires ne comptent pas.
+Postojeći odgovori (23): Natation; Vélo; VTT; Roller; Planche à roulettes; Football; Basket-ball; Volley-ball; Beach-volley; Tennis; Tennis de table; Badminton; Pétanque; Minigolf; Athlétisme; Rugby; Canoë-kayak; Voile; Planche à voile; Accrobranche; Équitation; Char à voile; Tir à l'arc
+
+### D1801_01 – Cite un club de football dont le maillot principal est rayé.
+Granice: Le maillot principal doit être rayé (rayures verticales ou horizontales) ; un club dont le maillot est uni avec seulement des bordures rayées ne compte pas. Tous les pays sont acceptés.
+Postojeći odgovori (12): Juventus; FC Barcelone; AC Milan; Newcastle United; Celtic; RC Strasbourg; Sampdoria; Athletic Club; Sporting CP; Southampton; Udinese; Stoke City
+
+### D1803_01 – Nommez un élément physique ou un objet que l'on trouve dans l'enceinte d'un stade de football.
+Granice: Élément fixe ou objet présent dans un stade de football, valable partout dans la région ; pas de personnes, pas d'actions, pas de noms de stades ni de marques.
+Postojeći odgovori (22): Pelouse; Tribune; But; Filet; Tableau d'affichage; Écran géant; Banc de touche; Drapeau de corner; Vestiaires; Projecteurs; Sièges; Panneaux publicitaires; Main courante; Buvette; Loge; Rond central; Surface de réparation; Toit; Tunnel; Parking; Piste d'athlétisme; Horloge
+
+### D1804_01 – Cite un attaquant qui a marqué au moins un but pour l'équipe nationale d'un pays voisin de la France ou de la Suisse.
+Granice: Seuls les attaquants (avant-centre, ailier, deuxième attaquant) comptent, avec au moins un but en sélection de l'Allemagne, de l'Italie, de l'Espagne, de la Belgique, de l'Autriche, du Luxembourg, du Liechtenstein ou de l'Andorre ; les buts en club, les matchs sans but et les joueurs de milieu ou défenseurs ne comptent pas.
+Postojeći odgovori (29): Roberto Baggio; Alessandro Del Piero; Paolo Rossi; Gigi Riva; Christian Vieri; Filippo Inzaghi; Luca Toni; Giuseppe Meazza; Sandro Mazzola; Silvio Piola; Gerd Müller; Miroslav Klose; Jürgen Klinsmann; Karl-Heinz Rummenigge; Rudi Völler; Uwe Seeler; Mario Gomez; Fernando Torres; David Villa; Raúl; Emilio Butragueño; Fernando Morientes; Telmo Zarra; Romelu Lukaku; Christian Benteke; Paul Van Himst; Hans Krankl; Toni Polster; Matthias Sindelar
+
+### D1901_01 – Cite un médaillé olympique qui a représenté la France, la Suisse ou Monaco.
+Granice: Athlète ayant remporté au moins une médaille aux Jeux olympiques (été ou hiver, tous sports, toutes époques) pour la France, la Suisse ou Monaco; le nom de famille suffit.
+Postojeći odgovori (15): Teddy Riner; Marie-José Pérec; Laure Manaudou; Florent Manaudou; Renaud Lavillenie; Martin Fourcade; Laura Flessel; Jean-Claude Killy; Roger Federer; Dario Cologna; Yannick Agnel; Guy Drut; Alain Mimoun; Stan Wawrinka; Dominique Gisin
+
+### D1903_01 – Cite une marque de vêtements ou d'équipements de sport connue en France, en Suisse et à Monaco.
+Granice: Compte uniquement une marque réelle de vêtements ou d'équipements de sport ; ne comptent ni les magasins, ni les clubs, ni les fédérations.
+Postojeći odgovori (40): Nike; Adidas; Puma; Asics; Under Armour; Reebok; New Balance; Salomon; Lotto; Kappa; Mizuno; Head; Babolat; Wilson; Rossignol; Fila; Diadora; Le Coq Sportif; Champion; Hummel; Millet; On; Scott; Odlo; Columbia; The North Face; Patagonia; Quechua; Kipsta; Joma; Umbro; Macron; Errea; Erima; Jako; Uhlsport; Hoka; Ellesse; Helly Hansen; Craft

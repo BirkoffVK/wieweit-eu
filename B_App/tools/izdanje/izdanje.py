@@ -237,7 +237,12 @@ def k_teme(ed, c, d, a):
     isk_f = BANKA / 'iskoristeno.tsv'
     isk = [r.split('\t') for r in isk_f.read_text(encoding='utf-8').splitlines()[1:]] if isk_f.exists() else []
     zauzeto = {(r[0], r[1]) for r in isk if len(r) >= 3 and r[2] != ed}
-    isk = [r for r in isk if not (len(r) >= 4 and r[2] == ed and r[3] == c['igra'])]
+    # dopuna (--pod dopuna + izvor/manjak.json {područje: broj tema}): samo područja s manjkom, bez tema koje je igra već dobila u ovom izdanju
+    manjak = citaj(d / 'izvor' / 'manjak.json') if d.name.startswith('dopuna') else None
+    if manjak is not None:
+        zauzeto |= {(r[0], r[1]) for r in isk if len(r) >= 4 and r[2] == ed and r[3] == c['igra']}
+    else:
+        isk = [r for r in isk if not (len(r) >= 4 and r[2] == ed and r[3] == c['igra'])]
     zamjena = {'ir': ('{REGION}', c['opis']), 'nac': ('{COUNTRY}', c['opis'].split(' (')[0])}.get(c['razina'])
     rng = random.Random(f'{ed}-{c["igra"]}')
     teme, novo, zbroj = {}, [], {}
@@ -246,8 +251,9 @@ def k_teme(ed, c, d, a):
         rng.shuffle(sl)
         broj = {k: sum(1 for x in p if x['untergruppe'] == k) for k in g if g[k]['bereich'] == b}
         uzeto, cilj = [], dict(CILJ_TEZINE)
+        koliko = int(opt(a, '--kandidata', KANDIDATA_PO_PODRUCJU)) if manjak is None else manjak.get(b, 0)   # 18. 12.: nac --kandidata 40 (sigurnih 20 dana)
         # krug po podgrupama (najmanje postojećih prvo), unutar podgrupe tema najpotrebnije težine
-        while len(uzeto) < KANDIDATA_PO_PODRUCJU and sl:
+        while len(uzeto) < koliko and sl:
             pomak = False
             for k in sorted(broj, key=lambda k: (sum(1 for r in uzeto if r[1] == k), broj[k])):
                 kand = [r for r in sl if r[1] == k]
@@ -307,6 +313,8 @@ def k_pisanje(ed, c, d, a):
         # podgrupe s manje postojećih pitanja dobivaju ostatak
         red = sorted(pod, key=lambda k: sum(1 for x in p if x['untergruppe'] == k))
         iz_banke = any(teme.get(k) for k in pod)          # korak 2: područje s temama iz banke piše točno te teme
+        if d.name.startswith('dopuna') and not iz_banke:            # dopuna: samo područja s manjkom
+            continue
         for i, k in enumerate(red):
             n = len(teme.get(k, [])) if iz_banke else osnova + (1 if i < ostatak else 0)
             if n == 0 or (samo and k not in samo):
@@ -338,7 +346,7 @@ def k_kandidati(ed, c, d, a):
                 continue
             s = red.split('\t')
             if s[0] == 'Q':
-                q = {'id': f'K{pod.replace(".", "")}_{sum(1 for x in out if x["untergruppe"] == pod) + 1:02d}', 'untergruppe': pod,
+                q = {'id': f'{"D" + d.name[6:] if d.name.startswith("dopuna") else "K"}{pod.replace(".", "")}_{sum(1 for x in out if x["untergruppe"] == pod) + 1:02d}', 'untergruppe': pod,
                      'frage': s[2].strip() if len(s) > 2 else '', 'grenzen': s[3].strip() if len(s) > 3 else '', 'antworten': []}
                 out.append(q)
             elif q is not None and s[0].strip():
@@ -510,6 +518,8 @@ def k_dugi_rep_spoji(ed, c, d, a):
                 continue
             b = int(s[-1]) if len(s) > 1 and re.fullmatch(r'[0-5]', s[-1]) else 1
             oblici = [y for y in (s[:-1] if len(s) > 1 and re.fullmatch(r'[0-5]', s[-1]) else s) if y]
+            if b == 0 or not oblici:
+                continue          # stupanj 0 = agent sam označio „već postoji / sumnjivo“
             if any(norm(y) in zauz for y in oblici):
                 continue          # aliasi postojećim odgovorima se NE dodaju automatski (krivo podudaranje)
             for y in oblici:
@@ -621,6 +631,7 @@ def sifre(ed, c, d, q):
 
 
 def k_odabir(ed, c, d, a):
+    po = int(opt(a, '--po-podrucju', PO_PODRUCJU))      # 18. 12.: smije više od 21 po području (sigurnih 20 dana)
     kand = faza(d)
     g = citaj(d / 'izvor' / 'grupe.json') or grupe(ed)
     for q in kand:
@@ -642,9 +653,9 @@ def k_odabir(ed, c, d, a):
         red = sorted(po_pod, key=lambda k: -len(po_pod[k]))
         uzeto, kurz = [], 0
         krug = 0
-        while len(uzeto) < PO_PODRUCJU and any(len(po_pod[k]) > krug for k in red):
+        while len(uzeto) < po and any(len(po_pod[k]) > krug for k in red):
             for k in red:
-                if len(uzeto) >= PO_PODRUCJU:
+                if len(uzeto) >= po:
                     break
                 if len(po_pod[k]) > krug:
                     q = po_pod[k][krug]
@@ -653,8 +664,8 @@ def k_odabir(ed, c, d, a):
                     kurz += q['kurzliste']; kurz_ukupno += q['kurzliste']
                     uzeto.append(q)
             krug += 1
-        if len(uzeto) < PO_PODRUCJU:
-            manjak[b] = PO_PODRUCJU - len(uzeto)
+        if len(uzeto) < po:
+            manjak[b] = po - len(uzeto)
         # težina: rang lakoće unutar područja, 5 : 2 : 1 (21 → 13 / 5 / 3)
         n = len(uzeto)
         n_s = round(n * S / sum(UDIO)) if n >= 8 else max(0, n // 8)
@@ -680,14 +691,15 @@ def k_odabir(ed, c, d, a):
                                              for s in ('leicht', 'mittel', 'schwer'))
                     + f' | {sum(1 for q in final if q["bereich"] == b)} | {manjak.get(b, 0) or "–"} |' for b in BEREICHE)
     dani = simuliraj(final)
+    najmanje = simuliraj(final, puta=50, najmanje=True)
     readme(d, 'Korak 8 – odabir po matrici', f'{len(final)} pitanja u izdanje, {len(rezerva)} u rezervu (`final/rezerva.json`), kratkih lista {kurz_ukupno}.\n\n'
            '| Područje | L | M | S | Ukupno | Fali |\n|---|---|---|---|---|---|\n' + tab
-           + f'\n\nSimulacija generatora paketa (medijan 15 izvlačenja): **{dani} dana** bez ponavljanja.'
+           + f'\n\nSimulacija generatora paketa (medijan 15 izvlačenja): **{dani} dana** bez ponavljanja (najmanje u 50 izvlačenja: {najmanje}).'
            + (f'\n\n**Manjak (O4, javiti Kresimiru):** {manjak}' if manjak else ''))
-    print(f'{len(final)} u izdanje, {len(rezerva)} rezerva, simulacija {dani} dana' + (f', MANJAK {manjak}' if manjak else ''))
+    print(f'{len(final)} u izdanje, {len(rezerva)} rezerva, simulacija {dani} dana (min {najmanje})' + (f', MANJAK {manjak}' if manjak else ''))
 
 
-def simuliraj(final, puta=15):
+def simuliraj(final, puta=15, najmanje=False):
     """Python preslika pakete_erzeugen_jezik (8 područja, 1 S + 2 M + 5 L, jedna podgrupa dnevno, najviše jedna kratka lista)."""
     rez = []
     for s in range(puta):
@@ -727,7 +739,7 @@ def simuliraj(final, puta=15):
                 x['u'] = True
             dana += 1
         rez.append(dana)
-    return int(statistics.median(rez))
+    return min(rez) if najmanje else int(statistics.median(rez))
 
 
 def k_simulacija(ed, c, d, a):
@@ -973,4 +985,9 @@ if __name__ == '__main__':
         sys.exit('Upotreba: izdanje.py <ed> <ko|ir|nac> <igra> <korak>  – koraci: ' + ', '.join(KORACI))
     ed, razina, igra, korak = a[0].removeprefix('ed_'), a[1], a[2], a[3]
     cfg = igra_cfg(razina, igra, opt(a, '--izvor'))
-    KORACI[korak](ed, cfg, mapa(ed, cfg), a)
+    d = mapa(ed, cfg)
+    if opt(a, '--pod'):                                    # npr. --pod dopuna: zasebna radna mapa unutar igre (dopuna manjka po području)
+        d = d / opt(a, '--pod')
+        for x in ('izvor', 'kandidati', 'pregled', 'final', 'batch', 'izlaz'):
+            (d / x).mkdir(parents=True, exist_ok=True)
+    KORACI[korak](ed, cfg, d, a)

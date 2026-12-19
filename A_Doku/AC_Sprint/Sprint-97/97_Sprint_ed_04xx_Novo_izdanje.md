@@ -1,7 +1,7 @@
 # Sprint 97 – ed_04xx: novo izdanje pitanja (ed_04 i svako sljedeće)
 
 Stanje: **odluke O1–O6 donesene 17. 12. (odjeljak „Odluke“), O7 kasnije; 97-00 … 97-04 IZVEDENI 17. 12.
-(97-03 oznake tema 0,093 $; 97-04 banka 1.337 tema, Sonnet agenti); 97-05 KO ed_04: pisanje, pregled, dugi rep i čišćenje izvedeni (177 pitanja, 25.021 odgovor); poznatost (0,143 $) i odabir izvedeni – 167 pitanja, 20 dana; prijevod u 48 izvora POTPUN (8,80 $ + dopuna 1,36 $); SQL U BAZI 17. 12. (49 izvora + chf/chi/caf, 167 pitanja / 24.467 odgovora svugdje, freigabe=false, ed 04 u_pripremi); 97-06 IR ed_04: pisanje 12 liga IZVEDENO (1,54 $, 2.100 kandidata nakon provjere, medijan 13–23 odgovora → dugi rep nužan)**, ostalo plan. Nastao 17. 12. 2026.
+(97-03 oznake tema 0,093 $; 97-04 banka 1.337 tema, Sonnet agenti); 97-05 KO ed_04: pisanje, pregled, dugi rep i čišćenje izvedeni (177 pitanja, 25.021 odgovor); poznatost (0,143 $) i odabir izvedeni – 167 pitanja, 20 dana; prijevod u 48 izvora POTPUN (8,80 $ + dopuna 1,36 $); SQL U BAZI 17. 12. (49 izvora + chf/chi/caf, 167 pitanja / 24.467 odgovora svugdje, freigabe=false, ed 04 u_pripremi); 97-06 IR ed_04: pisanje 12 liga IZVEDENO (1,54 $, 2.100 kandidata nakon provjere, medijan 13–23 odgovora → dugi rep nužan); pregled, dugi rep i čišćenje IZVEDENI 17. 12. (1.801 pitanje, 101.655 odgovora, medijan 36–70) – slijedi poznatost (Batch, procjena + „da“)**, ostalo plan. Nastao 17. 12. 2026.
 
 „ed_04xx“ = ovaj dokument je podloga za **ed_04** i za svako sljedeće izdanje (ed_05, ed_06 …): isti postupak, isti alati, isti podsprintovi.
 Što se od izdanja do izdanja mijenja, piše u odjeljku „Sljedeća izdanja“.
@@ -468,3 +468,16 @@ Mjerilo uspjeha izdanja (upit nakon generiranja paketa): **dana u prvom krugu po
 12 batcheva, ukupno **1,54 $** (procjena 1,70 $). Nakon strojne provjere 158–186 pitanja po ligi (ukupno 2.100), medijan 13–23 odgovora.
 Ispravak alata: `igra_cfg` je zvao `karta_laender` (uloga samo za čitanje nema pravo) – upit bi dobio „Europe and the Americas“ bez zemalja;
 sada zemlje iz `ir_regije.dijelovi`, a bez regije alat staje. Teme nisu razvrstane A / B / VAN po ligi – nepripadne izbacuje pregled.
+
+**97-06 IR ed_04 – pregled, dugi rep, čišćenje (17. 12., Sonnet agenti iz pretplate):**
+- **Ispravak glagola:** Haiku je u svim ligama prepisao engleski „Name“ (10–130 pitanja po ligi) i napisao 6 pitanja na njemačkom –
+  ručno zamijenjeno glagolom lige (Cita, Noem, Nenne, Navedi, Cite, Nombra, Numește, Nämn, Wymień, Adını çək, TR „… söyle.“); `upute/pisanje.md` pravilo 4 dopunjeno.
+- **Pregled** (12 agenata): 1.801 pitanje ostaje (BRIT 150, DACH 138, FR 154, IBER 158, APEN 173, EXYU 150, BENELUX 134, V4 141, NORD 106, JIE 164, ISTOK 113, TR 130).
+- **Dugi rep** (91 paket, 43 agenta u dva vala): 76.296 novih odgovora. Agenti su pisali Bash heredocima i nekoliko ih je „čistilo“ cijelu mapu `izlaz`
+  (samo duplikati imena) – u drugom valu zabranjeno u uputi. 60 redaka popravljeno (stupanj u sredini, naziv = samo znak → alias).
+- **Čišćenje** (48 paketa, 48 agenata, `ir-*/ciscenje/`, skripta `ir/cisti_ir.py gradi|primijeni`, aliasi prikazani da se vide spojeni pojmovi):
+  **maknuto 9.479, ostaje 66.817** novih. BENELUX K1106_02 agent preskočio – pregledao Claude (47 parfemskih kuća, sve ostaju).
+  Ukupno **101.655 odgovora**, medijan po ligi: BRIT 70, FR 63, NORD 59, DACH 58, TR 57, BENELUX 56, V4 55, APEN 53, IBER 52, JIE 44, EXYU 41, ISTOK 36.
+  `kandidati/dopunjeno.json` (prije čišćenja: `dopunjeno.json.prije_ciscenja`).
+- **Dalje:** poznatost (Haiku Batch, procjena + „da“), odabir, simulacija, prijevod na dodatne jezike (procjena + „da“), SQL, provjera baze, VACUUM (ANALYZE).
+
