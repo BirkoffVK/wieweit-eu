@@ -90,3 +90,16 @@ provjerava se u 99-01 (kod kataloga `01.01.10` / `.11` / `.13` i prefiks).
 | P1 | Pitanje s 0 uvjerljivih distraktora | ide u Skretnicu samo kao točna tvrdnja (`bez_distraktora` = izostavi samo netočnu stranu) ili potpuno van – prijedlog: **potpuno van** (inače igrač nauči „ovo pitanje je uvijek točno“) |
 | P2 | Pitanja koja odaju odgovor u **klasičnom** duelu | oznaka vrijedi i za klasični duel (izbaciti iz oba) – prijedlog: **samo Skretnica sada**, klasični duel posebna odluka |
 | P3 | Ocjenu radi | Haiku Batch (99-03) + Claudeov pregled; Sonnet samo ako pilot pokaže da Haiku ne razlikuje „uvjerljivo“ od „apsurdno“ |
+
+### 99-04 i 99-05 (22. 12. 2026.) – SQL spreman, čeka izvođenje
+
+- 99-04: ocijenjeno 38.753 od 38.814 starih izvornih pitanja (ed_02, ed_03); ocjena se prenosi na prijevode. 133 datoteke `20261222110100_99_04_*`.
+- 99-05: `weiche_niz_bauen` ne uzima distraktor označen `weiche = false`. Datoteka `20261222110000_99_05_*`.
+- Izvođenje: `izvedi_sql.ps1 -Uzorak "20261222*_99_0*.sql"` (99_05 ide prva).
+
+### 99-06 (22. 12. 2026.) – ispravak prijenosa u ed_03, SQL čeka izvođenje
+
+- 99-04 i 99-05 izvedeni (134 datoteke). Provjera je pokazala: u ed_03 redni broj u šifri prijevoda **nije isti** kao u GB3 (ispala pitanja su pomaknula brojeve), pa je `weiche_prenesi` dio oznaka prenio s krivog pitanja (npr. de-DE 350 od 4.255, mk-MK 580 od 2.654), a oko 110.000 pitanja ostavio bez oznake.
+- Ispravak: veza po `pruefung.izvor_gb` = `pruefung.izvor_odgovor` (GB3). `_tmp/skretnica/ispravak_ed03.py` → 82 datoteke `20261222120000_99_06_*`. 34 izvorna odgovora koja se ponavljaju ostaju neocijenjena.
+- **`weiche_prenesi` za ed_03 više ne pokretati.** ed_02 je u redu; ondje je oko 57.000 pitanja u igri bez oznake, većinom jer ni izvor nije ocijenjen (`verweis`).
+- 99-06 izveden 22. 12.; provjera svih 41 jezika: 0 krivih oznaka od 267.324. Bez oznake ostaje 32.211 (oko 780 po jeziku), jer ni izvor GB3 nije ocijenjen.

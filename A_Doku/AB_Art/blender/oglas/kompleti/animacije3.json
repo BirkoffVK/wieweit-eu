@@ -1,0 +1,478 @@
+{
+ "verzija": 1,
+ "izvor": "wieweit-eu/A_Doku/AB_Art/blender/oglas/kompleti/animacije.py",
+ "animacije": [
+  {
+   "sifra": "A01",
+   "blender": "A01_disi",
+   "unity": "A01_Disi",
+   "naziv": "Stoji (disanje, prebacivanje težine)",
+   "parametri": "(korijen, kadar, trajanje=4.0, brzina=1.0, intenzitet=1.0, amplituda=1.0, treptanje=True, seed=0, njihanje=0.0)",
+   "opis": "A01: disanje preko trenutne poze (sjedeći i stojeći); stojeći i lagano prebacivanje težine."
+  },
+  {
+   "sifra": "A02",
+   "blender": "A02_hoda",
+   "unity": "A02_Hoda",
+   "naziv": "Hoda",
+   "parametri": "(korijen, put, kadar, brzina=1.0, korak=None, brzina_hoda=0.8, njihanje_ruku=1.0, seed=0, zauzeta=None, po_tlu=False)",
+   "opis": "A02: lik hoda po putu (lista točaka u svijetu, z = tlo; npr. (x, y, tlo(x, y))). Tijelo ide RAVNOMJERNO"
+  },
+  {
+   "sifra": "A03",
+   "blender": "A03_ceka",
+   "unity": "A03_Ceka",
+   "naziv": "Čeka i pogleda na sat / mobitel",
+   "parametri": "(korijen, kadar, trajanje=3.0, brzina=1.0, ruka='L', ulica=None)",
+   "opis": "A03: lik čeka (stajalište, aerodrom) - digne zapešće ispred prsa i pogleda ga (\"sat\", stilizirano bez sata),"
+  },
+  {
+   "sifra": "A04",
+   "blender": "A04_sjedni",
+   "unity": "A04_Sjedni",
+   "naziv": "Sjedi (stolica, kauč, klupa, sjedalo)",
+   "parametri": "(korijen, sjedalo, mjesto=1, nagib=-4.0, razmak=0.004, noge='auto', kadar=None)",
+   "opis": "A04: lik sjedne na KT_Sjedalo_<mjesto> instance sjedalo, naslonjen na naslon. nagib: trup unatrag (°)."
+  },
+  {
+   "sifra": "A04b",
+   "blender": "A04b_odmakni_od_stola",
+   "unity": "A04b_OdmakniOdStola",
+   "naziv": "Odmakne se sa stolicom od stola pri sjedanju (dio A04)",
+   "parametri": "(korijen, stolica, stol, mjesto=1, korak=0.01, najvise=0.5, **kw)",
+   "opis": "A04 za stolom: lik sjedne na stolicu; dok mu neki dio (koljena, stopala, trbuh) ulazi u ploču stola,"
+  },
+  {
+   "sifra": "A05a",
+   "blender": "A05a_sjeda",
+   "unity": "A05a_Sjeda",
+   "naziv": "Sjeda",
+   "parametri": "(korijen, sjedalo, mjesto=1, kadar=1, trajanje=1.2, brzina=1.0, noge='auto')",
+   "opis": "A05a: lik stoji pred sjedalom (stani_pred), čučne s trupom naprijed i rukama naprijed, sjedne na rub,"
+  },
+  {
+   "sifra": "A05b",
+   "blender": "A05b_ustaje",
+   "unity": "A05b_Ustaje",
+   "naziv": "Ustaje",
+   "parametri": "(korijen, kadar, trajanje=1.2, brzina=1.0, odgurni=0.0)",
+   "opis": "A05b: obrnuto od A05a - stopala se privuku, trup naprijed, digne se i uspravi pred sjedalom. Vrati završni kadar."
+  },
+  {
+   "sifra": "A06",
+   "blender": "A06_drzi_mobitel",
+   "unity": "A06_DrziMobitel",
+   "naziv": "Drži mobitel objema rukama i gleda ga",
+   "parametri": "(korijen, povecanje=None, visina=0.45, daljina=0.3, glava=0.55, kadar=None, uredjaj=None)",
+   "opis": "A06: mobitel ispred prsa objema rukama, ekran prema očima; glava se spusti, oči gledaju ekran."
+  },
+  {
+   "sifra": "A07",
+   "blender": "A07_tipkaj",
+   "unity": "A07_Tipkaj",
+   "naziv": "Tipka po mobitelu (sjedeći i stojeći; drzi = L, R ili 2)",
+   "parametri": "(korijen, kadar, trajanje=2.0, drzi='2', brzina=1.0, intenzitet=1.0, amplituda=1.0, seed=0)",
+   "opis": "A07: tipkanje po mobitelu iz A06. drzi=\"2\": obje šake drže i naizmjence \"palcem\" kucnu prema ekranu;"
+  },
+  {
+   "sifra": "A08a",
+   "blender": "A08a_vadi_mobitel",
+   "unity": "A08a_VadiMobitel",
+   "naziv": "Vadi mobitel",
+   "parametri": "(korijen, kadar, trajanje=0.8, brzina=1.0, ruka='R')",
+   "opis": "A08a: ruka ode do džepa, izvuče mobitel (mobitel izraste iz šake), obje ruke ga dignu u A06, glava se spusti."
+  },
+  {
+   "sifra": "A08b",
+   "blender": "A08b_spremi_mobitel",
+   "unity": "A08b_SpremiMobitel",
+   "naziv": "Spremi mobitel",
+   "parametri": "(korijen, kadar, trajanje=0.8, brzina=1.0, ruka='R')",
+   "opis": "A08b: obrnuto od A08a - mobitel se spusti u ruku 'ruka', ode u džep (nestane), ruke uz tijelo, glava gore."
+  },
+  {
+   "sifra": "A09",
+   "blender": "A09_pokazi_mobitel",
+   "unity": "A09_PokaziMobitel",
+   "naziv": "Pokazuje mobitel drugome (okrene ekran prema njemu)",
+   "parametri": "(korijen, drugi, kadar, trajanje=1.5, brzina=1.0, udio=0.45)",
+   "opis": "A09: lik okrene mobitel ekranom prema drugome i pruži ga prema njemu (udio = koliko puta prema drugome,"
+  },
+  {
+   "sifra": "A10",
+   "blender": "A10_gledaj_tudji",
+   "unity": "A10_GledajTudji",
+   "naziv": "Gleda u tuđi mobitel (nagne se i pogleda)",
+   "parametri": "(korijen, tocka, kadar, trajanje=1.5, brzina=1.0, nagib=5.0, susjedi=())",
+   "opis": "A10: lik se nagne prema tuđem mobitelu (tocka = njegov ekran u svijetu, npr. drugi rezultat pokazi_mobitel),"
+  },
+  {
+   "sifra": "A11",
+   "blender": "A11_razmisli",
+   "unity": "A11_Razmisli",
+   "naziv": "Razmišlja o odgovoru (glava nagnuta, slobodna ruka prema bradi)",
+   "parametri": "(korijen, kadar, trajanje=2.0, brzina=1.0, ruka='R')",
+   "opis": "A11: lik zastane i razmisli - slobodna ruka (ruka) ide pod bradu, druga drži mobitel; glava nagnuta,"
+  },
+  {
+   "sifra": "A12",
+   "blender": "A12_veselje",
+   "unity": "A12_Veselje",
+   "naziv": "Točan odgovor - kratko veselje (slobodna ruka gore, stisnuta)",
+   "parametri": "(korijen, kadar, trajanje=1.1, brzina=1.0, ruka='R', intenzitet=1.0)",
+   "opis": "A12: točan odgovor - slobodna ruka stisnuta skoči gore dvaput (\"jes!\"), trup poskoči, izraz veseo."
+  },
+  {
+   "sifra": "A13",
+   "blender": "A13_razocaranje",
+   "unity": "A13_Razocaranje",
+   "naziv": "Pogrešan odgovor - razočaranje (ramena dolje, glava odmahne)",
+   "parametri": "(korijen, kadar, trajanje=1.5, brzina=1.0, intenzitet=1.0)",
+   "opis": "A13: pogrešan odgovor - ramena i mobitel padnu, glava odmahne dva puta, izraz tužan."
+  },
+  {
+   "sifra": "A14",
+   "blender": "A14_pobjeda",
+   "unity": "A14_Pobjeda",
+   "naziv": "Pobjeda - obje ruke gore (mobitel ostaje u ruci)",
+   "parametri": "(korijen, kadar, trajanje=1.6, brzina=1.0, ruka_mobitel='R', intenzitet=1.0)",
+   "opis": "A14: pobjeda - obje ruke gore (mobitel ostaje u ruci ruka_mobitel i ide gore s njom), trup poskakuje, smijeh."
+  },
+  {
+   "sifra": "A15",
+   "blender": "A15_pije_kavu",
+   "unity": "A15_PijeKavu",
+   "naziv": "Pije kavu (podigne šalicu, otpije, vrati)",
+   "parametri": "(korijen, salica, kadar, trajanje=2.5, brzina=1.0, ruka='R', nagib=38.0)",
+   "opis": "A15: ruka uzme šalicu za dršku, digne je do usta i nagne (nagib °), lik otpije (glava malo natrag, oči zatvorene),"
+  },
+  {
+   "sifra": "A16",
+   "blender": "A16_drzi_stup",
+   "unity": "A16_DrziStup",
+   "naziv": "Drži se za rukohvat u vožnji (lagano njihanje)",
+   "parametri": "(korijen, stup, ruka='R', smjer=0.0, visina=0.55, kadar=None)",
+   "opis": "A16 poza: lik stoji uz okomiti stup (KT_Stup) i drži ga rukom 'ruka' iznad ramena. smjer: kut (rad) u svijetu"
+  },
+  {
+   "sifra": "A17",
+   "blender": "A17_tipkaj_racunalo",
+   "unity": "A17_TipkajRacunalo",
+   "naziv": "Tipka na računalu",
+   "parametri": "(korijen, kadar, trajanje=2.0, brzina=1.0, intenzitet=1.0, amplituda=1.0, seed=0)",
+   "opis": "A17 petlja: šake naizmjence kucaju po tipkovnici (mali skokovi gore-dolje i malo u stranu), povremeno kratka"
+  },
+  {
+   "sifra": "A17b",
+   "blender": "A17b_za_racunalo",
+   "unity": "A17b_ZaRacunalo",
+   "naziv": "Sjedne za računalo (dio A17)",
+   "parametri": "(korijen, racunalo, stolica, doseg=0.8, rub_stola=0.275, kadar=None)",
+   "opis": "A17 poza: stolicu (instancu) pomakne pred tipkovnicu i okrene prema ekranu, lik sjedne naprijed (koljena preko"
+  },
+  {
+   "sifra": "A18",
+   "blender": "A18_mase",
+   "unity": "A18_Mase",
+   "naziv": "Maše (pozdrav)",
+   "parametri": "(korijen, kadar, trajanje=1.2, brzina=1.0, ruka='R', intenzitet=1.0, broj=3, mah=1.0)",
+   "opis": "A18: pozdrav - slobodna ruka se digne uz glavu i tri puta mahne lijevo-desno, glava se malo nagne, izraz veseo."
+  },
+  {
+   "sifra": "A19",
+   "blender": "A19_pogledaj_okolo",
+   "unity": "A19_PogledajOkolo",
+   "naziv": "Pogleda okolo / kroz prozor (3 nasumična pokreta očima i glavom)",
+   "parametri": "(korijen, kadar, trajanje=8.0, brzina=1.0, amplituda=1.0, razmak=(1.2, 3.0), strana=None, vrste=None, seed=0)",
+   "opis": "A19: lik povremeno pogleda kroz prozor / ustranu - nasumično jedan od tri pokreta (POGLEDI) očima i glavom,"
+  },
+  {
+   "sifra": "A20",
+   "blender": "A20_okreni_se",
+   "unity": "A20_OkreniSe",
+   "naziv": "Okreće se prema drugom liku ili predmetu",
+   "parametri": "(korijen, cilj, kadar, trajanje=0.6, brzina=1.0, glava_vodi=True, smjer=None)",
+   "opis": "A20: lik koji stoji okrene se prema točki cilj (svijet; drugi lik, predmet). Glava krene prva, tijelo se"
+  },
+  {
+   "sifra": "A22",
+   "blender": "A22_gleda_kroz_prozor",
+   "unity": "A22_GledaKrozProzor",
+   "naziv": "Gleda kroz prozor",
+   "parametri": "(korijen, kadar, trajanje=4.0, brzina=1.0, tocka=None, daleko=4.0, glava=0.75, seed=0, vrati=True)",
+   "opis": "A22: lik se zagleda kroz prozor (najbliži KT_Pogled ili tocka): glava se okrene prema prozoru (do 45°), oči"
+  },
+  {
+   "sifra": "A26",
+   "blender": "A26_odlozi_mobitel",
+   "unity": "A26_OdloziMobitel",
+   "naziv": "Odloži mobitel na stol",
+   "parametri": "(korijen, stol, kadar, trajanje=0.9, brzina=1.0, ruka='R', glava=0.5)",
+   "opis": "A26: lik drži mobitel (A06, ili tablet A28) i odloži ga na stol pred sobom: druga ruka pusti, ruka 'ruka'"
+  },
+  {
+   "sifra": "A27",
+   "blender": "A27_uzmi_mobitel",
+   "unity": "A27_UzmiMobitel",
+   "naziv": "Uzme mobitel sa stola",
+   "parametri": "(korijen, kadar, trajanje=0.9, brzina=1.0, ruka='R', glava=0.55)",
+   "opis": "A27: obrnuto od A26 - ruka 'ruka' ode do uređaja na stolu, digne ga, druga ruka ga prihvati i lik ga drži"
+  },
+  {
+   "sifra": "A31",
+   "blender": "A31_vuci_kofer",
+   "unity": "A31_VuciKofer",
+   "naziv": "Vuče kovčeg na kotačićima",
+   "parametri": "(korijen, kofer, k0, k1, ruka='R', nagib=40.0, povecanje=None, saka_postoji=False)",
+   "opis": "A31: kovčeg (instanca AE_KoferKotaci, KT_Hvat + KT_Kotaci) vuče se iza lika: šaka 'ruka' drži ručku malo"
+  },
+  {
+   "sifra": "A36",
+   "blender": "A36_slegne_ramenima",
+   "unity": "A36_SlegneRamenima",
+   "naziv": "Sliježe ramenima",
+   "parametri": "(korijen, kadar, trajanje=1.0, brzina=1.0, intenzitet=1.0)",
+   "opis": "A36: slegne ramenima - trup se digne (ramena gore), obje šake idu van i malo naprijed (dlanovi 'ne znam'),"
+  },
+  {
+   "sifra": "A37",
+   "blender": "A37_zaustavi_se",
+   "unity": "A37_ZaustaviSe",
+   "naziv": "Zaustavi se nakon hodanja",
+   "parametri": "(korijen, kadar, trajanje=0.5, brzina=1.0, intenzitet=1.0)",
+   "opis": "A37: nakon hoda (kadar = kraj hoda) lik se zaustavi - trup po inerciji ode naprijed i malo dolje, ruke se"
+  },
+  {
+   "sifra": "A45",
+   "blender": "A45_skok_zamah",
+   "unity": "A45_SkokZamah",
+   "naziv": "Skakanje (zamah i doskok izrađeni 19. 12., let ne)",
+   "parametri": "(korijen, kadar, trajanje=0.9, brzina=1.0, intenzitet=1.0)",
+   "opis": "A45 (faza zamaha): koljena se saviju, ruke idu natrag, pa naprijed i gore, trup se nagne naprijed; završi na vrhu"
+  },
+  {
+   "sifra": "A45b",
+   "blender": "A45b_skok_doskok",
+   "unity": "A45b_SkokDoskok",
+   "naziv": "Doskok (dio A45)",
+   "parametri": "(korijen, kadar, trajanje=1.0, brzina=1.0, raskorak=1.0, intenzitet=1.0)",
+   "opis": "A45 (faza doskoka): korijen je već na mjestu doskoka (postavlja ga pozivatelj, iza reza). Na kadru: stopala u"
+  },
+  {
+   "sifra": "A57",
+   "blender": "A57_kimni",
+   "unity": "A57_Kimni",
+   "naziv": "Potvrdno klimanje glavom",
+   "parametri": "(korijen, kadar, trajanje=0.4, puta=1, kut=22.0, brzina=1.0)",
+   "opis": "A57: potvrdno kimanje glavom - glava brzo dolje (kut °), sporije natrag; puta = broj kimova, trajanje = jedan kim."
+  },
+  {
+   "sifra": "A146",
+   "blender": "A146_nosi_predmet",
+   "unity": "A146_NosiPredmet",
+   "naziv": "Nošenje kutije",
+   "parametri": "(korijen, predmet, f0, f1)",
+   "opis": "A146: predmet u objema rukama ispred trbuha od f0 do f1 (i dok lik hoda ili se okreće - hodati s njihanje_ruku=0);"
+  },
+  {
+   "sifra": "A147",
+   "blender": "A147_podigni_predmet",
+   "unity": "A147_PodigniPredmet",
+   "naziv": "Podizanje kutije s poda",
+   "parametri": "(korijen, predmet, kadar, trajanje=1.1)",
+   "opis": "A147: lik stoji licem prema predmetu na tlu, sagne se (trup naprijed i dolje), uhvati ga šakama sa strana i digne"
+  },
+  {
+   "sifra": "A148",
+   "blender": "A148_spusti_predmet",
+   "unity": "A148_SpustiPredmet",
+   "naziv": "Odlaganje kutije",
+   "parametri": "(korijen, predmet, cilj, kadar, trajanje=1.1, zakret=None)",
+   "opis": "A148: predmet iz ruku na cilj (svijet: sredina dna predmeta; tlo ili vrh druge kutije); sagne se koliko treba,"
+  },
+  {
+   "sifra": "A174",
+   "blender": "A174_gledaj",
+   "unity": "A174_Gledaj",
+   "naziv": "Pogled u zadanu točku (drugi lik, predmet ili kamera)",
+   "parametri": "(korijen, tocka, glava=0.5, najvise=28.0, kadar=None)",
+   "opis": "glava se okrene / nagne prema točki (svijet) za udio glava, oči gledaju točno u nju"
+  },
+  {
+   "sifra": "A178",
+   "blender": "A178_odmjeri",
+   "unity": "A178_Odmjeri",
+   "naziv": "Gesta odmjeravanja (ruka prema cilju, jedno oko zatvoreno, kimanje)",
+   "parametri": "(korijen, cilj, kadar, trajanje=0.75, ruka=None, oko=None, drzi=False, brzina=1.0, kim=18.0, namig=False)",
+   "opis": "A178: lik odmjeri cilj (točka u svijetu) - ispruži ruku prema cilju (najviše 0,95 duljine ruke, malo u stranu"
+  },
+  {
+   "sifra": "A179",
+   "blender": "A179_posegni",
+   "unity": "A179_Posegni",
+   "naziv": "Poseže za predmetom izvan dosega",
+   "parametri": "(korijen, cilj, kadar, trajanje=1.6, ruka=None, ploca=None, brzina=1.0, najvise=None)",
+   "opis": "A179: lik (sjedi ili stoji) poseže za predmetom (cilj, točka u svijetu) izvan dosega: ruka se pruži do kraja"
+  },
+  {
+   "sifra": "A180",
+   "blender": "A180_pusti_stup",
+   "unity": "A180_PustiStup",
+   "naziv": "Pusti rukohvat, zanjiše se i ponovno uhvati",
+   "parametri": "(korijen, kadar, trajanje=1.5, smjer=None, kut=7.0, korak=0.35, brzina=1.0)",
+   "opis": "A180: lik koji drži stup (drzi_stup) pusti ga i vozilo ga zanjiše: tijelo se zaljulja u smjeru njihanja (smjer:"
+  },
+  {
+   "sifra": "A181",
+   "blender": "A181_nagni_se_u_stranu",
+   "unity": "A181_NagniSeUStranu",
+   "naziv": "Naginje se u stranu sjedeći da bolje vidi",
+   "parametri": "(korijen, kadar, strana='L', kut=16.0, trajanje=0.7, do=None, glava=6.0, cilj=None, brzina=1.0)",
+   "opis": "A181: lik koji sjedi nagne trup u stranu (strana lika L/R) oko dna trupa (dno ne klizi po sjedalu), glava se"
+  },
+  {
+   "sifra": "A182",
+   "blender": "A182_baci",
+   "unity": "A182_Baci",
+   "naziv": "Baca ili ispušta mali predmet iz šake",
+   "parametri": "(korijen, predmet, cilj, kadar, trajanje=0.8, ruka='R', zamah=True, odskok=0.3, kotrljanje=0.35, brzina=1.0)",
+   "opis": "A182: lik baci predmet iz šake (zamah podlaktice: šaka natrag uz uho, pa naprijed i gore, otpuštanje, ruka"
+  },
+  {
+   "sifra": "A182b",
+   "blender": "A182b_u_saci",
+   "unity": "A182b_USaci",
+   "naziv": "Predmet u šaci (dio A182)",
+   "parametri": "(korijen, predmet, k0, k1, ruka='R', smjer=None)",
+   "opis": "predmet (objekt) je u šaci od k0 do k1: ključ položaja na svakom kadru, malo ispred kuglice šake"
+  },
+  {
+   "sifra": "A183",
+   "blender": "A183_hoda_na_traci",
+   "unity": "A183_HodaNaTraci",
+   "naziv": "Hoda po pokretnoj traci",
+   "parametri": "(korijen, kadar, trajanje, traka, smjer, brzina=1.0, **kw)",
+   "opis": "A183: lik hoda po pokretnoj traci. smjer = kamo lik hoda (svijet), traka = brzina trake u m/s svijeta (traka ide"
+  },
+  {
+   "sifra": "A183b",
+   "blender": "A183b_pomakni_s_trakom",
+   "unity": "A183b_PomakniSTrakom",
+   "naziv": "Stoji na pokretnoj traci (dio A183)",
+   "parametri": "(korijen, k0, k1, brzina, smjer, objekti=())",
+   "opis": "korijen (i objekti) putuju s pokretnom trakom od k0 do k1: brzina u m/s svijeta, smjer = vektor trake u svijetu."
+  },
+  {
+   "sifra": "A184",
+   "blender": "A184_pritisni_poklopac",
+   "unity": "A184_PritisniPoklopac",
+   "naziv": "Pritišće poklopac podlakticama",
+   "parametri": "(korijen, poklopac, kadar, trajanje=1.1, brzina=1.0)",
+   "opis": "A184: lik stoji pred otvorenim kovčegom i zatvara ga podlakticama. poklopac = objekt s ishodištem u šarki,"
+  },
+  {
+   "sifra": "A184b",
+   "blender": "A184b_odskoci_poklopac",
+   "unity": "A184b_OdskociPoklopac",
+   "naziv": "Poklopac odskoči (dio A184)",
+   "parametri": "(korijen, poklopac, kadar, kut=None, trajanje=0.8, brzina=1.0)",
+   "opis": "uz A184: pritisnuti poklopac odskoči (na kut, None = kut prije pritiska) - podlaktice odlete s njim prva tri kadra,"
+  },
+  {
+   "sifra": "A185",
+   "blender": "A185_penji_se_na",
+   "unity": "A185_PenjiSeNa",
+   "naziv": "Penje se na kutiju",
+   "parametri": "(korijen, vrh, kadar, trajanje=1.6)",
+   "opis": "A185: lik stoji licem prema kutiji i popne se na nju: desna noga gore na rub, ruke se oslone na vrh, trup naprijed,"
+  },
+  {
+   "sifra": "A186",
+   "blender": "A186_sidji_s",
+   "unity": "A186_SidjiS",
+   "naziv": "Silazi s kutije",
+   "parametri": "(korijen, dolje, kadar, trajanje=1.3)",
+   "opis": "A186: lik silazi s kutije unatrag (licem i dalje prema naprijed): desna noga natrag i dolje na tlo, korijen se"
+  },
+  {
+   "sifra": "A187",
+   "blender": "A187_propni_se",
+   "unity": "A187_PropniSe",
+   "naziv": "Propinje se na prste",
+   "parametri": "(korijen, kadar, trajanje=0.4, do=None, udio=0.17)",
+   "opis": "A187: lik se digne na prste (korijen gore za udio × duljina noge (903: 0,17 × 0,296 = 5 cm), gležnjevi ostaju gdje jesu u visini - stopala se nagnu),"
+  },
+  {
+   "sifra": "A188",
+   "blender": "A188_trzaj",
+   "unity": "A188_Trzaj",
+   "naziv": "Trzaj vozila pri kočenju ili kretanju",
+   "parametri": "(korijen, kadar, smjer='naprijed', jacina=1.0, trajanje=0.9)",
+   "opis": "A16/A01 parametar: trzaj vozila pri kočenju ili kretanju. Trup se trgne (oko kukova) u smjeru 'naprijed' (lik"
+  },
+  {
+   "sifra": "A189",
+   "blender": "A189_spori_treptaj",
+   "unity": "A189_SporiTreptaj",
+   "naziv": "Spori treptaj (potpis lika 104)",
+   "parametri": "(korijen, kadar, kim=7.0, nagni=6.0)",
+   "opis": "potpis lika 104 (pojačano, V-00a): oko zatvoreno 8 sličica, obrve opuštene dolje, glava se malo nagne i kimne,"
+  },
+  {
+   "sifra": "A190",
+   "blender": "A190_odmakni_se_od_stola",
+   "unity": "A190_OdmakniSeOdStola",
+   "naziv": "Sjedeći se sa stolicom odmakne od stola (prije ustajanja)",
+   "parametri": "(korijen, stol, kadar, trajanje=0.6, zazor=0.06, najvise=0.9, dodatno=0.0)",
+   "opis": "sjedeći lik se zajedno sa stolicom odmakne od stola (smjer stol -> stolica) toliko da lik koji stoji pred"
+  },
+  {
+   "sifra": "A191",
+   "blender": "A191_primakni_se_stolu",
+   "unity": "A191_PrimakniSeStolu",
+   "naziv": "Sjedeći se sa stolicom primakne stolu (nakon sjedanja)",
+   "parametri": "(korijen, stol, kadar, trajanje=0.6, korak=0.01, najvise=0.9)",
+   "opis": "nakon sjedanja (A05a) na odmaknutu stolicu: lik se zajedno sa stolicom primakne stolu dok ga ne bi dirnuo"
+  },
+  {
+   "sifra": "A192",
+   "blender": "A192_razmislja_tijelo",
+   "unity": "A192_RazmisljaTijelo",
+   "naziv": "Razmišlja s tijelom (A11 pokret + lice iz tablice emocija)",
+   "parametri": "(korijen, kadar, trajanje=2.0, stupanj='srednji', cilj=None)",
+   "opis": "A192: razmišlja - ruka pod bradu, glava nagnuta, pogled gore u stranu (A11) + lice 'razmislja' (lijeva obrva viša)."
+  },
+  {
+   "sifra": "A193",
+   "blender": "A193_veseo_tijelo",
+   "unity": "A193_VeseoTijelo",
+   "naziv": "Veseo s tijelom (A12 pokret + lice)",
+   "parametri": "(korijen, kadar, trajanje=1.1, stupanj='srednji', cilj=None)",
+   "opis": "A193: veseo - slobodna šaka skoči gore dvaput, trup poskoči (A12) + lice 'veseo'. Vrati završni kadar."
+  },
+  {
+   "sifra": "A194",
+   "blender": "A194_razocaran_tijelo",
+   "unity": "A194_RazocaranTijelo",
+   "naziv": "Razočaran s tijelom (A13 pokret + lice)",
+   "parametri": "(korijen, kadar, trajanje=1.5, stupanj='srednji', cilj=None)",
+   "opis": "A194: razočaran - ramena (i mobitel) padnu, glava odmahne (A13) + lice 'razocaran'. Vrati završni kadar."
+  },
+  {
+   "sifra": "A195",
+   "blender": "A195_odusevljen_tijelo",
+   "unity": "A195_OdusevljenTijelo",
+   "naziv": "Oduševljen s tijelom (A14 pokret + lice)",
+   "parametri": "(korijen, kadar, trajanje=1.6, stupanj='srednji', cilj=None)",
+   "opis": "A195: oduševljen - obje ruke gore, trup poskakuje (A14 pobjeda) + lice 'odusevljen'. Vrati završni kadar."
+  },
+  {
+   "sifra": "A196",
+   "blender": "A196_rezigniran_tijelo",
+   "unity": "A196_RezigniranTijelo",
+   "naziv": "Rezigniran s tijelom (A36 slegne ramenima + lice)",
+   "parametri": "(korijen, kadar, trajanje=1.0, stupanj='srednji', cilj=None)",
+   "opis": "A196: rezigniran - slegne ramenima, dlanovi van (A36, prazne ruke) + lice 'rezigniran'. Vrati završni kadar."
+  }
+ ]
+}

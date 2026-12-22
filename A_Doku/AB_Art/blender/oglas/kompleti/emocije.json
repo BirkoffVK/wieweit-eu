@@ -1,0 +1,88 @@
+{
+  "opis": "Emocije za filmove (20. 12. 2026., Kresimir): svaka emocija u tri stupnja (slab, srednji, jak). Sve vrijednosti su analogne: realni broj između min i max svakog parametra. Slab = referenca iz EP13 (manje od toga ne smije biti). Nacrt - kad se uskladi, ide sprint za LKU/Unity (ista tablica u igri). Ne mijenja izrazi3.json.",
+  "parametri": {
+    "obrve_visina":     { "min": -1.5, "max": 1.0, "opis": "+1 obrve gore (12 mm * mjerilo lika), -1 dolje; do -1,5 za jaku ljutnju (20. 12.)" },
+    "obrve_nagib":      { "min": -1.5, "max": 1.0, "opis": "+1 unutarnji kraj gore (zabrinut, tužan), -1 dolje (ljut); 1 = 20°; do -1,5 za jaku ljutnju (20. 12.)" },
+    "kapci":            { "min": -1.0, "max": 1.0, "opis": "-1 širom otvoreno, 0 normalno, 1 zatvoreno" },
+    "usta_osmijeh":     { "min": 0.0, "max": 1.0, "opis": "udio oblika usta (oblici se miješaju; zbroj ne preko 1)" },
+    "usta_ravna":       { "min": 0.0, "max": 1.0, "opis": "ravna crta" },
+    "usta_tuzna":       { "min": 0.0, "max": 1.0, "opis": "kutovi dolje (tužan, namršten)" },
+    "usta_otvorena":    { "min": 0.0, "max": 1.0, "opis": "otvorena (smijeh, vika)" },
+    "usta_o":           { "min": 0.0, "max": 1.0, "opis": "okrugla (iznenađenje)" },
+    "usta_siroki":      { "min": 0.0, "max": 1.0, "opis": "široki osmijeh / stisnuti zubi" },
+    "usta_mala":        { "min": 0.0, "max": 1.0, "opis": "mala, stisnuta" },
+    "pogled_x":         { "min": -1.0, "max": 1.0, "opis": "zjenice: +1 u lijevu stranu lika, -1 u desnu" },
+    "pogled_y":         { "min": -1.0, "max": 1.0, "opis": "zjenice: +1 gore, -1 dolje" },
+    "pogled_kolutanje": { "min": 0.0, "max": 1.0, "opis": "oči jednom zakolutaju (luk dolje-strana-gore) na početku emocije" },
+    "glava_nagib":      { "min": -25.0, "max": 25.0, "jedinica": "°", "opis": "+ glava gore, - spuštena" },
+    "glava_odmahivanje":{ "min": 0.0, "max": 30.0, "jedinica": "°", "opis": "amplituda odmahivanja lijevo-desno (oko 1 zamah u 0,4 s) kroz cijelu emociju" },
+    "glava_trzaj":      { "min": 0.0, "max": 20.0, "jedinica": "°", "opis": "kratak trzaj glave u stranu na početku emocije" },
+    "usi":              { "min": 0.0, "max": 1.0, "opis": "trzaj ušima na početku emocije (1 = 20°, 2,5 titraja)" },
+    "obrve_asimetrija": { "min": -1.0, "max": 1.0, "opis": "razlika obrva: + lijeva (strana lika) viša od desne za toliko, - desna viša; visina je sredina (20. 12., iz A11 razmišlja)" }
+  },
+  "tijelo": {
+    "opis": "20. 12. (Kresimir): emocije u starim filmićima za oglas imale su i izraz lica i pokret tijela - to ostaje zajedno. emocija(..., tijelo=True) pokrene animaciju sa šifrom (pokret ramena, trupa, ruke), pa preko nje lice iz ove tablice. intenzitet tijela po stupnju.",
+    "intenzitet": { "slab": 0.6, "srednji": 1.0, "jak": 1.3 },
+    "animacija": { "razmislja": "A11_razmisli", "veseo": "A12_veselje", "razocaran": "A13_razocaranje", "odusevljen": "A14_pobjeda", "rezigniran": "A36_slegne_ramenima" }
+  },
+  "emocije": {
+    "neutralan": {
+      "slab":    { "obrve_visina": 0.0, "obrve_nagib": 0.0, "kapci": 0.0, "usta_ravna": 1.0 },
+      "srednji": { "obrve_visina": 0.0, "obrve_nagib": 0.0, "kapci": 0.0, "usta_ravna": 1.0 },
+      "jak":     { "obrve_visina": 0.0, "obrve_nagib": 0.0, "kapci": 0.0, "usta_ravna": 1.0 }
+    },
+    "razocaran": {
+      "slab":    { "obrve_visina": 0.2, "obrve_nagib": 0.8, "kapci": 0.25, "usta_tuzna": 1.0 },
+      "srednji": { "obrve_visina": 0.35, "obrve_nagib": 1.0, "kapci": 0.4, "usta_tuzna": 1.0, "pogled_y": -0.6, "glava_nagib": -12.0, "glava_odmahivanje": 14.0 },
+      "jak":     { "obrve_visina": 0.6, "obrve_nagib": 1.0, "kapci": 0.6, "usta_tuzna": 1.0, "pogled_y": -1.0, "glava_nagib": -25.0, "glava_odmahivanje": 30.0, "pogled_kolutanje": 1.0, "usi": 0.6 }
+    },
+    "fokus": {
+      "slab":    { "obrve_visina": 0.0, "obrve_nagib": 0.0, "kapci": 0.0, "usta_ravna": 1.0 },
+      "srednji": { "obrve_visina": -0.35, "obrve_nagib": -0.3, "kapci": 0.3, "usta_mala": 0.8, "glava_nagib": -6.0 },
+      "jak":     { "obrve_visina": -0.8, "obrve_nagib": -0.6, "kapci": 0.55, "usta_mala": 1.0, "glava_nagib": -14.0, "glava_trzaj": 6.0 }
+    },
+    "ljut": {
+      "slab":    { "obrve_visina": -1.0, "obrve_nagib": -1.0, "kapci": 0.3, "usta_tuzna": 0.75 },
+      "srednji": { "obrve_visina": -1.0, "obrve_nagib": -1.0, "kapci": 0.45, "usta_tuzna": 0.6, "usta_siroki": 0.4, "glava_nagib": -8.0, "glava_trzaj": 12.0, "usi": 0.7 },
+      "jak":     { "obrve_visina": -1.4, "obrve_nagib": -1.5, "kapci": 0.75, "usta_tuzna": 1.0, "glava_nagib": -15.0, "glava_trzaj": 20.0, "glava_odmahivanje": 12.0, "usi": 1.0 }
+    },
+    "rezigniran": {
+      "slab":    { "obrve_visina": -0.2, "obrve_nagib": 0.0, "kapci": 0.6, "usta_mala": 1.0 },
+      "srednji": { "obrve_visina": 0.2, "obrve_nagib": 0.5, "kapci": 0.55, "usta_ravna": 0.7, "usta_tuzna": 0.3, "pogled_y": 0.7, "pogled_kolutanje": 1.0, "glava_nagib": 10.0 },
+      "jak":     { "obrve_visina": 0.5, "obrve_nagib": 0.8, "kapci": 0.7, "usta_tuzna": 0.7, "usta_ravna": 0.3, "pogled_y": 1.0, "pogled_kolutanje": 1.0, "glava_nagib": 25.0, "glava_odmahivanje": 12.0, "usi": 0.4 }
+    },
+    "veseo": {
+      "slab":    { "obrve_visina": 0.2, "obrve_nagib": 0.0, "kapci": 0.0, "usta_osmijeh": 1.0 },
+      "srednji": { "obrve_visina": 0.45, "obrve_nagib": 0.1, "kapci": -0.2, "usta_siroki": 0.7, "usta_osmijeh": 0.3, "glava_nagib": 6.0, "usi": 0.5 },
+      "jak":     { "obrve_visina": 0.7, "obrve_nagib": 0.1, "kapci": 0.2, "usta_otvorena": 0.6, "usta_siroki": 0.4, "glava_nagib": 12.0, "usi": 1.0 }
+    },
+    "odusevljen": {
+      "slab":    { "obrve_visina": 0.5, "obrve_nagib": 0.0, "kapci": 0.15, "usta_otvorena": 1.0 },
+      "srednji": { "obrve_visina": 0.75, "obrve_nagib": 0.15, "kapci": -0.3, "usta_otvorena": 0.7, "usta_siroki": 0.3, "glava_nagib": 12.0, "usi": 0.8 },
+      "jak":     { "obrve_visina": 1.0, "obrve_nagib": 0.2, "kapci": -0.5, "usta_otvorena": 1.0, "glava_nagib": 20.0, "glava_odmahivanje": 6.0, "usi": 1.0 }
+    },
+    "iznenadjen": {
+      "slab":    { "obrve_visina": 0.8, "obrve_nagib": 0.2, "kapci": -0.5, "usta_o": 1.0 },
+      "srednji": { "obrve_visina": 1.0, "obrve_nagib": 0.3, "kapci": -0.8, "usta_o": 1.0, "glava_nagib": 6.0, "glava_trzaj": 8.0, "usi": 0.6 },
+      "jak":     { "obrve_visina": 1.0, "obrve_nagib": 0.4, "kapci": -1.0, "usta_o": 0.6, "usta_otvorena": 0.4, "glava_nagib": 10.0, "glava_trzaj": 15.0, "usi": 1.0 }
+    },
+    "razmislja": {
+      "opis": "20. 12. iz starih filmića za oglas (A11, FILM_02): slab = točno stari izraz 'razmislja' (obrve L 0,6 / R 0,05, usta mala 0,7, pogled gore u stranu)",
+      "slab":    { "obrve_visina": 0.325, "obrve_asimetrija": 0.55, "obrve_nagib": 0.15, "kapci": 0.1, "usta_mala": 0.7, "pogled_x": 0.55, "pogled_y": 0.7 },
+      "srednji": { "obrve_visina": 0.4, "obrve_asimetrija": 0.7, "obrve_nagib": 0.2, "kapci": 0.2, "usta_mala": 0.85, "pogled_x": 0.6, "pogled_y": 0.75, "glava_nagib": 6.0, "glava_trzaj": 6.0 },
+      "jak":     { "obrve_visina": 0.45, "obrve_asimetrija": 0.9, "obrve_nagib": 0.25, "kapci": 0.3, "usta_mala": 1.0, "pogled_x": 0.7, "pogled_y": 0.85, "pogled_kolutanje": 0.5, "glava_nagib": 12.0, "glava_trzaj": 10.0 }
+    },
+    "zadovoljan": {
+      "opis": "20. 12. iz starih filmića (A189 spori treptaj, kraj): slab = točno stari izraz 'zadovoljan' (usta mala, kapci napola spušteni)",
+      "slab":    { "obrve_visina": 0.1, "obrve_nagib": 0.0, "kapci": 0.35, "usta_mala": 1.0 },
+      "srednji": { "obrve_visina": 0.1, "obrve_nagib": 0.1, "kapci": 0.45, "usta_mala": 0.5, "usta_osmijeh": 0.5, "glava_nagib": 4.0 },
+      "jak":     { "obrve_visina": 0.0, "obrve_nagib": 0.15, "kapci": 0.6, "usta_osmijeh": 1.0, "glava_nagib": 8.0, "glava_trzaj": 5.0, "usi": 0.4 }
+    },
+    "znatizeljan": {
+      "opis": "20. 12. (EP14, Kresimir: šankerica znatiželjno prati što mali smišlja): jedna obrva gore, oči otvorene, blagi osmijeh, glava malo nagnuta",
+      "slab":    { "obrve_visina": 0.4, "obrve_asimetrija": 0.4, "obrve_nagib": 0.1, "kapci": -0.3, "usta_osmijeh": 0.3, "usta_mala": 0.3 },
+      "srednji": { "obrve_visina": 0.6, "obrve_asimetrija": 0.6, "obrve_nagib": 0.15, "kapci": -0.5, "usta_osmijeh": 0.45, "usta_mala": 0.3, "glava_nagib": 4.0, "glava_trzaj": 4.0 },
+      "jak":     { "obrve_visina": 0.8, "obrve_asimetrija": 0.8, "obrve_nagib": 0.2, "kapci": -0.7, "usta_osmijeh": 0.6, "usta_mala": 0.3, "glava_nagib": 6.0, "glava_trzaj": 6.0, "usi": 0.5 }
+    }
+  }
+}

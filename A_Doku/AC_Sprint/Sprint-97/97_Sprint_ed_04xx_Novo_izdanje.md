@@ -481,3 +481,57 @@ sada zemlje iz `ir_regije.dijelovi`, a bez regije alat staje. Teme nisu razvrsta
   `kandidati/dopunjeno.json` (prije čišćenja: `dopunjeno.json.prije_ciscenja`).
 - **Dalje:** poznatost (Haiku Batch, procjena + „da“), odabir, simulacija, prijevod na dodatne jezike (procjena + „da“), SQL, provjera baze, VACUUM (ANALYZE).
 
+
+**97-07 nac ed_04 – dugi rep i čišćenje (19. 12. 2026):**
+- **Način rada:** ujutro „sve iz pretplate“ (Sonnet agenti: dugi rep 4 po zemlji, čišćenje 1 agent po paketu od ≈ 1.900 novih odgovora,
+  `nac/cisti_nac.py gradi|primijeni`); popodne Kresimir: **Haiku na Batch API, Sonnet iz pretplate samo kad treba** (štedjeti pretplatu).
+  Novi alat `nac/batch_cisti.py posalji|stanje|preuzmi ISO … [--nedostaju] [--da]` – jedan zahtjev po pitanju, rezultat
+  `nac-XX/ciscenje/izlaz_batch.json`, zatim `cisti_nac.py primijeni XX`. **Pouka:** Haiku 5.5 troši izlaz i na razmišljanje –
+  s `max_tokens 2000` ≈ 550 / 1.538 pitanja bez odgovora (baš velike liste); s 12.000 sve prošlo. Haiku izbacuje 20–30 % (kao Sonnet).
+- **Dugi rep spojen i očišćen (35 lige), novih odgovora ostaje:** DE 8.908, AT 10.218, CH 6.395, BE 6.259, FR 9.998, GB 12.467, PT 6.764,
+  IT 10.828, ES 8.019, HR 6.486, BA 4.745, RS 5.802, MK 3.269, SI 4.083, XK 4.132, AL 4.855, ME 4.913, NL 7.822, DK 6.526, IE 6.996,
+  LT 4.083, EE 4.934, FI 4.446, LV 4.406, NO 7.044, BG 3.903, SE 5.499, CZ 6.911, GR 4.478, SK 5.550 (Sonnet čišćenje);
+  AM 1.886, AZ 3.083, PL 5.970, RO 4.690, MD 6.105, UA 3.943, HU 4.196 (Haiku Batch čišćenje, ≈ 1,2 $ po tarifi alata).
+- **Spojeno, čišćenje NIJE pokrenuto:** GE 2.611, TR 6.811, IS 8.933, MT 8.214 novih (Haiku Batch procjena ≈ 0,36 $ – čeka „da“).
+- **LU:** dugi rep nije napisan (11 paketa u `nac-LU/dugi_rep/`, 0 izlaza).
+- Ništa u bazi. **Dalje:** čišćenje GE/TR/IS/MT, LU dugi rep, zatim `odabir --po-podrucju 24` + simulacija (cilj ≥ 20 dana u svim ligama),
+  dopune gdje fali, prijevod višejezičnih (CH, BE, LU, MT …), SQL (≤ 1 MB, freigabe=false), provjera-baze, VACUUM (ANALYZE).
+
+**97-07 nac ed_04 – završetak sadržaja (22. 12. 2026):**
+- **Sve 42 nacionalne lige imaju konačan odabir** (`nac-XX/final/`): 7.838 pitanja, 358.963 odgovora (417.178 tekstova s prijevodima). Simulacija najgoreg
+  od 50 izvlačenja: ≥ 20 dana u svim ligama, osim ME 19 (medijan 20).
+- **Čišćenje:** GE, TR, IS, MT, LU (Haiku Batch). LU dugi rep: 4 Sonnet agenta, 217 pitanja.
+- **Novi odabir `odabir --duge-prvo`** (`izdanje.py`): duge liste prve, kratke (≤ 12 odgovora) samo u područja s manjkom, isprobava 21–27 po području i
+  12–24 kratkih lista; pitanja s manje od 5 odgovora idu u rezervu. Pola liga ispod 20 dana riješeno je samo time.
+- **Dopuna 4** (`nac-XX/dopuna4/`, uputa `nac/DOPUNA4_UPUTA.md`): MK SI XK EE LT LV BG HU SK AM AZ GE AL RS – 52 nove široke teme u `banka_nac.tsv`
+  (sport, kultura), Haiku pisanje, 9 Sonnet agenata (pregled + dugi rep u jednom prolazu), Haiku čišćenje; +505 pitanja u kandidatima.
+  Pouka: teme čiji su odgovori rečenice („što roditelji govore“) ne valjaju – unos se ne može prepoznati.
+- **Prijevod:** BE fr/de, CH chf/chi, LU de/fr, MT mt potpun; `nac/ispravci_prijevoda.py` (nakon svakog `prijevod-spoji`): isti početni glagol, pitanja o
+  riječima jezika zadržavaju izvorne odgovore. `nac/ujednaci_glagol.py`: jednina glagola.
+- Trošak 22. 12.: 2,11 $ (Batch).
+- **U BAZI 22. 12. (Kresimir pokrenuo `B_App/tools/izdanje/izvedi_sql.ps1`):** 362 datoteke `20261222*_ed04_nac_*.sql` u `Done/`, `freigabe = false`. Provjera svih
+  42 liga prema `final/`: 7.838 pitanja, 358.963 odgovora, 417.178 tekstova odgovora, bez neslaganja. Registar svih 42 nac igara osvježen.
+- **Dalje (Kresimir):** odobrenje, `admin_izdanje_status('04', 'aktiv')`, objava kroz čarobnjake KO / IR / nac.
+
+**97-10 / 97-11 duel ed_04 – početak (22. 12. 2026):**
+- **Odluke (Kresimir):** duel je živi bazen (ed_02 i ed_03 ostaju, ed_04 dodaje paket); KO pitanja jednom na engleskom pa 1:1 na sve jezike; IR jednom po regiji pa
+  na jezike regije; nacionalna samo u paket svoje zemlje. Ništa se ne isključuje: pitanje s greškom se popravlja. Zamjenjuje plan B „pisanje posebno po jeziku“.
+- Alat `B_App/tools/izdanje/duel.py`, upute `upute/duel.md`, skill `sadrzaj-duel`. Isprobano na izmišljenim odgovorima; u Batch ništa nije poslano.
+- KO: 167 lista, 8.725 ciljeva (pv ≥ 10.400), 300 zahtjeva, procjena pisanja 0,89 $. Čeka „da“.
+- Procjena cijelog paketa: KO ≈ 32 $, IR ≈ 13 $, nacionalna ≈ 13 $ (IR i nac uz najviše 15 ciljeva po pitanju).
+- Otvoreno: 99-05 (Skretnica čita oznake); zemlje bez vlastitog paketa (BE, IE, ME, MD, AL, XK) – prijedlog: zajednički paket, zemlja piše u pitanju.
+
+### Duel KO, engleski izvornik (22. 12. 2026.) – GOTOV na disku, nije u bazi
+
+`B_App/content/izdanja/ed_04/duel/ko/gotovo_en-GB.json`: 8.497 pitanja (228 odgovora preskočeno, činjenica nije bila sigurna). Tri uvjerljiva distraktora ima 8.223 pitanja.
+Provjera: Sonnet pregled, slijepo rješavanje (8.471 od 8.472 kao ključ), sporna ispravljena. Sljedeće: prijevod iz pretplate, jezik po jezik (prvo jedan, izmjeriti limit), zatim SQL, IR i nacionalni dio.
+Otvoreno: BE, IE, ME, MD, AL i XK nemaju svoj duel paket (prijedlog: zajednički jezični paket, zemlja uvijek u pitanju).
+
+## Njemački duel KO (22. 12.)
+Engleski izvor zaključen nakon potpunog pregleda objašnjenja (623 ispravljena, oko 40 pitanja). Njemački: 8.497/8.497 prevedeno, Sonnet pregled ispravio 1.971 pitanje (`ed_04/duel/ko/prijevod/final/de.json`); slijepa provjera u tijeku. Ništa još nije u bazi. Tjedni limit 3 % → 5 % (njemački + pregled engleskog). Dalje: ostali jezici istim postupkom.
+
+## Duel KO, ostali jezici (22. 12., navečer)
+- **Na disku, prevedeno i pregledano (svaki 8.497):** de, hr, sl, pl, fr, es, it, pt, nl, sk, cs (`ed_04/duel/ko/prijevod/final/<j>.json`). U bazi još ništa.
+- **U tijeku:** hu, ro, bg, el. **Pripremljeni:** tr, uk, ru, da, sv, nb, fi, is, ga, mt, lb, et, lv, lt, az, hy, ka, mk, sq. **Na kraju prilagodbom:** sr, bs (hr), at, chd (de), chf (fr), chi (it), us, au, cae (en).
+- **Izvor se popravlja usput** iz nalaza svakog jezika; popis svih promjena: `prijevod/kasne_izmjene.txt` (22. 12.: 123 pitanja). Prije upisa svaki gotov jezik mora proći **zadnji krug** po `upute/duel_kasne_izmjene.md`.
+- Nakon toga SQL (en-GB + jezici, `weiche`, `weiche_grund`, status izdanja), pokreće Kresimir. Zatim IR duel i nacionalni dio.
