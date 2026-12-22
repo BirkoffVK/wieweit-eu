@@ -64,8 +64,9 @@ def _okvir_luk(g, uc, zs, R, d, m, debl=0.08, n=12, y=0.0):
         c = (p0 + p1) / 2; dd = p1 - p0
         g.box(c, (dd.length + 0.01, d, debl), m, rot=RY(-math.atan2(dd.z, dd.x)))
 
-def zid(ime, L, H, otvori=(), mz=None, letva=None, t=0.15, kit=KIT, gornja_letva=True, donja_letva=True):
-    """otvori: dict(u, w, z0, z1, luk=False, tip='prozor'|'vrata'|'prolaz', nx=2, nz=1, okvir=mat)
+def zid(ime, L, H, otvori=(), mz=None, letva=None, t=0.15, kit=KIT, gornja_letva=True, donja_letva=True, letva_kraj=0.002):
+    """letva_kraj: letve kraće na oba kraja (0,036 kad se u kutu sastaju s letvama bočnih zidova).
+    otvori: dict(u, w, z0, z1, luk=False, tip='prozor'|'vrata'|'prolaz', nx=2, nz=1, okvir=mat)
     z1 je tjeme (kod luka vrh luka). Vraća objekt kita."""
     mz = mz or T["zid"]; letva = letva or T["zelena"]
     g = Gradnja(ime, [mz]); yc = t / 2
@@ -87,7 +88,8 @@ def zid(ime, L, H, otvori=(), mz=None, letva=None, t=0.15, kit=KIT, gornja_letva
         # okvir
         mo = o.get("okvir", letva); d = t + 0.05; f = 0.09
         zs = o["z1"] - (w / 2 if o.get("luk") else 0)
-        for s in (1, -1): g.box(V(u + s * (w / 2 - f / 2 + 0.02), yc, (o["z0"] + zs) / 2), (f, d, zs - o["z0"]), mo)
+        zd = o["z0"] - (0.003 if o["z0"] < 0.01 else 0.0)                                   # 19. 12.: ne u ravnini s dnom zida
+        for s in (1, -1): g.box(V(u + s * (w / 2 - f / 2 + 0.02), yc, (zd + zs) / 2), (f, d, zs - zd), mo)
         if o.get("luk"): _okvir_luk(g, u, zs, w / 2 - f / 2 + 0.02, d, mo, f, 14, yc)
         else: g.box(V(u, yc, o["z1"] - f / 2 + 0.02), (w + 0.04, d, f), mo)
         tip = o.get("tip", "prozor")
@@ -99,35 +101,36 @@ def zid(ime, L, H, otvori=(), mz=None, letva=None, t=0.15, kit=KIT, gornja_letva
                 for i in range(n):
                     u0 = a + w * i / n; u1 = a + w * (i + 1) / n; du = (u0 + u1) / 2 - u
                     zt = zs + math.sqrt(max((w / 2) ** 2 - du * du, 0.0))
-                    g.box(V((u0 + u1) / 2, yc, (o["z0"] + zt) / 2), (u1 - u0 + 0.002, 0.01, zt - o["z0"]), o.get("staklo", T["staklo"]))
+                    g.box(V((u0 + u1) / 2, yc, (o["z0"] + 0.003 + zt) / 2), (u1 - u0 + 0.002, 0.01, zt - o["z0"] - 0.003), o.get("staklo", T["staklo"]))
                 g.box(V(u, yc, zs), (w, 0.07, 0.06), mo)                                                    # prečka na početku luka
                 if o.get("zvijezda"):
                     for ang in (45, 90, 135):
                         ar = math.radians(ang); R = w / 2
                         g.rod(V(u, yc, zs), V(u + R * math.cos(ar) * 0.97, yc, zs + R * math.sin(ar) * 0.97), 0.025, mo, seg=6)
             else:
-                g.box(V(u, yc, (o["z0"] + o["z1"]) / 2), (w, 0.01, o["z1"] - o["z0"]), o.get("staklo", T["staklo"]))
+                g.box(V(u, yc, (o["z0"] + o["z1"]) / 2), (w - 0.006, 0.01, o["z1"] - o["z0"] - 0.006), o.get("staklo", T["staklo"]))   # uvučeno u okvir
             nx = o.get("nx", 2); nz = o.get("nz", 1)
             for i in range(1, nx):
-                g.box(V(a + w * i / nx, yc, (o["z0"] + zs) / 2), (0.05, 0.06, zs - o["z0"]), mo)
+                g.box(V(a + w * i / nx, yc, (zd + zs) / 2), (0.05, 0.06, zs - zd), mo)
             if not o.get("luk"):
                 for j in range(1, nz + 1):
                     zz = o["z0"] + (o["z1"] - o["z0"]) * (0.62 if nz == 1 else j / (nz + 1))
-                    g.box(V(u, yc, zz), (w, 0.06, 0.05), mo)
+                    g.box(V(u, yc, zz), (w - 0.002, 0.06, 0.05), mo)
         elif tip == "vrata":
-            g.box(V(u, yc - 0.02, (o["z0"] + zs) / 2), (w - 0.1, 0.05, zs - o["z0"]), mo)
+            g.box(V(u, yc - 0.02, (o["z0"] + 0.002 + zs) / 2), (w - 0.1, 0.05, zs - o["z0"] - 0.002), mo)
             g.box(V(u, yc - 0.05, o["z0"] + (zs - o["z0"]) * 0.68), (w * 0.55, 0.01, (zs - o["z0"]) * 0.42), T["staklo"])
             g.box(V(u + w * 0.33, yc - 0.08, 1.0), (0.04, 0.05, 0.25), T["mesing"])
     if L / 2 > cur: g.box(V((cur + L / 2) / 2, yc, H / 2), (L / 2 - cur, t, H), mz)
-    if gornja_letva: g.box(V(0, -0.015, H - 0.16), (L, 0.04, 0.1), letva)
+    if gornja_letva: g.box(V(0, -0.015, H - 0.16), (L - 2 * letva_kraj, 0.04, 0.1), letva)
     if donja_letva:
-        cur = -L / 2
+        cur = -L / 2 + letva_kraj
         for o in otv + [dict(u=L / 2 + 1, w=0, z0=1)]:
             if o["z0"] > 0.01: continue
             a = o["u"] - o["w"] / 2
-            if a > cur: g.box(V((cur + a) / 2, -0.012, 0.06), (a - cur, 0.035, 0.12), letva)
-            cur = o["u"] + o["w"] / 2
-        if L / 2 > cur: g.box(V((cur + L / 2) / 2, -0.012, 0.06), (L / 2 - cur, 0.035, 0.12), letva)
+            a -= 0.002
+            if a > cur: g.box(V((cur + a) / 2, -0.012, 0.062), (a - cur, 0.035, 0.12), letva)
+            cur = o["u"] + o["w"] / 2 + 0.002
+        if L / 2 - letva_kraj > cur: g.box(V((cur + L / 2 - letva_kraj) / 2, -0.012, 0.062), (L / 2 - letva_kraj - cur, 0.035, 0.12), letva)
     return kit.zavrsi(g, ime, bevel=0.004)
 
 # ---------------- podovi, strop ----------------
@@ -171,7 +174,7 @@ def drvce_tegla(ime="IN_DrvceTegla", h=1.5, seed=3, kit=KIT):
     """drvce u bijeloj tegli (topijar)"""
     g = Gradnja(ime, [T["porculan"]]); rnd = random.Random(seed)
     g.lathe(V(0, 0, 0), [(0.0, 0.0), (0.19, 0.0), (0.23, 0.42), (0.25, 0.44), (0.25, 0.46), (0.0, 0.46)], T["porculan"], seg=16, smooth=False)
-    g.cyl(V(0, 0, 0.45), 0.22, 0.02, T["zemlja"], seg=16)
+    g.cyl(V(0, 0, 0.453), 0.22, 0.02, T["zemlja"], seg=16)                                  # 3 mm iznad ruba tegle
     g.cyl(V(0, 0, 0.46 + (h - 0.46) * 0.35), 0.035, (h - 0.46) * 0.7, T["deblo"], seg=8)
     r = (h - 0.46) * 0.32
     ico(g, V(0, 0, h - r), r, [T["list"], T["list2"]], rnd, trz=0.1)
@@ -220,7 +223,7 @@ def visilica(ime="IN_Visilica", kabel=0.9, r=0.22, kit=KIT):
     """viseća lampa: vrh kabela na z = 0, sjenilo ispod"""
     g = Gradnja(ime, [T["sjenilo"]])
     g.cyl(V(0, 0, -0.02), 0.06, 0.04, T["drvo_t"], seg=12)
-    g.cyl(V(0, 0, -kabel / 2), 0.006, kabel, T["crna"], seg=6)
+    g.cyl(V(0, 0, -kabel / 2 - 0.001), 0.006, kabel - 0.002, T["crna"], seg=6)          # vrh kabela u kapici
     g.cyl(V(0, 0, -kabel - 0.02), 0.03, 0.06, T["drvo_t"], seg=10)
     g.lathe(V(0, 0, -kabel - 0.05), [(0.0, 0.0), (0.04, 0.0), (r * 0.6, -0.06), (r, -0.16), (r, -0.18), (0.0, -0.18)], T["sjenilo"], seg=20, smooth=False)
     return kit.zavrsi(g, ime, bevel=0.0)
@@ -268,7 +271,7 @@ def otiraC(ime="IN_Otirac", kit=KIT):
 
 def tepih(ime, w, d, m1, m2, kit=KIT, rub=0.12):
     g = Gradnja(ime, [m1])
-    g.box(V(0, 0, 0.006), (w, d, 0.012), m2); g.box(V(0, 0, 0.009), (w - 2 * rub, d - 2 * rub, 0.012), m1)
+    g.box(V(0, 0, 0.007), (w, d, 0.012), m2); g.box(V(0, 0, 0.0095), (w - 2 * rub, d - 2 * rub, 0.012), m1)   # dno 1 mm iznad poda (noge namještaja)
     return kit.zavrsi(g, ime, bevel=0.0)
 
 def stol_blagovaonski(ime="IN_StolBlag", L=1.5, W=0.85, kit=KIT, trkac=None, voce=True):

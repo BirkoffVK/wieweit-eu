@@ -50,7 +50,7 @@ def polica_otvorena(ime="KH_PolicaOtvorena", w=0.8, h=0.72):
     g = Gradnja(ime, [U["ploca"]])
     g.box(V(0, 0.16, h / 2), (w, 0.02, h), U["ploca"])
     for s in (1, -1): g.box(V(s * (w / 2 - 0.015), 0, h / 2), (0.03, 0.34, h), U["ploca"])
-    for z in (0.0, h / 2, h): g.box(V(0, 0, z + 0.015), (w, 0.34, 0.03), U["ploca"])
+    for z in (0.0, h / 2, h - 0.003): g.box(V(0, 0, z + 0.015), (w, 0.34, 0.03), U["ploca"])   # vrh ne u ravnini s gornjim ormarićem
     for i in range(3): g.lathe(V(-0.22 + i * 0.12, 0, 0.03), [(0.0, 0.0), (0.04, 0.0), (0.06, 0.07), (0.055, 0.075), (0.0, 0.02)], T["porculan"], seg=14)
     for k in range(5): g.cyl(V(0.2, 0, 0.04 + k * 0.012), 0.12, 0.01, T["porculan"], seg=18)
     for i in range(3):
@@ -65,7 +65,7 @@ def sudoper(ime="KH_Sudoper", w=0.8):
     g = Gradnja(ime, [U["zelena"]])
     g.box(V(0, 0.02, 0.45), (w, 0.56, 0.78), U["zelena"]); g.box(V(0, 0, 0.06), (w - 0.02, 0.5, 0.12), U["zelena_t"])
     _vrata(g, 0, 0.35, w, 0.48)
-    g.box(V(0, -0.08, 0.78), (w - 0.04, 0.5, 0.26), U["sud"]); g.box(V(0, -0.08, 0.88), (w - 0.16, 0.38, 0.06), T["siva"])
+    g.box(V(0, -0.08, 0.78), (w - 0.04, 0.5, 0.26), U["sud"]); g.box(V(0, -0.08, 0.882), (w - 0.16, 0.38, 0.06), T["siva"])   # 2 mm iznad (z-fight)
     g.cyl(V(0, 0.2, 1.0), 0.02, 0.2, U["inox"], seg=10)
     g.rod(V(0, 0.2, 1.1), V(0, 0.12, 1.2), 0.016, U["inox"], seg=8); g.rod(V(0, 0.12, 1.2), V(0, 0.0, 1.12), 0.016, U["inox"], seg=8)
     for s in (1, -1): g.cyl(V(s * 0.09, 0.2, 0.95), 0.022, 0.05, U["inox"], seg=8)
@@ -73,7 +73,7 @@ def sudoper(ime="KH_Sudoper", w=0.8):
 
 def stednjak(ime="KH_Stednjak", w=0.6):
     g = Gradnja(ime, [U["inox"]])
-    g.box(V(0, 0.02, 0.46), (w, 0.6, 0.88), U["inox"]); g.box(V(0, 0.0, 0.905), (w, 0.62, 0.02), T["crna"])
+    g.box(V(0, 0.018, 0.46), (w, 0.596, 0.88), U["inox"]); g.box(V(0, 0.0, 0.905), (w + 0.006, 0.62, 0.02), T["crna"])   # ploča šira (z-fight)
     for sx in (1, -1):
         for sy in (1, -1): g.cyl(V(sx * 0.14, sy * 0.13, 0.92), 0.07 if sy > 0 else 0.06, 0.012, T["crna"], seg=16)
     g.box(V(0, -0.29, 0.42), (w - 0.08, 0.02, 0.5), U["inox_t"]); g.box(V(0, -0.30, 0.42), (w - 0.2, 0.01, 0.3), T["crna"])
@@ -124,7 +124,7 @@ def hodnik(ime="KH_Hodnik", L=4.6, Dd=2.6):
     """hodnik iza lučnog prolaza: lokalno x od 0 (vanjska strana lijevog zida) do -Dd; y od -L/2 do L/2"""
     g = Gradnja(ime, [T["daska1"]])
     g.box(V(-Dd / 2, 0, -0.03), (Dd, L, 0.06), T["daska2"])
-    for i in range(int(Dd / 0.22)): g.box(V(-0.11 - i * 0.22, 0, -0.005), (0.21, L, 0.01), [T["daska1"], T["daska2"], T["daska3"]][i % 3])
+    for i in range(int(Dd / 0.22)): g.box(V(-0.11 - i * 0.22, 0, -0.004), (0.21, L - 0.004, 0.01), [T["daska1"], T["daska2"], T["daska3"]][i % 3])   # 1 mm iznad podloge (z-fight)
     for s in (1, -1): g.box(V(-Dd / 2, s * (L / 2 + 0.06), H / 2), (Dd, 0.12, H), T["zid"])
     return KIT.zavrsi(g, ime, bevel=0.0)
 

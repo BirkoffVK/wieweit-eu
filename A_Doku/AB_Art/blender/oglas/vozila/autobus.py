@@ -1,3 +1,4 @@
+# 21. 12. 2026.: FINALNI model je FP014 (finalni/predmeti/FP014_*.py) - dorada za filmove samo tamo, ne ovdje.
 # Gradski autobus (bijelo-plavi), proceduralno. Korijen "Autobus" sa svojstvom "pomak" (m) za kotače.
 # x = naprijed, y = lijevo (vrata na desnoj strani, -y), z = gore; cesta z = 0.
 import bpy, math, sys

@@ -27,20 +27,28 @@ NIZ = {107: (0.6, "R", "na_rubu"), 100: (3.4, "L", "auto")}         # kad pije, 
 m = {}
 for i, (broj, (poc, ruka, noge)) in enumerate(NIZ.items()):
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    AN.odmakni_od_stola(kor, stolice[i], stol, noge=noge); AN._ruke_uz_tijelo(kor, naprijed=0.3)         # slobodne ruke u krilu
+    AN.A04b_odmakni_od_stola(kor, stolice[i], stol, noge=noge); AN._ruke_uz_tijelo(kor, naprijed=0.3)         # slobodne ruke u krilu
     sal = salice[i] if i < len(salice) else None
     if sal is None:                                                     # treća šalica: kopija instance
         sal = salice[0].copy(); scn.collection.objects.link(sal)
     AN.salica_pred(kor, sal, ruka, stol=stol)
     print("KAVA", broj, "stolica odmaknuta", kor["odmak_stolice"], "šalica od sredine stola", round((sal.location - stol.location).xy.length, 3))
     print("KAVA", broj, "šalica na z", round(sal.location.z, 3), "tlo stola", round(AN.tlo(stol.location.x, stol.location.y), 3))
-    AN.disi(kor, 1, TRAJANJE, seed=broj)
-    k = AN.pije_kavu(kor, sal, s(poc), 2.5, ruka=ruka)
+    AN.A01_disi(kor, 1, TRAJANJE, seed=broj)
+    k = AN.A15_pije_kavu(kor, sal, s(poc), 2.5, ruka=ruka)
     for t in (0.2, 0.6, 0.8):
         scn.frame_set(s(poc) + round(t * (k - s(poc)))); p = AN.provjera(kor)
         m["%d t%.1f" % (broj, t)] = {x: p[x] for x in p if x != "stanje"}
     print("KAVA", broj, "nagib pri uzimanju", kor.get("nagib_kava", 0))
 for x, p in m.items(): print("KAVA", x, p)
+for i, broj in enumerate(NIZ):                                           # ZADNJI korak: šalica i šake ne u tijelu / stolu
+    kor = bpy.data.objects["L3_%d" % broj]; kor["stol"] = stol.name
+    sal = [o for o in scn.objects if o.instance_collection and o.instance_collection.name == "UL_SalicaBez" and o.animation_data and (o.location - kor.location).length < 1.2 * MJ]
+    print("KAVA sudari", broj, AN.popravi_sudare(kor, predmeti=sal))
+    naj = 0.0
+    for fr in range(1, scn.frame_end + 1, 2):
+        scn.frame_set(fr); naj = max(naj, max(v for x, v in AN.provjera(kor).items() if x != "stanje"))
+    print("KAVA doseg poslije popravka najviše cm", broj, naj)
 KAM = []
 for ime, lok, cilj, lens, wh in (("16x9_kava", (0.0, -3.4, 2.1), (0.0, 0.0, 1.0), 30, (1920, 1080)),
                                  ("9x16_kava", (0.0, -3.9, 2.2), (0.0, 0.0, 1.05), 24, (1080, 1920))):

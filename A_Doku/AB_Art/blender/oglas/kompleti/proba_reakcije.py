@@ -20,17 +20,17 @@ for k in bpy.data.collections:
 kauc = next(o for o in scn.objects if o.instance_collection and o.instance_collection.name == "DB_Kauc")
 # (broj, mjesto, način tipkanja, niz: (početak s, funkcija, trajanje s))
 NIZ = {
-    107: (1, "L", [(0.0, "tipkaj", 2.0), (2.0, "razmisli", 2.0), (4.0, "tipkaj", 1.0), (5.0, "veselje", 1.1), (6.3, "tipkaj", 1.6)]),
-    100: (2, "R", [(0.3, "tipkaj", 2.2), (2.6, "razocaranje", 1.5), (4.3, "tipkaj", 1.2), (5.6, "razmisli", 2.0)]),
-    104: (3, "2", [(0.0, "tipkaj", 3.0), (3.1, "razmisli", 2.0), (5.3, "pobjeda", 1.6), (7.0, "tipkaj", 0.9)]),
+    107: (1, "L", [(0.0, "tipkaj", 2.0), (2.0, "A11_razmisli", 2.0), (4.0, "tipkaj", 1.0), (5.0, "A12_veselje", 1.1), (6.3, "tipkaj", 1.6)]),
+    100: (2, "R", [(0.3, "tipkaj", 2.2), (2.6, "A13_razocaranje", 1.5), (4.3, "tipkaj", 1.2), (5.6, "A11_razmisli", 2.0)]),
+    104: (3, "2", [(0.0, "tipkaj", 3.0), (3.1, "A11_razmisli", 2.0), (5.3, "A14_pobjeda", 1.6), (7.0, "tipkaj", 0.9)]),
 }
 scn.frame_start, scn.frame_end = 1, s(TRAJANJE)
 for broj, (mjesto, drzi, niz) in NIZ.items():
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    AN.sjedni(kor, kauc, mjesto); AN.drzi_mobitel(kor)
-    AN.disi(kor, 1, TRAJANJE)
+    AN.A04_sjedni(kor, kauc, mjesto); AN.A06_drzi_mobitel(kor)
+    AN.A01_disi(kor, 1, TRAJANJE)
     for poc, fn, tr in niz:
-        if fn == "tipkaj": AN.tipkaj(kor, s(poc), tr, drzi=drzi)
+        if fn == "tipkaj": AN.A07_tipkaj(kor, s(poc), tr, drzi=drzi)
         else: getattr(AN, fn)(kor, s(poc), tr)
     print("REAK", broj, "gotovo")
 

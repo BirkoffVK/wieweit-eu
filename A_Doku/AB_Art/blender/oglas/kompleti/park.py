@@ -44,7 +44,8 @@ def fontana(ime="PK_Fontana"):
 
 def gredica(ime="PK_Gredica", L=2.4, W=0.9, seed=1, boje=("t_n", "t_z", "t_c")):
     g = Gradnja(ime, [U["kamen"]]); rnd = random.Random(seed)
-    g.box(V(0, 0, 0.17), (L, W, 0.34), U["kamen"]); g.box(V(0, 0, 0.35), (L + 0.08, W + 0.08, 0.04), U["kamen_t"])
+    g.box(V(0, 0, 0.171), (L, W, 0.338), U["kamen"])   # dno 2 mm iznad trga (z-fight)
+    g.box(V(0, 0, 0.35), (L + 0.08, W + 0.08, 0.04), U["kamen_t"])
     g.box(V(0, 0, 0.37), (L - 0.12, W - 0.12, 0.02), U["zemlja"])
     nx, ny = int(L / 0.17), int(W / 0.2)
     for i in range(nx):
@@ -59,7 +60,8 @@ def gredica(ime="PK_Gredica", L=2.4, W=0.9, seed=1, boje=("t_n", "t_z", "t_c")):
 def ograda(ime="PK_Ograda", L=3.0, stup=True):
     """segment ograde uzduž x od 0 do L; kameni stup na x = 0"""
     g = Gradnja(ime, [U["kamen"]])
-    g.box(V(L / 2, 0, 0.12), (L, 0.3, 0.24), U["kamen"]); g.box(V(L / 2, 0, 0.25), (L, 0.34, 0.03), U["kamen_t"])
+    g.box(V(L / 2, 0, 0.12), (L - 0.006, 0.3, 0.24), U["kamen"])   # kraći 3+3 mm (z-fight)
+    g.box(V(L / 2, 0, 0.25), (L + 0.004, 0.34, 0.03), U["kamen_t"])   # kapa 2 mm dulja (z-fight)
     for z in (0.38, 0.95): g.box(V(L / 2, 0, z), (L, 0.04, 0.04), U["zeljezo"])
     n = int(L / 0.14)
     for i in range(1, n):

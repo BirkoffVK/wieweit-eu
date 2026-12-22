@@ -27,21 +27,24 @@ g._tag(before, M["tuc"], False)
 for i in range(int(110 * L)):
     x = random.uniform(-L / 2, L / 2); y = random.uniform(-0.6, 0.6)
     z = -0.02 if abs(y) < 0.55 else -0.02 - (abs(y) - 0.55) * 0.7
-    g.box((x, y, z + 0.005), (random.uniform(0.02, 0.04),) * 2 + (0.02,), random.choice([M["tuc"], M["tuc2"]]),
+    m_ = random.choice([M["tuc"], M["tuc2"]])
+    if abs(abs(y) - 0.27) < 0.035: continue                                             # ne uz tračnicu (z-fight s nosačem)                                         # 19. 12.: vrhovi ispod pragova, dvije boje na različitim mm-ravninama (z-fight)
+    vrh = round((z + random.uniform(0.002, 0.010)) * 1000) / 1000 + (0.0001 if m_ is M["tuc"] else 0.0006); h_ = random.randint(12, 20) / 1000
+    g.box((x, y, vrh - h_ / 2), (random.uniform(0.02, 0.04),) * 2 + (h_,), m_,
           rot=Matrix.Rotation(random.uniform(0, 3), 4, "Z"))
 # pragovi
 n = int(L / 0.18)
 for i in range(n):
     x = -L / 2 + (i + 0.5) * L / n
-    g.box((x, 0, -0.085 + 0.06), (0.09, 0.80, 0.05), M["prag"])
+    g.box((x, 0, -0.03), (0.09, 0.80, 0.05), M["prag"])                               # vrh 5 mm ispod tračnice
     for s in (1, -1):
         g.box((x, s * 0.27, -0.0), (0.06, 0.05, 0.012), M["tr"])
 # tračnice
 for s in (1, -1):
     y = s * 0.27
-    g.box((0, y, -0.003), (L, 0.05, 0.008), M["tr"])
-    g.box((0, y, -0.025), (L, 0.012, 0.04), M["tr"])
-    g.box((0, y, -0.002 + 0.0), (L, 0.026, 0.006), M["trv"])
+    g.box((0, y, -0.003), (L - 0.002, 0.05, 0.007), M["tr"])                          # 19. 12.: ravnine razmaknute (z-fight)
+    g.box((0, y, -0.0255), (L - 0.006, 0.012, 0.039), M["tr"])                        # vrh 1 mm ispod vrha praga
+    g.box((0, y, 0.0), (L - 0.010, 0.026, 0.006), M["trv"])
 g.obj(None, C, bevel=0.003)
 # tlo
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -0.16))

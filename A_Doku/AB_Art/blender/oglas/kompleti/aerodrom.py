@@ -78,12 +78,13 @@ def stupici(ime="AE_Stupici", L=4.0, n=4):
 
 def stup_dvorane(ime="AE_Stup", h=H):
     g = Gradnja(ime, [U["krem"]])
-    g.box(V(0, 0, h / 2), (0.6, 0.6, h), U["krem"]); g.box(V(0, 0, 0.06), (0.66, 0.66, 0.12), T["smeda"])
+    g.box(V(0, 0, (h - 0.005) / 2), (0.59, 0.59, h - 0.001), U["krem"]); g.box(V(0, 0, 0.058), (0.66, 0.66, 0.124), T["smeda"])   # 19. 12.: ne u ravnini sa zidom/letvom
     return KIT.zavrsi(g, ime, bevel=0.01)
 
 def rukav(ime="AE_Rukav", L=9.0):
-    """zračni most: hodnik uzduž x od 0 do L, na nosaču s kotačima; pod na z = 4"""
-    g = Gradnja(ime, [U["rukav"]]); z = 4.0
+    """zračni most: hodnik uzduž x od 0 do L (čelo do L + 0,1), na nosaču s kotačima; pod na z = 2,7 (19. 12.: = prag
+    prednjih vrata aviona u SC_08, 1,85 m)"""
+    g = Gradnja(ime, [U["rukav"]]); z = 2.7
     g.box(V(L / 2, 0, z + 1.2), (L, 2.4, 2.4), U["rukav"])
     for i in range(int(L / 1.2)):
         x = 0.6 + i * 1.2
@@ -156,7 +157,11 @@ def sc08():
     o = g.obj(None, kv, bevel=0.0); o.name = "SC08_Asfalt"; o.location = (0, Y0 * MJ, 0); o.scale = (MJ, MJ, MJ)
     P.tlo(kv, 400, "#86C255", ime="SC08_Trava", loc=(0, (Y0 + 80) * MJ + 200, -0.03))
     av = SU.dodaj_vozilo(kv, "avion.blend", "Avion", "Avion", (-4.0, Y0 + 23.0, 0), 0.0, 5.5)
-    I(kv, "AE_Rukav", SX / 2, Y0 + 12.0, 0, math.pi / 2 + 0.35)
+    bpy.context.view_layer.update()                                                     # 19. 12.: ishodište je u trupu - kotači na asfalt
+    av.location.z += 0.003 - min((o.matrix_world @ Vector(c)).z for o in av.children_recursive if o.name.startswith("AV_Podvozje") for c in o.bound_box)
+    tr = bpy.data.objects["AV_Trup"]; vr = tr.matrix_world @ Vector((1.12, 0, 0.02))         # prednja vrata (avion.py)
+    y_bok = min((tr.matrix_world @ Vector(c)).y for c in tr.bound_box)                      # bok trupa prema terminalu
+    I(kv, "AE_Rukav", vr.x / MJ, (y_bok - 0.04) / MJ - 9.1, 0, math.pi / 2)                 # čelo 4 cm od trupa, okomito
     I(kv, "KO_Kolica", -6.5, Y0 + 9.0, 0, 0.2); I(kv, "KO_Kolica", -4.2, Y0 + 9.5, 0, 0.2); I(kv, "KO_Koferi", -6.5, Y0 + 9.0, 0.5, 0.2)
     for x in (-2.0, -0.5, 1.0, 2.5): I(kv, "AE_Cunj", x, Y0 + 7.0 + (x % 2), 0)
     rnd = random.Random(5); x = -60.0

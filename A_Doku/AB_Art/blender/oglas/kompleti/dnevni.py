@@ -70,8 +70,8 @@ def zid_straga(ime="DB_ZidStraga"):
     for (cx, cz, sx, sz) in ((PX, PZ0 + 0.04, PW, 0.08), (PX, PZ1 - 0.04, PW, 0.08), (x0 + 0.04, (PZ0 + PZ1) / 2, 0.08, PZ1 - PZ0),
                              (x1 - 0.04, (PZ0 + PZ1) / 2, 0.08, PZ1 - PZ0), (PX, (PZ0 + PZ1) / 2, 0.07, PZ1 - PZ0), (PX, PZ0 + (PZ1 - PZ0) * 0.68, PW, 0.06)):
         g.box(V(cx, y - 0.02, cz), (sx, 0.08, sz), T["okvir"])
-    g.box(V(PX, y, (PZ0 + PZ1) / 2), (PW, 0.01, PZ1 - PZ0), T["staklo"])
-    g.box(V(PX, y - 0.12, PZ0 - 0.02), (PW + 0.2, 0.2, 0.04), T["okvir"])
+    g.box(V(PX, y, (PZ0 + PZ1) / 2), (PW - 0.006, 0.01, PZ1 - PZ0 - 0.006), T["staklo"])                # 19. 12.: uvučeno u okvir
+    g.box(V(PX, y - 0.12, PZ0 - 0.018), (PW + 0.2, 0.2, 0.04), T["okvir"])                              # klupčica 2 mm iznad zida
     g.box(V(0, y - t / 2 - 0.01, 0.06), (SX, 0.02, 0.12), T["letva"])                       # lajsna
     return zavrsi(g, ime, bevel=0.004)
 
@@ -114,7 +114,7 @@ def kauc(ime="DB_Kauc"):
     g.box(V(-0.62, 0.22, 0.72), (0.4, 0.14, 0.38), T["jas1"], rot=RX(math.radians(-14)) @ RY(math.radians(6)))
     g.box(V(0.66, 0.22, 0.72), (0.38, 0.14, 0.36), T["jas2"], rot=RX(math.radians(-14)) @ RY(math.radians(-8)))
     g.box(V(0.15, 0.24, 0.7), (0.34, 0.13, 0.32), T["jas3"], rot=RX(math.radians(-16)))
-    g.box(V(L / 2 - 0.35, -0.05, 0.52), (0.5, 0.7, 0.025), T["deka"], rot=RY(math.radians(4)))      # deka preko ruba
+    g.box(V(L / 2 - 0.35, -0.052, 0.52), (0.5, 0.694, 0.025), T["deka"], rot=RY(math.radians(4)))      # deka preko ruba
     return zavrsi(g, ime, bevel=0.05, segs=3)
 
 def fotelja(ime="DB_Fotelja"):
@@ -129,6 +129,7 @@ def fotelja(ime="DB_Fotelja"):
     return zavrsi(g, ime, bevel=0.05, segs=3)
 
 def stolic(ime="DB_Stolic"):
+    # 21. 12. 2026.: FINALNI model je FP008 (bez zdjele, za EP20) (finalni/predmeti/FP008_Stolic.py) - kit ga povezuje; dorada samo tamo, ne ovdje.
     g = Gradnja(ime, [T["drvo_s"]])
     g.box(V(0, 0, 0.42), (1.1, 0.6, 0.05), T["drvo_s"])
     g.box(V(0, 0, 0.14), (1.0, 0.5, 0.025), T["drvo_s"])
@@ -191,10 +192,10 @@ def lampa(ime="DB_Lampa"):
 
 def tepih(ime="DB_Tepih"):
     g = Gradnja(ime, [T["tepih"]])
-    g.box(V(0, 0, 0.006), (2.6, 1.8, 0.012), T["tepih2"])
-    g.box(V(0, 0, 0.01), (2.4, 1.6, 0.012), T["tepih"])
+    g.box(V(0, 0, 0.007), (2.6, 1.8, 0.012), T["tepih2"])                                # dno 1 mm iznad poda
+    g.box(V(0, 0, 0.011), (2.4, 1.6, 0.012), T["tepih"])
     for i in range(-5, 6):
-        g.box(V(i * 0.2, 0, 0.0125), (0.05, 1.3, 0.012), T["tepih2"] if i % 2 else T["jas1"])
+        g.box(V(i * 0.2, 0, 0.0135), (0.05, 1.3, 0.012), T["tepih2"] if i % 2 else T["jas1"])
     return zavrsi(g, ime, bevel=0.0)
 
 def biljka(ime="DB_Biljka", seed=1, vis=1.1):

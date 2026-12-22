@@ -15,7 +15,7 @@ g = Gradnja("C_Cesta", [M["asf"]])
 g.box((0, 1.3, -0.05), (L, 4.4, 0.1), M["asf"])
 for i in range(int(L / 1.2)):
     g.box((-L / 2 + i * 1.2 + 0.3, 1.35, 0.001), (0.6, 0.06, 0.004), M["crta"])
-g.box((0, -0.95, 0.06), (L, 0.12, 0.14), M["rub"])
+g.box((0, -0.95, 0.06), (L - 0.004, 0.12, 0.14), M["rub"])                      # 19. 12.: kraći od asfalta (z-fight)
 for i in range(int(L / 0.5)):
     for j in range(5):
         x = -L / 2 + i * 0.5 + (0.25 if j % 2 else 0)

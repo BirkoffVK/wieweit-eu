@@ -4,6 +4,8 @@
 #   sve kitove:       bash gradi_kit.sh
 #   gradnja kita:     blender -b --factory-startup --python kitovi.py -- gradi UL_Kit
 #   povezivanje:      blender -b <scena>.blend --python kitovi.py -- povezi      (lokalne kopije kitova -> Link)
+# Finalni modeli (21. 12. 2026., blender/oglas/KATALOG_FINALNIH.md): objekt kita koji ima finalni model (tablica Veze,
+# stupac Kit, Aktivno = da) nakon gradnje dobije geometriju POVEZANU iz blender/oglas/finalni/ - Python model je rezerva.
 import bpy, sys, os
 D = r"C:/B_U_26/wieweit-eu/A_Doku/AB_Art/blender/oglas/kompleti/"
 KD = D + "kitovi/"
@@ -17,6 +19,8 @@ def gradi(ime):
     import importlib, kontakti as KT
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     importlib.import_module(KITOVI[ime]).izgradi_kit()
+    import finalni                                                        # 21. 12.: finalni modeli zamjenjuju kitove
+    finalni.povezi(kit=ime)                                               # (KATALOG_FINALNIH.md, Veze, Aktivno = da)
     KT.dodaj_kontakte()
     os.makedirs(KD, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=KD + ime + ".blend", relative_remap=True)

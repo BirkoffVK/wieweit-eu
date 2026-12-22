@@ -144,10 +144,10 @@ for s in (1, -1):
 # pogon: zupčanici, lanac, štitnik
 YD = -0.07
 g.torus(BB + V(0, YD, 0), 0.095, 0.006, MT["siv"], axis="y", seg=48, rseg=6)
-g.cyl(BB + V(0, YD, 0), 0.085, 0.004, MT["siv"], axis="y", seg=40)
+g.cyl(BB + V(0, YD, 0), 0.085, 0.002, MT["siv"], axis="y", seg=40)                 # tanji od lanca (z-fight)
 g.torus(V(XS, YD, ZA), 0.04, 0.005, MT["siv"], axis="y", seg=32, rseg=6)
 for dz in (1, -1):
-    g.rod(BB + V(0, YD, dz * 0.095), V(XS, YD, ZA + dz * 0.04), 0.004, MT["crn"])
+    g.rod(BB + V(0, YD, dz * 0.095), V(XS, YD, ZA + dz * 0.04), 0.003, MT["crn"])   # 19. 12.: tanje od zupčanika (z-fight)
 gc = [BB + V(0.08, YD - 0.012, 0.06), V(XS + 0.03, YD - 0.012, ZA + 0.06)]
 g.box((gc[0] + gc[1]) / 2, ((gc[0] - gc[1]).length, 0.004, 0.035), LAK,
       rot=Matrix.Rotation(-math.atan2(gc[0].z - gc[1].z, gc[0].x - gc[1].x), 4, "Y"))

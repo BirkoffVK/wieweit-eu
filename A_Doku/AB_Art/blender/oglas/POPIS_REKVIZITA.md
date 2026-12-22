@@ -14,6 +14,7 @@ Cilj: sve scene snimiti iz Blendera (bez AI oznake na TikToku i Meti). Sve se ra
    - Dna: zid, vrata i okviri počinju 1-1,5 cm iznad dna sokla, svaki na svojoj visini.
    - Zemlja u tegli niže od ruba; tegla šuplja (biljka `DB_Biljka`).
    - Ponovljeni dijelovi (pruge tende) se samo dodiruju, ne preklapaju; susjedni naizmjence 2-4 mm deblji ili ispred.
+   - **Tende (19. 12.):** najniži rub (volan) uvijek iznad glave najvišeg lika (127, oko 1,4 m svijeta) s razmakom. `ulica.tenda_dio` nagib 12° (bio 22°), gornji rub 3,40 (kafić bio 3,35, izlozi 3,25) - rub kafića 1,83 m svijeta (bio 1,575); `kafic_unutra.tenda` pad 0,15 (bio 0,45). Kitovi UL i KU izgrađeni, z-fight 0.
 2. **Instance u nizu** (kuće, stolovi, police) slažu se po stvarnoj širini s razmakom većim od svega što strši (vijenci kuća 17,5 cm sa svake strane → `ulica.SIRINE`, `RAZMAK_KUCA = 0.45`).
 3. **Provjera prije spremanja**: `kompleti/provjeri_zfight.py` mora javiti 0 za svaki novi model (`blender -b <scena>.blend --python provjeri_zfight.py -- <početak imena>`); za nizove kuća i `kompleti/provjeri_kuce.py`.
 4. Nakon izmjene kita: `bash kompleti/obnovi_sve.sh` (sve scene i filmovi, bez rendera).
@@ -28,6 +29,7 @@ Cilj: sve scene snimiti iz Blendera (bez AI oznake na TikToku i Meti). Sve se ra
 | Karta DACH s prugama, gradićima i vlakićem | `scena1_karta_vlak.blend` |
 | 33 lika s kosturom i licem | `LKU/A_Art/Likovi3/blend/` |
 | Sve zajedno | `scena_oglas_sve.blend` |
+| **Finalni modeli** (21. 12.): likovi FL100/107/127, predmeti FP001-FP015, karta FK01 - zamjenjuju modele u kitovima i filmovima | `finalni/`, katalog `KATALOG_FINALNIH.md` |
 
 ## Scene sa slika
 
@@ -49,7 +51,7 @@ Kompleti su složeni tako da se jedan predmet koristi u više scena. Stupac „S
 ### A. Priroda i nebo (opće, prvo) - IZRAĐENO 18. 12.
 
 Izrađeno u `kompleti/priroda.py` + `kompleti/priroda.blend` (izložba: `kompleti/izlozba_priroda.py`, slike `kompleti/renderi/priroda_*.png`).
-Predmeti su kolekcije u `PR_Kit` (koriste se kao instance): 3 okrugla drva, 2 jele, 2 masline, 4 grma (2 cvjetna), 3 busena trave,
+Predmeti su kolekcije u `PR_Kit` (koriste se kao instance): 3 okrugla drva, 2 jele, 2 masline, 4 grma (2 cvjetna) i visoki grm `PR_Grm_Veliki` (19. 12., EP01: 1,7 × 2,2 m modela = 1,5 m svijeta, viši od svih likova; slaže se od više instanci), 3 busena trave,
 3 vrste tulipana, 3 vrste cvjetića, 4 kamena, 3 oblaka; funkcije `brijeg`, `tlo`, `more`, `nebo`, `instanca`, `rasprsi`. Mjerilo MJ = 0,686 (svijet likova).
 
 | Predmet | Scene | Napomena |

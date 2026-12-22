@@ -1,3 +1,4 @@
+# 21. 12. 2026.: FINALNI model je FP015 (finalni/predmeti/FP015_*.py) - dorada za filmove samo tamo, ne ovdje.
 # Kompaktni auto (hatchback), proceduralno. Korijen "Auto" sa svojstvom "pomak" (m) za kotače.
 # BOJA LAKA: postavi_boju(korijen, "#RRGGBB") ili u Blenderu svojstvo "boja" na AU_Karoserija i AU_Retrovizori
 # (shader čita Attribute "boja" tipa Object, pa svaka kopija auta može imati svoju boju).
@@ -238,7 +239,7 @@ def traka_svjetla(kraj, s, z, y0, h, hl, m):
         up = t.cross(n)
         R = Matrix((t, n, up.normalized())).transposed().to_4x4()
         g.ploca(mid + n * 0.003, w, h, 0.002, 0.008, MT["crn"], rot=R)
-        g.ploca(mid + n * 0.008, w, hl, 0.002, 0.006, m, rot=R)
+        g.ploca(mid + n * 0.008, w - 0.002, hl, 0.002, 0.006, m, rot=R)          # 19. 12.: kraće od crne podloge (z-fight)
 
 # prednja strana: maska, donji otvor, tablica, svjetla
 ploca_na((2, 0, 0.335), (-1, 0, 0), 0.36, 0.075, 0.03, MT["plast"])

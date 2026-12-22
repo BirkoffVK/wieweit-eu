@@ -49,6 +49,10 @@ KONTAKTI = {
     "DB_TVKomoda": [("Ekran", (0.0, -0.0035, 0.93), 0.0)],
     # rukohvati: okomiti stup - točka na podu u osi stupa, rub = polumjer stupa (A16)
     "BU_Stup": [("Stup", (0.0, 0.0, 0.0), 0.0, 0.02)],
+    "VL_Stup": [("Stup", (0.0, 0.0, 0.0), 0.0, 0.02)],
+    # A22: cilj pogleda u sredini stakla svakog prozora (lijeva stjenka, y = +1.41; desna je ista instanca zakrenuta)
+    "VL_Stjenka": [("Pogled_%d" % i, (-7.7 + (i + 0.5) * 2.2, 1.41, 1.25), 0.0) for i in range(7)],
+    "AE_KoferKotaci": [("Hvat", (0.0, 0.08, 0.98), 0.0), ("Kotaci", (0.0, 0.08, 0.04), 0.0, 0.035)],
 }
 
 

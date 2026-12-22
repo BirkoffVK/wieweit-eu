@@ -21,23 +21,23 @@ scn.frame_start, scn.frame_end = 1, s(TRAJANJE)
 L = {}
 for broj, mjesto in ((107, 1), (104, 2), (100, 3)):
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    AN.sjedni(kor, kauc, mjesto); AN.drzi_mobitel(kor)
-    AN.disi(kor, 1, TRAJANJE, seed=broj); L[broj] = kor
+    AN.A04_sjedni(kor, kauc, mjesto); AN.A06_drzi_mobitel(kor)
+    AN.A01_disi(kor, 1, TRAJANJE, seed=broj); L[broj] = kor
 m = {}
 # 1) 104 pokaže 107, oba susjeda pogledaju
-AN.tipkaj(L[104], 1, 1.4, drzi="2"); AN.tipkaj(L[107], 1, 1.6, drzi="R"); AN.tipkaj(L[100], 1, 2.0, drzi="L")
-k, ekran = AN.pokazi_mobitel(L[104], L[107], s(1.5), 2.2)
-AN.gledaj_tudji(L[107], ekran, s(1.9), 1.6, susjedi=[L[104]]); AN.gledaj_tudji(L[100], ekran, s(2.2), 1.4, susjedi=[L[104], L[107]])
+AN.A07_tipkaj(L[104], 1, 1.4, drzi="2"); AN.A07_tipkaj(L[107], 1, 1.6, drzi="R"); AN.A07_tipkaj(L[100], 1, 2.0, drzi="L")
+k, ekran = AN.A09_pokazi_mobitel(L[104], L[107], s(1.5), 2.2)
+AN.A10_gledaj_tudji(L[107], ekran, s(1.9), 1.6, susjedi=[L[104]]); AN.A10_gledaj_tudji(L[100], ekran, s(2.2), 1.4, susjedi=[L[104], L[107]])
 print("DVA nagib 107/100", L[107]["nagib_zadnji"], L[100]["nagib_zadnji"])
 scn.frame_set(s(2.5)); m["104 pokazuje"] = AN.provjera(L[104]); m["107 gleda"] = AN.provjera(L[107])
-AN.tipkaj(L[104], k + 2, 1.2, drzi="2"); AN.tipkaj(L[100], s(3.8), 3.8, drzi="L")
+AN.A07_tipkaj(L[104], k + 2, 1.2, drzi="2"); AN.A07_tipkaj(L[100], s(3.8), 3.8, drzi="L")
 # 2) 107 pokaže svoj mobitel 104
-AN.tipkaj(L[107], s(3.7), 1.0, drzi="R")
-k, ekran = AN.pokazi_mobitel(L[107], L[104], s(4.9), 2.0)
-AN.gledaj_tudji(L[104], ekran, s(5.2), 1.6, susjedi=[L[107], L[100]])
+AN.A07_tipkaj(L[107], s(3.7), 1.0, drzi="R")
+k, ekran = AN.A09_pokazi_mobitel(L[107], L[104], s(4.9), 2.0)
+AN.A10_gledaj_tudji(L[104], ekran, s(5.2), 1.6, susjedi=[L[107], L[100]])
 print("DVA nagib 104", L[104]["nagib_zadnji"])
 scn.frame_set(s(5.8)); m["107 pokazuje"] = AN.provjera(L[107]); m["104 gleda"] = AN.provjera(L[104])
-AN.tipkaj(L[107], k + 2, max(0.3, (scn.frame_end - k - 2) / AN._fps()), drzi="R")
+AN.A07_tipkaj(L[107], k + 2, max(0.3, (scn.frame_end - k - 2) / AN._fps()), drzi="R")
 for b, p in m.items(): print("DVA", b, {x: p[x] for x in p if x != "stanje"})
 
 

@@ -29,7 +29,7 @@ I = lambda ime, kol, x, y, z=0.0, r=0.0: P.instanca(ime, kol, (x, y, z), r)
 
 # ---------- katalog ----------
 C = kolek("IZ_Katalog")
-P.tlo(C, 120, ime="IZ_Tlo_Kat", loc=(0, 10, 0))
+P.tlo(C, 120, ime="IZ_Tlo_Kat", loc=(0, 10, -0.003))           # ispod tla kolodvora (z-fight)
 for ime, x, y in (("KO_Sat", -7, 0), ("KO_Svjetiljka", -5, 0), ("KO_Klupa", -3, 0), ("KO_Kolica", -0.5, 0), ("KO_Koferi", 1.5, 0),
                   ("KO_VozniRed", 3.2, 0), ("KO_Zardinjera", 5, 0), ("KO_Ograda", 7, 0), ("KO_TelegrafskiStup", 9, 0),
                   ("KO_StupMreze", 11, 1.5), ("KO_Kiosk", -10, 0)):

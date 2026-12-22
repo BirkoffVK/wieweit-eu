@@ -52,7 +52,7 @@ def pod(ime="VL_Pod"):
     g = Gradnja(ime, [T["pod"]])
     g.box(V(0, 0, -0.05), (DUZ, 2 * W2, 0.1), T["pod"])
     for s in (1, -1):
-        g.box(V(0, s * (W2 - 0.06), 0.005), (DUZ, 0.12, 0.012), T["pod_rub"])
+        g.box(V(0, s * (W2 - 0.06), 0.005), (DUZ, 0.116, 0.012), T["pod_rub"])               # 19. 12.: 2 mm od ruba (čelo)
     return zavrsi(g, ime, bevel=0.0)
 
 def stjenka(ime="VL_Stjenka"):
@@ -61,7 +61,7 @@ def stjenka(ime="VL_Stjenka"):
     n = int(DUZ / KORAK); x0 = -n * KORAK / 2
     sir_p = 1.62
     g.box(V(0, y, ZP / 2), (DUZ, 0.08, ZP), T["zid"])                                     # ispod prozora
-    g.box(V(0, y - 0.06, ZP - 0.03), (DUZ, 0.12, 0.05), T["zid_t"])                       # klupčica
+    g.box(V(0, y - 0.06, ZP - 0.03), (DUZ - 0.006, 0.12, 0.05), T["zid_t"])                       # klupčica
     g.box(V(0, y, (ZG + ZZ) / 2), (DUZ, 0.08, ZZ - ZG), T["zid"])                         # iznad prozora
     for i in range(n + 1):                                                                # stupići između prozora
         x = x0 + i * KORAK
@@ -76,8 +76,8 @@ def stjenka(ime="VL_Stjenka"):
         g.box(V(xc, y - 0.065, ZP + 0.15), (0.3, 0.04, 0.12), T["siva"]) if False else None
     # polica za prtljagu
     zpol = 1.98
-    g.box(V(0, W2 - 0.24, zpol), (DUZ, 0.48, 0.035), T["zid_t"], rot=RX(math.radians(-5)))
-    g.box(V(0, W2 - 0.49, zpol + 0.04), (DUZ, 0.03, 0.09), T["zid_t"])
+    g.box(V(0, W2 - 0.24, zpol), (DUZ - 0.006, 0.48, 0.035), T["zid_t"], rot=RX(math.radians(-5)))
+    g.box(V(0, W2 - 0.49, zpol + 0.04), (DUZ - 0.006, 0.03, 0.09), T["zid_t"])
     for i in range(n + 1):                                                                # nosači
         x = x0 + i * KORAK
         pts = [V(x, W2, zpol - 0.32)] + [V(x, W2 - 0.45 * math.sin(math.pi / 2 * k / 6), zpol - 0.32 * math.cos(math.pi / 2 * k / 6) - 0.02) for k in range(1, 7)]
@@ -115,13 +115,13 @@ def celo(ime="VL_Celo", vrata=True):
     if not vrata:
         g.box(V(0, 0, hv / 2), (0.1, wv, hv), T["zid"])
     if vrata:
-        g.box(V(-0.02, 0, hv / 2), (0.05, wv, hv), T["vrata"])
-        g.box(V(-0.05, 0, 1.35), (0.01, 0.4, 0.55), T["staklo"])
+        g.box(V(-0.02, 0, hv / 2 + 0.002), (0.05, wv - 0.012, hv - 0.008), T["vrata"])        # krilo 6 mm uže od otvora, odignuto od poda
+        g.box(V(-0.049, 0, 1.35), (0.01, 0.4, 0.55), T["staklo"])                          # staklo utone 1 mm u krilo (ne u ravnini)
         g.box(V(-0.06, 0, 1.35), (0.012, 0.46, 0.04), T["okvir"]) if False else None
-        g.box(V(-0.07, 0.3, 1.0), (0.04, 0.03, 0.22), T["siva"])
-        for s in (1, -1):
-            g.box(V(-0.05, s * (wv / 2 + 0.03), hv / 2), (0.06, 0.06, hv), T["okvir"])
-        g.box(V(-0.05, 0, hv + 0.03), (0.06, wv + 0.12, 0.06), T["okvir"])
+        g.box(V(-0.064, 0.3, 1.0), (0.04, 0.03, 0.22), T["siva"])                          # kvaka utone 1 mm u krilo
+        for s in (1, -1):                                                                  # okvir 3 mm ispred zida, ne u njemu
+            g.box(V(-0.083, s * (wv / 2 + 0.027), hv / 2 + 0.031), (0.06, 0.066, hv + 0.054), T["okvir"])
+        g.box(V(-0.083, 0, hv + 0.03), (0.06, wv + 0.13, 0.06), T["okvir"])
     return zavrsi(g, ime, bevel=0.006)
 
 # =============== SJEDALA I OPREMA ===============
@@ -170,6 +170,13 @@ def koferi_polica(ime="VL_KoferiPolica", seed=1):
         x += w + rnd.uniform(0.05, 0.4)
     return zavrsi(g, ime, bevel=0.02, segs=3)
 
+def stup(ime="VL_Stup"):
+    """okomiti rukohvat od poda do stropa (os na x = y = 0); prirubnice utonu u pod i strop (bez plohe u istoj ravnini)"""
+    g = Gradnja(ime, [T["siva"]])
+    g.cyl(V(0, 0, ZS / 2), 0.02, ZS + 0.02, T["siva"], seg=12)
+    g.cyl(V(0, 0, 0.015), 0.045, 0.05, T["siva"], seg=12); g.cyl(V(0, 0, ZS - 0.02), 0.04, 0.06, T["siva"], seg=12)
+    return zavrsi(g, ime, bevel=0.0)
+
 def stalak_prtljaga(ime="VL_StalakPrtljaga"):
     """metalni regal za veliku prtljagu (uz čelo), 3 razine s koferima"""
     g = Gradnja(ime, [T["siva"]])
@@ -185,7 +192,7 @@ def stalak_prtljaga(ime="VL_StalakPrtljaga"):
 
 def izgradi_kit():
     pod(); stjenka(); strop_svjetla(); celo(); celo("VL_Celo_Puno", vrata=False)
-    sjedalo(); stolic(); stalak_prtljaga()
+    sjedalo(); stolic(); stalak_prtljaga(); stup()
     for s in range(1, 5): koferi_polica("VL_KoferiPolica_%d" % s, s)
     for lc in bpy.context.view_layer.layer_collection.children:
         if lc.name == "VL_Kit": lc.exclude = True
@@ -217,6 +224,7 @@ def sc04():
     I(kp, "EK_Telefon", -3.55, 0.95, 0.76, 0.3); I(kp, "EK_Tablet", -5.9, 1.0, 0.76, math.pi / 2)
     I(kp, "EK_Laptop", -5.9, -0.95, 0.76, -math.pi / 2)
     I(kp, "VL_StalakPrtljaga", DUZ / 2 - 0.35, -0.95, 0, 0)
+    for x, y in ((5.0, -0.35), (6.3, 0.45)): I(k, "VL_Stup", x, y, 0, 0)                         # stupovi za stajanje (A16), prostor kod vrata
     # koferi na policama
     n = int(DUZ / KORAK)
     rnd = random.Random(3)

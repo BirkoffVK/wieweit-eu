@@ -24,6 +24,7 @@ U = dict(
 
 def sank(ime="KU_Sank", L=4.6):
     """pult s pločama na licu; lice prema -y, dužina po x; radna ploča na 1.05"""
+    # 21. 12. 2026.: FINALNI model je FP006 (finalni/predmeti/FP006_Sank.py) - kit ga povezuje; dorada samo tamo, ne ovdje.
     g = Gradnja(ime, [U["pult"]])
     g.box(V(0, 0, 0.52), (L, 0.62, 1.04), U["pult"])
     g.box(V(0, -0.03, 1.07), (L + 0.12, 0.8, 0.06), U["pult_t"])
@@ -32,7 +33,7 @@ def sank(ime="KU_Sank", L=4.6):
         x = -L / 2 + (i + 0.5) * L / n
         g.box(V(x, -0.315, 0.55), (L / n - 0.12, 0.02, 0.72), U["pult_t"])
         g.box(V(x, -0.328, 0.55), (L / n - 0.24, 0.02, 0.6), U["pult"])
-    g.box(V(0, -0.32, 0.05), (L, 0.04, 0.1), U["pult_t"])
+    g.box(V(0, -0.32, 0.052), (L - 0.004, 0.04, 0.1), U["pult_t"])          # 19. 12.: ne u ravnini s tijelom (z-fight)
     return KIT.zavrsi(g, ime, bevel=0.008)
 
 def aparat(ime="KU_Aparat"):
@@ -54,7 +55,7 @@ def vitrina(ime="KU_Vitrina"):
     g = Gradnja(ime, [U["pult_t"]]); rnd = random.Random(3)
     g.box(V(0, 0, 0.04), (0.9, 0.5, 0.08), U["pult_t"])
     for s in (1, -1): g.box(V(s * 0.43, 0, 0.3), (0.04, 0.5, 0.44), T["staklo_okvir"])
-    g.box(V(0, 0.23, 0.3), (0.86, 0.02, 0.44), T["staklo"])
+    g.box(V(0, 0.23, 0.3), (0.86, 0.02, 0.434), T["staklo"])                         # niže od okvira (z-fight)
     # prednje koso staklo + ravni vrh
     g.box(V(0, -0.16, 0.26), (0.86, 0.01, 0.38), T["staklo"], rot=RX(math.radians(-12)))
     g.box(V(0, 0.05, 0.52), (0.86, 0.38, 0.01), T["staklo"])
@@ -76,7 +77,7 @@ def police_zid(ime="KU_PoliceZid", L=2.6):
     g = Gradnja(ime, [U["pult"]])
     for z in (1.55, 2.05):
         g.box(V(0, -0.16, z), (L, 0.32, 0.04), U["pult"])
-        for x in (-L / 2 + 0.2, L / 2 - 0.2): g.box(V(x, -0.03, z - 0.1), (0.04, 0.06, 0.2), U["pult_t"])
+        for x in (-L / 2 + 0.2, L / 2 - 0.2): g.box(V(x, -0.031, z - 0.1), (0.04, 0.058, 0.2), U["pult_t"])   # leđa 2 mm od zida
     g.box(V(-L / 2 + 0.02, -0.16, 1.8), (0.04, 0.32, 0.5), U["pult"]); g.box(V(L / 2 - 0.02, -0.16, 1.8), (0.04, 0.32, 0.5), U["pult"])
     for i in range(6): IN.salica(g, (-0.95 + i * 0.22, -0.16, 1.57), rot=-math.pi / 2, tanjuric=False, kava=False)
     for k in range(6): g.cyl(V(0.75, -0.16, 1.585 + k * 0.012), 0.11, 0.01, T["porculan"], seg=18)
@@ -137,12 +138,12 @@ def ostava(ime="KU_Ostava", W=3.0, Dd=2.6):
 
 def tenda(ime="KU_Tenda", w=1.6, dub=0.7):
     """kosa prugasta tenda izvana iznad prozora; zid na y = 0, tenda strši prema -y (na vanjskoj strani se zakrene)"""
-    g = Gradnja(ime, [U["tenda1"]]); n = 8; nag = math.atan2(0.45, dub)
+    g = Gradnja(ime, [U["tenda1"]]); n = 8; pad = 0.15; nag = math.atan2(pad, dub)   # 19. 12.: blaža (pad 0,45 -> 0,15), rub viši
     for i in range(n):
         x = -w / 2 + (i + 0.5) * w / n; m = U["tenda1"] if i % 2 == 0 else U["tenda2"]
-        g.box(V(x, -dub / 2, -0.225), (w / n + 0.002, math.hypot(dub, 0.45), 0.02), m, rot=RX(nag))
-        g.box(V(x, -dub, -0.5), (w / n + 0.002, 0.02, 0.12), m)
-        g.cyl(V(x, -dub, -0.56), w / n / 2, 0.02, m, axis="y", seg=10)
+        g.box(V(x, -dub / 2, -pad / 2), (w / n + 0.002, math.hypot(dub, pad), 0.02), m, rot=RX(nag))
+        g.box(V(x, -dub, -pad - 0.05), (w / n + 0.002, 0.02, 0.12), m)
+        g.cyl(V(x, -dub, -pad - 0.11), w / n / 2, 0.02, m, axis="y", seg=10)
     return KIT.zavrsi(g, ime, bevel=0.0)
 
 def izgradi_kit():

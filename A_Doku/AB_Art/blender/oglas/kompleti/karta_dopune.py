@@ -5,6 +5,8 @@
 # Mjerilo: dopune se grade u jedinicama karte (DACH ~7,5 m, kopno z = 0.10), a sve se veže na prazni objekt
 # "Karta_Mjerilo" (skala KM = 100) - tako karta i dopune postaju 100 puta veće, a predmeti stvarne veličine (stabla,
 # ceste, pista, rampa) grade se u jedinicama karte podijeljenim sa 100 (npr. cesta 0.05 = 5 m, stablo skala 0.01 = 1).
+# 19. 12.: scena_oglas_sve.blend je prebačena na mjerilo 1 (kompleti/primijeni_mjerilo.py - Karta_Mjerilo je sada 1,
+# karta je u metrima u samim mrežama). Ova skripta na toj datoteci više ne radi bez prilagodbe (gradila bi 100x manje).
 KM = 100.0
 import bpy, bmesh, json, math, random, sys
 from mathutils import Vector, Matrix
@@ -175,8 +177,8 @@ def zracna_luka(kol, lat=49.80, lon=7.95, rot=math.radians(-18)):
         for k in range(4):
             g.box(P(s * 0.28, -0.022 + k * 0.0145, 0.0085), (0.03, 0.007, 0.001), MT["crta"], rot=R)
     g.box(P(0.0, 0.085, 0.004), (0.4, 0.018, 0.008), MT["pista"], rot=R)        # rulna staza
-    g.box(P(0.0, 0.14, 0.004), (0.3, 0.07, 0.008), MT["beton"], rot=R)          # stajanka
-    g.box(P(0.0, 0.2, 0.025), (0.26, 0.05, 0.05), MT["terminal"], rot=R)        # terminal
+    g.box(P(0.0, 0.14, 0.00402), (0.3, 0.07, 0.008), MT["beton"], rot=R)        # stajanka 2 mm u svijetu više (z-fight s pistom)
+    g.box(P(0.0, 0.2, 0.02502), (0.26, 0.05, 0.04996), MT["terminal"], rot=R)   # terminal
     g.box(P(0.0, 0.174, 0.03), (0.25, 0.003, 0.03), MT["staklo"], rot=R)
     g.box(P(0.0, 0.2, 0.053), (0.27, 0.055, 0.006), MT["krov"], rot=R)
     g.cyl(P(0.17, 0.19, 0.05), 0.008, 0.1, MT["terminal"], seg=12)              # toranj
@@ -307,7 +309,8 @@ def planine(kol, seed=4):
             res = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
             for v in res["verts"]:
                 v.co.z = max(0.0, v.co.z) * 0.45; v.co += p - Vector((0, 0, 0.004))
-            for f in {f for v in res["verts"] for f in v.link_faces}: f.material_index = rnd.randint(0, 1)
+            for f in {f for v in res["verts"] for f in v.link_faces}:
+                f.material_index = 0 if all(abs(v.co.z - (p.z - 0.004)) < 1e-6 for v in f.verts) else rnd.randint(0, 1)   # dno jedne boje (z-fight)
             k -= 1; m += 1
     mesh_obj("KD_Brezuljci", kol, bm, MT["brijeg"])
 
@@ -337,7 +340,7 @@ def pribadaca_kit():
     else:
         k = bpy.data.collections.new("KD_Pribadaca"); bpy.context.scene.collection.children.link(k)
     g = Gradnja("KD_Pribadaca", [MT["crvena"]])
-    g.cyl((0, 0, 0.11), 0.006, 0.22, MT["igla"], seg=10)
+    g.cyl((0, 0, 0.11001), 0.006, 0.21998, MT["igla"], seg=10)                  # dno iznad sjene (z-fight)
     g.sphere((0, 0, 0.24), 0.045, MT["crvena"], seg=20)
     g.sphere((-0.014, -0.016, 0.255), 0.012, mat("KD_Odsjaj", "#FFFFFF", 0.2), seg=10)
     g.cyl((0, 0, 0.002), 0.03, 0.004, MT["sjena"], seg=16)

@@ -21,9 +21,9 @@ scn.frame_start, scn.frame_end = 1, 1 + AN._kadrovi(TRAJANJE)
 for broj, stup in zip((107, 100, 104), stupovi):
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
     ruka = "L" if stup.location.y > 0 else "R"                         # stup s lijeve (+y) ili desne strane
-    v = AN.drzi_stup(kor, stup, ruka=ruka, smjer=math.pi / 2)           # gleda naprijed (+x)
-    AN.disi(kor, 1, TRAJANJE, njihanje=1.0)
-    print("STUP pogledi", broj, AN.pogledaj_okolo(kor, 1, TRAJANJE))      # A19: povremeno pogleda kroz prozor
+    v = AN.A16_drzi_stup(kor, stup, ruka=ruka, smjer=math.pi / 2)           # gleda naprijed (+x)
+    AN.A01_disi(kor, 1, TRAJANJE, njihanje=1.0)
+    print("STUP pogledi", broj, AN.A19_pogledaj_okolo(kor, 1, TRAJANJE))      # A19: povremeno pogleda kroz prozor
     print("STUP", broj, stup.name, "šaka od ramena %.2f ruke" % v, AN.provjera(kor), AN.stanje(kor))
     for f in (1, 30, 60, 90):                                             # šaka ostaje na stupu kroz njihanje?
         scn.frame_set(f)

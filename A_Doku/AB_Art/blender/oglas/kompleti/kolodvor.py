@@ -116,13 +116,13 @@ def peron(ime="KO_Peron", duz=10.0, sir=3.6, vis=1.3, rub=True):
     """rub=False: srednji/stražnji dio perona (bez kamenog ruba i crte)"""
     g = Gradnja(ime, [MT["beton"]])
     g.box(V(0, sir / 2, vis / 2 - 0.02), (duz, sir, vis - 0.04), MT["beton"])
-    g.box(V(0, -0.005, vis / 2 - 0.06), (duz, 0.01, vis - 0.12), MT["kamen"])
+    if rub: g.box(V(0, -0.005, vis / 2 - 0.06), (duz, 0.01, vis - 0.12), MT["kamen"])   # srednji dio: lice je iza prvog perona (z-fight)
     if not rub:
         g.box(V(0, sir / 2, vis - 0.01), (duz, sir, 0.03), MT["poplocenje"])
         return zavrsi(g, ime, bevel=0.01)
     g.box(V(0, sir / 2 + 0.17, vis - 0.01), (duz, sir - 0.34, 0.03), MT["poplocenje"])
-    g.box(V(0, 0.17, vis - 0.02), (duz, 0.34, 0.06), MT["rub"])                  # kameni rub
-    g.box(V(0, 0.36, vis + 0.002), (duz, 0.04, 0.012), MT["bijela"])              # zaštitna crta
+    g.box(V(0, 0.169, vis - 0.02), (duz - 0.004, 0.342, 0.06), MT["rub"])        # kameni rub (sprijeda 2 mm ispred betona, kraći - z-fight)
+    g.box(V(0, 0.362, vis + 0.002), (duz - 0.008, 0.04, 0.012), MT["bijela"])     # zaštitna crta
     for k in range(int(duz / 1.0)):                                               # fuge ruba
         g.box(V(-duz / 2 + 0.5 + k, 0.17, vis + 0.011), (0.012, 0.34, 0.002), MT["beton"])
     return zavrsi(g, ime, bevel=0.01)
@@ -169,11 +169,11 @@ def nadstresnica(ime="KO_Nadstresnica", duz=10.0, yc=1.8, h=3.6, sir=4.6):
         # čipkasti drveni rub (zupci)
         ye = yc + s * (w * math.cos(nag) + 0.02)
         ze = h + 0.2 + 0.0
-        g.box(V(0, ye, ze), (duz + 0.4, 0.04, 0.22), MT["drvo_s"])
+        g.box(V(0, ye, ze), (duz + 0.396, 0.04, 0.22), MT["drvo_s"]) # z-fight
         for k in range(int((duz + 0.4) / 0.2)):
             g.box(V(-duz / 2 - 0.2 + 0.1 + k * 0.2, ye, ze - 0.16), (0.1, 0.035, 0.12), MT["drvo_s"], rot=RY(math.radians(45)))
         # oluk
-        g.cyl(V(0, ye + s * 0.06, ze + 0.06), 0.05, duz + 0.4, Z, axis="x", seg=12)
+        g.cyl(V(0, ye + s * 0.06, ze + 0.06), 0.05, duz + 0.392, Z, axis="x", seg=12) # z-fight
     # viseća svjetiljka ispod krova
     for x in (0.0,):
         g.rod(V(x, yc, h - 0.1), V(x, yc, h - 0.6), 0.01, MT["crno"])
@@ -186,12 +186,12 @@ def zgrada(ime="KO_Zgrada", sir=12.0, dub=6.0, vis=6.8, boja=None, natpis="KOLOD
     zb = M("Zbuka_" + ime, boja) if boja else MT["zbuka"]
     g = Gradnja(ime, [zb])
     y0 = 0.0                                                                      # pročelje na y = 0, zgrada prema +y
-    g.box(V(0, dub / 2, vis / 2), (sir, dub, vis), zb)
+    g.box(V(0, dub / 2, vis / 2 + 0.001), (sir, dub, vis - 0.002), zb)            # dno 2 mm iznad sokla (z-fight)
     g.box(V(0, dub / 2 - 0.03, 0.4), (sir + 0.08, dub + 0.08, 0.8), MT["kamen"])  # sokl
     for zz, hh in ((3.3, 0.18), (vis - 0.1, 0.3)):                                # vijenci
         g.box(V(0, dub / 2, zz), (sir + 0.3, dub + 0.3, hh), MT["zbuka2"])
     for x in (-sir / 2 + 0.25, sir / 2 - 0.25):                                   # ugaoni pilastri
-        g.box(V(x, -0.03, vis / 2), (0.5, 0.12, vis), MT["zbuka2"])
+        g.box(V(x + (0.002 if x > 0 else -0.002), -0.03, vis / 2), (0.5, 0.12, vis - 0.008), MT["zbuka2"]) # z-fight
     # prizemlje: vrata u sredini, lučni prozori
     xs = [-4.5, -2.6, 2.6, 4.5]
     for x in xs:
@@ -201,11 +201,11 @@ def zgrada(ime="KO_Zgrada", sir=12.0, dub=6.0, vis=6.8, boja=None, natpis="KOLOD
             g.sphere(V(x - 0.5 + k * 0.2, y0 - 0.2, 1.1), 0.09, [MT["zbuka"], MT["svjetlo"]][0] if False else
                      M("CvijetCrveni", "#D8403A", 0.6) if k % 2 else M("ListZgrada", "#4F8B34", 0.8), seg=8)
     # dvokrilna vrata s lukom
-    g.ploca(V(0, y0 - 0.01, 1.35), 2.0, 2.7, 0.01, 0.06, MT["okvir"])
+    g.ploca(V(0, y0 - 0.01, 1.352), 2.0, 2.696, 0.01, 0.06, MT["okvir"]) # z-fight
     g.cyl(V(0, y0 - 0.01, 2.7), 1.0, 0.06, MT["okvir"], axis="y", seg=32)
-    g.ploca(V(0, y0 - 0.03, 1.3), 1.7, 2.6, 0.005, 0.04, MT["vrata"])
-    g.cyl(V(0, y0 - 0.03, 2.6), 0.85, 0.04, MT["staklo"], axis="y", seg=32)
-    g.box(V(0, y0 - 0.05, 1.3), (0.03, 0.02, 2.6), MT["drvo_t"])
+    g.ploca(V(0, y0 - 0.03, 1.303), 1.7, 2.594, 0.005, 0.04, MT["vrata"]) # z-fight
+    g.cyl(V(0, y0 - 0.03, 2.6), 0.85, 0.036, MT["staklo"], axis="y", seg=32) # z-fight
+    g.box(V(0, y0 - 0.05, 1.302), (0.03, 0.02, 2.588), MT["drvo_t"]) # z-fight
     for s in (1, -1):
         g.ploca(V(s * 0.42, y0 - 0.05, 1.8), 0.5, 0.9, 0.02, 0.02, MT["staklo"])
         g.cyl(V(s * 0.1, y0 - 0.08, 1.25), 0.025, 0.05, MT["mesing"], axis="y", seg=10)
@@ -214,8 +214,8 @@ def zgrada(ime="KO_Zgrada", sir=12.0, dub=6.0, vis=6.8, boja=None, natpis="KOLOD
     for x in (-4.5, -2.2, 0.0, 2.2, 4.5):
         g.ploca(V(x, y0 - 0.01, 4.9), 1.1, 1.5, 0.01, 0.06, MT["okvir"])
         g.ploca(V(x, y0 - 0.03, 4.9), 0.9, 1.3, 0.005, 0.04, MT["staklo"])
-        g.box(V(x, y0 - 0.055, 4.9), (0.04, 0.02, 1.3), MT["okvir"])
-        g.box(V(x, y0 - 0.055, 5.1), (0.9, 0.02, 0.04), MT["okvir"])
+        g.box(V(x, y0 - 0.055, 4.9), (0.04, 0.02, 1.294), MT["okvir"])            # prečke kraće od stakla (z-fight)
+        g.box(V(x, y0 - 0.055, 5.1), (0.894, 0.02, 0.04), MT["okvir"])
         for s in (1, -1):                                                         # škure
             g.box(V(x + s * 0.8, y0 - 0.04, 4.9), (0.45, 0.04, 1.4), MT["vrata"])
             for k in range(7):
@@ -224,7 +224,7 @@ def zgrada(ime="KO_Zgrada", sir=12.0, dub=6.0, vis=6.8, boja=None, natpis="KOLOD
     # ploča s natpisom iznad vrata
     g.box(V(0, y0 - 0.06, 3.0 + 0.0), (3.4, 0.06, 0.0001), MT["ploca_t"]) if False else None
     g.ploca(V(0, y0 - 0.04, 3.75), 3.6, 0.6, 0.06, 0.06, MT["ploca_t"])
-    g.ploca(V(0, y0 - 0.02, 3.75), 3.75, 0.72, 0.08, 0.04, MT["mesing"])
+    g.ploca(V(0, y0 - 0.021, 3.75), 3.75, 0.72, 0.08, 0.034, MT["mesing"]) # z-fight
     # krov (četverostrešni) od crijepa
     bm = g.bm
     rh, pr = 2.4, 0.45
@@ -334,8 +334,8 @@ def kolica(ime="KO_Kolica"):
     for x in (-0.55, 0.55):
         for s in (1, -1):
             g.cyl(V(x, s * 0.42, 0.16), 0.16, 0.06, MT["guma"], axis="y", seg=24)
-            g.cyl(V(x, s * 0.45, 0.16), 0.08, 0.02, MT["zeljezo"], axis="y", seg=16)
-        g.cyl(V(x, 0, 0.16), 0.02, 0.9, MT["zeljezo"], axis="y", seg=8)
+            g.cyl(V(x, s * 0.452, 0.16), 0.08, 0.02, MT["zeljezo"], axis="y", seg=16)
+        g.cyl(V(x, 0, 0.16), 0.02, 0.88, MT["zeljezo"], axis="y", seg=8) # z-fight
     g.box(V(0, 0, 0.26), (1.5, 0.08, 0.06), MT["zeljezo"])
     g.rod(V(-0.8, 0.3, 0.34), V(-1.25, 0.3, 0.95), 0.025, MT["zeljezo"])        # ruda
     g.rod(V(-0.8, -0.3, 0.34), V(-1.25, -0.3, 0.95), 0.025, MT["zeljezo"])
@@ -351,7 +351,7 @@ def kolica(ime="KO_Kolica"):
 def koferi(ime="KO_Koferi"):
     g = Gradnja(ime, [MT["kofer1"]])
     kofer(g, (0, 0, 0), 0.62, 0.22, 0.45, MT["kofer1"])
-    kofer(g, (0.55, 0.05, 0), 0.5, 0.2, 0.38, MT["kofer2"], 0.3)
+    kofer(g, (0.55, 0.05, 0.002), 0.5, 0.2, 0.38, MT["kofer2"], 0.3) # z-fight
     kofer(g, (0.05, 0.0, 0.45), 0.45, 0.18, 0.3, MT["kofer3"], -0.1)
     return zavrsi(g, ime, bevel=0.012)
 
@@ -361,7 +361,7 @@ def vozni_red(ime="KO_VozniRed", natpis="VOZNI RED"):
     for x in (-0.65, 0.65):
         g.box(V(x, 0, 0.9), (0.08, 0.08, 1.8), MT["ploca_t"])
     g.ploca(V(0, 0, 1.25), 1.5, 1.0, 0.04, 0.06, MT["ploca_t"])
-    g.ploca(V(0, -0.035, 1.2), 1.36, 0.78, 0.01, 0.01, MT["papir"])
+    g.ploca(V(0, -0.036, 1.2), 1.36, 0.78, 0.01, 0.01, MT["papir"]) # z-fight
     for k in range(9):
         g.box(V(-0.1, -0.042, 1.5 - k * 0.075 - 0.08), (1.0, 0.002, 0.012), MT["crno"])
         g.box(V(0.55, -0.042, 1.5 - k * 0.075 - 0.08), (0.12, 0.002, 0.012), M("Crveno", "#C8402F", 0.6))
@@ -376,7 +376,7 @@ def vozni_red(ime="KO_VozniRed", natpis="VOZNI RED"):
 def kiosk(ime="KO_Kiosk", boja="#D9B98A", natpis="KARTE"):
     zb = M("Zbuka_" + ime, boja)
     g = Gradnja(ime, [zb])
-    g.box(V(0, 0, 1.25), (2.2, 2.0, 2.5), zb)
+    g.box(V(0, 0, 1.252), (2.2, 2.0, 2.496), zb) # z-fight
     g.box(V(0, 0, 0.15), (2.3, 2.1, 0.3), MT["kamen"])
     g.box(V(0, -1.01, 1.55), (1.3, 0.02, 0.9), MT["staklo"])                      # prozor
     g.box(V(0, -1.0, 1.55), (1.45, 0.06, 1.05), MT["okvir"]) if False else None
@@ -384,7 +384,7 @@ def kiosk(ime="KO_Kiosk", boja="#D9B98A", natpis="KARTE"):
         g.box(V(dx, -1.03, 1.55), (0.08, 0.06, 1.05), MT["okvir"])
     g.box(V(0, -1.03, 2.04), (1.48, 0.06, 0.08), MT["okvir"])
     g.box(V(0, -1.15, 1.08), (1.6, 0.35, 0.06), MT["drvo_t"])                    # pult
-    g.box(V(0, -1.03, 1.55), (0.04, 0.03, 0.9), MT["okvir"])
+    g.box(V(0, -1.03, 1.55), (0.04, 0.03, 0.894), MT["okvir"]) # z-fight
     # krov s nadstrešnicom
     g.box(V(0, -0.1, 2.6), (2.7, 2.6, 0.14), MT["drvo_t"])
     T = Matrix.Translation(V(0, -0.1, 2.85))
@@ -423,19 +423,19 @@ def tunel(ime="KO_Tunel", sir=9.0, vis=6.5, ot=4.6, oh=5.0, dub=0.8):
         c = V(math.cos(am) * (r + 0.3), -0.06, zs + math.sin(am) * (r + 0.3))
         g.box(c, (0.62, 0.2, 2 * math.pi * (r + 0.3) / 2 / n - 0.05), ml, rot=RY(-am) @ RY(math.pi / 2) if False else RY(-am))
     for s in (1, -1):                                                             # kameni okvir ispod luka
-        g.box(V(s * (r + 0.3), -0.06, zs / 2), (0.62, 0.2, zs), ml)
-        g.box(V(s * (sir / 2 - 0.3), -0.05, vis / 2), (0.62, 0.18, vis), ml)      # ugaoni kamen
+        g.box(V(s * (r + 0.3), -0.06, zs / 2 + 0.0015), (0.62, 0.2, zs - 0.003), ml) # z-fight
+        g.box(V(s * (sir / 2 - 0.3), -0.05, vis / 2), (0.62, 0.18, vis - 0.006), ml)  # ugaoni kamen
     g.box(V(0, 0.3, vis + 0.15), (sir + 0.3, 1.1, 0.3), ml)                       # vijenac
     g.box(V(0, 0.4, vis + 0.45), (sir, 0.8, 0.3), MT["kamen"])
-    g.box(V(0, 0.6, zs / 2), (ot - 0.02, 1.2, zs), MT["tunel_unutra"])          # tama u otvoru
-    g.cyl(V(0, 0.6, zs), r - 0.01, 1.2, MT["tunel_unutra"], axis="y", seg=32)
+    g.box(V(0, 0.601, zs / 2), (ot - 0.02, 1.198, zs), MT["tunel_unutra"]) # z-fight          # tama u otvoru
+    g.cyl(V(0, 0.601, zs), r - 0.01, 1.198, MT["tunel_unutra"], axis="y", seg=32)
     g.sphere(V(0, 9.0, 0), 1.0, M("TravaBrijeg", "#6FA845", 0.95), seg=20, scale=(sir * 1.3, 8.3, vis + 2.5))
     return zavrsi(g, ime, bevel=0.015)
 
 # =============== 11. ŽARDINJERA ===============
 def zardinjera(ime="KO_Zardinjera", duz=1.0, boje=("#E0403A", "#F4C534", "#EE8FB5")):
     g = Gradnja(ime, [MT["drvo_t"]]); rnd = random.Random(3)
-    g.box(V(0, 0, 0.2), (duz, 0.38, 0.4), MT["drvo_t"])
+    g.box(V(0, 0, 0.201), (duz, 0.38, 0.398), MT["drvo_t"])                    # dno 2 mm iznad podloge (z-fight)
     for k in range(int(duz / 0.12)):
         g.box(V(-duz / 2 + 0.06 + k * 0.12, -0.195, 0.2), (0.02, 0.01, 0.38), MT["drvo"])
     g.box(V(0, 0, 0.395), (duz - 0.06, 0.32, 0.02), MT["zemlja"])
@@ -451,7 +451,7 @@ def stup_mreze(ime="KO_StupMreze", h=7.0, krak=3.0):
     """stup kontaktne mreže uz prugu (stup na y = 0, krak prema -y, iznad pruge)"""
     g = Gradnja(ime, [MT["celik"]]); S_ = MT["celik"]
     for s in (1, -1):
-        g.box(V(s * 0.12, 0, h / 2), (0.03, 0.2, h), S_)
+        g.box(V(s * 0.12, 0, h / 2 + 0.001), (0.03, 0.2, h - 0.002), S_) # z-fight
     for k in range(int(h / 0.45)):
         z = 0.3 + k * 0.45
         g.rod(V(-0.12, 0, z), V(0.12, 0, z + 0.4), 0.012, S_)
@@ -488,7 +488,7 @@ def ograda(ime="KO_Ograda", duz=2.5, h=1.0):
         g.box(V(x, 0, h / 2 + 0.05), (0.12, 0.12, h + 0.1), MT["drvo_t"])
         g.box(V(x, 0, h + 0.12), (0.14, 0.14, 0.04), MT["drvo_t"])
     for z in (h * 0.4, h * 0.85):
-        g.box(V(0, -0.07, z), (duz + 0.12, 0.04, 0.12), MT["drvo"])
+        g.box(V(0, -0.07, z), (duz + 0.116, 0.04, 0.12), MT["drvo"]) # z-fight
     g.rod(V(-duz / 2, -0.09, h * 0.4), V(duz / 2, -0.09, h * 0.85), 0.03, MT["drvo"])   # kosnik
     return zavrsi(g, ime, bevel=0.012)
 

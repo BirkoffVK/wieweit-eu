@@ -78,31 +78,32 @@ def telefon(ime="EK_Telefon", lezi=True):
     g = Gradnja(ime, [U["tamno"]])
     rot = RX(math.radians(-90)) if lezi else None
     if lezi:
-        g.box(V(0, 0, d / 2), (W, L, d), U["tamno"]); g.box(V(0, 0, d - 0.0005), (W - 0.003, L - 0.003, 0.0012), U["okvir"])
-        g.cyl(V(-0.018, 0.055, -0.0004), 0.007, 0.002, U["kamera"], seg=12)
-        c = (0, 0, d + 0.0004)
+        g.box(V(0, 0, d / 2), (W, L, d), U["tamno"]); g.box(V(0, 0, d - 0.0002), (W - 0.003, L - 0.003, 0.0012), U["okvir"])   # 19. 12.: slojevi ≥ 0,8 mm
+        g.cyl(V(-0.018, 0.055, 0.0002), 0.007, 0.001, U["kamera"], seg=12)
+        c = (0, 0, d + 0.0014)
     else:
-        g.box(V(0, 0, L / 2), (W, d, L), U["tamno"]); g.box(V(0, -d / 2 + 0.0005, L / 2), (W - 0.003, 0.0012, L - 0.003), U["okvir"])
-        c = (0, -d / 2 - 0.0004, L / 2)
+        g.box(V(0, 0, L / 2), (W, d, L), U["tamno"]); g.box(V(0, -d / 2 + 0.0002, L / 2), (W - 0.003, 0.0012, L - 0.003), U["okvir"])
+        c = (0, -d / 2 - 0.0014, L / 2)
     o = KIT.zavrsi(g, ime, bevel=0.003, segs=3)
     ekran_ploha(bpy.data.collections[ime], ime + "_Ekran", c, W - 0.006, L - 0.012, "telefon", rot)
     return o
 
 def tablet(ime="EK_Tablet", stalak=True):
     """tablet 18 x 25 cm uspravno; stalak=True: naslonjen na stalak (70°), ekran prema -y; inače leži ekranom gore"""
+    # 21. 12. 2026.: FINALNI model je FP011 (s stalkom) (finalni/predmeti/FP011_Tablet.py) - kit ga povezuje; dorada samo tamo, ne ovdje.
     W, L, d = 0.18, 0.25, 0.007
     g = Gradnja(ime, [U["srebro"]])
     if stalak:
         a = math.radians(20)                                                # nagib od okomice
         R = RX(-a); cz = 0.02 + L / 2 * math.cos(a); cy = L / 2 * math.sin(a)
         g.box(V(0, cy, cz), (W, d, L), U["srebro"], rot=R)
-        g.box(V(0, cy, cz) + (R.to_3x3() @ V(0, -d / 2 + 0.0004, 0)), (W - 0.004, 0.0012, L - 0.004), U["okvir"], rot=R)
+        g.box(V(0, cy, cz) + (R.to_3x3() @ V(0, -d / 2 + 0.0002, 0)), (W - 0.004, 0.0012, L - 0.004), U["okvir"], rot=R)
         g.box(V(0, 0.02, 0.006), (0.12, 0.16, 0.012), U["tamno"]); g.box(V(0, -0.02, 0.018), (0.12, 0.012, 0.03), U["tamno"])
         g.box(V(0, 0.1, 0.07), (0.1, 0.012, 0.14), U["tamno"], rot=RX(math.radians(-35)))
-        c = V(0, cy, cz) + (R.to_3x3() @ V(0, -d / 2 - 0.0006, 0)); rot = R
+        c = V(0, cy, cz) + (R.to_3x3() @ V(0, -d / 2 - 0.0014, 0)); rot = R
     else:
-        g.box(V(0, 0, d / 2), (W, L, d), U["srebro"]); g.box(V(0, 0, d - 0.0005), (W - 0.004, L - 0.004, 0.0012), U["okvir"])
-        c = V(0, 0, d + 0.0004); rot = RX(math.radians(-90))
+        g.box(V(0, 0, d / 2), (W, L, d), U["srebro"]); g.box(V(0, 0, d - 0.0002), (W - 0.004, L - 0.004, 0.0012), U["okvir"])
+        c = V(0, 0, d + 0.0014); rot = RX(math.radians(-90))
     o = KIT.zavrsi(g, ime, bevel=0.002, segs=2)
     ekran_ploha(bpy.data.collections[ime], ime + "_Ekran", c, W - 0.016, (W - 0.016) * 4 / 3, "tablet", rot)
     return o

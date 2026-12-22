@@ -221,7 +221,7 @@ for j in range(12):
         r_.rod(V(TX + a0, TY + b0, z1), V(TX + a1, TY + b1, z1), 0.007, MT["cel"])
         r_.rod(V(TX + a0, TY + b0, z0), V(TX + a1, TY + b1, z1), 0.005, MT["cel"])
 for z in (0.9, 1.75):                                        # krakovi prema raketi
-    r_.rod(V(TX, TY - 0.1, z), V(0, RB + 0.01, z), 0.012, MT["cel"])
+    r_.rod(V(TX, TY - 0.1, z), V(0, RB + 0.016, z), 0.012, MT["cel"])          # kraj u pločici (z-fight)
     r_.box(V(0, RB + 0.02, z), (0.08, 0.02, 0.04), MT["tsiv"])
 r_.sphere(V(TX, TY, 2.32), 0.025, mat("RK_Svjetionik", "#E3262C", 0.3, emit=4.0), seg=12)
 rampa = r_.obj(None, CR, bevel=0.002)

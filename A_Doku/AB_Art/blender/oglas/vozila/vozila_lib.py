@@ -1,5 +1,8 @@
 # Zajednički alati za proceduralna vozila (parna lokomotiva, moderni vlak, autobus, auto).
 # Mjere u metrima "igračke"; x = naprijed, y = lijevo, z = gore; vrh tračnice z = 0.
+# 21. 12. 2026.: moderni vlak, autobus i auto imaju FINALNE modele FP013-FP015 - njihove skripte su
+# finalni/predmeti/FP013_ModerniVlak.py, FP014_Autobus.py, FP015_Auto.py (kod prenesen odavde, alati zamrznuti u
+# finalni/finalni_lib.py). Dorada vozila za filmove ide SAMO tamo; ovdje izmjene ne mijenjaju finalne modele.
 import bpy, bmesh, math
 from mathutils import Matrix, Vector
 

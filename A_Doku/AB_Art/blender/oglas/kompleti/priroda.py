@@ -51,6 +51,9 @@ def ico(bm, mats, c, r, boje, rnd, sub=1, sc=(1, 1, 1), trz=0.14, z_min=None):
         v.co = p + Vector(c)
     lica = {f for v in vs for f in v.link_faces}
     for f in lica: f.material_index = mi_od(mats, rnd.choice(boje))
+    if z_min is not None:                                                  # 19. 12.: spljošteno dno jedne boje (z-fight)
+        for f in lica:
+            if all(abs(v.co.z - (z_min + c[2])) < 1e-6 for v in f.verts): f.material_index = mi_od(mats, boje[0])
     return vs
 
 def cijev(bm, mats, p0, p1, r0, r1, m, seg=6):
@@ -150,6 +153,21 @@ def grm(ime, seed, sirina=1.2, cvjetovi=None):
             a = rnd.uniform(0, 6.28); e = rnd.uniform(0.0, 1.2)
             n = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
             ico(bm, mats, c + n * r * 0.93, 0.045 * w, [MAT["cvijet"][cvjetovi]], rnd, sub=1, trz=0.1)
+    return novi_obj(ime, bm, mats, k)
+
+def grm_veliki(ime, seed, sirina=1.5, visina=2.2):
+    """visoki gusti grm (19. 12., EP01 Prečac kroz grmlje): viši od lika, da lik u njemu potpuno nestane.
+    Tri reda gromada lišća (dno, sredina, vrh); scena ga slaže od više instanci (tresenje putuje kroz grm)."""
+    rnd = random.Random(seed); k = predmet(ime); bm = bmesh.new(); mats = []
+    w = sirina * MJ; h = visina * MJ
+    for (n, zr, rr, dd) in ((4, 0.22, 0.36, 0.22), (3, 0.52, 0.33, 0.16), (2, 0.78, 0.26, 0.10)):
+        for i in range(n):
+            a = i * 2 * math.pi / n + rnd.uniform(-0.4, 0.4); d = dd * w
+            r = rr * w * rnd.uniform(0.92, 1.08)
+            c = (math.cos(a) * d, math.sin(a) * d, zr * h)
+            ico(bm, mats, c, r, MAT["list2"] if zr < 0.5 else MAT["list1"][:1] + MAT["list2"], rnd, sub=2,
+                sc=(1, 1, 0.42 * h / w / rr if zr < 0.3 else 1.0), trz=0.12, z_min=-c[2] if zr < 0.3 else None)   # dno na z = 0
+    ico(bm, mats, (0, 0, h - 0.2 * w), 0.21 * w, MAT["list1"], rnd, sub=2, sc=(1, 1, 0.95), trz=0.12)
     return novi_obj(ime, bm, mats, k)
 
 def busen(ime, seed, visina=0.35, n=14):
@@ -321,6 +339,7 @@ def izgradi_kit():
     grm("PR_Grm_2", 5, 1.0)
     grm("PR_Grm_Cvjetni_1", 8, 1.2, cvjetovi="roza")
     grm("PR_Grm_Cvjetni_2", 11, 1.1, cvjetovi="bijela")
+    grm_veliki("PR_Grm_Veliki", 21, 1.5, 2.2)
     busen("PR_Trava_1", 1); busen("PR_Trava_2", 2, 0.28, 10); busen("PR_Trava_3", 3, 0.45, 18)
     tulipani("PR_Tulipani_Crveni", 1, "crvena"); tulipani("PR_Tulipani_Zuti", 2, "zuta"); tulipani("PR_Tulipani_Rozi", 3, "roza")
     cvjetici("PR_Cvjetici_Bijeli", 1, "bijela"); cvjetici("PR_Cvjetici_Zuti", 2, "zuta"); cvjetici("PR_Cvjetici_Ljubicasti", 3, "ljub")

@@ -16,7 +16,7 @@ st = [o for o in scn.objects if o.instance_collection and o.instance_collection.
 st.sort(key=lambda o: o.location.x)
 for broj, s in ((107, st[0]), (104, st[-1])):
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    AN.sjedni(kor, s, noge="na_rubu" if broj == 107 else "auto"); AN.drzi_mobitel(kor)
+    AN.A04_sjedni(kor, s, noge="na_rubu" if broj == 107 else "auto"); AN.A06_drzi_mobitel(kor)
     print("PROBA", broj, s.name, tuple(round(v, 2) for v in s.location), kor["noge"], AN.provjera(kor))
     cd = bpy.data.cameras.new("CAM_proba_stolica_%d" % broj); cd.lens = 28
     c = bpy.data.objects.new("CAM_proba_stolica_%d" % broj, cd); scn.collection.objects.link(c)

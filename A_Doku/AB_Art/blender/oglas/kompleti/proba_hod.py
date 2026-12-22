@@ -29,11 +29,11 @@ def uvezi(broj):
 
 
 L = {}
-L[107] = uvezi(107); k107 = AN.hoda(L[107], put([(-2.8, -5.15), (3.8, -5.15)]), s(0.2))
-L[104] = uvezi(104); k104 = AN.hoda(L[104], put([(5.6, -4.95), (2.6, -4.95), (1.6, -4.5)]), s(1.0))
+L[107] = uvezi(107); k107 = AN.A02_hoda(L[107], put([(-2.8, -5.15), (3.8, -5.15)]), s(0.2))
+L[104] = uvezi(104); k104 = AN.A02_hoda(L[104], put([(5.6, -4.95), (2.6, -4.95), (1.6, -4.5)]), s(1.0))
 L[100] = uvezi(100)
 L[100].matrix_world = Matrix.Translation((-0.6 * MJ, -4.9 * MJ, AN.tlo(-0.6 * MJ, -4.9 * MJ))) @ Matrix.Rotation(-0.3, 4, "Z")
-AN.disi(L[100], 1, TRAJANJE, seed=100); AN.ceka(L[100], s(2.0), 3.0, ulica=Vector((-7.0, -7.25, 1.5)) * MJ)
+AN.A01_disi(L[100], 1, TRAJANJE, seed=100); AN.A03_ceka(L[100], s(2.0), 3.0, ulica=Vector((-7.0, -7.25, 1.5)) * MJ)
 print("HOD kraj hoda 107/104", k107, k104)
 for b in (107, 104):                                                    # stopalo na tlu ne smije kliziti
     k = L[b]; rig = AN.rig_od(k); naj = 0.0

@@ -28,7 +28,7 @@ def vagon(ime, boja, boja2, x0, C, tekst_klasa="2"):
     g.box((0, 0, (Z0 + Z1) / 2), (L, W, Z1 - Z0), mb)                                 # sanduk
     g.box((0, 0, Z0 + 0.12), (L + 0.004, W + 0.004, 0.2), mb2)                        # donji pojas druge boje
     for zz in (Z0 + 0.225, Z1 - 0.06):
-        g.box((0, 0, zz), (L + 0.01, W + 0.01, 0.014), MT["mj"])                      # mjedene letvice
+        g.box((0, 0, zz), (L + 0.01, W + 0.012, 0.014), MT["mj"])                     # mjedene letvice (19. 12.: 1 mm ispred vrata, z-fight)
     # prozori: 6 po boku, između njih vrata na krajevima
     n = 6; xs = [-L / 2 + 0.42 + i * (L - 0.84) / (n - 1) for i in range(n)]
     for s in (1, -1):

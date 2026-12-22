@@ -74,7 +74,7 @@ SIRINE = {"UL_Kuca_Kafic": 11.0, "UL_Kuca_Roza": 9.0, "UL_Kuca_Krem": 8.0, "UL_K
 RAZMAK_KUCA = 0.45
 
 # =============== TENDA ===============
-def tenda_dio(g, x0, x1, z, dub, c1, c2, traka=0.5, nag=math.radians(22)):
+def tenda_dio(g, x0, x1, z, dub, c1, c2, traka=0.5, nag=math.radians(12)):   # 19. 12.: blaža i viša - rub iznad najvišeg lika (127)
     """prugasta tenda uz zid (y = 0) od x0 do x1, gornji rub na visini z, izlazi dub prema -y"""
     n = max(2, round((x1 - x0) / traka)); w = (x1 - x0) / n
     L = dub / math.cos(nag); zc = z - dub * math.tan(nag) / 2
@@ -181,10 +181,10 @@ def kuca(ime, sir=9.0, dub=8.0, boja="#F3E3B5", prizemlje="izlog", tenda=None, n
         g.box(V(x, dub / 2 + 0.6, H + 2.0), (0.7, 0.7, 1.6), M("Dimnjak_" + ime, boja, 0.85))
         g.box(V(x, dub / 2 + 0.6, H + 2.85), (0.85, 0.85, 0.12), MT["zbuka2"])
     if tenda:
-        if prizemlje == "kafic": tenda_dio(g, -sir / 2 + 0.3, sir / 2 - 0.3, 3.35, 1.7, M("TendaA", tenda[0], 0.75), M("TendaB", tenda[1], 0.75))
+        if prizemlje == "kafic": tenda_dio(g, -sir / 2 + 0.3, sir / 2 - 0.3, 3.40, 1.7, M("TendaA", tenda[0], 0.75), M("TendaB", tenda[1], 0.75))
         else:
             for xc, w in prozori:
-                tenda_dio(g, xc - w / 2 - 0.15, xc + w / 2 + 0.15, 3.25, 1.1, M("TendaA_" + ime, tenda[0], 0.75), M("TendaB_" + ime, tenda[1], 0.75))
+                tenda_dio(g, xc - w / 2 - 0.15, xc + w / 2 + 0.15, 3.40, 1.1, M("TendaA_" + ime, tenda[0], 0.75), M("TendaB_" + ime, tenda[1], 0.75))
     o = zavrsi(g, ime, bevel=0.012)
     if natpis:
         tekst(ime, natpis, 0.35, (0, -0.12, 3.05) if not tenda else (0, -0.06, 3.7), (math.pi / 2, 0, 0), MT["mesing"], ext=0.01)
@@ -198,9 +198,9 @@ def cesta(ime="UL_Cesta", duz=10.0, pol=3.5, plocnik=4.0):
     for k in range(int(duz / 3)):                                                                     # isprekidana crta
         g.box(V(-duz / 2 + 1.0 + k * 3, 0, 0.002), (1.6, 0.14, 0.004), U["crta"])
     for s in (1, -1):
-        g.box(V(0, s * (pol + 0.1), 0.0), (duz, 0.2, 0.3), U["rubnik"])
+        g.box(V(0, s * (pol + 0.1), 0.0005), (duz, 0.2, 0.297), U["rubnik"])                      # dno 2 mm više, vrh 1 mm niže (križanja cesta)
         g.box(V(0, s * (pol + 0.2 + plocnik / 2), 0.0), (duz, plocnik, 0.3), MT["beton"])
-        g.box(V(0, s * (pol + 0.2 + plocnik / 2), 0.15), (duz, plocnik, 0.01), MT["poplocenje"])
+        g.box(V(0, s * (pol + 0.2 + plocnik / 2), 0.15), (duz - 0.004, plocnik - 0.004, 0.01), MT["poplocenje"]) # z-fight
     return zavrsi(g, ime, bevel=0.01)
 
 def prijelaz(ime="UL_Prijelaz", pol=3.5):
@@ -213,7 +213,7 @@ def plocnik(ime="UL_Plocnik", duz=10.0, sir=10.0):
     """ravna popločena ploha (trg) visine pločnika"""
     g = Gradnja(ime, [MT["beton"]])
     g.box(V(0, 0, 0.0), (duz, sir, 0.3), MT["beton"])
-    g.box(V(0, 0, 0.15), (duz, sir, 0.01), MT["poplocenje"])
+    g.box(V(0, 0, 0.15), (duz - 0.004, sir - 0.004, 0.01), MT["poplocenje"]) # z-fight
     return zavrsi(g, ime, bevel=0.0)
 
 # =============== STANICA AUTOBUSA ===============
@@ -227,9 +227,9 @@ def stanica(ime="UL_Stanica", sir=3.6, dub=1.5, h=2.6):
         yc = dub / 2 + R * math.sin(am); zc = h - R + R * math.cos(am) + 0.1
         g.box(V(0, yc, zc), (sir + 0.2, R * 0.7 / 12 + 0.01, 0.03), S, rot=RX(am))
     for s in (1, -1):
-        g.box(V(0, dub / 2 + s * 0.8, h + 0.05), (sir + 0.2, 0.06, 0.06), Z)
-    g.box(V(0, dub / 2, h + 0.12), (sir + 0.2, 0.06, 0.06), Z)
-    g.box(V(0, dub, h / 2 + 0.15), (sir, 0.02, h - 0.4), S)                                           # stražnje staklo
+        g.box(V(0, dub / 2 + s * 0.8, h + 0.05), (sir + 0.196, 0.06, 0.06), Z)
+    g.box(V(0, dub / 2, h + 0.12), (sir + 0.196, 0.06, 0.06), Z) # z-fight
+    g.box(V(0, dub, h / 2 + 0.15), (sir - 0.004, 0.02, h - 0.4), S)                                           # stražnje staklo
     g.box(V(0, dub, 0.25), (sir, 0.06, 0.06), Z); g.box(V(0, dub, h - 0.05), (sir, 0.06, 0.06), Z)
     g.box(V(sir / 2, dub / 2, h / 2 + 0.15), (0.02, dub, h - 0.4), S)                                  # bočno staklo
     g.box(V(sir / 2 - 0.02, dub / 2 + 0.1, 1.4), (0.04, 0.9, 1.3), M("Plakat", "#F3E6C8", 0.7))        # vozni red / plakat
@@ -336,17 +336,17 @@ def tegla_grm(ime="UL_TeglaGrm", h=0.55, r=0.38, seed=2):
 def terasa(ime="UL_Terasa", sir=13.0, dub=6.0, vis=0.45, zid=0.55, stube=2.4):
     """podignuta terasa ispred kafića: stražnji rub na y = 0, prednji na y = -dub; stube u sredini sprijeda"""
     g = Gradnja(ime, [U["zid_terasa"]])
-    g.box(V(0, -dub / 2, vis / 2), (sir, dub, vis), U["zid_terasa"])
-    g.box(V(0, -dub / 2, vis + 0.005), (sir - 0.1, dub - 0.1, 0.01), MT["poplocenje"])
+    g.box(V(0, -dub / 2, vis / 2 + 0.001), (sir, dub, vis - 0.002), U["zid_terasa"])                 # dno 2 mm iznad tla (z-fight s kućom)
+    g.box(V(0, -dub / 2, vis + 0.003), (sir - 0.1, dub - 0.1, 0.014), MT["poplocenje"])            # dno 4 mm u zidu - namještaj na vis ne u ravnini
     zt = U["kamen_s"]
     for s in (1, -1):                                                                                  # bočni zidići
-        g.box(V(s * (sir / 2 - 0.15), -dub / 2 - 0.1, vis + zid / 2), (0.3, dub - 0.2, zid), U["zid_terasa"])
+        g.box(V(s * (sir / 2 - 0.15), -dub / 2 - 0.1, vis + zid / 2 - 0.0015), (0.3, dub - 0.2, zid + 0.003), U["zid_terasa"])   # dno utonulo 3 mm (z-fight)
         g.box(V(s * (sir / 2 - 0.15), -dub / 2 - 0.1, vis + zid + 0.04), (0.4, dub - 0.1, 0.08), zt)
         w = (sir - stube) / 2                                                                          # prednji zidić lijevo/desno
         xc = s * (stube / 2 + w / 2)
-        g.box(V(xc, -dub + 0.15, vis + zid / 2), (w, 0.3, zid), U["zid_terasa"])
+        g.box(V(xc, -dub + 0.15, vis + zid / 2 - 0.0015), (w, 0.3, zid + 0.003), U["zid_terasa"])
         g.box(V(xc, -dub + 0.15, vis + zid + 0.04), (w + 0.1, 0.4, 0.08), zt)
-        g.box(V(s * (stube / 2 + 0.2), -dub + 0.15, vis + zid / 2 + 0.1), (0.4, 0.45, zid + 0.2), zt)  # stupići uz stube
+        g.box(V(s * (stube / 2 + 0.2), -dub + 0.15, vis + zid / 2 + 0.1 - 0.0025), (0.404, 0.45, zid + 0.205), zt)  # stupići uz stube (z-fight)
     # stube
     g.box(V(0, -dub - 0.16, vis * 2 / 3 / 2), (stube, 0.32, vis * 2 / 3), zt)
     g.box(V(0, -dub - 0.48, vis / 3 / 2), (stube, 0.32, vis / 3), zt)

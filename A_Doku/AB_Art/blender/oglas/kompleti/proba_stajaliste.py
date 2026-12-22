@@ -31,23 +31,23 @@ def postavi(broj, x, y, rot, disanje=TRAJANJE):
         bpy.data.collections.remove(st)
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
     kor.matrix_world = Matrix.Translation((x * MJ, y * MJ, Z[broj])) @ Matrix.Rotation(rot, 4, "Z")
-    AN.disi(kor, 1, disanje, seed=broj)
+    AN.A01_disi(kor, 1, disanje, seed=broj)
     return kor
 
 
 m = {}
 kor = postavi(100, *MJESTA[100])                                     # čeka, gleda prema busu (lijevo)
-AN.ceka(kor, s(0.8), 3.0, ulica=BUS); AN.ceka(kor, s(6.2), 3.0, ulica=BUS)
+AN.A03_ceka(kor, s(0.8), 3.0, ulica=BUS); AN.A03_ceka(kor, s(6.2), 3.0, ulica=BUS)
 scn.frame_set(s(0.8) + AN._kadrovi(0.8)); m[100] = AN.provjera(kor)
 kor = postavi(104, *MJESTA[104])
-AN.mase(kor, s(1.6), 1.2, ruka="L"); AN.ceka(kor, s(4.6), 3.0, ruka="R", ulica=BUS)
+AN.A18_mase(kor, s(1.6), 1.2, ruka="L"); AN.A03_ceka(kor, s(4.6), 3.0, ruka="R", ulica=BUS)
 scn.frame_set(s(1.6) + AN._kadrovi(0.6)); m[104] = AN.provjera(kor)
 kor = postavi(107, *MJESTA[107], disanje=0.4)                       # disanje po odsječcima: glava s mobitelom gleda ekran
-k = AN.vadi_mobitel(kor, s(0.4))
-scn.frame_set(k); AN.disi(kor, k, 3.4, seed=107); AN.tipkaj(kor, k, 3.4, drzi="2")
-k = AN.spremi_mobitel(kor, k + AN._kadrovi(3.4))
-scn.frame_set(k); AN.disi(kor, k, (scn.frame_end - k) / AN._fps(), seed=108)
-AN.mase(kor, k + AN._kadrovi(0.6), 1.2, ruka="R")
+k = AN.A08a_vadi_mobitel(kor, s(0.4))
+scn.frame_set(k); AN.A01_disi(kor, k, 3.4, seed=107); AN.A07_tipkaj(kor, k, 3.4, drzi="2")
+k = AN.A08b_spremi_mobitel(kor, k + AN._kadrovi(3.4))
+scn.frame_set(k); AN.A01_disi(kor, k, (scn.frame_end - k) / AN._fps(), seed=108)
+AN.A18_mase(kor, k + AN._kadrovi(0.6), 1.2, ruka="R")
 scn.frame_set(k + AN._kadrovi(1.2)); m[107] = AN.provjera(kor)
 for b, p in m.items(): print("STAJ", b, {x: p[x] for x in p if x != "stanje"})
 KAM = []

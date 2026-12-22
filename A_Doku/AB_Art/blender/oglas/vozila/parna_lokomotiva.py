@@ -32,8 +32,8 @@ lok.id_properties_ui("pomak").update(min=-1e6, max=1e6, description="prijeđeni 
 # ---------------- okvir, platforma, odbojnici ----------------
 g = Gradnja("PL_Okvir", [MT["crn"]])
 g.box((0.28, 0, 0.48), (2.02, 0.80, 0.04), MT["crn"])                    # hodna ploča
-g.box((0.28, 0.40, 0.48), (2.02, 0.012, 0.05), MT["cr"])                  # rub
-g.box((0.28, -0.40, 0.48), (2.02, 0.012, 0.05), MT["cr"])
+g.box((0.28, 0.40, 0.48), (2.016, 0.012, 0.05), MT["cr"])                 # rub (19. 12.: kraći od ploče, z-fight)
+g.box((0.28, -0.40, 0.48), (2.016, 0.012, 0.05), MT["cr"])
 g.box((0.28, 0.4065, 0.48), (2.0, 0.004, 0.012), MT["mj"])                 # mjedena linija
 g.box((0.28, -0.4065, 0.48), (2.0, 0.004, 0.012), MT["mj"])
 for s in (1, -1):
@@ -165,7 +165,7 @@ g.cyl((X1 - 0.03, 0, BZ), BR - 0.02, 0.02, MT["unut"], axis="x")
 for dy in (-0.09, 0.09):
     g.cyl((X1 - 0.045, dy, BZ + 0.13), 0.04, 0.02, MT["mj"], axis="x")
     g.cyl((X1 - 0.056, dy, BZ + 0.13), 0.032, 0.004, MT["krem"], axis="x")
-g.box(((X0 + X1) / 2, 0, ZB + 0.005), (X1 - X0, 2 * YW2 - 0.08, 0.01), MT["drvo"])
+g.box(((X0 + X1) / 2, 0, ZB + 0.006), (X1 - X0, 2 * YW2 - 0.08, 0.008), MT["drvo"])   # dno 2 mm iznad (z-fight)
 kabina = g.obj(lok, C, bevel=0.006)
 
 # ---------------- cilindri i klizne vodilice ----------------

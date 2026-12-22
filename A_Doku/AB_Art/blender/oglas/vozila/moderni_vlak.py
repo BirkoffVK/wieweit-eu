@@ -1,3 +1,4 @@
+# 21. 12. 2026.: FINALNI model je FP013 (finalni/predmeti/FP013_*.py) - dorada za filmove samo tamo, ne ovdje.
 # Moderni brzi vlak (bijelo, plavi pojas, crvena pruga), proceduralno.
 # Korijeni: "MV_Celni" (naprijed), "MV_Vagon1", "MV_Vagon2", "MV_Zadnji"; svaki ima svojstvo "pomak" (m) za kotače.
 # v2 (18. 12.): suknja do tračnica (kotači skriveni), dulji nos, vjetrobran s okvirom, izdužena svjetla,

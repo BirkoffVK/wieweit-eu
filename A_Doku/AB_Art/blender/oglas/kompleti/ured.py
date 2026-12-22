@@ -114,13 +114,13 @@ def zavjese(ime="UR_Zavjese", sir=1.8, z1=2.3):
         for k in range(4):
             x = xc + (k - 1.5) * 0.07
             g.cyl(V(x, -0.12, (z1 + 0.15 + 1.2) / 2), 0.045, z1 + 0.15 - 1.2, U["zav"], seg=8)
-            g.cyl(V(xc + (k - 1.5) * 0.1, -0.12, 0.6), 0.05, 1.2, U["zav"], seg=8, r2=0.035)
+            g.cyl(V(xc + (k - 1.5) * 0.1, -0.12, 0.603), 0.05, 1.2, U["zav"], seg=8, r2=0.035)   # 3 mm iznad poda
         g.cyl(V(xc, -0.12, 1.18), 0.16, 0.05, T["bijela"], seg=12)
     return KIT.zavrsi(g, ime, bevel=0.0)
 
 def izgradi_kit():
     radni_stol(); stolica(); racunalo(); sitnice_stol(); komoda(); polica_zid(); vjesalica(); zavjese()
-    IN.zid("UR_ZidStraga", SX, H, [dict(u=x, w=1.8, z0=0.95, z1=2.3, tip="prozor", nx=3, nz=1, okvir=T["bijela"]) for x in PROZORI], letva=T["smeda"])
+    IN.zid("UR_ZidStraga", SX, H, [dict(u=x, w=1.8, z0=0.95, z1=2.3, tip="prozor", nx=3, nz=1, okvir=T["bijela"]) for x in PROZORI], letva=T["smeda"], letva_kraj=0.036)
     IN.zid("UR_ZidLijevo", SY, H, [], letva=T["teal"])
     IN.zid("UR_ZidDesno", SY, H, [dict(u=-PROLAZ_Y, w=1.15, z0=0.0, z1=2.35, luk=True, tip="prolaz", okvir=T["bijela"])], letva=T["teal"])
     IN.zid("UR_ZidHodnik", 4.0, H, [dict(u=0.2, w=0.95, z0=0.0, z1=2.15, tip="vrata", okvir=U["teal"])], letva=T["teal"])

@@ -20,8 +20,8 @@ kauc = next(o for o in scn.objects if o.instance_collection and o.instance_colle
 likovi = [(107, 1, None), (100, 2, None), (104, 3, None)]       # broj, mjesto, povećanje mobitela (None = prema šaci)
 for broj, mjesto, pov in likovi:
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    AN.sjedni(kor, kauc, mjesto)
-    AN.drzi_mobitel(kor, povecanje=pov)
+    AN.A04_sjedni(kor, kauc, mjesto)
+    AN.A06_drzi_mobitel(kor, povecanje=pov)
     print("PROBA", broj, AN.provjera(kor), "mobitel x%.2f" % bpy.data.objects["EK_Telefon_" + kor.name].scale.x, kor["noge"])
     g = rig.pose.bones["glava"]; print("PROBA glava", broj, [round(math.degrees(a), 1) for a in g.rotation_euler], "smjer", tuple(round(v, 2) for v in (g.tail - g.head).normalized()))
 

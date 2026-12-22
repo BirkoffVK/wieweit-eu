@@ -22,8 +22,8 @@ KAM = []
 for broj, rac in zip((107, 100, 104), racunala):
     st = min(stolice, key=lambda o: (o.location - rac.location).length)
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    dos = AN.za_racunalo(kor, rac, st)
-    AN.disi(kor, 1, TRAJANJE); AN.tipkaj_racunalo(kor, 1, TRAJANJE)
+    dos = AN.A17b_za_racunalo(kor, rac, st)
+    AN.A01_disi(kor, 1, TRAJANJE); AN.A17_tipkaj_racunalo(kor, 1, TRAJANJE)
     T = KT.kt(rac, "Tipke").translation
     rub = T + Vector((math.cos(rac.matrix_world.to_euler().z - math.pi / 2), math.sin(rac.matrix_world.to_euler().z - math.pi / 2), 0)) * 0.275 * MJ
     tr = kor.matrix_world @ (rig.pose.bones["tijelo"].head + Vector((0, kor["m_sprijeda"], 0)))

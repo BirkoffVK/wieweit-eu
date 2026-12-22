@@ -25,7 +25,7 @@ def rings(d):
 def area(r):
     return 0.5 * sum(r[i][0] * r[i-1][1] - r[i-1][0] * r[i][1] for i in range(len(r)))
 
-def plate(name, d, h, m, min_area=0.012):
+def plate(name, d, h, m, min_area=0.012, z0=0.0):
     cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"
     cu.extrude = h / 2 - 0.006; cu.bevel_depth = 0.006; cu.bevel_resolution = 2
     n = 0
@@ -36,17 +36,17 @@ def plate(name, d, h, m, min_area=0.012):
         for i, (x, y) in enumerate(r): sp.points[i].co = (x, y, 0, 1)
         n += 1
     o = bpy.data.objects.new(name, cu); cK.objects.link(o); cu.materials.append(m)
-    o.location.z = h / 2
+    o.location.z = z0 + h / 2
     return n
 
 M = bpy.data.materials
 for nb in O["nachbarn"]:
     nm = nb.get("name", "")
-    if nm == "Austria": plate("Zemlja_AT", nb["d"], 0.10, M["Zemlja_AT"])
-    elif nm == "Switzerland": plate("Zemlja_CH", nb["d"], 0.10, M["Zemlja_CH"])
-    else: plate("Susjed_" + nm.replace(" ", "_"), nb["d"], 0.04, M["Susjedi"])
+    if nm == "Austria": plate("Zemlja_AT", nb["d"], 0.10, M["Zemlja_AT"], z0=0.002)   # 19. 12.: z-fight (vidi s1_zfight_popravak.py)
+    elif nm == "Switzerland": plate("Zemlja_CH", nb["d"], 0.10, M["Zemlja_CH"], z0=0.004)
+    else: plate("Susjed_" + nm.replace(" ", "_"), nb["d"], 0.04, M["Susjedi"], z0=-0.002)
 for l in O["laender"]:
     plate("DE_" + re.sub(r"\W", "_", l.get("name", "x")), l["d"], 0.10, M["Zemlja_DE"])
 for s in O.get("seen", []):
-    plate("Jezero_" + re.sub(r"\W", "_", s.get("name", "x")), s["d"], 0.042, M["Jezero"])
+    plate("Jezero_" + re.sub(r"\W", "_", s.get("name", "x")), s["d"], 0.042, M["Jezero"], z0=0.003)
 result = "ok"

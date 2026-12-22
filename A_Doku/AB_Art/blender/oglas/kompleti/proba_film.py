@@ -21,11 +21,11 @@ kauc = next(o for o in scn.objects if o.instance_collection and o.instance_colle
 scn.frame_start = 1
 for broj, mjesto, drzi, pocetak in ((107, 1, "L", 0.2), (100, 2, "R", 0.6), (104, 3, "2", 0.0)):
     kor, rig = lik3_uvezi.uvezi_lika(broj, scena=scn)
-    AN.sjedni(kor, kauc, mjesto)
-    AN.drzi_mobitel(kor)
-    AN.disi(kor, 1, TRAJANJE)
+    AN.A04_sjedni(kor, kauc, mjesto)
+    AN.A06_drzi_mobitel(kor)
+    AN.A01_disi(kor, 1, TRAJANJE)
     k = 1 + AN._kadrovi(pocetak)
-    AN.tipkaj(kor, k, TRAJANJE - pocetak - 0.3, drzi=drzi)
+    AN.A07_tipkaj(kor, k, TRAJANJE - pocetak - 0.3, drzi=drzi)
 scn.frame_end = 1 + AN._kadrovi(TRAJANJE)
 print("FILM fps", AN._fps(), "kadrova", scn.frame_end)
 
