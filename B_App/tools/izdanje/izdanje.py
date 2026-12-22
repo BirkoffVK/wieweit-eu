@@ -630,6 +630,46 @@ def sifre(ed, c, d, q):
                 x['code'] = f'{p}.{iso}{n:02d}'; zauz.add(x['code']); n += 1
 
 
+def tezina_podrucja(uzeto):
+    """Rang lakoće unutar područja 5 : 2 : 1 → [(pitanje, težina)]."""
+    n = len(uzeto)
+    n_s = round(n * UDIO[2] / sum(UDIO)) if n >= 8 else max(0, n // 8)
+    n_m = round(n * UDIO[1] / sum(UDIO))
+    return [(q, 'leicht' if i < n - n_m - n_s else 'mittel' if i < n - n_s else 'schwer')
+            for i, q in enumerate(sorted(uzeto, key=lambda q: q['_lak'], reverse=True))]
+
+
+def duge_prvo(kand):
+    """Odabir (22. 12.): po području najprije duge liste (ravnomjerno po podgrupama), kratke (≤ 12) redom u područje s najvećim manjkom.
+    Generator dnevno pušta najviše jednu kratku listu, pa ih se drži malo. Proba veličine i broj kratkih, uzima najviše dana (najmanje u 50 izvlačenja)."""
+    def krug(pool, n, vec):
+        cnt = {}
+        for q in vec:
+            cnt[q['untergruppe']] = cnt.get(q['untergruppe'], 0) + 1
+        pool, out = sorted(pool, key=lambda q: -len(q['antworten'])), []
+        while pool and len(out) < n:
+            i = min(range(len(pool)), key=lambda i: cnt.get(pool[i]['untergruppe'], 0))
+            q = pool.pop(i); out.append(q); cnt[q['untergruppe']] = cnt.get(q['untergruppe'], 0) + 1
+        return out
+    naj = None
+    for po in (21, 22, 24, 27):
+        for ku in (12, 16, 20, 24):
+            uz = {b: krug([q for q in kand if q['bereich'] == b and not q['kurzliste']], po, []) for b in BEREICHE}
+            kr = {b: [q for q in kand if q['bereich'] == b and q['kurzliste']] for b in BEREICHE}
+            for _ in range(ku):
+                m = [b for b in BEREICHE if kr[b] and len(uz[b]) < po]
+                if not m:
+                    break
+                b = min(m, key=lambda b: len(uz[b]))
+                q = krug(kr[b], 1, uz[b])[0]; kr[b] = [x for x in kr[b] if x is not q]; uz[b].append(q)
+            lag = [{'bereich': b, 'schwierigkeit': t, 'untergruppe': q['untergruppe'], 'kurzliste': q['kurzliste']}
+                   for b in BEREICHE for q, t in tezina_podrucja(uz[b])]
+            kljuc = (simuliraj(lag, puta=50, najmanje=True), -po, -ku)
+            if naj is None or kljuc > naj[0]:
+                naj = (kljuc, uz, po)
+    return naj[1], naj[2]
+
+
 def k_odabir(ed, c, d, a):
     po = int(opt(a, '--po-podrucju', PO_PODRUCJU))      # 18. 12.: smije više od 21 po području (sigurnih 20 dana)
     kand = faza(d)
@@ -645,6 +685,9 @@ def k_odabir(ed, c, d, a):
     izabrano, rezerva, manjak = [], [], {}
     kurz_ukupno = 0
     L, M, S = UDIO
+    zadano = None
+    if '--duge-prvo' in a:                              # 22. 12.: duge liste prve, kratke samo u područja s manjkom; proba više veličina
+        zadano, po = duge_prvo([q for q in kand if len(q['antworten']) >= 5])   # manje od 5 odgovora nije za igru → rezerva
     for b in BEREICHE:
         pool = [q for q in kand if q['bereich'] == b]
         po_pod = {}
@@ -664,6 +707,9 @@ def k_odabir(ed, c, d, a):
                     kurz += q['kurzliste']; kurz_ukupno += q['kurzliste']
                     uzeto.append(q)
             krug += 1
+        if zadano is not None:
+            uzeto = zadano[b]
+            kurz_ukupno = sum(q['kurzliste'] for v in zadano.values() for q in v)
         if len(uzeto) < po:
             manjak[b] = po - len(uzeto)
         # težina: rang lakoće unutar područja, 5 : 2 : 1 (21 → 13 / 5 / 3)

@@ -41,6 +41,7 @@ Ključ igre (ime registra i radne mape): `ko`, `ir-DACH`, `nac-HR`. Radna mapa: 
 | 6 | `dugi-rep-paketi` → agenti → `dugi-rep-spoji` | agent piše `dugi_rep/izlaz/<id>.txt` (`naziv|alias|stupanj`); aliasi postojećima se ne dodaju → `dopunjeno.json` | Sonnet (agenti) |
 | 7 | `poznatost [--da]`, `preuzmi`, `poznatost-spoji` | KO / IR: 3 prolaza, `thinking: disabled`, medijan, `pv = 400 + 1000 × %` → `poznatost.json`; nac preskače (pv iz stupnja 1–5) | Haiku Batch |
 | 8 | `odabir` | **matrica**: lakoća iz 5 najpoznatijih, po području 21 pitanje razvučeno po podgrupama (najviše 3 kratke liste po području, 20 ukupno), rang lakoće → 13 L / 5 M / 3 S (`meta.schwierigkeit`), nove šifre; ostatak → `final/rezerva.json`; manjak po području (O4) i simulacija dana u README | skripta |
+| 8 | `odabir --duge-prvo` | (nac, 22. 12.) duge liste prve, kratke samo gdje fali, sam bira broj po području za najviše dana | skripta |
 | 8 | `simulacija` | Python preslika `pakete_erzeugen_jezik` (medijan 15 izvlačenja) – provjerena na ed_03: hr-HR 12, mk-MK 6, de-DE 10 dana (= 97-00) | skripta |
 | 9 | `prijevod [--jez a,b] [--izvori zg,…] [--da]`, `preuzmi`, `prijevod-spoji` | Haiku Batch, `effort: low` (razmišljanje uključeno), 6 pitanja po zahtjevu, početni glagol iz postojećih pitanja; spoji: fali, „prijevod = izvor“, pismo → `final/<jez>.json` (pv isti kao izvor) | Haiku Batch + skripta |
 | 10 | (u `prijevod-spoji`) + Claude | pregled susjednih jezika (nb/da, cs/sk, sr/bs/hr …) | Claude |

@@ -238,7 +238,7 @@ def batch_preuzmi(d):
         ul = iz = 0
         greske = []
         cilj = d / s.get('izlaz', 'izlaz')
-        cilj.mkdir(exist_ok=True)
+        cilj.mkdir(parents=True, exist_ok=True)
         for r in c.messages.batches.results(s['id']):
             if r.result.type != 'succeeded':
                 greske.append(f'{r.custom_id}: {r.result.type}'); continue
