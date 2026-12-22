@@ -1,0 +1,44 @@
+---
+name: sadrzaj-odgovori
+description: Rad na listama odgovora igre Wie weit? - Sonnet pregled, dugi rep (produljenje lista), Haiku čišćenje, poznatost, prijevod na druge jezike i provjera prijevoda. Koristi kad treba produljiti ili očistiti liste, prevesti pitanja i odgovore, pokrenuti agente za dopunu ili kad je u listi krivi jezik ili krivi odgovori.
+---
+
+# Odgovori: dopuna, čišćenje, prijevod
+
+Upute koje vrijede: IR `A_Doku/AA_Strategija/wie-weit-ir-dopuna-uputa.md`, prijevod `A_Doku/AA_Strategija/wie-weit-metoda-prijevod-sadrzaja.md`.
+Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pregled i dugi rep u jednom prolazu: `B_App/content/izdanja/ed_04/nac/DOPUNA4_UPUTA.md`.
+
+## Tko što radi
+
+- **Haiku (Batch):** čišćenje, poznatost, prijevod. Jeftino i dosta dobro.
+- **Sonnet (agenti iz pretplate):** pregled i dugi rep. Agent dobije uputu, svoje mape i zabranu svega ostalog; najviše 2-3 manje zemlje po agentu. Pilot nije potreban.
+- **Claude:** spaja, gleda sumnjivo, popravlja, dopisuje.
+
+## Mjerilo
+
+- **Pogled igrača, ne pedantno.** Vrijedi ono što bi igrač prihvatio kao točno.
+- Pojam se ne izbacuje zato što je iz drugog dijela svijeta.
+- Agenti pišu iz vlastitog znanja i kod dugog repa izmišljaju, najviše kod malih mjesta, hotela, mostova i klubova. Zato **nakon svakog dugog repa ide čišćenje**, i to na cijeloj listi.
+- Kratke liste ostaju kratke ako su pitanje i tema dobri.
+
+## Redoslijed
+
+1. `pregled-paketi` → agenti → `pregled-spoji`
+2. `dugi-rep-paketi` → agenti → `dugi-rep-spoji`
+3. Čišćenje. Nacionalne: `content/izdanja/ed_04/nac/batch_cisti.py`, zatim `cisti_nac.py` (oba imaju `--pod`); za novo izdanje kopiraj obrazac.
+4. Poznatost: samo KO i IR (bez razmišljanja, 3 prolaza, medijan). Nacionalne je preskaču, stupanj 1-5 dolazi iz pisanja.
+5. Odabir (`sadrzaj-pitanja`), **tek onda prijevod**, da se ne plaća prijevod rezerve.
+6. `prijevod` → `preuzmi` → `prijevod-spoji`, uz razmišljanje (`effort: low`).
+
+## Prijevod: na što paziti
+
+- Mora biti 0 redaka bez prijevoda; što fali, pošalji ponovno samo to (`prijevod-dopuna`).
+- **Pitanja o riječima nekog jezika** (izreke, dijalekt, imena jela) zadržavaju izvorne odgovore. Obrazac: `content/izdanja/ed_04/nac/ispravci_prijevoda.py`, pokreni ga nakon **svakog** `prijevod-spoji`.
+- Početni glagol: `ujednaci_glagol.py <ISO …>`, prije SQL-a.
+- Krivi susjedni jezik u retku: nb/da, cs/sk, sr/bs/hr, lv/lt, fr/lb, de/lb, mt/en.
+- Granice se znaju zalijepiti uz tekst pitanja ili sadržavati krivo slovo; pogledaj nekoliko pitanja po ligi.
+- Isti `pv` na svim jezicima, prepisuje se s izvora.
+
+## Zapis
+
+Prije zamjene gotove datoteke ostavi kopiju (`.prije_<što>`). Ništa se ne briše.
