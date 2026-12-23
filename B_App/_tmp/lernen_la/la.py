@@ -34,6 +34,8 @@ def rijeci():
     w = {}
     for i in PW:
         for d in tsv(D / 'izlaz' / f'{i}.tsv'): w[d[0]] = d
+    for i in PW:
+        for d in tsv(D / 'ispravci' / f'{i}.tsv'): w[d[0]] = d
     for d in tsv(D / 'ispravci_W.tsv'): w[d[0]] = d
     return w
 
@@ -58,15 +60,23 @@ def ulaz_sf():
         (D / 'ulaz' / f'{i}.txt').write_text('\n'.join(o) + '\n', encoding='utf-8')
     print(len(PS), 'paketa')
 
+def dvojnici():
+    c = collections.defaultdict(list)
+    for k, l in rijeci().items(): c[norm(l[1])].append(k)
+    o = [f"{x} = " + ' ; '.join(f"{k} {EN.get(k,'')} [{B[k]['vrsta']}: {B[k]['meaning']}]" for k in kk) for x, kk in sorted(c.items()) if len(kk) > 1]
+    (D / 'dvojnici.txt').write_text('\n'.join(o) + '\n', encoding='utf-8')
+    print(len(rijeci()), 'rijeci,', len(o), 'latinskih rijeci s vise kodova')
+
 def norm(x): return x.lower().strip()
 def pw(i):
     g = []; d = {}
-    for l in tsv(D / 'izlaz' / f'{i}.tsv'):
+    for l in [l for k, l in rijeci().items() if k in PW[i]] + [l for l in tsv(D / 'izlaz' / f'{i}.tsv') if l[0] not in PW[i]]:
         if len(l) < 4: g.append(f'{l[0]}: manje od 4 stupca'); continue
         d[l[0]] = l; f = [x.strip() for x in l[3].split('|')]
         if len(f) != 3 or len({norm(x) for x in f}) != 3 or '' in f: g.append(f'{l[0]}: treba 3 razlicita kriva zapisa')
         if norm(l[2]) in map(norm, f) or norm(l[1]) in map(norm, f): g.append(f'{l[0]}: krivi zapis = tocna rijec')
         if any(not DOZV.match(x) or not x for x in l[1:3]) or re.search('[jJ]', l[1] + l[2]): g.append(f'{l[0]}: nedopusten znak ili j: {l[1]} / {l[2]}')
+        if not DOZV.match(l[3].replace('|', '')): g.append(f'{l[0]}: krivi zapis s nedopustenim znakom: {l[3]}')
         if len(l[1].split()) > 4: g.append(f'{l[0]}: predugo ({l[1]})')
     g += [f'{k}: NEDOSTAJE' for k in PW[i] if k not in d] + [f'{k}: nije u paketu' for k in d if k not in PW[i]]
     c = collections.defaultdict(list)
@@ -76,7 +86,7 @@ def pw(i):
 
 def ps(i):
     g = []; w = rijeci(); s, f = {}, {}
-    for l in tsv(D / 'izlaz' / f'{i}.tsv'):
+    for l in tsv(D / 'izlaz' / f'{i}.tsv') + tsv(D / 'ispravci_S' / f'{i}.tsv'):
         if l[0] == 'S' and len(l) >= 4: s[l[1]] = l
         elif l[0] == 'F' and len(l) >= 3: f[l[1]] = l
         else: g.append('krivi redak: ' + ' '.join(l)[:80])
