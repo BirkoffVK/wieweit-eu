@@ -67,8 +67,9 @@ k = AN.A177_gura_veliki_predmet(L100, staklo(0.95), k + 1, trajanje=0.45, napor=
 if KAPA:                                                                  # obod panama udari u staklo: kapa se zabaci i nakrivi
     KAPA["rot0"] = tuple(KAPA.rotation_euler)                             # (ostane tako do A208; obod više ne ulazi u staklo)
     KAPA.keyframe_insert("rotation_euler", frame=K["udar"] - 3); r0 = KAPA.rotation_euler.copy()
-    KAPA.rotation_euler = (r0.x - math.radians(8), r0.y + math.radians(14), r0.z)   # blago nakrivljena (32° unatrag izgledalo je naopako)
-    KAPA.keyframe_insert("rotation_euler", frame=K["udar"] + 1)               # v3: ključ je bio u komentaru, pa kapa nikad nije bila nakrivljena
+    KAPA.rotation_euler = (r0.x - math.radians(5), r0.y + math.radians(10), r0.z)   # blago nakrivljena (32° unatrag izgledalo je naopako)
+    KAPA.keyframe_insert("rotation_euler", frame=K["udar"] + 1); AN._kapa_oko_glave(L100, KAPA, K["udar"] - 3, K["udar"] + 1)   # 23. 12.: oko središta kugle glave
+    # v3: ključ je bio u komentaru, pa kapa nikad nije bila nakrivljena
 k = AN.A206_trzne_se(L100, k + 1, trajanje=0.45, uzmak=0.3); K["odbije"] = k
 k = AN.A02_hoda(L100, [L100.matrix_world.translation.copy(), EA.tlo(XV - 0.62, YC)], k + 1, brzina=1.6)
 k = AN.A177_gura_veliki_predmet(L100, staklo(1.0), k + 1, trajanje=1.2, napor=1.3); K["gura"] = (K["odbije"] + 6, k)

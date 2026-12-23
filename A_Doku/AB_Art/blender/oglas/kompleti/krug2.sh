@@ -23,7 +23,9 @@ if [ -e "$N" ]; then A="$V/Arhiva/${IME}_clean_$(date +%Y-%m-%d_%H%M%S).blend"; 
 korak "spremanje" "$B" -b "$C" --python-expr "import bpy; bpy.ops.wm.save_as_mainfile(filepath=r'$N', relative_remap=True)"
 korak "finalni modeli" "$B" -b "$N" --python-expr "$BEZ1" --python finalni.py -- povezi spremi
 korak "kamera oglasa" "$B" -b "$N" --python-expr "$BEZ1" --python oglas_kamera.py -- spremi   # samo ako je skripta zove (oglasi EP41+)
+korak "svjetlo skeča" "$B" -b "$N" --python-expr "$BEZ1" --python skec_svjetlo.py -- spremi   # samo skečevi s popisa u skripti
 korak "MP4 postavke" "$B" -b "$N" --python-expr "$BEZ1" --python mp4_proba.py -- spremi "$VER"
+korak "prikaz" "$B" -b "$N" --python-expr "$BEZ1" --python prikaz_rendered.py -- spremi
 if [ -n "$KAD" ]; then
   S="$R/slicice/${EP}_$(date +%Y-%m-%d_%H%M%S)"; mkdir -p "$S"; G=("" "" ""); i=0
   for f in $KAD; do G[$((i % 3))]+=" $f"; i=$((i + 1)); done

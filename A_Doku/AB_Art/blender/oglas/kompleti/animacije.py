@@ -2630,6 +2630,7 @@ def A208_popravi_kapu(korijen, kadar, trajanje=1.0, kapa=None):
         f0 = kadar + _kadrovi(trajanje * 0.25); f1 = kadar + _kadrovi(trajanje * 0.55)
         kapa.keyframe_insert("rotation_euler", frame=f0); r0 = kapa.rotation_euler.copy()
         kapa.rotation_euler = tuple(kapa.get("rot0", (0.0, 0.0, r0.z))); kapa.keyframe_insert("rotation_euler", frame=f1)
+        _kapa_oko_glave(korijen, kapa, f0, f1)                             # 23. 12. (Kresimir): kapa se uvijek okreće oko središta kugle glave
     return k1
 
 
@@ -3216,3 +3217,39 @@ def A224_popravi_kapu_jednom(korijen, kadar, kapa, trajanje=1.4, ruka="L"):
     kapa.keyframe_insert("rotation_euler", frame=R.f(0.42)); kapa.rotation_euler = tuple(kapa.get("rot0", (0, 0, 0))); kapa.keyframe_insert("rotation_euler", frame=R.f(0.60))
     _kapa_oko_glave(korijen, kapa, R.f(0.42), R.f(0.60))
     return R.zavrsi()
+
+
+@sifra("A44")
+def A44_cucni(korijen, kadar, dubina=0.5, trajanje=0.45, do=None, ustaje=0.6, nagib=16.0, leda=10.0, ruke="koljena", drhti=0.0):
+    """A44 (23. 12., EP51 i EP59): lik koji stoji čučne na mjestu - stopala ostaju gdje jesu, tijelo se spusti za dubina × noga (0,65 = najniže),
+    trup se nagne naprijed (nagib °) i zaobli (leda °, samo uz trup3). ruke: "koljena" (na natkoljenice), "glava" (na sljepoočnice, ispod
+    oboda šešira - prvo šake, onda čučanj) ili "prazno" (uz tijelo). drhti: 0-1, sitno drhtanje dok je dolje. do = kadar do kojeg ostaje dolje
+    (None = ostane do sljedeće animacije); zatim ustane za ustaje s. Vrati završni kadar."""
+    _trazi(korijen, tijelo="stoji", ime="cucni"); _mjere(korijen); rig = rig_od(korijen); pbs = rig.pose.bones; scn = bpy.context.scene
+    sk = rig.matrix_world.to_scale().x; T = _kadrovi(trajanje); f0 = kadar + (8 if ruke == "glava" else 0); fp = f0 + max(2, int(T * 0.25)); f1 = f0 + T
+    kraj = (do if do is not None else f1) + 1; st, _v = _stopala_sad(korijen, kadar)
+    _ocisti(rig, KOSTI_TIJELA + ("trbuh", "prsa"), kadar, kraj + _kadrovi(ustaje) + 1); scn.frame_set(kadar); kljuc(korijen, kadar)
+    n, l = _naprijed_lika(korijen), _lijevo_lika(korijen); g = _glava_r(korijen) * sk; nog = _duljina_noge(korijen) * sk
+    def poza(f, u, sake=True):
+        """u = udio čučnja (0 stoji, 1 dolje)"""
+        scn.frame_set(f); _tijelo_poza(korijen, f, naprijed=nagib * u, dz=-dubina * u); _savij_trup(korijen, f, leda * u, leda * u)
+        for s in "LR": _stopalo_svijet(korijen, s, st[s], f)
+        if not sake: return
+        scn.frame_set(f); _osvjezi()
+        for s, sx in (("L", 1), ("R", -1)):
+            if ruke == "glava": p = _oci_svijet(korijen) - n * 0.25 * g + Vector((0, 0, 0.1 * g)) + l * sx * 1.05 * g
+            elif ruke == "koljena": p = st[s] + n * 0.45 * nog + l * sx * 0.05 * nog + Vector((0, 0, (0.95 - 0.55 * dubina * u) * nog))
+            else: continue
+            _saka_svijet(korijen, s, p, f, najvise=0.95)
+    if ruke == "glava": poza(f0, 0.0)
+    poza(fp, 0.12); poza(f0 + int(T * 0.7), 1.06); poza(f1, 1.0)
+    if do is not None:
+        if drhti:
+            for i, f in enumerate(range(f1 + 3, do - 2, 3)): poza(f, 1.0 + (0.022 if i % 2 else -0.022) * drhti)
+        poza(do, 1.0); k1 = do + _kadrovi(ustaje)
+        poza(do + int((k1 - do) * 0.55), 0.45, sake=False)
+        _tijelo_poza(korijen, k1, 0.0, 0.0); _savij_trup(korijen, k1, 0.0, 0.0); _sake_mirno(korijen, k1)
+        for s in "LR": _stopalo_svijet(korijen, s, st[s], k1)
+        f1 = k1
+    scn.frame_set(kadar)
+    return f1

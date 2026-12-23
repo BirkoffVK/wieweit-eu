@@ -190,3 +190,11 @@ EP20 → EP25 → EP28 → EP27 → EP13 (EP14, EP26, EP29 nakon toga).
 ### EP46 v1 (Kresimir 22. 12.)
 
 - Šalica više na stol, laktovi ulaze u tijelo, mobitel se na stolu ne smije okretati. Ispravljeno u v2; laktovi i mobitel u zajedničkim alatima (`popravi_laktove`, `_kljuc_mobitel`, `A06`), pa vrijedi za svaku sljedeću gradnju.
+
+### Skečevi EP13-EP29 (Kresimir 23. 12.)
+
+- Šešir pri ulasku kroz vrata (EP26): okret oko središta kugle glave, i u A208. Nagib smanjen na 10° i 5°.
+- Svjetlo neujednačeno ili prejako: ista rasvjeta u EP13, 14, 20, 25-29 (`skec_svjetlo.py`); EP30 je uzor i nije diran.
+- „Z-fighting“ na aerodromu (EP25): treperile su sjene zbog previše svjetala, riješeno istom rasvjetom.
+- Stare scene su u `Video -2 krug/Arhiva/*_prije_svjetla_2026-12-23.blend`, stari videi u `Video-MPEG-proba/Arhiva/Skecevi_prije_svjetla_2026-12-23`. Čeka: ponovno snimanje i pregled.
+- EP28 (Kresimir 23. 12.): televizor se nije vidio. Kamera dalje i 15° ulijevo, cijeli TV i zaslon s logom u kadru od početka do kraja; scena složena iznova (v4), čeka snimanje.

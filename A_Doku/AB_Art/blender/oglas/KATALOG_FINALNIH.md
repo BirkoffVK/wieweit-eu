@@ -32,7 +32,7 @@ Ovaj katalog je izvor istine za `kompleti/finalni.py`: skripta čita tablice 2 i
 - **Mapa:** `blender/oglas/finalni/` sa skupinama `likovi/`, `predmeti/`, `karte/`. Jedan model = jedna `.blend`
   datoteka `<ŠIFRA>_<Naziv>.blend`, u njoj scena `<ŠIFRA>` i kolekcija `<ŠIFRA>_<Naziv>`.
 - **Šifre:** `FL<broj lika>` (likovi, broj iz LKU-a), `FP001…` (predmeti), `FK01…` (karte). Šifra se ne mijenja i ne
-  koristi ponovno. Sljedeće slobodne: **FP050**, **FK02**.
+  koristi ponovno. Sljedeće slobodne: **FP059**, **FK03**.
 - **Imena u datoteci:** mreža (ili krivulja) svakog dijela zove se `<ŠIFRA>_<Dio>` (npr. `FP009_Kofer`, `FL100_head`).
   Po tom imenu epizode i kitovi povlače model.
 - **Kako epizoda povlači model:** objekt u epizodi ostaje svoj (položaj, animacija, roditelj, vidljivost), a njegova
@@ -115,6 +115,7 @@ Ovaj katalog je izvor istine za `kompleti/finalni.py`: skripta čita tablice 2 i
 | FP055 | Ulica iza prozora | predmeti | `predmeti/FP055_Ulica.blend` | `FP055_Ulica`, `FP055_Nebo` | novo | EP47 | v1 iz skripte (22. 12.), stvarna veličina, u sceni scale 0,686; niz kuća 36 m, nastavlja se sam na sebe; u sceni umanjeno |
 | FP056 | Cesta s pločnikom | predmeti | `predmeti/FP056_Cesta.blend` | `FP056_Cesta` | novo (umjesto `UL_Cesta`, `UL_Plocnik`) | EP48 | v1 iz skripte (22. 12.), stvarna veličina, u sceni scale 0,686; 60 m duž x, vrh pločnika 0,12 |
 | FP057 | Znak autobusnog stajališta | predmeti | `predmeti/FP057_ZnakStajalista.blend` | `FP057_ZnakStajalista` | novo | EP48 | v1 iz skripte (22. 12.), stvarna veličina, u sceni scale 0,686; crtež autobusa, bez teksta |
+| FP058 | Papirnati avion | predmeti | `predmeti/FP058_PapirnatiAvion.blend` | `FP058_Avion` | novo | EP51 | v2 (23. 12.): žut, širih krila, natpis wieweit.com, dug 0,30 m (stiliziran), nos prema -y, ishodište u težištu |
 | FK01 | Karta DACH | karte | `karte/FK01_Karta_DACH.blend` | `FK01_*` (zemlje, susjedi, gradovi, ceste, pruge, Alpe, pribadača, list karte) | EP24 (karta iz `scena_oglas_sve.blend` + `karta_dopune.py`) | EP24 | v2 iz skripte |
 | FK02 | Karta Europe | karte | `karte/FK02_Karta_Europe.blend` | `FK02_Ploca`, `FK02_Zemlje`, `FK02_Gore` | novo, obrisi iz baze (KO-EU), `karte/izvor/FK02_eu_obris.json` | EP44 | v2 iz skripte (22. 12.); ploča 1,76 × 1,75 m |
 
@@ -205,6 +206,7 @@ odgovara vrijedi. `kolekcija:<ime>` = objekt povlači cijelu kolekciju kroz dije
 | `BU_Sjedalo2_BezStupa` | `FP053_SjedaloBus` | BU_Kit | ne | nakon pregleda |
 | `EP41_Kofer_*` | `FP009_Kofer` | - | da | boja kofera = boja objekta |
 | `EP41_Rucka_*` | `FP009_Rucka` | - | da | |
+| `EP51_Avion` | `FP058_Avion` | - | da | papirnati avion; let je u skripti epizode |
 | `AE_KoferKotaci` | `FP009_Kofer` | AE_Kit | ne | nakon dorade (kitov kofer ima kotače) |
 | `EP24_Dugme` | `FP010_Dugme` | - | da | |
 | `EP24_DugmeRub` | `FP010_Rub` | - | da | |
@@ -242,6 +244,7 @@ bijela pozadina), svjetla i kamere.
 | EP42 Obiteljska piramida | `Video -2 krug/EP42_Dnevni_Obitelj_clean.blend` |
 | EP43 Dvoboj za zadnji muffin | `Video -2 krug/EP43_Kafic_Dvoboj_clean.blend` |
 | EP46 Prije i poslije kave | `Video -2 krug/EP46_Kuhinja_Kava_clean.blend` |
+| EP51 Nizak let u parku | `Video -2 krug/EP51_Park_NizakLet_clean.blend` |
 | EP24 Karta na podu | `Video-Karte/EP24_Karta_Pod.blend` (HQ kopija se ponovno radi s `kvaliteta.py`) |
 
 Stanje prije povezivanja: `Arhiva/<ime>_prije_finalnih.blend` pored svake datoteke (i kitovi KU_Kit, EK_Kit).

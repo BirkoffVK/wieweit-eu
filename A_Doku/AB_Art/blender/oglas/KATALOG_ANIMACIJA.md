@@ -598,7 +598,7 @@ Sljedeće animacije predstavljaju objedinjeni katalog budućih potreba. Dio njih
 | A41  | Hodanje unatrag                |
 | A42  | Hodanje bočno                  |
 | A43  | Sagibanje prema predmetu       |
-| A44  | Čučanje                        |
+| A44  | Čučanje - izrađeno 23. 12. (EP51), `A44_cucni` (ruke na koljenima, na glavi ili prazne) |
 | A45  | Skakanje (zamah i doskok izrađeni 19. 12., let ne) |
 | A46  | Preskakanje prepreke           |
 | A47  | Posrtanje i vraćanje ravnoteže |

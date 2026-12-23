@@ -124,6 +124,9 @@ scn.frame_set(1); AN._osvjezi()
 # 21. 12.: kamera iz Kresimirova pogleda u Blenderu (viewport 50 mm, širina kadra ista -> 9:16 objektiv 28 mm)
 KAM_M = Matrix(((0.15257, -0.20671, 0.96643, 3.17006), (0.98829, 0.03191, -0.1492, -0.46008),
                 (0.0, 0.97788, 0.20916, 1.39346), (0.0, 0.0, 0.0, 1.0)))
+# 23. 12. (Kresimir: "ne vidi se televizor"): dalje i 15° ulijevo oko scene, cijeli TV i zaslon u kadru; stari pogled iznad ostaje kao zapis
+from mathutils import Euler
+KAM_M = Matrix.Translation((3.883, -1.761, 1.543)) @ Euler((1.3788, 0.0, 1.1995)).to_matrix().to_4x4()
 kam = lambda: KAM_M.translation.copy()
 ekr = lambda: EKRAN.copy()
 oci100 = lambda: EA.oci(L100); oci903 = lambda: EA.oci(L903)
@@ -241,7 +244,7 @@ INFO("kadrovi", K, "KRAJ", KRAJ)
 KAM = EA.kamera("EP28", [L100, L903, KAUC, POZ], KRAJ, smjer=45.0, nagib=-0.2)
 # 21. 12.: kamera = Kresimirov pogled (KAM_M gore)
 if KAM.animation_data: KAM.animation_data_clear()
-KAM.rotation_mode = "XYZ"; KAM.matrix_world = Matrix.Translation(KAM_M.translation) @ Matrix.Rotation(math.radians(2.5), 4, "Z") @ Matrix.Translation(-KAM_M.translation) @ KAM_M   # v3: 2,5° ulijevo, srednjem je glava bila odrezana
+KAM.rotation_mode = "XYZ"; KAM.matrix_world = KAM_M   # v3: 2,5° ulijevo, srednjem je glava bila odrezana
 KAM.data.lens = 40.0  # v3: 44 je bilo preblizu (likovi od ruba do ruba); 40 = najbliže da oba stanu
 #                                                              # 21. 12. (Gemini 2): još ~20 % bliže (bilo 35)
 # KAM.data.lens = 35.0                                                               # 21. 12. (Gemini): 25 % bliže (bilo 28); KAM.data.sensor_width = 36.0; KAM.data.sensor_fit = "AUTO"; KAM.data.shift_x = KAM.data.shift_y = 0.0
