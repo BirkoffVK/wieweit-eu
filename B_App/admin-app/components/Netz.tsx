@@ -15,6 +15,8 @@ import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
 import { abc } from "@/lib/abc";
 import { viseZemalja } from "@/lib/orte";
+import { MORE_MAX_KM, moreMjera, popraviMore } from "@/lib/mreza";
+import type { Obris } from "@web/lib/karta";
 
 type Ort = {
   id: string;
@@ -173,6 +175,39 @@ export default function Netz() {
     const d = await ausfuehren("admin_netz_ort_speichern", { p_spiel: kartaId, p_ort: p }, "admin.nz_ort_gespeichert");
     if (d) setOrt({ ...(d.orte.find((o) => o.id === ort.id.trim().toLowerCase()) ?? ort), neu: false });
   }
+  // 22. 12. 2026 (Kresimir): veze s više od 30 km mora otpadaju, otoci dobivaju najkraći trajekt – prijedlog, pa „Primijeni“ (veza po veza, dnevnik)
+  const [more, setMore] = useState<{ weg: [string, string, number][]; neu: [string, string, number][] } | null>(null);
+  useEffect(() => setMore(null), [kartaId]);
+  async function moreProvjeri() {
+    if (!daten) return;
+    setLaeuft(true);
+    try {
+      const { data, error } = await sb().from("karte").select("obris").eq("kod", kartaId).single();
+      if (error) throw error;
+      if (!data?.obris) throw new Error(t("admin.nz_objava_obris_fehlt"));
+      setMore(popraviMore(daten.orte, daten.kanten, moreMjera(data.obris as Obris)));
+    } catch (e) {
+      setMeldung({ text: aktionFehler(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  async function morePrimijeni() {
+    if (!more) return;
+    setLaeuft(true);
+    try {
+      let d: Daten | null = null;
+      for (const [a, b] of more.weg) d = await rpc<Daten>("admin_netz_kante_speichern", { p_spiel: kartaId, p_a: a, p_b: b, p_km: null });
+      for (const [a, b, km] of more.neu) d = await rpc<Daten>("admin_netz_kante_speichern", { p_spiel: kartaId, p_a: a, p_b: b, p_km: km });
+      if (d) setDaten(d);
+      setMeldung({ text: t("admin.nz_more_ok", { weg: fmtZahl(more.weg.length), neu: fmtZahl(more.neu.length) }) });
+      setMore(null);
+    } catch (e) {
+      setMeldung({ text: aktionFehler(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
   const kante = (a: string, b: string, k: number | null) =>
     ausfuehren("admin_netz_kante_speichern", { p_spiel: kartaId, p_a: a, p_b: b, p_km: k }, k == null ? "admin.nz_kante_geloescht" : "admin.nz_kante_gespeichert");
 
@@ -255,6 +290,37 @@ export default function Netz() {
             {t("admin.nz_objava_knopf")}
           </button>
         </div>
+        <div className="a-werkzeuge">
+          <p className="a-klein">{t("admin.nz_more_h", { km: MORE_MAX_KM })}</p>
+          <button type="button" className="a-knopf klein" disabled={laeuft} onClick={moreProvjeri}>
+            {t("admin.nz_more_knopf")}
+          </button>
+        </div>
+        {more &&
+          (more.weg.length + more.neu.length === 0 ? (
+            <p className="a-klein">{t("admin.nz_more_nichts", { km: MORE_MAX_KM })}</p>
+          ) : (
+            <>
+              <p className="a-klein">{t("admin.nz_more_stand", { weg: fmtZahl(more.weg.length), neu: fmtZahl(more.neu.length), km: MORE_MAX_KM })}</p>
+              <ul className="a-klein">
+                {more.weg.map(([a, b, km]) => (
+                  <li key={`w${a}|${b}`} className="storniert">
+                    − {name[a]?.name ?? a} – {name[b]?.name ?? b} ({fmtZahl(km)} km)
+                  </li>
+                ))}
+                {more.neu.map(([a, b, km]) => (
+                  <li key={`n${a}|${b}`}>
+                    + {name[a]?.name ?? a} – {name[b]?.name ?? b} ({fmtZahl(km)} km)
+                  </li>
+                ))}
+              </ul>
+              <div className="a-werkzeuge">
+                <button type="button" className="a-knopf haupt klein" disabled={laeuft} onClick={morePrimijeni}>
+                  {t("admin.nz_more_primijeni")}
+                </button>
+              </div>
+            </>
+          ))}
       </section>
 
       {/* stanice */}

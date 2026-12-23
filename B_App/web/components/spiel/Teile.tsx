@@ -10,6 +10,7 @@ import { HilfeKnopf, KontoKnopf } from "../Konto";
 import { Marke, SpielFlaggen } from "../Teile";
 import type { Ergebnis, PfadPunkt, Regeln } from "@/lib/typen";
 import { fahrzeugById, kleinAufPfad, ortNahe } from "@/lib/netz";
+import { netzAusPfad } from "@/lib/tagNetz";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
 import { SponsorFrei, SponsorMarke } from "../Sponsor";
 import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
@@ -69,7 +70,8 @@ export function KartenRahmen(props: {
     <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
       {/* 56-02 (odluka Kresimira 2. 12. 2026): „cijela trasa“ = kadar zumiran na trasu (kao dnevni trokut), ne cijela Njemačka */}
       <Karte
-        netz={D.netz}
+        // Sprint 102-04 (Kresimir 23. 12. 2026): od mreže samo trasa dana – tijekom vožnje do vlaka (cilj na kraju), poslije cijela
+        netz={netzAusPfad(verdeckt ? [pfad] : [pfad, ...(strecken ?? []).map((s) => s.pfad)], verdeckt ? km ?? 0 : Infinity)}
         felder={D.felder}
         zustand={zustand}
         pfad={pfad}

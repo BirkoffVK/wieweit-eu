@@ -7,7 +7,7 @@
 // stanovnika koji još nisu na karti, i u zemljama koje su već na karti; izbor „Sve zemlje“ (*) za sve odjednom.
 import { useEffect, useMemo, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
-import { pokrajine, sifre, veze, zadano, type Mjesto } from "@/lib/mreza";
+import { moreMjera, pokrajine, sifre, veze, zadano, type Mjesto } from "@/lib/mreza";
 import { abc } from "@/lib/abc";
 import { aktionFehler } from "./Protokoll";
 import { projektor, type Obris } from "@web/lib/karta";
@@ -79,7 +79,7 @@ export default function KartaDodajZemlju({ karta, obris, minEin, gotovo }: Props
     if (!novi.length) return [];
     const sve = [...stari, ...novi];
     const id = (i: number) => (i < stari.length ? stari[i].id : nIds[i - stari.length]);
-    return veze(sve, z.max)
+    return veze(sve, z.max, moreMjera(obris))
       .filter(([a, b]) => a >= stari.length || b >= stari.length)
       .map(([a, b, km]) => [id(a), id(b), km] as [string, string, number]);
   };

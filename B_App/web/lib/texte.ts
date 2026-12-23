@@ -203,7 +203,11 @@ export async function spracheBereit(spielSprache?: string, sprachen?: string[]):
   await Promise.all([spracheLaden(UI), spracheLaden(spielSprache), deFrisch()]);
   neuBerechnen();
   // 73-03: statični export ima naslov na njemačkom (layout pri buildu) – naslov kartice preglednika na jeziku sučelja
-  if (typeof document !== "undefined") document.title = t("meta.titel");
+  if (typeof document !== "undefined") {
+    document.title = t("meta.titel");
+    // Sprint 101-03 (23. 12. 2026): i oznaka jezika stranice (ljuska je iz builda „de“ – Chrome je nudio „Prevedi s njemačkog“)
+    document.documentElement.lang = intlCode(aktuelleSprache());
+  }
 }
 
 /** Igrač bira jezik sučelja ("" = jezik igre, "xx" = pseudo-jezik za testere). Igra se iznova učita. */

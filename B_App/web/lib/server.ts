@@ -36,9 +36,11 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
   const jezikKljuc = inhaltUi(aktuelleSprache());
   if (!SERVER_AKTIV || tageGeladen.get(daten) === jezikKljuc) return;
   await sitzung();
-  const [{ data, error }] = await Promise.all([
+  // Sprint 102-03: uz dane i koridori ruta (igra nema mrežu karte – lib/tagNetz.ts); bez koridora dan javlja tagFehler
+  const [{ data, error }, , koridori] = await Promise.all([
     sb().from("daily_offers").select("day_no, game_date, public_day").eq("igra", spiel).order("game_date"),
     gruppenNamenLaden(daten.spiel?.quelle ?? undefined),
+    rpc<Record<string, Tag["koridor"]>>("tage_koridori", { p_igra: spiel }).catch(() => ({}) as Record<string, Tag["koridor"]>),
   ]);
   if (error) throw dbFehler(error);
   const zeilen = (data ?? []) as { day_no: number; game_date: string; public_day: Tag }[];
@@ -63,7 +65,8 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
       const ft = kod ? l?.[kod] : undefined;
       return { ...frage, ...(ft?.frage ? { frage: ft.frage, grenzen: ft.grenzen ?? "" } : {}), antworten: f.antworten ?? [] };
     });
-    tage[n - 1] = { ...r.public_day, tag: n, fragen };
+    const koridor = r.public_day.ruta ? (koridori ?? {})[r.public_day.ruta] ?? undefined : undefined;
+    tage[n - 1] = { ...r.public_day, tag: n, fragen, koridor };
   }
   daten.tage = tage;
   tageGeladen.set(daten, jezikKljuc);

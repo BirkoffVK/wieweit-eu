@@ -108,8 +108,91 @@ export function predlozi(mjesta: Mjesto[], n: number, minKm: number): Set<string
   return new Set(izbor.map((m) => m.gn));
 }
 
-/** Veze kao tools/netz.py (Gabrielov graf, ≤ maxKm), zatim komponente spojene najkraćim vezama. [a, b, km] po indeksu. */
-export function veze(orte: { lat: number; lon: number }[], maxKm: number): [number, number, number][] {
+// 22. 12. 2026 (Kresimir: „generator uzima trase preko mora kad je trasa preko kopna moguća“): veza smije imati najviše 30 km mora;
+// dulje samo kad drugačije nije moguće (otok) – i tada prijelaz s najmanje mora (najkraći trajekt), ne najkraća zračna veza.
+export const MORE_MAX_KM = 30;
+type Geo = { lat: number; lon: number };
+type MoreMjera = (a: Geo, b: Geo) => number;
+
+/** km veze preko vode: kopno = obris karte + susjedne države (nachbarn), jezera (seen) su voda. Maska na canvasu, oko 1 km po pikselu;
+ *  točka izvan karte broji se kao kopno. */
+export function moreMjera(obris: Obris): MoreMjera {
+  const P = projektor(obris.proj);
+  const s = Math.min(KM_PO_STUPNJU / obris.proj.k, 8000 / Math.max(obris.w, obris.h)); // piksela po jedinici karte
+  const w = Math.ceil(obris.w * s), h = Math.ceil(obris.h * s);
+  const cv = document.createElement("canvas");
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext("2d")!;
+  ctx.scale(s, s);
+  const dio = (x: unknown) => (x as { d?: string })?.d ?? "";
+  for (const d of [...obris.laender.map((l) => l.d), ...(obris.nachbarn ?? []).map(dio)]) if (d) ctx.fill(new Path2D(d), "evenodd");
+  ctx.globalCompositeOperation = "destination-out";
+  for (const d of (obris.seen ?? []).map(dio)) if (d) ctx.fill(new Path2D(d), "evenodd");
+  const px = ctx.getImageData(0, 0, w, h).data;
+  const voda = (x: number, y: number) => {
+    const i = Math.floor(x * s), j = Math.floor(y * s);
+    return i >= 0 && j >= 0 && i < w && j < h && px[(j * w + i) * 4 + 3] < 128;
+  };
+  return (a, b) => {
+    const km = hav(a, b);
+    const [x1, y1] = P(a.lon, a.lat), [x2, y2] = P(b.lon, b.lat);
+    const n = Math.max(1, Math.ceil(km));
+    let v = 0;
+    for (let k = 0; k <= n; k++) if (voda(x1 + ((x2 - x1) * k) / n, y1 + ((y2 - y1) * k) / n)) v++;
+    return (v * km) / (n + 1);
+  };
+}
+
+/** Veze bez više od 30 km mora; nepovezani dijelovi (otoci) spajaju se vezom s najmanje mora (cijena = 10 × more + km), dok nije sve jedno. */
+export function bezMora(orte: Geo[], kanten: [number, number, number][], more?: MoreMjera): [number, number, number][] {
+  const n = orte.length;
+  const cache = new Map<number, number>();
+  const voda = (i: number, j: number) => {
+    if (!more) return 0;
+    const k = Math.min(i, j) * n + Math.max(i, j);
+    let v = cache.get(k);
+    if (v === undefined) cache.set(k, (v = more(orte[i], orte[j])));
+    return v;
+  };
+  const out = kanten.filter(([a, b]) => voda(a, b) <= MORE_MAX_KM);
+  // povezanost: union-find, pa najjeftinija veza između dviju komponenti dok nije sve jedno
+  const p = orte.map((_, i) => i);
+  const f = (x: number): number => (p[x] === x ? x : (p[x] = f(p[x])));
+  for (const [a, b] of out) p[f(a)] = f(b);
+  if (new Set(orte.map((_, i) => f(i))).size <= 1) return out;
+  const parovi: [number, number, number][] = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) parovi.push([i, j, hav(orte[i], orte[j])]);
+  parovi.sort((x, y) => x[2] - y[2]);
+  for (;;) {
+    let best: [number, number, number] | null = null, cijena = Infinity;
+    for (const [i, j, km] of parovi) {
+      if (km >= cijena) break; // cijena ≥ km – dalje nema jeftinijeg
+      if (f(i) === f(j)) continue;
+      const c = 10 * voda(i, j) + km;
+      if (c < cijena) (cijena = c), (best = [i, j, km]);
+    }
+    if (!best) break;
+    out.push([best[0], best[1], Math.round(best[2])]);
+    p[f(best[0])] = f(best[1]);
+  }
+  return out;
+}
+
+/** Postojeća mreža karte (admin › Mreža, „Veze preko mora“): koje veze otpadaju i koje trajektne veze dolaze umjesto njih. */
+export function popraviMore(orte: (Geo & { id: string })[], kanten: [string, string, number][], more: MoreMjera) {
+  const idx = new Map(orte.map((o, i) => [o.id, i]));
+  const k = kanten.filter(([a, b]) => idx.has(a) && idx.has(b)).map(([a, b, km]) => [idx.get(a)!, idx.get(b)!, Number(km)] as [number, number, number]);
+  const kljuc = ([a, b]: [number, number, number]) => `${Math.min(a, b)}|${Math.max(a, b)}`;
+  const nova = bezMora(orte, k, more);
+  const ostaje = new Set(nova.map(kljuc));
+  const bilo = new Set(k.map(kljuc));
+  const ime = ([a, b, km]: [number, number, number]) => [orte[a].id, orte[b].id, km] as [string, string, number];
+  return { weg: k.filter((x) => !ostaje.has(kljuc(x))).map(ime), neu: nova.filter((x) => !bilo.has(kljuc(x))).map(ime) };
+}
+
+/** Veze kao tools/netz.py (Gabrielov graf, ≤ maxKm), bez veza s više od 30 km mora, zatim komponente spojene (bezMora). [a, b, km] po indeksu. */
+export function veze(orte: Geo[], maxKm: number, more?: MoreMjera): [number, number, number][] {
   const c = Math.cos((51 * Math.PI) / 180);
   const xy = orte.map((o) => [o.lon * c, o.lat] as T);
   const out: [number, number, number][] = [];
@@ -123,23 +206,7 @@ export function veze(orte: { lat: number; lon: number }[], maxKm: number): [numb
       for (let k = 0; k < orte.length && prazno; k++) if (k !== i && k !== j && (xy[k][0] - mx) ** 2 + (xy[k][1] - my) ** 2 < r2 * 0.98) prazno = false;
       if (prazno) out.push([i, j, Math.round(km)]);
     }
-  // povezanost: union-find, pa najkraća veza između dviju komponenti dok nije sve jedno
-  const p = orte.map((_, i) => i);
-  const f = (x: number): number => (p[x] === x ? x : (p[x] = f(p[x])));
-  for (const [a, b] of out) p[f(a)] = f(b);
-  for (;;) {
-    let best: [number, number, number] | null = null;
-    for (let i = 0; i < orte.length; i++)
-      for (let j = i + 1; j < orte.length; j++)
-        if (f(i) !== f(j)) {
-          const km = hav(orte[i], orte[j]);
-          if (!best || km < best[2]) best = [i, j, km];
-        }
-    if (!best) break;
-    out.push([best[0], best[1], Math.round(best[2])]);
-    p[f(best[0])] = f(best[1]);
-  }
-  return out;
+  return bezMora(orte, out, more);
 }
 
 export const typVon = (einwohner: number) => (einwohner >= 1_000_000 ? "metropole" : einwohner >= 100_000 ? "grossstadt" : "stadt");

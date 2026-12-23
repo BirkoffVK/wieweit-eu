@@ -1,14 +1,14 @@
 "use client";
 // Sprint 37-08 (odluke Kresimira 26. 11. 2026): proslava novog Erfolga – „1 ili nijedna proslava po danu, ne pretjerivati“.
-// Najviša nova razina velika (značka, razina, tekst), ostale kao „+N weitere“; malo konfeta i fanfara; Teilen vodi na javnu
-// stranicu Erfolga (/de/erfolge/<id>/ – bez podataka o igraču), Weiter zatvara. Razine iz duela, grupnog izazova i noćnog
+// Najviša nova razina velika (značka, razina, tekst), ostale kao „+N weitere“; malo konfeta i fanfara; Teilen šalje tekst i poveznicu na
+// početnu (23. 12. 2026; prije javna stranica Erfolga), Weiter zatvara. Razine iz duela, grupnog izazova i noćnog
 // preračuna slave se pri sljedećoj provjeri (otvaranje igre, promjena prikaza, povratak u karticu, ERFOLGE_PRUEFEN).
 // Baza pamti dan proslave (profiles.proslava_tag) i do kada su nove razine viđene (erfolge_gesehen) – erfolge_neu / erfolge_gefeiert.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Abzeichen, fuell, stufeName } from "./Erfolge";
 import { ANSICHT_EVENT } from "./Konto";
 import { klang } from "@/lib/klang";
-import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
+import { startLink, teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { DUELL_EVENT, ERFOLGE_PRUEFEN, SERVER_AKTIV, erfolgeGefeiert, erfolgeNeu, meinFortschritt, type ErfolgNeuZeile, type ErfolgeNeu } from "@/lib/server";
 import { heuteDatum } from "@/lib/speicher";
 import { t, tn } from "@/lib/texte";
@@ -133,7 +133,8 @@ export function ProslavaHost() {
   const weitere = neu.anzahl - 1;
   async function teilen() {
     setMeldung(null);
-    const url = `${window.location.origin}/de/erfolge/${h.seite}/`;
+    // 23. 12. 2026 (Kresimir): postignuće je samo povod – poveznica vodi na početnu (wieweit.com, pregled og.png), tekst na jeziku pošiljatelja
+    const url = startLink();
     const r = await teilenOderKopieren({ title: t("proslava.teilen_titel"), text: t("proslava.teilen_text", { erfolg: titel }), url });
     setMeldung(teilenMeldung(r));
   }

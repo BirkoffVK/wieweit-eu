@@ -114,22 +114,46 @@ function aufbereiten(r: Roh, env: DatenEnv, v: string): Inhalt {
   };
 }
 
-/** Prije obrade zahtjeva: sadržaj iz baze, ako se verzija promijenila (ključ: verzije područja karte, igre, regeln). */
+// Sprint 100-03 (23. 12. 2026): nakon greške ili dok je snimka u bazi starija od verzije, novi pokušaj tek nakon pauze – zahtjevi
+// u međuvremenu rade sa zadnjim dobrim sadržajem (prije: svaki zahtjev čekao bazu ~3 s i opet ništa)
+let PAUZA_DO = 0;
+
+/** Prije obrade zahtjeva: sadržaj iz baze, ako se verzija promijenila (ključ: verzije područja karte, igre, regeln).
+ *  100-02: worker_daten() čita gotovu snimku (_v = njezina verzija; obnavlja je zakazani posao svake minute). */
 export async function inhaltVorbereiten(env: DatenEnv, origin: string): Promise<void> {
   const v = (await Promise.all(["karte", "igre", "regeln"].map((b) => verzija(env, b)))).join(".");
-  if (v === AKTUELL.v) return;
+  if (v === AKTUELL.v || Date.now() < PAUZA_DO) return;
   // istovremeni zahtjevi istog izolata čekaju isto učitavanje
   LAEDT ??= (async () => {
-    const kljuc = new Request(`${origin}/__daten/worker_daten?v=${v}`, { method: "GET" });
     const cache = caches.default;
+    const kljuc = new Request(`${origin}/__daten/worker_daten?v=${v}`, { method: "GET" });
+    const zadnji = new Request(`${origin}/__daten/worker_daten?v=zadnji`, { method: "GET" }); // 100-03: zadnji dobar, za novi izolat nakon greške
     const stari = await cache.match(kljuc).catch(() => undefined);
-    let roh: Roh | null;
-    if (stari) roh = (await stari.json()) as Roh;
-    else {
-      roh = await rpcFuer(env)<Roh | null>("worker_daten");
-      if (roh) await cache.put(kljuc, new Response(JSON.stringify(roh), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400" } })).catch(() => {});
+    if (stari) {
+      AKTUELL = aufbereiten((await stari.json()) as Roh, env, v);
+      return;
     }
-    if (roh) AKTUELL = aufbereiten(roh, env, v);
+    let roh: (Roh & { _v?: string }) | null = null;
+    try {
+      roh = await rpcFuer(env)<(Roh & { _v?: string }) | null>("worker_daten");
+    } catch (e) {
+      console.error("worker_daten", e);
+    }
+    if (roh && roh._v === v) {
+      const tijelo = JSON.stringify(roh);
+      const zaglavlje = { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400" };
+      await Promise.all([kljuc, zadnji].map((k) => cache.put(k, new Response(tijelo, { headers: zaglavlje })))).catch(() => {});
+      AKTUELL = aufbereiten(roh, env, v);
+      PAUZA_DO = 0;
+      return;
+    }
+    // snimka još stara (bez spremanja pod novu verziju) ili greška: zadnje što imamo, novi pokušaj za 15 s / 60 s
+    PAUZA_DO = Date.now() + (roh ? 15_000 : 60_000);
+    if (roh) AKTUELL = aufbereiten(roh, env, roh._v ?? "");
+    else if (!AKTUELL.spiele.length) {
+      const z = await cache.match(zadnji).catch(() => undefined);
+      if (z) AKTUELL = aufbereiten((await z.json()) as Roh, env, "zadnji");
+    }
   })().finally(() => {
     LAEDT = null;
   });

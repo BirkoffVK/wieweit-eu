@@ -57,7 +57,7 @@ export function seiteErfolge(u: Umgebung, d: ErfolgeOeff): string {
   }).join("");
   return rahmen(
     u,
-    { titel: T("eseite.titel"), beschreibung: T("eseite.beschreibung"), pfad: "/de/erfolge/", index: true, bild: "/erfolge/fahrten.webp" },
+    { titel: T("eseite.titel"), beschreibung: T("eseite.beschreibung"), pfad: "/de/erfolge/", index: true, bild: "/og.png" },
     `<h1>${esc(T("eseite.h1"))}</h1><p class="leise">${esc(T("eseite.intro"))}</p>${bloecke}${knoepfe(false)}`
   );
 }
@@ -91,7 +91,7 @@ export function seiteErfolg(u: Umgebung, f: ErfolgOeff): string {
       beschreibung: T("eseite.erfolg_beschreibung", { name: f.name }),
       pfad: erfolgPfad(f.id),
       index: true,
-      bild: `/erfolge/${f.ikona}.webp`,
+      bild: "/og.png", // 23. 12. 2026 (Kresimir): uvijek zajednička slika
     },
     `<p class="caps"><a href="/de/erfolge/">${esc(T("eseite.h1"))}</a> · ${esc(gruppeName(f.gruppe))}</p>
 <div class="erf-kopf">${abz(f.ikona, 6, 112)}<div><h1>${esc(f.name)}</h1><p class="leise">${esc(T("eseite.intro"))}</p></div></div>

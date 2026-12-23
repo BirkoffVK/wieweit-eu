@@ -60,6 +60,8 @@ export type Tag = {
   ziel: string;
   trasse: Trasse;
   fragen: Frage[];
+  ruta?: string; // šifra rute (rute.kod)
+  koridor?: { h?: string; o: [string, number, number][]; k: [string, string, number][] }; // Sprint 102: lib/tagNetz.ts
 };
 
 // Sprint 10b: izdanje igre (content/spiele.yaml)

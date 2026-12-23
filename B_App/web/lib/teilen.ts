@@ -1,4 +1,11 @@
-import { t } from "./texte";
+import { aktuelleSprache, t } from "./texte";
+
+// 23. 12. 2026 (Kresimir): pregled poveznice (naslov i opis ispod og.png) na jeziku na kojem igra pošiljatelj – Worker ga čita iz ?sprache=;
+// igra se primatelju i dalje otvara na njegovu jeziku. Duel i liga vode na svoju stranicu, sve ostalo na početnu.
+export function mitSprache(url: string): string {
+  return `${url}${url.includes("?") ? "&" : "?"}sprache=${encodeURIComponent(aktuelleSprache())}`;
+}
+export const startLink = () => mitSprache(`${window.location.origin}/`);
 // Test 24. 11. 2026 (Kresimir): „Link schicken“ na iPhoneu nije radio. Na http (npr. http://192.168.…:3000) preglednik nema
 // navigator.share ni navigator.clipboard (samo sigurna veza / https) – greška se tiho progutala i ništa se nije dogodilo.
 // Sada: dijeljenje → ako ga nema ili ne uspije, kopiranje → ako nema clipboard API-ja, staro kopiranje preko skrivenog polja.

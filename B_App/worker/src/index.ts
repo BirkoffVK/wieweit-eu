@@ -44,7 +44,7 @@ import {
   type Uebersicht,
   type Umgebung,
 } from "./seiten";
-import { t as T, aktuelleSprache, mitUiSprache, texteVorbereiten, uiAusAnfrage } from "./texte";
+import { t as T, aktuelleSprache, intlCode, mitUiSprache, texteVorbereiten, uiAusAnfrage, uiAusParam } from "./texte";
 import { aktuelleIgra, bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitIgra, mitKarta, pfadHatKarta, uiFuerBahnhof, uiFuerKarta } from "./sprachpfad";
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
@@ -256,8 +256,15 @@ export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const pfad = url.pathname;
+    // Sprint 100-03: slike iz Storagea ne trebaju ni tekstove ni sadržaj – odmah (prije čekale worker_daten, 2–3,4 s)
+    if (req.method === "GET" || req.method === "HEAD") {
+      const bild = pfad.match(BILD);
+      if (bild) return bildAusStorage(env, ctx, bild[1], bild[2]);
+      const krajolik = pfad.match(KRAJOLIK);
+      if (krajolik) return bildAusStorage(env, ctx, "krajolici", krajolik[1], "svg");
+    }
     // 78-00i: sadržaj iz baze (po verziji) – posrednik /daten/* i /api/zone ga ne trebaju
-    const ohneInhalt = pfad.startsWith("/daten/") || pfad === "/api/zone";
+    const ohneInhalt = pfad.startsWith("/daten/") || pfad === "/api/zone" || pfad === "/robots.txt"; // 100-03: i robots.txt
     await Promise.all([
       texteVorbereiten(env).catch(() => {}), // 78-00d: popis jezika i tekstovi iz baze (po verziji)
       ohneInhalt ? null : inhaltVorbereiten(env, url.origin).catch((e) => console.error("inhalt", e)),
@@ -275,6 +282,28 @@ export default {
     return mitUiSprache(ui, () => mitKarta(karta, () => mitIgra(igra, () => anfrage(req, env, ctx, ui, keks))));
   },
 } satisfies ExportedHandler<Env>;
+
+// 23. 12. 2026 (Kresimir: „natpis mora biti na jeziku na kojem je igra pošiljatelja“): pregled poveznice (WhatsApp …) radi telefon
+// pošiljatelja – naslov i opis ljuske igre na jeziku iz poveznice; slika ostaje /og.png, igra se primatelju otvara na njegovu jeziku.
+// Sprint 101-02: i svaka ljuska igre (lang, naslov, opis, „Lädt …“) na jeziku igrača – ljuska je iz builda na njemačkom
+async function metaNaJeziku(r: Response, env: Env, jezik: string): Promise<Response> {
+  await texteVorbereiten(env, jezik).catch(() => {});
+  const [titel, opis, opisDug, laedt] = mitUiSprache(jezik, () => [T("meta.titel"), T("meta.og_beschreibung"), T("meta.beschreibung"), T("allgemein.laedt")]);
+  const sadrzaj = (v: string) => ({ element: (e: Element) => void e.setAttribute("content", v) });
+  const h = new Headers(r.headers);
+  h.delete("ETag");
+  return new HTMLRewriter()
+    .on("html", { element: (e) => void e.setAttribute("lang", intlCode(jezik)) })
+    .on("main.seite > p.leise", { element: (e) => void e.setInnerContent(laedt) })
+    .on("title", { element: (e) => void e.setInnerContent(titel) })
+    .on('meta[name="description"]', sadrzaj(opisDug))
+    .on('meta[property="og:title"]', sadrzaj(titel))
+    .on('meta[name="twitter:title"]', sadrzaj(titel))
+    .on('meta[property="og:description"]', sadrzaj(opis))
+    .on('meta[name="twitter:description"]', sadrzaj(opis))
+    .on('meta[property="og:locale"]', sadrzaj(jezik.replace("-", "_")))
+    .transform(new Response(r.body, { status: r.status, headers: h }));
+}
 
 async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string, keks: string): Promise<Response> {
     const url = new URL(req.url);
@@ -333,13 +362,16 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     const ksSvg = ks ? karteSvgLiga(ks[1]) : null;
     if (ksSvg) return antwort(ksSvg, "image/svg+xml", 7 * 24 * STUNDE);
 
-    // 78-00i: ljuska igre za aktivnu igru čija putanja nema statičnu stranicu (npr. nova karta /at/) – isti index kao /de/,
-    // igra sama čita kartu iz adrese; statične /de/, /hr/, /gb/ ovamo ni ne dolaze (assets imaju prednost)
+    // 78-00i: ljuska igre za aktivnu igru – igra sama čita kartu iz adrese. Sprint 101-01 (23. 12. 2026): jedna ljuska iz builda (/de/) za
+    // SVE karte, i /de/ dolazi ovamo (wrangler run_worker_first); bez učitanog sadržaja ljuska se ipak daje (nikad 404 za igru).
+    // 101-02: jezik ljuske – podijeljena poveznica (?sprache=, jezik pošiljatelja) → kolačić igrača → jezik igre karte
     const ljuska = hauptSpiele().find((s) => pfad === s.pfad || `${pfad}/` === s.pfad);
-    if (ljuska) {
-      if (pfad !== ljuska.pfad) return Response.redirect(`${url.origin}${ljuska.pfad}${url.search}`, 301);
+    if (ljuska || (!hauptSpiele().length && /^\/[a-z]{2}(?:-[a-z0-9-]+)?\/$/.test(pfad))) {
+      if (ljuska && pfad !== ljuska.pfad) return Response.redirect(`${url.origin}${ljuska.pfad}${url.search}`, 301);
       const r = await env.ASSETS.fetch(new Request(`${url.origin}/de/`, { method: "GET" }));
-      return new Response(r.body, { status: r.ok ? 200 : r.status, headers: r.headers });
+      const jezik = uiAusParam(url) || (/^[a-z]{2,3}-[A-Z]{2}$/.test(keks) ? keks : "") || ljuska?.sprache || ""; // bez pseudo-jezika xx
+      const odgovor = new Response(r.body, { status: r.ok ? 200 : r.status, headers: r.headers });
+      return jezik && jezik !== "de-DE" ? metaNaJeziku(odgovor, env, jezik) : odgovor;
     }
 
     const istSeite = hauptSpiele().some((s) => pfad.startsWith(`${s.pfad}reisen/`)) || pfad.startsWith("/de/reisen/") || bahnhofPfad().test(pfad) || pfad.startsWith("/de/erfolge/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";

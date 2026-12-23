@@ -158,8 +158,12 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
       await spracheBereit(su.sprache, su.sprachen);
       // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja; 16. 12.: jezik koji se stvarno pokazuje (izbor ili jezik nacionalne igre) –
       // prazan izbor („kao igra“) je na KO / IR ostavljao jezik karte (KO-EU: engleski)
-      await ortsSpracheLaden(l, uiSprache() || su.sprache || "");
-      await tageLaden(l.id, l.D).catch(() => {}); // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
+      // Sprint 100-04 (23. 12. 2026): nazivi i dani usporedo; nazivi zadržavaju prikaz najviše 1 s (stignu li kasnije, upisuju se u iste
+      // objekte kolodvora i vide se od sljedećeg crtanja)
+      await Promise.all([
+        Promise.race([ortsSpracheLaden(l, uiSprache() || su.sprache || ""), new Promise((ok) => setTimeout(ok, 1000))]),
+        tageLaden(l.id, l.D).catch(() => {}), // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
+      ]);
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
       eigeneMerken(l.id); // 89: prva igra = zemlja igrača (zadane tri igre)
@@ -370,7 +374,14 @@ function SpielAnsicht() {
     (a: Ansicht) => {
       setDuellStart(null);
       setDuellSuchen(false);
-      if (a === "heute") window.dispatchEvent(new Event(HEUTE_EVENT));
+      if (a === "heute") {
+        // 22. 12. 2026: „Danas“ uvijek vodi na današnji dan – i nakon ponovne vožnje starijeg dana i kad je kartica otvorena od prije ponoći
+        const q = new URLSearchParams(window.location.search);
+        q.delete("tag");
+        window.history.replaceState(window.history.state, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
+        setTagNr(heutigerTag());
+        window.dispatchEvent(new Event(HEUTE_EVENT));
+      }
       ansichtSetzen(a);
     },
     [ansichtSetzen]

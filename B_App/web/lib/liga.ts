@@ -236,21 +236,33 @@ export function ligaLaden(id: string): Promise<Liga> {
 // jeziku sučelja igrača – 78-00h2: Worker /daten/orte/<igra>_<jezik>.json (iz baze, netz_texte). Učitava se jednom, prije prvog prikaza igre
 // (promjena jezika sučelja ionako iznova učita igru); mijenjaju se objekti stanica (ST dijeli iste objekte), pa svaki prikaz naziva vidi
 // prijevod. Bez datoteke ili prijevoda ostaje izvorni naziv / tekst. Pozdrav ostaje izvoran.
+// Sprint 100-04 (23. 12. 2026): „učitano“ tek nakon uspjeha (prije se upisivalo prije zahtjeva pa se nakon greške više nije pokušavalo);
+// zahtjev u tijeku dijele svi koji ga traže
 const ORTE_GELADEN = new Set<string>();
-export async function ortsSpracheLaden(l: Liga, ui: string): Promise<void> {
+const ORTE_LAEDT = new Map<string, Promise<void>>();
+export function ortsSpracheLaden(l: Liga, ui: string): Promise<void> {
   const z = ui.slice(0, 2);
-  if (!z || ui === PSEUDO || z === (l.info.sprache ?? "de").slice(0, 2) || ORTE_GELADEN.has(`${l.id}|${z}`)) return; // 16. 12.: po igri i jeziku
-  ORTE_GELADEN.add(`${l.id}|${z}`);
-  try {
-    const d = await holen<Record<string, { n?: string; t?: string }>>(`orte/${l.id}_${z}.json`, verzijaZa(await verzijeLaden(), B_KARTA));
-    for (const o of l.D.netz.orte) {
-      const x = d[o.id];
-      if (x?.n) o.name = x.n;
-      if (x?.t && l.D.texte[o.id]) l.D.texte[o.id] = { ...l.D.texte[o.id], text: x.t };
+  const kljuc = `${l.id}|${z}`;
+  if (!z || ui === PSEUDO || z === (l.info.sprache ?? "de").slice(0, 2) || ORTE_GELADEN.has(kljuc)) return Promise.resolve(); // 16. 12.: po igri i jeziku
+  const u = ORTE_LAEDT.get(kljuc);
+  if (u) return u;
+  const p = (async () => {
+    try {
+      const d = await holen<Record<string, { n?: string; t?: string }>>(`orte/${l.id}_${z}.json`, verzijaZa(await verzijeLaden(), B_KARTA));
+      for (const o of l.D.netz.orte) {
+        const x = d[o.id];
+        if (x?.n) o.name = x.n;
+        if (x?.t && l.D.texte[o.id]) l.D.texte[o.id] = { ...l.D.texte[o.id], text: x.t };
+      }
+      ORTE_GELADEN.add(kljuc);
+    } catch {
+      // bez veze / bez prijevoda: izvorni nazivi; sljedeće otvaranje pokuša ponovno
+    } finally {
+      ORTE_LAEDT.delete(kljuc);
     }
-  } catch {
-    // bez veze / bez prijevoda: izvorni nazivi
-  }
+  })();
+  ORTE_LAEDT.set(kljuc, p);
+  return p;
 }
 
 // zahtjev za promjenu lige (detail = spiele.id) – sluša ga Spiel.tsx (izbornik liga, Mehr)

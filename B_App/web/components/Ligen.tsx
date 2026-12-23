@@ -20,7 +20,7 @@ import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { DuellAnsicht, DuellTeil, useMeineDuelle } from "./Duell";
 import { LigaMonatTabelle, StufeMarke, useSpielerInfo } from "./Erfolge";
 import { HAUPT, LIGA_EVENT, SPIEL_ID, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
-import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
+import { mitSprache, teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { kmText, prozText } from "@/lib/spieldaten";
 import {
   SERVER_AKTIV,
@@ -634,7 +634,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   }
   async function einladen() {
     if (!liga.code) return;
-    const url = einladungsLink(liga.code);
+    const url = mitSprache(einladungsLink(liga.code)); // 23. 12. 2026: pregled poveznice na jeziku pošiljatelja
     const txt = t("einladung.teilen_text", { liga: liga.name, url });
     // odustao – ništa; dijeljenje nije moguće (http, nema geste …) – kopirati (lib/teilen)
     const r = await teilenOderKopieren({ title: t("einladung.teilen_titel"), text: txt, url });

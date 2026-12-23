@@ -74,6 +74,11 @@ export function uiAusAnfrage(req: Request): string {
   const s = m ? decodeURIComponent(m[1]) : "";
   return s === PSEUDO || bekannt(s) ? s : "";
 }
+/** 23. 12. 2026: podijeljena poveznica nosi jezik pošiljatelja (?sprache=hr-HR) – za naslov i opis pregleda poveznice. */
+export function uiAusParam(url: URL): string {
+  const s = url.searchParams.get("sprache") ?? "";
+  return bekannt(s) ? s : "";
+}
 /** Obrada zahtjeva s jezikom sučelja (svi t()/tn() unutra koriste taj jezik). */
 export const mitUiSprache = <R>(ui: string, f: () => R): R => UI.run(ui, f);
 

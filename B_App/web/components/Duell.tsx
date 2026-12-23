@@ -16,7 +16,7 @@ import { KategorieIkona } from "./KategorieIkona";
 import { VarianteWahl, WeicheBereiche, WeicheSpiel, WeicheTabelle } from "./Weiche";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AbcdAntworten } from "./ui/AbcdAntworten";
-import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
+import { mitSprache, startLink, teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { GegnerZeile, ProfilKarte, RanglisteTab, StatistikTab, useDuellProfil } from "./DuellProfil";
 import { FahrscheinZeile, fsGesperrt, useFahrscheine } from "./Fahrscheine";
@@ -759,7 +759,7 @@ function LinkTeilen({ id }: { id: string }) {
       .catch(() => setCode(null));
   }, [id]);
   if (!code) return null;
-  const url = duellLinkUrl(code);
+  const url = mitSprache(duellLinkUrl(code)); // 23. 12. 2026: pregled poveznice na jeziku pošiljatelja
   async function teilen() {
     const txt = t("duell.teilen_einladung");
     const m = teilenMeldung(await teilenOderKopieren({ title: t("duell.teilen_titel"), text: txt, url }));
@@ -802,7 +802,7 @@ function NachDemDuell({ d, oeffnen }: { d: DuellDetail; oeffnen?: (id: string) =
     }
   }
   async function teilen() {
-    const url = window.location.origin;
+    const url = startLink(); // 23. 12. 2026: početna, pregled na jeziku pošiljatelja
     const stand = `${d.punkte_ich} : ${d.punkte_gegner ?? "?"}`;
     const txt =
       d.ergebnis === "sieg"

@@ -182,7 +182,10 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
 <meta property="og:description" content="${esc(k.beschreibung)}">
 <meta property="og:url" content="${esc(kanon)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${esc(k.bild?.startsWith("http") ? k.bild : u.origin + (k.bild || "/og.png"))}">${/* Sprint 28 (H1): zadana slika za dijeljenje */ ""}
+<meta property="og:image" content="${esc(k.bild?.startsWith("http") ? k.bild : u.origin + (k.bild || "/og.png"))}">${/* Sprint 28 (H1): zadana slika za dijeljenje */ ""}${
+  /* 23. 12. 2026: og.png je 1200 × 630 – veličina unaprijed, pregled odmah velik */
+  !k.bild || k.bild === "/og.png" ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ""
+}
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${hreflang(u, k.pfad)}
 ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).replace(/</g, "\\u003c")}</script>` : ""}

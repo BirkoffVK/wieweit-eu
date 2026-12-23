@@ -8,7 +8,7 @@
 // nisu na karti (bez GeoNamesa) – dodaju se kad dobiju kartu.
 import { useEffect, useMemo, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
-import { pokrajine, predlozi, sifraIz, sifre, typVon, veze, wikidata, zadano, type Dopuna, type Kandidat, type Mjesto } from "@/lib/mreza";
+import { moreMjera, pokrajine, predlozi, sifraIz, sifre, typVon, veze, wikidata, zadano, type Dopuna, type Kandidat, type Mjesto } from "@/lib/mreza";
 import { frage } from "./Dialog";
 import { aktionFehler } from "./Protokoll";
 import { projektor, type Obris } from "@web/lib/karta";
@@ -35,7 +35,7 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
   const [kanten, setKanten] = useState<[string, string, number][]>([]);
   const sloziVeze = (ms: Mjesto[], iz: Set<string>, km: number) => {
     const l = ms.filter((m) => iz.has(m.gn));
-    setKanten(veze(l, km).map(([a, b, d]) => [l[a].gn, l[b].gn, d] as [string, string, number]));
+    setKanten(veze(l, km, obris ? moreMjera(obris) : undefined).map(([a, b, d]) => [l[a].gn, l[b].gn, d] as [string, string, number]));
   };
   const [izbor, setIzbor] = useState<Set<string>>(new Set());
   const [dopuna, setDopuna] = useState<Map<string, Dopuna>>(new Map());
@@ -188,7 +188,7 @@ export default function KartaMreza({ karta, wikiJezik, postojeci, rute, gotovo }
   const naziv = (m: Mjesto) => dopuna.get(m.gn)?.name ?? m.name;
 
   const spremi = async () => {
-    const kanten = veze(izabrani, maxKm); // veze za spremanje uvijek iznova iz izabranih kolodvora
+    const kanten = veze(izabrani, maxKm, obris ? moreMjera(obris) : undefined); // veze za spremanje uvijek iznova iz izabranih kolodvora
     if (postojeci > 0 && !(await frage(t("admin.km_zamijeni_frage", { n: fmtZahl(postojeci) }), t("admin.km_spremi")))) return;
     await posao(async () => {
       if (izDrzava) {

@@ -11,8 +11,9 @@
 // Animacija: prekidač u Putniku + „manje kretanja“ sustava (lib/pozadina.ts); bez animacije točkica stoji na kolodvoru igrača.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { D, FM, KARTE, L, ST, pozadinaLaden, type PozadinaDaten } from "@/lib/liga";
-import { pfadAusIds, position } from "@/lib/netz";
+import { FM, KARTE, L, pozadinaLaden, type PozadinaDaten } from "@/lib/liga";
+import { position } from "@/lib/netz";
+import { netzAusPfad } from "@/lib/tagNetz";
 import { useAnimacija, usePozadinaFahrt } from "@/lib/pozadina";
 
 const KLASE = new Set(["k1", "k2", "k3", "k4", "kv", "ks"]);
@@ -144,7 +145,7 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
     };
   }, [karta]);
 
-  const pfad = useMemo(() => (fahrt?.ids.length ? pfadAusIds(D.netz, fahrt.ids) : null), [fahrt?.ids]);
+  const pfad = fahrt?.pfad?.length ? fahrt.pfad : null; // Sprint 102: trasa iz mreže dana (Partie)
   // 14. 12. (Kresimir): karta bez osnovnog krajolika (IR) prije prve vožnje – nasumični krajolik jednog područja, isti do ponovnog učitavanja
   const slucajni = useMemo(() => {
     const k = p?.podrucja.filter((x) => x.krajolik) ?? [];
@@ -157,6 +158,7 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
 
   // vožnja: prijeđeni dio do km igrača; kolodvor igrača = zadnji kolodvor trase do tog km
   const km = fahrt?.km ?? 0;
+  const mreza = netzAusPfad([pfad], fahrt?.fertig ? Infinity : km);
   const prijedjeno = pfad ? [...pfad.filter((x) => x.km <= km), position(pfad, km)] : [];
   const linija = (pts: { x: number; y: number }[]) => pts.map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("");
   const kod = pfad ? (pfad.filter((x) => x.km <= km + 0.01).pop() ?? pfad[0]).id : null;
@@ -193,11 +195,12 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
       </div>
       <svg className="pz-mreza" viewBox={`0 0 ${w} ${h}`}>
         {obris}
-        {D.netz.kanten.map(([x, y], i) => {
-          const s1 = ST[x], s2 = ST[y];
+        {/* Sprint 102-04 (Kresimir 23. 12. 2026): samo današnja trasa – tijekom vožnje do vlaka, nakon vožnje cijela; bez vožnje samo obris */}
+        {mreza.kanten.map(([x, y], i) => {
+          const s1 = mreza.orte.find((o) => o.id === x), s2 = mreza.orte.find((o) => o.id === y);
           return s1 && s2 ? <line key={i} x1={s1.x} y1={s1.y} x2={s2.x} y2={s2.y} className="pz-kante" /> : null;
         })}
-        {D.netz.orte.map((o) => (
+        {mreza.orte.map((o) => (
           <circle key={o.id} cx={o.x} cy={o.y} r={r * 0.8} className="pz-ort" />
         ))}
       </svg>

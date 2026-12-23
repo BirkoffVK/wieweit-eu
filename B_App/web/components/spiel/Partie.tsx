@@ -12,6 +12,7 @@ import type { Ergebnis, Frage } from "@/lib/typen";
 import { erkennen, indexBauen, normalisieren } from "@/lib/erkennen";
 import { fahrzeugById, kleinAufPfad, ortBei, pfadAusIds } from "@/lib/netz";
 import { pozadinaFahrt } from "@/lib/pozadina";
+import { tagNetz } from "@/lib/tagNetz";
 import { eroberteIds, feldFolge, moeglicheIds } from "@/lib/felder";
 import { ergebnisLoeschen, ergebnisSpeichern, heuteDatum } from "@/lib/speicher";
 import { endeBerechnen, fahrtFaktor, kmFuer, summe, testAntwort as testAntwortAus, type Ende } from "@/lib/fahrt";
@@ -207,16 +208,18 @@ export default function Partie({
 
   // krivudava trasa iz plana (usputni gradovi), ne najkraći put
   const trasse = tag.trasse;
-  const pfad = useMemo(() => pfadAusIds(D.netz, trasse.ids), [trasse]);
+  // Sprint 102-03: mreža dana (koridor rute) umjesto mreže cijele karte – isti kolodvori trase i ista polja
+  const netzTag = tagNetz(tag, ST);
+  const pfad = useMemo(() => pfadAusIds(netzTag, trasse.ids), [trasse, netzTag]);
   // 86-03: pozadina (varijanta D) – vožnja dana za malu kartu i krajolik po području; cijela trasa i cilj tek na kraju
   useEffect(() => {
-    pozadinaFahrt({ ids: trasse.ids, km: pos, fertig: phase === "ende", unterwegs: phase !== "start" && phase !== "ende" });
-  }, [trasse, pos, phase]);
+    pozadinaFahrt({ ids: trasse.ids, pfad, km: pos, fertig: phase === "ende", unterwegs: phase !== "start" && phase !== "ende" });
+  }, [trasse, pfad, pos, phase]);
   useEffect(() => () => pozadinaFahrt(null), []);
   const L = pfad[pfad.length - 1].km;
   const faktor = fahrtFaktor(L, R, tag.fragen.length); // 87-09: 8 / n
   const klein = useMemo(() => kleinAufPfad(pfad, D.klein), [pfad]);
-  const hinFolge = useMemo(() => feldFolge(D.netz, pfad), [pfad]);
+  const hinFolge = useMemo(() => feldFolge(netzTag, pfad), [netzTag, pfad]);
 
   const fragen = tag.fragen;
   const frage: Frage | undefined = fragen[i];
@@ -569,7 +572,7 @@ export default function Partie({
   }
 
   function hinAbschliessen(erg: Ergebnis[]) {
-    const e = endeBerechnen(summe(erg), { netz: D.netz, pfad, folge: hinFolge, FM, R, von: sel.von, n: fragen.length });
+    const e = endeBerechnen(summe(erg), { netz: netzTag, pfad, folge: hinFolge, FM, R, von: sel.von, n: fragen.length });
     const p = e.radar ? 0 : e.km;
     setHinEnde(e);
     setPos(p);

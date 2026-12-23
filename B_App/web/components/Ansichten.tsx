@@ -7,6 +7,7 @@ import ThemeSchalter from "./ThemeSchalter";
 import KlangSchalter from "./KlangSchalter";
 import { Fuss, Kopf, TestTag } from "./Teile";
 import { anteilDeutschland } from "@/lib/felder";
+import { LEERES_NETZ } from "@/lib/tagNetz"; // Sprint 102-04: „Moja karta“ – samo polja
 import { D, DE_KM2, FM, KARTE, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, prozText } from "@/lib/spieldaten";
 import { ergebnisseLaden, heuteDatum, type TagesErgebnis } from "@/lib/speicher";
 import { SERVER_AKTIV, heuteLoeschen, meineFahrten, tagAnzeige } from "@/lib/server";
@@ -87,7 +88,7 @@ export function KarteInhalt() {
   return (
     <>
       <div className="karte-rahmen">
-        <Karte netz={D.netz} felder={D.felder} zustand={{ hin: ids }} pfad={null} kamera="ganz" hand />
+        <Karte netz={LEERES_NETZ} felder={D.felder} zustand={{ hin: ids }} pfad={null} kamera="ganz" hand />
         {/* 73-06: legenda – ista boja kao „heute erobert“ u Tagesbilanzu */}
         <p className="k-legende">
           <span className="kl-feld hin" aria-hidden /> {t("karte.leg_erobert")}

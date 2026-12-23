@@ -11,6 +11,7 @@ import { Tipp } from "./Tipp";
 import { HAUPT, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
 import { ChipLeiste } from "./DuellProfil";
 import { tagPfad } from "@/lib/fahrt";
+import { LEERES_NETZ, netzAusPfad, tagNetz } from "@/lib/tagNetz"; // Sprint 102: mreža dana (koridor), na karti samo trase
 import { fahrzeugById } from "@/lib/netz";
 import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import { SponsorMarke } from "./Sponsor";
@@ -40,10 +41,10 @@ export function useLigaTag(tab: LigaTabelle | null, L: Liga = HAUPT): LigaTag | 
     for (const z of tab.zeilen) {
       if (!z.gefahren || z.radar || !z.von || !z.nach) continue;
       try {
-        const pfad = tagPfad(L.D.netz, tag);
+        const pfad = tagPfad(tagNetz(tag, L.ST), tag);
         if (pfad.length < 2) continue;
         const km = Math.min(z.km ?? 0, pfad[pfad.length - 1].km);
-        const ids = eroberteIds(feldFolge(L.D.netz, pfad), km);
+        const ids = eroberteIds(feldFolge(tagNetz(tag, L.ST), pfad), km);
         ids.forEach((id) => alle.add(id));
         linien.push({ user: z.user, name: z.name, ich: z.ich, farbe: FARBEN[linien.length % FARBEN.length], pfad, km, ids });
       } catch {
@@ -107,7 +108,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
   return (
     <>
       <div className="karte-rahmen liga-karte">
-        <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} hand />
+        <Karte netz={netzAusPfad(strecken.map((x) => x.pfad))} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} hand />
         <span className="karte-liga">{ligaName(lt.liga.info)}</span>
       </div>
       <div className="chips liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
@@ -245,8 +246,8 @@ function LigaStatistikKarte({ s }: { s: LigaStatistik }) {
       const key = `${nr}|${von}|${nach}`;
       if (!folgen.has(key)) {
         try {
-          const pfad = tagPfad(L.D.netz, tag);
-          folgen.set(key, pfad.length > 1 ? feldFolge(L.D.netz, pfad) : null);
+          const pfad = tagPfad(tagNetz(tag, L.ST), tag);
+          folgen.set(key, pfad.length > 1 ? feldFolge(tagNetz(tag, L.ST), pfad) : null);
         } catch {
           folgen.set(key, null);
         }
@@ -284,7 +285,7 @@ function LigaStatistikKarte({ s }: { s: LigaStatistik }) {
   return (
     <>
       <div className="karte-rahmen liga-karte">
-        <Karte netz={L.D.netz} felder={L.D.felder} karte={L.karte} zustand={{}} pfad={null} strecken={[]} kamera="ganz" feldFarben={feldFarben} hand />
+        <Karte netz={LEERES_NETZ} felder={L.D.felder} karte={L.karte} zustand={{}} pfad={null} strecken={[]} kamera="ganz" feldFarben={feldFarben} hand />
         <span className="karte-liga">{ligaName(L.info)}</span>
       </div>
       {daten.zusammen != null && (
@@ -337,7 +338,7 @@ export function LigaAntwortenListe({ ligaId, user, datum, heute, spiel, L }: { l
     const nr = heutigerTagFuer(L.D.spiel?.start) - tageZwischen(heute, datum);
     const tag = L.D.tage[nr - 1];
     if (tag) {
-      const pfad = tagPfad(L.D.netz, tag);
+      const pfad = tagPfad(tagNetz(tag, L.ST), tag);
       fragen = tag.fragen;
       trasse = pfad[pfad.length - 1]?.km ?? 0;
     }

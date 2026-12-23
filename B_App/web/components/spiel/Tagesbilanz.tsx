@@ -25,7 +25,7 @@ import { FahrtPunkte } from "../Erfolge";
 import { SPIEL_ID } from "@/lib/spieldaten";
 import { SponsorFrei, SponsorFuer } from "../Sponsor";
 import { useSponsoren } from "@/lib/sponsoren";
-import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
+import { startLink, teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { DuellStartenKnopf } from "./HeuteDuell";
 import { Tipp } from "../Tipp";
 import { statistikOeffnen } from "../Statistik";
@@ -160,7 +160,7 @@ export default function Tagesbilanz(props: {
       ? t("teilen.geblitzt", { emojis: emojis(erg, fragen.length) })
       : t("teilen.km_bis", { km: kmText(hinEnde?.km ?? 0), ort: ST[bisOrt].name, emojis: emojis(erg, fragen.length) }),
     t("teilen.erobert", { proz: prozText(tagProz) }), // Sprint 27: bez km²
-    "wieweit.com",
+    startLink(), // 23. 12. 2026 (Kresimir): svaka poruka ima link – početna, s pregledom og.png
   ].join("\n");
   const abgelehnt = fragen
     .map((f, k) => ({ f, v: erg[k]?.versuche ?? [] }))

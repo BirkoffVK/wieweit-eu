@@ -156,8 +156,11 @@ export default function Karte({
       h = w / A;
     }
     viewBox = `${minX.toFixed(1)} ${minY.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
-    const alleX = netz.orte.map((o) => o.x);
-    s = Math.max(0.6, Math.min(1, w / (Math.max(...alleX) - Math.min(...alleX) + 90)));
+    // Sprint 102-04: debljina po širini karte (prije po rasponu svih kolodvora – mreža se više ne crta, raspon je isti kao karta)
+    s = Math.max(0.6, Math.min(1, w / (K.w + 90)));
+  } else if (!netz.orte.length) {
+    // 102-04: „cijela karta“ bez mreže (statistika, liga) – okvir cijele karte
+    viewBox = rahmen(K.w / 2, K.h / 2, Math.max(K.w, K.h * SEITE), K);
   } else {
     const xs = netz.orte.map((o) => o.x), ys = netz.orte.map((o) => o.y);
     const minX = Math.min(...xs) - 20, maxX = Math.max(...xs) + 70, minY = Math.min(...ys) - 25, maxY = Math.max(...ys) + 25;
