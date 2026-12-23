@@ -44,6 +44,8 @@
 - **Pojedinačni Abo ostaje: 3,99 € / mjesec ili 29,99 € / godina – vrijedi za sve jezike igrača.**
   Rečenica za stranicu s cijenama: *„WieWeit? ist kostenlos – in bis zu drei Sprachen. Das Abo gilt für alle deine Sprachen.“*
 - **Obiteljski Abo: do 4 računa za cijenu dva – 7,99 € / mjesec ili 59,99 € / godina.**
+  - **23. 12. 2026 (Kresimir): pravilo umjesto iznosa – Family = 2 × Solo, u svakoj zemlji i valuti (cijene se mogu razlikovati po zemljama),
+    4 igrača.** Cijena se ne navodi u oglasima.
   - Svaki član ima **sve pogodnosti pojedinačnog Aboa**; članovi mogu biti i **prijatelji** (širimo bazu igrača).
   - **Svatko ima svoje Fahrscheine** – obiteljski Abo je samo popust za 4 igrača, ništa se ne dijeli.
   - **Pozivnice:** jedan član plaća i poziva ostale (kao organizator Freundeslige).

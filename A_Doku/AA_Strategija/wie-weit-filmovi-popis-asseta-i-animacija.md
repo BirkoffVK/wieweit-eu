@@ -192,7 +192,7 @@ Dogovoreno kao sljedeće, ali funkcije ne postoje. U ideji se vodi kao **novo**.
 
 Za ovo ne postoji ništa. Može se tražiti, ali je nova izrada. Šifre su iz proširenog popisa u prilogu.
 
-- **Kretanje:** skok s letom (A45; zamah i doskok su gotovi), preskakanje (A46), čučanj (A44), sagibanje (A43), posrtanje (A47).
+- **Kretanje:** skok s letom (A45; zamah i doskok su gotovi), preskakanje (A46), čučanj (A44, izrađen 23. 12. za EP51: `A44_cucni`), sagibanje (A43), posrtanje (A47).
 - **Teški predmeti:** podizanje kovčega (A120), guranje kolica (A127, A151).
 - **Geste glave:** odmahivanje (A58). Kimanje (A57) je gotovo od 19. 12.
 - **U vozilu:** držanje za viseću ručku (A119), ulazak i izlazak iz autobusa, vlaka i auta (A108–A113), vožnja auta (A114) i bicikla (A117).
@@ -297,7 +297,7 @@ Ostali predmeti iz scena (toster, fontana, aparat za kavu, vitrina, hladnjak, ko
 | A41 | Hodanje unatrag |
 | A42 | Hodanje bočno |
 | A43 | Sagibanje prema predmetu |
-| A44 | Čučanje |
+| A44 | Čučanje (izrađeno 23. 12.) |
 | A45 | Skakanje |
 | A46 | Preskakanje prepreke |
 | A47 | Posrtanje i vraćanje ravnoteže |

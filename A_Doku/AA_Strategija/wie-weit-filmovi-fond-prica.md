@@ -15,7 +15,9 @@
 | 25–33 | Gemini, krug 2 (20. 12.); Geminijevi EP24–EP32 pomaknuti za jedan (24 je već Karta na stolu) | na popisu, čeka izradu |
 | 34–40 | - | nema opisane priče |
 | 41–49 | Gemini, oglasi (22. 12.) | kontekst spremljen u `Video-Sprint/V-41`…`V-49`, čeka izradu |
-| 50 i dalje | sljedeći prijedlozi | slobodno |
+| 50 | - | nema opisane priče |
+| 51–62 | paket SP51–SP62, organski skečevi (23. 12.) | kontekst spremljen u `Video-Sprint/V-51`…`V-62`, čeka izradu |
+| 63 i dalje | sljedeći prijedlozi | slobodno |
 
 Geminijev odgovor kruga 2 u cijelosti (tijek po sekundama, pogledi, kadar): [wie-weit-filmovi-gemini-krug2-odgovor.md](wie-weit-filmovi-gemini-krug2-odgovor.md). Gemini je priče označio EP24–EP32; broj 24 već nosi Karta na stolu, pa su sve pomaknute za jedan (Kresimir, 20. 12.): Geminijev EP24 = priča 25, EP25 = 26 … EP32 = 33.
 
@@ -67,6 +69,18 @@ Isti broj nosi i oznaka epizode u nazivu datoteke (priča 7 = `EP07`). ChatGPT-o
 | 47 | Kočenje u busu | SC_02 | 100, 903 | kontekst spremljen 22. 12. (`V-47-Kocenje-u-busu`) |
 | 48 | Pobjegao im bus! | SC_01 | 100, 903 | kontekst spremljen 22. 12. (`V-48-Pobjegao-im-bus`) |
 | 49 | Brzina ili rijetkost | SC_03 | 100, 104 | kontekst spremljen 22. 12. (`V-49-Brzina-ili-rijetkost`) |
+| 51 | Nizak let u parku | SC_07 | 100, 903, 104 | kontekst spremljen 23. 12. (`V-51-Nizak-let`, oznaka SP51) |
+| 52 | Krađa kadra u uredu | SC_10 | 100, 104 | kontekst spremljen 23. 12. (`V-52-Kradja-kadra`, oznaka SP52) |
+| 53 | Utjeha s plišancem | SC_05 | 903 | kontekst spremljen 23. 12. (`V-53-Plisanac`, oznaka SP53) |
+| 54 | Veslanje na aerodromu | SC_08 | 100, 903, 104 | kontekst spremljen 23. 12. (`V-54-Veslanje-na-aerodromu`, oznaka SP54) |
+| 55 | Akrobacija za muffin | SC_09 | 100, 104 | kontekst spremljen 23. 12. (`V-55-Akrobacija-za-muffin`, oznaka SP55) |
+| 56 | Kava ili muffin | SC_06 | 100, 104 | kontekst spremljen 23. 12. (`V-56-Kava-ili-muffin`, oznaka SP56) |
+| 57 | Mir usred kaosa | SC_08 | 100, 903, 104 | kontekst spremljen 23. 12. (`V-57-Mir-usred-kaosa`, oznaka SP57) |
+| 58 | Aura i stepenica | SC_03 | 100, 104 | kontekst spremljen 23. 12. (`V-58-Aura-i-stepenica`, oznaka SP58) |
+| 59 | Uhvaćeni u uredu | SC_10 | 100, 903, 104 | kontekst spremljen 23. 12. (`V-59-Uhvaceni-u-uredu`, oznaka SP59) |
+| 60 | Prihvaćanje sudbine | SC_09 | 100, 903 | kontekst spremljen 23. 12. (`V-60-Prihvacanje-sudbine`, oznaka SP60) |
+| 61 | Odmor iz snova | SC_08 | 100 | kontekst spremljen 23. 12. (`V-61-Odmor-iz-snova`, oznaka SP61) |
+| 62 | Epski hod u busu | SC_02 | 100, 903 | kontekst spremljen 23. 12. (`V-62-Epski-hod-u-busu`, oznaka SP62) |
 
 Prihvaćeno 19. Odloženo 4. Na popisu iz kruga 2: 9 (25–33).
 

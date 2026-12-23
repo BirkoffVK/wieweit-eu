@@ -24,7 +24,7 @@ Stanje: **u izvedbi** (23. 12. 2026). Preduvjet: Sprint 100 (Worker brz i bez č
 | # | Što je napravljeno |
 |---|---|
 | 101-01 | `web/app/hr`, `web/app/gb` → `B_App/_arhiva/app_hr_gb_2026-12-23/`; `worker/wrangler.jsonc` `run_worker_first: ["/", "/de/"]`; `worker/src/index.ts` ljuska `/de/` za sve karte, i bez učitanog sadržaja (putanja oblika `/xx/` ili `/xx-…/`) |
-| 101-02 | `metaNaJeziku`: `lang`, `<title>`, opis, `og:`/`twitter:` naslov i opis, `og:locale`, „Lädt …“ (`main.seite > p.leise`); jezik `?sprache=` → kolačić `wieweit_ui` (bez `xx`) → `spiel.sprache`; de-DE bez prepisivanja |
+| 101-02 | `metaNaJeziku`: `lang`, opis, `og:`/`twitter:` naslov i opis, `og:locale`; jezik `?sprache=` → kolačić `wieweit_ui` (bez `xx`) → `spiel.sprache`; de-DE bez prepisivanja. **Ispravak 23. 12.:** `<title>` i „Lädt …“ se ne prepisuju – React uspoređuje tekst s buildom, razlika (greška #418) je rušila igru za ne-njemačke igrače; naslov kartice postavlja igra (101-03) |
 | 101-03 | `web/lib/texte.ts` `spracheBereit`: `document.documentElement.lang` uz naslov kartice |
 | 101-04 | u kodu od ranije 23. 12.: `web/lib/teilen.ts` (`mitSprache`, `startLink`), Proslava, Tagesbilanz, Duell, Ligen; `og.png` |
 
