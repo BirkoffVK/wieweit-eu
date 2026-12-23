@@ -104,3 +104,11 @@ Alat `tools/izdanje/duel_prijevod.py 04 ko …`, upute `duel_prijevod.md`, `duel
 - U prvi pregled prijevoda odmah uključiti: strojne sumnje, engleske ostatke (`duel_englesko.py popis`), odgovore koji su u tom jeziku također točni.
 - `duel_englesko.py prosiri` ispis uvijek pročitati: ista riječ može biti marka, klub ili jezik (Lotus, Hearts, Penguin, Mohawk).
 - Mali jezici (lb, ga, mt, is) trebaju jači jezični pregled; naslovi po znanju modela nisu provjereni.
+
+## IR izvori iz pretplate (ed_04, 22. 12. 2026.)
+Tijek po regiji vodi jedan voditelj po `tools/izdanje/upute/duel_ir_voditelj.md`: `duel.py 04 ir <R> izvor --po 15` → `pisi_paketi` → Sonnet piše → `spoji` → `paketi` (pregled) → `slijepo` → `duel_slijepo.py` → ručno → `duel_ir_zakljucaj.py`.
+- 12 regija, 31.026 pitanja: oko 10-14 % tjednog limita (2× Ultra). Najviše 6-7 regija istodobno.
+- Slijepi krug s 0 krivih nije dokaz (isti model piše i rješava): uvijek i jedno strogo čitanje s objašnjenjima (`duel_drugo_citanje.md`). Ono nalazi imena, jezik i slaba objašnjenja, 1-3 % pitanja.
+- Isti pojam u više lista daje gotovo isto pitanje; voditelj na kraju traži parove s istim točnim odgovorom.
+- Šifre se među regijama ponavljaju s drugim odgovorom: u ID pitanja mora ući regija. Prijenos oznaka ili tekstova nikad po rednom broju u ID-u, nego po šifri izvora (greška 99-04).
+- Agentima izričito zabraniti brisanje i pisanje u `/tmp` (to je korisnikov Temp).
