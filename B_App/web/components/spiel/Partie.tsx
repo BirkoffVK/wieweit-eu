@@ -29,6 +29,7 @@ import {
 } from "@/lib/server";
 import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText } from "@/lib/spieldaten";
 import {
+  HEUTE_EVENT,
   LEER,
   TAG_EVENT,
   useTestmodus,
@@ -44,6 +45,7 @@ import {
 } from "./allgemein";
 import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte, StartZaehler, Wegweiser } from "./Teile";
 import { LigaLeiste } from "../LigaWahl";
+import { FamilieHinweis } from "../Familie";
 import Tagesbilanz from "./Tagesbilanz";
 import { DuellLeiste } from "./HeuteDuell";
 import { SponsorFuer } from "../Sponsor";
@@ -344,6 +346,7 @@ export default function Partie({
       const r = await serverHin(o.paket);
       uebernehmen(r.fahrt, r.status === "other_device" ? "anderes" : "offiziell");
       nachDemLaden(r.fahrt);
+      window.dispatchEvent(new Event(HEUTE_EVENT)); // 23. 12. 2026: kartice „danas odvoženo“ iznova čitaju stanje sa servera
     } catch (e) {
       setSpeicher("fehler");
       setServerMeldung(e instanceof Error ? e.message : String(e));
@@ -363,7 +366,23 @@ export default function Partie({
           uebernehmen(r.fahrt, "offiziell");
           nachDemLaden(r.fahrt);
         } else if (o?.art === "hin") einreichen(o);
-        else setSpeicher(zust.current.spass ? "spass" : "bereit");
+        else if (heute && (zust.current.offiziell || zust.current.spass)) {
+          // 23. 12. 2026 (Kresimir: „jednom zauvijek sinkronizirati“): server je izvor istine – službene vožnje danas nema (obrisana
+          // u Testmodusu, drugi račun …), pa lokalna kopija „gotove“ vožnje ne vrijedi: briše se i dan se vozi iznova
+          try {
+            localStorage.removeItem(speicherKey(tagNr));
+          } catch {}
+          ergebnisLoeschen(tagNr);
+          offiziellSetzen(false);
+          spassSetzen(false);
+          setErg([]);
+          setHinEnde(null);
+          setI(0);
+          setPos(0);
+          setPosAnim(0);
+          setPhase("start");
+          setSpeicher("bereit");
+        } else setSpeicher(zust.current.spass ? "spass" : "bereit");
       } catch (e) {
         if (aus) return;
         setSpeicher(zust.current.offen ? "fehler" : "offline");
@@ -817,6 +836,7 @@ export default function Partie({
         {/* Sprint 27 (A1, odluka Kresimira 24. 11. 2026): pri prvom dolasku uvod u 3 koraka */}
         {/* odluka Kresimira 26. 11. 2026 (18:48): izbor lige ovdje (samo danas otvorene), ne u zaglavlju */}
         <LigaLeiste />
+        <FamilieHinweis />
         <section className="kasten fahrkarte tag-fahrt">
           <div className="fk-kopf">
             <span>{t("start.fahrt_tag", { n: tagNr })}</span>
@@ -1023,6 +1043,8 @@ export default function Partie({
         )}
         {/* Test 24. 11. 2026 (odluka Kresimira, po uzoru na dokle.eu): velika karta s vožnjom, ispod kartica rezultata */}
         <KartenRahmen
+          halte={[tag.von, tag.ziel]}
+          folge={hinFolge}
           pfad={pfad}
           strecken={strecken}
           zustand={zustand}

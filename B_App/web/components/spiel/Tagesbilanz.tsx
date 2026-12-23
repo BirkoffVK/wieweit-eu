@@ -290,6 +290,8 @@ export default function Tagesbilanz(props: {
       {/* 90-08: tri kartice vožnji (stanje dana) i na vrhu Tagesbilanza */}
       <LigaLeiste />
       <KartenRahmen
+        halte={[tag.von, tag.ziel]}
+        folge={hinFolge}
         pfad={pfad}
         strecken={karteProps.strecken}
         zustand={karteProps.zustand}

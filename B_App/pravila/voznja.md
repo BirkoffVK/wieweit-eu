@@ -33,6 +33,10 @@ Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje 
   (15 … 175), 0 = ništa; izbor dana, „Tag zurücksetzen“, „Feier testen“, erkennung-ispis. Secret `WIEWEIT_TESTMODUS=0` gasi sve. Prije
   objave ništa ne treba isključivati – popis se isprazni. Bez servera (lokalni razvoj) Testmodus je uvijek uključen.
 - Rezultat dana sprema se u pregledniku (`wieweit:de:ergebnisse`: dnevni %, km², osvojena polja); stanje partije `wieweit:de:v3:tag:N`. Kasnije službena vožnja na serveru (Sprint 02).
+- **Stanje dana: server je izvor istine (23. 12. 2026, Kresimir: „jednom zauvijek sinkronizirati“).** Lokalna kopija u pregledniku vrijedi samo
+  dok server nije dostupan ili dok predaja čeka slanje (`offen`). Kad server odgovori: postoji službena vožnja → ona je stanje dana; ne postoji,
+  a lokalno piše „gotovo“ (obrisano u Testmodusu, drugi račun) → lokalna kopija se briše i dan se vozi iznova (`Partie.tsx`). Kartice
+  „danas odvoženo“ (`LigaWahl.tsx`) uz odgovor servera ne gledaju lokalno. Broj dana igre uvijek iz prvog dana rasporeda (`igre_liste.start`).
 
 ## Područja i raspored
 

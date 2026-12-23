@@ -6,7 +6,8 @@ import type { Feld, KleinAufPfad, Netz, PfadPunkt } from "@/lib/typen";
 import { linie, position, stationMap, stueck } from "@/lib/netz";
 
 import { t } from "@/lib/texte";
-export type Segment = { von: number; bis: number; farbe: string };
+// 23. 12. 2026: e = emoji vozila tog odgovora – na kraju dijela trase (mjesto gdje je vlak stao) znak vozila i naziv područja
+export type Segment = { von: number; bis: number; farbe: string; e?: string };
 // Test 24. 11. 2026: "dreieck" = kadar oko dnevnog trokuta (početna, mala karta 3 : 2)
 export type Kamera = "folgt" | "ganz" | "dreieck";
 export type Strecke = { pfad: PfadPunkt[]; segmente?: Segment[] };
@@ -26,6 +27,10 @@ type Props = {
   dreieck?: PfadPunkt[][]; // ostali parovi dnevnog trokuta (svijetlo, ispod odabrane trase)
   vonIds?: string[];
   nachIds?: string[];
+  // 23. 12. 2026 (Kresimir): kolodvori na kojima vlak staje (polazište, usputni gradovi, cilj) – točka i natpis; prolazni kolodvori
+  // trase se ne prikazuju (trasa kroz njih ostaje). Bez popisa svi kolodvori trase kao dosad.
+  halte?: string[];
+  feldName?: (km: number) => string | undefined; // naziv kolodvora čije polje leži na km trase (mjesta zaustavljanja)
   gewaehlt?: { von: string; nach: string };
   ich?: string; // ikona vozila na položaju igrača (emoji); bez nje točka
   // Sprint 37-02: obris karte (npr. Freundesliga uvijek Njemačka); bez toga obris aktivne lige
@@ -69,6 +74,8 @@ export default function Karte({
   dreieck = [],
   vonIds = [],
   nachIds = [],
+  halte,
+  feldName,
   gewaehlt,
   fuellen = false,
   ich,
@@ -260,15 +267,43 @@ export default function Karte({
   // 96-13d (Kresimir 17. 12. 2026: „linije na karti su predebele … opet se pojavilo“): na velikim kartama (KO, IR) i u ručnom zoomu ista
   // širina u jedinicama karte je na ekranu deblja – najviše 0,8 px ekrana po jedinici (trasa ≤ 4 px, segment ≤ 4,4 px, kolosijek ≤ 2,4 px)
   const lw = Math.min(zoom ? s * 0.6 : s, proPx != null ? 0.8 * proPx : Infinity);
+  // 23. 12. 2026 (Kresimir: „veličina točke prilagođena zoomu – karte uredne bez obzira na zoom“): točke u px ekrana (kao natpisi),
+  // ne u jedinicama karte; bez mjere (prerender) stari izračun
+  const haltSet = new Set(halte ?? [...naPfadu]);
+  const istHalt = (id: string) => haltSet.has(id) || vonIds.includes(id) || nachIds.includes(id);
   const radius = (o: { id: string }) => {
     const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
-    return (gew ? 9 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 7.5 : naPfadu.has(o.id) ? 6 : 3.4) * s;
+    const r = gew ? 9 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 7.5 : naPfadu.has(o.id) ? 5 : 3.4; // 23. 12.: svi kolodvori trase jednako (prijeđeni puni, budući prazni)
+    return proPx != null ? r * proPx : r * s;
   };
+  // vozilo i točke manjih mjesta također u px ekrana (69: kod bliskog zuma „nah“ vozilo veće)
+  const vozR = (ich ? (zoom && nah ? 22 : 15) : 11) * (proPx ?? s);
+  // 23. 12. 2026 (Kresimir: „prolazni kolodvori se ne prikazuju“): od kolodvora trase samo oni na kojima vlak staje – trasa kroz ostale ostaje
+  const trasaIds = new Set([...(pfad ?? []), ...(strecken ?? []).flatMap((l) => l.pfad)].map((p) => p.id)); // cijela trasa, i dio koji se još ne crta
+  const orteSichtbar = netz.orte.filter((o) => !(trasaIds.has(o.id) || naPfadu.has(o.id)) || istHalt(o.id));
+  const rub = (o: { id: string }, jak: boolean) => (proPx != null ? (jak ? 2 : 1.2) * proPx : (jak ? 3 : 1.5) * s);
   // 72-02: natpisi koji bi se preklopili se ne crtaju – redom važnosti: Von/Nach/odabrano, prijeđeni kolodvori, ostali na trasi, mala mjesta
   // 73-06: natpis ostaje unutar vidljivog dijela karte (na rubu ide na unutarnju stranu točke), ne leži na kružićima drugih
   // kolodvora ni na vozilu; uz lijevo / desno i iznad / ispod točke; kolodvori trase dobivaju natpis i kad ništa nije slobodno
   type Platz = { x: number; y: number; anker: "start" | "end" | "middle"; fs: number; sw: number };
   const plaetze = new Map<string, Platz>();
+  // 23. 12. 2026 (Kresimir): mjesto gdje je vlak stao nakon svakog pitanja (kraj dijela trase u boji) – znak vozila tog odgovora i naziv
+  // kolodvora čijem polju to mjesto pripada (isti naziv zaredom samo jednom); na trenutnom položaju stoji samo vozilo igrača
+  const stopR = 9 * (proPx ?? s);
+  const stops: { x: number; y: number; e?: string; farbe: string; name?: string; hier: boolean; key: string }[] = [];
+  {
+    let vorName: string | undefined;
+    linien.forEach((l, li) =>
+      (l.segmente ?? []).forEach((sg, si) => {
+        const p = position(l.pfad, sg.bis);
+        const hier = !!pos && Math.hypot(p.x - pos.x, p.y - pos.y) < 1e-6;
+        const name = feldName?.(sg.bis);
+        stops.push({ ...p, e: sg.e, farbe: sg.farbe, name: name !== vorName ? name : undefined, hier, key: `${li}-${si}` });
+        vorName = name;
+      })
+    );
+  }
+  const stopPlaetze = new Map<string, Platz>();
   const kleinPlaetze = new Map<string, Platz>();
   {
     type Box = { x1: number; y1: number; x2: number; y2: number };
@@ -284,12 +319,13 @@ export default function Karte({
     const ueber = (b: Box, c: Box) => b.x1 < c.x2 && b.x2 > c.x1 && b.y1 < c.y2 && b.y2 > c.y1;
     const innen = (b: Box) => !vis || (b.x1 >= vis.x1 && b.x2 <= vis.x2 && b.y1 >= vis.y1 && b.y2 <= vis.y2);
     if (proPx != null) {
-      for (const o of netz.orte) {
+      for (const o of orteSichtbar) {
         const r = radius(o);
         sperren.push({ x1: o.x - r, y1: o.y - r, x2: o.x + r, y2: o.y + r });
       }
+      for (const t of stops) if (!t.hier && t.e) sperren.push({ x1: t.x - stopR, y1: t.y - stopR, x2: t.x + stopR, y2: t.y + stopR });
       if (pos) {
-        const r = (ich ? 15 : 11) * s;
+        const r = vozR;
         boxen.push({ x1: pos.x - r, y1: pos.y - r, x2: pos.x + r, y2: pos.y + r }); // vozilo: kao natpis – nikad ispod njega
       }
     }
@@ -321,14 +357,20 @@ export default function Karte({
       }
       return null;
     };
+    // 23. 12. 2026: kolodvori na kojima vlak staje prije prolaznih; prolazni samo kad ima mjesta (muss = false)
     const prio = (o: { id: string }) =>
-      gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id) ? 0 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 1 : erreicht(o.id) ? 2 : 3;
-    const orte = netz.orte.filter((o) => beschriften.has(o.id)).sort((a, b) => prio(a) - prio(b));
+      gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id) ? 0 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 1 : istHalt(o.id) ? (erreicht(o.id) ? 2 : 3) : erreicht(o.id) ? 4 : 5;
+    const orte = orteSichtbar.filter((o) => beschriften.has(o.id)).sort((a, b) => prio(a) - prio(b));
     for (const o of orte) {
       const gew = prio(o) === 0;
       const fs = proPx != null ? (gew ? 15 : 12.5) * proPx : (gew ? 19 : 16) * ls;
-      const p = setzen(o.x, o.y, radius(o), o.name, fs, links(o), naPfadu.has(o.id) || prio(o) <= 1);
+      const p = setzen(o.x, o.y, radius(o), o.name, fs, links(o), prio(o) <= 3);
       if (p) plaetze.set(o.id, p);
+    }
+    for (const t of stops) {
+      if (!t.name) continue;
+      const p = setzen(t.x, t.y, t.hier ? vozR : stopR, t.name, proPx != null ? 12.5 * proPx : 16 * ls, false, true);
+      if (p) stopPlaetze.set(t.key, p);
     }
     if (zoom)
       for (const k of klein) {
@@ -416,7 +458,7 @@ export default function Karte({
       {zoom &&
         klein.map((k) => (
           <g key={k.n + k.km} className="k-klein">
-            <circle cx={k.x} cy={k.y} r={2.4} />
+            <circle cx={k.x} cy={k.y} r={2.4 * (proPx ?? 1)} />
             {(() => {
               const p = kleinPlaetze.get(k.n + k.km);
               return p ? (
@@ -427,7 +469,7 @@ export default function Karte({
             })()}
           </g>
         ))}
-      {netz.orte.map((o) => {
+      {orteSichtbar.map((o) => {
         const auf = naPfadu.has(o.id);
         const istVon = vonIds.includes(o.id), istNach = nachIds.includes(o.id);
         const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
@@ -436,7 +478,7 @@ export default function Karte({
         const p = plaetze.get(o.id);
         return (
           <g key={o.id} className={cls}>
-            <circle cx={o.x} cy={o.y} r={r} style={{ strokeWidth: (auf || istVon || istNach ? 3 : 1.5) * s }} />
+            <circle cx={o.x} cy={o.y} r={r} style={{ strokeWidth: rub(o, auf || istVon || istNach) }} />
             {p && (
               <text x={p.x} y={p.y} textAnchor={p.anker} style={{ fontSize: p.fs, strokeWidth: p.sw }}>
                 {o.name}
@@ -445,11 +487,30 @@ export default function Karte({
           </g>
         );
       })}
-      {pos && !ich && <circle cx={pos.x} cy={pos.y} r={11 * s} className="k-ich" filter="url(#glow)" style={{ strokeWidth: 3 * s }} />}
+      {stops.map((t) => (
+        <g key={"h" + t.key}>
+          {!t.hier && t.e && (
+            <g className="k-halt">
+              <circle cx={t.x} cy={t.y} r={stopR} style={{ stroke: t.farbe, strokeWidth: 2 * (proPx ?? s) }} />
+              <text x={t.x} y={t.y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: stopR * 1.15 }}>
+                {t.e}
+              </text>
+            </g>
+          )}
+          {stopPlaetze.has(t.key) && (
+            <g className="k-st">
+              <text x={stopPlaetze.get(t.key)!.x} y={stopPlaetze.get(t.key)!.y} textAnchor={stopPlaetze.get(t.key)!.anker} style={{ fontSize: stopPlaetze.get(t.key)!.fs, strokeWidth: stopPlaetze.get(t.key)!.sw }}>
+                {t.name}
+              </text>
+            </g>
+          )}
+        </g>
+      ))}
+      {pos && !ich && <circle cx={pos.x} cy={pos.y} r={vozR} className="k-ich" filter="url(#glow)" style={{ strokeWidth: 3 * (proPx ?? s) }} />}
       {pos && ich && (
         <g className="k-fahrzeug">
-          <circle cx={pos.x} cy={pos.y} r={15 * s} className="k-ich" filter="url(#glow)" style={{ strokeWidth: 3 * s }} />
-          <text x={pos.x} y={pos.y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 17 * s }}>
+          <circle cx={pos.x} cy={pos.y} r={vozR} className="k-ich" filter="url(#glow)" style={{ strokeWidth: 3 * (proPx ?? s) }} />
+          <text x={pos.x} y={pos.y} textAnchor="middle" dominantBaseline="central" style={{ fontSize: vozR * 1.13 }}>
             {ich}
           </text>
         </g>

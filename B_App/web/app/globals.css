@@ -150,6 +150,7 @@ button.kachel:hover { border-color: var(--teal); }
 .k-st.nach circle { stroke: var(--rot); }
 .k-st.gew circle { fill: var(--gelb); stroke: var(--tinte); }
 .k-st text { fill: var(--tinte); font-weight: 500; paint-order: stroke; stroke: var(--k-text-rand); }
+.k-halt circle { fill: var(--k-st-fuell); } /* 23. 12. 2026: mjesto zaustavljanja nakon pitanja – znak vozila */
 .k-klein circle { fill: var(--k-st-fuell); stroke: var(--k-route); stroke-width: 1.2; }
 .k-klein text { fill: var(--leise); paint-order: stroke; stroke: var(--k-text-rand); stroke-width: 3px; }
 .k-ich { fill: var(--ich); stroke: var(--ich-rand); }
@@ -522,6 +523,16 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .abo .ok { color: var(--uspjeh); }
 .abo .zeile { margin: 6px 0; }
 .abo-preise .knopf { white-space: nowrap; }
+/* Sprint 104: Family Abo – dio „Obitelj“ na stranici Abo i traka na „Danas“ */
+.familie { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--linie); }
+.familie p { margin: 0; }
+.familie-titel { margin: 0; font-size: var(--fs-m); }
+.familie-clanovi { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.familie-clanovi li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.familie-clanovi .etikett { margin-left: 6px; }
+.familie-frage, .familie-poziv { display: flex; flex-direction: column; gap: var(--sp-2); }
+.familie-angebot { margin-top: var(--sp-2); }
+.familie-hinweis { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: var(--flaeche); border: 1px solid var(--linie); font-size: var(--fs-s); }
 .probe-wahl { margin: 8px 0; }
 .probe-wahl .spiele-liste { margin: 6px 0 10px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
 

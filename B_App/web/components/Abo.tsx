@@ -6,7 +6,8 @@
 // - bez lažne hitnosti; kupnja usred probe: igra iskreno kaže da proba završava
 // Ovdje je samo prikaz – prava provjeravaju baza (mein_status, recht) i Edge funkcije.
 import { useCallback, useEffect, useState } from "react";
-import { ABO_EVENT, ABO_PREISE, KAUF_BEREIT, kaufen } from "@/lib/abo";
+import { ABO_EVENT, ABO_PREISE, FAMILIE_BEREIT, FAMILIE_PREISE, KAUF_BEREIT, kaufen, type KaufPlan } from "@/lib/abo";
+import { FamilieTeil } from "./Familie";
 import { D, SPIELE, SPIEL_ID, ST } from "@/lib/spieldaten";
 import { fahrgastOeffnen } from "./Konto";
 import { LIGA_EVENT, ligaInfo } from "@/lib/liga";
@@ -71,7 +72,7 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
     setOk(t("abo.dauert_laenger"));
   }
 
-  async function abschliessen(plan: "monat" | "jahr") {
+  async function abschliessen(plan: KaufPlan) {
     setMeldung(null);
     setOk(null);
     setLaeuft(true);
@@ -142,12 +143,28 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
         {t("abo.bezahlung_hinweis")}
         {" "}{!KAUF_BEREIT && t("abo.kauf_eingerichtet")}
       </p>
+      {/* Sprint 104: Family – 4 računa, 2 × Solo, bez probe */}
+      <p className="familie-angebot">
+        <b>{t("familie.angebot")}</b> {t("familie.angebot_text")}
+      </p>
+      <div className="zeile abo-preise">
+        <button className="knopf haupt" disabled={laeuft || !FAMILIE_BEREIT} onClick={() => abschliessen("familie_monat")}>
+          {nbsp(t("familie.pro_monat", { preis: FAMILIE_PREISE.monat }))}
+        </button>
+        <button className="knopf haupt" disabled={laeuft || !FAMILIE_BEREIT} onClick={() => abschliessen("familie_jahr")}>
+          {nbsp(t("familie.pro_jahr", { preis: FAMILIE_PREISE.jahr }))}
+        </button>
+      </div>
+      {!FAMILIE_BEREIT && <p className="leise klein">{t("abo.kauf_eingerichtet")}</p>}
     </>
   );
 
   const gekuendigt = aboAktiv && !!abo?.gekuendigt_zum;
   const eigenes = aboAktiv && abo?.quelle === "abo";
-  const plan = abo?.quelle === "abo" ? (abo.plan === "jahr" ? t("abo.plan_jahr", { preis: ABO_PREISE.jahr }) : abo.plan === "monat" ? t("abo.plan_monat", { preis: ABO_PREISE.monat }) : "") : t("abo.plan_test");
+  // Sprint 104: platitelj obitelji plaća Family (2 × Solo); član obitelji ima Abo preko obitelji (st.abo je samo vlastita pretplata)
+  const preise = st.familie?.ja_platitelj ? FAMILIE_PREISE : ABO_PREISE;
+  const plan = abo?.quelle === "abo" ? (abo.plan === "jahr" ? t("abo.plan_jahr", { preis: preise.jahr }) : abo.plan === "monat" ? t("abo.plan_monat", { preis: preise.monat }) : "") : t("abo.plan_test");
+  const ueberFamilie = !aboAktiv && !!st.familie?.aktiv;
   return (
     <div className="kasten konto-box abo" id="fg-abo">
       {mitTitel ? null : null}
@@ -163,6 +180,8 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
               {plan}
             </>
           )
+        ) : ueberFamilie ? (
+          <b>{t("abo.aktiv")}</b>
         ) : probeAktiv && st.probe ? (
           <>
             {tx("abo.probe_bis", { probe: <b key="p">{t("abo.probe")}</b>, datum: datum(st.probe.bis) })}
@@ -187,13 +206,13 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
             {t("abo.kuendigen")}
           </button>
         )
-      ) : aboAktiv ? null : (
+      ) : aboAktiv || ueberFamilie ? null : (
         // 73-07: gostu je prvo prijava (gore) – „Abo“ samo kao sporedna poveznica, ne velik zeleni gumb
         <button className={anonym || !st.angemeldet ? "link-knopf abo-link" : "knopf gruen"} aria-expanded={kauf} onClick={() => setKauf(!kauf)}>
           {t("abo.abo")}
         </button>
       )}
-      {!aboAktiv && kauf && (
+      {!aboAktiv && !ueberFamilie && kauf && (
         <>
           <p className="leise klein">{t("abo.mit_dem_abo")}</p>
           {anonym || !st.angemeldet ? (
@@ -210,6 +229,14 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
           {t("abo.zahlung_rechnungen")}
         </button>
       )}
+      <FamilieTeil
+        st={st}
+        angemeldet={!anonym && st.angemeldet}
+        neu={() => {
+          laden();
+          aboGeaendert();
+        }}
+      />
       {ok && <p className="ok">{ok}</p>}
       {meldung && <p className="meldung">{meldung}</p>}
     </div>

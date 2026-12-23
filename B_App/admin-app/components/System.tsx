@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { Erstattungen } from "./Erstattungen";
+import { Familien } from "./Familien";
 import { Protokoll } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t } from "@web/lib/texte";
@@ -239,6 +240,9 @@ export default function System() {
 
           {/* 45-02c2d: povrati pretplate (otvoreni i zadnjih 30 dana) */}
           <Erstattungen />
+
+          {/* Sprint 104-05: Family Abo – obitelji */}
+          <Familien />
 
           {/* 45-02c1: dnevnik radnji admina (zadnjih 50) */}
           <Protokoll />

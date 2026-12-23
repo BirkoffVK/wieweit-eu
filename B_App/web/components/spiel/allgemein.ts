@@ -104,12 +104,12 @@ export function segmenteAus(e: Ergebnis[], n: number, Lmax: number, R: Regeln, l
   for (let k = 0; k < m; k++) {
     const f = fahrzeugById(e[k]?.fahrzeug, R);
     const bis = Math.min(Lmax, km + (e[k]?.km || 0));
-    if (f && bis > km) out.push({ von: km, bis, farbe: f.farbe });
+    if (f && bis > km) out.push({ von: km, bis, farbe: f.farbe, e: f.emoji });
     km = bis;
   }
   if (live) {
     const f = fahrzeugById(e[live.idx]?.fahrzeug, R);
-    if (f && live.pos > km) out.push({ von: km, bis: live.pos, farbe: f.farbe });
+    if (f && live.pos > km) out.push({ von: km, bis: live.pos, farbe: f.farbe, e: f.emoji });
   }
   return out;
 }

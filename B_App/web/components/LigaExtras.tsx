@@ -108,7 +108,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
   return (
     <>
       <div className="karte-rahmen liga-karte">
-        <Karte netz={netzAusPfad(strecken.map((x) => x.pfad))} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} hand />
+        <Karte netz={netzAusPfad(strecken.map((x) => x.pfad))} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={[lt.tag.von]} halte={[lt.tag.von, lt.tag.ziel]} hand />
         <span className="karte-liga">{ligaName(lt.liga.info)}</span>
       </div>
       <div className="chips liga-legende" role="group" aria-label={t("ligen.karte_legende")}>

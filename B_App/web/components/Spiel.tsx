@@ -23,7 +23,8 @@ import { Fuss, Kopf, Marke, TestTag } from "./Teile";
 import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
 import { LernenAnsicht } from "./Lernen";
-import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweisTeile, bereichZeigen, hinweisMerken } from "./Konto";
+import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweisTeile, bereichZeigen, fahrgastOeffnen, hinweisMerken } from "./Konto";
+import { familieKodMerken } from "./Familie";
 import Partie from "./spiel/Partie";
 import { DUELL_OEFFNEN, type DuellOeffnen } from "./Duell";
 import { SpielerKarteHost } from "./SpielerKarte";
@@ -295,6 +296,14 @@ function SpielAnsicht() {
     if (e && e.length === 6) {
       setEinladung(e);
       setAnsicht("ligen");
+    }
+    // Sprint 104: poziv u obitelj (…/?familie=KOD) – kod se pamti, Fahrgast › Abo pokazuje pozivnicu (Familie.tsx)
+    const fk = q.get("familie")?.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (fk && fk.length === 8) {
+      familieKodMerken(fk);
+      q.delete("familie");
+      window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
+      setTimeout(() => fahrgastOeffnen("abo"), 0);
     }
   }, []);
   const einladungFertig = () => {

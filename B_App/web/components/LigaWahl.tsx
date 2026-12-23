@@ -8,7 +8,7 @@ import { LIGA_EVENT, LIGEN, SPIEL_ID, igraKratko, ligaInfo, ligaName, meineSpiel
 import { fahrgastOeffnen } from "./Konto";
 import { SpielZnak } from "./SpielZnak";
 import { prozText } from "@/lib/spieldaten";
-import { heutigerTagFuer, speicherKeyFuer } from "./spiel/allgemein";
+import { HEUTE_EVENT, heutigerTagFuer, speicherKeyFuer } from "./spiel/allgemein";
 import { SERVER_AKTIV, meineFahrten } from "@/lib/server";
 import { heuteDatum } from "@/lib/speicher";
 
@@ -25,17 +25,18 @@ function heuteGespielt(id: string, start: string | undefined): boolean {
 // fertig = danas već odvežena (lokalno ili na serveru) → gumb ostaje kao „✓ …“ i vodi na Tagesbilanz te lige
 // 90-08: samo MOJE igre (meineSpiele), redom – Tagesbilanz iz njih uzima „Sljedeću vožnju“
 export function useOffeneLigenHeute(aktiv = true): { liga: (typeof LIGEN)[number]; fertig: boolean }[] {
-  const [server, setServer] = useState<Set<string> | null>(SERVER_AKTIV ? null : new Set());
+  // 23. 12. 2026 (Kresimir: „jednom zauvijek sinkronizirati“): kad server odgovori, vrijedi samo server; lokalno samo bez veze
+  const [server, setServer] = useState<{ ok: boolean; s: Set<string> } | null>(SERVER_AKTIV ? null : { ok: false, s: new Set() });
   useEffect(() => {
     if (!aktiv || !SERVER_AKTIV) return;
     meineFahrten()
-      .then((f) => setServer(new Set(f.filter((x) => x.datum === heuteDatum() && !x.superseded_at).map((x) => x.spiel))))
-      .catch(() => setServer(new Set()));
+      .then((f) => setServer({ ok: true, s: new Set(f.filter((x) => x.datum === heuteDatum() && !x.superseded_at).map((x) => x.spiel)) }))
+      .catch(() => setServer({ ok: false, s: new Set() }));
   }, [aktiv]);
   if (!aktiv || !server) return [];
   return meineSpiele()
     .filter((s) => s.id !== SPIEL_ID)
-    .map((s) => ({ liga: s, fertig: heuteGespielt(s.id, s.start) || server.has(s.id) }));
+    .map((s) => ({ liga: s, fertig: server.ok ? server.s.has(s.id) : heuteGespielt(s.id, s.start) }));
 }
 
 // 90-07 (Sprint 90, Kresimir 12. 12. 2026): na Heute tri kartice vožnji umjesto reda gumba – znak igre, kratki naziv, stanje dana
@@ -58,16 +59,29 @@ export function LigaLeiste({ titel = false }: { titel?: boolean }) {
   // naziv razine samo kad se razine kartica razlikuju (danas su sve igre „nac“ – bez natpisa)
   const mitRazina = new Set(offen.map((s) => s.razina ?? "nac")).size > 1;
   const karten = mitRazina ? [...offen].sort((a, b) => RAZINE.indexOf(a.razina ?? "nac") - RAZINE.indexOf(b.razina ?? "nac")) : offen;
-  const [server, setServer] = useState<Map<string, number | null>>(new Map());
+  // 23. 12. 2026 (Kresimir: „jednom zauvijek sinkronizirati“): kad server odgovori, vrijedi samo server (baza je izvor istine);
+  // lokalna kopija samo dok server nije dostupan. Nakon vožnje (HEUTE_EVENT / vidljivost) stanje se iznova čita.
+  const [server, setServer] = useState<Map<string, number | null> | null>(null);
+  const [neu, setNeu] = useState(0);
+  useEffect(() => {
+    const f = () => document.visibilityState === "visible" && setNeu((n) => n + 1);
+    window.addEventListener(HEUTE_EVENT, f);
+    document.addEventListener("visibilitychange", f);
+    return () => {
+      window.removeEventListener(HEUTE_EVENT, f);
+      document.removeEventListener("visibilitychange", f);
+    };
+  }, []);
   useEffect(() => {
     if (!SERVER_AKTIV) return;
     meineFahrten()
       .then((f) => setServer(new Map(f.filter((x) => x.datum === heuteDatum() && !x.superseded_at).map((x) => [x.spiel, x.hin_result?.proz ?? null]))))
-      .catch(() => {});
-  }, [offen.length]);
+      .catch(() => setServer(null));
+  }, [offen.length, neu]);
   const stand = (id: string, start: string | undefined): { fertig: boolean; proz: number | null } => {
-    const proz = server.get(id) ?? lokalProz(id, start);
-    return { fertig: proz != null || server.has(id) || heuteGespielt(id, start), proz };
+    if (server) return { fertig: server.has(id), proz: server.get(id) ?? null };
+    const proz = lokalProz(id, start);
+    return { fertig: proz != null || heuteGespielt(id, start), proz };
   };
   const razinaText = { ko: t("razina.zajednicko"), ir: t("razina.ir"), nac: t("razina.nac") };
   const gefahren = meine.filter((s) => stand(s.id, s.start).fertig).length;

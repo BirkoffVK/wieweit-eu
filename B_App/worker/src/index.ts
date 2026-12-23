@@ -285,17 +285,16 @@ export default {
 
 // 23. 12. 2026 (Kresimir: „natpis mora biti na jeziku na kojem je igra pošiljatelja“): pregled poveznice (WhatsApp …) radi telefon
 // pošiljatelja – naslov i opis ljuske igre na jeziku iz poveznice; slika ostaje /og.png, igra se primatelju otvara na njegovu jeziku.
-// Sprint 101-02: i svaka ljuska igre (lang, naslov, opis, „Lädt …“) na jeziku igrača – ljuska je iz builda na njemačkom
+// Sprint 101-02: i svaka ljuska igre (lang, opis, og:) na jeziku igrača – ljuska je iz builda na njemačkom. 23. 12. 2026: <title> i
+// „Lädt …“ se NE diraju – React pri pokretanju uspoređuje tekst s buildom (razlika = greška #418, igra pada); naslov postavlja igra sama
 async function metaNaJeziku(r: Response, env: Env, jezik: string): Promise<Response> {
   await texteVorbereiten(env, jezik).catch(() => {});
-  const [titel, opis, opisDug, laedt] = mitUiSprache(jezik, () => [T("meta.titel"), T("meta.og_beschreibung"), T("meta.beschreibung"), T("allgemein.laedt")]);
+  const [titel, opis, opisDug] = mitUiSprache(jezik, () => [T("meta.titel"), T("meta.og_beschreibung"), T("meta.beschreibung")]);
   const sadrzaj = (v: string) => ({ element: (e: Element) => void e.setAttribute("content", v) });
   const h = new Headers(r.headers);
   h.delete("ETag");
   return new HTMLRewriter()
     .on("html", { element: (e) => void e.setAttribute("lang", intlCode(jezik)) })
-    .on("main.seite > p.leise", { element: (e) => void e.setInnerContent(laedt) })
-    .on("title", { element: (e) => void e.setInnerContent(titel) })
     .on('meta[name="description"]', sadrzaj(opisDug))
     .on('meta[property="og:title"]', sadrzaj(titel))
     .on('meta[name="twitter:title"]', sadrzaj(titel))

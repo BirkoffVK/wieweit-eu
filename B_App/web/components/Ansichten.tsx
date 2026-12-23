@@ -312,7 +312,14 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
         const roh = localStorage.getItem(k);
         if (!roh) continue;
         const alle = JSON.parse(roh) as Record<string, TagesErgebnis>;
-        for (const t of Object.keys(alle)) if (alle[t]?.datum === datum) delete alle[t];
+        for (const t of Object.keys(alle))
+          if (alle[t]?.datum === datum) {
+            // 23. 12. 2026 (Kresimir: „mislio sam da je obrisano svugdje, a nije“): stanje vožnje pod brojem dana koji je igra sama
+            // upisala uz današnji rezultat (tag-N) – heutigerTagFuer(s.start) iz popisa igara zna dati drugi N nego raspored dana igre
+            const n = Number(t.replace(/^tag-/, ""));
+            if (n > 0) localStorage.removeItem(speicherKeyFuer(s.id, n));
+            delete alle[t];
+          }
         localStorage.setItem(k, JSON.stringify(alle));
       }
     } catch {}

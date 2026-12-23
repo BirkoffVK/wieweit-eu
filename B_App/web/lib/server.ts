@@ -196,7 +196,7 @@ export class ServerFehler extends Error {
 // Sprint 44-02 (odluka Kresimira 28. 11. 2026, O4): baza javlja kod „područje:kod“ (vrijednosti u details kao JSON, npr. {"n": 3}),
 // igra prikazuje tekst iz datoteke jezika. 37-04/05/06 prefiksi (fs, gruppe, bp) imaju svoje skupine, ostali db.<područje>_<kod>.
 // (65-01: nepoznat kod ili stari tekst više se ne prikazuje sirov – vidi dbText.)
-const DB_SKUPINE: Record<string, string> = { fs: "fahrscheine.fehler_", gruppe: "gruppe.fehler_", bp: "erfolge.fehler_" };
+const DB_SKUPINE: Record<string, string> = { fs: "fahrscheine.fehler_", gruppe: "gruppe.fehler_", bp: "erfolge.fehler_", familie: "familie.fehler_" };
 // 65-01 (Kresimir 5. 12. 2026: „sve što igra javlja ide kroz switch jezika“): i goli kod (liga_kein_mitglied → db.liga_kein_mitglied);
 // poruka bez teksta u datoteci jezika (stari tekst baze, nepoznat kod) NE prikazuje se sirova nego kao opća poruka na jeziku igrača.
 export function dbText(poruka: string, details?: string | null): string {
@@ -612,7 +612,33 @@ export type AboStatus = {
   fahrtenbuch: boolean;
   premium: boolean;
   spiele: string[]; // stari premium popis igara (Regio, ukinut u Sprintu 60) – baza ga još vraća
+  familie?: Familie | null; // Sprint 104: Family Abo (null = igrač nije u obitelji)
 };
+
+// Sprint 104 (23. 12. 2026): Family Abo – do 4 računa, 2 × Solo; svatko svoje (Fahrscheini, napredak, lige)
+export type Familie = {
+  id: string; // samo za preuzimanje plaćanja (Paddle custom_data) – nikad se ne pokazuje
+  ja_platitelj: boolean;
+  kod: string | null; // pozivni kod (samo platitelj)
+  platitelj: string | null; // nadimak platitelja
+  aktiv: boolean;
+  plan: "monat" | "jahr" | null;
+  bis: string | null;
+  gekuendigt_zum: string | null;
+  status: string | null;
+  max: number;
+  clanovi: { nr: number; ime: string | null; platitelj: boolean; ja: boolean }[];
+};
+export type FamilieEinladung = { platitelj: string | null; clanova: number; max: number; aktiv: boolean; vec_clan: boolean; druga: boolean } | { fehler: string };
+export const familieMoja = () => rpc<Familie | null>("familie_moja");
+export const familieEinladungInfo = (kod: string) =>
+  rpc<FamilieEinladung>("familie_einladung_info", { p_kod: kod }).then((i) => ("fehler" in i ? { fehler: dbText(i.fehler) } : i));
+export const familieBeitreten = (kod: string) => rpc<Familie>("familie_beitreten", { p_kod: kod });
+export const familieVerlassen = () => rpc<null>("familie_verlassen");
+export const familieEntfernen = (nr: number) => rpc<Familie>("familie_entfernen", { p_nr: nr });
+export const familieKodNeu = () => rpc<Familie>("familie_kod_neu");
+// poziv u obitelj: početna s ?familie=KOD (Worker preusmjerava „/“ s upitom u igru)
+export const familieLink = (kod: string) => `${window.location.origin}/?familie=${kod}`;
 
 // null = migracija 06b još nije pokrenuta (ili nema veze)
 export async function meinStatus(): Promise<AboStatus | null> {
