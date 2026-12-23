@@ -20,3 +20,5 @@ Pomoćne datoteke samo u svojoj podmapi scratchpada `ir_<R>`; ne mijenjaj alate 
 **Brisanje je zabranjeno** (`rm`, `del`, `Remove-Item`), tebi i svim tvojim agentima, i u `/tmp`: to je korisnikov `AppData/Local/Temp`, ne naša mapa. Nitko ne piše u `/tmp`. Pomoćne datoteke ostaju gdje jesu
 (podmapa `ir_<R>/<ime agenta>` u scratchpadu). Tu rečenicu prenesi doslovno svakom agentu. Agenti pišu alatom Write; skripte im ne trebaju.
 Korisne pouke iz DACH-a: agent ne vidi druge liste, pa ti na kraju potraži gotovo ista pitanja u dvije liste (isti točan odgovor); provjeri krive zapise imena u samim listama i javi ih (ne mijenjaj listu).
+Iz IBER-a: paketi za pregled sada imaju i objašnjenja u zagradi, pregledati i njih (činjenica, ne spominje točan odgovor). Odgovori počinju velikim slovom. Ako slijepi krug nađe 0 krivih na cijelom skupu, neka
+2 nova agenta još jednom strogo pročitaju najrizičnije liste (povijest, sport, zemljopis, ljudi).

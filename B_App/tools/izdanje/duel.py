@@ -243,8 +243,8 @@ def k_spoji(ed, c, d, a):
     print('uvjerljivih distraktora po pitanju:', {n: u.count(n) for n in range(4)}, '| stil', {s: sum(q['stil'] == s for q in ok) for s in 'AB'})
 
 
-def blok(q):
-    return f"### {q['c']}\n{q['q']}\n" + '\n'.join(f"{i + 1} {'*' if o['r'] else '+' if o['w'] else '-'} {o['t']}" for i, o in enumerate(q['o']))
+def blok(q, obj=False):
+    return f"### {q['c']}\n{q['q']}\n" + '\n'.join(f"{i + 1} {'*' if o['r'] else '+' if o['w'] else '-'} {o['t']}" + (f"  ({o['e']})" if obj else '') for i, o in enumerate(q['o']))
 
 
 def k_provjera(ed, c, d, a):
@@ -263,7 +263,7 @@ def k_paketi(ed, c, d, a):
     for m in ('pregled', 'izlaz_popravak'):
         (d / m).mkdir(exist_ok=True)
     for i in range(0, len(Q), PROVJERA):
-        (d / 'pregled' / f'{i // PROVJERA + 1:04d}.txt').write_text('\n\n'.join(blok(q) for q in Q[i:i + PROVJERA]), encoding='utf-8')
+        (d / 'pregled' / f'{i // PROVJERA + 1:04d}.txt').write_text('\n\n'.join(blok(q, True) for q in Q[i:i + PROVJERA]), encoding='utf-8')
     print(len(Q), 'pitanja u', -(-len(Q) // PROVJERA), 'paketa')
 
 
