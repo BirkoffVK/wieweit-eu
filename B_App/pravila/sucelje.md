@@ -6,7 +6,7 @@ Preseljeno doslovno iz `B_App/CLAUDE.md` 22. 12. 2026. Noviji datum vrijedi ispr
 
 - **Putnik (Fahrgast)** u 6 blokova + „Moj napredak“ (Erfolgi, putni dnevnik, statistika); 🔊 samo u Putnik › Postavke, ne u zaglavlju.
 - **Statistika** je zasebna stranica s karticama (pregled, dnevnik, karta, znanje, duel) i izborom igre; ulazi iz Tagesbilanza (postotak → Überblick).
-- **Heute: tri kartice vožnji** (`LigaWahl.tsx` `LigaLeiste`) – moje igre, stanje dana „–“ / „83 % ✓“, „{n} / 3“; poslije razina (`info.razina`: zajedničko → IR → zemlja).
+- **Heute: tri kartice vožnji** (`LigaWahl.tsx` `LigaLeiste`) – moje igre, stanje dana „–“ / „83 % ✓“, „{n} / 3“; poslije razina (`info.razina`: zajedničko → IR → zemlja). Izbornik ▾ u zaglavlju: samo nacionalne igre (24. 12. 2026), KO i IR slijede iz zemlje.
   Tagesbilanz: glavni gumb **„Sljedeća vožnja“** (prva neodvožena od mojih), kad su sve odvožene glavni je „Pokreni duel“.
 - **Znak igre** (`components/SpielZnak.tsx`): zastava iz jezika sučelja igre ili slika `/znakovi/<igre.znak>.webp` (IR, zajednička); bez slike ništa.
   Popisi igara po skupinama Moje - Zajedničke - Interrail - Zemlje (`SpielOptionen.tsx`) – nigdje sve igre u jednom redu.
@@ -72,6 +72,11 @@ Preseljeno doslovno iz `B_App/CLAUDE.md` 22. 12. 2026. Noviji datum vrijedi ispr
   (`<Legende … gross />`: ikona 60 px, naziv, „+km“; prodano vozilo `SponsorMarke kurz`) → Duell → sljedeći prozor.
 - Ne kopirati izgled Doklea – preuzeto je samo načelo (jedan stupac, vozila kao glavni lik).
 
+## Kadar karte u vožnji (odluka Kresimira 25. 12. 2026)
+- Mjerilo se računa iz **cijele rute dana** (`routenRahmen` u `web/components/Karte.tsx`), na svim kartama (KO, IR, nacionalne) – nikad stalan broj jedinica karte.
+- Vožnja kreće s „Cijela ruta“; linija se crta samo do vlaka, cilj i naziv cilja skriveni do kraja (smjer se smije naslutiti iz kadra).
+- „Kamera prati“ = pola tog kadra oko vlaka. Izbor igrača ostaje i nakon odgovora.
+
 ## Automatsko osvježavanje na novu verziju (Sprint 40, odluka Kresimira 27. 11. 2026)
 - Bez service workera: build upisuje oznaku u kod i u `out/version.json` (`web/next.config.mjs`); `web/lib/version.ts` provjerava pri povratku
   u prvi plan i svakih 15 min, a osvježava tiho pri povratku iz pozadine ili promjeni prikaza – **samo kad ništa nije u tijeku**.
@@ -110,3 +115,16 @@ Preseljeno doslovno iz `B_App/CLAUDE.md` 22. 12. 2026. Noviji datum vrijedi ispr
   kolodvora; „Am selben Tag“ vodi na isti dan u ostalim ligama; `/de/reisen/` ima blok „Regio heute“.
 - U igri: `reisenUrl()` (`components/Navi.tsx`) vodi na Reisen aktivne lige.
 - Detalji: `A_Doku/AC_Sprint/Done/17_Sprint_Reisen.md`.
+
+## Pravne stranice (Sprint 105-01, 24. 12. 2026)
+
+- `/impressum/`, `/terms/`, `/privacy/`, `/refunds/`, `/pricing/` daje Worker (`worker/src/recht.ts`) iz `recht_texte`; tekst se mijenja u adminu (Rad › Pravne stranice), nikad u kodu.
+- Objavljena verzija se ne mijenja: izmjena = nova verzija, naknadno se dodaje samo jezik koji nedostaje. Službeni je en-GB; bez prijevoda igrač vidi engleski uz napomenu.
+- Cijene u cjeniku dolaze iz Paddlea (`[[PRICE]]` četiri puta, redom Solo i Family mjesečno, Solo i Family godišnje).
+
+## Otkaz i odustanak bez prijave (Sprint 105-10, 24. 12. 2026)
+- `/cancel/` i `/withdraw/` slaže Worker (`worker/src/vertrag.ts`), izjavu obrađuje Edge funkcija `vertrag`. Poveznice moraju ostati na dnu svake stranice.
+- Nikad u cache i bez CAPTCHA-e. Stranica nikad ne govori ima li neka e-pošta pretplatu; to piše samo u e-pošti vlasniku.
+- Natpisi `vertrag.*` vrijede i za e-poštu: Edge funkcija ih čita iz `ui_texte`.
+
+- **Napredak u Učenju (24. 12. 2026.):** traka linije i traka svake stanice pokazuju postotak svih osvojenih stupnjeva (zbroj stupnjeva / (broj riječi × 5)), ne samo naučene riječi. Započeto je barem 1 %, 100 % tek kad je sve naučeno. Traka stanice u bojama semafora zamjenjuje oznaku „0/5“ (96-08). Računa `fortschritt()` u `web/lib/lernen.ts`.

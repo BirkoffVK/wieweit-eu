@@ -146,6 +146,14 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
 - Prijava mora raditi i u preglednicima unutar aplikacija (Instagram, TikTok, Messenger):
   igra se mora moći igrati bez prijave, a prijava bez skočnog prozora.
 
+## Slaba veza, prekid i ponoć (25. 12. 2026, lekcije iz changeloga Dokla)
+- **Veza:** provjera odgovora prekida se nakon 6 s i jednom se sama ponovi; zatim poruka `frage.nochmal_senden`, upis ostaje. Odgovor poslan prije isteka
+  vremena vrijedi i kad server odgovori kasnije; nakon prekida ili „Meinst du …?“ pitanje ima još najmanje 10 s, jednom po pitanju.
+- **Prekinuta službena vožnja** nastavlja se na istom pitanju (`…:v3:tag:N:lauf` u pregledniku, `Lauf` u `spiel/allgemein.ts`). Vrijeme pitanja teče i dok je
+  stranica zatvorena, pa osvježavanje ne donosi prednost. Vožnja za zabavu se ne pamti; na drugi uređaj se ne prenosi.
+- **Ponoć:** predaja i prijedlog odgovora do **00:30** po zoni igre (`game_date_open` u bazi i `ABSCHLUSS_MIN` u Edge funkciji `fahrt` – uvijek mijenjati oboje).
+  Zatvaranje dana (`wieweit-tag-abschluss`) zato radi u :35, nikad prije tog roka.
+
 ## Početna rijetkost
 
 **Katalog (`content/katalog`, Sprint 09e):** početna rijetkost iz posjećenosti de.wikipedia – udio = pv / zbroj pv pitanja,

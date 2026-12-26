@@ -32,3 +32,9 @@ Typecheck: igra bez grešaka (stari tipovi u `.next/` za `hr`/`gb` nestaju s bui
 
 ## Pravila
 - Ljuska se ne sprema u Cache API (ovisi o kolačiću); preglednik je dobiva kao statičnu (isti `Cache-Control` kao asset).
+
+**Ispravak 24. 12. (čeka objavu):** u WhatsAppu nije bilo slike jer je `og:image` pokazivao na `https://wieweit.com/og.png`, a ta domena još ne postoji. Worker sada upisuje sliku s domene poveznice (`slikaPregleda`). Pozivnica u ligu više ne šalje poveznicu dvaput (`web/lib/teilen.ts`).
+
+**Dopuna 24. 12. (čeka objavu):** rezultat dana, duel, postignuće i poziv u Family vode na kartu pošiljatelja (`/hr/?…`), ne na „/“; „/“ preusmjerava i WhatsApp na računalu tada nije pokazao pregled. `robots.txt` pušta aplikacije za poruke.
+
+**Nova `og.png` 24. 12. (Kresimir odobrio, čeka objavu):** znak, naziv i adresa u srednjem kvadratu, jer WhatsApp na računalu reže na kvadrat. Predložak `B_App/tools/og/og.html`, stara u `_arhiva/kod_2026-12-24/`. Pregled na računalu nastaje tek nekoliko sekundi nakon lijepljenja; poruka poslana odmah ode bez njega.

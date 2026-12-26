@@ -35,6 +35,9 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - **Naziv za igrača (odluka Kresimira 20. 11. 2026): „Freundesliga“ / „Freundesligen“** (Bundesliga = glavna igra,
   Regio-Liga = regionalna); u kodu, bazi i URL-u ostaje `ligen`/`liga_*`.
 
+- **Uklonjeni član (25. 12. 2026):** ne može natrag poveznicom, kodom ni pozivom (`liga_ausschluss`) dok ga organizator ne pusti (popis „Uklonjeni članovi“ u
+  ligi). Zabrana prelazi i na račun kad se gost prijavi. Tko sam izađe, smije natrag.
+
 ## Prijava Googleom (Sprint 25-0, odluka Kresimira 23. 11. 2026)
 - Uz e-poštu s kodom: gumb „Mit Google anmelden“ (`components/Konto.tsx`); Apple slijedi kad bude Apple Developer račun.
 - Isti tok kao e-pošta: gost → `linkIdentity` (isti identitet postaje račun; u Supabaseu mora biti uključen „Allow manual linking“);
@@ -42,6 +45,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - U preglednicima unutar aplikacija (Instagram, TikTok, Facebook) gumb se ne prikazuje – ondje ostaje e-pošta.
 - Googleov znak je iznimka od pravila „bez tuđih marki“: samo službena, nepromijenjena datoteka `public/anmelden/google-g.png`.
 - Adrese za povratak moraju biti u Supabase → Authentication → URL Configuration → Redirect URLs; Client Secret samo u Supabaseu.
+- **Apple (24. 12. 2026):** gumb „Mit Apple anmelden“ ispod Googleova, isti tok (`oauthStarten("apple")`), vidi se i u preglednicima unutar aplikacija. Services ID `com.wieweit.web`, App ID `com.wieweit.quiz`; tajna u Supabaseu vrijedi 6 mjeseci – nova: `node tools/apple/tajna.mjs` (ključ .p8 izvan repozitorija). Znak: samo službene, nepromijenjene datoteke `public/anmelden/apple-logo-white.svg` i `apple-logo-black.svg` (iz Appleova paketa „Logo-Sign-in-with-Apple“: „Left White / Black Logo Medium“, znak za gumbe s tekstom), nikad crtež. Gumb po Appleovim pravilima: crn (u tamnoj temi bijel), sistemski font, visina 44 px uz slova 19 px (233 %), znak visok kao gumb.
 - Detalji i testna lista: `A_Doku/AC_Sprint/Done/25-0_Sprint_Prijava_Google_Apple.md` (Apple dio → `AC_Sprint/ZZ_kasnije/43_Sprint_Prijava_Apple.md`).
 
 ## Duell (Sprint 19, odluke Kresimira 20. i 22. 11. 2026)
@@ -114,3 +118,18 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   s gumbom „Mit Abo freischalten“ / „7 Tage gratis testen“), Abo i proba (`recht('premium')`) sve. Zaključani dijelovi se ne šalju.
 - „Abo se ne reklamira“ = bez iznenadnih skočnih prozora; gumb za Abo na zaključanom sadržaju je u redu (Kresimir 27. 11.).
 - Detalji: `A_Doku/AC_Sprint/Done/37-10_Sprint_Statistik_Spieler.md`.
+
+## Rokovi brisanja (Sprint 105-05, 25. 12. 2026)
+- Rokovi i prekidači su u tablici `loesch_fristen`, mijenjaju se samo u adminu (Rad › Sustav). Briše `loeschfristen_lauf()` noću; uključuje isključivo Kresimir nakon popisa.
+- Nova tablica u kojoj gost ostavlja trag korištenja ide i u `gast_letzte_nutzung()`. Nova tablica s podacima o plaćanju ide u `loeschfrist_liste('zahlung')`.
+
+## Uvjeti i potvrda 16+ (Sprint 105-06, 25. 12. 2026)
+- Što je igrač vidio i potvrdio piše u `recht_bestaetigung`, samo preko `recht_merken()`. Svako novo mjesto gdje nastaje račun mora imati `Ab16` i prije toga `ab16Merken()`.
+- Nova verzija uvjeta: najmanje 30 dana unaprijed; nepovoljna promjena uz pristanak (kvačica pri objavi).
+
+**Obavijest o mjeri (105-07):** uklonjen nadimak i preimenovana liga idu u `massnahmen`, a igra ih javi jednom (`MassnahmenHinweis` u `Sperre.tsx`). Ograničenje, i tiho, vidi i gost. Nova mjera prema igraču = poruka igraču (uvjeti, točka 5); bilješka admina mu se ne šalje.
+
+**Zemlje (105-12):** popis zatvorenih zemalja je u adminu (`laender_gesperrt`); čita ga Worker (`gesperrteLaender`), igra se ne mijenja. Nova javna adresa koja mora raditi i u zatvorenoj zemlji ide u `immerOffen` (`worker/src/index.ts`). Québec: pravna stranica najprije na francuskom, drugi jezik samo uz `?wahl=1` iz izbornika na stranici.
+
+**Pravne stranice do otvaranja igre (Kresimir 25. 12. 2026):** sve je verzija 1, koliko god se puta mijenjala; ispravak ide SQL-om u verziju 1 i u datoteke `Pravne-stranice`, ne kao nova verzija. Datum i rokovi (30 dana) teku tek od otvaranja (`Kod-otvaranja/105_02…`).
+**Učenje bez pretplate (Kresimir 25. 12. 2026):** samo prva stanica na prve tri linije izbornika (`stationFrei` u `web/lib/lernen.ts`); ostalo uz Abo ili probu.
