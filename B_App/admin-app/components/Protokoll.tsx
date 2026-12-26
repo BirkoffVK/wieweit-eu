@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { fmtDatum, fmtZahl, t, textDa, tn } from "@web/lib/texte";
+import { cent } from "./Erstattungen";
 
 type Eintrag = { id: number; am: string; admin: string | null; aktion: string; user: string | null; ziel: string | null; daten: Record<string, unknown> };
 
@@ -28,7 +29,7 @@ function einzelheiten(e: Eintrag): string {
       }),
     );
   if (e.aktion === "konto_geloescht" && typeof d.grund === "string") teile.push(t(d.grund === "verstoss" ? "admin.app_pk_d_grund_verstoss" : "admin.app_pk_d_grund_wunsch"));
-  if (typeof d.erstattung_cent === "number") teile.push(t("admin.app_pk_d_erstattung", { betrag: (d.erstattung_cent / 100).toLocaleString(undefined, { style: "currency", currency: "EUR" }) }));
+  if (typeof d.erstattung_cent === "number") teile.push(t("admin.app_pk_d_erstattung", { betrag: cent(d.erstattung_cent, typeof d.waehrung === "string" ? d.waehrung : null) }));
   if (typeof d.ref === "string" && d.ref) teile.push(d.ref);
   if (typeof d.alt === "string" || typeof d.neu === "string") teile.push(t("admin.app_pk_d_name", { alt: String(d.alt ?? "–"), neu: String(d.neu ?? "–") }));
   if (typeof d.notiz === "string" && d.notiz) teile.push(d.notiz);

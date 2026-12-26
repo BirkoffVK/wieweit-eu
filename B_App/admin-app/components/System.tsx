@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { Erstattungen } from "./Erstattungen";
+import { Vertraege } from "./Vertraege"; // 105-10
+import { Loeschfristen } from "./Loeschfristen"; // 105-05
 import { Familien } from "./Familien";
 import { Protokoll } from "./Protokoll";
 import { Tipp } from "./Tipp";
@@ -238,11 +240,17 @@ export default function System() {
             )}
           </section>
 
+          {/* 105-10: otkazi i odustanci bez prijave */}
+          <Vertraege />
+
           {/* 45-02c2d: povrati pretplate (otvoreni i zadnjih 30 dana) */}
           <Erstattungen />
 
           {/* Sprint 104-05: Family Abo – obitelji */}
           <Familien />
+
+          {/* 105-05: rokovi brisanja iz pravila privatnosti */}
+          <Loeschfristen />
 
           {/* 45-02c1: dnevnik radnji admina (zadnjih 50) */}
           <Protokoll />

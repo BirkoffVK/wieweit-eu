@@ -11,7 +11,7 @@ import { regionName } from "@web/lib/regionen";
 import { rpc, useAdmin } from "@/lib/admin";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
-import { cent, inCent } from "./Erstattungen";
+import { alsEingabe, cent, inCent, ZahlungsAlter } from "./Erstattungen";
 import { Protokoll, aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, tn, textDa } from "@web/lib/texte";
@@ -353,7 +353,7 @@ type LoeschInfo = {
   bestaetigung: string;
   selbst: boolean;
   ist_admin: boolean;
-  abo: { plan: string | null; bis: string; gekuendigt: boolean; paddle_kunde: string | null; paddle_abo: string | null; tage_rest: number; tage_periode: number; preis_cent: number; vorschlag_cent: number } | null;
+  abo: { plan: string | null; bis: string; gekuendigt: boolean; paddle_kunde: string | null; paddle_abo: string | null; tage_rest: number; tage_periode: number; preis_cent: number | null; vorschlag_cent: number | null; waehrung: string | null; bereits_cent: number; zahlung_am?: string | null; zahlart?: string | null } | null;
   paket_rest: number;
 };
 function Loeschen({ k, geloescht }: { k: Karte; geloescht: () => void }) {
@@ -374,19 +374,21 @@ function Loeschen({ k, geloescht }: { k: Karte; geloescht: () => void }) {
     try {
       const x = await rpc<LoeschInfo | null>("admin_loeschen_info", { p_user: k.id });
       setInfo(x);
-      if (x?.abo) setBetrag((x.abo.vorschlag_cent / 100).toFixed(2));
+      if (x?.abo) setBetrag(alsEingabe(x.abo.vorschlag_cent, x.abo.waehrung));
     } catch (e) {
       setMeldung(aktionFehler(e));
     }
   }
   async function loeschen() {
     if (laeuft || !info) return;
+    const betragWert = info.abo ? inCent(betrag, info.abo.waehrung) : null;
+    if (Number.isNaN(betragWert)) return setMeldung(t("admin.app_fehler_erstattung"));
     setLaeuft(true);
     setMeldung(null);
     try {
       await rpc("admin_spieler_loeschen", {
         p_user: k.id, p_bestaetigung: name, p_grund: grund, p_abo_gekuendigt: gekuendigt,
-        p_erstattung_cent: info.abo ? inCent(betrag) : null, p_ref: ref || null, p_notiz: notiz || null,
+        p_erstattung_cent: info.abo ? betragWert : null, p_ref: ref || null, p_notiz: notiz || null,
       });
       geloescht();
     } catch (e) {
@@ -417,11 +419,13 @@ function Loeschen({ k, geloescht }: { k: Karte; geloescht: () => void }) {
             {info.abo
               ? t("admin.app_lo_abo", {
                   plan: t(info.abo.plan === "jahr" ? "admin.app_er_jahr" : "admin.app_er_monat"), bis: tag(info.abo.bis),
-                  rest: info.abo.tage_rest, periode: info.abo.tage_periode, vorschlag: cent(info.abo.vorschlag_cent),
+                  rest: info.abo.tage_rest, periode: info.abo.tage_periode, vorschlag: info.abo.vorschlag_cent === null ? t("admin.app_er_unbekannt") : cent(info.abo.vorschlag_cent, info.abo.waehrung),
                 })
               : t("admin.app_lo_abo_kein")}
           </p>
           {info.abo && <p className="a-leise a-klein">{t("admin.app_lo_paddle", { kunde: info.abo.paddle_kunde ?? "–", abo: info.abo.paddle_abo ?? "–" })}</p>}
+          {info.abo && Number(info.abo.bereits_cent) > 0 && <p className="a-leise a-klein">{t("admin.app_er_bereits", { betrag: cent(info.abo.bereits_cent, info.abo.waehrung) })}</p>}
+          {info.abo && <ZahlungsAlter am={info.abo.zahlung_am} art={info.abo.zahlart} />}
           {Number(info.paket_rest) > 0 && <p className="a-leise a-klein">{t("admin.app_lo_paket", { n: zahl(info.paket_rest) })}</p>}
           <div className="a-filter">
             <label>
@@ -434,7 +438,7 @@ function Loeschen({ k, geloescht }: { k: Karte; geloescht: () => void }) {
             {info.abo && (
               <>
                 <label>
-                  <span>{t("admin.app_lo_betrag")}</span>
+                  <span>{t("admin.app_er_betrag_w", { waehrung: info.abo.waehrung ?? "–" })}</span>
                   <input className="a-schmal" inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} />
                 </label>
                 <label>
@@ -502,12 +506,12 @@ function Aktionen({ k, fertig }: { k: Karte; fertig: () => void }) {
     };
   }, [k.id, stand]);
 
-  async function tun(f: () => Promise<unknown>, ok: string) {
+  async function tun<T>(f: () => Promise<T>, ok: string | ((x: T) => string)) {
     if (laeuft) return;
     setLaeuft(true);
     try {
-      await f();
-      setMeldung({ text: ok });
+      const x = await f();
+      setMeldung({ text: typeof ok === "string" ? ok : ok(x) });
       setNotiz("");
       setStand((n) => n + 1);
       fertig();
@@ -531,7 +535,8 @@ function Aktionen({ k, fertig }: { k: Karte; fertig: () => void }) {
   const dauerText = tage === "" ? t("admin.app_sr_dauerhaft") : tn("admin.app_sr_tage", Number(tage));
   async function sperren() {
     if (!(await frage(t("admin.app_sr_frage", { name: k.name, stufe: stufeText(stufe), dauer: dauerText })))) return;
-    tun(() => rpc("admin_sperre_setzen", { p_user: k.id, p_stufe: stufe, p_grund: grund, p_tage: tage === "" ? null : Number(tage), p_notiz: notiz || null }), t("admin.app_sr_ok"));
+    // 105-02: blokada dulja od 7 dana uz plaćenu pretplatu → stavka povrata (System › povrati)
+    tun(() => rpc<{ erstattung?: "tage" | "rest" | null }>("admin_sperre_setzen", { p_user: k.id, p_stufe: stufe, p_grund: grund, p_tage: tage === "" ? null : Number(tage), p_notiz: notiz || null }), (x) => t(x.erstattung === "tage" ? "admin.app_sr_ok_tage" : x.erstattung ? "admin.app_sr_ok_erstattung" : "admin.app_sr_ok"));
   }
   const aufheben = () => tun(() => rpc("admin_sperre_aufheben", { p_user: k.id, p_notiz: notiz || null }), t("admin.app_sr_aufheben_ok"));
   // izvoz: JSON datoteka u preglednik; baza bilježi da je izvoz napravljen

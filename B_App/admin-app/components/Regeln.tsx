@@ -31,7 +31,7 @@ type Zeile = { key: string; name: string; text: string; wert: string; typ: Einst
 
 // redoslijed skupina kao u maketi (nazivi: admin.es_bereich_<ključ>)
 // 78-01: „betrieb“ – e-poruka o odgovorima (prag, vrijeme)
-const BEREICHE = ["frei", "fenster", "abo", "paket", "gruppe", "duell", "probe", "test", "betrieb"]; // 91-01: „duell“ (Skretnica, teme, red čekanja)
+const BEREICHE = ["frei", "fenster", "abo", "paket", "gruppe", "duell", "probe", "test", "laender", "betrieb"]; // 91-01: „duell“ (Skretnica, teme, red čekanja)
 // brojke Bahnpunkte redom kao u starom adminu (opisi: admin.eb_h_<ključ>)
 const BP = ["fahrt_km_teiler", "ziel", "serie_7", "rakete", "antwort_anerkannt", "duell_sieg", "duell_remis", "duell_niederlage",
   "liga_tagessieg", "gruppe_gespielt", "gruppe_sieg", "gruppe_min_fertig", "gruppe_max_tag", "min_fahrten_tag",

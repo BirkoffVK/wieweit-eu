@@ -82,6 +82,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
     reiter: [
       { href: "/betrieb/zahlen/", text: "admin.app_zahlen" },
       { href: "/betrieb/regeln/", text: "admin.app_regeln" },
+      { href: "/betrieb/recht/", text: "admin.re_tab" }, // 105-01: pravne stranice
       { href: "/betrieb/system/", text: "admin.app_system" },
       { href: "/betrieb/testdaten/", text: "admin.app_testdaten" }, // Č8 Testni podaci
     ],

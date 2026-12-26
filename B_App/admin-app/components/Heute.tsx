@@ -15,6 +15,7 @@ type HeuteDaten = {
   antworten: { offen: number; sicher: number; aelteste: string | null };
   plan_bis: string | null;
   partner_enden: { id: string; name: string; spiel: string; fahrzeug: string; bis: string }[];
+  erklaerungen?: { offen: number; aelteste: string | null }; // 105-10; starija snimka ga nema
   cron: Cron[] | null;
   zahlen: { aktive: number; fahrten: number; duelle: number; antworten: number };
 };
@@ -138,6 +139,14 @@ export default function Heute() {
   const s = semafor(d);
   // zahl: broj (odgovori, dani); 0 dana = „heute“
   const zadaci: { href: string; zahl: number; tage?: boolean; farbe: string; titel: string; info: string }[] = [];
+  if (d.erklaerungen?.offen)
+    zadaci.push({
+      href: "/betrieb/system/#vertraege",
+      zahl: d.erklaerungen.offen,
+      farbe: "rot",
+      titel: t("admin.vt_aufgabe"),
+      info: t("admin.vt_aufgabe_info", { zeit: d.erklaerungen.aelteste ? zeit(d.erklaerungen.aelteste) : "–" }),
+    });
   if (d.antworten.offen > 0)
     zadaci.push({
       href: "/inhalte/antworten/?alle=1", // 73-09: broj = sve otvoreno → popis bez datumskog filtra
