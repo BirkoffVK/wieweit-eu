@@ -50,6 +50,17 @@ export const rpcFuer = (env: DatenEnv): Rpc => async <T>(fn: string, args: Recor
 let VERZIJA: { t: number; d: Record<string, number> } | null = null;
 /** Verzija jednog područja sadržaja (pamti se 30 s u ovom Workeru). */
 export const verzija = async (env: DatenEnv, bereich: string): Promise<number> => (await verzijeLaden(rpcFuer(env)))[bereich] ?? 0;
+let GESPERRT: { v: number; l: string[] } | null = null;
+/** 105-12: zemlje u kojima se igra ne nudi (admin › Regeln, laender_gesperrt); baza se pita samo kad se postavke promijene. */
+export async function gesperrteLaender(env: DatenEnv): Promise<string[]> {
+  try {
+    const v = await verzija(env, "postavke");
+    if (GESPERRT?.v !== v) GESPERRT = { v, l: await rpcFuer(env)<string[]>("laender_gesperrt") };
+  } catch (e) {
+    console.error("laender", e); // baza ne odgovara: vrijedi zadnji poznati popis
+  }
+  return GESPERRT?.l ?? [];
+}
 async function verzijeLaden(rpc: Rpc): Promise<Record<string, number>> {
   if (VERZIJA && Date.now() - VERZIJA.t < 30_000) return VERZIJA.d;
   try {

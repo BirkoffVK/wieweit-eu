@@ -60,6 +60,9 @@ export async function texteVorbereiten(env: DatenEnv, ui = ""): Promise<void> {
   await jezikLaden(env, ui);
 }
 
+// jezik s više varijanti: koja je osnovna kad preglednik traži samo jezik (basis se čita tek s tekstovima jezika)
+const HAUPT: Record<string, string> = { de: "de-DE", en: "en-GB", es: "es-ES", fr: "fr-FR", it: "it-IT", pt: "pt-PT", sq: "sq-AL", sr: "sr-RS" };
+
 let SPRACHE = "de-DE"; // jezik igre (zadano za sve zahtjeve)
 let ZONE = "Europe/Berlin";
 const UI = new AsyncLocalStorage<string>(); // jezik sučelja ovog zahtjeva
@@ -78,6 +81,31 @@ export function uiAusAnfrage(req: Request): string {
 export function uiAusParam(url: URL): string {
   const s = url.searchParams.get("sprache") ?? "";
   return bekannt(s) ? s : "";
+}
+/** 105-12: francuski za Québec (kanadski, inače francuski iz Francuske). */
+export const uiFrancuski = () => (bekannt("fr-CA") ? "fr-CA" : "fr-FR");
+/** Jezici preglednika (Accept-Language), najpoželjniji prvi, malim slovima. */
+export function wunschSprachen(req: Request): string[] {
+  return (req.headers.get("Accept-Language") ?? "")
+    .split(",")
+    .map((x) => {
+      const [tag, ...p] = x.trim().split(";");
+      const q = p.map((s) => s.trim()).find((s) => s.startsWith("q="));
+      return { tag: tag.toLowerCase(), q: q ? Number(q.slice(2)) || 0 : 1 };
+    })
+    .filter((x) => x.tag && x.tag !== "*" && x.q > 0)
+    .sort((a, b) => b.q - a.q)
+    .map((x) => x.tag);
+}
+/** 105-01: jezik sučelja prema pregledniku – ista oznaka, inače osnovni jezik istog naziva (de-LU → de-DE); "" = nijedan poznat. */
+export function uiAusBrowser(req: Request): string {
+  const alle = ["de-DE", ...ALLE.filter((s) => s !== "de-DE")];
+  for (const tag of wunschSprachen(req)) {
+    const gleich = alle.filter((s) => s.split("-")[0] === tag.split("-")[0]);
+    const s = alle.find((x) => x.toLowerCase() === tag) ?? HAUPT[tag.split("-")[0]] ?? gleich[0];
+    if (s && bekannt(s)) return s;
+  }
+  return "";
 }
 /** Obrada zahtjeva s jezikom sučelja (svi t()/tn() unutra koriste taj jezik). */
 export const mitUiSprache = <R>(ui: string, f: () => R): R => UI.run(ui, f);

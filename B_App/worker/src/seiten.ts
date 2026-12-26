@@ -5,6 +5,8 @@ import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i ve
 import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
 import { aktuelleIgra, aktuelleKarta, bahnhofBasis, igraQuery, kartaSprachen, kartaVon, seitenKarta } from "./sprachpfad";
 import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
+import { rechtLinks } from "./recht"; // 105-01
+import { vertragLinks } from "./vertrag"; // 105-10
 
 export type Zelle = number | string;
 export type Histo = { n: number; radar: number; avg: number | null; max: number | null; bins: number[] };
@@ -107,7 +109,7 @@ const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" → ");
 // ---------- okvir stranice ----------
 // Sprint 16 (O1, odluka Kresimira 21. 11. 2026: stranice izgledaju kao igra): isto zaglavlje (marka, navigacija
 // Heute · Freunde · Duell · Reisen – kao Navi.tsx; ?, Konto, zvuk, jezik – kao Teile.tsx Kopf; 27. 11. 2026), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
-type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean; zone?: string };
+type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean; zone?: string; zu?: boolean }; // zu = 105-12: zatvorena zemlja, bez izbornika i poveznica na igru
 // 45-03c (odluka Kresimira 1. 12. 2026): jezik sučelja u zaglavlju umjesto gumba teme (tema je u igri › Fahrgast) – isti izgled kao
 // web/components/SprachKnopf.tsx. Stranice nemaju vezu s profilom: izbor ide u preglednik i kolačić `wieweit_ui` uz oznaku
 // `wieweit:ui_neu` – igra ga pri sljedećem učitavanju upiše u profil (inače bi ga jezik iz profila pregazio).
@@ -139,7 +141,7 @@ const pozadinaJs = () =>
 // 16. 12. 2026: igra kontinenta bez znaka – zastava kontinenta iz karte (KO-EU → EU), kao SpielZnak u igri (ne zastava jezika en-GB → GB)
 const meineJs = () =>
   `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(seitenKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.k||"").indexOf("KO-")===0?x.k.slice(3):(x.s||"").split("-")[1];if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
-const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;location.reload()})})();`;
+const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;/[?&]sprache=/.test(location.search)?location.assign(location.pathname):location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
 const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}})();`; // 90-03: \uD83D\uDD0A vi\u0161e nije u zaglavlju (samo Putnik \u203A Postavke u igri)
@@ -150,6 +152,17 @@ function hreflang(u: Umgebung, pfad: string): string {
   return HREFLANG.map((c) => `<link rel="alternate" hreflang="${c}" href="${esc(`${u.origin}${pfad}`)}">`).join("\n");
 }
 
+const navigacija = () => `<nav class="navi" aria-label="${esc(T("navi.aria"))}">
+    <a href="${start()}"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
+    <a href="${start()}?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
+    <a href="${start()}?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
+    <a href="${start()}?ansicht=lernen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z"/><path fill="var(--gelb)" d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z"/></svg></span><span class="navi-name">${esc(T("navi.lernen"))}</span></a>
+  </nav>
+  <div class="kopf-info">
+    <div class="flaggen" id="meine-spiele" role="group" aria-label="${esc(T("kopf.spiele_aria"))}" hidden></div>
+    <a class="thema hilfe-knopf" href="${start()}?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
+    <a class="thema konto-knopf gast" id="konto-link" href="${start()}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>    ${sprachKnopf()}
+  </div>`;
 export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): string {
   const robots = u.indexieren && k.index ? "index, follow" : "noindex, follow";
   const kanon = `${u.origin}${k.pfad}`;
@@ -200,25 +213,15 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 <script src="/pozadina-zivot.js?v=${daten.version}" defer></script>${/* 17. 12. 2026: ptice, leptiri, šišmiši, padalice, avion – isto kao u igri (web/public) */ ""}
 <header class="kopf">
   <a class="marke" href="${start()}" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span class="marke-name">WieWeit<span class="gelb">?</span><span class="marke-quiz"> – Quiz</span></span></a>
-  <nav class="navi" aria-label="${esc(T("navi.aria"))}">
-    <a href="${start()}"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
-    <a href="${start()}?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
-    <a href="${start()}?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
-    <a href="${start()}?ansicht=lernen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z"/><path fill="var(--gelb)" d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z"/></svg></span><span class="navi-name">${esc(T("navi.lernen"))}</span></a>
-  </nav>
-  <div class="kopf-info">
-    <div class="flaggen" id="meine-spiele" role="group" aria-label="${esc(T("kopf.spiele_aria"))}" hidden></div>
-    <a class="thema hilfe-knopf" href="${start()}?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
-    <a class="thema konto-knopf gast" id="konto-link" href="${start()}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>    ${sprachKnopf()}
-  </div>
+${k.zu ? "" : navigacija()}
 </header>
 <main class="inhalt">
 ${inhalt}
 </main>
-<footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="${bahnhofBasis()}">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
+<footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> ${k.zu ? "" : `<span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="${bahnhofBasis()}">${esc(T("worker.bahnhoefe"))}</a>` })}</span>`}
 <span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span>
-<span class="fuss-recht"><a href="/impressum/">${esc(T("fuss.impressum"))}</a> · <a href="/datenschutz/">${esc(T("fuss.datenschutz"))}</a></span></footer>
-<script>${spracheJs()}${kontoJs()}${meineJs()}</script>
+<span class="fuss-recht">${rechtLinks()} · ${vertragLinks()}</span></footer>
+${k.zu ? "" : `<script>${spracheJs()}${kontoJs()}${meineJs()}</script>`}
 ${cfg}
 ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: u.analyticsToken }))}"></script>` : ""}
 </body>
@@ -507,6 +510,12 @@ export function seiteNichtGefunden(u: Umgebung, pfad: string, text: string): str
   );
 }
 
+/** 105-12: igra se u zemlji posjetitelja ne nudi (uvjeti, točka 15); otkaz, odustanak i pravne stranice ostaju. */
+export function seiteGesperrt(u: Umgebung): string {
+  const titel = T("gesperrt.titel");
+  return rahmen(u, { titel, beschreibung: titel, pfad: "/", index: false, zu: true }, `<section class="kachel"><h1>${esc(titel)}</h1><p>${esc(T("gesperrt.text"))}</p><p>${vertragLinks()}</p></section>`);
+}
+
 // ---------- sitemap i robots ----------
 export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[] }[], bahnhoefe: { id: string; zuletzt: string }[] = [], weitere: string[] = []): string {
   const urls = [
@@ -527,5 +536,9 @@ ${urls.map((x) => `<url><loc>${esc(u.origin + x.loc)}</loc>${"lastmod" in x && x
 }
 
 export function robots(u: Umgebung): string {
-  return u.indexieren ? `User-agent: *\nAllow: /\nSitemap: ${u.origin}/sitemap.xml\n` : `User-agent: *\nDisallow: /\n`;
+  // 24. 12. 2026: i prije otvaranja igre pregled poveznice (slika, naslov) smiju čitati aplikacije za poruke; tražilice i dalje ne (i „noindex“ ostaje)
+  const pregled = ["facebookexternalhit", "WhatsApp", "Twitterbot", "TelegramBot", "LinkedInBot", "Slackbot-LinkExpanding", "Discordbot"];
+  return u.indexieren
+    ? `User-agent: *\nAllow: /\nSitemap: ${u.origin}/sitemap.xml\n`
+    : `${pregled.map((x) => `User-agent: ${x}\n`).join("")}Allow: /\n\nUser-agent: *\nDisallow: /\n`;
 }

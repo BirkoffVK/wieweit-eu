@@ -104,6 +104,38 @@ ${kopfCss}
 .hinweis { border-left: 4px solid var(--gelb); padding: 6px 12px; background: var(--flaeche); border-radius: 0 10px 10px 0; }
 .fuss { max-width: 980px; margin: 0 auto; padding: 24px 16px 28px; color: var(--leise); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; text-align: center; }
 .fuss a { color: inherit; }
+.fuss-recht { width: 100%; line-height: 1.9; }
+/* 105-01: pravne stranice (recht.ts) */
+.recht { overflow-wrap: anywhere; }
+.recht h1 { margin-bottom: 12px; }
+.recht ul, .recht ol { margin: 0 0 10px; padding-left: 1.3rem; }
+.recht li { margin: 0 0 4px; }
+.recht-tab { overflow-x: auto; margin: 0 0 12px; }
+.recht table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.9rem; overflow-wrap: normal; }
+.recht th, .recht td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--linie); font-weight: 400; }
+.recht thead th { font-weight: 600; }
+.recht .preis { font-weight: 700; }
+.recht-wahl { margin: 0 0 10px; }
+.recht-wahl summary { cursor: pointer; padding: 10px 0; }
+.recht-sprachen { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; }
+.recht-sprachen > * { padding: 6px 0; }
+/* 105-10: otkaz i odustanak bez prijave (vertrag.ts) */
+.vertrag form { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.vertrag fieldset { border: 1px solid var(--linie); border-radius: 12px; padding: 8px 14px 12px; margin: 0; min-width: 0; }
+.vertrag legend { font-weight: 600; padding: 0 4px; }
+.vt-wahl { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-height: 40px; }
+.vt-wahl > span { flex: 1; min-width: 0; }
+.vt-wahl input[type="radio"] { width: 20px; height: 20px; accent-color: var(--teal); flex: none; }
+.vt-feld { display: flex; flex-direction: column; gap: 4px; }
+.vt-feld > span { font-weight: 600; font-size: 0.92rem; }
+.vertrag input:not([type="radio"]):not([type="hidden"]), .vertrag select, .vertrag textarea { font: inherit; color: var(--tinte); background: var(--bg); border: 1px solid var(--linie); border-radius: 10px; padding: 10px 12px; width: 100%; }
+.vertrag .vt-wahl input[type="date"] { width: auto; }
+.vt-grund { display: none; margin-top: 6px; }
+.vertrag fieldset:has(input[value="ausserordentlich"]:checked) .vt-grund { display: flex; }
+.vertrag button.knopf { align-self: flex-start; font: inherit; font-weight: 700; cursor: pointer; }
+.vt-beleg { margin: 10px 0 12px; }
+.vt-beleg th { text-align: left; font-weight: 600; padding: 6px 12px 6px 0; vertical-align: top; border-bottom: 1px solid var(--linie); }
+.vt-beleg td, .vt-beleg td:last-child { text-align: left; overflow-wrap: anywhere; }
 .quellen { width: 100%; font-size: 0.7rem; opacity: 0.7; }
 
 /* Deine Fahrt (učitava preglednik, fahrt.js) */
