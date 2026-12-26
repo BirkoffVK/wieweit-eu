@@ -709,9 +709,9 @@ function ergAusZeilen(
   return out;
 }
 
-// Dan zatvoren = nakon zadnje moguće vožnje (start do 23:30 + najviše 45 min → 00:15 sljedećeg dana po zoni igre, 57-09).
+// Dan zatvoren = nakon zadnje moguće vožnje (vožnja započeta prije ponoći smije se predati do 00:30 po zoni igre; 25. 12. 2026, prije 00:15) – isto game_date_open u bazi.
 // 04b (puni popis tek nakon zatvaranja, nurEigene) ukinut u 67-01 (Kresimir 6. 12. 2026) – popis je otvoren odmah nakon vožnje.
-const ABSCHLUSS_MIN = 15;
+const ABSCHLUSS_MIN = 30;
 function zonenMinute(spiel: string): number {
   const p = new Intl.DateTimeFormat("en-GB", { timeZone: zone(spiel), hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(
     new Date()
@@ -735,7 +735,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
   // (kalendar Fahrtenbucha i dalje pokazuje km; ovdje poruka umjesto praznih pitanja)
   if (!zeilen?.length && j.hin_completed_at && t.datum < gestern(t.spiel)) throw new Fehler(410, "details_abgelaufen");
   const pruef = await pruefungenLaden(j.id);
-  const offen = t.datum === heute(t.spiel) && !j.superseded_at; // 04a: kandidat do kraja dana igre
+  const offen = !tagAbgeschlossen(t.datum, t.spiel) && !j.superseded_at; // 04a: kandidat do zatvaranja dana (00:30)
   const voll = tagAbgeschlossen(t.datum, t.spiel); // 45-P4: samo oznaka „endgueltig“
   const hk = hinKontext(t);
   const hinFertig = Date.parse(j.hin_completed_at);
@@ -1520,16 +1520,16 @@ async function aktionKontoLoeschen(uid: string) {
   // 06b: laufendes, nicht gekündigtes Abo → najprije otkazati (inače bi Paddle naplaćivao račun koji više ne postoji)
   const { data: abo, error: e0 } = await admin
     .from("entitlements")
-    .select("id")
+    .select("cancel_at")
     .eq("user_id", uid)
     .eq("entitlement_key", "abo")
     .eq("source", "abo")
     .in("status", ["active", "grace"])
-    .is("cancel_at", null)
-    .gt("ends_at", new Date().toISOString())
-    .limit(1);
+    .gt("ends_at", new Date().toISOString());
   if (e0) throw new Fehler(500, e0.message);
-  if (abo?.length) throw new Fehler(409, "abo_laeuft");
+  if (abo?.some((a) => !a.cancel_at)) throw new Fehler(409, "abo_laeuft");
+  // 105-09 (uvjeti, točka 7): i otkazana pretplata – dok plaćeno razdoblje traje, račun briše samo admin (uz povrat)
+  if (abo?.some((a) => Date.parse(a.cancel_at) > Date.now())) throw new Fehler(409, "abo_bezahlt");
   const { error } = await admin.auth.admin.deleteUser(uid);
   if (error) throw new Fehler(500, error.message);
   return { geloescht: true };

@@ -12,6 +12,8 @@ import { landName } from "@/lib/regionen";
 import { sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 import { otvoren, oznaciVidjen } from "@/lib/carobnjaci";
 import type { SpielInfo } from "@/lib/typen";
+import { SERVER_AKTIV, rechtMerken } from "@/lib/server";
+import { BedingungenSatz } from "./Bedingungen";
 
 export const WILLKOMMEN = "wieweit:willkommen";
 const INTRO = "wieweit:intro:gesehen";
@@ -59,6 +61,12 @@ export function Willkommen() {
       .map(([karta, izbori]) => ({ karta, izbori, naziv: landName(karta) }))
       .sort((a, b) => (a.karta === jetzt ? -1 : b.karta === jetzt ? 1 : a.naziv.localeCompare(b.naziv)));
   }, [offen, igre]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 105-06: uvjeti su prikazani na ovom ekranu – zapiši verziju, jezik i vrijeme
+  const vidi = offen && zemlje.length > 0;
+  useEffect(() => {
+    if (vidi && SERVER_AKTIV) rechtMerken("gezeigt").catch(() => {});
+  }, [vidi]);
 
   if (!offen || !zemlje.length) return null;
   const odabrana = zemlje.find((z) => z.karta === zemlja);
@@ -122,6 +130,7 @@ export function Willkommen() {
             </button>
           </>
         )}
+        <BedingungenSatz />
       </section>
     </div>,
     document.body

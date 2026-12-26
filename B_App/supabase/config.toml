@@ -10,3 +10,7 @@ verify_jwt = false
 # Sprint 06b: webhook Paddlea – bez JWT-a, provjera potpisa (PADDLE_WEBHOOK_SECRET) u samoj funkciji.
 [functions.paddle]
 verify_jwt = false
+
+# Sprint 105-10: otkaz i odustanak bez prijave – poziva Worker; ograničenja su u funkciji i u bazi (vertrag_neu).
+[functions.vertrag]
+verify_jwt = false

@@ -15,6 +15,7 @@ import { LigaAntwortenListe, LigaKarte, LigaKopf, LigaStatistikTab, useLigaTag }
 import { GruppenTab } from "./Gruppe";
 import { PfadZeile, type PfadSchritt } from "./Pfad";
 import { Fragment, useCallback, useEffect, useState } from "react";
+import { ABO_EVENT } from "@/lib/abo";
 import { Fuss, Kopf } from "./Teile";
 import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { DuellAnsicht, DuellTeil, useMeineDuelle } from "./Duell";
@@ -36,6 +37,7 @@ import {
   meineLigenHeute,
   type LigaHeute,
   ligaVerlassen,
+  ligaEntfernte,
   ligaVerwalten,
   meineLigen,
   meineMitspieler,
@@ -583,6 +585,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [ok, setOk] = useState<string | null>(null);
   const [frage, setFrage] = useState<null | "verlassen" | "link" | { entfernen: string; name: string }>(null);
   const [umbenennen, setUmbenennen] = useState<string | null>(null);
+  const [entfernte, setEntfernte] = useState<{ user: string; name: string }[]>([]); // 25. 12. 2026: samo organizator
   // Sprint 37-02: kartice Heute | Monat | Statistik (Monat = mjesečna tablica Bahnpunkte iz Sprinta 20)
   const [ansicht, setAnsicht] = useState<"heute" | "monat" | "statistik" | "gruppe">("heute"); // Sprint 37-05: + Gruppe
   const [antwortenOffen, setAntwortenOffen] = useState<string | null>(null); // dopuna 5: čiji su odgovori rasklopljeni
@@ -602,8 +605,18 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
         .catch((e) => setMeldung(text(e))),
     [liga.id]
   );
+  const entfernteLaden = useCallback(() => {
+    if (liga.rolle !== "besitzer") return Promise.resolve();
+    return ligaEntfernte(liga.id)
+      .then((x) => setEntfernte(x ?? []))
+      .catch(() => {});
+  }, [liga.id, liga.rolle]);
+  useEffect(() => void entfernteLaden(), [entfernteLaden]);
   useEffect(() => {
     laden();
+    const neu = () => void laden(); // 105-11: Abo promijenjen – stariji dani otključani / zaključani
+    window.addEventListener(ABO_EVENT, neu);
+    return () => window.removeEventListener(ABO_EVENT, neu);
   }, [laden]);
 
   // Sprint 29 (J8/L1): prije prve pozivnice nadimak – pozivnica nosi ime, ne broj
@@ -650,6 +663,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
       if (danach) setOk(danach);
       await geaendert();
       await laden(datum, spiel);
+      await entfernteLaden();
     } catch (e) {
       setMeldung(text(e));
     }
@@ -875,6 +889,21 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
               <button className="knopf haupt">{t("allgemein.speichern")}</button>
             </form>
           )}
+        </>
+      )}
+      {besitzer && entfernte.length > 0 && (
+        <>
+          <h3 className="abschnitt-titel">{t("ligen.entfernte")}</h3>
+          <ul className="liga-entfernte">
+            {entfernte.map((x) => (
+              <li key={x.user}>
+                <span>{x.name}</span>
+                <button className="knopf klein" onClick={() => aktion(() => ligaVerwalten(liga.id, "zulassen", x.user))}>
+                  {t("ligen.wieder_zulassen")}
+                </button>
+              </li>
+            ))}
+          </ul>
         </>
       )}
       <button className="knopf klein" onClick={() => setFrage("verlassen")}>

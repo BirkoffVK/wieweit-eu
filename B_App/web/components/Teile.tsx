@@ -45,6 +45,8 @@ export function SpielFlaggen() {
   }, []);
   const meine = meineSpiele();
   const alle = alleSpiele();
+  // 24. 12. 2026 (Kresimir): u izborniku samo nacionalne igre – KO i IR slijede iz izabrane zemlje i ne biraju se izravno
+  const zemlje = alle.filter((s) => (s.razina ?? "nac") === "nac");
   // 90-15: moje igre i za zaglavlje stranica Workera (Reisen, kolodvori) – samo pohrana preglednika, Worker profil ne čita
   const zaWorker = JSON.stringify(meine.map((s) => ({ p: s.pfad, k: s.karta, s: s.sprache, z: s.znak, n: ligaName(s) })));
   useEffect(() => {
@@ -71,12 +73,12 @@ export function SpielFlaggen() {
           </button>
         );
       })}
-      {alle.length > meine.length && <SpieleMenue alle={alle} />}
+      {zemlje.length > 1 && <SpieleMenue alle={zemlje} />}
     </div>
   );
 }
 
-// 17. 12. 2026 (Kresimir): izbornik svih igara sa znakom igre (IR i zajedničke imaju sliku, ne emoji) – <select> ne može prikazati sliku,
+// 17. 12. 2026 (Kresimir): izbornik igara sa znakom igre (od 24. 12. samo nacionalne) – <select> ne može prikazati sliku,
 // pa vlastiti popis: iste skupine kao SpielOptionen; Esc / dodir izvan zatvara, strelice gore-dolje kroz stavke
 function SpieleMenue({ alle }: { alle: SpielInfo[] }) {
   const [offen, setOffen] = useState(false);
@@ -213,15 +215,31 @@ function FussWerben() {
   );
 }
 
+/** 105-02: uvjeti, povrat i cijene uz gumbe za kupnju i uz pretplatu – nova kartica, igra ostaje otvorena */
+export function AboRecht() {
+  return (
+    <p className="leise klein abo-recht">
+      <a href="/terms/" target="_blank" rel="noopener">{t("fuss.nutzung")}</a> · <a href="/refunds/" target="_blank" rel="noopener">{t("fuss.erstattung")}</a>
+      {" · "}
+      <a href="/pricing/" target="_blank" rel="noopener">{t("fuss.preise")}</a>
+    </p>
+  );
+}
+
 export function Fuss() {
   return (
     <footer className="fuss">
       <img src="/dabrory-d.svg" alt="" width={26} height={21} /> {/* novi Dabrory „D“ (studio) */}
       <span>{t("fuss.ein_spiel_von")}</span>
       <span className="quellen">{t("fuss.quellen")}</span>
-      {/* 26. 11. 2026 (odluka Kresimira): Impressum i Datenschutz u podnožju (zasad stranice s privremenim tekstom) */}
+      {/* 105-01: pravne stranice daje Worker iz baze (worker/src/recht.ts) */}
       <span className="fuss-recht">
-        <a href="/impressum/">{t("fuss.impressum")}</a> · <a href="/datenschutz/">{t("fuss.datenschutz")}</a>
+        <a href="/impressum/">{t("fuss.impressum")}</a> · <a href="/terms/">{t("fuss.nutzung")}</a> · <a href="/privacy/">{t("fuss.datenschutz")}</a>
+        {" · "}
+        <a href="/refunds/">{t("fuss.erstattung")}</a> · <a href="/pricing/">{t("fuss.preise")}</a>
+        {/* 105-10: otkaz i odustanak bez prijave (worker/src/vertrag.ts) */}
+        {" · "}
+        <a href="/cancel/">{t("vertrag.link_k")}</a> · <a href="/withdraw/">{t("abo.widerrufen")}</a>
         <FussWerben />
       </span>
     </footer>

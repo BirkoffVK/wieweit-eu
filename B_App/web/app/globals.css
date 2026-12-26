@@ -478,6 +478,11 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .konto-hinweis-hg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--overlay); }
 .konto-hinweis { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--sp-4); padding: 18px; border-radius: var(--r-l); background: var(--flaeche); border: 1px solid var(--linie); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
 .konto-hinweis p { margin: 0; line-height: 1.45; }
+.konto-hinweis h2 { margin: 0; }
+.ab16 { display: flex; flex-direction: column; gap: var(--sp-1); margin: var(--sp-2) 0; }
+.ab16 label { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); cursor: pointer; }
+.ab16 input { width: 22px; height: 22px; flex: none; margin: 0; }
+.ab16 p { margin: 0; }
 /* Fahrgast (02e) */
 .fg-name { margin: 0; font-size: var(--fs-xl); font-weight: 700; overflow-wrap: anywhere; }
 .fg-feld { display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -639,6 +644,15 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* Sprint 25-0: gumb „Mit Google anmelden“ – Googleova neutralna tema (podloga #F2F2F2, tekst #1F1F1F), službeni znak 40 × 40 px */
 .google-knopf { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); width: 100%; min-height: 48px; padding: 4px 16px 4px 4px; background: #F2F2F2; color: #1F1F1F; border-color: #F2F2F2; }
 .google-knopf img { width: 40px; height: 40px; flex: none; }
+/* Prijava s Appleom (24. 12. 2026) – Appleova pravila za vlastiti gumb: crn s bijelim znakom (u tamnoj temi bijel s crnim), sistemski font,
+   visina gumba = 233 % veličine slova (44 px → 19 px), znak visok kao gumb, znak i natpis zajedno u sredini; razmak je u datoteci znaka.
+   Na uskom zaslonu slova se smanjuju da dugi prijevod stane u jedan red. */
+.apple-knopf { display: flex; align-items: center; justify-content: center; gap: 0; width: 100%; height: 44px; min-height: 44px; padding: 0 12px 0 4px; background: #000; color: #fff; border-color: #000; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; font-weight: 500; font-size: clamp(14px, 4.9vw, 19px); line-height: 1; white-space: nowrap; overflow: hidden; }
+.apple-knopf img { width: auto; height: 100%; flex: none; }
+.apple-knopf .apple-dunkel { display: none; }
+[data-theme="dunkel"] .apple-knopf { background: #fff; color: #000; border-color: #fff; }
+[data-theme="dunkel"] .apple-knopf .apple-hell { display: none; }
+[data-theme="dunkel"] .apple-knopf .apple-dunkel { display: block; }
 .konto-trenner { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--linie); }
 .konto-label { flex-basis: 100%; font-size: var(--fs-s); font-weight: 600; color: var(--leise); }
 [id^="fg-"] { scroll-margin-top: 12px; }
@@ -809,6 +823,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .liga-tag-nav { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); margin: 4px 0; }
 .liga-tag-nav button { min-width: 44px; min-height: 44px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: var(--r-pill); font: inherit; cursor: pointer; }
 .lt-strecke { white-space: normal; }
+.liga-entfernte { list-style: none; margin: 0 0 12px; padding: 0; }
+.liga-entfernte li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 6px 0; border-bottom: 1px solid var(--linie); }
 /* L5: pitanje za uklanjanje unutar retka člana */
 .liga-tabelle li .lt-frage { grid-column: 1 / -1; margin: 6px 0 0; min-width: 0; max-width: 100%; overflow: hidden; } /* 27. 11.: grid-dijete s nowrap tekstom širilo je redak preko kartice (Android) */
 /* M5: duga imena kolodvora u izboru Tagesdreiecka */
@@ -987,7 +1003,9 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 :root { --gruen-knopf: #1F7A47; --gruen-knopf-text: #fff; }
 [data-theme="dunkel"] { --gruen-knopf: #4CC07F; --gruen-knopf-text: #111; }
 .konto-dialog .knopf { width: 100%; margin: 0; min-height: var(--tap); }
-.konto-dialog .abo-preise { flex-wrap: nowrap; }
+/* Sprint 104-07: dva jednaka gumba u redu; dulja cijena („$59.98 + tax“) na uskom ekranu ide u svoj red */
+.konto-dialog .abo-preise { flex-wrap: wrap; }
+.konto-dialog .abo-preise .knopf { flex: 1 1 0; width: auto; min-width: max-content; }
 .knopf.gruen { background: var(--gruen-knopf); border-color: var(--gruen-knopf); color: var(--gruen-knopf-text); }
 .abo-status { margin: 0; }
 
@@ -1801,9 +1819,24 @@ button.st-k-knopf { cursor: pointer; }
 .lernen-punkt { position: relative; z-index: 1; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--flaeche); border: 2px solid var(--linie); font-size: 15px; }
 .lernen-strecke li.fertig .lernen-punkt { background: var(--tinte); color: var(--bg); border-color: var(--tinte); }
 .lernen-strecke li.aktuell .lernen-punkt { border-color: var(--tinte); }
-.lernen-strecke li.zu { opacity: .6; }
+.lernen-strecke li.zu .lernen-halt, .lernen-strecke li.zu > span { opacity: .6; }
+/* 25. 12. 2026: bez pretplate – lokot otvara ponudu, rečenica što je besplatno */
+.lernen-schloss { padding: 0; cursor: pointer; }
+.lernen-schloss::after { content: ""; position: absolute; inset: -9px; }
+.lernen-abo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.lernen-abo p { flex: 1 1 200px; margin: 0; }
 .lernen-fortschritt { height: 6px; border-radius: var(--r-xs); background: var(--linie); overflow: hidden; }
-.lernen-fortschritt span { display: block; height: 100%; background: var(--tinte); transition: width .3s; }
+.lernen-fortschritt span { display: block; height: 100%; min-width: 6px; background: var(--lernen-farbe, var(--tinte)); transition: width .3s; }
+.lernen-fortschritt-zeile { display: flex; align-items: center; gap: var(--sp-2); }
+.lernen-fortschritt-zeile .lernen-fortschritt { flex: 1; }
+.lernen-fortschritt-zeile b { min-width: 3em; text-align: end; }
+.lernen-fortschritt-zeile.ampel .lernen-fortschritt { height: 12px; border-radius: 999px; }
+.lernen-fortschritt-zeile.ampel .lernen-fortschritt span { background: var(--ampel); border-radius: 999px; min-width: 12px; }
+.ampel.s1 { --ampel: #d7263d; }
+.ampel.s2 { --ampel: #e8590c; }
+.ampel.s3 { --ampel: #f08c00; }
+.ampel.s4 { --ampel: #f2c200; }
+.ampel.s5 { --ampel: #2f9e44; }
 .lernen-ende { display: flex; flex-direction: column; gap: var(--sp-2); }
 .lernen-ende h2, .lernen-ende p { margin: 0; }
 .lernen-linie-marke { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: var(--r-s); background: var(--lernen-farbe, var(--tinte)) /* 72-07: bez pozadine bijela slova na bijelom u popisu linija */; color: var(--auf-farbe); font-weight: 800; font-size: var(--fs-s); }
@@ -1871,6 +1904,7 @@ button.st-k-knopf { cursor: pointer; }
 .lernen-linie-stand { display: flex; flex-direction: column; gap: var(--sp-2); }
 .lernen-linie-stand .lernen-fortschritt span { background: var(--lernen-farbe, var(--tinte)); }
 .lernen-linie-karte .knopf { width: 100%; margin: 0; }
+.lernen-strecke .lernen-halt { flex: 1; min-width: 0; }
 .lernen-halt { display: flex; flex-direction: column; gap: 1px; }
 .lernen-strecke li { padding: 6px 0; }
 /* Sprint 52 (2. 12. 2026): stupnjevi riječi, popis riječi stanice, Kontrolni kolodvor */
@@ -1879,6 +1913,7 @@ button.st-k-knopf { cursor: pointer; }
 .lernen-woerter-knopf { background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; color: inherit; }
 .lernen-woerter { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: var(--sp-1); }
 .lernen-woerter li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); align-items: center; font-size: var(--fs-s); }
+.lernen-woerter li::before { content: none; } /* crta stanica ne ide preko popisa riječi */
 .lernen-punkte { display: inline-flex; gap: 3px; }
 .lernen-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--linie); }
 .lernen-punkte i.an { background: var(--lernen-farbe, var(--tinte)); }

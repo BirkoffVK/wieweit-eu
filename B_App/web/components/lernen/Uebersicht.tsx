@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { Tipp } from "../Tipp";
 import { Kachel } from "../ui/Kachel";
-import { ZAHLEN_LINIE, ZAHLEN_STATIONEN } from "@/lib/zahlen";
+import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, ZAHL_FERTIG } from "@/lib/zahlen";
+import { prozText } from "@/lib/spieldaten";
 import { sprachName, t } from "@/lib/texte";
 import { flagge } from "@/lib/liga";
 import {
-  PROBE_STATIONEN,
   SAVLADANO,
   aktuelleStation,
+  fortschritt,
+  prozentAus,
   savladano,
   serie,
   stationFertig,
@@ -25,7 +27,20 @@ import {
 import { stanicaIme, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
 import type { LernKartaIgra } from "./LernKartaFeld";
 import { WortListe } from "./WortListe";
+import { AboHinweis, Schloss } from "./AboHinweis";
 import { ZahlenStrecke } from "./ZahlenStrecke";
+
+// traka napretka s postotkom (linija i stanica); stanica u bojama semafora 96-08, po 20 % za svaku
+function Fortschritt({ p, ampel = false }: { p: number; ampel?: boolean }) {
+  return (
+    <span className={`lernen-fortschritt-zeile${ampel ? ` ampel s${Math.max(1, Math.floor(p / 20))}` : ""}`}>
+      <span className="lernen-fortschritt" aria-hidden>
+        {p > 0 && <span style={{ width: `${p}%` }} />}
+      </span>
+      <b className="klein">{prozText(p)}</b>
+    </span>
+  );
+}
 
 export function Uebersicht({
   daten,
@@ -62,7 +77,7 @@ export function Uebersicht({
   zielSetzen: (z: Sprache) => void;
   sprachen: Sprache[]; // 79: jezici Lernena iz baze
   zahlenOk: boolean; // 79: linija Brojevi samo za jezike s brojevima riječima
-  offen: (s: LernStation) => boolean;
+  offen: (linie: string, nr: number) => boolean;
   abo: boolean | null;
   starten: () => void;
   kontrolleStarten: (zone: string) => void;
@@ -82,7 +97,8 @@ export function Uebersicht({
   const fertig = alle.filter((k) => savladano(stand, k)).length;
   const akt = aktuelleStation(daten, stand, linie);
   const zAkt = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? null;
-  const gesperrt = istZahlen ? !!zAkt && zAkt.nr > PROBE_STATIONEN && !abo : !!akt && !offen(akt);
+  const gesperrt = istZahlen ? !!zAkt && !offen(linie, zAkt.nr) : !!akt && !offen(linie, akt.nr);
+  const zu = (l: string, nr: number) => abo === false && !offen(l, nr); // lokot tek kad se zna da pretplate nema
   // 94-07: ime s karte jezika – vidljivo za osvojene i stanicu na redu (kao na karti), inače „?“
   const ime = (s: LernStation) => stanicaIme(karta, s, stationFertig(stand, s) || s.id === akt?.id);
   const zonen = [...new Set(stationen.map((s) => s.zone))];
@@ -101,6 +117,11 @@ export function Uebersicht({
   const farbe = istZahlen ? ZAHLEN_FARBE : linienFarbe(linie);
   const lFertig = stationen.filter((s) => stationFertig(stand, s)).length;
   const zFertig = ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length;
+  // 24. 12. 2026 (Kresimir): traka pokazuje svaki osvojeni stupanj, ne samo osvojene stanice
+  const zUdio = (id: string) => (zahlFertig(stand, id) ? 1 : Math.min(0.99, (stand.z?.[id]?.r ?? 0) / ZAHL_FERTIG.richtig));
+  const lProzent = istZahlen
+    ? prozentAus(ZAHLEN_STATIONEN.reduce((z, x) => z + zUdio(x.id), 0) / ZAHLEN_STATIONEN.length)
+    : fortschritt(stand, stationen.flatMap((s) => s.kods));
   return (
     <>
       <p className="leise">
@@ -142,6 +163,7 @@ export function Uebersicht({
           </select>
         </label>
       </div>
+      {menu && abo === false && <AboHinweis />}
       {menu ? (
         <ul className="lernen-linien-menu">
           {zahlenOk && (
@@ -151,6 +173,7 @@ export function Uebersicht({
                 123
               </span>
               <b>{t("lernen.linie_zahlen")}</b>
+              {zu(ZAHLEN_LINIE, 1) && <span aria-hidden>🔒</span>}
               <span className="leise klein">
                 {zFertig}/{ZAHLEN_STATIONEN.length}
               </span>
@@ -166,6 +189,7 @@ export function Uebersicht({
                     {Number(l.id)}
                   </span>
                   <b>{LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id}</b>
+                  {zu(l.id, 1) && <span aria-hidden>🔒</span>}
                   <span className="leise klein">
                     {sl.filter((x) => stationFertig(stand, x)).length}/{sl.length}
                   </span>
@@ -217,21 +241,16 @@ export function Uebersicht({
                       von: stationen.length,
                     })}
               </span>
-              <div className="lernen-fortschritt">
-                <span
-                  style={{
-                    width: `${(istZahlen ? zFertig / ZAHLEN_STATIONEN.length : lFertig / Math.max(1, stationen.length)) * 100}%`,
-                  }}
-                />
-              </div>
+              <Fortschritt p={lProzent} />
             </div>
             {gesperrt ? (
-              <p className="meldung">{abo === null ? t("allgemein.laedt") : t("lernen.abo_noetig", { n: PROBE_STATIONEN })}</p>
+              abo === null && <p className="leise">{t("allgemein.laedt")}</p>
             ) : (
               <button className="knopf haupt gross" onClick={starten}>
                 {!istZahlen && aktName ? t("lernen.fahrt_nach", { ort: aktName }) : t("lernen.fahrt_starten")}
               </button>
             )}
+            {abo === false && <AboHinweis />}
           </div>
           <div className="kacheln lernen-zahlen">
             <Kachel
@@ -245,7 +264,7 @@ export function Uebersicht({
             <Kachel wert={serie(stand)} text={t("lernen.serie")} />
             <Kachel wert={stand.fahrten ?? 0} text={t("lernen.fahrten")} />
           </div>
-          {istZahlen && <ZahlenStrecke stand={stand} akt={zAkt} abo={abo} />}
+          {istZahlen && <ZahlenStrecke stand={stand} akt={zAkt} zu={(nr) => zu(ZAHLEN_LINIE, nr)} />}
           {!istZahlen &&
             zonen.map((zone) => {
               const auf = zoneAuf(zone);
@@ -272,21 +291,21 @@ export function Uebersicht({
                         .filter((s) => s.zone === zone)
                         .map((s) => {
                           const n = s.kods.filter((k) => savladano(stand, k)).length;
-                          // 96-08: stupanj stanice = najniži stupanj njezinih riječi (5/5 = sve savladano = usvojena), boje semafora
-                          const stupanj = s.kods.length ? Math.min(...s.kods.map((k) => Math.min(stand.w[k]?.k ?? 0, SAVLADANO))) : 0;
-                          const zu = !offen(s);
-                          const status = s.id === zug?.id ? "aktuell" : stationFertig(stand, s) ? "fertig" : zu ? "zu" : "";
+                          const gesperrtS = zu(linie, s.nr);
+                          const status = stationFertig(stand, s) ? "fertig" : gesperrtS ? "zu" : s.id === zug?.id ? "aktuell" : "";
                           const auf = offeneStation === s.id;
                           return (
                             <li key={s.id} className={status}>
-                              <span className="lernen-punkt" aria-hidden>
-                                {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : zu ? "🔒" : ""}
-                              </span>
+                              {status === "zu" ? (
+                                <Schloss />
+                              ) : (
+                                <span className="lernen-punkt" aria-hidden>
+                                  {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : ""}
+                                </span>
+                              )}
                               <span className="lernen-halt">
                                 {ime(s)}
-                                <span className={`lernen-stupanj s${stupanj}`} aria-label={t("lernen.stupanj_aria", { n: stupanj, von: SAVLADANO })}>
-                                  {stupanj}/{SAVLADANO}
-                                </span>
+                                <Fortschritt p={fortschritt(stand, s.kods)} ampel />
                                 <button className="lernen-woerter-knopf leise klein" aria-expanded={auf} onClick={() => setOffeneStation(auf ? null : s.id)}>
                                   {t("lernen.station_stand", {
                                     n,

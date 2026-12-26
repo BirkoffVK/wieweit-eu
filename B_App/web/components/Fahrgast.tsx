@@ -8,12 +8,13 @@
 //   u lokalnom prototipu (bez servera) statistika iz preglednika; gumb „So funktioniert's“
 import { Tipp } from "./Tipp";
 import { PfadZeile } from "./Pfad";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
 import { KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoDialogWunschHolen } from "./Konto";
 import { MehrTeil, RegelnKnopf, StatistikTeil } from "./Ansichten";
 import { type FahrtbuchZeile } from "./Fahrtenbuch";
-import { AboTeil } from "./Abo";
+import { AboTeil, paddlePortal } from "./Abo";
+import { KASSE_EVENT } from "@/lib/abo";
 import { erfolgeOeffnen } from "./Erfolge";
 import { FahrgastFahrscheine } from "./Fahrscheine";
 import { statistikOeffnen } from "./Statistik";
@@ -726,17 +727,30 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   // Sprint 32 (N3): prije brisanja reći što biva s Aboom i s ligama koje igrač organizira – kako poslužitelj stvarno radi
-  // (laufendes Abo: brisanje se odbija dok se ne otkaže; vlastite Freundesligen: organizacija ide sljedećem članu)
-  const [folgen, setFolgen] = useState<{ abo: boolean; ligen: number } | null>(null);
-  useEffect(() => {
-    if (!frage) return;
-    Promise.all([meinStatus().catch(() => null), meineLigen().catch(() => null)]).then(([st, l]) =>
+  // (vlastite Freundesligen: organizacija ide sljedećem članu)
+  // 105-09 (uvjeti, točka 7): platitelj ne može izbrisati račun dok plaćeno razdoblje traje – najprije otkaz, ranije samo e-poštom
+  const [folgen, setFolgen] = useState<{ abo: boolean; bezahltBis: string | null; ligen: number } | null>(null);
+  const folgenLaden = useCallback(() => {
+    void Promise.all([meinStatus().catch(() => null), meineLigen().catch(() => null)]).then(([st, l]) =>
       setFolgen({
         abo: !!st?.abo?.aktiv && st.abo.quelle === "abo" && !st.abo.gekuendigt_zum,
+        bezahltBis: st?.abo?.bezahlt_bis && Date.parse(st.abo.bezahlt_bis) > Date.now() ? st.abo.bezahlt_bis : null,
         ligen: l?.ligen.filter((x) => x.rolle === "besitzer").length ?? 0,
       })
     );
-  }, [frage]);
+  }, []);
+  useEffect(() => {
+    if (frage) folgenLaden();
+  }, [frage, folgenLaden]);
+
+  async function kuendigen() {
+    setMeldung(null);
+    try {
+      await paddlePortal("kuendigen", folgenLaden);
+    } catch (e) {
+      setMeldung(text(e));
+    }
+  }
 
   async function herunterladen() {
     setLaeuft(true);
@@ -790,13 +804,29 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
               {was} …
             </button>
           </div>
+        ) : folgen?.abo || folgen?.bezahltBis ? (
+          <div className="fg-loeschen fg-daten-gefahr">
+            {folgen.abo && <p>{t("daten.abo_zuerst")}</p>}
+            {folgen.bezahltBis && (
+              <p>{t("daten.abo_bezahlt", { bis: fmtDatum(folgen.bezahltBis, { day: "numeric", month: "long", year: "numeric" }) })}</p>
+            )}
+            <div className="zeile">
+              <button className="knopf" type="button" onClick={() => setFrage(false)}>
+                {t("allgemein.abbrechen")}
+              </button>
+              {folgen.abo && (
+                <button className="knopf gruen" type="button" onClick={kuendigen}>
+                  {t("abo.kuendigen")}
+                </button>
+              )}
+            </div>
+          </div>
         ) : (
           <div className="fg-loeschen fg-daten-gefahr">
             <p>
               {tx(anonym ? "daten.wirklich_profil" : "daten.wirklich_konto", { frage: <b key="f">{t("daten.wirklich_loeschen")}</b> })}
               
             </p>
-            {folgen?.abo && <p className="meldung klein">{t("daten.abo_zuerst")}</p>}
             {folgen && folgen.ligen > 0 && (
               <p className="leise klein">
                 {tn("daten.ligen_gehen", folgen.ligen)}
@@ -806,7 +836,7 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
               <button className="knopf" type="button" disabled={laeuft} onClick={() => setFrage(false)}>
                 {t("allgemein.abbrechen")}
               </button>
-              <button className="knopf gefahr" type="button" disabled={laeuft} onClick={loeschen}>
+              <button className="knopf gefahr" type="button" disabled={laeuft || !folgen} onClick={loeschen}>
                 {laeuft ? "…" : t("daten.endgueltig_loeschen")}
               </button>
             </div>
@@ -822,16 +852,37 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
 // Zahlung & Rechnungen), Meine Daten herunterladen, brisanje. Zatvara se s ✕, Esc ili dodirom izvan okvira.
 function KontoDialog({ anonym, zu }: { anonym: boolean; zu: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const kasse = useRef(false);
   useEffect(() => {
-    const d = ref.current;
-    if (d && !d.open) d.showModal();
+    const auf = () => {
+      kasse.current = false;
+      const d = ref.current;
+      if (d && !d.open) d.showModal();
+    };
+    // Test 24. 12. 2026 (Kresimir): modalni dijalog je iznad svega i blokira Paddle – dok je naplata otvorena sklanja se (ostaje
+    // učitan, da ne izgubi čekanje na Abo), a nakon nje se vraća i pokazuje stanje
+    const beiKasse = (e: Event) => {
+      if (!(e as CustomEvent<boolean>).detail) return void (kasse.current && auf());
+      if (!ref.current?.open) return;
+      kasse.current = true;
+      ref.current.close();
+    };
+    auf();
+    window.addEventListener(KASSE_EVENT, beiKasse);
+    window.addEventListener(KONTO_DIALOG_EVENT, auf);
+    return () => {
+      window.removeEventListener(KASSE_EVENT, beiKasse);
+      window.removeEventListener(KONTO_DIALOG_EVENT, auf);
+    };
   }, []);
   return (
     <dialog
       ref={ref}
       className="konto-dialog"
       aria-labelledby="konto-dialog-titel"
-      onClose={zu}
+      onClose={() => {
+        if (!kasse.current) zu();
+      }}
       onClick={(e) => {
         if (e.target === ref.current) ref.current?.close();
       }}

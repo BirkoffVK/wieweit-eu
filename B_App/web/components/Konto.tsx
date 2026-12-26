@@ -4,10 +4,11 @@
 // Bez prijave igra se anonimno na ovom uređaju; s računom su službene vožnje na svim uređajima.
 import { IconKonto } from "./Icons";
 import { useEffect, useState } from "react";
-import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthRueckkehr, oauthStarten, type CodeArt, type Konto } from "@/lib/server";
+import { SERVER_AKTIV, ab16Merken, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthAnbieter, oauthRueckkehr, oauthStarten, type CodeArt, type Konto, type OAuthAnbieter } from "@/lib/server";
 
 import { t, tn, tx, type TextKey } from "@/lib/texte";
 import { useVersionSperre } from "@/lib/version";
+import { Ab16 } from "./Bedingungen";
 import { carobnjakStarten, carobnjaciPopis } from "./Vodic";
 import type { CarobnjakId } from "@/lib/carobnjaci";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -18,6 +19,11 @@ const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|
 const googleMoeglich = () => typeof navigator !== "undefined" && !IN_APP.test(navigator.userAgent);
 // službeni Googleov znak (preuzeo Kresimir s developers.google.com/identity/branding-guidelines), datoteka se ne mijenja
 const GOOGLE_ZEICHEN = `${process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? ""}/anmelden/google-g.png`;
+// Prijava s Appleom (24. 12. 2026): Appleov znak je, kao Googleov, iznimka od pravila „bez tuđih marki“ – samo službene, nepromijenjene
+// datoteke iz Appleova paketa „Logo-Sign-in-with-Apple“ (preuzeo Kresimir 24. 12. 2026): znak za gumbe s tekstom
+// „Left White Logo Medium“ za crni gumb i „Left Black Logo Medium“ za bijeli gumb u tamnoj temi (31 × 44, razmak je u datoteci).
+// Ne crtati i ne mijenjati. Appleova pravila: visina gumba = 233 % veličine slova, sistemski font, znak visok kao gumb.
+const APPLE_ZEICHEN = (boja: "white" | "black") => `${process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? ""}/anmelden/apple-logo-${boja}.svg`;
 
 // Obavijest nakon prijave na postojeći račun (18. 11. 2026, odluka Kresimira): stranica se osvježi odmah,
 // a poruka ostaje u prozoru dok je igrač ne zatvori (OK) – ne nestaje sama. Sprema se u sessionStorage prije
@@ -209,11 +215,11 @@ export function KontoHinweis() {
         .then((stand) => {
           const neu: HinweisTeil[] | null =
             stand === "verbunden"
-              ? [{ k: "konto.google_verbunden" }]
+              ? [{ k: oauthAnbieter() === "apple" ? "konto.apple_verbunden" : "konto.google_verbunden" }]
               : stand === "angemeldet"
                 ? anmeldeHinweisTeile(null)
                 : stand === "fehler"
-                  ? [{ k: "konto.google_fehler" }]
+                  ? [{ k: oauthAnbieter() === "apple" ? "konto.apple_fehler" : "konto.google_fehler" }]
                   : null;
           if (!neu) return;
           hinweisMerken(neu);
@@ -249,6 +255,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [art, setArt] = useState<CodeArt | null>(null);
+  const [ab16, setAb16] = useState(false); // 105-06: račun tek od 16 godina – bez kvačice nema ni koda ni Googlea / Applea
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [fertig, setFertig] = useState<string | null>(null);
@@ -261,7 +268,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
       .catch(() => setKonto(null));
   }, []);
 
-  // Test 24. 11. 2026: povratak s Googlea tipkom „natrag“ – gumbi opet uključeni (vidi mitGoogle)
+  // Test 24. 11. 2026: povratak s Googlea tipkom „natrag“ – gumbi opet uključeni (vidi mitOAuth)
   useEffect(() => {
     const zurueck = () => setLaeuft(false);
     const sichtbar = () => document.visibilityState === "visible" && setLaeuft(false);
@@ -284,10 +291,12 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   async function senden(ev?: React.FormEvent) {
     ev?.preventDefault();
     const e = email.trim().toLowerCase();
+    if (!ab16) return;
     if (!EMAIL.test(e)) return setMeldung(t("konto.email_ungueltig"));
     setLaeuft(true);
     setMeldung(null);
     try {
+      await ab16Merken(); // potvrda mora biti u bazi prije nego što račun nastane
       setArt(await codeSenden(e));
       setEmail(e);
       setCode("");
@@ -326,11 +335,13 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   // Test 24. 11. 2026 (Kresimir, mobitel): ako igrač s Googlea dođe natrag tipkom „natrag“, preglednik vrati stranicu iz
   // memorije sa starim stanjem – gumbi su ostali isključeni („Code senden“ nije radio dok se dijalog ne otvori ponovo).
   // Zato se „laeuft“ vraća i kad se stranica opet pokaže, i ako odlazak na Google za nekoliko sekundi ne uspije.
-  async function mitGoogle() {
+  async function mitOAuth(anbieter: OAuthAnbieter) {
+    if (!ab16) return;
     setLaeuft(true);
     setMeldung(null);
     try {
-      await oauthStarten("google");
+      await ab16Merken();
+      await oauthStarten(anbieter);
       window.setTimeout(() => setLaeuft(false), 5000);
     } catch (err) {
       setMeldung(err instanceof Error ? err.message : String(err));
@@ -390,11 +401,19 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     {kopf(fertig ? t("konto.konto") : t("konto.anmelden"))}
     <div className="kasten konto-box">
       {fertig && <p className="konto-ok">{fertig}</p>}
-      {!fertig && !art && googleMoeglich() && (
+      {!fertig && !art && (
         <>
-          <button className="knopf google-knopf" type="button" disabled={laeuft} onClick={mitGoogle}>
-            <img src={GOOGLE_ZEICHEN} alt="" width={40} height={40} />
-            <span>{t("konto.mit_google")}</span>
+          <Ab16 an={ab16} setzen={setAb16} gast />
+          {googleMoeglich() && (
+            <button className="knopf google-knopf" type="button" disabled={laeuft || !ab16} onClick={() => mitOAuth("google")}>
+              <img src={GOOGLE_ZEICHEN} alt="" width={40} height={40} />
+              <span>{t("konto.mit_google")}</span>
+            </button>
+          )}
+          <button className="knopf apple-knopf" type="button" disabled={laeuft || !ab16} onClick={() => mitOAuth("apple")}>
+            <img className="apple-hell" src={APPLE_ZEICHEN("white")} alt="" width={31} height={44} />
+            <img className="apple-dunkel" src={APPLE_ZEICHEN("black")} alt="" width={31} height={44} />
+            <span>{t("konto.mit_apple")}</span>
           </button>
           <hr className="konto-trenner" />
         </>
@@ -419,7 +438,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
             autoComplete="email"
             inputMode="email"
           />
-          <button className="knopf haupt" disabled={laeuft || !email.trim()}>
+          <button className="knopf haupt" disabled={laeuft || !ab16 || !email.trim()}>
             {laeuft ? "…" : t("konto.code_senden")}
           </button>
         </form>

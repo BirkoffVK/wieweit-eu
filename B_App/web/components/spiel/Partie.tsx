@@ -25,6 +25,7 @@ import {
   serverFahrt,
   serverHin,
   serverKandidat,
+  ServerFehler,
   type ServerFahrt,
 } from "@/lib/server";
 import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText } from "@/lib/spieldaten";
@@ -39,6 +40,9 @@ import {
   signatur,
   speicherKey,
   type Gespeichert,
+  type Lauf,
+  laufLesen,
+  laufSpeichern,
   type Offen,
   type Phase,
   type Speicher,
@@ -111,7 +115,7 @@ export default function Partie({
   const [meldung, setMeldung] = useState<string | null>(null);
   const [vorschlag, setVorschlag] = useState<number | null>(null);
   const [testInfo, setTestInfo] = useState<string | null>(null); // Testmodus: zašto je unos prihvaćen/odbijen
-  const [kamera, setKamera] = useState<Kamera>("folgt");
+  const [kamera, setKamera] = useState<Kamera>("ganz"); // 25. 12. 2026 (Kresimir): kreće s cijelom rutom dana; izbor igrača ostaje i nakon odgovora
   // Sprint 27 (A1): uvod pri prvom dolasku (jednom po pregledniku)
   const [introGesehen, setIntroGesehen] = useState(true); // nakon učitavanja (bez neslaganja s prerenderom)
   useEffect(() => {
@@ -185,6 +189,15 @@ export default function Partie({
   const [spass, setSpass] = useState(false);
   const [offen, setOffen] = useState<Offen | null>(null);
   const [prueft, setPrueft] = useState(false); // čeka se prepoznavanje sa servera
+  const prueftRef = useRef(0); // broj zahtjeva koji se čeka (0 = nijedan) – kasni odgovor starog pitanja ne dira novo
+  const anfrageNr = useRef(0);
+  const nachfrist = useRef<number | null>(null); // pitanje koje je već dobilo dodatno vrijeme (prekid veze ili „Meinst du …?“)
+  // odgovor je poslan na vrijeme, ali treba još jedan dodir: najmanje 10 s, jednom po pitanju
+  function nachfristGeben(k: number) {
+    if (nachfrist.current === k) return;
+    nachfrist.current = k;
+    if (lauf.current.phase === "frage") setDeadline((d) => Math.max(d, Date.now() + 10_000));
+  }
   // Test 24. 11. 2026 (odluke Kresimira): udio igrača koji su danas dali isti odgovor (sa servera, po pitanju)
   const [anteile, setAnteile] = useState<Record<number, number>>({});
   // i pregled upisa kao kod dokle.eu: ispod polja „→ Kölner Dom“ kad se upis prizna kao alias ili s ispravkom
@@ -251,15 +264,53 @@ export default function Partie({
     });
   }
 
+  // 25. 12. 2026: prekinuta službena vožnja (osvježena ili ugašena kartica) – nastavak na istom pitanju; vrijeme je u međuvremenu teklo
+  function laufFortsetzen() {
+    const l = laufLesen(tagNr);
+    if (!l) return;
+    if (l.sig !== signatur(tag) || l.i >= fragen.length) return laufSpeichern(tagNr, null);
+    for (const [k, v] of Object.entries(l.antworten)) if (fragen[Number(k)]) fragen[Number(k)].antworten[v.idx] = v.a;
+    const leer: Ergebnis = { antwort: null, fahrzeug: null, km: 0, versuche: [] };
+    const liste = Array.from({ length: Math.max(l.erg.length, l.i) }, (_, k) => l.erg[k] ?? leer);
+    const bis = (n: number) => liste.slice(0, n).reduce((s, e) => Math.min(L, s + (e.km || 0)), 0);
+    // rok trenutnog pitanja: čitanje se nastavlja u vrijeme za odgovor
+    const ende = l.phase === "lesen" ? l.deadline + R.zeit_pro_frage_s * 1000 : l.deadline;
+    const jetztMs = Date.now();
+    const abgelaufen = l.phase !== "karte" && jetztMs >= ende;
+    hinStart.current = l.start;
+    ohneGrund.current = { ...l.ohneGrund, ...(abgelaufen ? { [l.i]: "zeit" as const } : {}) };
+    setAnteile(l.anteile);
+    setI(l.i);
+    posVor.current = bis(l.i);
+    if (l.phase === "karte" || abgelaufen) {
+      if (abgelaufen) liste[l.i] = { ...(liste[l.i] ?? leer), antwort: null, fahrzeug: null, km: 0 };
+      const p = bis(l.i + 1);
+      setPos(p);
+      setPosAnim(p);
+      setPosZiel(p);
+      setPhase("karte");
+    } else {
+      const p = bis(l.i);
+      setPos(p);
+      setPosAnim(p);
+      setPosZiel(p);
+      const liest = l.phase === "lesen" && jetztMs < l.deadline;
+      setDeadline(liest ? l.deadline : ende);
+      setJetzt(jetztMs);
+      setPhase(liest ? "lesen" : "frage");
+    }
+    setErg(liste);
+  }
+
   // spremljeno stanje dana (stari zapisi s Rückfahrtom/„wende“ čitaju se kao završen dan)
   useEffect(() => {
     try {
       const roh = localStorage.getItem(speicherKey(tagNr));
-      if (!roh) return;
+      if (!roh) return laufFortsetzen();
       const g = JSON.parse(roh) as Gespeichert;
       if (g.sig !== signatur(tag) || g.von !== tag.von || g.nach !== tag.ziel || !g.hinEnde) {
         localStorage.removeItem(speicherKey(tagNr));
-        return;
+        return laufFortsetzen();
       }
       setErg(g.hin);
       setHinEnde(g.hinEnde);
@@ -277,6 +328,27 @@ export default function Partie({
   // trenutno stanje igre za asinkrone odgovore servera (da kasni odgovor ne prekine novu fazu)
   const lauf = useRef({ phase, i });
   lauf.current = { phase, i };
+  // vožnja u tijeku: zapis pri svakom koraku (runda „nur zum Spaß“ ne)
+  useEffect(() => {
+    if (phase === "start" || phase === "ende" || zust.current.spass) return;
+    const antworten: Lauf["antworten"] = {};
+    erg.forEach((e, k) => {
+      const a = e?.antwort != null ? fragen[k]?.antworten[e.antwort] : undefined;
+      if (a) antworten[k] = { idx: e.antwort!, a };
+    });
+    laufSpeichern(tagNr, {
+      sig: signatur(tag),
+      i,
+      phase: phase === "fahrt" ? "karte" : phase,
+      deadline,
+      start: hinStart.current,
+      erg,
+      antworten,
+      anteile,
+      ohneGrund: ohneGrund.current,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, i, erg, deadline, anteile, tagNr]);
 
   // rješenja sa servera upisuju se u pitanja igre (za „deine Antworten“ i Tagesbilanz)
   function fuellen(fragenIgre: Frage[], voll: Frage[] | undefined) {
@@ -302,6 +374,7 @@ export default function Partie({
     // igrač je u međuvremenu krenuo dalje: ne prekidati ga
     if (lauf.current.phase !== "start" && lauf.current.phase !== "ende") return;
     vorher.current = null; // 69: prikazan je službeni rezultat – nema se kamo vraćati
+    laufSpeichern(tagNr, null);
     setErg(f.hin.erg);
     setHinEnde(f.hin.ende);
     const p = f.hin.ende.radar ? 0 : f.hin.ende.km;
@@ -453,7 +526,6 @@ export default function Partie({
       setVorschlag(null);
       setMeldung(null);
       setEingabe("");
-      setKamera("folgt");
       fahrzeugKlang(fz ? fz.id : null); // Sprint 24: zvuk vozila ili „Signalstörung“
       // Test 24. 11. 2026 (odluka Kresimira, po uzoru na dokle.eu): nakon odgovora velika karta s vožnjom i zvukom, ispod
       // kartica rezultata i „Nächste Frage“ – sljedeće pitanje tek na dodir (prijašnji tok „odmah sljedeće pitanje“ je vraćen)
@@ -493,6 +565,7 @@ export default function Partie({
   }, [anim?.nr, aktiv]);
 
   useEffect(() => {
+    if (phase === "frage" && prueftRef.current) return; // poslano na vrijeme: čeka se odgovor servera (najviše 2 × 6 s)
     if (phase === "lesen" && jetzt >= deadline) {
       setPhase("frage");
       setDeadline(Date.now() + R.zeit_pro_frage_s * 1000);
@@ -553,7 +626,10 @@ export default function Partie({
     if (n === 0) {
       klangVorladen(["zu_fuss", "fahrrad", "bus", "auto", "zug", "schnellzug", "flugzeug", "rakete", "signal", "ziel", "radar", "erfolg"]);
       ohneGrund.current = {};
+      nachfrist.current = null;
     }
+    prueftRef.current = 0;
+    setPrueft(false);
     // 73-05: na dodirnom zaslonu pitanje odmah u izgledu „tipka“ (polje dobiva fokus tek nakon prvog iscrtavanja – bez međustanja)
     if (window.matchMedia("(pointer: coarse)").matches) setTippt(true);
     setI(n);
@@ -601,6 +677,7 @@ export default function Partie({
     if (e.radar) klang("radar");
     else if (e.station === sel.nach) klang("ziel"); // Sprint 24: stigao na cilj
     speichern({ von: sel.von, nach: sel.nach, hin: erg, hinEnde: e, phase: "ende" });
+    laufSpeichern(tagNr, null);
     ergebnisMerken(e);
     hinEinreichen(erg); // i „geblitzt“ se sprema u povijest
   }
@@ -652,14 +729,24 @@ export default function Partie({
     if (!frage) return;
     const f = frage;
     const jetzt = { ...lauf.current };
+    const nr = ++anfrageNr.current;
+    prueftRef.current = nr;
     setPrueft(true);
-    try {
-      const r = await serverAntwort({
+    setMeldung(null);
+    const fragen1 = () =>
+      serverAntwort({
         datum,
         position: i + 1,
         frage_id: f.id,
         eingabe: text,
         ...(ja ? { ja: true } : {}),
+      });
+    try {
+      // 25. 12. 2026: bez veze ili greška servera – jedan ponovni pokušaj sam
+      const r = await fragen1().catch((e) => {
+        const status = e instanceof ServerFehler ? e.status : 0;
+        if (status > 0 && status < 500) throw e;
+        return fragen1();
       });
       // u međuvremenu je isteklo vrijeme ili je pitanje zamijenjeno
       // Sprint 26 (A4): odgovor smije stići i za vrijeme čitanja
@@ -672,6 +759,7 @@ export default function Partie({
       } else if (r.typ === "vorschlag") {
         setVorschlagName(r.name);
         setVorschlag(r.idx);
+        nachfristGeben(jetzt.i);
       } else if (r.typ === "mehrdeutig") setMeldung(t("fahrt.mehrdeutig", { liste: r.namen.join(t("fahrt.oder")) }));
       else {
         versuchMerken(text);
@@ -679,9 +767,15 @@ export default function Partie({
         setEingabe("");
       }
     } catch (e) {
-      if (lauf.current.phase === "frage") setMeldung(e instanceof Error ? e.message : t("fehler.keine_verbindung"));
+      if ((lauf.current.phase !== "frage" && lauf.current.phase !== "lesen") || lauf.current.i !== jetzt.i) return;
+      const status = e instanceof ServerFehler ? e.status : 0;
+      setMeldung(status > 0 && status < 500 && e instanceof Error ? e.message : t("frage.nochmal_senden"));
+      nachfristGeben(jetzt.i);
     } finally {
-      setPrueft(false);
+      if (prueftRef.current === nr) {
+        prueftRef.current = 0;
+        setPrueft(false);
+      }
     }
   }
 

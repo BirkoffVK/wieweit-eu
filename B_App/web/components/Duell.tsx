@@ -802,7 +802,7 @@ function NachDemDuell({ d, oeffnen }: { d: DuellDetail; oeffnen?: (id: string) =
     }
   }
   async function teilen() {
-    const url = startLink(); // 23. 12. 2026: početna, pregled na jeziku pošiljatelja
+    const url = startLink(); // 23. 12. 2026: karta igrača, pregled na jeziku pošiljatelja
     const stand = `${d.punkte_ich} : ${d.punkte_gegner ?? "?"}`;
     const txt =
       d.ergebnis === "sieg"

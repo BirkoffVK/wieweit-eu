@@ -49,7 +49,7 @@ export function AboKarte({ onAbo, ohneLinks = false }: { onAbo: () => void; ohne
 
   let zustand: string | null = null;
   if (abo?.gekuendigt_zum) zustand = t("abokarte.endet", { d: datum(abo.gekuendigt_zum) });
-  else if (abo?.bis) zustand = t("abokarte.bis", { d: datum(abo.bis) });
+  else if (abo?.bis) zustand = t("abokarte.bis", { d: datum(abo.bezahlt_bis ?? abo.bis) }); // plaćeno do; „bis“ ima 3 dana rezerve
   else if (probe?.bis) zustand = tn("abokarte.probe", Math.max(0, Math.ceil((Date.parse(probe.bis) - Date.now()) / 864e5)));
 
   return (

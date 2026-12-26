@@ -1,20 +1,24 @@
-import { t, aktuelleSprache } from "./texte";
+import { t, aktuelleSprache, intlSprache } from "./texte";
 import { versionSperre } from "./version";
+import { OHNE_CENT, PLUS_STEUER, type PreisArt } from "./preis";
+export type { PreisArt };
 // Sprint 06b – Wie weit? Abo (odluke Kresimira 20. 11. 2026): Paddle checkout u pregledniku (Paddle.js v2 s CDN-a).
 // Javni podaci (smiju u preglednik), u web/.env.local:
 //   NEXT_PUBLIC_PADDLE_CLIENT_TOKEN  – client-side token (sandbox: test_…, pravi račun: live_…)
-//   NEXT_PUBLIC_PADDLE_PREIS_MONAT   – price ID mjesečne cijene (pri_…), 3,99 € / 3,99 CHF
-//   NEXT_PUBLIC_PADDLE_PREIS_JAHR    – price ID godišnje cijene (pri_…), 29,99 € / 29,99 CHF
+//   NEXT_PUBLIC_PADDLE_PREIS_MONAT   – price ID mjesečne cijene (pri_…)
+//   NEXT_PUBLIC_PADDLE_PREIS_JAHR    – price ID godišnje cijene (pri_…)
 //   NEXT_PUBLIC_PADDLE_PREIS_PAKET   – Sprint 37-04: price ID paketa Fahrscheina (jednokratno, ~30 €); prazno = nema prodaje
 //   NEXT_PUBLIC_PADDLE_PREIS_FAMILIE_MONAT / _JAHR – Sprint 104: Family (4 računa) = 2 × Solo; prazno = Family se ne prodaje
 //   (isti ID-jevi i u fahrschein_einstellungen paddle_family_preis_monat / _jahr – webhook po njima prepoznaje Family)
 // Tajni API ključ i webhook secret NIKAD ovdje – samo Supabase secrets (Edge funkcije paddle i fahrt).
 // Pravo pristupa ne daje preglednik: nakon kupnje Paddle šalje webhook → baza upisuje Abo; igra samo čeka stanje.
 
+export const KASSE_EVENT = "wieweit-kasse"; // Paddle prozor otvoren (detail true) / zatvoren (false) – dijalog „Konto“ se dotad skloni
+const kasse = (offen: boolean) => window.dispatchEvent(new CustomEvent(KASSE_EVENT, { detail: offen }));
+export const ABO_WACHE_EVENT = "wieweit-abo-wache"; // 105-11: stranica pretplate otvorena – Spiel 30 min pazi na promjenu
 export const ABO_EVENT = "wieweit-abo"; // stanje Aboa/probe promijenjeno (Spiel ponovno provjerava status)
-export const ABO_PREISE = { monat: "3,99 €", jahr: "29,99 €" };
-// Sprint 104 (Kresimir 23. 12. 2026): Family = 2 × Solo, 4 igrača (pravu cijenu po zemlji pokazuje Paddle u naplati)
-export const FAMILIE_PREISE = { monat: "7,98 €", jahr: "59,98 €" };
+// Sprint 104 (Kresimir 23. i 24. 12. 2026): Family = 2 × Solo, 4 igrača; velike zemlje plaćaju u svojoj valuti. Iznosi žive samo u Paddleu
+// (upisuje ih tools/paddle/cijene.mjs) – igra ih čita preko preiseLaden(), nikad fiksno u kodu.
 
 const TOKEN = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? "";
 const PREIS = {
@@ -31,10 +35,18 @@ export const FAMILIE_BEREIT = !!TOKEN && !!PREIS_FAMILIE.monat && !!PREIS_FAMILI
 export const PAKET_BEREIT = !!TOKEN && !!PREIS_PAKET;
 const SANDBOX = TOKEN.startsWith("test_");
 
+type PreisVorschau = {
+  data: {
+    currencyCode: string;
+    address?: { countryCode?: string } | null;
+    details: { lineItems: { price: { id: string }; totals: { subtotal: string; total: string } }[] };
+  };
+};
 type PaddleJs = {
   Environment: { set(umgebung: string): void };
   Initialize(o: { token: string; eventCallback?: (e: { name?: string }) => void }): void;
   Checkout: { open(o: unknown): void };
+  PricePreview(o: { items: { priceId: string; quantity: number }[] }): Promise<PreisVorschau>;
 };
 declare global {
   interface Window {
@@ -56,7 +68,10 @@ function paddle(): Promise<PaddleJs> {
           token: TOKEN,
           eventCallback: (e) => {
             if (e?.name === "checkout.completed") nachKauf?.();
-            if (e?.name === "checkout.closed") versionSperre("paddle", false); // Sprint 40
+            if (e?.name === "checkout.closed") {
+              versionSperre("paddle", false); // Sprint 40
+              kasse(false);
+            }
           },
         });
         ok(P);
@@ -75,6 +90,45 @@ function paddle(): Promise<PaddleJs> {
   return laden;
 }
 
+// Sprint 104-07: cijene za zemlju igrača (Paddle je određuje po IP adresi, isto kao u naplati)
+type Preis = { betrag: number; waehrung: string; plusSteuer: boolean }; // betrag u najmanjoj jedinici valute
+export type PreisListe = Partial<Record<PreisArt, Preis>>;
+let preise: Promise<PreisListe> | null = null;
+
+export function preiseLaden(): Promise<PreisListe> {
+  if (!preise)
+    preise = (async () => {
+      const ids: [PreisArt, string][] = [
+        ...(KAUF_BEREIT ? ([["monat", PREIS.monat], ["jahr", PREIS.jahr]] as [PreisArt, string][]) : []),
+        ...(FAMILIE_BEREIT ? ([["familie_monat", PREIS_FAMILIE.monat], ["familie_jahr", PREIS_FAMILIE.jahr]] as [PreisArt, string][]) : []),
+      ];
+      if (!ids.length) return {};
+      const P = await paddle();
+      const { data } = await P.PricePreview({ items: ids.map(([, priceId]) => ({ priceId, quantity: 1 })) }).catch(() => {
+        throw new Error(t("abo.paddle_fehler_spaeter"));
+      });
+      const plusSteuer = PLUS_STEUER.includes(data.address?.countryCode ?? "");
+      const liste: PreisListe = {};
+      for (const [art, id] of ids) {
+        const z = data.details.lineItems.find((x) => x.price.id === id);
+        if (z) liste[art] = { betrag: Number(plusSteuer ? z.totals.subtotal : z.totals.total), waehrung: data.currencyCode, plusSteuer };
+      }
+      return liste;
+    })().catch((e) => {
+      preise = null; // sljedeće otvaranje pokušava ponovno
+      throw e;
+    });
+  return preise;
+}
+
+/** Cijena u zapisu jezika sučelja: „3,99 €“, „$3.99 + tax“, „2.990 $“ (bez decimala kad ih valuta nema ili je iznos cijeli). */
+export function preisText(p: Preis): string {
+  const betrag = OHNE_CENT.includes(p.waehrung) ? p.betrag : p.betrag / 100;
+  const stellen = Number.isInteger(betrag) ? 0 : 2;
+  const preis = new Intl.NumberFormat(intlSprache(), { style: "currency", currency: p.waehrung, minimumFractionDigits: stellen, maximumFractionDigits: stellen }).format(betrag);
+  return p.plusSteuer ? t("abo.plus_steuer", { preis }) : preis;
+}
+
 // checkout kao prozor iznad igre; user_id ide u custom_data → webhook zna kome pripada Abo
 // Sprint 104: familie_monat / familie_jahr – Family; familieId = preuzimanje plaćanja postojeće obitelji (član plaća dalje)
 export type KaufPlan = "monat" | "jahr" | "paket" | "familie_monat" | "familie_jahr";
@@ -85,6 +139,7 @@ export async function kaufen(plan: KaufPlan, kunde: { uid: string; email: string
   const P = await paddle();
   nachKauf = danach;
   versionSperre("paddle", true); // Sprint 40: ne osvježavati dok je naplata otvorena
+  kasse(true);
   P.Checkout.open({
     items: [{ priceId: preis, quantity: 1 }],
     customer: { email: kunde.email },

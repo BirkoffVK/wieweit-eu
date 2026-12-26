@@ -6,6 +6,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Antwort, Ergebnis, Frage, Spieldaten, Tag } from "./typen";
 import type { Ende } from "./fahrt";
 import { D, SPIEL_ID, startPfad } from "./spieldaten";
+import { lernSync, lernUmschreiben, type LernAntwort } from "./lernSync";
+import type { LernStand } from "./lernen";
 
 import { aktuelleSprache, t, textDa } from "./texte";
 import { inhaltUi } from "./liga";
@@ -220,6 +222,13 @@ function authFehler(e: { message: string; code?: string; status?: number }): Ser
 }
 
 // 77-08: igra (šifra igre) u svakom pozivu – aktivna igra u trenutku poziva; poziv može navesti i drugu (body.spiel, npr. Fahrtenbuch svih igara).
+// 25. 12. 2026: poziv koji visi (slaba mreža) prekida se nakon `ms` kao „nema veze“ – gumb nikad ne ostaje blokiran
+function mitFrist<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((ok, fehler) => {
+    const uhr = setTimeout(() => fehler(new ServerFehler(t("fehler.keine_verbindung"), 0)), ms);
+    p.then(ok, fehler).finally(() => clearTimeout(uhr));
+  });
+}
 async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   await sitzung();
   const spiel = typeof body.spiel === "string" ? body.spiel : SPIEL_ID;
@@ -307,10 +316,10 @@ export const serverAntwort = (b: {
   frage_id: string;
   eingabe: string;
   ja?: boolean;
-}) => rufen<ServerErkennung>({ aktion: "antwort", ...b });
+}) => mitFrist(rufen<ServerErkennung>({ aktion: "antwort", ...b }), 6000);
 
-export const serverHin = (p: HinPaket) => rufen<{ status: ServerStatus; fahrt: ServerFahrt }>({ aktion: "hin", ...p });
-export const serverFahrt = (datum: string, spiel?: string) => rufen<{ fahrt: ServerFahrt | null }>({ aktion: "fahrt", datum, ...(spiel ? { spiel } : {}) });
+export const serverHin = (p: HinPaket) => mitFrist(rufen<{ status: ServerStatus; fahrt: ServerFahrt }>({ aktion: "hin", ...p }), 25000);
+export const serverFahrt = (datum: string, spiel?: string) => mitFrist(rufen<{ fahrt: ServerFahrt | null }>({ aktion: "fahrt", datum, ...(spiel ? { spiel } : {}) }), 20000);
 // 04c: Tagesstand – uživo nakon vožnje; hin = null dok nema min (20) službenih vožnji dana
 export type Histogramm = { n: number; radar: number; avg: number | null; max: number | null; bins: number[]; hinter?: number; vor?: number; gleich?: number };
 export type Tagesstand = {
@@ -383,6 +392,7 @@ export async function zusammenfuehren(): Promise<{ verschoben: number; nicht_off
   if (!alt?.refresh_token) return null;
   const { data: neu } = await sb().auth.getSession();
   if (!neu.session || neu.session.user.is_anonymous || neu.session.user.id === alt.uid) return null;
+  lernUmschreiben(alt.uid, neu.session.user.id); // 105-04: napredak u Učenju s ovog uređaja sada je od računa
   // svjež token stare anonimne sesije (zasebni klijent, ne dira trenutnu prijavu)
   const tmp = createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
   const { data: r, error } = await tmp.auth.refreshSession({ refresh_token: alt.refresh_token });
@@ -406,10 +416,13 @@ export async function zusammenfuehren(): Promise<{ verschoben: number; nicht_off
 // - Google-račun (ili ista e-pošta) već ima račun → signInWithOAuth → vožnje ovog uređaja spaja zusammenfuehren()
 //   pri sljedećem otvaranju igre (Spiel.tsx), kao kod prijave kodom.
 // Povratak s Googlea je novo učitavanje stranice; što se čekalo, piše u localStorage (OAUTH_KEY, vrijedi 15 min).
-export type OAuthAnbieter = "google";
+export type OAuthAnbieter = "google" | "apple"; // Apple: 24. 12. 2026 (Services ID com.wieweit.web, tajna u Supabaseu vrijedi 6 mjeseci)
 export type OAuthStand = "verbunden" | "angemeldet" | "fehler" | "unterwegs" | null;
 type OAuthWartet = { art: CodeArt; anbieter: OAuthAnbieter; zeit: number };
 const OAUTH_KEY = "wieweit-oauth";
+// s kojeg se pružatelja igrač upravo vratio (za poruku u KontoHinweis); postavlja oauthRueckkehr
+let oauthZuletzt: OAuthAnbieter = "google";
+export const oauthAnbieter = (): OAuthAnbieter => oauthZuletzt;
 
 // greška u adresi pri učitavanju stranice (Supabase je šalje u upitu i u hashu) – pročitati prije nego što je klijent obradi
 const START_FEHLER = (() => {
@@ -472,6 +485,7 @@ export async function oauthStarten(anbieter: OAuthAnbieter): Promise<void> {
 export async function oauthRueckkehr(): Promise<OAuthStand> {
   const w = oauthLesen();
   if (!w) return null;
+  oauthZuletzt = w.anbieter === "apple" ? "apple" : "google";
   await sitzung();
   const { data } = await sb().auth.getSession();
   const s = data.session;
@@ -604,7 +618,7 @@ export async function meinArchiv(): Promise<boolean> {
 // ---------- 06b: Abo i proba (odluke Kresimira 20. 11. 2026) – samo prikaz; prava provjeravaju baza i server ----------
 export type AboStatus = {
   angemeldet: boolean;
-  abo: { status: string; plan: "monat" | "jahr" | null; bis: string | null; gekuendigt_zum: string | null; aktiv: boolean; quelle: string } | null;
+  abo: { status: string; plan: "monat" | "jahr" | null; bis: string | null; gekuendigt_zum: string | null; aktiv: boolean; quelle: string; widerruf_bis?: string | null; bezahlt_bis?: string | null } | null; // 105-02: pun povrat do (14 dana)
   probe: { regio: string | null; seit: string; bis: string | null; aktiv: boolean } | null;
   probe_moeglich: boolean;
   heimat: string | null;
@@ -613,6 +627,7 @@ export type AboStatus = {
   premium: boolean;
   spiele: string[]; // stari premium popis igara (Regio, ukinut u Sprintu 60) – baza ga još vraća
   familie?: Familie | null; // Sprint 104: Family Abo (null = igrač nije u obitelji)
+  umfang?: { fahrscheine: number; gruppe: number; ligen: number }; // 105-02: što pretplata daje (brojevi iz postavki)
 };
 
 // Sprint 104 (23. 12. 2026): Family Abo – do 4 računa, 2 × Solo; svatko svoje (Fahrscheini, napredak, lige)
@@ -633,12 +648,12 @@ export type FamilieEinladung = { platitelj: string | null; clanova: number; max:
 export const familieMoja = () => rpc<Familie | null>("familie_moja");
 export const familieEinladungInfo = (kod: string) =>
   rpc<FamilieEinladung>("familie_einladung_info", { p_kod: kod }).then((i) => ("fehler" in i ? { fehler: dbText(i.fehler) } : i));
-export const familieBeitreten = (kod: string) => rpc<Familie>("familie_beitreten", { p_kod: kod });
+export const familieBeitreten = (kod: string, ab16: boolean) => rpc<Familie>("familie_beitreten", { p_kod: kod, p_ab16: ab16 }); // 105-06: potvrda 16+
 export const familieVerlassen = () => rpc<null>("familie_verlassen");
 export const familieEntfernen = (nr: number) => rpc<Familie>("familie_entfernen", { p_nr: nr });
 export const familieKodNeu = () => rpc<Familie>("familie_kod_neu");
-// poziv u obitelj: početna s ?familie=KOD (Worker preusmjerava „/“ s upitom u igru)
-export const familieLink = (kod: string) => `${window.location.origin}/?familie=${kod}`;
+// poziv u obitelj: karta pošiljatelja s ?familie=KOD (24. 12. 2026: ne „/“, preusmjeravanje kvari pregled poveznice)
+export const familieLink = (kod: string) => `${window.location.origin}${startPfad()}?familie=${kod}`;
 
 // null = migracija 06b još nije pokrenuta (ili nema veze)
 export async function meinStatus(): Promise<AboStatus | null> {
@@ -668,35 +683,29 @@ export async function kaeufer(): Promise<{ uid: string; email: string } | null> 
 export const aboVerwalten = () => rufen<{ uebersicht: string; kuendigen: string | null; zahlungsart: string | null }>({ aktion: "abo_verwalten" });
 
 // DSGVO: sve što server o igraču zna (profil, vožnje, odgovori, događaji) kao jedna JSON datoteka
+// 105-03: sve što server čuva o igraču slaže baza (daten_export → spieler_daten); ovdje se dodaje samo ono što postoji jedino na uređaju
+// (postavke, današnja igra). Prijava (wieweit-auth i sl.) ne ulazi u datoteku.
 export async function datenExport(): Promise<Record<string, unknown>> {
   await sitzung();
-  const { data: s } = await sb().auth.getSession();
-  const u = s.session?.user;
-  // 06a: odgovori i događaji starijih vožnji su u tablicama zaključani (Fahrtenbuch) – izvoz ide preko daten_export,
-  // koji uvijek vraća sve vlastito (DSGVO)
-  const [profil, fahrten, ex, fs] = await Promise.all([
-    sb().from("profiles").select("*").maybeSingle(),
-    sb().from("journeys").select("*, daily_offers(game_date)").order("hin_completed_at"),
-    sb().rpc("daten_export"),
-    sb().rpc("daten_export_fortschritt"), // Sprint 20: Bahnpunkte i Erfolge (bez migracije 20: prazno)
-  ]);
-  const fehler = profil.error ?? fahrten.error ?? ex.error;
-  if (fehler) throw dbFehler(fehler, 0);
-  const x = (ex.data ?? {}) as { antworten?: unknown[]; ereignisse?: unknown[]; rechte?: unknown[]; freundesligen?: unknown[]; blockiert?: unknown[] };
-  const antworten = { data: x.antworten ?? [] };
-  const ereignisse = { data: x.ereignisse ?? [] };
+  const { data, error } = await sb().rpc("daten_export");
+  if (error) throw dbFehler(error, 0);
+  const geraet: Record<string, unknown> = {};
+  try {
+    for (const k of Object.keys(localStorage).sort()) {
+      // „daten“ = kopija podataka igre, isto za sve; Učenje je već u podacima s poslužitelja (105-04), a na uređaju može biti i od drugog igrača
+      if (!k.startsWith("wieweit:") || k.startsWith("wieweit:daten:") || k.startsWith("wieweit:lernen")) continue;
+      const v = localStorage.getItem(k) ?? "";
+      try {
+        geraet[k] = JSON.parse(v);
+      } catch {
+        geraet[k] = v;
+      }
+    }
+  } catch {}
   return {
-    erstellt: new Date().toISOString(),
     spiel: "WieWeit? – Quiz (wieweit.com) – ein Spiel von dabrory.games", // texte:ignore – oznaka u izvozu podataka (DSGVO)
-    konto: { email: u?.email ?? null, anonym: !!u?.is_anonymous, erstellt: u?.created_at ?? null },
-    profil: profil.data,
-    fahrten: fahrten.data,
-    antworten: antworten.data,
-    ereignisse: ereignisse.data,
-    rechte: x.rechte ?? [],
-    freundesligen: x.freundesligen ?? [], // Sprint 18
-    blockiert: x.blockiert ?? [],
-    fortschritt: fs.error ? null : fs.data, // Sprint 20
+    ...((data ?? {}) as Record<string, unknown>),
+    geraet,
   };
 }
 
@@ -720,9 +729,11 @@ async function rpc<T>(ime: string, args: Record<string, unknown> = {}): Promise<
   if (error) throw dbFehler(error);
   return data as T;
 }
-// 45-02c2c: vlastita blokada (admin) – baza je vraća samo kad je treba javiti: tvrdu uvijek, tihu samo prijavljenom igraču
+// 45-02c2c: vlastita blokada (admin). 105-07: vidi je i gost; isti poziv donosi i nepročitane mjere (uklonjen nadimak, preimenovana liga)
 export type Sperre = { stufe: "still" | "hart"; grund: string; bis: string | null };
-export const meineSperre = () => rpc<Sperre | null>("meine_sperre");
+export type Massnahme = { id: number; art: "spitzname" | "liga"; alt: string; neu: string | null };
+export const meineMassnahmen = () => rpc<{ sperre: Sperre | null; neu: Massnahme[] }>("meine_massnahmen");
+export const massnahmenGelesen = (ids: number[]) => rpc<null>("massnahmen_gelesen", { p_ids: ids });
 export type LigaGrenzen = { erstellen: number; mitglied: number; mitglieder_pro_liga: number; premium: boolean };
 export type MeineLiga = { id: string; name: string; basis: string; rolle: "besitzer" | "mitglied"; mitglieder: number; besitzer: string | null; code: string | null };
 export type MeineLigen = { angemeldet: boolean; grenzen: LigaGrenzen; erstellt: number; ligen: MeineLiga[] };
@@ -763,8 +774,10 @@ export const einladungInfo = (code: string) =>
   rpc<EinladungInfo>("einladung_info", { p_code: code }).then((i) => ("fehler" in i ? { fehler: dbText(i.fehler) } : i));
 export const ligaBeitreten = (code: string) => rpc<{ liga_id: string; neu: boolean }>("liga_beitreten", { p_code: code });
 export const ligaVerlassen = (liga: string) => rpc<null>("liga_verlassen", { p_liga: liga });
-export const ligaVerwalten = (liga: string, aktion: "umbenennen" | "link_neu" | "entfernen", wert?: string) =>
+export const ligaVerwalten = (liga: string, aktion: "umbenennen" | "link_neu" | "entfernen" | "zulassen", wert?: string) =>
   rpc<{ name?: string; code?: string }>("liga_verwalten", { p_liga: liga, p_aktion: aktion, p_wert: wert ?? null });
+// 25. 12. 2026: uklonjeni članovi (samo organizator) – povratak poveznicom tek nakon „zulassen“
+export const ligaEntfernte = (liga: string) => rpc<{ user: string; name: string }[]>("liga_entfernte", { p_liga: liga });
 export const ligaTabelle = (liga: string, datum?: string, spiel?: string | null) =>
   rpc<LigaTabelle>("liga_tabelle", { p_liga: liga, p_datum: datum ?? null, ...(spiel ? { p_spiel: spiel } : {}) });
 // Sprint 37-02 (odluka Kresimira 25. 11. 2026): stanje dana po ligi i statistika lige (server reže po razini)
@@ -1458,6 +1471,40 @@ export type SponsorDaten = { frei_hinweis: boolean; kontakt_url: string | null; 
 export const sponsorenLaden = async (spiel: string) =>
   rpc<SponsorDaten>("sponsoren", { p_spiel: spiel }); // 77-08: sponzor po igri
 export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p_id: id });
+
+// ---------- 105-06 (Kresimir 25. 12. 2026): uvjeti koje je igrač vidio, pristanak, potvrda 16+ ----------
+export type RechtHinweisDaten = { verzija: number; vrijedi_od: string; pristanak: boolean; aenderung: boolean };
+export const rechtMerken = (art: "gezeigt" | "zustimmung" | "ablehnung", verzija?: number) =>
+  sitzung().then(() => rpc<null>("recht_merken", { p_art: art, p_verzija: verzija ?? null, p_sprache: aktuelleSprache() }));
+/** Potvrda „imam najmanje 16 godina“ prije otvaranja računa – pozvati i pričekati prije slanja koda i prije odlaska na Google / Apple. */
+export const ab16Merken = () => sitzung().then(() => rpc<null>("recht_merken", { p_art: "ab16_konto" }));
+const RECHT_TAG = "wieweit:recht_geprueft"; // igrač + dan: baza se pita najviše jednom dnevno
+export async function rechtHinweis(): Promise<RechtHinweisDaten | null> {
+  try {
+    await sitzung();
+    const { data } = await sb().auth.getSession();
+    const marke = `${data.session?.user.id} ${new Date().toISOString().slice(0, 10)}`;
+    if (localStorage.getItem(RECHT_TAG) === marke) return null;
+    const h = await rpc<RechtHinweisDaten | null>("recht_hinweis");
+    if (!h) localStorage.setItem(RECHT_TAG, marke);
+    return h;
+  } catch {
+    return null; // bez veze: sljedeći put
+  }
+}
+
+// 105-04 (Kresimir 24. 12. 2026): napredak u Učenju na računu – jedan upis po vožnji; null = na uređaju se ništa nije promijenilo
+export async function lernenAbgleichen(ziel: string): Promise<LernStand | null> {
+  if (!SERVER_AKTIV) return null;
+  try {
+    await sitzung();
+    const { data } = await sb().auth.getSession();
+    const uid = data.session?.user.id;
+    return uid ? await lernSync(ziel, uid, (p) => rpc<LernAntwort>("lern_sync", p)) : null;
+  } catch {
+    return null; // bez veze: ostaje na uređaju, šalje se sljedeći put
+  }
+}
 
 // Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije
 // 73-08b: lern_paket_basis = paket jezika bez rečenica, lern_saetze = rečenice jedne linije

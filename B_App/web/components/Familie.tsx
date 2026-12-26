@@ -4,7 +4,7 @@
 // Platitelj otkaže → svim članovima obavijest, bilo koji član može preuzeti plaćanje (Paddle s custom_data.familie_id); nitko ne preuzme →
 // nakon plaćenog razdoblja svi na besplatno. Prava daje baza (rechte_aktiv: pretplata platitelja vrijedi i za članove) – ovdje samo prikaz.
 import { useCallback, useEffect, useState } from "react";
-import { FAMILIE_BEREIT, FAMILIE_PREISE, kaufen } from "@/lib/abo";
+import { ABO_EVENT, FAMILIE_BEREIT, kaufen } from "@/lib/abo";
 import {
   SERVER_AKTIV,
   familieBeitreten,
@@ -21,7 +21,10 @@ import {
 } from "@/lib/server";
 import { mitSprache, teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { fmtDatum, t } from "@/lib/texte";
+import { Ab16 } from "./Bedingungen";
 import { fahrgastOeffnen } from "./Konto";
+import { AboRecht } from "./Teile";
+import { usePreise } from "./usePreise";
 
 export const FAMILIE_KOD = "wieweit:familie_kod"; // pozivni kod iz poveznice dok igrač ne pristupi (sessionStorage)
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -53,9 +56,13 @@ export function FamilieTeil({ st, angemeldet, neu }: { st: AboStatus; angemeldet
   const [kod, setKod] = useState<string | null>(null);
   const [einladung, setEinladung] = useState<FamilieEinladung | null>(null);
   const [frage, setFrage] = useState<{ was: "verlassen" } | { was: "entfernen"; nr: number; name: string } | null>(null);
+  const [ab16, setAb16] = useState(false); // 105-06: i pri pozivu u obitelj
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
+
+  // ponuda za preuzimanje plaćanja: platitelj je otkazao ili je pretplata istekla
+  const preise = usePreise(!!fam && (!fam.aktiv || (!!fam.gekuendigt_zum && !fam.ja_platitelj)));
 
   useEffect(() => {
     const k = kodLesen();
@@ -115,12 +122,14 @@ export function FamilieTeil({ st, angemeldet, neu }: { st: AboStatus; angemeldet
         ) : !angemeldet ? (
           <p className="leise klein">{t("familie.beitreten_konto")}</p>
         ) : (
+          <>
+          <Ab16 an={ab16} setzen={setAb16} />
           <button
             className="knopf haupt"
-            disabled={laeuft}
+            disabled={laeuft || !ab16}
             onClick={() =>
               tun(async () => {
-                await familieBeitreten(kod);
+                await familieBeitreten(kod, ab16);
                 kodVergessen();
                 setKod(null);
               }, t("familie.beigetreten"))
@@ -128,6 +137,7 @@ export function FamilieTeil({ st, angemeldet, neu }: { st: AboStatus; angemeldet
           >
             {t("familie.beitreten")}
           </button>
+          </>
         )}
       </div>
     ) : kod && einladung && "fehler" in einladung ? (
@@ -156,14 +166,19 @@ export function FamilieTeil({ st, angemeldet, neu }: { st: AboStatus; angemeldet
         <>
           <p className="leise klein">{t("familie.uebernehmen_hinweis")}</p>
           <div className="zeile abo-preise">
-            <button className="knopf haupt" disabled={laeuft || !FAMILIE_BEREIT} onClick={() => uebernehmen("familie_monat")}>
-              {nbsp(t("familie.pro_monat", { preis: FAMILIE_PREISE.monat }))}
+            <button className="knopf haupt" disabled={laeuft || !preise.bereit("familie_monat")} onClick={() => uebernehmen("familie_monat")}>
+              {nbsp(t("familie.pro_monat", { preis: preise.preis("familie_monat") }))}
             </button>
-            <button className="knopf haupt" disabled={laeuft || !FAMILIE_BEREIT} onClick={() => uebernehmen("familie_jahr")}>
-              {nbsp(t("familie.pro_jahr", { preis: FAMILIE_PREISE.jahr }))}
+            <button className="knopf haupt" disabled={laeuft || !preise.bereit("familie_jahr")} onClick={() => uebernehmen("familie_jahr")}>
+              {nbsp(t("familie.pro_jahr", { preis: preise.preis("familie_jahr") }))}
             </button>
           </div>
           {!FAMILIE_BEREIT && <p className="leise klein">{t("abo.kauf_eingerichtet")}</p>}
+          {preise.fehler && <p className="meldung">{preise.fehler}</p>}
+          <p className="leise klein">
+            {t("abo.bezahlung_hinweis")} {t("abo.vierzehn")}
+          </p>
+          <AboRecht />
         </>
       ) : null}
       <p className="leise klein">{t("familie.mitglieder", { n: fam.clanovi.length, max: fam.max })}</p>
@@ -234,6 +249,8 @@ export function FamilieHinweis() {
   }, []);
   useEffect(() => {
     laden();
+    window.addEventListener(ABO_EVENT, laden);
+    return () => window.removeEventListener(ABO_EVENT, laden);
   }, [laden]);
   if (!fam || fam.ja_platitelj || !fam.aktiv || !fam.gekuendigt_zum) return null;
   return (

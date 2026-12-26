@@ -60,6 +60,20 @@ function rahmen(cx: number, cy: number, w: number, K: KarteDaten = KARTE) {
   return `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
 }
 
+// 25. 12. 2026 (Kresimir): isječak u obliku okvira u koji stane cijela ruta, na svim kartama jednako; rub u px ekrana (mjesto za natpise),
+// da i kratka ruta ispuni okvir. Bez mjere (prerender) pretpostavljen okvir 360 × 270.
+const RUB_X = 56, RUB_Y = 64; // px (gore i dolje leže pločica mjesta i gumbi)
+const MIN_RASPON = 45; // jedinica karte – vrlo kratka ruta ne zumira do nečitkog obrisa
+function routenRahmen(punkte: { x: number; y: number }[], px: { w: number; h: number } | null) {
+  const W = px?.w ?? 360, H = px?.h ?? 270;
+  const xs = punkte.map((p) => p.x), ys = punkte.map((p) => p.y);
+  const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+  // rub najviše četvrtina okvira (niske karte rezultata)
+  const jeUPx = Math.max(Math.max(x2 - x1, MIN_RASPON) / (W - 2 * Math.min(RUB_X, W / 4)), Math.max(y2 - y1, MIN_RASPON) / (H - 2 * Math.min(RUB_Y, H / 4)));
+  const w = W * jeUPx, h = H * jeUPx;
+  return { x: (x1 + x2 - w) / 2, y: (y1 + y2 - h) / 2, w, h };
+}
+
 // Netzplan: tarifne zone (polja), cijela mreža, odabrane trase, pređeni dio obojen po vozilu, igrač.
 export default function Karte({
   netz,
@@ -89,8 +103,7 @@ export default function Karte({
 }: Props) {
   const K = karte ?? KARTE;
   const clipId = "de-" + useId().replace(/:/g, "");
-  // Test 24. 11. 2026 (Kresimir): kadar „dreieck“ (cijela trasa) prema stvarnom obliku okvira – na računalu je okvir
-  // uspravan, na mobitelu širok; mjeri se veličina karte (ResizeObserver)
+  // oblik okvira za blizak zum `nah` (ResizeObserver); kadar cijele rute i „Kamera prati“ koriste px
   const svgRef = useRef<SVGSVGElement>(null);
   const [seite, setSeite] = useState(3 / 2);
   // 72-02: veličina karte na ekranu u px – natpisi kolodvora imaju stalnu veličinu na ekranu, ne ovise o zumu
@@ -102,12 +115,15 @@ export default function Karte({
       const { width, height } = e.contentRect;
       if (!(width > 0 && height > 0)) return;
       setPx((alt) => (alt && Math.abs(alt.w - width) < 1 && Math.abs(alt.h - height) < 1 ? alt : { w: width, h: height }));
-      if (kamera === "dreieck" || (kamera === "folgt" && nah)) setSeite((alt) => (Math.abs(alt - width / height) > 0.02 ? width / height : alt));
+      if (kamera === "folgt" && nah) setSeite((alt) => (Math.abs(alt - width / height) > 0.02 ? width / height : alt));
     });
     ro.observe(el);
     return () => ro.disconnect();
   }, [kamera, nah]);
   const st = stationMap(netz);
+  // 25. 12. 2026 (Kresimir): kadar uvijek prema CIJELOJ ruti dana (i dok je ostatak trase skriven – crta se i dalje samo do vlaka)
+  const kadarPunkte = [...dreieck.flat(), ...(strecken ?? []).flatMap((l) => l.pfad), ...(pfad ?? []), ...[...vonIds, ...nachIds].map((id) => stationMap(netz)[id]).filter(Boolean)];
+  const kadar = kadarPunkte.length ? routenRahmen(kadarPunkte, px) : null;
   // Sprint 60: skrivena trasa – samo prijeđeni dio (do položaja vlaka)
   const schnitt = (p: PfadPunkt[]): PfadPunkt[] => {
     if (!verdeckt || !p.length) return p;
@@ -125,11 +141,6 @@ export default function Karte({
   const frueher = new Set(zustand.frueher ?? []);
 
   let viewBox: string;
-  // točke dnevnog trokuta: sve tri trase, odabrana trasa i istaknute stanice
-  const dreieckPunkte =
-    kamera === "dreieck"
-      ? [...dreieck.flat(), ...linien.flatMap((l) => l.pfad), ...[...vonIds, ...nachIds].map((id) => st[id]).filter(Boolean)]
-      : [];
   if (zoom && pos && nah) {
     // 69: isječak istog oblika kao okvir, visine `nah` – pravi blizak zum (vozilo veće)
     const h = nah, w = nah * seite;
@@ -137,32 +148,15 @@ export default function Karte({
     const y = Math.max(0, Math.min(K.h - h, pos.y - h / 2));
     viewBox = `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
     s = 0.75;
-  } else if (zoom && pos) viewBox = rahmen(pos.x, pos.y, 250, K);
-  else if (dreieckPunkte.length) {
-    // Test 24. 11. 2026 (zahtjev Kresimira): cijeli trokut u kadru, okvir 3 : 2 (desno mjesto za imena)
-    const xs = dreieckPunkte.map((p) => p.x), ys = dreieckPunkte.map((p) => p.y);
-    let minX = Math.min(...xs) - 25, minY = Math.min(...ys) - 22;
-    let w = Math.max(...xs) + 80 - minX, h = Math.max(...ys) + 22 - minY;
-    // 72-02: „Ganze Strecke“ nikad bliže od „Kamera folgt“ (na početku vožnje prijeđeni dio je kratak)
-    // 73-06: i po visini – „folgt“ je isječak 250 × 333 (3 : 4), pa „Ganze Strecke“ mora obuhvatiti barem toliko u oba smjera
-    const MIN_W = 320, MIN_H = 250 / SEITE;
-    if (w < MIN_W) {
-      minX -= (MIN_W - w) / 2;
-      w = MIN_W;
-    }
-    if (h < MIN_H) {
-      minY -= (MIN_H - h) / 2;
-      h = MIN_H;
-    }
-    const A = seite;
-    if (w / h < A) {
-      minX -= (h * A - w) / 2;
-      w = h * A;
-    } else {
-      minY -= (w / A - h) / 2;
-      h = w / A;
-    }
-    viewBox = `${minX.toFixed(1)} ${minY.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+  } else if (zoom && pos && kadar) {
+    // 25. 12. 2026: „Kamera prati“ = pola kadra cijele rute oko vlaka (prije stalno 250 jedinica na svim kartama)
+    const w = kadar.w / 2, h = kadar.h / 2;
+    const x = Math.max(0, Math.min(K.w - w, pos.x - w / 2));
+    const y = Math.max(0, Math.min(K.h - h, pos.y - h / 2));
+    viewBox = `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+  } else if (kamera === "dreieck" && kadar) {
+    const { x, y, w, h } = kadar;
+    viewBox = `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
     // Sprint 102-04: debljina po širini karte (prije po rasponu svih kolodvora – mreža se više ne crta, raspon je isti kao karta)
     s = Math.max(0.6, Math.min(1, w / (K.w + 90)));
   } else if (!netz.orte.length) {
@@ -364,7 +358,8 @@ export default function Karte({
     for (const o of orte) {
       const gew = prio(o) === 0;
       const fs = proPx != null ? (gew ? 15 : 12.5) * proPx : (gew ? 19 : 16) * ls;
-      const p = setzen(o.x, o.y, radius(o), o.name, fs, links(o), prio(o) <= 3);
+      const hier = !!pos && Math.hypot(pos.x - o.x, pos.y - o.y) < vozR; // vozilo na kolodvoru: naziv pored vozila, ne ispod njega
+      const p = setzen(o.x, o.y, hier ? vozR : radius(o), o.name, fs, links(o), prio(o) <= 3);
       if (p) plaetze.set(o.id, p);
     }
     for (const t of stops) {
@@ -380,6 +375,8 @@ export default function Karte({
         if (p) kleinPlaetze.set(k.n + k.km, p);
       }
   }
+  // 25. 12. 2026: jak zum (kratka ruta) – granice zemalja najviše 1,2 px ekrana; inače debljina iz CSS-a
+  const granica = proPx != null && proPx < 1 ? { strokeWidth: 1.2 * proPx } : undefined;
   // obrub mogućih polja crta se zadnji, da ga susjedi ne prekriju
   const rang = (id: string) => (moeglich.has(id) && !hin.has(id) ? 2 : hin.has(id) ? 1 : 0);
 
@@ -414,10 +411,10 @@ export default function Karte({
       </defs>
       <rect x="0" y="0" width={K.w} height={K.h} className="k-meer" />
       {K.nachbarn.map((n) => (
-        <path key={n.name} d={n.d} className="k-nachbar" />
+        <path key={n.name} d={n.d} className="k-nachbar" style={granica} />
       ))}
       {K.laender.map((l) => (
-        <path key={l.name} d={l.d} className="k-land" />
+        <path key={l.name} d={l.d} className="k-land" style={granica} />
       ))}
       {felder.length > 0 && (
         <g clipPath={`url(#${clipId})`}>
@@ -429,7 +426,8 @@ export default function Karte({
               moeglich.has(f.id) && !hin.has(f.id) ? "moeglich" : "",
             ].join(" ");
             const farbe = feldFarben?.[f.id];
-            return <path key={f.id} d={f.d} className={cls} style={farbe ? { strokeWidth: 1.6 * s, fill: farbe, fillOpacity: 0.8 } : { strokeWidth: 1.6 * s }} />;
+            const rubPolja = Math.min(1.6 * s, 1.8 * (proPx ?? Infinity)); // 25. 12.: kod kratkih ruta (jak zum) obrub ostaje tanak
+            return <path key={f.id} d={f.d} className={cls} style={farbe ? { strokeWidth: rubPolja, fill: farbe, fillOpacity: 0.8 } : { strokeWidth: rubPolja }} />;
           })}
         </g>
       )}
@@ -440,7 +438,7 @@ export default function Karte({
         <line key={a + b} x1={st[a].x} y1={st[a].y} x2={st[b].x} y2={st[b].y} className="k-gleis" style={{ strokeWidth: 3 * lw }} />
       ))}
       {dreieck.map((p, k) => (
-        <path key={"d" + k} d={linie(p)} className="k-dreieck" style={{ strokeWidth: 5 * s }} />
+        <path key={"d" + k} d={linie(p)} className="k-dreieck" style={{ strokeWidth: 5 * lw }} />
       ))}
       {linien.map((l, k) => (
         <path key={"r" + k} d={linie(l.pfad)} className="k-route" style={{ strokeWidth: 5 * lw }} />

@@ -1,7 +1,7 @@
 "use client";
 // Sprint 52 (razrada 1. 12. 2026, odjeljak 10): mod učenja jezika – prototip (lokalno, de ↔ hr ↔ en, linija 06 A1).
 // „Lernstrecke“: linija = područje, stanica = 20 riječi; vožnja = ~10 ABCD pitanja (prepoznavanje, obrnuto, pravopis, cloze).
-// Napredak u pregledniku (lib/lernen.ts); prve PROBE_STATIONEN stanice bez Aboa, ostale uz Abo / probu.
+// Napredak u pregledniku (lib/lernen.ts); bez Aboa samo stationFrei, ostalo uz Abo / probu.
 // U navigaciji glavne igre (odluka Kresimira 1. 12. 2026; NEXT_PUBLIC_WIEWEIT_LERNEN=0 skriva); izravno: ?ansicht=lernen.
 // 56-01: dijelovi modula su u components/lernen/ (pregled, vožnja, dolazak, kontrola, riječi, brojevi, karta, konstante).
 import { useEffect, useState } from "react";
@@ -10,7 +10,7 @@ import { PfadZeile } from "./Pfad";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlWort, zahlenFahrt } from "@/lib/zahlen";
 import { klang } from "@/lib/klang";
 import { aktuelleSprache, t } from "@/lib/texte";
-import { PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, mutterspracheSetzen, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
+import { stationFrei, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, mutterspracheSetzen, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
 import { ZIEL_KLJUC, LINIE_KLJUC, ZAHLEN_FARBE, linienFarbe, zahlAntwort, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
 import { Uebersicht } from "./lernen/Uebersicht";
 import { LernAnkunft } from "./lernen/LernAnkunft";
@@ -18,7 +18,8 @@ import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
 import { LernKartaFeld, type LernKartaIgra } from "./lernen/LernKartaFeld";
 import { KartenFeld } from "./ui/KartenFeld";
 import { lernDatenLaden, lernSaetzeLaden, lernSprachenGespeichert, lernSprachenLaden, lernSprachenUi } from "@/lib/lernenDaten";
-import { lernRpc } from "@/lib/server";
+import { lernRpc, lernenAbgleichen } from "@/lib/server";
+import { lernGeaendert } from "@/lib/lernSync";
 import { LernenUvod, lernenUvodOffen } from "./lernen/LernenUvod";
 import { LernFahrt } from "./lernen/LernFahrt";
 
@@ -50,6 +51,19 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
   });
   const [stand, setStand] = useState<LernStand>(() => standLaden(ziel));
   const [fahrt, setFahrt] = useState<LernFrage[] | null>(null);
+  // 105-04: usklađivanje s računom pri otvaranju, promjeni jezika, nakon vožnje i kad se veza vrati – nikad tijekom vožnje
+  const faehrt = !!fahrt;
+  useEffect(() => {
+    if (faehrt) return;
+    let aktiv = true;
+    const gleich = () => void lernenAbgleichen(ziel).then((s) => aktiv && s && setStand(s));
+    gleich();
+    window.addEventListener("online", gleich);
+    return () => {
+      aktiv = false;
+      window.removeEventListener("online", gleich);
+    };
+  }, [ziel, faehrt]);
   const [vorFahrt, setVorFahrt] = useState<VorFahrt | null>(null); // stanje prije vožnje (za dolazak: što je novo osvojeno)
   // 60-10 (odluka Kresimira 4. 12. 2026): prvo izbornik linija (bez karte), zatim otvorena linija (karta: vlak do spremljene točke)
   const [menu, setMenu] = useState(true);
@@ -101,7 +115,10 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sprachen, mutter, ziel]);
   const zahlenOk = ziel in zahlWort; // linija Brojevi samo za jezike s brojevima riječima (lib/zahlen.ts)
-  const offen = (s: LernStation) => s.nr <= PROBE_STATIONEN || !!abo;
+  // redoslijed kao u izborniku: Brojevi (ako ih jezik ima), pa linije iz baze
+  const alleLinien = [...(zahlenOk ? [ZAHLEN_LINIE] : []), ...(daten?.linien.map((l) => l.id) ?? [])];
+  const offenNr = (l: string, nr: number) => !!abo || stationFrei(alleLinien, l, nr);
+  const offen = (s: LernStation) => offenNr(s.linie, s.nr);
   const [linieWahl, setLinieWahl] = useState<string | null>(() => {
     try {
       return localStorage.getItem(LINIE_KLJUC);
@@ -143,6 +160,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
           setStand((st) => {
             const neu = kod.startsWith(`${ZAHLEN_LINIE}:`) ? zahlAntwort(st, kod.slice(ZAHLEN_LINIE.length + 1), richtig) : antworten(st, kod, richtig);
             standSpeichern(ziel, neu);
+            lernGeaendert(ziel, kod.startsWith(`${ZAHLEN_LINIE}:`) ? undefined : kod);
             return neu;
           });
         }}
@@ -151,6 +169,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
             setStand((st) => {
               const neu = kontrolleSpeichern(st, kontrolle.linie, kontrolle.zone, richtig, fahrt.length);
               standSpeichern(ziel, neu);
+              lernGeaendert(ziel);
               return neu;
             });
             setKErgebnis({ ...kontrolle, richtig, von: fahrt.length });
@@ -161,6 +180,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
             setStand((st) => {
               const neu = fahrtAbschliessen(st, linie, richtig, fahrt.length, anzahl);
               standSpeichern(ziel, neu);
+              lernGeaendert(ziel);
               return neu;
             });
             setAnkunft({ richtig, von: fahrt.length });
@@ -200,7 +220,7 @@ export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
         zielSetzen={zielSetzen}
         sprachen={sprachen}
         zahlenOk={zahlenOk}
-        offen={offen}
+        offen={offenNr}
         abo={abo}
         starten={async () => {
           klang("signal"); // polazak

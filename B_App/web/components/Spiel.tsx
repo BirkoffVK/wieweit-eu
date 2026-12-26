@@ -9,11 +9,13 @@
 import Pozadina, { useLandFarben } from "./Pozadina";
 import { VodicHost } from "./Vodic";
 import { Willkommen } from "./Willkommen";
+import { BedingungenHinweis } from "./Bedingungen";
+import { MassnahmenHinweis } from "./Sperre";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, spieleSetzen, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
 import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineGeaendert, meineSpiele, meineSpieleSetzen, sucheljeZa, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
-import { ABO_EVENT } from "@/lib/abo";
+import { ABO_EVENT, ABO_WACHE_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
@@ -51,7 +53,7 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
 const strukturPfad = (a: Ansicht, wurzel: Ansicht): Ansicht[] =>
   a === "karte" || a === "erfolge" || a === "statistik" ? [wurzel, "fahrgast"] : a === "fahrgast" || a === "regeln" || a === "mehr" ? [wurzel] : [];
 const standardPfad = (a: Ansicht): Ansicht[] => strukturPfad(a, "heute");
-import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
+import { HEUTE_EVENT, TAG_EVENT, heutigerTag, startTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
 import { PSEUDO, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
@@ -114,6 +116,61 @@ function useOnlineMelden() {
   }, []);
 }
 
+// 105-11 (Kresimir 24. 12. 2026): otkaz ili povrat vidi se bez ponovnog učitavanja igre, ali bez stalnih upita: provjerava se samo 30 min nakon što
+// pretplatnik otvori stranicu pretplate ili Paddleov portal (ABO_WACHE_EVENT) – pri povratku u karticu, 15 s poslije i svake 2 min – i prestaje
+// čim se nešto promijeni (ABO_EVENT osvježi ekrane). Istek i promjene bez igrača vide se pri sljedećem otvaranju igre.
+const WACHE_MS = 30 * 60 * 1000;
+function useAboWache() {
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    let zadnje: string | null = null;
+    let bis = 0;
+    let iv = 0;
+    let kasnije = 0;
+    const kraj = () => {
+      bis = 0;
+      window.clearInterval(iv);
+      window.clearTimeout(kasnije);
+    };
+    const provjeri = () => {
+      if (!bis) return;
+      if (Date.now() > bis) return kraj();
+      if (document.visibilityState !== "visible") return;
+      meinStatus()
+        .then((st) => {
+          if (!bis || !st) return; // bez veze ostaje zadnje poznato stanje
+          const novo = JSON.stringify([st.premium, st.abo, st.probe, st.familie ?? null]);
+          const promjena = zadnje !== null && zadnje !== novo;
+          zadnje = novo;
+          if (!promjena) return;
+          kraj();
+          window.dispatchEvent(new CustomEvent(ABO_EVENT));
+        })
+        .catch(() => {});
+    };
+    const start = () => {
+      kraj();
+      zadnje = null;
+      bis = Date.now() + WACHE_MS;
+      provjeri();
+      iv = window.setInterval(provjeri, 2 * 60 * 1000);
+    };
+    const sichtbar = () => {
+      if (!bis || document.visibilityState !== "visible") return;
+      window.clearTimeout(kasnije);
+      provjeri();
+      kasnije = window.setTimeout(provjeri, 15 * 1000);
+    };
+    window.addEventListener(ABO_WACHE_EVENT, start);
+    document.addEventListener("visibilitychange", sichtbar);
+    return () => {
+      kraj();
+      window.removeEventListener(ABO_WACHE_EVENT, start);
+      document.removeEventListener("visibilitychange", sichtbar);
+    };
+  }, []);
+}
+
 // Sprint 19c: „Du bist dran“ (duel) – broj na 👥 Freunde; pri otvaranju, povratku u karticu, svake 2 min i nakon radnje u duelu.
 // Gost i baza bez Sprinta 19b: 0 bez greške.
 // Sprint 37-05: isti način i za grupne izazove (oznaka na 👥 Freunde); bez migracije 37-05 → 0
@@ -142,6 +199,7 @@ function useDuellDran(abfrage: () => Promise<number> = duellDran): number {
 
 export default function Spiel({ startLiga }: { startLiga?: string }) {
   useOnlineMelden();
+  useAboWache();
   useProfilSprachen();
   useLandFarben(); // 90-14: --land-a/b/c (naglasak u boji zemlje izabrane igre)
   const [liga, setLiga] = useState<string | null>(null);
@@ -239,7 +297,7 @@ function SpielAnsicht() {
     const n = p ? parseInt(p, 10) : NaN;
     const w = tagWunschNehmen(); // 37-13: dan iz Fahrtenbucha druge lige
     // Sprint 39: ?tag=N u budućnost samo u Testmodusu (nalaz 37-13); pri učitavanju Testmodus još nije poznat → ograniči na danas
-    setTagNr(n >= 1 ? (TESTMODUS ? n : Math.min(n, heutigerTag())) : (w ?? heutigerTag()));
+    setTagNr(n >= 1 ? (TESTMODUS ? n : Math.min(n, heutigerTag())) : (w ?? startTag())); // startTag: vožnja prekinuta oko ponoći
     if (w != null && !(n >= 1)) window.history.replaceState(null, "", `${window.location.pathname}?tag=${w}`);
   }, []);
   // 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja – drugi dan iste lige (Fahrtenbuch, „Zurück zu heute“)
@@ -449,6 +507,10 @@ function SpielAnsicht() {
       <VodicHost />
       {/* prvo pokretanje: zemlja i jezik (prije vodiča) */}
       <Willkommen />
+      {/* 105-06: nova verzija uvjeta, najmanje 30 dana prije */}
+      <BedingungenHinweis />
+      {/* 105-07: uklonjen nadimak ili naziv lige */}
+      <MassnahmenHinweis />
       {/* 86-03: pozadina u bojama zemlje. 90-13 (O4): na svim prikazima (Freunde, Duel, Statistika, Postignuća, Lernen, ❓) – uvijek zemlja izabrane igre;
           bez nje samo velika karta (Karte – karta zemlje je ondje sadržaj). Mala karta s vožnjom samo na Heute dok vožnja traje (Pozadina mitFahrt). */}
       {ansicht !== "karte" && <Pozadina mitFahrt={ansicht === "heute"} />}

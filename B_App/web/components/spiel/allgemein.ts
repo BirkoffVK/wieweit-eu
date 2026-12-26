@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { TESTMODUS, TESTMODUS_EVENT, testmodusSetzen } from "@/lib/testmodus";
 // Sprint 12 – zajednički dijelovi igre dana (iz starog Spiel.tsx). Sve što ovisi o ligi čita se pri pozivu
 // (lib/liga.ts – žive vrijednosti), nikad u konstanti modula.
-import type { Ergebnis, Regeln, Tag } from "@/lib/typen";
+import type { Antwort, Ergebnis, Regeln, Tag } from "@/lib/typen";
 import type { Segment } from "../Karte";
 import type { Eintritt } from "@/lib/felder";
 import type { Ende } from "@/lib/fahrt";
@@ -52,6 +52,40 @@ export type Gespeichert = {
 
 // v3: Tagesdreieck (Sprint 01) – stara stanja sa 6 stanica se ne učitavaju; ključ po ligi (glavna igra: wieweit:de:v3:tag:N)
 export const speicherKey = (tag: number) => `${SPEICHER_PREFIX}v3:tag:${tag}`;
+// 25. 12. 2026 (Kresimir): službena vožnja u tijeku – sprema se pri svakom koraku; nakon ponovnog učitavanja nastavlja se ondje gdje je
+// igrač stao (vrijeme pitanja teče dalje, pa osvježavanje ne daje ni novi početak ni više vremena)
+export type Lauf = {
+  sig: string;
+  i: number;
+  phase: "lesen" | "frage" | "karte";
+  deadline: number;
+  start: number; // Date.now() pri polasku
+  erg: Ergebnis[];
+  antworten: Record<number, { idx: number; a: Antwort }>; // priznati odgovori sa servera (popis pitanja ih u igri nema)
+  anteile: Record<number, number>;
+  ohneGrund: Record<number, "zeit" | "skip">;
+};
+const laufKey = (tag: number) => `${speicherKey(tag)}:lauf`;
+export function laufLesen(tag: number): Lauf | null {
+  try {
+    const l = JSON.parse(localStorage.getItem(laufKey(tag)) ?? "null") as Lauf | null;
+    return l && Array.isArray(l.erg) && typeof l.i === "number" ? l : null;
+  } catch {
+    return null;
+  }
+}
+export function laufSpeichern(tag: number, l: Lauf | null) {
+  try {
+    if (l) localStorage.setItem(laufKey(tag), JSON.stringify(l));
+    else localStorage.removeItem(laufKey(tag));
+  } catch {}
+}
+// nakon ponoći: jučerašnja vožnja u tijeku (krenula u zadnjih 60 min) dovršava se kao vožnja tog dana
+export function startTag(): number {
+  const heute = heutigerTag();
+  const l = laufLesen(heute - 1);
+  return l && Date.now() - l.start < 3600_000 ? heute - 1 : heute;
+}
 export const speicherKeyFuer = (spiel: string, tag: number) => `wieweit:${spiel}:v3:tag:${tag}`;
 
 // Dani su apsolutni i ne ponavljaju se (odluka 17. 11.): Tag 1 = start lige (content/spiele.yaml), od lokalne ponoći

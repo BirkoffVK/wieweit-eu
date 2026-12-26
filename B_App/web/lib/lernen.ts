@@ -48,7 +48,9 @@ export function fahrtAbschliessen(st: LernStand, linie: string, richtig: number,
 }
 export const zugPosition = (st: LernStand, linie: string) => st.zug?.[linie] ?? 0;
 const FUNKTIONSWORT = new Set(["veznik", "prijedlog", "cestica", "zamjenica", "uzvik"]); // bez opisa pojma – stupanj 2 = rečenica
-export const PROBE_STATIONEN = 3; // prve stanice bez Aboa (odluka Kresimira 1. 12. 2026)
+// bez Aboa: samo prva stanica na prve tri linije izbornika (Kresimir 25. 12. 2026; prije: prve 3 stanice na svakoj liniji)
+export const FREIE_LINIEN = 3;
+export const stationFrei = (linien: string[], linie: string, nr: number) => nr === 1 && linien.slice(0, FREIE_LINIEN).includes(linie);
 const FAHRT_LAENGE = 10;
 const NEU_PRO_FAHRT = 5; // nova riječ dolazi dvaput u istoj vožnji: prepoznavanje, a pri kraju stupanj 2
 
@@ -95,6 +97,11 @@ export function kontrolleSpeichern(st: LernStand, linie: string, zone: string, r
 }
 
 export const savladano = (st: LernStand, kod: string) => (st.w[kod]?.k ?? 0) >= SAVLADANO;
+/** cijeli postotak iz udjela 0–1: započeto je barem 1, 100 tek kad je sve gotovo */
+export const prozentAus = (udio: number) => (udio <= 0 ? 0 : udio >= 1 ? 100 : Math.min(99, Math.max(1, Math.floor(udio * 100))));
+/** napredak riječi u postotku: svaki osvojeni stupanj se broji, ne samo naučene riječi */
+export const fortschritt = (st: LernStand, kods: string[]) =>
+  prozentAus(kods.reduce((z, k) => z + Math.min(st.w[k]?.k ?? 0, SAVLADANO), 0) / Math.max(1, kods.length * SAVLADANO));
 export const stationFertig = (st: LernStand, s: LernStation) => s.kods.every((k) => savladano(st, k));
 /** prva stanica koja još nije osvojena (redom po liniji) */
 export function aktuelleStation(d: LernDaten, st: LernStand, linie: string): LernStation | null {

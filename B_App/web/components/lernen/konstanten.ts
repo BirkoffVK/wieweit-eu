@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, ZAHL_FERTIG } from "@/lib/zahlen";
 import { BROJEVI_FARBE, LINIEN_FARBEN } from "@/lib/lernKarta";
+import { ABO_EVENT } from "@/lib/abo";
 import { meinStatus, SERVER_AKTIV } from "@/lib/server";
 import { t, type TextKey } from "@/lib/texte";
 import type { LernKartaIgra } from "./LernKartaFeld";
@@ -102,9 +103,13 @@ export function useAbo(): boolean | null {
   const [abo, setAbo] = useState<boolean | null>(SERVER_AKTIV ? null : true); // lokalni prototip: sve otvoreno
   useEffect(() => {
     if (!SERVER_AKTIV) return;
-    meinStatus()
-      .then((st) => setAbo(!!st && (st.premium || !!st.abo?.aktiv || !!st.probe?.aktiv)))
-      .catch(() => setAbo(false));
+    const laden = () =>
+      void meinStatus()
+        .then((st) => setAbo(!!st && (st.premium || !!st.abo?.aktiv || !!st.probe?.aktiv)))
+        .catch(() => setAbo(false));
+    laden();
+    window.addEventListener(ABO_EVENT, laden); // 105-11: Abo kupljen, otkazan ili istekao dok je igra otvorena
+    return () => window.removeEventListener(ABO_EVENT, laden);
   }, []);
   return abo;
 }

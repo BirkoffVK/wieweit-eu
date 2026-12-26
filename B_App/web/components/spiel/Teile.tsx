@@ -90,7 +90,7 @@ export function KartenRahmen(props: {
         km={km}
         strecken={strecken}
         klein={klein}
-        kamera={mini ? "folgt" : kamera === "ganz" ? "dreieck" : kamera}
+        kamera={mini || kamera === "ganz" ? "dreieck" : kamera}
         dreieck={(strecken ?? []).map((s) => s.pfad)}
         ich={ich}
         fuellen={mini}
