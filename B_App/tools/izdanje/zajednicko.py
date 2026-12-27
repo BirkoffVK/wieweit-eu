@@ -49,6 +49,19 @@ def lit(s):
     return "'" + str(s).replace("'", "''") + "'"
 
 
+# 27. 12. 2026: nacionalne igre izvan Europe – naziv zemlje i opseg za upite (opće pravilo spominje „American player“, a naziv izvora nije naziv zemlje)
+NAC_IZVAN_EUROPE = {
+    'US': ('the United States', 'the national game of the United States. Questions are about the USA only – things Americans everywhere in the country know (all regions, not one state or city). '
+           'Local topics are welcome; a British, German or Mexican player would NOT give the same answers. Never use a question that would work just as well in any other country.'),
+    'CA': ('Canada', 'the national game of Canada. Questions are about Canada only – things Canadians from coast to coast know, in English Canada AND in Québec (all provinces and territories, not one city). '
+           'Local topics are welcome; an American, British or French player would NOT give the same answers. The questions are later translated into Canadian French, so no wordplay and nothing that only works in English.'),
+    'AU': ('Australia', 'the national game of Australia. Questions are about Australia only – things Australians in every state and territory know (not one state or city). '
+           'Local topics are welcome; a British, American or German player would NOT give the same answers. Never use a question that would work just as well in any other country.'),
+    'MX': ('Mexico', 'the national game of Mexico. Questions are about Mexico only – things Mexicans in every state of the country know (not one state or city). '
+           'Local topics are welcome; a Spanish, Argentine or American player would NOT give the same answers. Use the everyday Spanish of Mexico, never that of Spain. Every question starts with "Nombra".'),
+}
+
+
 # ---------------------------------------------------------------- igra = razina + oznaka
 
 def kljuc_igre(razina, igra):
@@ -72,6 +85,11 @@ def igra_cfg(razina, igra, izvor=None):
         zg = izvor
     else:
         sys.exit(f'Nepoznata razina {razina} (ko | ir | nac)')
+    # 27. 12. 2026: regije unutar jedne države (SAD, Kanada, Australija) i igre čiji izvor još nije u bazi – content/izdanja/lokalne_igre.json
+    lok = json.loads((IZDANJA / 'lokalne_igre.json').read_text(encoding='utf-8')).get(gebiet) if razina == 'ir' and (IZDANJA / 'lokalne_igre.json').exists() else None
+    if lok:
+        return {'razina': razina, 'igra': kljuc_igre(razina, igra), 'oznaka': igra, 'izvor': izvor or lok['izvor'], 'jezik': lok['jezik'], 'jezik_naziv': lok['jezik_naziv'],
+                'dodatni': lok['dodatni'], 'razina_db': r, 'gebiet': gebiet, 'opis': lok['opis'], 'zemlje': lok['drzave'].split(', '), 'drzave': lok['drzave'], 'opseg': lok.get('opseg'), 'glagol': lok.get('glagol', 'Name')}
     if not zg:
         red = upit(f"select z.id, (select count(*) from public.katalog_fragen f where f.zielgruppe = z.id and f.razina = {lit(r)}) n "
                    f"from public.zielgruppen z where z.gebiet = {lit(gebiet)} order by 2 desc, z.sortierung")
@@ -95,10 +113,10 @@ def igra_cfg(razina, igra, izvor=None):
             sys.exit(f'IR regija {gebiet} nije pronađena u ir_regije (naziv / dijelovi)')
         opis, zemlje = reg[0]['n'], reg[0]['l']
     elif razina == 'nac':
-        opis, zemlje = f'{z["name"]} ({gebiet})', [gebiet]
+        opis, zemlje = f'{NAC_IZVAN_EUROPE.get(gebiet, (z["name"],))[0]} ({gebiet})', [gebiet]
     return {'razina': razina, 'igra': kljuc_igre(razina, igra), 'oznaka': igra, 'izvor': z['id'], 'jezik': z['sprache'],
             'jezik_naziv': z['jezik'] or z['sprache'], 'dodatni': list(z['dod'] or []), 'razina_db': r, 'gebiet': gebiet,
-            'opis': opis, 'zemlje': zemlje}
+            'opis': opis, 'zemlje': zemlje, 'opseg': NAC_IZVAN_EUROPE[gebiet][1] if razina == 'nac' and gebiet in NAC_IZVAN_EUROPE else None}
 
 
 def mapa(ed, c):
@@ -255,3 +273,22 @@ def batch_preuzmi(d):
         print(f'{s["ime"]}: preuzeto · ulaz {ul:,} · izlaz {iz:,} · {usd:.4f} $' + (f' · greške: {greske}' if greske else ''))
     pisi(d / 'batch' / 'stanje.json', st)
     print(f'Ukupno preuzeto u ovoj mapi: {ukupno:.3f} $')
+
+
+def ocisti_aliase(final):
+    """Drugi naziv vrijedi samo za jedan odgovor u pitanju: nikad naziv drugog odgovora, a dijeljen ostaje kod poznatijeg (pv). Vraća broj maknutih."""
+    import re as _re, unicodedata as _u
+    n = lambda s: _re.sub(r'[\W_]', '', ''.join(c for c in _u.normalize('NFD', s.lower()) if not _u.combining(c)))
+    maknuto = 0
+    for q in final:
+        im = {}
+        for a in q['antworten']: im.setdefault(n(a['name']), a['nr'] if 'nr' in a else a['name'])
+        vlasnik = {}
+        for a in sorted(q['antworten'], key=lambda a: -(a.get('pv') or 0)):
+            ja = a['nr'] if 'nr' in a else a['name']; novi = []
+            for x in a['aliase']:
+                k = n(x)
+                if x.strip() in ('', '=') or (k and im.get(k, ja) != ja) or (k and vlasnik.setdefault(k, ja) != ja): maknuto += 1
+                else: novi.append(x)
+            a['aliase'] = novi
+    return maknuto

@@ -1,6 +1,7 @@
 // Sprint 104-07: cijene po zemljama u Paddleu (Solo i Family = 2 × Solo). Jedini izvor iznosa za sve četiri cijene.
 // Pokretanje: node B_App/tools/paddle/cijene.mjs   → traži API ključ (ne ispisuje ga i ne sprema), pokaže razlike, pita prije upisa.
-// Ključ određuje okruženje: pdl_sdbx_… = Sandbox, pdl_live_… = Live. Dozvole ključa: Prices – Read i Write.
+// Ključ određuje okruženje: pdl_sdbx_… = Sandbox, pdl_live_… = Live. Dozvole ključa: Products i Prices – Write (uključuje Read).
+// Live: proizvode i cijene koji nedostaju skripta sama stvara, a svoje prepoznaje po custom_data.wieweit (ponovno pokretanje ne udvostručuje).
 import readline from "node:readline";
 import { Writable } from "node:stream";
 
@@ -11,8 +12,15 @@ const ID = {
     family_monat: "pri_01makbt2957gn9r6wp39404y1w",
     family_jahr: "pri_01makbwncj8165sdebh6z1acvg",
   },
-  live: { solo_monat: "", solo_jahr: "", family_monat: "", family_jahr: "" }, // upisati kad cijene nastanu u Liveu
 };
+// Live: nazive vidi kupac na blagajni i na računu; porezna kategorija i količina (točno 1) iste su kao u Sandboxu
+const PROIZVODI = {
+  solo: { name: "WieWeit? - Solo", description: "Subscription for 1 account: full logbook and statistics, all Learn stations, extra tickets for duels" },
+  family: { name: "WieWeit? - Family", description: "Subscription for up to 4 accounts: full logbook and statistics, all Learn stations, extra tickets for duels" },
+};
+const POREZNA_KATEGORIJA = "standard";
+const VRSTE = ["solo_monat", "solo_jahr", "family_monat", "family_jahr"];
+const ENV = { solo_monat: "MONAT", solo_jahr: "JAHR", family_monat: "FAMILIE_MONAT", family_jahr: "FAMILIE_JAHR" };
 const API = { sandbox: "https://sandbox-api.paddle.com", live: "https://api.paddle.com" };
 
 // Osnovna cijena (sve ostale zemlje) – skripta je samo provjerava, ne mijenja
@@ -81,6 +89,74 @@ async function api(okruzenje, kljuc, put, metoda = "GET", tijelo) {
   return j.data;
 }
 
+// Live: svi aktivni proizvodi ili cijene koje je stvorila ova skripta, po oznaci
+async function oznaceni(kljuc, put) {
+  const m = new Map();
+  for (let after = ""; ; ) {
+    const lista = await api("live", kljuc, `${put}?per_page=200${after && `&after=${after}`}`);
+    for (const x of lista) {
+      const oznaka = x.custom_data?.wieweit;
+      if (!oznaka) continue;
+      if (m.has(oznaka)) throw new Error(`Oznaka ${oznaka} postoji dvaput (${m.get(oznaka).id}, ${x.id}). Suvišno arhiviraj u Paddleu. Ništa nije upisano.`);
+      m.set(oznaka, x);
+    }
+    if (lista.length < 200) return m;
+    after = lista.at(-1).id;
+  }
+}
+
+function novaCijena(vrsta, proizvod) {
+  const z = zeljeno(vrsta);
+  const [paket] = vrsta.split("_");
+  const godisnje = z.interval === "year";
+  return {
+    product_id: proizvod,
+    name: godisnje ? "Yearly" : "Monthly",
+    description: `${PROIZVODI[paket].name}, ${godisnje ? "yearly" : "monthly"}`,
+    unit_price: z.osnovna,
+    billing_cycle: { interval: z.interval, frequency: 1 },
+    tax_mode: POREZ,
+    unit_price_overrides: z.overrides,
+    quantity: { minimum: 1, maximum: 1 },
+    custom_data: { wieweit: vrsta },
+  };
+}
+
+// Live: pronađi postojeće, pokaži što nedostaje, stvori nakon „da“. Vraća ID-jeve ili null (odustao).
+async function idLive(kljuc) {
+  const proizvodi = await oznaceni(kljuc, "/products"), cijene = await oznaceni(kljuc, "/prices");
+  for (const vrsta of VRSTE) {
+    const c = cijene.get(vrsta), p = proizvodi.get(vrsta.split("_")[0]);
+    if (c && c.product_id !== p?.id) throw new Error(`Cijena ${vrsta} (${c.id}) nije uz aktivan proizvod ${vrsta.split("_")[0]}. Ništa nije upisano.`);
+  }
+  const noviP = Object.keys(PROIZVODI).filter((k) => !proizvodi.has(k)), noveC = VRSTE.filter((v) => !cijene.has(v));
+  if (noviP.length || noveC.length) {
+    console.log("Stvorit će se:");
+    for (const k of noviP) console.log(`  proizvod ${PROIZVODI[k].name}`);
+    for (const v of noveC) {
+      const c = novaCijena(v);
+      console.log(`  cijena ${c.description}: ${citljivo(c.unit_price.amount, c.unit_price.currency_code)}`);
+      for (const o of c.unit_price_overrides) console.log(`    ${o.country_codes.join(", ")}: ${citljivo(o.unit_price.amount, o.unit_price.currency_code)}`);
+    }
+    if ((await pitaj("\nStvoriti u LIVE? (da/ne): ")).toLowerCase() !== "da") return null;
+    for (const k of noviP) {
+      proizvodi.set(k, await api("live", kljuc, "/products", "POST", { ...PROIZVODI[k], tax_category: POREZNA_KATEGORIJA, custom_data: { wieweit: k } }));
+      console.log(`✓ proizvod ${k}`);
+    }
+    for (const v of noveC) {
+      cijene.set(v, await api("live", kljuc, "/prices", "POST", novaCijena(v, proizvodi.get(v.split("_")[0]).id)));
+      console.log(`✓ cijena ${v}`);
+    }
+    console.log("\nProvjera upisanog:\n");
+  }
+  return Object.fromEntries(VRSTE.map((v) => [v, cijene.get(v).id]));
+}
+
+function ispisiId(ids) {
+  console.log("\nID-jevi za web/.env.local (nisu tajni, pošalji ih Claudeu):");
+  for (const v of VRSTE) console.log(`NEXT_PUBLIC_PADDLE_PREIS_${ENV[v]}=${ids[v]}`);
+}
+
 function razlike(cijena, z) {
   const van = [];
   if (cijena.tax_mode !== POREZ) van.push(`  porez: ${cijena.tax_mode} → ${POREZ}`);
@@ -94,9 +170,9 @@ async function main() {
   const kljuc = await pitaj("Zalijepi Paddle API ključ (neće se vidjeti) i pritisni Enter: ", true);
   const okruzenje = kljuc.startsWith("pdl_sdbx_") ? "sandbox" : kljuc.startsWith("pdl_live_") ? "live" : null;
   if (!okruzenje) throw new Error("Ključ mora početi s pdl_sdbx_ (Sandbox) ili pdl_live_ (Live).");
-  const ids = ID[okruzenje];
-  if (Object.values(ids).some((x) => !x)) throw new Error(`Za ${okruzenje} još nisu upisani ID-jevi cijena u skripti.`);
   console.log(`\nOkruženje: ${okruzenje.toUpperCase()}\n`);
+  const ids = okruzenje === "live" ? await idLive(kljuc) : ID.sandbox;
+  if (!ids) return console.log("Ništa nije upisano.");
 
   // 1. sve pročitati i provjeriti prije ijednog upisa
   const posao = [];
@@ -110,7 +186,11 @@ async function main() {
     console.log(`${vrsta} – ${c.description} (${baza})\n${r.length ? r.join("\n") : "  već u redu"}\n`);
     if (r.length) posao.push({ vrsta, id, z });
   }
-  if (!posao.length) return console.log("Sve je već postavljeno.");
+  if (!posao.length) {
+    console.log("Sve je postavljeno.");
+    if (okruzenje === "live") ispisiId(ids);
+    return;
+  }
 
   if ((await pitaj(`Upisati u ${okruzenje.toUpperCase()}? (da/ne): `)).toLowerCase() !== "da") return console.log("Ništa nije upisano.");
 
@@ -122,6 +202,7 @@ async function main() {
     console.log(`✓ ${vrsta}`);
   }
   console.log("\nGotovo.");
+  if (okruzenje === "live") ispisiId(ids);
 }
 main().catch((e) => {
   console.error("\nGREŠKA:", e.message);

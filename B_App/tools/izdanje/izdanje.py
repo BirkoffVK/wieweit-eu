@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from zajednicko import (BEREICHE, CIJENA, IZDANJA, MIG, MODEL, PO_PODRUCJU, PV_IZ_STUPNJA, REGISTAR, UDIO, UPUTE,  # noqa: E402
+from zajednicko import (ocisti_aliase, BEREICHE, CIJENA, IZDANJA, MIG, MODEL, PO_PODRUCJU, PV_IZ_STUPNJA, REGISTAR, UDIO, UPUTE,  # noqa: E402
                         batch_posalji, batch_preuzmi, batch_stanje, citaj, igra_cfg, lakoca, leichtigkeit, lit, mapa, norm,
                         norm_pitanje, pisi, procjena, readme, upit)
 
@@ -266,7 +266,8 @@ def k_teme(ed, c, d, a):
                 break
         for r in uzeto:
             t = r[2].replace(*zamjena) if zamjena else r[2]
-            teme.setdefault(r[1], []).append(f'{t} – {r[3]}' if r[3] else t)
+            gr = r[3].replace(*zamjena) if zamjena else r[3]
+            teme.setdefault(r[1], []).append(f'{t} – {gr}' if gr else t)
             novo.append([c['razina'], r[2], ed, c['igra']])
         zbroj[b] = (len(uzeto), {k: sum(1 for r in uzeto if r[4] == k) for k in 'LMS'})
     pisi(d / 'izvor' / 'teme.json', teme)
@@ -284,6 +285,11 @@ def opseg(c):
     if c['razina'] == 'ko':
         return ('the WHOLE continent game "Europe and the Americas": questions must work for players from every European and American country '
                 'in every language – never about one country, region or language. Answers come from all of Europe and both Americas.')
+    if c.get('opseg'):
+        return c['opseg']
+    if c.get('drzave'):
+        return (f'the regional league "{c["opis"]}" (states/provinces: {c["drzave"]}). Questions are valid for the WHOLE region – never only one state or city. '
+                'Regional answers come from several states of the region.')
     if c['razina'] == 'ir':
         return (f'the Interrail league "{c["opis"]}" (countries: {", ".join(c["zemlje"])}). Questions are valid for the WHOLE region – never '
                 'only one country – and not bound to one language. Answers come from several countries of the region.')
@@ -327,7 +333,7 @@ def k_pisanje(ed, c, d, a):
                    + ('\n\nWrite exactly ONE question for EACH of these topics (topic – limits), in this order:\n'
                       + '\n'.join(f'- {t}' for t in teme[k]) if teme.get(k) else ''))
             req.append({'custom_id': f'p__{k.replace(".", "_")}',
-                        'params': {'model': MODEL, 'max_tokens': 32000, 'output_config': {'effort': 'high'}, 'system': sustav,
+                        'params': {'model': MODEL, 'max_tokens': 64000, 'output_config': {'effort': 'high'}, 'system': sustav,
                                    'messages': [{'role': 'user', 'content': txt}]}})
     tu, ti, usd = procjena(req, izlaz_po_zahtjevu=None)
     ti = sum(int(re.search(r'exactly (\d+)', r['params']['messages'][0]['content']).group(1)) for r in req) * 2500  # ≈ 2.500 izlaznih tokena po pitanju (liste bez granice)
@@ -467,14 +473,15 @@ def k_pregled_paketi(ed, c, d, a):
 def k_pregled_spoji(ed, c, d, a):
     """pregled/izlaz_NN.json: {"izbaci": {id: razlog}, "odgovori_van": {id: [naziv…]}, "rakete": {id: [naziv, naziv]}} → pregledano.json"""
     kand = faza(d, 'provjereno')
-    izb, van_o, rak = {}, {}, {}
+    izb, van_o, rak, tekst, gran = {}, {}, {}, {}, {}
     for f in sorted((d / 'pregled').glob('izlaz_*.json')):
         o = citaj(f, {})
-        izb.update(o.get('izbaci', {})); van_o.update(o.get('odgovori_van', {})); rak.update(o.get('rakete', {}))
+        izb.update(o.get('izbaci', {})); van_o.update(o.get('odgovori_van', {})); rak.update(o.get('rakete', {})); tekst.update(o.get('pitanje', {})); gran.update(o.get('granice', {}))
     out = []
     for q in kand:
         if q['id'] in izb:
             continue
+        q['frage'], q['grenzen'] = tekst.get(q['id'], q['frage']), gran.get(q['id'], q['grenzen'])      # 27. 12.: pregled smije skratiti pitanje / granice
         maknuti = {norm(x) for x in van_o.get(q['id'], [])}
         q['antworten'] = [x for x in q['antworten'] if norm(x['name']) not in maknuti]
         if q['id'] in rak:
@@ -596,10 +603,21 @@ def sifre(ed, c, d, q):
         return
     r = upit("select f.untergruppe, f.code, f.zielgruppe, f.razina from public.katalog_fragen f where f.untergruppe in ("
              + ', '.join(lit(p) for p in pods) + ')')
+    if c['razina'] == 'ir':                            # 27. 12.: i šifre drugih IR regija koje su odabrane, a još nisu u bazi (zato odabir ide redom, regija po regija)
+        isto = {}                                      # isto pitanje (isti jezik, ista podgrupa) = ista šifra i u drugoj regiji
+        u_bazi = {x['code'] for x in r}
+        for f in sorted(d.parent.glob('ir-*/final/*.json')):
+            if f.parent.parent == d or f.name == 'rezerva.json':
+                continue
+            for x in citaj(f):
+                isto.setdefault((x['untergruppe'], f.stem, x['frage'].strip().casefold()), x['code'])
+                if x['untergruppe'] in pods and x['code'] not in u_bazi:
+                    u_bazi.add(x['code']); r.append({'untergruppe': x['untergruppe'], 'code': x['code'], 'zielgruppe': f.parent.parent.name, 'razina': 'ir'})
     sve = {}
     for x in r:
         sve.setdefault(x['untergruppe'], []).append(x)
     zauz = {x['code'] for x in r}
+    uzete = set()
     for p in pods:
         moji = [x for x in q if x['untergruppe'] == p]
         if c['razina'] == 'ko':
@@ -616,6 +634,10 @@ def sifre(ed, c, d, q):
             vlastiti = [int(x['code'].split('.')[2]) for x in sve.get(p, []) if x['zielgruppe'] == c['izvor'] and x['code'].split('.')[2].isdigit()]
             svi = [int(x['code'].split('.')[2]) for x in sve.get(p, []) if x['code'].split('.')[2].isdigit()]
             n = max(vlastiti, default=max(svi + [69])) + 1
+            for x in list(moji):
+                k = isto.get((p, c['jezik'], x['frage'].strip().casefold()))
+                if k and k not in uzete:
+                    x['code'] = k; uzete.add(k); moji.remove(x)
             for x in moji:
                 if f'{p}.{n}' in zauz:
                     n = max(int(k.split('.')[2]) for k in zauz if k.startswith(p + '.') and k.split('.')[2].isdigit()) + 1
@@ -672,7 +694,7 @@ def duge_prvo(kand):
 
 def k_odabir(ed, c, d, a):
     po = int(opt(a, '--po-podrucju', PO_PODRUCJU))      # 18. 12.: smije više od 21 po području (sigurnih 20 dana)
-    kand = faza(d)
+    kand = [q for q in faza(d) if q['id'] not in citaj(d / 'kandidati' / 'van_rucno.json', {})]   # 27. 12.: ručno izbačena pitanja
     g = citaj(d / 'izvor' / 'grupe.json') or grupe(ed)
     for q in kand:
         for x in q['antworten']:
@@ -731,6 +753,7 @@ def k_odabir(ed, c, d, a):
               'antworten': [{'nr': f'{i + 1:03d}', 'name': x['name'], 'aliase': x['aliase'], 'pv': x['pv'], 'j': x['j']}
                             for i, x in enumerate(sorted(q['antworten'], key=lambda x: -x['pv']))]}
              for q in sorted(izabrano, key=lambda q: q['code'])]
+    ocisti_aliase(final)
     pisi(d / 'final' / f'{c["jezik"]}.json', final)
     pisi(d / 'final' / 'rezerva.json', rezerva)
     tab = '\n'.join(f'| {b} | ' + ' | '.join(str(sum(1 for q in final if q['bereich'] == b and q['schwierigkeit'] == s))
@@ -906,6 +929,7 @@ def k_prijevod_spoji(ed, c, d, a):
             if not pismo_ok(t['frage'], j):
                 krivo.append(x['code'])
             out.append(dict(x, frage=t['frage'], grenzen=t['grenzen'], antworten=ant))
+        ocisti_aliase(out)
         pisi(d / 'final' / f'{j}.json', out)
         n = sum(len(x['antworten']) for x in final)
         red = (f'{j}: {len(out)} / {len(final)} pitanja · bez prijevoda {len(fq)} {fq[:5]} · odgovora bez prijevoda {fa} · '
