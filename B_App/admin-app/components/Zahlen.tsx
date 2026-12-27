@@ -9,7 +9,7 @@ import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, fmtDatum, fmtZahl, intlSprache, t, type TextKey } from "@web/lib/texte";
-import { abc } from "@/lib/abc";
+import { IgraIme, igraTekst, igreRedom } from "@/lib/igre";
 
 type Zeile = Record<string, number | string | null> & { periode: string };
 type Daten = {
@@ -144,7 +144,7 @@ export default function Zahlen() {
   const k = d?.kennzahlen ?? {};
   const r = d?.rueckkehr ?? {};
   const alle = d?.spiel === "alle";
-  const spielName = !spiel || spiel === "alle" ? t("admin.alle_spiele") : (spiele.find((s) => s.spiel === spiel)?.name ?? spiel);
+  const spielName = !spiel || spiel === "alle" ? t("admin.alle_spiele") : igraTekst(spiel, spiele.find((s) => s.spiel === spiel)?.name);
   const kacheln: ([TextKey, string, string?] | null)[] = d
     ? [
         ["admin.k1", zahl(k.dau_heute), t("admin.k1_u")],
@@ -197,9 +197,9 @@ export default function Zahlen() {
           <span>{t("admin.spiel")}</span>
           <select value={spiel ?? "alle"} onChange={(e) => setSpiel(e.target.value)}>
             <option value="alle">{t("admin.alle_spiele")}</option>
-            {abc(spiele, (s) => s.name).map((s) => (
+            {igreRedom(spiele, (s) => s.spiel, (s) => s.name).map((s) => (
               <option key={s.spiel} value={s.spiel}>
-                {s.name}
+                {igraTekst(s.spiel, s.name)}
               </option>
             ))}
           </select>
@@ -286,7 +286,10 @@ export default function Zahlen() {
               <tbody>
                 {d.spiele.map((s) => (
                   <tr key={s.name}>
-                    <td>{s.name}</td>
+                    {/* 107-08: baza daje samo naziv; kod nacionalne igre to je šifra */}
+                    <td>
+                      <IgraIme id={spiele.find((x) => x.name === s.name)?.spiel ?? s.name} naziv={s.name} />
+                    </td>
                     <td>{zahl(s.spieler)}</td>
                     <td>{zahl(s.fahrten)}</td>
                   </tr>

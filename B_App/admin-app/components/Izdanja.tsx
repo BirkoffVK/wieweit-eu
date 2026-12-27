@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
-import { snimkaKljuc, type Snimka, type Stanje } from "@/lib/stanje";
+import { snimkaKljuc, starost, zastarjelo, type Snimka, type Stanje } from "@/lib/stanje";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import IzvorJezici from "./IzvorJezici";
@@ -153,7 +153,14 @@ export default function Izdanja() {
           <h2 className="a-zwischentitel">{t("admin.izd_titel")}</h2>
           <Tipp text={t("admin.izd_hinweis")} label={t("tipp.was_ist", { name: t("admin.izd_titel") })} />
           <div className="a-zeile-rechts">
-            <span className="a-leise a-klein">{najstarija ? t("admin.st_vom", { datum: fmtDatum(najstarija, { dateStyle: "short", timeStyle: "short" }) }) : stanje ? t("admin.st_nema") : ""}</span>
+            {/* 107-17: uz datum i starost; starije od tjedan dana = upozorenje (brojanje je teško, pa ostaje na gumb) */}
+            <span className={najstarija && zastarjelo(najstarija, 7 * 24) ? "a-warn a-klein" : "a-leise a-klein"}>
+              {najstarija
+                ? t("admin.st_starost", { datum: fmtDatum(najstarija, { dateStyle: "short", timeStyle: "short" }), starost: starost(najstarija) })
+                : stanje
+                  ? t("admin.st_nema")
+                  : t("allgemein.laedt")}
+            </span>
             <Tipp text={t("admin.st_hinweis")} label={t("tipp.was_ist", { name: t("admin.st_snimi") })} />
             <button type="button" className="a-knopf" disabled={!p || !stanje || snima || laeuft} onClick={() => void stanjeSnimi()}>
               {snima ? t("allgemein.laedt") : t("admin.st_snimi")}

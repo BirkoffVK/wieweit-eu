@@ -1,9 +1,9 @@
 "use client";
-// Sprint 45-02c2d: povrati pretplate (admin_erstattungen) – u Betrieb › System. Povrat se radi u Paddleu (prodavatelj); ovdje se vidi što treba
+// Sprint 45-02c2d: povrati pretplate (admin_erstattungen) – u Rad › Pretplate i povrati (107-14). Povrat se radi u Paddleu (prodavatelj); ovdje se vidi što treba
 // vratiti (račun obrisan dok je plaćeno razdoblje još trajalo) i potvrđuje da je vraćeno (iznos + oznaka povrata iz Paddlea).
 // Popis nema imena ni e-pošte – samo Paddle oznake kupca i pretplate, po kojima se kupac nađe u Paddleu.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { rpc } from "@/lib/admin";
+import { rpc, useAdmin } from "@/lib/admin";
 import { aktionFehler } from "./Protokoll";
 import { OHNE_CENT } from "@web/lib/preis";
 import { aktuelleSprache, fmtDatum, t, tn } from "@web/lib/texte";
@@ -74,6 +74,7 @@ export function ZahlungsAlter({ am, art }: { am: string | null | undefined; art:
 }
 
 export function Erstattungen() {
+  const { offenNeu } = useAdmin(); // 107-14: broj uz karticu
   const [liste, setListe] = useState<Erstattung[] | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [eingabe, setEingabe] = useState<Record<number, { betrag: string; ref: string }>>({});
@@ -101,6 +102,7 @@ export function Erstattungen() {
     try {
       await rpc("admin_erstattung_erledigen", { p_id: r.id, p_betrag_cent: betrag, p_ref: x.ref || null, p_notiz: null });
       setMeldung({ text: t("admin.app_er_ok", { betrag: cent(betrag, r.waehrung) }) });
+      offenNeu();
       await laden();
     } catch (e) {
       setMeldung({ text: aktionFehler(e), fehler: true });

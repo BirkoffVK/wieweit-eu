@@ -2,7 +2,7 @@
 // Sprint 45-02c1: dnevnik radnji admina (admin_protokoll_liste) – na kartici igrača (samo njegove radnje) i u Betrieb › System (sve).
 // Dnevnik se samo čita; zapis nastaje u bazi zajedno s radnjom. `stand` = brojač koji se poveća nakon radnje (ponovno učitavanje).
 import { useEffect, useState } from "react";
-import { rpc } from "@/lib/admin";
+import { rpc, zeitFehler } from "@/lib/admin";
 import { fmtDatum, fmtZahl, t, textDa, tn } from "@web/lib/texte";
 import { cent } from "./Erstattungen";
 
@@ -13,6 +13,7 @@ const aktionName = (a: string) => (textDa(`admin.app_pk_${a}`) ? t(`admin.app_pk
 // greška baze „admin:<kod>“ → tekst (admin.app_fehler_<kod>)
 export function aktionFehler(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e);
+  if (zeitFehler(m)) return t("admin.fehler_zeit"); // 107-07: i upiti mimo rpc()
   const kod = /admin:(\w+)/.exec(m)?.[1];
   return kod && textDa(`admin.app_fehler_${kod}`) ? t(`admin.app_fehler_${kod}` as Parameters<typeof t>[0]) : m;
 }

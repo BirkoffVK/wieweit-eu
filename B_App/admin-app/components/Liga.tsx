@@ -1,34 +1,38 @@
 "use client";
 // Sprint 93 (Kresimir 16. 12. 2026: „to treba ići kroz wizard … jedan za KO ligu, jedan za IR lige i jedan za nacionalne lige“):
 // Čarobnjaci › KO liga / IR lige / nacionalne lige – od pitanja do aktivne igre, bez skakanja po adminu. Jedna komponenta, koraci po vrsti:
-// KO  (93-02): karta · izvori po jeziku · odobrenje · razlikovne riječi · igra · zajednički plan · rute · raspored · postavke · aktiviranje
-// IR  (93-03): karta · dopuna odgovora (O5) · izvor i jezici regije · odobrenje · razlikovne riječi · igra · rute · paketi · raspored · postavke · aktiviranje
+// KO  (93-02): karta · izvori po jeziku · igra · zajednički plan · rute · raspored · postavke · aktiviranje
+// IR  (93-03): karta · dopuna odgovora (O5) · izvor i jezici regije · igra · rute · paketi · raspored · postavke · aktiviranje
+// 107-10: izvori, odobrenje i razlikovne riječi su jedan korak „Izvori“ (ista tablica); rute = sažetak + „Složi rute“ (cijela stranica: Karte › Rute).
 // nac (93-04): kao IR bez dopune.
 // Jedna liga, jezik po igraču (O1): KO – izvor po jeziku (admin_kontinent_izvori); IR / nac – jedan izvor, jezici = sprache + dodatni_jezici (81-03).
 // Odobrenje cijelog izvora jednim klikom (O2, admin_liga_odobri). Stanje koraka računa baza (admin_karta_spremnost, admin_liga_izvori,
 // admin_igra_spremnost); svaki korak se može otvoriti. Plan: A_Doku/AC_Sprint/Sprint-93/93_Sprint_Carobnjaci_objava_voznje.md
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { rpc, sb } from "@/lib/admin";
+import { rpc, sb, useAdmin } from "@/lib/admin";
+import { kartaNaziv, useKarta, type KartaOpcija } from "@/lib/igre";
 import { Carobnjak, useKorak, type KorakStanje, type Napredak } from "./Carobnjak";
 import { frage } from "./Dialog";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { RutenDerKarte } from "./Rute";
+import { GlavnoMjesto } from "./GlavnoMjesto";
+import { KartaIzbor } from "./KartaIzbor";
+import { RuteSazetak } from "./Rute";
 import ZajednickiPlan from "./ZajednickiPlan";
-import { fmtDatum, fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { fmtDatum, fmtZahl, t, tn, type TextKey } from "@web/lib/texte";
 
 export type LigaVrsta = "ko" | "ir" | "nac";
 export type LigaKorak = K;
-type K = "karta" | "dopuna" | "izvori" | "odobrenje" | "kurz" | "igra" | "plan" | "rute" | "paketi" | "raspored" | "postavke" | "aktiv";
+type K = "karta" | "dopuna" | "izvori" | "igra" | "plan" | "rute" | "paketi" | "raspored" | "postavke" | "aktiv";
 const KORACI: Record<LigaVrsta, K[]> = {
-  ko: ["karta", "izvori", "odobrenje", "kurz", "igra", "plan", "rute", "raspored", "postavke", "aktiv"],
-  ir: ["karta", "dopuna", "izvori", "odobrenje", "kurz", "igra", "rute", "paketi", "raspored", "postavke", "aktiv"],
-  nac: ["karta", "izvori", "odobrenje", "kurz", "igra", "rute", "paketi", "raspored", "postavke", "aktiv"],
+  ko: ["karta", "izvori", "igra", "plan", "rute", "raspored", "postavke", "aktiv"],
+  ir: ["karta", "dopuna", "izvori", "igra", "rute", "paketi", "raspored", "postavke", "aktiv"],
+  nac: ["karta", "izvori", "igra", "rute", "paketi", "raspored", "postavke", "aktiv"],
 };
 const NASLOV: Record<K, TextKey> = {
-  karta: "admin.start_s_karta", dopuna: "admin.lg_s_dopuna", izvori: "admin.lg_s_izvori", odobrenje: "admin.lg_s_odobrenje", kurz: "admin.rr_titel",
+  karta: "admin.start_s_karta", dopuna: "admin.lg_s_dopuna", izvori: "admin.lg_s_izvori",
   igra: "admin.start_s_igra", plan: "admin.zp_titel", rute: "admin.start_s_rute", paketi: "admin.start_s_pakete", raspored: "admin.rsp_tab",
   postavke: "admin.start_s_postavke", aktiv: "admin.lg_s_aktiv",
 };
@@ -93,20 +97,20 @@ async function fahrt<T>(body: Record<string, unknown>): Promise<T> {
 }
 
 // lige vrste: KO – kontinenti, IR – regije s kartom, nac – karte zemalja s nacionalnim pitanjima
-async function ligeLaden(vrsta: LigaVrsta): Promise<string[]> {
+async function ligeLaden(vrsta: LigaVrsta): Promise<KartaOpcija[]> {
   if (vrsta === "nac") {
-    const { data, error } = await sb().from("karte").select("kod").order("kod");
+    const { data, error } = await sb().from("karte").select("kod, naziv, aktiv").order("kod");
     if (error) throw new Error(error.message);
-    return ((data ?? []) as { kod: string }[]).map((x) => x.kod).filter((k) => /^[A-Z]{2}$/.test(k));
+    return ((data ?? []) as KartaOpcija[]).filter((k) => /^[A-Z]{2}$/.test(k.kod));
   }
   const [r, k] = await Promise.all([
     sb().from("ir_regije").select("sifra").eq("vrsta", vrsta === "ko" ? "kontinent" : "ir").order("reihenfolge"),
-    sb().from("karte").select("kod"),
+    sb().from("karte").select("kod, naziv, aktiv"),
   ]);
   if (r.error) throw new Error(r.error.message);
   if (k.error) throw new Error(k.error.message);
-  const karte = new Set(((k.data ?? []) as { kod: string }[]).map((x) => x.kod));
-  return ((r.data ?? []) as { sifra: string }[]).map((x) => x.sifra).filter((s) => karte.has(s));
+  const regije = new Set(((r.data ?? []) as { sifra: string }[]).map((x) => x.sifra));
+  return ((k.data ?? []) as KartaOpcija[]).filter((x) => regije.has(x.kod));
 }
 
 // 16. 12. 2026 (Kresimir): nacionalne lige po IR ligi – zemlja pripada IR ligi u kojoj je cijela (dijelovi s 2 slova; CH-GE i sl. ne);
@@ -123,12 +127,13 @@ async function irZemljeLaden(): Promise<IrZemlje[]> {
 
 export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
   const koraci = KORACI[vrsta];
-  const [lige, setLige] = useState<string[]>([]);
-  const [karta, setKarta] = useState("");
+  const { spielSetzen } = useAdmin();
+  const [lige, setLige] = useState<KartaOpcija[]>([]);
+  const [karta, setKarta] = useKarta(lige); // 107-09: isti izbor karte na svim stranicama
+  const kartaRef = useRef(karta);
+  kartaRef.current = karta;
   const [irZemlje, setIrZemlje] = useState<IrZemlje[]>([]);
-  const [ir, setIr] = useState<string | null>(null); // nac: izabrana IR liga ("" = bez IR lige)
   const irOd = (k: string) => irZemlje.find((r) => r.zemlje.includes(k))?.sifra ?? "";
-  const vidljive = vrsta === "nac" && ir !== null ? lige.filter((k) => irOd(k) === ir) : lige;
   const [voznja, setVoznja] = useState<string | null>(null); // 96-13: nac – karta IR lige na kojoj liga vozi (null = vlastita)
   const kartaIgre = voznja ?? karta;
   const [korak, setKorak] = useKorak(koraci.length);
@@ -151,39 +156,40 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
       .then(([l, irz]) => {
         setLige(l);
         setIrZemlje(irz);
-        const izAdrese = new URLSearchParams(window.location.search).get("karta")?.toUpperCase();
-        const k = izAdrese && l.includes(izAdrese) ? izAdrese : (l[0] ?? "");
-        if (vrsta === "nac") {
-          const r = irz.find((x) => x.zemlje.includes(k))?.sifra ?? "";
-          const prva = izAdrese ? r : (irz.find((x) => x.zemlje.some((z) => l.includes(z)))?.sifra ?? "");
-          setIr(prva);
-          setKarta((x) => x || (izAdrese ? k : (l.find((z) => (irz.find((y) => y.zemlje.includes(z))?.sifra ?? "") === prva) ?? "")));
-        } else setKarta((x) => x || k);
       })
       .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
   }, [vrsta]);
 
   const laden = useCallback(
     async (k: string) => {
+      // 107-11: usporedno sve što ne ovisi jedno o drugom; svaki dio se pokaže čim stigne (zakašnjeli odgovor druge karte se odbaci)
+      const vrijedi = () => kartaRef.current === k;
       // 96-13: nacionalna liga male zemlje vozi na karti IR lige (karte.nac_karta) – karta, rute i igra s te karte (igre.zemlja = k)
-      const nk =
-        vrsta === "nac" ? (((await sb().from("karte").select("nac_karta").eq("kod", k).maybeSingle()).data as { nac_karta: string | null } | null)?.nac_karta ?? null) : null;
-      let q = sb().from("igre").select("kod, naziv, kurz, jezik, aktiv, quellen, prvi_dan_nr").eq("karta", nk ?? k).eq("razina", vrsta);
-      if (nk) q = q.eq("zemlja", k);
-      const [a, b, c, d] = await Promise.all([
-        rpc<KartaSp>("admin_karta_spremnost", { p_karta: nk ?? k }),
-        rpc<LigaIzvori>("admin_liga_izvori", { p_vrsta: vrsta, p_liga: k }),
-        q.order("nr").limit(1),
-        vrsta === "ko" ? rpc<Plan>("admin_zajednicki_plan") : Promise.resolve(null),
+      const nkP: Promise<string | null> =
+        vrsta === "nac"
+          ? Promise.resolve(sb().from("karte").select("nac_karta").eq("kod", k).maybeSingle()).then((r) => (r.data as { nac_karta: string | null } | null)?.nac_karta ?? null)
+          : Promise.resolve(null);
+      const igraLaden = async () => {
+        const nk = await nkP;
+        let q = sb().from("igre").select("kod, naziv, kurz, jezik, aktiv, quellen, prvi_dan_nr").eq("karta", nk ?? k).eq("razina", vrsta);
+        if (nk) q = q.eq("zemlja", k);
+        const c = await q.order("nr").limit(1);
+        if (c.error) throw new Error(c.error.message);
+        const g = ((c.data ?? []) as Igra[])[0] ?? null;
+        if (vrijedi()) setIgra(g);
+        const s = g ? await rpc<Spremnost>("admin_igra_spremnost", { p_igra: g.kod }) : null;
+        if (vrijedi()) setSp(s);
+      };
+      await Promise.all([
+        nkP.then(async (nk) => {
+          if (vrijedi()) setVoznja(nk);
+          const a = await rpc<KartaSp>("admin_karta_spremnost", { p_karta: nk ?? k });
+          if (vrijedi()) setKs(a);
+        }),
+        rpc<LigaIzvori>("admin_liga_izvori", { p_vrsta: vrsta, p_liga: k }).then((b) => vrijedi() && setIz(b)),
+        igraLaden(),
+        vrsta === "ko" ? rpc<Plan>("admin_zajednicki_plan").then((d) => vrijedi() && setPlan(d)) : null,
       ]);
-      if (c.error) throw new Error(c.error.message);
-      const g = ((c.data ?? []) as Igra[])[0] ?? null;
-      setVoznja(nk);
-      setKs(a);
-      setIz(b);
-      setIgra(g);
-      setPlan(d);
-      setSp(g ? await rpc<Spremnost>("admin_igra_spremnost", { p_igra: g.kod }) : null);
     },
     [vrsta],
   );
@@ -212,7 +218,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
     } finally {
       setNapredak(null);
       setLaeuft(false);
-      if (karta) await laden(karta).catch(() => {});
+      if (kartaRef.current) await laden(kartaRef.current).catch(() => {});
     }
   }
   const halt = () => {
@@ -231,22 +237,23 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
   const kurzFali = izvori.flatMap((i) => i.jezici.filter((j) => !kurzOk(i, j)).map((j) => ({ i, j })));
   const igraQ = new Set((igra?.quellen ?? []).map((q) => `${q.quelle}|${q.izdanje}`));
   const izvoriUIgri = izvori.filter((i) => igraQ.has(`${i.quelle}|${i.izdanje}`)).length;
+  // 107-10: karta spremna za igru (uvjet aktiviranja kao prije); korak pokazuje ⚠️ i kad samo fale tekstovi kolodvora
+  const kartaSpremna: KorakStanje = !ks
+    ? null
+    : !ks.aktiv || ks.mreza.stanje !== "gotovo" || ks.objava.stanje === "nedostaje"
+      ? "nedostaje"
+      : ks.objava.stanje === "ceka"
+        ? "ceka"
+        : "gotovo";
+  const sveOdobreno = izvori.length > 0 && izvori.every(odobrenOk);
   const stanjeOd: Record<K, KorakStanje> = {
-    karta: !ks
-      ? null
-      : !ks.aktiv || ks.mreza.stanje !== "gotovo" || ks.objava.stanje === "nedostaje"
-        ? "nedostaje"
-        : ks.objava.stanje === "ceka"
-          ? "ceka"
-          : "gotovo",
+    karta: ks && jeziciBezTeksta.length ? "nedostaje" : kartaSpremna,
     dopuna: !iz ? null : iz.dopuna ? "gotovo" : "nedostaje",
     izvori: !iz
       ? null
-      : izvori.length && izvori.every((i) => i.pitanja > 0 && (vrsta === "ko" ? i.s_tekstom === i.pitanja : i.jezici.every((j) => tekstOk(i, j))))
+      : sveOdobreno && !kurzFali.length && izvori.every((i) => i.pitanja > 0 && (vrsta === "ko" ? i.s_tekstom === i.pitanja : i.jezici.every((j) => tekstOk(i, j))))
         ? "gotovo"
         : "nedostaje",
-    odobrenje: !iz ? null : izvori.length && izvori.every(odobrenOk) ? "gotovo" : "nedostaje",
-    kurz: !iz ? null : izvori.length && !kurzFali.length ? "gotovo" : "nedostaje",
     igra: igra === undefined ? null : !igra || izvoriUIgri < izvori.length ? "nedostaje" : (sp?.izvori.stanje ?? null),
     plan: !plan ? null : plan.do && plan.do >= plus(heute, 13) ? "gotovo" : "nedostaje",
     rute: izIgre(sp?.rute.stanje),
@@ -256,7 +263,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
     aktiv: izIgre(sp?.aktivna.stanje),
   };
   const stanja = koraci.map((k) => stanjeOd[k]);
-  const sveSpremno = koraci.filter((k) => k !== "aktiv").every((k) => stanjeOd[k] === "gotovo");
+  const sveSpremno = koraci.filter((k) => k !== "aktiv").every((k) => (k === "karta" ? kartaSpremna : stanjeOd[k]) === "gotovo");
   const k = koraci[korak - 1] ?? "karta";
 
   // ---- dopuna (IR)
@@ -398,7 +405,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
               <th>{vrsta === "ko" ? t("admin.lg_t_tekst") : t("admin.lg_t_tekst_jezik")}</th>
               <th>{t("admin.lg_t_odobreno")}</th>
               <th>{t("admin.rr_titel")}</th>
-              {k === "odobrenje" && <th />}
+              <th />
             </tr>
           </thead>
           <tbody>
@@ -420,19 +427,17 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
                 </td>
                 <td>{odobrenOk(i) ? `✅ ${fmtZahl(i.odobreno)}` : `⚠️ ${fmtZahl(i.odobreno)}`}</td>
                 <td>{i.jezici.map((j) => `${j} ${kurzOk(i, j) ? "✅" : "⚠️"}`).join(" ")}</td>
-                {k === "odobrenje" && (
-                  <td>
-                    {odobrenOk(i) ? (
-                      <button type="button" className="a-knopf klein" disabled={laeuft || !i.odobreno} onClick={() => povuci(i)}>
-                        {t("admin.lg_od_povuci")}
-                      </button>
-                    ) : (
-                      <button type="button" className="a-knopf klein" disabled={laeuft || !dopunaOk} onClick={() => odobri([i], true)}>
-                        {t("admin.lg_od_jedan")}
-                      </button>
-                    )}
-                  </td>
-                )}
+                <td>
+                  {odobrenOk(i) ? (
+                    <button type="button" className="a-knopf klein" disabled={laeuft || !i.odobreno} onClick={() => povuci(i)}>
+                      {t("admin.lg_od_povuci")}
+                    </button>
+                  ) : (
+                    <button type="button" className="a-knopf klein" disabled={laeuft || !dopunaOk} onClick={() => odobri([i], true)}>
+                      {t("admin.lg_od_jedan")}
+                    </button>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -495,41 +500,36 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
           </>
         );
       case "izvori":
-      case "odobrenje":
-      case "kurz":
         return !iz ? (
           laedt
         ) : (
           <>
-            {k === "izvori" && iz.fali.length > 0 && <p className="a-hinweisbox">{t("admin.lg_iz_fali", { liste: iz.fali.join(", ") })}</p>}
-            {k === "izvori" && !izvori.length && <p className="a-hinweisbox">{t("admin.lg_iz_nema")}</p>}
-            {k === "odobrenje" && (
-              <>
-                {!dopunaOk && <p className="a-hinweisbox">{t("admin.lg_od_bez_dopune")}</p>}
-                <div className="a-werkzeuge">
-                  <button
-                    type="button"
-                    className="a-knopf haupt"
-                    disabled={laeuft || !dopunaOk || stanjeOd.odobrenje === "gotovo"}
-                    onClick={() => odobri(izvori.filter((i) => !odobrenOk(i)), true)}
-                  >
-                    {t("admin.lg_od_sve")}
-                  </button>
-                  <Tipp text={t("admin.lg_od_tipp")} label={t("tipp.was_ist", { name: t("admin.lg_s_odobrenje") })} />
-                </div>
-              </>
-            )}
-            {k === "kurz" && (
-              <div className="a-werkzeuge">
-                <button type="button" className="a-knopf haupt" disabled={laeuft || !kurzFali.length} onClick={() => generiraj(kurzFali)}>
-                  {t("admin.lg_rr_fali", { n: fmtZahl(kurzFali.length) })}
-                </button>
-                <button type="button" className="a-knopf" disabled={laeuft} onClick={() => generiraj(izvori.flatMap((i) => i.jezici.map((j) => ({ i, j }))))}>
-                  {t("admin.lg_rr_sve")}
-                </button>
-                <Tipp text={t("admin.rr_hinweis")} label={t("tipp.was_ist", { name: t("admin.rr_titel") })} />
-              </div>
-            )}
+            {iz.fali.length > 0 && <p className="a-hinweisbox">{t("admin.lg_iz_fali", { liste: iz.fali.join(", ") })}</p>}
+            {!izvori.length && <p className="a-hinweisbox">{t("admin.lg_iz_nema")}</p>}
+            {!dopunaOk && <p className="a-hinweisbox">{t("admin.lg_od_bez_dopune")}</p>}
+            {/* 107-10: odobrenje i razlikovne riječi uz istu tablicu */}
+            <div className="a-werkzeuge">
+              <b className="a-klein">{t("admin.lg_s_odobrenje")}</b>
+              <button
+                type="button"
+                className="a-knopf haupt"
+                disabled={laeuft || !dopunaOk || !izvori.length || sveOdobreno}
+                onClick={() => odobri(izvori.filter((i) => !odobrenOk(i)), true)}
+              >
+                {t("admin.lg_od_sve")}
+              </button>
+              <Tipp text={t("admin.lg_od_tipp")} label={t("tipp.was_ist", { name: t("admin.lg_s_odobrenje") })} />
+            </div>
+            <div className="a-werkzeuge">
+              <b className="a-klein">{t("admin.rr_titel")}</b>
+              <button type="button" className="a-knopf haupt" disabled={laeuft || !kurzFali.length} onClick={() => generiraj(kurzFali)}>
+                {t("admin.lg_rr_fali", { n: fmtZahl(kurzFali.length) })}
+              </button>
+              <button type="button" className="a-knopf" disabled={laeuft || !izvori.length} onClick={() => generiraj(izvori.flatMap((i) => i.jezici.map((j) => ({ i, j }))))}>
+                {t("admin.lg_rr_sve")}
+              </button>
+              <Tipp text={t("admin.rr_hinweis")} label={t("tipp.was_ist", { name: t("admin.rr_titel") })} />
+            </div>
             {tablica()}
           </>
         );
@@ -555,8 +555,8 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
       case "plan":
         return <ZajednickiPlan onPromjena={osvjezi} />;
       case "rute":
-        // 95-01: rute su karte (ne igre) – isti dio kao Nova karta i Inhalte › Rute
-        return <RutenDerKarte key={`${kartaIgre}|${karta}`} karta={kartaIgre} plan={karta} onChange={osvjezi} />;
+        // 95-01: rute su karte (ne igre); 107-10: sažetak + „Složi rute“, sve ostalo u Karte › Rute
+        return <RuteSazetak key={karta} plan={karta} onChange={osvjezi} />;
       case "paketi":
         return bezIgre ? (
           bezIgreHinweis
@@ -564,7 +564,10 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
           laedt
         ) : (
           <>
-            <p>{t("admin.lg_pk_stand", { n: fmtZahl(sp.paketi.n), frei: fmtZahl(sp.paketi.frei), runde: fmtZahl(sp.paketi.runde), pro: fmtZahl(proKrug) })}</p>
+            <p>
+              {tn("admin.lg_pk_n", sp.paketi.n, { n: fmtZahl(sp.paketi.n) })}, {tn("admin.lg_pk_frei", sp.paketi.frei, { n: fmtZahl(sp.paketi.frei) })},{" "}
+              {tn("admin.lg_pk_runde", sp.paketi.runde, { n: fmtZahl(sp.paketi.runde) })} - {t("admin.lg_pk_pro", { n: fmtZahl(proKrug) })}
+            </p>
             <div className="a-filter">
               <label>
                 <span>{t("admin.lg_pk_krugova")}</span>
@@ -577,6 +580,9 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
               </div>
             </div>
             {!proKrug && <p className="a-leise a-klein">{t("admin.lg_pk_bez_odobrenih")}</p>}
+            <div className="a-zeile">
+              <GlavnoMjesto href="/inhalte/pakete/" put={["admin.nv_sadrzaj", "admin.pkt_tab"]} onClick={() => igra && spielSetzen(igra.kod)} />
+            </div>
           </>
         );
       case "raspored":
@@ -606,7 +612,10 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
                 </button>
               </div>
             </div>
-            {vrsta === "ko" && !rasporedOk && <p className="a-leise a-klein">{t("admin.lg_rs_preko_plana")}</p>}
+            {vrsta === "ko" && !rasporedOk && <p className="a-leise a-klein">{t("admin.lg_rs_preko_plana", { n: koraci.indexOf("plan") + 1 })}</p>}
+            <div className="a-zeile">
+              <GlavnoMjesto href="/inhalte/spielplan/" put={["admin.nv_carobnjaci", "admin.rsp_tab"]} onClick={() => igra && spielSetzen(igra.kod)} />
+            </div>
           </>
         );
       case "postavke":
@@ -656,7 +665,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
               : igra && (
                   <div className="a-werkzeuge">
                     {igra.aktiv ? (
-                      <button type="button" className="a-knopf" disabled={laeuft} onClick={() => aktiv(false)}>
+                      <button type="button" className="a-knopf a-gefahr-rand" disabled={laeuft} onClick={() => aktiv(false)}>
                         {t("admin.lg_ak_aus")}
                       </button>
                     ) : (
@@ -665,6 +674,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
                       </button>
                     )}
                     {!igra.aktiv && !sveSpremno && <span className="a-leise a-klein">{t("admin.lg_ak_fali")}</span>}
+                    {!igra.aktiv && sveSpremno && stanjeOd.karta !== "gotovo" && <span className="a-leise a-klein">{t("admin.lg_ak_tekstovi")}</span>}
                   </div>
                 )}
           </>
@@ -677,46 +687,18 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
     <Gruppe>
     <div className="a-stapel">
       <div className="a-filter">
-        {vrsta === "nac" && ir !== null && (
-          <label>
-            <span>{t("admin.lg_ir_liga")}</span>
-            <select
-              value={ir}
-              disabled={laeuft}
-              onChange={(e) => {
-                setIr(e.target.value);
-                setKarta(lige.find((k) => irOd(k) === e.target.value) ?? "");
-              }}
-            >
-              {irZemlje.map((r) => (
-                <option key={r.sifra} value={r.sifra}>
-                  {r.sifra}
-                </option>
-              ))}
-              <option value="">{t("admin.lg_bez_ir")}</option>
-            </select>
-          </label>
-        )}
-        <label>
-          <span>{t("admin.lg_karta")}</span>
-          <select value={karta} disabled={laeuft} onChange={(e) => setKarta(e.target.value)}>
-            {vidljive.map((x) => (
-              <option key={x} value={x}>
-                {x}
-              </option>
-            ))}
-          </select>
-        </label>
+        <KartaIzbor karten={lige} value={karta} onChange={setKarta} disabled={laeuft} />
         <Tipp text={t(TIPP[vrsta])} label={t("tipp.was_ist", { name: t(TAB[vrsta]) })} />
       </div>
       {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
+      {!karta && !meldung && laedt}
       {karta && (
         <Carobnjak
-          titel={t(TITEL[vrsta], { karta })}
+          titel={t(TITEL[vrsta], { karta: `${kartaNaziv(karta, lige.find((x) => x.kod === karta)?.naziv)} (${karta})` })}
           koraci={koraci.map((x, n) => ({ naslov: t(NASLOV[x]), stanje: stanja[n] }))}
           korak={korak}
           setKorak={setKorak}
-          izbor={igra ? t("admin.lg_izbor", { kod: igra.kod, jezika: fmtZahl(izvori.length) }) : undefined}
+          izbor={igra && iz ? tn("admin.lg_izbor", izvori.length, { kod: igra.kod, jezika: fmtZahl(izvori.length) }) : undefined}
           slobodno
           laeuft={laeuft}
           napredak={napredak}

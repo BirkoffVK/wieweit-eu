@@ -3,6 +3,7 @@
 // službenih vožnji i udjelom, priznati odgovori izvan popisa i nepriznati upisi igrača (koliko je popis potpun). Baza: admin_antworten_tag.
 import { useEffect, useState } from "react";
 import { rpc, useAdmin } from "@/lib/admin";
+import { igraTekst, igreRedom } from "@/lib/igre";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
@@ -30,7 +31,7 @@ const proz = (x: number | null) => (x == null ? "–" : `${fmtZahl(x * 100, { ma
 export default function TagesAntworten() {
   const [datum, setDatum] = useState(heute);
   const [sprache, setSprache] = useState(""); // 68-01: jezik sadržaja igrača; "" = svi jezici zajedno
-  const { spiel } = useAdmin(); // "" = zadana igra
+  const { spiel, spielSetzen, ich } = useAdmin(); // "" = sve igre
   const [daten, setDaten] = useState<Daten | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
@@ -38,7 +39,8 @@ export default function TagesAntworten() {
     let aus = false;
     setDaten(null);
     setFehler(null);
-    rpc<Daten>("admin_antworten_tag", { p_datum: datum, ...(spiel ? { p_spiel: spiel } : {}), ...(sprache ? { p_sprache: sprache } : {}) })
+    if (!spiel) return; // 107-07: dan pripada jednoj igri – bez izabrane igre stranica kaže što treba učiniti
+    rpc<Daten>("admin_antworten_tag", { p_datum: datum, p_spiel: spiel, ...(sprache ? { p_sprache: sprache } : {}) })
       .then((d) => !aus && setDaten(d))
       .catch((e) => !aus && setFehler(aktionFehler(e)));
     return () => {
@@ -54,6 +56,17 @@ export default function TagesAntworten() {
       </div>
       {/* 73-10: filtri kao drugdje – natpis iznad polja (prije zbijeno uz naslov) */}
       <div className="a-karte a-filter">
+        <label>
+          <span>{t("admin.app_spiel")}</span>
+          <select value={spiel} onChange={(e) => spielSetzen(e.target.value)}>
+            <option value="">–</option>
+            {igreRedom(ich.spiele, (s) => s.id, (s) => s.name).map((s) => (
+              <option key={s.id} value={s.id}>
+                {igraTekst(s.id, s.name)}
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           <span>{t("admin.ta_datum")}</span>
           <input type="date" value={datum} onChange={(e) => e.target.value && setDatum(e.target.value)} />
@@ -76,6 +89,8 @@ export default function TagesAntworten() {
           <span>{fehler}</span>
         </div>
       )}
+      {!spiel && <p className="a-hinweisbox">{t("admin.ta_izaberi")}</p>}
+      {spiel && !daten && !fehler && <p className="a-leise">{t("allgemein.laedt")}</p>}
       {daten && !daten.fragen.length && <p className="a-leise">{t("admin.ta_kein_tag")}</p>}
       {daten?.fragen.map((f) => (
         <section key={f.id} className="a-karte a-stapel">

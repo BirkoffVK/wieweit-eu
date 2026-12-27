@@ -3,8 +3,12 @@
 // admin_partner (raspored, zakupi, prognoza), admin_partner_speichern / _storno / _konfig; logo u Supabase Storage (bucket „partner“).
 // Vozila se prodaju po tjednima (ponedjeljak–nedjelja): raspored liga × vozilo × tjedan, popis zakupa, obrazac (novi / izmjena / storno).
 // 45-01d2b: izvještaj za partnera, osnova za račun, CSV i Mediadaten – components/PartnerBericht.tsx (pregled na ekranu, pa ispis / PDF).
-import { useCallback, useEffect, useState } from "react";
+// 107-06 (Kresimir 27. 12. 2026): igre su sklopljene – otvorene su samo igre sa zakupom u razdoblju i igra iz zaglavlja. 107-15: novi zakup
+// uvijek kroz karticu Novi zakup (gumb i „+“ u mreži vode onamo s izabranom igrom, vozilom i tjednom); ovdje samo izmjena postojećeg.
+import Link from "next/link";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
+import { igraNaziv, igraTekst, igreRedom } from "@/lib/igre";
 import { LOGO_MAX, LOGO_TYPEN, euro, fahrzeugName, fahrzeuge, fehlerText, kw, ligaName, montag, prognose, status, tagKurz, tagPlus, tagText, vereinbarung, wochenZahl, zahl } from "@/lib/partner";
 import type { Buchung, PartnerDaten } from "@/lib/partner";
 import { frage } from "./Dialog";
@@ -13,7 +17,6 @@ import { BerichtAnsicht, Mediadaten, alleCsv, berichtCsv, berichtLaden } from ".
 import type { Bericht, BerichtArt } from "./PartnerBericht";
 import { Tipp } from "./Tipp";
 import { aktuelleZone, t, tn } from "@web/lib/texte";
-import { abc } from "@/lib/abc";
 
 type Entwurf = Omit<Buchung, "id"> & { id: string | null; wochen: number };
 const heuteIso = (plus = 0) => new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZone() }).format(Date.now() + plus * 86_400_000);
@@ -72,12 +75,11 @@ export default function Partner() {
     }
   }
 
-  const neu = (vor: Partial<Entwurf> = {}) =>
-    setForm({
-      id: null, spiel: kopfSpiel || d?.spiele[0]?.id || "", fahrzeug: "zug", von: montag(heuteIso(7)), bis: "", wochen: 1, name: "", url: "", preis_woche: null,
-      tkp: d?.konfig?.tkp_standard ?? null, garantie: null, notiz: "", logo: null, logo_url: null, test: false, storniert: false, begonnen: false,
-      abgeschlossen: null, archiv_ausblenden: false, zielgruppe: null, ...vor,
-    });
+  // sklopljene igre: ručno otvoreno / zatvoreno ima prednost pred zadanim (zakup u razdoblju ili igra iz zaglavlja)
+  const [auf, setAuf] = useState<Record<string, boolean>>({});
+  const [sveIgre, setSveIgre] = useState(false); // sklopljene igre bez zakupa – tek na gumb
+  useEffect(() => setAuf({}), [kopfSpiel]);
+  const novi = (igra: string, fz?: string, mo?: string) => `/igre/zakup/?${new URLSearchParams({ ...(igra ? { igra } : {}), ...(fz ? { vozilo: fz } : {}), ...(mo ? { od: mo } : {}) })}`;
   const bearbeiten = (b: Buchung) => setForm({ ...b, wochen: wochenZahl(b) });
 
   const aktiv = d?.buchungen.filter((b) => !b.storniert) ?? [];
@@ -136,9 +138,9 @@ export default function Partner() {
           <button type="button" className="a-knopf klein" disabled={!d} onClick={() => d && alleCsv(d)}>
             {t("admin.pa_alle_csv")}
           </button>
-          <button type="button" className="a-knopf klein haupt" onClick={() => neu()}>
+          <Link className="a-knopf klein haupt" href={novi(kopfSpiel)}>
             {t("admin.pa_neu")}
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -146,7 +148,7 @@ export default function Partner() {
 
       {form && d && (
         <Formular
-          key={form.id ?? `neu-${form.spiel}-${form.fahrzeug}-${form.von}`}
+          key={form.id}
           d={d}
           b={form}
           schliessen={() => setForm(null)}
@@ -165,6 +167,12 @@ export default function Partner() {
         <>
           <section className="a-karte">
             <h3 className="a-zwischentitel">{t("admin.app_partner_plan")}</h3>
+            {!d.wochen.some((mo) => aktiv.some((x) => x.von <= tagPlus(mo, 6) && x.bis >= mo)) && <p className="a-leise">{t("admin.pa_kein_zakup")}</p>}
+            <div className="a-zeile">
+              <button type="button" className="a-knopf klein" aria-expanded={sveIgre} onClick={() => setSveIgre(!sveIgre)}>
+                {sveIgre ? t("admin.pa_manje_igara") : t("admin.pa_sve_igre", { n: d.spiele.length })}
+              </button>
+            </div>
             <div className="a-tab-scroll">
               <table className="a-tab a-raster">
                 <thead>
@@ -182,11 +190,25 @@ export default function Partner() {
                   </tr>
                 </thead>
                 <tbody>
-                  {d.spiele.flatMap((s) => [
-                    <tr key={s.id} className="liga">
-                      <td colSpan={d.wochen.length + 3}>{ligaName(d, s.id)}</td>
-                    </tr>,
-                    ...fahrzeuge(d).map((fz) => {
+                  {igreRedom(d.spiele, (s) => s.id, (s) => s.name).map((s) => {
+                    const zakupi = aktiv.filter((x) => x.spiel === s.id && x.von <= tagPlus(d.wochen[d.wochen.length - 1], 6) && x.bis >= d.wochen[0]);
+                    const zadano = zakupi.length > 0 || s.id === kopfSpiel;
+                    const an = auf[s.id] ?? zadano;
+                    if (!sveIgre && !zadano && !an) return null;
+                    return (
+                    <Fragment key={s.id}>
+                    <tr className="liga">
+                      <td colSpan={d.wochen.length + 3}>
+                        <button type="button" className="a-link-knopf" aria-expanded={an} onClick={() => setAuf({ ...auf, [s.id]: !an })}>
+                          {an ? "▾" : "▸"} {igraNaziv(s.id, s.name)}
+                        </button>{" "}
+                        <span className="a-leise a-klein">
+                          {s.id}
+                          {zakupi.length > 0 && ` · ${tn("admin.pa_n_zakupa", zakupi.length)}`}
+                        </span>
+                      </td>
+                    </tr>
+                    {an && fahrzeuge(d).map((fz) => {
                       const p = prognose(d, s.id, fz);
                       const preis = d.konfig?.tkp_standard ? (p.gesamt / 1000) * Number(d.konfig.tkp_standard) : null;
                       return (
@@ -206,9 +228,9 @@ export default function Partner() {
                             if (so < d.heute) return <td key={mo} className="vorbei" />;
                             return (
                               <td key={mo} className="frei">
-                                <button type="button" className="a-zelle" title={t("admin.pa_neu")} aria-label={t("admin.pa_neu")} onClick={() => neu({ spiel: s.id, fahrzeug: fz, von: mo })}>
+                                <Link className="a-zelle" title={t("admin.pa_neu")} aria-label={t("admin.pa_neu")} href={novi(s.id, fz, mo)}>
                                   +
-                                </button>
+                                </Link>
                               </td>
                             );
                           })}
@@ -216,8 +238,10 @@ export default function Partner() {
                           <td>{preis === null ? "–" : euro(Math.round(preis))}</td>
                         </tr>
                       );
-                    }),
-                  ])}
+                    })}
+                    </Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -359,7 +383,7 @@ function Formular({ d, b, schliessen, fertig, fehler }: { d: PartnerDaten; b: En
   return (
     <section className="a-karte a-partner-form" aria-labelledby="a-h-partner-form">
       <h3 id="a-h-partner-form" className="a-zwischentitel">
-        {b.id ? t("admin.pa_form_bearbeiten", { name: b.name }) : t("admin.pa_form_neu")}
+        {t("admin.pa_form_bearbeiten", { name: b.name })}
       </h3>
       {b.id && <p className="a-leise a-klein">{[b.id, status(d, b as Buchung), fest ? t("admin.pa_fest_hinweis") : ""].filter(Boolean).join(" · ")}</p>}
       <div className="a-erfolg-form">
@@ -374,9 +398,9 @@ function Formular({ d, b, schliessen, fertig, fehler }: { d: PartnerDaten; b: En
         <label>
           <span>{t("admin.pa_liga")}</span>
           <select value={x.spiel} disabled={fest} onChange={(e) => setX({ ...x, spiel: e.target.value })}>
-            {abc(d.spiele, (s) => ligaName(d, s.id)).map((s) => (
+            {igreRedom(d.spiele, (s) => s.id, (s) => s.name).map((s) => (
               <option key={s.id} value={s.id}>
-                {ligaName(d, s.id)}
+                {igraTekst(s.id, s.name)}
               </option>
             ))}
           </select>

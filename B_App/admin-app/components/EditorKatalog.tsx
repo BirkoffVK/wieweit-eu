@@ -86,6 +86,8 @@ export default function EditorKatalog() {
   const [offen, setOffen] = useState<Offen | null>(null);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [auswahl, setAuswahl] = useState<Set<string>>(new Set());
+  const [vidi, setVidi] = useState(100); // 107-17: tablica po 100 pitanja
+  useEffect(() => setVidi(100), [f]);
   const [ziel, setZiel] = useState("");
   const [zielZg, setZielZg] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -358,7 +360,7 @@ export default function EditorKatalog() {
                     </tr>
                   </thead>
                   <tbody>
-                    {zeilen.map((z) => (
+                    {zeilen.slice(0, vidi).map((z) => (
                       <tr key={z.edition + z.code} className="a-klickbar" onClick={() => oeffnen({ edition: z.edition, code: z.code })}>
                         <td onClick={(e) => e.stopPropagation()}>
                           <input
@@ -387,6 +389,16 @@ export default function EditorKatalog() {
                   </tbody>
                 </table>
               </div>
+              {zeilen.length > vidi && (
+                <div className="a-zeile">
+                  <button type="button" className="a-knopf klein" onClick={() => setVidi((n) => n + 100)}>
+                    {t("admin.ui_mehr")}
+                  </button>
+                  <span className="a-leise a-klein">
+                    {fmtZahl(vidi)} / {fmtZahl(zeilen.length)}
+                  </span>
+                </div>
+              )}
             </>
           )}
         </section>

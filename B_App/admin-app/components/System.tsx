@@ -5,10 +5,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
-import { Erstattungen } from "./Erstattungen";
-import { Vertraege } from "./Vertraege"; // 105-10
-import { Loeschfristen } from "./Loeschfristen"; // 105-05
-import { Familien } from "./Familien";
 import { Protokoll } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t } from "@web/lib/texte";
@@ -135,7 +131,7 @@ export default function System() {
             </div>
           </section>
 
-          <section className="a-karte">
+          <section className="a-karte" id="poslovi">
             <h3 className="a-zwischentitel">{t("admin.app_sys_jobs")}</h3>
             {d.cron === null ? (
               <p className="a-leise">{t("admin.app_cron_unbekannt")}</p>
@@ -240,20 +236,11 @@ export default function System() {
             )}
           </section>
 
-          {/* 105-10: otkazi i odustanci bez prijave */}
-          <Vertraege />
-
-          {/* 45-02c2d: povrati pretplate (otvoreni i zadnjih 30 dana) */}
-          <Erstattungen />
-
-          {/* Sprint 104-05: Family Abo – obitelji */}
-          <Familien />
-
-          {/* 105-05: rokovi brisanja iz pravila privatnosti */}
-          <Loeschfristen />
-
+          {/* 107-14: otkazi, povrati, obitelji i rokovi brisanja su u Rad › Pretplate i povrati (Abos.tsx) */}
           {/* 45-02c1: dnevnik radnji admina (zadnjih 50) */}
-          <Protokoll />
+          <div id="zapisnik">
+            <Protokoll />
+          </div>
 
           <p className="a-leise a-klein">{t("admin.app_sys_kommt")}</p>
         </>

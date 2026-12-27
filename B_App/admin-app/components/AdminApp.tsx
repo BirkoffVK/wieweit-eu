@@ -1,8 +1,12 @@
 "use client";
 // Sprint 45-01a: ulaz u admin – prijava kao u starom adminu (e-pošta + lozinka → TOTP, prvi put postavljanje aplikacije za kodove),
 // provjera u bazi (is_admin + aal2), jezik sučelja iz admin računa (44-06; ?sprache=xx = pseudo-jezik), izabrana igra, zatim ljuska.
+// 107-04: provjera prijave, admin račun i tekstovi idu usporedno i jednom; tekstovi iz pamćenja preglednika (lib/texteSpeicher.ts), novija
+// verzija dočita se nakon prikaza.
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { AdminKontext, gemerktesSpiel, rpc, sb, spielMerken, type AdminIch, type AdminStand } from "@/lib/admin";
+import { igraNaziv, igreMerken, kartaIgre, karteMerken } from "@/lib/igre";
+import { adminTexteDa, texteHolen, texteOsvjezi, texteVergessen } from "@/lib/texteSpeicher";
 import Shell from "./Shell";
 import { adminTexte, PSEUDO, spracheBereit, spracheSetzen, t, texteLader, texteNeuLaden, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
 import deAdmin from "@web/texte-admin/de-DE.json";
@@ -11,9 +15,12 @@ import deAdmin from "@web/texte-admin/de-DE.json";
 adminTexte(deAdmin);
 // 78-00d (sadržaj bez builda): tekstovi igre i admina iz baze – admina tek nakon prijave (admin_ui_texte vraća null bez admin prava)
 texteLader(
-  async (s) => ((await sb().rpc("ui_texte_sprache", { p_sprache: s })).data ?? null) as Record<string, string> | null,
-  async (s) => ((await sb().rpc("admin_ui_texte", { p_sprache: s })).data ?? null) as Record<string, string> | null,
+  (s) => texteHolen("spiel", s),
+  (s) => texteHolen("admin", s),
 );
+// tekstovi jednom po otvaranju; prijava tek sada → dočitaju se samo tekstovi admina
+let TEXTE: Promise<void> | null = null;
+const texteBereit = () => (TEXTE ??= spracheBereit().catch(() => {}));
 
 type Phase =
   | { art: "laedt" }
@@ -30,11 +37,17 @@ export default function AdminApp({ children }: { children: ReactNode }) {
   const [laeuft, setLaeuft] = useState(false);
   const [spiel, setSpiel] = useState("");
   const [offen, setOffen] = useState<number | null>(null);
+  const [abosOffen, setAbosOffen] = useState<number | null>(null);
+  const [textStand, setTextStand] = useState(0); // novija verzija tekstova stigla nakon prikaza → stranica se iznova iscrta
 
   const pruefen = useCallback(async () => {
     const { data: s } = await sb().auth.getSession();
-    if (!s.session) return setPhase({ art: "login" });
+    if (!s.session) {
+      await texteBereit();
+      return setPhase({ art: "login" });
+    }
     const { data: aal, error: e1 } = await sb().auth.mfa.getAuthenticatorAssuranceLevel();
+    if (e1 || aal.currentLevel !== "aal2") await texteBereit();
     if (e1) {
       setMeldung(e1.message);
       return setPhase({ art: "login" });
@@ -57,31 +70,37 @@ export default function AdminApp({ children }: { children: ReactNode }) {
       const totp = (en as unknown as { totp: { qr_code: string; secret: string } }).totp;
       return setPhase({ art: "enroll", faktor: en.id, qr: totp.qr_code, secret: totp.secret });
     }
-    const ist = await rpc<boolean>("is_admin").catch((e) => {
-      setMeldung(text(e));
-      return false;
-    });
+    const [ist, ich] = await Promise.all([
+      rpc<boolean>("is_admin").catch((e) => {
+        setMeldung(text(e));
+        return false;
+      }),
+      rpc<AdminIch>("admin_ich").catch((): AdminIch => ({ ui_sprache: null, alle: true, spiele: [] })),
+      texteBereit(),
+    ]);
     if (!ist) {
       setMeldung(t("admin.kein_admin"));
       await sb().auth.signOut();
       return setPhase({ art: "login" });
     }
-    const ich = await rpc<AdminIch>("admin_ich").catch((): AdminIch => ({ ui_sprache: null, alle: true, spiele: [] }));
     // jezik iz admin računa ima prednost (drugi uređaj); xx ostaje samo u pregledniku
     const ui = ich.ui_sprache ?? "";
     if (uiGespeichert() !== PSEUDO && ui !== uiGespeichert()) return uiSpracheSetzen(ui);
     const gem = gemerktesSpiel();
     setSpiel(ich.spiele.some((x) => x.id === gem) ? gem : "");
-    await texteNeuLaden().catch(() => {}); // 78-00d: tekstovi admina na izabranom jeziku (prije prijave samo ugrađeni de-DE)
+    if (!adminTexteDa()) await texteNeuLaden().catch(() => {}); // 78-00d: prije prijave samo ugrađeni de-DE
     setMeldung(null);
     setPhase({ art: "bereit", ich, email: s.session.user.email ?? "" });
+    texteOsvjezi()
+      .then((neu) => neu && setTextStand((n) => n + 1))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
     // ?sprache=xx (pseudo-jezik) / ?sprache=hr-HR / ?sprache= – kao u starom adminu; iznova učita jednom
     const q = new URLSearchParams(window.location.search).get("sprache");
     if (q !== null && q !== uiGespeichert()) return uiSpracheSetzen(q);
-    spracheBereit().then(pruefen);
+    void pruefen();
   }, [pruefen]);
 
   const ich = phase.art === "bereit" ? phase.ich : null;
@@ -92,6 +111,9 @@ export default function AdminApp({ children }: { children: ReactNode }) {
     rpc<number>("admin_pending_count", { p_spiel: spiel || null })
       .then(setOffen)
       .catch(() => setOffen(null));
+    rpc<number>("admin_abos_offen")
+      .then(setAbosOffen)
+      .catch(() => setAbosOffen(null));
   }, [spiel]);
   useEffect(() => {
     if (phase.art !== "bereit") return;
@@ -101,27 +123,39 @@ export default function AdminApp({ children }: { children: ReactNode }) {
     return () => window.clearInterval(i);
   }, [phase.art, offenNeu]);
 
+  // 107-08: nazivi igara samo za prikaz (nacionalna = zemlja na jeziku admina); iznova kad stignu noviji tekstovi
+  const ichNamen = useMemo<AdminIch | null>(() => {
+    if (phase.art !== "bereit") return null;
+    const spiele = phase.ich.spiele.map((x) => ({ ...x, name: igraNaziv(x.id, x.name) }));
+    igreMerken(spiele);
+    return { ...phase.ich, spiele };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, textStand]);
+
   const stand = useMemo<AdminStand | null>(
     () =>
-      phase.art === "bereit"
+      phase.art === "bereit" && ichNamen
         ? {
-            ich: phase.ich,
+            ich: ichNamen,
             email: phase.email,
             spiel,
             spielSetzen: (id) => {
               spielMerken(id);
+              if (id) karteMerken(kartaIgre(id)); // 107-09: igra u zaglavlju postavlja i kartu
               setSpiel(id);
             },
             offen,
             offenNeu,
+            abosOffen,
             abmelden: () => {
+              texteVergessen();
               sb()
                 .auth.signOut()
                 .finally(() => setPhase({ art: "login" }));
             },
           }
         : null,
-    [phase, spiel, offen, offenNeu],
+    [phase, ichNamen, spiel, offen, offenNeu, abosOffen],
   );
 
   async function anmelden(ev: FormEvent<HTMLFormElement>) {
@@ -147,7 +181,7 @@ export default function AdminApp({ children }: { children: ReactNode }) {
   if (stand)
     return (
       <AdminKontext.Provider value={stand}>
-        <Shell>{children}</Shell>
+        <Shell key={textStand}>{children}</Shell>
       </AdminKontext.Provider>
     );
 

@@ -6,9 +6,11 @@
 // (naziv, zona, pravila rute, aktivna, Dan 1, izvori pitanja) su u kartici Igre i karte; ovdje samo sažetak karte i poveznica.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { rpc, sb, useAdmin } from "@/lib/admin";
+import { rpc, sb } from "@/lib/admin";
+import { kartaNaziv, useKarta, type KartaOpcija } from "@/lib/igre";
 import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
+import { KartaIzbor } from "./KartaIzbor";
 import { aktionFehler } from "./Protokoll";
 import { NetzNamen } from "./NetzNamen";
 import { Tipp } from "./Tipp";
@@ -65,8 +67,52 @@ type Daten = {
 
 const TYPEN = ["metropole", "grossstadt", "stadt", "natur"];
 const LEER: Ort = { id: "", name: "", typ: "stadt", lat: 0, lon: 0, land: null, einwohner_tsd: null, wikipedia: null, endpunkt: true, aktiv: true };
-// 77-09: šifra igre IG001-K-DE-L-de → karta DE (oblik šifre provjerava baza, igre_kod_slozen)
-const karteVonIgra = (igra: string) => /-K-([A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-/.exec(igra)?.[1] ?? ""; // 87-05: IR karta
+const TRASSE = ["min_km", "max_km", "min_luft"] as const;
+
+// 107-15 (Kresimir 27. 12. 2026, odluka P6): pravila rute (min/max km, najmanja zračna udaljenost) uređuju se samo ovdje – Igre i karte i Nova karta
+// pokazuju vrijednosti i poveznicu. Vrijede za sljedeće složene rute.
+function PravilaRute({ karta, trasse, gespeichert }: { karta: string; trasse: KartaDaten["trasse"] | null; gespeichert: (p: KartaDaten["trasse"]) => void }) {
+  const alt = { min_km: String(trasse?.min_km ?? 100), max_km: String(trasse?.max_km ?? 1000), min_luft: String(trasse?.min_luft ?? 120) }; // zadano za novu kartu
+  const [w, setW] = useState(alt);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
+  const p = { min_km: Number(w.min_km), max_km: Number(w.max_km), min_luft: Number(w.min_luft) };
+  const ok = p.min_km > 0 && p.max_km > p.min_km && p.min_luft > 0;
+  const geaendert = !trasse || TRASSE.some((k) => w[k] !== alt[k]);
+  async function speichern() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await rpc("admin_karta_speichern", { p_karta: karta, p: { trasse: p } });
+      setMeldung({ text: t("admin.ka_trasa_ok") });
+      gespeichert(p);
+    } catch (e) {
+      setMeldung({ text: aktionFehler(e), fehler: true });
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  return (
+    <div id="pravila-rute" className="a-stapel">
+      <h4 className="a-zwischentitel">{t("admin.ka_s_pravila")}</h4>
+      <div className="a-filter">
+        {TRASSE.map((k) => (
+          <label key={k}>
+            <span>{t(`admin.ka_t_${k}`)}</span>
+            <input className="a-schmal" inputMode="numeric" value={w[k]} onChange={(e) => setW({ ...w, [k]: e.target.value.replace(/\D/g, "") })} />
+          </label>
+        ))}
+        <div className="a-zeile-rechts">
+          <button type="button" className="a-knopf" disabled={laeuft || !geaendert || !ok} onClick={() => void speichern()}>
+            {t("allgemein.speichern")}
+          </button>
+        </div>
+      </div>
+      <p className="a-leise a-klein">{t("admin.kt_trasse_h")}</p>
+      {meldung && <p className={meldung.fehler ? "a-meldung" : "a-hinweisbox gruen"}>{meldung.text}</p>}
+    </div>
+  );
+}
 
 // zračna udaljenost (km) – prijedlog za novu vezu
 function luftKm(a: Ort, b: Ort) {
@@ -76,7 +122,6 @@ function luftKm(a: Ort, b: Ort) {
 }
 
 export default function Netz() {
-  const { spiel } = useAdmin();
   const [daten, setDaten] = useState<Daten | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -84,35 +129,33 @@ export default function Netz() {
   const [ort, setOrt] = useState<(Ort & { neu?: boolean }) | null>(null);
   const [nachbar, setNachbar] = useState("");
   const [km, setKm] = useState("");
-  // 77-09: izbor karte; zadano karta igre iz zaglavlja, inače prva karta
-  const [karten, setKarten] = useState<{ kod: string; naziv: string }[]>([]);
-  const [wahl, setWahl] = useState("");
+  // 107-09: adresa (?karta=AT) → zapamćena karta; igra u zaglavlju postavlja svoju kartu
+  const [karten, setKarten] = useState<KartaOpcija[]>([]);
+  const [kartaId, setKartaId] = useKarta(karten);
   useEffect(() => {
     sb()
       .from("karte")
-      .select("kod, naziv")
+      .select("kod, naziv, aktiv")
       .order("reihenfolge")
       .order("kod")
       .then(({ data, error }) => {
         if (error) setMeldung({ text: error.message, fehler: true });
-        else setKarten((data ?? []) as { kod: string; naziv: string }[]);
+        else setKarten((data ?? []) as KartaOpcija[]);
       });
   }, []);
-  useEffect(() => setWahl(""), [spiel]); // druga igra u zaglavlju → opet njezina karta
-  // 78-10: karta iz adrese (?karta=AT – iz čarobnjaka Nova karta; karta još nema igru)
-  useEffect(() => {
-    const k = new URLSearchParams(window.location.search).get("karta");
-    if (k) setWahl(k.toUpperCase());
-  }, []);
-  const kartaId = wahl || karteVonIgra(spiel) || karten[0]?.kod || "";
 
   useEffect(() => {
     if (!kartaId) return;
+    let weg = false; // zakašnjeli odgovor prethodne karte se odbaci
     setDaten(null);
     setOrt(null);
+    setMeldung(null);
     rpc<Daten>("admin_netz", { p_spiel: kartaId })
-      .then((d) => setDaten(d))
-      .catch((e) => setMeldung({ text: aktionFehler(e), fehler: true }));
+      .then((d) => !weg && setDaten(d))
+      .catch((e) => !weg && setMeldung({ text: aktionFehler(e), fehler: true }));
+    return () => {
+      weg = true;
+    };
   }, [kartaId]);
 
   // 78-00f (O-2): stanje objave mreže – polja, kolodvori na karti i manja mjesta računa Edge na „Objavi mrežu“ (bez builda)
@@ -213,16 +256,7 @@ export default function Netz() {
 
   const kartaWahl = karten.length > 1 && (
     <div className="a-filter">
-      <label>
-        {t("admin.nz_karta_wahl")}
-        <select value={kartaId} onChange={(e) => setWahl(e.target.value)}>
-          {abc(karten, (x) => x.kod).map((x) => (
-            <option key={x.kod} value={x.kod}>
-              {x.kod} · {x.naziv}
-            </option>
-          ))}
-        </select>
-      </label>
+      <KartaIzbor karten={karten} value={kartaId} onChange={setKartaId} disabled={laeuft} />
     </div>
   );
 
@@ -252,11 +286,11 @@ export default function Netz() {
         </div>
       )}
 
-      {/* 77-09: sažetak karte (samo čitanje) – naziv, zona, pravila rute i aktivna uređuju se u Igre i karte */}
+      {/* 77-09: sažetak karte – naziv, zona i aktivna uređuju se u Igre i karte; pravila rute ovdje (107-15) */}
       <section className="a-karte a-stapel" aria-labelledby="a-h-nz-karta">
         <div className="a-werkzeuge">
           <h3 id="a-h-nz-karta" className="a-zwischentitel">
-            <b>{k.kod}</b> · {k.naziv}
+            <b>{k.kod}</b> · {kartaNaziv(k.kod, k.naziv)}
           </h3>
           <Link href="/inhalte/igre/" className="a-knopf klein">
             {t("admin.nz_karta_bearbeiten")}
@@ -273,6 +307,7 @@ export default function Netz() {
           · {t(k.aktiv ? "admin.sn_aktiv_an" : "admin.sn_aktiv_aus")}
         </p>
         <p className="a-leise a-klein">{t("admin.nz_karta_igre", { igre: k.igre.length ? k.igre.map((i) => (i.aktiv ? i.kod : `${i.kod} (–)`)).join(", ") : "–" })}</p>
+        <PravilaRute key={k.kod} karta={k.kod} trasse={k.trasse ?? null} gespeichert={(p) => setDaten((d) => (d && d.karta.kod === k.kod ? { ...d, karta: { ...d.karta, trasse: p } } : d))} />
         {/* 78-00f: objava mreže (polja, kolodvori na karti, manja mjesta) – igra, bodovi i stranice kolodvora vide je bez builda */}
         <div className="a-werkzeuge">
           <p className={stand && (!stand.objavljeno || !stand.aktuell) ? "a-meldung" : "a-klein"}>

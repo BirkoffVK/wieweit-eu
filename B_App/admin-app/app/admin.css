@@ -511,3 +511,26 @@ a.a-kachel { color: inherit; text-decoration: none; } /* 73-10: pločice-povezni
 .a-recht table { border-collapse: collapse; min-width: 520px; font-size: var(--fs-s); overflow-wrap: normal; }
 .a-recht th, .a-recht td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--linie); font-weight: 400; }
 textarea.a-nz-textfeld[rows="26"] { max-width: 760px; }
+
+/* ---------- Sprint 107 ---------- */
+/* traženje u zaglavlju (Ctrl+K) */
+.a-suche { position: relative; flex: 0 1 260px; }
+.a-suche input { font: inherit; font-size: var(--fs-s); color: var(--tinte); width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-suche-liste { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; width: 460px; max-width: 80vw; max-height: 70vh; overflow: auto; margin: 0; padding: 6px; list-style: none; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-m); box-shadow: var(--schatten); }
+.a-suche-liste li { padding: 8px 10px; border-radius: var(--r-s); cursor: pointer; }
+.a-suche-liste li.an { background: var(--flaeche-2); }
+.a-suche-liste li b { display: block; }
+/* Rad › Pravila: kazalo sa strane */
+.a-mit-kazalo { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; align-items: start; }
+.a-mit-kazalo > .a-seite { min-width: 0; }
+.a-kazalo { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.a-kazalo ul { list-style: none; margin: 2px 0 0; padding: 0; }
+.a-inhalt .a-kazalo a:not(.a-knopf) { display: block; padding: 4px 8px; border-radius: var(--r-s); font-size: var(--fs-s); color: var(--tinte); text-decoration: none; }
+.a-inhalt .a-kazalo a:not(.a-knopf):hover { background: var(--flaeche-2); }
+.a-inhalt .a-kazalo a.an:not(.a-knopf) { background: var(--tinte); color: var(--bg); }
+@media (max-width: 899px) { .a-mit-kazalo { grid-template-columns: minmax(0, 1fr); } .a-kazalo { display: none; } }
+/* skok na odjeljak: malo zraka iznad naslova */
+.a-inhalt [id] { scroll-margin-top: 16px; }
+/* sažetak igara: otvorena igra; mreža zakupa: „+“ je poveznica */
+.a-tab tr.a-sz-an td { background: var(--flaeche-2); }
+a.a-zelle { display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }

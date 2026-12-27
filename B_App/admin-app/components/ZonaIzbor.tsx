@@ -5,6 +5,8 @@
 import { useMemo } from "react";
 import { abc } from "@/lib/abc";
 
+// 107-11: Europa prva, zatim ostala područja (skupine u izborniku)
+const RED = ["Europe", "Asia", "America", "Atlantic", "Australia", "Pacific"];
 const PODRUCJA = /^(Europe|America|Asia|Australia|Pacific|Atlantic)\//;
 function pomak(zona: string) {
   try {
@@ -29,12 +31,19 @@ export default function ZonaIzbor({ value, onChange, id }: { value: string; onCh
   return (
     <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">–</option>
-      {abc(zone, (x) => x.z).map(({ z, p }) => (
-        <option key={z} value={z}>
-          {z.replace(/_/g, " ")}
-          {p ? ` (${p})` : ""}
-        </option>
-      ))}
+      {[...RED, ""].map((r) => {
+        const l = zone.filter((x) => (r ? x.z.startsWith(`${r}/`) : !RED.includes(x.z.split("/")[0])));
+        return l.length ? (
+          <optgroup key={r || "–"} label={r || "–"}>
+            {abc(l, (x) => x.z).map(({ z, p }) => (
+              <option key={z} value={z}>
+                {z.replace(/_/g, " ")}
+                {p ? ` (${p})` : ""}
+              </option>
+            ))}
+          </optgroup>
+        ) : null;
+      })}
     </select>
   );
 }

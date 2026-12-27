@@ -2,11 +2,13 @@
 // Sprint 77-09: Inhalte › Paketi – paketi pitanja po igri (pakete: jezik + izvor + izdanje, krug, 8 šifri; bez datuma).
 // Popis: admin_pakete(jezik igre), samo izvori igre (igre.quellen); klik na paket → 8 pitanja (šifra + tekst na jeziku igre).
 // „Složi pakete za igru“: admin_pakete_igra – jedan novi krug po izvoru igre (krug = svako pitanje jednom prije ponavljanja).
-// Izabrana igra u zaglavlju → samo ona; inače sve igre koje admin smije.
+// Izabrana igra u zaglavlju → samo ona; inače 107-05 sažeta tablica (IgreSazetak), paketi pojedine igre otvaraju se klikom.
 // 87-13: samo paketi razina igre (igra_razine); ostali paketi istog izvora (druga razina, zajednički plan) samo kao broj.
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { rpc, sb, useAdmin } from "@/lib/admin";
+import { igraTekst } from "@/lib/igre";
 import { Gruppe } from "./Gruppe";
+import { IgreSazetak, useZaliha } from "./IgreSazetak";
 import { ebeneText } from "./EditorKatalog";
 import { aktionFehler } from "./Protokoll";
 import { imIzvoru } from "./Raspored";
@@ -118,7 +120,7 @@ function PaketiIgra({ igra }: { igra: string }) {
         <Tipp text={t("admin.pkt_hinweis")} label={t("tipp.was_ist", { name: t("admin.pkt_titel") })} />
       </div>
       <p className="a-leise a-klein">
-        {t("admin.pkt_igra", { igra: ig.kod, jezik: ig.jezik, quellen: (ig.quellen ?? []).map((q) => `${q.quelle} · ed_${q.izdanje}`).join(", ") || "–" })}
+        {t("admin.pkt_igra", { igra: igraTekst(ig.kod), jezik: ig.jezik, quellen: (ig.quellen ?? []).map((q) => `${q.quelle} · ed_${q.izdanje}`).join(", ") || "–" })}
       </p>
       <p className="a-leise a-klein">{t("admin.pkt_razine", { razine: razine.map(ebeneText).join(", ") || "–" })}</p>
       {gruppen.size > 0 && (
@@ -212,15 +214,11 @@ function PaketiIgra({ igra }: { igra: string }) {
 
 export default function Paketi() {
   const { ich, spiel } = useAdmin();
-  const spiele = spiel ? ich.spiele.filter((s) => s.id === spiel) : ich.spiele;
+  const igra = spiel || (ich.spiele.length === 1 ? ich.spiele[0].id : "");
+  const { zaliha, fehler } = useZaliha(!igra);
   return (
     <Gruppe bereich="inhalte">
-      {spiele.map((s) => (
-        <div key={s.id} className="a-stapel">
-          {spiele.length > 1 && <h2 className="a-zwischentitel">{s.name}</h2>}
-          <PaketiIgra igra={s.id} />
-        </div>
-      ))}
+      {igra ? <PaketiIgra key={igra} igra={igra} /> : <IgreSazetak titel={t("admin.sz_paketi")} zaliha={zaliha} fehler={fehler} detalj={(id) => <PaketiIgra igra={id} />} />}
     </Gruppe>
   );
 }

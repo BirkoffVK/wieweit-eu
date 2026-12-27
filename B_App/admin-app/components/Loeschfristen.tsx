@@ -1,5 +1,5 @@
 "use client";
-// Sprint 105-05: rokovi brisanja iz pravila privatnosti (Rad › Sustav). Brisanje je isključeno dok ga Kresimir ne uključi, i to tek nakon popisa.
+// Sprint 105-05: rokovi brisanja iz pravila privatnosti (Rad › Pretplate i povrati). Brisanje je isključeno dok ga Kresimir ne uključi, i to tek nakon popisa.
 // Popis se čita na gumb jer prolazi kroz sve goste. Briše noćni posao u bazi (loeschfristen_lauf).
 import { useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";

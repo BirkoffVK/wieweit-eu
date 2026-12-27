@@ -4,11 +4,11 @@ import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useAdmin } from "@/lib/admin";
 import { gruppeVon, Reiter } from "./Shell";
-import { t, type TextKey } from "@web/lib/texte";
+import { t } from "@web/lib/texte";
 
 // 78-05: grupa i kartice po adresi stranice (GRUPPEN u Shell.tsx); `bereich` ostaje samo radi starih poziva
 export function Gruppe({ children }: { bereich?: string; children: ReactNode }) {
-  const { offen } = useAdmin();
+  const { offen, abosOffen } = useAdmin();
   // 72-08: naslov kartice preglednika po stranici („Odgovori · Sadržaj · WieWeit? – kviz · Admin“)
   const pfad = (usePathname() ?? "/").replace(/\/+$/, "");
   useEffect(() => {
@@ -21,7 +21,7 @@ export function Gruppe({ children }: { bereich?: string; children: ReactNode }) 
     <div className="a-seite">
       <div className="a-titel">
         <h1>{g ? t(g.text) : null}</h1>
-        {g && g.reiter.length > 1 && <Reiter eintraege={g.reiter.map((x) => (x.href === "/inhalte/antworten/" ? { ...x, zahl: offen } : x))} />}
+        {g && g.reiter.length > 1 && <Reiter eintraege={g.reiter.map((x) => (x.href === "/inhalte/antworten/" ? { ...x, zahl: offen } : x.href === "/betrieb/abos/" ? { ...x, zahl: abosOffen } : x))} />}
       </div>
       {children}
     </div>

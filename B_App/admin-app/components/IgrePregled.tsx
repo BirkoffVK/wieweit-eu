@@ -7,12 +7,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
+import { IgraIme, igraNaziv, igreRedom, kartaIgre } from "@/lib/igre";
 import { ebeneText } from "./EditorKatalog";
 import { ligaTab, ligaUrl, type LigaKorak } from "./Liga";
 import { aktionFehler } from "./Protokoll";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
-import { fmtDatum, fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { fmtDatum, fmtZahl, t, tn, type TextKey } from "@web/lib/texte";
 
 type St = { stanje: "gotovo" | "nedostaje" | "ceka" };
 type Spremnost = {
@@ -95,7 +96,17 @@ export default function IgrePregled() {
                     <td className="a-nw">
                       <b>{ebeneText(r.razina)}</b>
                     </td>
-                    <td>{r.izvori.join(", ")}</td>
+                    {/* 107-17: puno izvora (zajedničko 49) = broj, popis na klik */}
+                    <td>
+                      {r.izvori.length > 4 ? (
+                        <details>
+                          <summary>{tn("admin.igp_n_izvora", r.izvori.length, { n: fmtZahl(r.izvori.length) })}</summary>
+                          {r.izvori.join(", ")}
+                        </details>
+                      ) : (
+                        r.izvori.join(", ")
+                      )}
+                    </td>
                     <td className={r.odobreno < r.pitanja ? "a-warn a-nw" : "a-nw"}>
                       {fmtZahl(r.odobreno)} / {fmtZahl(r.pitanja)}
                     </td>
@@ -106,7 +117,7 @@ export default function IgrePregled() {
                         r.igre.map((g, i) => (
                           <span key={g.kod} className={g.aktiv ? undefined : "a-leise"}>
                             {i > 0 && <br />}
-                            {g.kod}
+                            <IgraIme id={g.kod} />
                             {g.prijelaz && <span className="a-warn a-klein"> ({t("admin.ig_prijelaz_kurz")})</span>}
                           </span>
                         ))
@@ -122,9 +133,10 @@ export default function IgrePregled() {
         </section>
       )}
       {!igre && !fehler && <p className="a-leise">{t("allgemein.laedt")}</p>}
-      {(igre ?? []).map((g) => {
+      {igreRedom(igre, (g) => g.kod, (g) => g.naziv).map((g) => {
         const s = sp[g.kod];
-        const korak = (x?: LigaKorak | "pravila") => (x === "pravila" ? "/betrieb/regeln/" : ligaUrl(g.karta, x === "paketi" && g.karta.startsWith("KO-") ? "plan" : x));
+        const karta = kartaIgre(g.kod) || g.karta; // mala zemlja na karti IR lige (MT) → čarobnjak njezine nacionalne lige
+        const korak = (x?: LigaKorak | "pravila") => (x === "pravila" ? "/betrieb/regeln/" : ligaUrl(karta, x === "paketi" && karta.startsWith("KO-") ? "plan" : x));
         const stavke: [TextKey, string, LigaKorak | "pravila", string?][] = s
           ? [
               ["admin.start_s_karta", s.karta_stanje.stanje, "karta"],
@@ -140,7 +152,7 @@ export default function IgrePregled() {
         return (
           <section key={g.kod} className="a-karte a-stapel">
             <h3 className="a-zwischentitel">
-              {g.naziv} <span className="a-leise a-klein">· {g.kod} · {t(g.aktiv ? "admin.start_aktiv" : "admin.start_inaktiv")}</span>
+              {igraNaziv(g.kod, g.naziv)} <span className="a-leise a-klein">· {g.kod} · {t(g.aktiv ? "admin.start_aktiv" : "admin.start_inaktiv")}</span>
             </h3>
             {s && (
               <p className="a-leise a-klein">
@@ -163,7 +175,7 @@ export default function IgrePregled() {
             )}
             <div className="a-zeile">
               <Link className="a-knopf klein" href={korak()}>
-                {t(ligaTab(g.karta))}
+                {t(ligaTab(karta))}
               </Link>
               <Link className="a-knopf klein" href="/betrieb/regeln/">
                 {t("admin.app_regeln")}

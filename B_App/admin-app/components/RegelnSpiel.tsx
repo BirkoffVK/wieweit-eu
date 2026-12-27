@@ -161,7 +161,7 @@ function SpielKarte(p: {
           </div>
         </div>
       ))}
-      <h3>{t("admin.rg_fahrzeuge")}</h3>
+      <h3 id={`a-h-rg-${s.spiel}fahrzeuge`}>{t("admin.rg_fahrzeuge")}</h3>
       <p className="a-leise a-klein">{t("admin.rg_fahrzeuge_hinweis")}</p>
       <div className="a-tab-scroll">
         <table className="a-tab a-rg-tab">

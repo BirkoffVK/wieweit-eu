@@ -4,6 +4,7 @@
 // (admin_zajednicki_plan_erzeugen: od + broj dana + broj pitanja; postojeći dani ostaju). Dane zajedničke igre slaže Raspored igre ispod (paket iz plana).
 import { useCallback, useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";
+import { igraNaziv } from "@/lib/igre";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t } from "@web/lib/texte";
@@ -70,7 +71,7 @@ export default function ZajednickiPlan(p: { onPromjena?: () => void } = {}) {
             <li>{t("admin.zp_stand", { dana: fmtZahl(st.dana), do: datum(st.do), zaliha: fmtZahl(st.zaliha) })}</li>
             <li>
               {st.igre.length
-                ? t("admin.zp_igre", { liste: st.igre.map((i) => `${i.naziv} (${datum(i.do)})`).join(", ") })
+                ? t("admin.zp_igre", { liste: st.igre.map((i) => `${igraNaziv(i.kod, i.naziv)} (${datum(i.do)})`).join(", ") })
                 : t("admin.zp_keine_igre")}
             </li>
           </ul>

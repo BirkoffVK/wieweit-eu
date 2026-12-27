@@ -3,8 +3,11 @@
 // na računalu lijevo, na mobitelu dolje (kao navigacija igre). Izbor igre i jezika sučelja odvojeno (44-06) – vidljivo tek kad ih ima više.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
-import { rpc, useAdmin } from "@/lib/admin";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { rpc, useAdmin, ZEIT_EREIGNIS } from "@/lib/admin";
+import { igraTekst, igreRedom, RAZINE_RED, kartaIgre, razinaKarte } from "@/lib/igre";
+import { springeZu } from "@/lib/sprung";
+import { Suche } from "./Suche";
 import { DialogWurzel } from "./Dialog";
 import { sprachGruppen, sprachName, t, uiSprache, uiSpracheSetzen, type TextKey } from "@web/lib/texte";
 import { abc } from "@/lib/abc";
@@ -82,6 +85,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
     reiter: [
       { href: "/betrieb/zahlen/", text: "admin.app_zahlen" },
       { href: "/betrieb/regeln/", text: "admin.app_regeln" },
+      { href: "/betrieb/abos/", text: "admin.ab_tab" }, // 107-14: otkazi, povrati, obitelji, rokovi brisanja
       { href: "/betrieb/recht/", text: "admin.re_tab" }, // 105-01: pravne stranice
       { href: "/betrieb/system/", text: "admin.app_system" },
       { href: "/betrieb/testdaten/", text: "admin.app_testdaten" }, // Č8 Testni podaci
@@ -182,7 +186,7 @@ function Symbol({ art }: { art: string }) {
 }
 
 export default function Shell({ children }: { children: ReactNode }) {
-  const { ich, email, spiel, spielSetzen, offen, abmelden } = useAdmin();
+  const { ich, email, spiel, spielSetzen, offen, abosOffen, abmelden } = useAdmin();
   const pfad = pfadNorm(usePathname());
   const [sprachen, setSprachen] = useState<string[]>(["de-DE"]);
   useEffect(() => {
@@ -195,6 +199,23 @@ export default function Shell({ children }: { children: ReactNode }) {
   const aktivHilfe = pfad.startsWith("/hilfe");
   const [menue, setMenue] = useState(false);
   useEffect(() => setMenue(false), [pfad]);
+  // 107-16: poveznica na odjeljak (#id) – stranica se slaže tek kad stignu podaci
+  useEffect(() => {
+    if (window.location.hash) springeZu(decodeURIComponent(window.location.hash.slice(1)));
+  }, [pfad]);
+  const stranice = useMemo(
+    () => GRUPPEN.flatMap((g) => (g.reiter.length ? g.reiter.map((r) => ({ naziv: t(r.text), put: t(g.text), href: r.href })) : [{ naziv: t(g.text), put: "", href: g.href }])),
+    [],
+  );
+  // 107-07: baza je prekinula upit (granica 8 s) – jedna poruka za sve stranice; „Pokušaj ponovno“ iznova otvori stranicu
+  const [zeit, setZeit] = useState(false);
+  const [pokusaj, setPokusaj] = useState(0);
+  useEffect(() => setZeit(false), [pfad]);
+  useEffect(() => {
+    const an = () => setZeit(true);
+    window.addEventListener(ZEIT_EREIGNIS, an);
+    return () => window.removeEventListener(ZEIT_EREIGNIS, an);
+  }, []);
   // 72-08: naslov kartice preglednika (metadata u layoutu nastaje bez tekstova admina → „admin.titel“); stranice grupa ga postavljaju u Gruppe
   useEffect(() => {
     if (pfad === "/") document.title = `${t("admin.app_heute")} · ${t("admin.titel")}`;
@@ -225,16 +246,25 @@ export default function Shell({ children }: { children: ReactNode }) {
           ☰
         </button>
         <div id="a-kopf-rechts" className={menue ? "a-kopf-rechts offen" : "a-kopf-rechts"}>
+          <Suche stranice={stranice} />
           {ich.spiele.length > 1 && (
             <label className="a-wahl">
               <span>{t("admin.app_spiel")}</span>
               <select value={spiel} onChange={(e) => spielSetzen(e.target.value)}>
                 <option value="">{t("admin.spiel_alle")}</option>
-                {abc(ich.spiele, (s) => s.name).map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
+                {/* 107-08: KO, IR, nacionalne – svaka skupina po nazivu */}
+                {RAZINE_RED.map((r) => {
+                  const l = igreRedom(ich.spiele, (s) => s.id, (s) => s.name).filter((s) => razinaKarte(kartaIgre(s.id)) === r);
+                  return l.length ? (
+                    <optgroup key={r} label={t(`admin.vr_razina_${r}`)}>
+                      {l.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {igraTekst(s.id, s.name)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : null;
+                })}
               </select>
             </label>
           )}
@@ -271,6 +301,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               <Symbol art={g.key} />
               <span className="a-navi-text">{t(g.text)}</span>
               {g.key === "moderacija" && offen ? <span className="a-zahl">{offen}</span> : null}
+              {g.key === "rad" && abosOffen ? <span className="a-zahl">{abosOffen}</span> : null}
             </Link>
           ))}
           <Link href="/hilfe/" className={aktivHilfe ? "a-navi-punkt a-navi-hilfe an" : "a-navi-punkt a-navi-hilfe"} aria-label={t("admin.app_hilfe")}>
@@ -278,7 +309,17 @@ export default function Shell({ children }: { children: ReactNode }) {
             <span className="a-navi-text">{t("admin.app_hilfe")}</span>
           </Link>
         </nav>
-        <main className="a-inhalt">{children}</main>
+        <main className="a-inhalt">
+          {zeit && (
+            <div className="a-meldung a-werkzeuge" role="alert">
+              <span>{t("admin.fehler_zeit")}</span>
+              <button type="button" className="a-knopf klein" onClick={() => (setZeit(false), setPokusaj((n) => n + 1))}>
+                {t("admin.pokusaj_ponovno")}
+              </button>
+            </div>
+          )}
+          <Fragment key={pokusaj}>{children}</Fragment>
+        </main>
       </div>
       <DialogWurzel />
     </div>

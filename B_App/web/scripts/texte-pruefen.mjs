@@ -14,7 +14,7 @@ import { envLokal } from "./env.mjs";
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/tagplan.ts", "lib/trassen.ts", "lib/testdaten.ts"]);
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
-const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "auth.", "moderation.grund_", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_", "admin.nk_art_", "admin.nk_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "auth.", "moderation.grund_", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_", "admin.nk_art_", "admin.nk_fehler_", "admin.kzl_", "admin.kiz_", "admin.ka_nacin_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 
 function datoteke(dir) {
   const out = [];

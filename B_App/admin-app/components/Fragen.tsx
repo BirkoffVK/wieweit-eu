@@ -3,21 +3,24 @@
 // njemački = master, ostali jezici = prijevodi). Gore izbor jezika (s brojem pitanja), ispod tri pregleda:
 //   Duell-Fragen po temi (grupa Kataloga 01–24) · Katalog po grupi · Lernen po liniji.
 // Podaci: admin_inhalt_sprachen, admin_fragen_uebersicht (samo čitanje). Uređivanje sadržaja: editor (Sprint 46).
+// 107-01: brojke iz snimke (admin_stanje, vrsta pitanja); „Prebroji“ broji izabrani jezik dio po dio (izvor × vožnja / duel, Lernen).
 // 63-07a: Katalog i s odgovorima po grupi; „Šifra“ – jedna šifra na svim jezicima (admin_code_info; KI = strojni prijevod).
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { fmtZahl, sprachNameIn, t, textDa } from "@web/lib/texte";
+import { fmtDatum, fmtZahl, sprachName, t, textDa } from "@web/lib/texte";
 
-type Sprache = { sprache: string; naziv: string | null; duell: number; katalog: number; lernen: number }; // 16. 12.: naziv iz tablice jezici
-type DuellZeile = { gruppe: string; name: string; bereich: string | null; aktiv: number; nie: number; leicht: number; mittel: number; schwer: number; master: number };
+type Sprache = { sprache: string; naziv: string | null }; // 16. 12.: naziv iz tablice jezici
+type DuellZeile = { gruppe: string; name: string; bereich: string | null; aktiv: number; nie: number; leicht: number; mittel: number; schwer: number };
 type KatalogZeile = { gruppe: string; name: string; bereich: string | null; fragen: number; bereit: number; text: number; antworten: number; antworten_text: number };
 type CodeZeile = { code: string; teil: string; sprache: string; text: string; zusatz: string | null; qa: string; edition?: string };
 type CodeInfo = { code: string; art: string; zeilen: CodeZeile[] };
 type LernZeile = { linie: string; begriffe: number; woerter: number; saetze: number; beschreibungen: number };
-type Uebersicht = { sprache: string; duell: DuellZeile[]; katalog: KatalogZeile[]; lernen: LernZeile[] };
+type Dio = { dio: "voznja" | "duel" | "lernen"; izvor: string };
+// snimljeno = najstariji dio (null: nije prebrojano), fali = dijelovi bez snimke
+type Uebersicht = { sprache: string; snimljeno: string | null; fali: number; dijelovi: Dio[]; duell: DuellZeile[]; katalog: KatalogZeile[]; lernen: LernZeile[] };
 
 const MASTER = "de"; // zadani jezik pregleda
 const SPEICHER = "wieweit-admin:inhalt-sprache";
@@ -27,12 +30,11 @@ const linieName = (l: string) => (textDa(`lernen.linie_${l}`) ? t(`lernen.linie_
 // 16. 12. 2026: naš kod varijante (chi, cls, cos, pes, at, us …) Intl ne zna ili ga čita kao drugi jezik (chi = kineski) – naziv iz tablice jezici ima prednost
 function spracheName(code: string, naziv?: string | null): string {
   if (naziv) return `${naziv} (${code})`;
-  const n = sprachNameIn(code);
+  const n = sprachName(code); // 107-12: jezik na svom jeziku
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
 const summe = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((s, x) => s + f(x), 0);
-// udio prijevoda prema masteru (za jezik koji nije master)
-const anteil = (n: number, von: number) => (von ? `${Math.round((100 * n) / von)} %` : "–");
+const dioName = (d: Dio) => (d.dio === "lernen" ? t("admin.app_fr_lernen_titel") : `${t(d.dio === "duel" ? "admin.app_fr_duell_titel" : "admin.app_fr_katalog_titel")} · ${d.izvor}`);
 
 export default function Fragen() {
   const [sprachen, setSprachen] = useState<Sprache[] | null>(null);
@@ -45,6 +47,8 @@ export default function Fragen() {
   });
   const [d, setD] = useState<Uebersicht | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  const [zaehlt, setZaehlt] = useState<string | null>(null); // napredak brojanja
+  const aktuell = useRef(sprache); // brojanje staje kad se izabere drugi jezik ili napusti stranica
   const [code, setCode] = useState("");
   const [info, setInfo] = useState<CodeInfo | null>(null);
   const [codeFehler, setCodeFehler] = useState<string | null>(null);
@@ -56,7 +60,9 @@ export default function Fragen() {
   }, []);
   useEffect(() => {
     let weg = false;
+    aktuell.current = sprache;
     setD(null);
+    setFehler(null);
     rpc<Uebersicht>("admin_fragen_uebersicht", { p_sprache: sprache })
       .then((x) => !weg && setD(x))
       .catch((e) => !weg && setFehler(aktionFehler(e)));
@@ -65,8 +71,28 @@ export default function Fragen() {
     } catch {}
     return () => {
       weg = true;
+      aktuell.current = "";
     };
   }, [sprache]);
+
+  async function zaehlen() {
+    if (!d) return;
+    const s = d.sprache;
+    setFehler(null);
+    try {
+      for (const [i, x] of d.dijelovi.entries()) {
+        if (aktuell.current !== s) return;
+        setZaehlt(t("admin.st_laeuft", { i: fmtZahl(i + 1), n: fmtZahl(d.dijelovi.length), was: dioName(x) }));
+        await rpc("admin_pitanja_snimi", { p_sprache: s, p_dio: x.dio, p_izvor: x.izvor });
+      }
+      const neu = await rpc<Uebersicht>("admin_fragen_uebersicht", { p_sprache: s });
+      if (aktuell.current === s) setD(neu);
+    } catch (e) {
+      if (aktuell.current === s) setFehler(aktionFehler(e));
+    } finally {
+      setZaehlt(null);
+    }
+  }
 
   async function codeZeigen() {
     setCodeFehler(null);
@@ -94,13 +120,18 @@ export default function Fragen() {
     return { reihen: [...reihen.values()], sprachen: [...sp].sort((a, b) => rang(a) - rang(b) || a.localeCompare(b)), editionen };
   }, [info]);
 
-  // 78-01 (Kresimir 10. 12. 2026: Master 0 ukinut): svaki jezik ima vlastiti sadržaj – brojke bez usporedbe s njemačkim
-  const master = true;
   return (
     <Gruppe bereich="inhalte">
       <div className="a-werkzeuge">
         <h2 className="a-zwischentitel">{t("admin.app_fragen")}</h2>
         <Tipp text={t("admin.app_fr_tipp")} label={t("tipp.was_ist", { name: t("admin.app_fragen") })} />
+        <div className="a-zeile-rechts">
+          {d && <span className="a-leise a-klein">{d.snimljeno ? t("admin.st_vom", { datum: fmtDatum(d.snimljeno, { dateStyle: "short", timeStyle: "short" }) }) : t("admin.st_nema")}</span>}
+          <Tipp text={t("admin.app_fr_zaehlen_tipp")} label={t("tipp.was_ist", { name: t("admin.app_fr_zaehlen") })} />
+          <button type="button" className="a-knopf" disabled={!d || !d.dijelovi.length || !!zaehlt} onClick={() => void zaehlen()}>
+            {zaehlt ? t("allgemein.laedt") : t("admin.app_fr_zaehlen")}
+          </button>
+        </div>
       </div>
 
       {/* izbor jezika sadržaja */}
@@ -114,6 +145,8 @@ export default function Fragen() {
         </div>
       )}
       {fehler && <p className="a-meldung">{fehler}</p>}
+      {zaehlt && <p className="a-hinweisbox">{zaehlt}</p>}
+      {!zaehlt && !!d?.fali && <p className="a-hinweisbox">{t("admin.app_fr_fehlt", { n: fmtZahl(d.fali), alle: fmtZahl(d.dijelovi.length) })}</p>}
 
       {!d ? (
         !fehler && <p className="a-leise">{t("allgemein.laedt")}</p>
@@ -124,14 +157,14 @@ export default function Fragen() {
               <span className="a-leise">{t("admin.app_fr_duell")}</span>
               <b>{fmtZahl(summe(d.duell, (x) => x.aktiv))}</b>
               <span className="a-leise">
-                {master ? t("admin.app_fr_duell_u", { nie: fmtZahl(summe(d.duell, (x) => x.nie)) }) : t("admin.app_fr_uebersetzt", { anteil: anteil(summe(d.duell, (x) => x.aktiv), summe(d.duell, (x) => x.master)) })}
+                {t("admin.app_fr_duell_u", { nie: fmtZahl(summe(d.duell, (x) => x.nie)) })}
               </span>
             </div>
             <div className="a-kachel">
               <span className="a-leise">{t("admin.app_fr_katalog")}</span>
               <b>{fmtZahl(summe(d.katalog, (x) => x.text))}</b>
               <span className="a-leise">
-                {master ? t("admin.app_fr_katalog_u", { bereit: fmtZahl(summe(d.katalog, (x) => x.bereit)) }) : t("admin.app_fr_uebersetzt", { anteil: anteil(summe(d.katalog, (x) => x.text), summe(d.katalog, (x) => x.fragen)) })}
+                {t("admin.app_fr_katalog_u", { bereit: fmtZahl(summe(d.katalog, (x) => x.bereit)) })}
               </span>
             </div>
             <div className="a-kachel">
@@ -150,14 +183,8 @@ export default function Fragen() {
                     <th>{t("admin.app_fr_gruppe")}</th>
                     <th>{t("admin.app_bs_bereich")}</th>
                     <th>{t("admin.app_bs_d_aktiv")}</th>
-                    {master ? (
-                      <>
-                        <th>{t("admin.app_bs_d_nie")}</th>
-                        <th>{t("admin.app_fr_stufen")}</th>
-                      </>
-                    ) : (
-                      <th>{t("admin.app_fr_von_master")}</th>
-                    )}
+                    <th>{t("admin.app_bs_d_nie")}</th>
+                    <th>{t("admin.app_fr_stufen")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -168,16 +195,8 @@ export default function Fragen() {
                       </td>
                       <td>{bereichName(x.bereich)}</td>
                       <td>{fmtZahl(x.aktiv)}</td>
-                      {master ? (
-                        <>
-                          <td>{fmtZahl(x.nie)}</td>
-                          <td>{t("admin.app_bs_katalog_stufen", { l: fmtZahl(x.leicht), m: fmtZahl(x.mittel), s: fmtZahl(x.schwer) })}</td>
-                        </>
-                      ) : (
-                        <td>
-                          {fmtZahl(x.aktiv)} / {fmtZahl(x.master)} ({anteil(x.aktiv, x.master)})
-                        </td>
-                      )}
+                      <td>{fmtZahl(x.nie)}</td>
+                      <td>{t("admin.app_bs_katalog_stufen", { l: fmtZahl(x.leicht), m: fmtZahl(x.mittel), s: fmtZahl(x.schwer) })}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -195,7 +214,7 @@ export default function Fragen() {
                     <th>{t("admin.app_bs_bereich")}</th>
                     <th>{t("admin.app_fr_k_fragen")}</th>
                     <th>{t("admin.app_bs_bereit")}</th>
-                    <th>{master ? t("admin.app_fr_k_text") : t("admin.app_fr_von_master")}</th>
+                    <th>{t("admin.app_fr_k_text")}</th>
                     <th>{t("admin.app_fr_k_antworten")}</th>
                   </tr>
                 </thead>
@@ -208,8 +227,8 @@ export default function Fragen() {
                       <td>{bereichName(x.bereich)}</td>
                       <td>{fmtZahl(x.fragen)}</td>
                       <td>{fmtZahl(x.bereit)}</td>
-                      <td>{master ? fmtZahl(x.text) : `${fmtZahl(x.text)} / ${fmtZahl(x.fragen)} (${anteil(x.text, x.fragen)})`}</td>
-                      <td>{master ? fmtZahl(x.antworten_text) : `${fmtZahl(x.antworten_text)} / ${fmtZahl(x.antworten)} (${anteil(x.antworten_text, x.antworten)})`}</td>
+                      <td>{fmtZahl(x.text)}</td>
+                      <td>{fmtZahl(x.antworten_text)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -237,7 +256,7 @@ export default function Fragen() {
                         <b>{x.linie}</b> {linieName(x.linie)}
                       </td>
                       <td>{fmtZahl(x.begriffe)}</td>
-                      <td>{fmtZahl(x.woerter)}{master ? "" : ` (${anteil(x.woerter, x.begriffe)})`}</td>
+                      <td>{fmtZahl(x.woerter)}</td>
                       <td>{fmtZahl(x.saetze)}</td>
                       <td>{fmtZahl(x.beschreibungen)}</td>
                     </tr>

@@ -1,5 +1,5 @@
 "use client";
-// Sprint 104-05 (23. 12. 2026): Family Abo – popis obitelji (Betrieb › System). Samo pregled: platitelj i članovi po nadimku (bez e-pošte i
+// Sprint 104-05 (23. 12. 2026): Family Abo – popis obitelji (Rad › Pretplate i povrati). Samo pregled: platitelj i članovi po nadimku (bez e-pošte i
 // UUID-a), stanje obiteljske pretplate. Plaćanje i otkaz su u Paddleu; članstvo uređuju igrači sami (poziv, izlazak, uklanjanje).
 import { useEffect, useState } from "react";
 import { rpc } from "@/lib/admin";

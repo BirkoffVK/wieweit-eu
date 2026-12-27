@@ -10,9 +10,9 @@ import { Carobnjak, useKorak } from "./Carobnjak";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, type TextKey } from "@web/lib/texte";
-import { abc } from "@/lib/abc";
+import { igraTekst, igreRedom } from "@/lib/igre";
 
-const SCHRITTE: TextKey[] = ["admin.nv_igre", "admin.pa_fahrzeug", "admin.pa_wochen", "admin.pa_partner", "admin.pa_vereinbarung", "admin.start_s_pregled"];
+const SCHRITTE: TextKey[] = ["admin.start_s_igra", "admin.pa_fahrzeug", "admin.pa_wochen", "admin.pa_partner", "admin.pa_vereinbarung", "admin.start_s_pregled"];
 const WOCHEN = 26;
 const heuteIso = () => new Date().toISOString().slice(0, 10);
 
@@ -35,11 +35,21 @@ export default function Zakup() {
     rpc<PartnerDaten>("admin_partner", { p_von: montag(heuteIso()), p_wochen: WOCHEN })
       .then((r) => {
         setD(r);
-        setSpiel((v) => v || (r.spiele.some((s) => s.id === kopf) ? kopf : (r.spiele[0]?.id ?? "")));
+        // 107-11: igra se ne bira sama – samo iz adrese (Partneri „+“: ?igra=&vozilo=&od=) ili zaglavlja
+        const a = new URLSearchParams(window.location.search);
+        const ima = (id: string | null) => (id && r.spiele.some((s) => s.id === id) ? id : "");
+        const vozila = r.konfig?.fahrzeuge?.length ? r.konfig.fahrzeuge : FAHRZEUGE;
+        const igra = ima(a.get("igra"));
+        const vozilo = (vozila as readonly string[]).find((f) => f === a.get("vozilo")) ?? "";
+        const od = r.wochen.find((mo) => mo === a.get("od")) ?? "";
+        setSpiel((v) => v || igra || ima(kopf));
+        setFahrzeug((v) => v || vozilo);
+        setVon((v) => v || od);
+        if (igra && vozilo && !a.get("korak")) setKorak(od ? 4 : 3); // sve do partnera već je izabrano u Partnerima
         setX((v) => ({ ...v, tkp: v.tkp || (r.konfig?.tkp_standard == null ? "" : String(r.konfig.tkp_standard)) }));
       })
       .catch((e) => setMeldung({ text: fehlerText(e), fehler: true }));
-  }, [kopf]);
+  }, [kopf, setKorak]);
 
   const fahrzeuge = d?.konfig?.fahrzeuge?.length ? d.konfig.fahrzeuge : FAHRZEUGE;
   // zauzeti tjedni za igru + vozilo
@@ -97,6 +107,8 @@ export default function Zakup() {
   }
 
   const ok = [!!spiel, !!fahrzeug, slobodno, !!x.name.trim(), true, true];
+  // 107-11: ✅ tek kad je nešto uneseno (dogovor smije ostati prazan – tada bez kvačice)
+  const uneseno = [ok[0], ok[1], ok[2], ok[3], !!(x.preis || x.garantie || x.notiz.trim())];
   return (
     <Gruppe>
       <div className="a-werkzeuge">
@@ -107,7 +119,7 @@ export default function Zakup() {
       {!d && !meldung && <p className="a-leise">{t("allgemein.laedt")}</p>}
       {d && (
         <Carobnjak
-          koraci={SCHRITTE.map((k, i) => ({ naslov: t(k), stanje: i < 5 && ok[i] && (i !== 2 || slobodno) ? "gotovo" : null }))}
+          koraci={SCHRITTE.map((k, i) => ({ naslov: t(k), stanje: uneseno[i] ? "gotovo" : null }))}
           korak={korak}
           setKorak={setKorak}
           laeuft={laeuft}
@@ -129,9 +141,9 @@ export default function Zakup() {
                 <span>{t("admin.start_s_igra")}</span>
                 <select value={spiel} onChange={(e) => (setSpiel(e.target.value), setVon(""))}>
                   <option value="">–</option>
-                  {abc(d.spiele, (s) => s.id).map((s) => (
+                  {igreRedom(d.spiele, (s) => s.id, (s) => s.name).map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.id} · {ligaName(d, s.id)}
+                      {igraTekst(s.id, s.name)}
                     </option>
                   ))}
                 </select>

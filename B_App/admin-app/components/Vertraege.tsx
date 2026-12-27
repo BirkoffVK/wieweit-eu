@@ -1,8 +1,8 @@
 "use client";
-// Sprint 105-10: otkazi i odustanci poslani bez prijave (/cancel/, /withdraw/) – u Rad › Sustav, otvoreni i zadnjih 30 dana.
+// Sprint 105-10: otkazi i odustanci poslani bez prijave (/cancel/, /withdraw/) – u Rad › Pretplate i povrati, otvoreni i zadnjih 30 dana.
 // Redovni otkaz uz točno jednu pretplatu provodi se sam (Edge funkcija „vertrag“); ostalo Kresimir obavi u Paddleu i ovdje potvrdi.
 import { useCallback, useEffect, useState } from "react";
-import { rpc } from "@/lib/admin";
+import { rpc, useAdmin } from "@/lib/admin";
 import { frage } from "./Dialog";
 import { aktionFehler } from "./Protokoll";
 import { fmtDatum, t, tn } from "@web/lib/texte";
@@ -33,6 +33,7 @@ const zeit = (iso: string) => fmtDatum(iso, { day: "2-digit", month: "2-digit", 
 const plan = (p: string) => (p === "unbekannt" ? "–" : `${p.startsWith("family") ? "Family" : "Solo"} · ${t(p.endsWith("jahr") ? "admin.app_er_jahr" : "admin.app_er_monat")}`);
 
 export function Vertraege() {
+  const { offenNeu } = useAdmin(); // 107-14: broj uz karticu
   const [liste, setListe] = useState<Erklaerung[] | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [notiz, setNotiz] = useState<Record<number, string>>({});
@@ -54,6 +55,7 @@ export function Vertraege() {
     try {
       await rpc("admin_vertrag_erledigen", { p_id: id, p_notiz: notiz[id] || null });
       setMeldung({ text: t("admin.vt_ok", { id }) });
+      offenNeu();
       await laden();
     } catch (e) {
       setMeldung({ text: aktionFehler(e), fehler: true });

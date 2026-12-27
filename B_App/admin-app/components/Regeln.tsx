@@ -12,6 +12,7 @@ import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { ErfolgeKarten, type ErfolgeDaten } from "./RegelnErfolge";
 import { RegelnSpiel } from "./RegelnSpiel";
+import { RegelnKazalo } from "./RegelnKazalo";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa, tn } from "@web/lib/texte";
 import { SpitznameSperre } from "./SpitznameSperre";
@@ -155,6 +156,10 @@ export default function Regeln() {
 
   return (
     <Gruppe bereich="betrieb">
+      {/* 107-13: kazalo sa strane, sadržaj desno od njega */}
+      <div className="a-mit-kazalo">
+      <RegelnKazalo />
+      <div className="a-seite">
       <div className="a-werkzeuge">
         <h2 className="a-zwischentitel">{t("admin.app_regeln")}</h2>
         <Tipp text={t("admin.app_tipp_regeln")} label={t("tipp.was_ist", { name: t("admin.app_regeln") })} />
@@ -191,7 +196,7 @@ export default function Regeln() {
       {erfolge && (
         <>
           <div className="a-werkzeuge">
-            <h2 className="a-zwischentitel">{t("admin.app_regeln_erfolge")}</h2>
+            <h2 id="regeln-erfolge" className="a-zwischentitel">{t("admin.app_regeln_erfolge")}</h2>
             <Tipp text={t("admin.ef_kuenftig")} label={t("tipp.was_ist", { name: t("admin.app_regeln_erfolge") })} />
             <span className="a-leise a-klein">{t("admin.ef_spieler", { n: fmtZahl(erfolge.spieler) })}</span>
           </div>
@@ -228,6 +233,8 @@ export default function Regeln() {
           </div>
         </div>
       )}
+      </div>
+      </div>
     </Gruppe>
   );
 }

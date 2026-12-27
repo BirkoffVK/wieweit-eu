@@ -1,5 +1,6 @@
 // Sprint 45-01b/b2: zajedničko za moderaciju (ručni pregled i KI-provjera) – tipovi iz admin_queue / admin_frage, nazivi stanja, KI-format.
-import { fmtDatum, sprachNameIn, t, type TextKey } from "@web/lib/texte";
+import { igraNaziv } from "./igre";
+import { fmtDatum, t, type TextKey } from "@web/lib/texte";
 
 export type Art = "heute" | "dauerhaft" | "alias" | "falsch" | "pending";
 export type Zeile = {
@@ -39,11 +40,10 @@ export const tag = (d: string) => fmtDatum(`${d}T12:00:00Z`, { weekday: "short",
 // 73-09 (odluka Kresimira 8. 12. 2026): jedna liga po jeziku i varijanti, bez imena („Bundesliga“) – prikazuje se jezik igre.
 export type Liga = { id: string; name: string; haupt: string };
 type SpielZeile = { id: string; name: string; art: string; haupt: string | null; sprache?: string | null };
-// jezik igre: iz baze kad ga funkcija vraća; glavna igra „de“ = de-DE
-export const spielSprache = (id: string, sprache?: string | null) => sprache || (id === "de" ? "de-DE" : id);
-export const ligaAnzeige = (id: string, sprache?: string | null) => sprachNameIn(spielSprache(id, sprache));
+// 107-08 (Kresimir 27. 12. 2026): naziv igre (nacionalna = zemlja na jeziku admina), ne više jezik igre
+export const ligaAnzeige = (id: string, naziv?: string | null) => igraNaziv(id, naziv);
 export function ligenBauen(zeilen: SpielZeile[]): Liga[] {
-  return zeilen.map((s) => ({ id: s.id, name: ligaAnzeige(s.id, s.sprache), haupt: s.haupt ?? s.id }));
+  return zeilen.map((s) => ({ id: s.id, name: ligaAnzeige(s.id, s.name), haupt: s.haupt ?? s.id }));
 }
 export const ligaName = (ligen: Liga[], id: string) => ligen.find((l) => l.id === id)?.name ?? id;
 

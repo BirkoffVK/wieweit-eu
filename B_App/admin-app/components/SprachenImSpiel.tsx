@@ -7,20 +7,22 @@ import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
-import { fmtZahl, sprachNameIn, t, type TextKey } from "@web/lib/texte";
+import { igraNaziv } from "@/lib/igre";
+import { fmtZahl, sprachName, t, type TextKey } from "@web/lib/texte";
 
 const SPALTEN = ["ui", "fragen", "antworten", "duell", "netz", "erfolge"] as const;
 type Spalte = (typeof SPALTEN)[number];
 // 81-11 (Kresimir 11. 12. 2026: „ne uspoređuj s njemačkim – ili ima ili nema“): sadržaj (pitanja, odgovori, duel, kolodvori) = ✓ / –, broj na
 // prelazak mišem; brojeno po oznaci sadržaja jezika (inhalt: de-AT → at, de-CH → chd). Sučelje i Erfolgi: postotak (isti popis za sve jezike).
 const INHALT = new Set<Spalte>(["fragen", "antworten", "duell", "netz"]);
-type Zeile = { code: string; basis: string | null; im_menue: boolean; inhalt: string } & Record<Spalte, number>;
+// 107-02: pri otvaranju se ne broji – sadržaj: 0 = nema, null = ima (broj nije snimljen), broj = iz snimke („Prebroji“ u Sadržaj › Pitanja)
+type Zeile = { code: string; basis: string | null; im_menue: boolean; inhalt: string } & Record<Spalte, number | null>;
 type Stand = { gesamt: Partial<Record<Spalte, number>>; sprachen: Zeile[] };
 
-function ImaNema(p: { n: number; l: string }) {
+function ImaNema(p: { n: number | null; l: string }) {
   return (
-    <td data-l={p.l} title={fmtZahl(p.n)} className={p.n > 0 ? undefined : "a-leise"}>
-      {p.n > 0 ? "✓" : "–"}
+    <td data-l={p.l} title={p.n ? fmtZahl(p.n) : undefined} className={p.n !== 0 ? undefined : "a-leise"}>
+      {p.n !== 0 ? "✓" : "–"}
     </td>
   );
 }
@@ -63,7 +65,7 @@ export default function SprachenImSpiel() {
     try {
       await rpc("admin_sprache_menue_setzen", { p_code: z.code, p_an: an });
       setStand((s) => s && { ...s, sprachen: s.sprachen.map((x) => (x.code === z.code ? { ...x, im_menue: an } : x)) });
-      setMeldung({ text: t(an ? "admin.sp_an" : "admin.sp_aus", { sprache: `${sprachNameIn(z.code)} (${z.code})` }) });
+      setMeldung({ text: t(an ? "admin.sp_an" : "admin.sp_aus", { sprache: `${sprachName(z.code)} (${z.code})` }) });
     } catch (e) {
       setMeldung({ text: aktionFehler(e), fehler: true });
     }
@@ -80,7 +82,7 @@ export default function SprachenImSpiel() {
           const b = z?.basis ? stand.sprachen.find((x) => x.code === z.basis) : undefined;
           const ui = Math.max(z?.ui ?? 0, b?.ui ?? (z?.basis === "de-DE" ? gesamtUi : 0));
           const p = gesamtUi ? Math.round((100 * ui) / gesamtUi) : 0;
-          return p < 90 ? [{ igra: g.name, sprache: sp, p }] : [];
+          return p < 90 ? [{ igra: igraNaziv(g.id, g.name), sprache: sprachName(sp), p }] : [];
         })
       )
     : [];
@@ -105,6 +107,7 @@ export default function SprachenImSpiel() {
       )}
       <section className="a-karte a-stapel">
         <p className="a-leise a-klein">{t("admin.sp_hinweis")}</p>
+        {!stand && !meldung && <p className="a-leise">{t("allgemein.laedt")}</p>}
         {stand && (
           <div className="a-tab-scroll">
             <table className="a-tab a-sprachen">
@@ -123,8 +126,8 @@ export default function SprachenImSpiel() {
                 {stand.sprachen.map((z) => (
                   <tr key={z.code}>
                     <td>
-                      {/* 72-11: naziv na jeziku sučelja admina */}
-                      {sprachNameIn(z.code)}
+                      {/* 107-12: jezik uvijek na svom jeziku */}
+                      {sprachName(z.code)}
                       <span className="a-sp-zusatz a-leise a-klein">
                         {z.code}
                         {z.basis && ` · ${t("admin.sp_basis", { basis: z.basis })}`}
@@ -135,7 +138,7 @@ export default function SprachenImSpiel() {
                       INHALT.has(s) ? (
                         <ImaNema key={s} n={z[s]} l={t(`admin.sp_${s}` as TextKey)} />
                       ) : (
-                        <Zelle key={s} n={z[s]} gesamt={stand.gesamt[s] ?? 0} basis={z.basis} l={t(`admin.sp_${s}` as TextKey)} />
+                        <Zelle key={s} n={z[s] ?? 0} gesamt={stand.gesamt[s] ?? 0} basis={z.basis} l={t(`admin.sp_${s}` as TextKey)} />
                       )
                     )}
                     <td data-l={t("admin.sp_menue")}>

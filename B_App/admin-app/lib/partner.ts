@@ -66,8 +66,8 @@ export const euro = (v: unknown) => (v === null || v === undefined || v === "" ?
 const tOder = (key: string, ersatz: string) => (textDa(key) ? t(key) : ersatz);
 // naziv vozila iz datoteke jezika (fahrzeug.<id>)
 export const fahrzeugName = (id: string) => tOder(`fahrzeug.${id}`, id);
-// liga = jezik igre (73-09: jedna liga po jeziku, bez „Bundesliga“)
-export const ligaName = (d: PartnerDaten | null, id: string) => ligaAnzeige(id, d?.spiele.find((x) => x.id === id)?.sprache);
+// 107-08: naziv igre (nacionalna = zemlja na jeziku admina, KO / IR = njihov naziv)
+export const ligaName = (d: PartnerDaten | null, id: string) => ligaAnzeige(id, d?.spiele.find((x) => x.id === id)?.name);
 export const fahrzeuge = (d: PartnerDaten | null) => (d?.konfig?.fahrzeuge?.length ? d.konfig.fahrzeuge : FAHRZEUGE);
 // greška baze „partner:<kod>“ → tekst (admin.pa_fehler_<kod>)
 export function fehlerText(e: unknown): string {

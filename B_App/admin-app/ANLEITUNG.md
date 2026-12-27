@@ -12,21 +12,21 @@ Stand: Sprint 78 (10. 12. 2026) – Bereiche nach Arbeiten, Assistenten für jed
 
 **Abmelden** oben rechts. Das **?** oben rechts öffnet die Hilfe.
 
-## Die neun Bereiche
+## Die Bereiche
 
-Am Computer links, auf dem Handy unten (zum Wischen) – überall gleich. Die Adressen der Seiten sind dieselben wie früher.
+Links stehen die Bereiche, oben im Bereich seine Reiter. **Etwas suchen:** Feld in der Kopfzeile (Strg+K) – z. B. „Abo“, „Bahnhof“, „Spielplan“ – führt direkt auf die Seite und den Abschnitt. Die Hilfe (**?**) beginnt mit derselben Liste „Wo ändere ich was?“.
 
 | Bereich | Wofür |
 |---|---|
 | **Heute** | Was heute zu tun ist und ob das System läuft – für alle aktiven Spiele. Jede Aufgabe führt direkt dorthin. |
-| **Assistenten** | Größere Arbeiten Schritt für Schritt: Spiel starten, neue Karte, neue Fragenquelle, neue Ausgabe, neue Oberflächensprache, Spielplan, Testdaten, neue Partner-Buchung. |
-| **Spiele** | Alle Spiele mit dem Stand jedes Schritts; Spiele, Karten und Sprachen; Partner je Spiel. |
+| **Assistenten** | Größere Arbeiten Schritt für Schritt: KO-, IR- und nationale Ligen, neue Karte, Duell und Weiche, Spielplan. |
+| **Spiele** | Alle Spiele mit dem Stand jedes Schritts; Spiele, Karten und Sprachen; Interrail-Regionen; Partner und neue Buchung. |
 | **Inhalte** | Fragen und Antworten (Editor), Übersicht je Sprache, Ausgaben je Fragenquelle, Gruppennamen, Fragenpakete. |
-| **Karten** | Netz je Karte (Bahnhöfe, Verbindungen, Texte, Bilder, „Netz veröffentlichen“) und Strecken. |
+| **Karten** | Netz je Karte (Bahnhöfe, Verbindungen, Texte, Bilder, Streckenregeln, „Netz veröffentlichen“), Strecken und Statistikregionen. |
 | **Sprachen** | Sprachen im Spiel, Oberflächentexte, Übersetzung. |
 | **Moderation** | Antworten der Spieler prüfen, Antworten des Tages, neue Namen und Ligen. |
 | **Spieler** | Spieler finden, Fahrscheine schenken, sperren, Daten exportieren oder löschen. |
-| **Betrieb** | Zahlen, alle Regeln und Einstellungen, System und Protokoll. |
+| **Betrieb** | Zahlen, alle Regeln und Einstellungen, Abos und Erstattungen, Rechtsseiten, System und Protokoll, Testdaten. |
 
 Ein **ⓘ** neben einer Überschrift erklärt die Seite in einem Satz. **Inhalte brauchen keinen Build:** alles, was hier gespeichert wird,
 sehen Spiel und Bahnhofsseiten nach spätestens einer Minute.
@@ -57,7 +57,7 @@ Man kann jederzeit aufhören – der Schritt steht in der Adresse, beim nächste
 
 ## Spiele › Übersicht
 
-Jedes Spiel mit Kacheln für jeden Schritt (Karte, Fragen und Duell, Regeln, Strecken, Pakete, Spielplan, Einstellungen, aktiv). Ein Klick öffnet den Schritt im Assistenten „Spiel starten“.
+Jedes Spiel mit Kacheln für jeden Schritt (Karte, Fragen und Duell, Regeln, Strecken, Pakete, Spielplan, Einstellungen, aktiv). Ein Klick öffnet den Schritt im Assistenten der Liga (KO, IR oder national).
 
 ## Moderation › Antworten
 
@@ -99,6 +99,8 @@ Mit nur einem Spiel und einer Sprache sind sie ausgeblendet.
 
 ## Betrieb › Regeln
 
+Links steht ein Verzeichnis aller Abschnitte; ein Klick springt dorthin.
+
 Alle Einstellungen des Spiels, in Gruppen: kostenlose Fahrscheine, Züge (Zeitfenster), Abo, Paket, Gruppen-Herausforderung, Probe, Testmodus.
 
 - Neben jeder Einstellung steht in einem Satz, was sie bewirkt, darunter **Standard: …** (der Ausgangswert) und wann sie zuletzt geändert wurde.
@@ -137,7 +139,7 @@ Die Statistik: nur Summen, nie einzelne Spieler.
 
 Fahrzeuge werden **wochenweise (Montag–Sonntag)** an Partner vergeben. Ein belegtes Fahrzeug zeigt im Spiel das Logo des Partners statt unseres Bildes.
 
-- **Belegung nach Wochen:** je Liga und Fahrzeug eine Zeile, je Woche eine Spalte. **+** = frei → neue Buchung genau dort; ein Name = belegt → Buchung öffnen.
+- **Belegung nach Wochen:** offen sind nur Spiele mit Buchung und das oben gewählte Spiel, die übrigen über „Alle Spiele zeigen“. Je Liga und Fahrzeug eine Zeile, je Woche eine Spalte. **+** = frei → Assistent „Neue Buchung“ mit Spiel, Fahrzeug und Woche; ein Name = belegt → Buchung öffnen.
   Rechts: erwartete Anzeigen pro Woche und der Preis aus dem Standard-TKP.
 - Oben: ab welcher Woche und wie viele Wochen gezeigt werden, der **Standard-TKP** (Preis je 1.000 Anzeigen) und **Neue Buchung**.
 - **Buchung:** Partner, Link, Liga, Fahrzeug, ab Woche, Anzahl Wochen, Vereinbarung (Preis pro Woche, TKP, Garantie – auch kombiniert), Notiz,
@@ -189,9 +191,14 @@ Nur Anzeige – hier wird nichts geändert. Die Seite lädt beim Öffnen und mit
 - **Geplante Jobs:** jeder Job mit Zeitplan (UTC), letztem Lauf, Dauer und Status. Rot = fehlgeschlagen. Die Dauer der Nachtjobs zeigt früh, wenn etwas zu schwer wird.
 - **Tagesabschluss** (stündlich, je Spiel nach Mitternacht in der Zone der Karte; verlängert den Spielplan 15 Tage im Voraus): wann Erfolge, Zahlen, Spieler-Statistik und das Löschen der Einzelheiten (älter als 15 Tage) zuletzt erledigt wurden.
 - **Server-Schlüssel:** nur ob hinterlegt, nie der Wert.
+- **Protokoll der Admin-Aktionen:** die letzten 50 Aktionen aller Admins (wer, wann, was, bei wem). Es wird nur ergänzt, nie geändert.
+
+## Betrieb › Abos und Erstattungen
+
+Kündigungen und Widerrufe, Erstattungen, Familien (Family Abo) und Löschfristen. Die Zahl am Reiter und am Bereich zeigt, wie viele Kündigungen, Widerrufe und Erstattungen offen sind.
+
 - **Erstattungen:** löscht ein Spieler sein Konto selbst, solange ein bezahltes Abo läuft, erscheint hier der anteilige Betrag als „offen“. In Paddle erstatten (Kunde und Abo stehen in der Zeile),
   dann Betrag und Paddle-Beleg eintragen und „Erledigt“. Die Preise für den Vorschlag stehen unter Regeln › Abo (in Cent).
-- **Protokoll der Admin-Aktionen:** die letzten 50 Aktionen aller Admins (wer, wann, was, bei wem). Es wird nur ergänzt, nie geändert.
 
 ## Noch im bisherigen Admin
 

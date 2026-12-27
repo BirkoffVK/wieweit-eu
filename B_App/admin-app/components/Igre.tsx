@@ -14,6 +14,8 @@ import { Tipp } from "./Tipp";
 import { BildHochladen } from "./BildHochladen";
 import { fmtZahl, t } from "@web/lib/texte";
 import { abc } from "@/lib/abc";
+import { igraNaziv, igreRedom } from "@/lib/igre";
+import { GlavnoMjesto } from "./GlavnoMjesto";
 import { viseZemalja } from "@/lib/orte";
 
 type Quelle = { quelle: string; izdanje: string };
@@ -130,13 +132,15 @@ export default function Igre() {
               </tr>
             </thead>
             <tbody>
-              {d.igre.map((x) => (
+              {igreRedom(d.igre, (x) => x.kod, (x) => x.naziv).map((x) => (
                 <tr key={x.kod}>
                   <td>
                     <code>{x.kod}</code>
                   </td>
                   <td>
-                    {x.naziv} <span className="a-leise a-klein">{x.kurz}</span>
+                    {/* 107-08: naziv kao svugdje u adminu; naziv i kratko ime iz baze samo ako kažu nešto drugo */}
+                    {igraNaziv(x.kod, x.naziv)}{" "}
+                    <span className="a-leise a-klein">{[...new Set([x.naziv, x.kurz])].filter((v) => v && v !== x.kod && v !== igraNaziv(x.kod, x.naziv)).join(" · ")}</span>
                     {x.razina !== "nac" && <span className="a-leise a-klein"> ({razinaText(x.razina)})</span>}
                     {x.pitanja_prijelaz && <span className="a-warn a-klein"> ({t("admin.ig_prijelaz_kurz")})</span>}
                   </td>
@@ -684,7 +688,8 @@ function IgraLoeschen(p: { igra: Igra; laeuft: boolean; loeschen: (z: { fahrten:
   );
 }
 
-// karta: naziv, vremenska zona, pravila rute (min_km, max_km, min_luft), aktivna; nova karta = kod od 2 velika slova
+// karta: naziv, vremenska zona, aktivna; nova karta = kod od 2 velika slova i zadana pravila rute. 107-15: pravila rute uređuju se u Karte › Mreža
+const TRASSE_ZADANO: Trasse = { min_km: 100, max_km: 1000, min_luft: 120 };
 function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; schliessen: () => void; speichern: (kod: string, p: Record<string, unknown>) => Promise<void> }) {
   const k = p.karta;
   const [kod, setKod] = useState(k?.kod ?? "");
@@ -696,13 +701,9 @@ function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; sc
   const [pfad, setPfad] = useState(k?.bahnhof_pfad ?? "");
   const [obris, setObris] = useState<Record<string, unknown> | null>(null);
   const [obrisFehler, setObrisFehler] = useState(false);
-  const [tr, setTr] = useState({ min_km: String(k?.trasse?.min_km ?? ""), max_km: String(k?.trasse?.max_km ?? ""), min_luft: String(k?.trasse?.min_luft ?? "") });
-  const trasse = { min_km: zahl(tr.min_km), max_km: zahl(tr.max_km), min_luft: zahl(tr.min_luft) };
-  const trOk = Object.values(trasse).every((x) => Number.isFinite(x) && x > 0) && trasse.min_km <= trasse.max_km;
   const kodOk = /^[A-Z]{2}$/.test(kod);
   const geaendert =
-    !k || naziv !== k.naziv || zeitzone !== k.zeitzone || aktiv !== k.aktiv || pfad !== (k.bahnhof_pfad ?? "") || obris !== null ||
-    JSON.stringify(trasse) !== JSON.stringify({ min_km: k.trasse?.min_km, max_km: k.trasse?.max_km, min_luft: k.trasse?.min_luft });
+    !k || naziv !== k.naziv || zeitzone !== k.zeitzone || aktiv !== k.aktiv || pfad !== (k.bahnhof_pfad ?? "") || obris !== null;
   const pfadOk = !pfad || /^\/[a-z]{2}\/[a-z0-9-]+\/$/.test(pfad);
   const obrisLesen = async (f: File | undefined) => {
     setObrisFehler(false);
@@ -767,17 +768,17 @@ function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; sc
           )}
         </div>
       </div>
-      {(["min_km", "max_km", "min_luft"] as const).map((f) => (
-        <div key={f} className="a-regel">
-          <label htmlFor={`a-kt-${f}`}>
-            <span>{t(`admin.nz_sp_${f}`)}</span>
-          </label>
-          <div className="a-regel-wert">
-            <input id={`a-kt-${f}`} type="number" step={10} min={0} value={tr[f]} onChange={(e) => setTr({ ...tr, [f]: e.target.value })} />
-          </div>
+      <div className="a-regel">
+        <label>
+          <span>{t("admin.kt_f_trasse")}</span>
+        </label>
+        <div className="a-regel-wert a-zeile">
+          <span>
+            {(({ min_km, max_km, min_luft }) => t("admin.kt_trasse_wert", { min: fmtZahl(min_km), max: fmtZahl(max_km), luft: fmtZahl(min_luft) }))(k?.trasse ?? TRASSE_ZADANO)}
+          </span>
+          {k && <GlavnoMjesto href={`/inhalte/netz/?karta=${encodeURIComponent(k.kod)}#pravila-rute`} put={["admin.nv_karte", "admin.app_netz"]} />}
         </div>
-      ))}
-      <p className="a-leise a-klein">{t("admin.kt_trasse_h")}</p>
+      </div>
       <div className="a-regel">
         <label htmlFor="a-kt-pfad">
           <span>{t("admin.kt_f_bahnhof_pfad")}</span>
@@ -818,9 +819,9 @@ function KartaBearbeiten(p: { karta: Karta | null; d: Daten; laeuft: boolean; sc
           <button
             type="button"
             className="a-knopf haupt"
-            disabled={p.laeuft || !kodOk || !naziv.trim() || !zeitzone.trim() || !trOk || (!k && !jezik) || !pfadOk || obrisFehler}
+            disabled={p.laeuft || !kodOk || !naziv.trim() || !zeitzone.trim() || (!k && !jezik) || !pfadOk || obrisFehler}
             onClick={() =>
-              p.speichern(kod, { naziv: naziv.trim(), zeitzone: zeitzone.trim(), trasse, aktiv, bahnhof_pfad: pfad, ...(obris ? { obris } : {}), ...(k ? {} : { jezik }) })
+              p.speichern(kod, { naziv: naziv.trim(), zeitzone: zeitzone.trim(), aktiv, bahnhof_pfad: pfad, ...(obris ? { obris } : {}), ...(k ? {} : { jezik, trasse: TRASSE_ZADANO }) })
             }
           >
             {t("admin.es_speichern")}

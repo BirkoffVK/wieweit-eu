@@ -5,7 +5,9 @@
 // admin_statistik_regije_dopuni.
 import { useCallback, useEffect, useState } from "react";
 import { rpc, sb } from "@/lib/admin";
+import { useKarta, type KartaOpcija } from "@/lib/igre";
 import { Gruppe } from "./Gruppe";
+import { KartaIzbor } from "./KartaIzbor";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { aktuelleSprache, fmtZahl, t } from "@web/lib/texte";
@@ -17,8 +19,8 @@ type Meldung = { text: string; fehler?: boolean };
 const WD = "https://www.wikidata.org/wiki/Special:EntityData/";
 
 export default function StatistikRegije() {
-  const [karte, setKarte] = useState<string[]>([]);
-  const [karta, setKarta] = useState("");
+  const [karte, setKarte] = useState<KartaOpcija[]>([]);
+  const [karta, setKarta] = useKarta(karte); // 107-09
   const [st, setSt] = useState<Stanje | null>(null);
   const [samoBez, setSamoBez] = useState(false);
   const [trazi, setTrazi] = useState("");
@@ -30,14 +32,12 @@ export default function StatistikRegije() {
   useEffect(() => {
     sb()
       .from("karte")
-      .select("kod")
+      .select("kod, naziv, aktiv")
       .like("kod", "IR-%")
       .order("kod")
       .then(({ data, error }) => {
         if (error) return setMeldung({ text: aktionFehler(error), fehler: true });
-        const l = ((data ?? []) as { kod: string }[]).map((x) => x.kod);
-        setKarte(l);
-        setKarta((k) => k || l[0] || "");
+        setKarte((data ?? []) as KartaOpcija[]);
       });
   }, []);
   const laden = useCallback(() => {
@@ -102,16 +102,7 @@ export default function StatistikRegije() {
           <Tipp text={t("admin.sr_hinweis")} label={t("tipp.was_ist", { name: t("admin.sr_tab") })} />
         </div>
         <div className="a-filter">
-          <label>
-            <span>{t("admin.sr_karta")}</span>
-            <select value={karta} onChange={(e) => setKarta(e.target.value)}>
-              {karte.map((k) => (
-                <option key={k} value={k}>
-                  {k}
-                </option>
-              ))}
-            </select>
-          </label>
+          <KartaIzbor karten={karte} value={karta} onChange={setKarta} disabled={laeuft} />
           <div className="a-zeile-rechts">
             <button type="button" className="a-knopf haupt" disabled={laeuft || !karta} onClick={() => void dopuni()}>
               {t("admin.sr_dopuni")}

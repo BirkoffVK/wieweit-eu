@@ -298,7 +298,7 @@ function KarteAnsicht({ k, zurueck, neu, geloescht }: { k: Karte; zurueck: (() =
                     <td>{l.name}</td>
                     <td>{l.besitzer ? t("admin.app_sp_besitzer") : t("admin.app_sp_mitglied")}</td>
                     <td>{tn("admin.app_sp_mitglieder", Number(l.mitglieder))}</td>
-                    <td>{l.spiel}</td>
+                    <td>{ligaAnzeige(l.spiel)}</td>
                     <td>{tag(l.seit)}</td>
                   </tr>
                 ))}

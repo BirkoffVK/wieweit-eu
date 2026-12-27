@@ -14,7 +14,7 @@ import { Gruppe } from "./Gruppe";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtDatum, fmtZahl, t, type TextKey } from "@web/lib/texte";
-import { abc } from "@/lib/abc";
+import { igraTekst, igreRedom } from "@/lib/igre";
 
 type Stand = { heute: string; registriert: number; gaeste: number; fahrten: number; meine_fahrten: number; von: string | null; bis: string | null; ligen: number; duelle: number };
 type Fortschritt = { text: string; anteil: number };
@@ -292,7 +292,7 @@ export default function Testdaten() {
         izbor={
           korak > 1 && korak < 5 && igraObj ? (
             <span>
-              <b>{t("admin.td_izabrano")}:</b> {igraObj.kod} · {igraObj.naziv}
+              <b>{t("admin.td_izabrano")}:</b> {igraTekst(igraObj.kod, igraObj.naziv)}
               {korak > 2 && ` · ${datum(von)} – ${datum(bis)} · ${t("admin.td_tage_mit", { n: fmtZahl(tage.length) })}`}
             </span>
           ) : undefined
@@ -309,9 +309,9 @@ export default function Testdaten() {
                 <span>{t("admin.start_s_igra")}</span>
                 <select value={igra} onChange={(e) => setIgra(e.target.value)}>
                   <option value="">–</option>
-                  {abc(igre, (g) => g.kod).map((g) => (
+                  {igreRedom(igre, (g) => g.kod, (g) => g.naziv).map((g) => (
                     <option key={g.kod} value={g.kod}>
-                      {g.kod} · {g.naziv}
+                      {igraTekst(g.kod, g.naziv)}
                     </option>
                   ))}
                 </select>
@@ -394,7 +394,7 @@ export default function Testdaten() {
         {korak === 4 && (
           <>
             <ul className="a-klein">
-              <li>{t("admin.td_p_igra", { igra: igraObj ? `${igraObj.kod} · ${igraObj.naziv}` : igra })}</li>
+              <li>{t("admin.td_p_igra", { igra: igraTekst(igra, igraObj?.naziv) })}</li>
               <li>{t("admin.td_p_tage", { n: fmtZahl(tage.length), von: datum(tage[0] ?? von), bis: datum(tage[tage.length - 1] ?? bis), zukunft: fmtZahl(zukunft), ohne: fmtZahl(ohne.length) })}</li>
               <li>{t("admin.td_p_spieler", { reg: fmtZahl(reg), gaeste: fmtZahl(gaeste) })}</li>
               <li>{t("admin.td_p_fahrten", { n: fmtZahl(fahrtenGeplant), min: fmtZahl(min), max: fmtZahl(max) })}</li>
