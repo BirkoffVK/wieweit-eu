@@ -8,13 +8,14 @@
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import Pozadina, { useLandFarben } from "./Pozadina";
 import { VodicHost } from "./Vodic";
-import { Willkommen } from "./Willkommen";
+import { Willkommen, willkommenOffen } from "./Willkommen";
+import type { SpielInfo } from "@/lib/typen";
 import { BedingungenHinweis } from "./Bedingungen";
 import { MassnahmenHinweis } from "./Sperre";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, spieleSetzen, tagAnzeige, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, spieleSetzen, datumFuerTag, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineGeaendert, meineSpiele, meineSpieleSetzen, sucheljeZa, ortsSpracheLaden, startMerken, type Liga, eigeneMerken } from "@/lib/liga";
+import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineGeaendert, meineSpiele, meineSpieleSetzen, sucheljeZa, ortsSpracheLaden, startMerken, type Liga, eigeneMerken, igraUredjaja, igraZaZemlju, izabranaNac } from "@/lib/liga";
 import { ABO_EVENT, ABO_WACHE_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
@@ -55,8 +56,9 @@ const strukturPfad = (a: Ansicht, wurzel: Ansicht): Ansicht[] =>
 const standardPfad = (a: Ansicht): Ansicht[] => strukturPfad(a, "heute");
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, startTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { PSEUDO, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
+import { PSEUDO, fmtDatum, spracheBereit, spracheSetzen, t, uiGespeichert, uiNeu, uiNeuMerken, uiSprache, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
+const BASIS = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 function adresseSetzen(l: Liga) {
@@ -204,13 +206,37 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
   useLandFarben(); // 90-14: --land-a/b/c (naglasak u boji zemlje izabrane igre)
   const [liga, setLiga] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  // 106-05: novi igrač bez izabrane zemlje – samo izbor zemlje, bez ijedne igre (ziel = KO / IR igra iz poveznice)
+  const [ulaz, setUlaz] = useState<{ ziel?: SpielInfo } | null>(null);
 
   // 78-00h2: id null = igra iz adrese, "" = glavna igra (HAUPT) – oboje tek nakon popisa igara iz Workera
   const wechseln = useCallback(async (id: string | null, adresse: boolean) => {
     try {
       // 78-00h2: popis igara, pa usporedo izabrana igra i glavna igra (HAUPT) – obje prije prvog prikaza
       await igrenListeLaden();
-      const ziel = id === null ? ligaAusUrl(window.location.pathname, window.location.search) : id || LIGEN[0]?.id || "";
+      let ziel = id === null ? ligaAusUrl(window.location.pathname, window.location.search) : id || LIGEN[0]?.id || "";
+      if (id === null) {
+        // 106-05 (P3, P4a): „/“ nema igru, a KO / IR igra vrijedi samo igraču čija joj zemlja pripada – inače njegova nacionalna igra.
+        // Tko još nema zemlju, najprije je bira; bez tog ekrana (stari igrač s praznim preglednikom, isključen u adminu) igra uređaja.
+        const korijen = window.location.pathname.replace(BASIS, "").split("/").filter(Boolean).length === 0;
+        const trazena = korijen ? undefined : ligaInfo(ziel);
+        const mitLand = !!trazena && (trazena.razina ?? "nac") !== "nac";
+        if (korijen || mitLand) {
+          const nac = izabranaNac();
+          if (!nac && willkommenOffen()) {
+            const uredjaj = igraUredjaja();
+            const jezik = uredjaj?.sprache ?? "en-GB";
+            await spracheBereit(jezik);
+            spracheSetzen(jezik, uredjaj?.zeitzone);
+            return setUlaz({ ziel: trazena });
+          }
+          const moja = nac ?? igraUredjaja() ?? LIGEN.find((s) => s.sprache === "en-GB" && (s.razina ?? "nac") === "nac");
+          if (moja && (korijen || !igraZaZemlju(trazena!, moja))) {
+            ziel = moja.id;
+            window.history.replaceState(null, "", `${moja.pfad}${window.location.search}${window.location.hash}`);
+          }
+        }
+      }
       const [l] = await Promise.all([ligaLaden(ziel), igrenLaden()]);
       // 44-01: jezik sučelja i jezik igre prije prvog prikaza; 84-01: sučelje samo iz jezika igre; 16. 12.: KO / IR – jezici nacionalne igre igrača
       const su = sucheljeZa(l.info);
@@ -234,6 +260,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         if (SERVER_AKTIV) spieleSetzen(nove).catch(() => {});
       }
       setFehler(null);
+      setUlaz(null);
       setLiga(l.id);
       if (adresse) adresseSetzen(l);
       window.scrollTo(0, 0);
@@ -276,6 +303,15 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
             {t("spiel.zur_bundesliga")}
           </button>
         </section>
+      </main>
+    );
+  if (!liga && ulaz)
+    return (
+      <main className="seite ohne-karte">
+        <header className="kopf">
+          <Marke />
+        </header>
+        <Willkommen ulaz ziel={ulaz.ziel} />
       </main>
     );
   if (!liga)
@@ -386,6 +422,7 @@ function SpielAnsicht() {
     const q = new URLSearchParams(window.location.search);
     if (a === "heute") q.delete("ansicht");
     else q.set("ansicht", a);
+    if (a !== "statistik") q.delete("tab"); // 106-15: kartica Statistika ne ostaje u adresi druge stranice
     const url = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
     if (ersetzen) window.history.replaceState({ ansicht: a, pfad: p }, "", url);
     else if (url !== `${window.location.pathname}${window.location.search}`) window.history.pushState({ ansicht: a, pfad: p, app: true }, "", url);
@@ -483,7 +520,7 @@ function SpielAnsicht() {
       <main className="seite ohne-karte">
         <Kopf nav={nav} />
         <section className="karte-text">
-          <h1 className="ansicht-titel">{t("spiel.tag_nr", { n: tagAnzeige(tagNr) })}</h1>
+          <h1 className="ansicht-titel">{fmtDatum(`${datumFuerTag(tagNr)}T12:00:00Z`, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</h1>
           <p>
             {D.tage[tagNr - 1]
                 ? t("spiel.fahrplan_ungueltig", { fehler: planFehler })

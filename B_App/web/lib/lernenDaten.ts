@@ -123,22 +123,28 @@ export async function lernDatenLaden(sprachen: Sprache[], vorab?: (d: LernDaten)
 
 /** 73-08b: rečenice linije (vježba „Lücke“) za zadane jezike – upisuju se u pojmove učitanog sadržaja (jednom po liniji i jeziku).
  * Bez baze (statična datoteka) rečenice su već u sadržaju. */
-const geladen = new WeakMap<LernDaten, Set<string>>();
+// 106-17 k: pamti se poziv, ne tek završetak – istodobno otvaranje iste linije ne učitava dvaput (dva poziva = dva jezika: materinji i ciljni)
+const geladen = new WeakMap<LernDaten, Map<string, Promise<void>>>();
 export async function lernSaetzeLaden(d: LernDaten, linie: string, sprachen: Sprache[]): Promise<void> {
   if (!SERVER_AKTIV) return;
-  const fertig = geladen.get(d) ?? new Set<string>();
-  geladen.set(d, fertig);
-  const offen = [...new Set(sprachen)].filter((sp) => !fertig.has(`${sp}:${linie}`));
-  if (!offen.length) return;
+  const pozivi = geladen.get(d) ?? new Map<string, Promise<void>>();
+  geladen.set(d, pozivi);
   const nachKod = new Map(d.begriffe.map((b) => [b.kod, b]));
   await Promise.all(
-    offen.map(async (sp) => {
+    [...new Set(sprachen)].map((sp) => {
+      const k = `${sp}:${linie}`;
+      const uTijeku = pozivi.get(k);
+      if (uTijeku) return uTijeku;
+      const novi = (async () => {
       const p = await holen<Saetze>(`saetze:${sp}:${linie}`, versionen[sp], () => lernRpc<Saetze>("lern_saetze", { p_sprache: sp, p_linie: linie }));
       for (const [kod, liste] of Object.entries(p.s)) {
         const b = nachKod.get(kod);
         if (b && liste.length) b.s[sp as Sprache] = liste.map(([, satz, loesung, abl]) => ({ satz, loesung, ablenker: abl ?? [] }));
       }
-      fertig.add(`${sp}:${linie}`);
+      })();
+      pozivi.set(k, novi);
+      novi.catch(() => pozivi.delete(k)); // neuspjeh: sljedeće otvaranje pokušava ponovno
+      return novi;
     })
   );
 }

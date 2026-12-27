@@ -9,9 +9,10 @@ import { createPortal } from "react-dom";
 import { D } from "@/lib/liga";
 import { ergebnisseLaden } from "@/lib/speicher";
 import { t, type TextKey } from "@/lib/texte";
+import { sitzungGast } from "@/lib/server";
 import {
   CAROBNJAK_EVENT, aktivan, aktivanSetzen, carobnjaciLaden, carobnjakNeu, otvoren, oznaciVidjen, ukljucen,
-  type CarobnjakId, type Stanje,
+  vidjen, zadnjiPokazan, type CarobnjakId, type Stanje,
 } from "@/lib/carobnjaci";
 import type { Ansicht } from "./Navi";
 
@@ -64,9 +65,10 @@ export const CAROBNJACI: Carobnjak[] = [
   {
     id: "napredak",
     ansicht: "fahrgast",
+    // 106-15: redom kojim su na stranici – prvo „Meine Spiele“ (tamo vodi i „Deine Spiele wählen“)
     koraci: [
-      { id: "napredak", text: "vodic.napredak1" },
-      { id: "moje-igre", text: "vodic.napredak2", neobavezno: true },
+      { id: "moje-igre", text: "vodic.napredak2" },
+      { id: "napredak", text: "vodic.napredak1", neobavezno: true },
     ],
   },
   { id: "statistika", ansicht: "statistik", koraci: [{ id: "st-tabs", text: "vodic.statistika1" }] },
@@ -91,7 +93,12 @@ export const CAROBNJACI: Carobnjak[] = [
   // gost: tek od drugog dana (ne odmah iza prve vožnje)
   { id: "racun", ansicht: "heute", uvjet: () => Object.keys(ergebnisseLaden()).length >= 2, koraci: [{ id: "racun", text: "vodic.racun1" }] },
 ];
-const koraciVon = (id: CarobnjakId): Korak[] => (id === "hilfe" ? [HILFE] : [...(CAROBNJACI.find((c) => c.id === id)?.koraci ?? []), HILFE]);
+// 106-15 (P6): oblačić kod ❓ samo jednom u pregledniku; odluka vrijedi za cijelo otvaranje igre (dok je oblačić na zaslonu, ostaje)
+let hilfeJos: boolean | null = null;
+const mitHilfe = () => (hilfeJos ??= !vidjen("hilfe"));
+const koraciVon = (id: CarobnjakId): Korak[] => [...(CAROBNJACI.find((c) => c.id === id)?.koraci ?? []), ...(mitHilfe() ? [HILFE] : [])];
+// 106-15 (P6): najviše jedan čarobnjak sam po otvaranju igre – sljedeći pri sljedećem otvaranju
+let samJednom = false;
 
 /** ❓ i Postavke: čarobnjak ispočetka i prijelaz na njegov ekran */
 export function carobnjakStarten(id: CarobnjakId, ansichtSetzen: (a: Ansicht) => void) {
@@ -101,8 +108,8 @@ export function carobnjakStarten(id: CarobnjakId, ansichtSetzen: (a: Ansicht) =>
 }
 /** stari poziv (Postavke): prva vožnja ispočetka */
 export const vodicNeu = () => carobnjakNeu("igra");
-/** popis za ❓: uključeni čarobnjaci */
-export const carobnjaciPopis = () => CAROBNJACI.filter((c) => ukljucen(c.id));
+/** popis za ❓: uključeni čarobnjaci koji imaju što pokazati – duel i Skretnica traže račun, „racun“ je samo za gosta */
+export const carobnjaciPopis = () => CAROBNJACI.filter((c) => ukljucen(c.id) && (sitzungGast() ? c.id !== "weiche" && c.id !== "duel" : c.id !== "racun"));
 
 const vidljiv = (el: Element | null): el is HTMLElement => !!el && el instanceof HTMLElement && el.getClientRects().length > 0;
 const finde = (id: string) => {
@@ -112,7 +119,7 @@ const finde = (id: string) => {
 
 /** koji se čarobnjak sam pokreće: prvi otvoren čiji je prvi element vidljiv (prva vožnja tek nakon dobrodošlice, ostali tek nakon prve vožnje) */
 function sljedeci(): Stanje {
-  if (otvoren("willkommen")) return null;
+  if (samJednom || otvoren("willkommen")) return null;
   for (const c of CAROBNJACI) {
     if (!c.koraci.length || !otvoren(c.id)) continue;
     if (c.id !== "igra" && otvoren("igra")) continue;
@@ -143,15 +150,20 @@ export function VodicHost() {
         if (n) aktivanSetzen(n);
         return;
       }
-      if (!ukljucen(s.id)) return aktivanSetzen(null);
+      samJednom = true;
       const koraci = koraciVon(s.id);
+      if (!ukljucen(s.id) || !koraci.length) return aktivanSetzen(null);
       const korak = koraci[Math.min(s.k, koraci.length - 1)];
       let el = finde(korak.id);
       if (!el && korak.neobavezno && s.k + 1 < koraci.length && finde(koraci[s.k + 1].id)) return aktivanSetzen({ id: s.id, k: s.k + 1 });
       if (!el) return setRect(null);
       if (zuletzt !== korak.id) {
         zuletzt = korak.id;
-        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        // 106-15: cijeli element na zaslonu (i zaglavlje, kad je korak u njemu); viši od zaslona – od vrha
+        const visok = el.getBoundingClientRect().height > window.innerHeight * 0.6;
+        if (korak.id === "hilfe") window.scrollTo({ top: 0, behavior: "smooth" });
+        else el.scrollIntoView({ block: visok ? "start" : "center", behavior: "smooth" });
+        if (s.k >= koraci.length - 1) zadnjiPokazan(s, korak.id === "hilfe");
         el = finde(korak.id) ?? el;
       }
       const r = el.getBoundingClientRect();
@@ -172,14 +184,17 @@ export function VodicHost() {
   const k = Math.min(s.k, koraci.length - 1);
   const korak = koraci[k];
   const zadnji = k === koraci.length - 1;
+  // 106-15: brojač broji samo korake koji se stvarno pokazuju (neobavezan bez elementa se preskače)
+  const brojani = koraci.filter((x, i) => i === k || !x.neobavezno || finde(x.id));
   const zavrsi = () => {
     oznaciVidjen(s.id);
+    if (korak.id === "hilfe") hilfeJos = false;
     aktivanSetzen(null);
   };
   // „Preskoči“: čarobnjak je viđen, ali ❓ se ipak pokaže
   const preskoci = () => {
     oznaciVidjen(s.id);
-    aktivanSetzen({ id: s.id, k: koraci.length - 1 });
+    aktivanSetzen(mitHilfe() ? { id: s.id, k: koraci.length - 1 } : null);
   };
   const rand = 6;
   const unten = rect.top < window.innerHeight / 2; // oblačić ispod elementa u gornjoj polovici ekrana, inače iznad
@@ -196,7 +211,7 @@ export function VodicHost() {
       >
         <p className="vodic-text">{t(korak.text, { n: D.regeln?.fragen_pro_tag ?? 6 })}</p>
         <div className="vodic-zeile">
-          {koraci.length > 1 && <span className="leise klein">{t("vodic.schritt", { i: k + 1, n: koraci.length })}</span>}
+          {brojani.length > 1 && <span className="leise klein">{t("vodic.schritt", { i: brojani.indexOf(korak) + 1, n: brojani.length })}</span>}
           {!zadnji && (
             <button type="button" className="link-knopf klein" onClick={preskoci}>
               {t("vodic.preskoci")}

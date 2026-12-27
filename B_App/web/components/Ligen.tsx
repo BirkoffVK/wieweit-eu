@@ -392,7 +392,7 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
                 );
               if (h.monat_platz) teile.push(t("ligen.monat_platz", { n: h.monat_platz }));
               if (h.vorne && !h.vorne.ich) teile.push(t("ligen.vorne", { name: h.vorne.name, proz: prozText(h.vorne.proz) }));
-              else if (l.rolle !== "besitzer" && l.besitzer) teile.push(<span key="o" className="lz-org">{l.besitzer}</span>);
+              // 106-17 j: ime organizatora uz vlastiti postotak čitalo se kao njegov rezultat – maknuto (vidi se u ligi, 👑)
             } else {
               teile.push(tn("ligen.mitglieder", l.mitglieder));
               if (l.rolle !== "besitzer" && l.besitzer) teile.push(t("ligen.von", { name: l.besitzer }).replace(/^ · /, ""));
@@ -455,7 +455,7 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
         </div>
       )}
       {/* Sprint 25 (F2, pravilo 1.7): granica tek kad je dosegnuta, bez spominjanja Aboa */}
-      {daten.angemeldet && daten.erstellt >= g.erstellen && <p className="leise klein">{t("ligen.max_erstellt", { n: g.erstellen })}</p>}
+      {daten.angemeldet && daten.erstellt >= g.erstellen && <p className="leise klein">{t(g.premium ? "ligen.max_erstellt" : "db.liga_erstellen_ohne_abo", { n: g.erstellen })}</p>}
       {codeOffen && (
         <form
           className="eingabe"
@@ -583,6 +583,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [datum, setDatum] = useState<string | undefined>(undefined);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
+  const [kopiert, setKopiert] = useState<string | null>(null);
   const [frage, setFrage] = useState<null | "verlassen" | "link" | { entfernen: string; name: string }>(null);
   const [umbenennen, setUmbenennen] = useState<string | null>(null);
   const [entfernte, setEntfernte] = useState<{ user: string; name: string }[]>([]); // 25. 12. 2026: samo organizator
@@ -638,7 +639,12 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   async function nameSpeichernUndEinladen(ueberspringen: boolean) {
     setNameFehler(null);
     try {
-      if (!ueberspringen && nameNeu.trim()) await profilSpeichern({ spitzname: nameNeu.trim() });
+      if (!ueberspringen && nameNeu.trim()) {
+        await profilSpeichern({ spitzname: nameNeu.trim() });
+        setHatSpitzname(true);
+        setNameNeu("");
+        void laden(datum, spiel); // 106-10: novi nadimak odmah u tablici
+      }
       setNamePruefen(false);
       await einladen();
     } catch (e) {
@@ -652,7 +658,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
     // odustao – ništa; dijeljenje nije moguće (http, nema geste …) – kopirati (lib/teilen)
     const r = await teilenOderKopieren({ title: t("einladung.teilen_titel"), text: txt, url });
     const m = teilenMeldung(r, t("einladung.kopiert"));
-    if (r === "kopiert" && m) setOk(m);
+    if (r === "kopiert" && m) setKopiert(m); // 106-10: potvrda uz gumb
     else if (m) setMeldung(m);
   }
   async function aktion(f: () => Promise<unknown>, danach?: string) {
@@ -691,7 +697,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
     <div className="liga-detail">
       {/* Sprint 37-02: kartica lige (mjesto danas i u mjesecu, zajedno osvojeno), zatim kartice */}
       <LigaKopf ligaId={liga.id} tab={tab} lt={lt} />
-      <div className="duell-tabs" role="tablist" aria-label={liga.name}>
+      <div className="duell-tabs vier" role="tablist" aria-label={liga.name}>
         {(["heute", "monat", "statistik", "gruppe"] as const).map((k) => (
           <button key={k} role="tab" aria-selected={ansicht === k} className={ansicht === k ? "an" : ""} onClick={() => setAnsicht(k)}>
             {t(k === "heute" ? "ligen.tab_tag" : k === "monat" ? "ligen.monat" : k === "statistik" ? "ligen.tab_statistik" : "gruppe.tab")}
@@ -775,6 +781,12 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
                     </>
                   )}
                 </span>
+                {/* 106-10: ✕ prije okvira potvrde – ostaje u retku */}
+                {besitzer && !z.ich && (
+                  <button className="lt-weg" title={t("ligen.entfernen_titel")} onClick={() => setFrage({ entfernen: z.user, name: z.name })}>
+                    ✕
+                  </button>
+                )}
                 {antwortenOffen === z.user && datum && (
                   <div className="lt-frage">
                     <LigaAntwortenListe ligaId={liga.id} user={z.user} datum={datum} heute={tab.heute} spiel={spiel} L={spielLiga} />
@@ -793,11 +805,6 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
                       </button>
                     </div>
                   </div>
-                )}
-                {besitzer && !z.ich && (
-                  <button className="lt-weg" title={t("ligen.entfernen_titel")} onClick={() => setFrage({ entfernen: z.user, name: z.name })}>
-                    ✕
-                  </button>
                 )}
               </li>
             ))}
@@ -825,6 +832,11 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
             <button className="knopf haupt" onClick={einladenKlick}>
               {t("bilanz.freunde_einladen")}
             </button>
+          )}
+          {kopiert && (
+            <p className="ok" role="status">
+              {kopiert}
+            </p>
           )}
           <p className="leise klein">
             {tx("ligen.code_zeile", { code: <b key="c" className="liga-code">{liga.code}</b> })}
@@ -879,7 +891,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
             </div>
           ) : (
             <form
-              className="eingabe"
+              className="eingabe umbenennen"
               onSubmit={(ev) => {
                 ev.preventDefault();
                 aktion(() => ligaVerwalten(liga.id, "umbenennen", umbenennen)).then(() => setUmbenennen(null));
@@ -887,6 +899,9 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
             >
               <input value={umbenennen} onChange={(e) => setUmbenennen(e.target.value)} maxLength={40} autoFocus />
               <button className="knopf haupt">{t("allgemein.speichern")}</button>
+              <button type="button" className="knopf" onClick={() => setUmbenennen(null)}>
+                {t("allgemein.abbrechen")}
+              </button>
             </form>
           )}
         </>

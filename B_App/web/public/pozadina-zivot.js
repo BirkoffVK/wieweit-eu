@@ -46,6 +46,11 @@
     a.className = "pz-akter" + (lijevo ? " lijevo" : "");
     var x0 = -o.sirina - 40, x1 = vw + 40;
     var dy = o.dy || 0;
+    // pojas leta (njihanje + pomak); zauzet → druga visina, nigdje mjesta → ovaj put bez prolaska
+    var amp = o.amp || 6, vis = o.visina || 12, puno = zauzeto(), pojas = function (y) { return [y + Math.min(0, dy) - amp, y + Math.max(0, dy) + vis + amp]; };
+    var dno = vh() - tloV() - 12, pr = pojas(o.y);
+    for (var i = 0; i < 30 && !slobodno(pr[0], pr[1], puno); i++) { o.y = rnd(0, dno - vis); pr = pojas(o.y); }
+    if (!slobodno(pr[0], pr[1], puno)) return;
     a.style.setProperty("--x0", (lijevo ? x1 : x0) + "px");
     a.style.setProperty("--x1", (lijevo ? x0 : x1) + "px");
     a.style.setProperty("--y0", o.y + "px");
@@ -62,12 +67,48 @@
     l.appendChild(lik);
     val.appendChild(l);
     a.appendChild(val);
-    pusti(a, o.t);
+    pusti(a, o.t, pr[0], pr[1]);
   }
-  function pusti(el, t) {
+  // 106-15 (P6, Kresimir 27. 12. 2026): nikad preko teksta ni gumba. Kartice su neprozirne (lik prolazi iza njih), pa smeta samo tekst
+  // koji stoji izravno na pozadini: pojas leta mora biti bez njega – pri polasku i dok lik leti (listanje, promjena sadržaja).
+  function pokriven(el) {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      var m = /rgba?\(([^)]+)\)/.exec(getComputedStyle(el).backgroundColor);
+      var d = m ? m[1].split(/[\s,/]+/) : null;
+      if (!d || d.length < 4 || parseFloat(d[3]) > 0.9) return true;
+    }
+    return false;
+  }
+  function zauzeto() {
+    var out = [], h = window.innerHeight, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), r = document.createRange(), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentElement;
+      if (!n.nodeValue.trim() || !p || p.closest(".pozadina, .pz-zivot, script, style, select")) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > h || pokriven(p)) continue;
+      out.push([b.top - 6, b.bottom + 6]);
+    }
+    return out;
+  }
+  function slobodno(y1, y2, z) { return !(z || zauzeto()).some(function (b) { return b[0] < y2 && b[1] > y1; }); }
+  function pusti(el, t, y1, y2) {
     var z = sloj();
     z.appendChild(el);
-    var gotovo = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    var ceka = 0;
+    var pazi = function () {
+      if (ceka) return;
+      ceka = setTimeout(function () { ceka = 0; if (el.parentNode && !slobodno(y1, y2)) gotovo(); }, 120);
+    };
+    var sat = setInterval(pazi, 1500);
+    window.addEventListener("scroll", pazi, true);
+    window.addEventListener("resize", pazi);
+    var gotovo = function () {
+      clearInterval(sat);
+      window.removeEventListener("scroll", pazi, true);
+      window.removeEventListener("resize", pazi);
+      if (el.parentNode) el.parentNode.removeChild(el);
+    };
     el.addEventListener("animationend", function (e) { if (e.target === el) gotovo(); });
     setTimeout(gotovo, (t + 2) * 1000);
   }
@@ -146,8 +187,11 @@
       var p = document.createElement("div");
       p.className = "pz-padalica";
       p.style.setProperty("--x0", rnd(0.35, 0.95) * window.innerWidth + "px");
-      p.style.setProperty("--y0", Math.max(0, os([2, 3, 5], 0) - 160) + "px"); // pada 160 px – os je visina na kojoj se gasi
-      pusti(p, 1.2);
+      var puno = zauzeto(), y0 = 0, ok = false;
+      for (var i = 0; i < 12 && !ok; i++) { y0 = Math.max(0, os([2, 3, 5], 0) - 160); ok = slobodno(y0, y0 + 162, puno); } // pada 160 px – os je visina na kojoj se gasi
+      if (!ok) return;
+      p.style.setProperty("--y0", y0 + "px");
+      pusti(p, 1.2, y0, y0 + 162);
     },
   };
   var DAN = ["jato", "jato", "ptica", "leptir", "leptir", "avion"];

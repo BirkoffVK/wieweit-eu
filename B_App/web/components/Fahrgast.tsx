@@ -23,8 +23,9 @@ import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
 import { D, landProzText } from "@/lib/spieldaten";
 import { L, irIzbor, ligaName, meineSpiele, meineSpieleSetzen, type Liga } from "@/lib/liga";
-import { heimatLaden, laender, laenderLaden, landName, regionName, type OrtEintrag } from "@/lib/regionen";
+import { heimatLaden, laender, laenderLaden, landNameIzvorno, regionName, type OrtEintrag } from "@/lib/regionen";
 import {
+  KONTO_EVENT,
   SERVER_AKTIV,
   anzeigeName,
   datenExport,
@@ -83,13 +84,17 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
     profilLaden()
       .then((p) => (p ? setProfil(p) : setFehler(t("fahrgast.profil_nicht_gefunden"))))
       .catch((e) => setFehler(text(e)));
-    kontoLaden()
-      .then(setKonto)
-      .catch(() => setKonto(null));
+    const kontoNeu = () =>
+      void kontoLaden()
+        .then(setKonto)
+        .catch(() => setKonto(null));
+    kontoNeu();
     meineFahrten()
       .then(setFahrten)
       .catch(() => setFahrten([]));
     // 90-05: pravo na arhivu (putni dnevnik) čita stranica Statistika
+    window.addEventListener(KONTO_EVENT, kontoNeu); // 106-08: prijava kodom u otvorenom prozoru
+    return () => window.removeEventListener(KONTO_EVENT, kontoNeu);
   }, []);
 
   return (
@@ -126,9 +131,13 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
               <NapredakBlock fahrten={fahrten} />
             </FgBlock>
             {/* Sprint 37-05 (odluka Kresimira 26. 11. 2026: „pregledi svugdje“): Fahrscheine i Gruppenfahrscheine */}
-            <FgBlock titel={t("fahrscheine.titel")} id="fg-fahrscheine">
-              <FahrgastFahrscheine />
-            </FgBlock>
+            <FahrgastFahrscheine
+              blok={(inhalt) => (
+                <FgBlock titel={t("fahrscheine.titel")} id="fg-fahrscheine">
+                  {inhalt}
+                </FgBlock>
+              )}
+            />
             {profil && (
               <FgBlock titel={t("fahrgast.profil")}>
                 <ProfilBlock profil={profil} setProfil={setProfil} />
@@ -611,9 +620,9 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
       <span>{t("fahrgast.ort_freiwillig")}</span>
       <div className="fg-ort">
         <select value={land} disabled={disabled} onChange={(e) => setLand(e.target.value)} aria-label={t("fahrgast.land")}>
-          {laender().map((k) => (
+          {[...laender()].sort((a, b) => landNameIzvorno(a).localeCompare(landNameIzvorno(b))).map((k) => (
             <option key={k} value={k}>
-              {landName(k)}
+              {landNameIzvorno(k)}
             </option>
           ))}
         </select>

@@ -13,9 +13,9 @@
 import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
-import { landName } from "./regionen";
+import { landName, landNameIzvorno } from "./regionen";
 
-import { PSEUDO, intlCode, intlSprache, spracheSetzen, sprachKurzName, sprachName, t } from "./texte";
+import { PSEUDO, intlSprache, spracheSetzen, sprachKurzName, sprachName, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -88,7 +88,7 @@ export function workerSpieleMerken() {
   try {
     if (!HAUPTSPIELE().length) return;
     const meine = meineSpiele();
-    localStorage.setItem("wieweit:meine_spiele", JSON.stringify(meine.map((s) => ({ p: s.pfad, k: s.karta, s: s.sprache, z: s.znak, n: ligaName(s) }))));
+    localStorage.setItem("wieweit:meine_spiele", JSON.stringify(meine.map((s) => ({ p: s.pfad, k: s.karta, s: s.sprache, z: s.znak, n: ligaName(s), l: zemljaIgre(s) }))));
     const nac = meine.find((s) => (s.razina ?? "nac") === "nac");
     if (nac) localStorage.setItem(NAC_KLJUC, nac.id);
   } catch {}
@@ -293,9 +293,7 @@ export const ligaName = (s: SpielInfo | undefined) => {
   if (ime) return ime;
   if (!z) return sprachName(sprache);
   if (!VISE_JEZIKA.has(z)) return landName(z);
-  // 80-02: ch → chd (švicarski njemački); „ch“ ostaje dok baza nije prepisana (80-03)
-  const jezik = ["at", "ch", "chd"].includes(s.jezik ?? "") ? sprachName(sprache) : sprachName(sprache.slice(0, 2));
-  return `${landName(z)} - ${jezik}`;
+  return `${landName(z)} - ${sprachKurzName(sprache)}`;
 };
 // 17. 12. 2026 (Kresimir): izbornik igara gore desno – naziv zemlje NA JEZIKU TE IGRE (Ελλάδα, Hrvatska, Deutschland), ne preveden na jezik
 // sučelja: igrač prepozna svoju zemlju i jezik i kad ne razumije trenutno sučelje (kao izbor jezika u ozbiljnim aplikacijama).
@@ -304,10 +302,7 @@ export const ligaNameIzvorno = (s: SpielInfo | undefined) => {
   const z = zemljaIgre(s);
   if (!s || !z || !/^[A-Z]{2}$/.test(z)) return ligaName(s);
   const sprache = s.sprache ?? "de-DE";
-  let land = z;
-  try {
-    land = new Intl.DisplayNames([intlCode(sprache)], { type: "region" }).of(z) ?? z;
-  } catch {}
+  const land = landNameIzvorno(z, sprache); // 106-03: iz baze (Intl je za dio jezika davao njemački naziv)
   return VISE_JEZIKA.has(z) ? `${land} - ${sprachKurzName(sprache)}` : land;
 };
 
@@ -336,6 +331,7 @@ let MEINE: string[] = [];
 // 89 (Kresimir 12. 12. 2026, privremeno do onboardinga): bez izbora u profilu tri igre – zemlja igrača (prva igra s kojom je došao) + Njemačka
 // + GB; igrač iz Njemačke ili GB kao treću dobiva Austriju. („Glupo, ali će poslužiti za sada“ – s Interrailom igre kojima igrač prirodno pripada.)
 const EIGENE_KLJUC = "wieweit:eigene_igra";
+const IR_KLJUC = "wieweit:ir_neu"; // 106-05: Interrail igra izabrana pri dolasku – vrijedi dok je profil ne preuzme
 const NAC_KLJUC = "wieweit:nac_igra"; // 16. 12. 2026: zadnja nacionalna igra (jezik sadržaja KO / IR)
 /** prva igra s kojom je igrač došao (adresa / jezik uređaja) = njegova zemlja; pamti se jednom */
 export function eigeneMerken(id: string) {
@@ -350,6 +346,48 @@ export function eigeneMerken(id: string) {
 // kontinenta zemlje igrača (karta KO-…), dok je nema zajednička igra na karti zemlje. Izbor samo za Interrail, kad je zemlja u više IR karata
 // (DE: DACH i Simplon) – izbor iz profila (hint), inače kao prije. Zemlja = nacionalna igra iz profila, inače prva igra s kojom je igrač došao.
 const nacionalna = (s: SpielInfo) => (s.razina ?? "nac") === "nac";
+const lokal = (k: string): string | null => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+/** 106-05: nacionalna igra koju je igrač stvarno izabrao ili igrao (profil, preglednik) – null = nova osoba bez izabrane zemlje */
+export function izabranaNac(): SpielInfo | null {
+  const h = HAUPTSPIELE().filter(nacionalna);
+  const nadji = (id: string | null) => h.find((s) => s.id === id);
+  return h.find((s) => MEINE.includes(s.id)) ?? nadji(lokal(NAC_KLJUC)) ?? nadji(lokal(EIGENE_KLJUC)) ?? null;
+}
+/** 106-05: izbor zemlje (i Interrail regije) pri dolasku; igre se slažu iz njega (standardSpiele), profil ga preuzima pri učitavanju */
+export function zemljaIzabrana(nac: SpielInfo, ir?: SpielInfo) {
+  try {
+    localStorage.setItem(EIGENE_KLJUC, nac.id);
+    localStorage.setItem(NAC_KLJUC, nac.id);
+    if (ir) localStorage.setItem(IR_KLJUC, ir.id);
+  } catch {}
+}
+/** 106-05 (P4a): KO / IR igra kojoj zemlja nacionalne igre pripada */
+export const igraZaZemlju = (s: SpielInfo, nac: SpielInfo) => nacionalna(s) || (s.laender ?? []).includes(zemljaIgre(nac) ?? "");
+/** Interrail igre zemlje; najprije ona na jeziku sučelja (Švicarska, francuski → France) */
+export const irIgre = (nac: SpielInfo, ui?: string): SpielInfo[] => {
+  const l = irZaZemlju(HAUPTSPIELE(), nac);
+  const da = (s: SpielInfo) => (s.sprachen ?? [s.sprache]).includes(ui ?? nac.sprache ?? "");
+  return [...l.filter(da), ...l.filter((s) => !da(s))];
+};
+/** 106-05: igra zemlje uređaja (de-AT → Austrija, inače prva igra na jeziku preglednika) – prijedlog na vrhu izbora i rezerva bez izbora */
+export function igraUredjaja(): SpielInfo | undefined {
+  const h = HAUPTSPIELE().filter(nacionalna);
+  const l = typeof navigator === "undefined" ? [] : (navigator.languages ?? [navigator.language]);
+  for (const j of l) {
+    const [jezik, z] = j.split("-");
+    const jez = jezik === "no" || jezik === "nn" ? "nb" : jezik;
+    const naJeziku = h.filter((s) => (s.sprachen ?? [s.sprache ?? ""]).some((x) => x.split("-")[0] === jez));
+    const s = (z && h.find((x) => zemljaIgre(x) === z.toUpperCase())) || naJeziku.find((x) => zemljaIgre(x) === jez.toUpperCase()) || naJeziku.find((x) => x.sprache?.toLowerCase().endsWith(`-${(zemljaIgre(x) ?? "").toLowerCase()}`)) || naJeziku[0];
+    if (s) return s;
+  }
+  return undefined;
+}
 function standardSpiele(h: SpielInfo[], hint: SpielInfo[] = []): SpielInfo[] {
   let eigene: string | null = null;
   try {
@@ -372,7 +410,7 @@ function standardSpiele(h: SpielInfo[], hint: SpielInfo[] = []): SpielInfo[] {
     h.find((s) => s.razina === "ko" && s.karta === zemlja && s.jezik === nac.jezik) ??
     h.find((s) => s.razina === "ko" && s.karta === zemlja);
   const irSve = irZaZemlju(h, nac);
-  const ir = hint.find((s) => irSve.includes(s)) ?? irSve.find((s) => (s.sprachen ?? [s.sprache]).includes(nac.sprache ?? "")) ?? irSve[0];
+  const ir = irSve.find((s) => s.id === lokal(IR_KLJUC)) ?? hint.find((s) => irSve.includes(s)) ?? irSve.find((s) => (s.sprachen ?? [s.sprache]).includes(nac.sprache ?? "")) ?? irSve[0];
   const karta = (k: string) => nacionalne.find((s) => zemljaIgre(s) === k);
   const liste = [zaj, ir, nac, karta("DE"), karta("GB"), karta("AT")].filter((s): s is SpielInfo => !!s);
   return [...new Set(liste)].slice(0, 3);
@@ -416,11 +454,18 @@ export const irIzbor = (): SpielInfo[] => {
 export const alleSpiele = (): SpielInfo[] => HAUPTSPIELE();
 export function meineSpieleSetzen(ids: string[] | null | undefined) {
   MEINE = ids ?? [];
+  try {
+    const neu = localStorage.getItem(IR_KLJUC);
+    if (neu && MEINE.includes(neu)) localStorage.removeItem(IR_KLJUC); // profil je preuzeo izbor
+  } catch {}
   workerSpieleMerken();
   if (typeof window !== "undefined") window.dispatchEvent(new Event(MEINE_SPIELE_EVENT));
 }
 /** Glavne igre koje igrač još nema (za „+ Sprache“). */
 export const weitereSpiele = () => HAUPTSPIELE().filter((s) => !meineSpiele().some((m) => m.id === s.id));
+/** 106-04: zastava ZEMLJE (MD → 🇲🇩) – igra i zemlja; flagge(jezik) samo za jezike */
+export const zastavaZemlje = (land: string) =>
+  /^[A-Z]{2}$/.test(land) ? String.fromCodePoint(...land.split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)) : "";
 /** Zastava iz jezika igre (de-DE → 🇩🇪): regionalni znakovi, bez slika i tuđih marki.
  *  45-03k (odluka Kresimira 1. 12. 2026): latinski ima oznaku la-VA (Vatikan, zbog oblika jezik-ZEMLJA), a znak je antički hram. */
 const ZNAK: Record<string, string> = { "la-VA": "🏛️" };

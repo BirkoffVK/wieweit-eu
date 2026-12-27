@@ -10,6 +10,7 @@
 //   fahrt    { datum }                                                                → vlastita službena vožnja dana ili null
 //            (67-01: puni popisi odgovora s udjelom igrača odmah nakon vožnje; 04b ukinut)
 //   zusammenfuehren { alt_token }  → vožnje starog anonimnog identiteta prelaze na prijavljeni račun (merge_accounts)
+//   konten_verbinden { anderes_token, bleibt } → dva prava računa postaju jedan (konto_merge); bleibt: "ich" | "anderes"
 //   profil   { spitzname?, heimat_station?, heimat_ort?, heimat_region? } → Fahrgast spremi (02e); vraća profil
 //   konto_loeschen {}                → briše korisnika i sve njegove vožnje (DSGVO); igra zatim kreće anonimno
 //                                      (06b: s aktivnim, neotkazanim Aboom 409 – najprije otkazati, da Paddle ne naplaćuje dalje)
@@ -57,39 +58,79 @@ import { orteKandidaten } from "./orte.ts";
 import { heimatLaden } from "./heimat.ts";
 
 // 78-00g (Kresimir 10. 12. 2026: sadržaj bez builda): mreža i polja po KARTI iz baze (karta_geometrie – „Objavi mrežu“ u adminu), ne više iz
-// ugrađenih podataka (spieldaten.ts). 64-01a: pravila iz baze (spiel_regeln). Sve se učitava na početku zahtjeva (60 s cache).
-type SpielDaten = { R: Regeln; NETZ: Netz; FM: ReturnType<typeof feldMap>; STATIONEN: Set<string> };
-let GEO: Record<string, Omit<SpielDaten, "R">> = {}; // po karti
-function spielDaten(spiel: string): SpielDaten {
-  const d = GEO[IGRE?.d[spiel]?.karta ?? ""];
-  if (!d) throw new Fehler(404, "spiel_fehlt");
-  return { ...d, R: regeln(spiel) };
+// ugrađenih podataka (spieldaten.ts). 64-01a: pravila iz baze (spiel_regeln).
+// Sprint 106-06 (27. 12. 2026): teški podaci se učitavaju iznova samo kad se promijeni verzija sadržaja (inhalt_verzija, čita se jednom u 60 s –
+// promjena u adminu i dalje vidljiva za ≤ 60 s), a geometrija samo za kartu iz zahtjeva (prije svih 57 karata, 1,5 MB, svakih 60 s).
+type Verzije = Record<string, number>;
+let VERZIJE: { t: number; d: Verzije } | null = null;
+let VERZIJE_P: Promise<void> | null = null;
+function verzijeLaden(): Promise<void> {
+  if (VERZIJE && Date.now() - VERZIJE.t < 60000) return Promise.resolve();
+  VERZIJE_P ??= (async () => {
+    const { data, error } = await admin.rpc("inhalt_verzija_lesen");
+    // baza ne odgovara: stara verzija vrijedi još jedan krug; na početku prazna (ključ „“ – učitava se kad verzija stigne)
+    VERZIJE = { t: Date.now(), d: error ? (VERZIJE?.d ?? {}) : ((data ?? {}) as Verzije) };
+  })().finally(() => (VERZIJE_P = null));
+  return VERZIJE_P;
 }
-let REGELN: { t: number; d: Record<string, Regeln> } | null = null;
+const verzija = (...b: string[]) => b.map((x) => VERZIJE?.d[x] ?? 0).join(".");
+// hladna instanca: podaci se čitaju usporedno s verzijom (upit za verziju kreće prvi), ključ se upisuje kad stigne
+const kljucNakon = async (v: string | null, ...b: string[]) => v ?? (await verzijeLaden(), verzija(...b));
+type SpielDaten = { R: Regeln; NETZ: Netz; FM: ReturnType<typeof feldMap> };
+const GEO = new Map<string, { v: string; d: Omit<SpielDaten, "R"> }>(); // po karti
+const GEO_P = new Map<string, Promise<void>>();
+/** geometrija jedne karte – čeka je svaki put koji vozi (tagLaden) i testni podaci */
+function geoLaden(karta: string): Promise<void> {
+  const v = VERZIJE ? verzija("karte") : null;
+  if (!karta || (v && GEO.get(karta)?.v === v)) return Promise.resolve();
+  let p = GEO_P.get(karta);
+  if (!p) {
+    p = (async () => {
+      const { data, error } = await admin.from("karta_geometrie").select("netz, felder").eq("karta", karta).maybeSingle();
+      if (error) {
+        if (GEO.has(karta)) return; // baza trenutačno ne odgovara – stara geometrija vrijedi
+        throw new Fehler(500, error.message);
+      }
+      if (data) GEO.set(karta, { v: await kljucNakon(v, "karte"), d: { NETZ: data.netz as Netz, FM: feldMap(data.felder as Feld[]) } });
+      else GEO.delete(karta);
+    })().finally(() => GEO_P.delete(karta));
+    GEO_P.set(karta, p);
+  }
+  return p;
+}
+function spielDaten(spiel: string): SpielDaten {
+  const d = GEO.get(IGRE?.d[spiel]?.karta ?? "")?.d;
+  if (!d) throw new Fehler(404, "spiel_fehlt");
+  return { ...d, R: regeln() };
+}
+let REGELN: { v: string; d: Regeln | null } | null = null;
 async function regelnLaden(): Promise<void> {
-  if (REGELN && Date.now() - REGELN.t < 60000) return;
-  const { data, error } = await admin.from("spiel_regeln").select("spiel, regeln");
+  const v = VERZIJE ? verzija("regeln", "igre") : null;
+  if (v && REGELN?.v === v) return;
+  // pravila su ista za sve igre (pogled spiel_regeln = igre × regeln) – dovoljan je jedan redak
+  const { data, error } = await admin.from("spiel_regeln").select("regeln").limit(1);
   // 16. 12. 2026: bez igara (sve igre obrisane, ed_03) pogled je prazan – admin radnje (kandidati, objava mreže) moraju raditi;
   // regeln_fehlen javlja regeln() tek kad radnja stvarno treba igru
   if (error) {
     if (REGELN) return; // baza trenutačno ne odgovara – stara pravila vrijede još jedan krug
     throw new Fehler(500, error.message);
   }
-  REGELN = { t: Date.now(), d: Object.fromEntries((data ?? []).map((x) => [x.spiel as string, x.regeln as Regeln])) };
+  REGELN = { v: await kljucNakon(v, "regeln", "igre"), d: (data?.[0]?.regeln as Regeln | undefined) ?? null };
 }
-// 77-07 (Kresimir 10. 12. 2026): igre iz baze – karta, zona karte (dan igre, „jučer“, zatvaranje dana), jezik pitanja; 60 s cache.
-// sprache = jezik za prepoznavanje i moderaciju (dva slova; at / ch → de preko jezici.ui_sprache). 78-00g: uz igre i geometrija karata.
+// 77-07 (Kresimir 10. 12. 2026): igre iz baze – karta, zona karte (dan igre, „jučer“, zatvaranje dana), jezik pitanja (po verziji sadržaja, 106-06).
+// sprache = jezik za prepoznavanje i moderaciju (dva slova; at / ch → de preko jezici.ui_sprache).
 // 81-03: jezici = jezici sadržaja igre (osnovni prvi + dodatni jezici izvora; ui = jezik sučelja tog jezika, npr. chf → fr-CH)
 // 87-14d: igra kontinenta (karta KO-…) – jezik → izvor (quelle, izdanje); dan na jeziku igrača gradi tag_fragen_izvor
 type IgraInfo = { karta: string; zona: string; jezik: string; sprache: string; aktiv: boolean; jezici: { kod: string; ui: string; quelle?: string; izdanje?: string }[] };
-let IGRE: { t: number; d: Record<string, IgraInfo> } | null = null;
+let IGRE: { v: string; d: Record<string, IgraInfo>; geo: Set<string> } | null = null; // geo = karte s objavljenom mrežom
 // zadana igra = prva aktivna igra (redoslijed u adminu)
 let STANDARD = "";
 async function igrenLaden(): Promise<void> {
-  if (IGRE && Date.now() - IGRE.t < 60000) return;
+  const v = VERZIJE ? verzija("igre", "karte") : null;
+  if (v && IGRE?.v === v) return;
   const [ig, ge, zg, jz] = await Promise.all([
     admin.from("igre").select("kod, karta, jezik, aktiv, reihenfolge, nr, quellen, karte(zeitzone), jezici(ui_sprache)").order("reihenfolge").order("nr"),
-    admin.from("karta_geometrie").select("karta, netz, felder"),
+    admin.from("karta_geometrie").select("karta"),
     admin.from("zielgruppen").select("id, sprache, dodatni_jezici"), // 81-03; 87-14d: sprache
     admin.from("jezici").select("kod, ui_sprache"),
   ]);
@@ -119,28 +160,26 @@ async function igrenLaden(): Promise<void> {
     return l.map((kod) => ({ kod, ui: uiVon.get(kod) ?? kod }));
   };
   // deno-lint-ignore no-explicit-any
-  IGRE = { t: Date.now(), d: Object.fromEntries(ig.data.map((x: any) => [x.kod as string, {
+  const kljuc = await kljucNakon(v, "igre", "karte");
+  IGRE = { v: kljuc, geo: new Set((ge.data ?? []).map((g) => g.karta as string)), d: Object.fromEntries(ig.data.map((x: any) => [x.kod as string, {
     karta: x.karta, zona: x.karte?.zeitzone ?? "Europe/Berlin", jezik: x.jezik, sprache: String(x.jezici?.ui_sprache ?? x.jezik).slice(0, 2), aktiv: !!x.aktiv,
     jezici: jeziciVon(x),
   }])) };
   // deno-lint-ignore no-explicit-any
   STANDARD = ((ig.data.find((x: any) => x.aktiv) ?? ig.data[0])?.kod ?? "") as string;
-  GEO = Object.fromEntries(
-    ((ge.data ?? []) as { karta: string; netz: Netz; felder: Feld[] }[]).map((g) => [
-      g.karta,
-      { NETZ: g.netz, FM: feldMap(g.felder), STATIONEN: new Set(g.netz.orte.map((o) => o.id)) },
-    ]),
-  );
 }
 const zone = (spiel = STANDARD) => IGRE?.d[spiel]?.zona ?? "Europe/Berlin";
-// igra bez vlastitih pravila vozi po pravilima zadane igre
-function regeln(spiel = STANDARD): Regeln {
-  const r = REGELN?.d[spiel] ?? REGELN?.d[STANDARD];
+function regeln(): Regeln {
+  const r = REGELN?.d;
   if (!r) throw new Fehler(500, "regeln_fehlen");
   return r;
 }
 // postaje profila (zavičaj): kolodvori svih objavljenih karata
-const istStation = (id: string) => Object.values(GEO).some((g) => g.STATIONEN.has(id));
+async function istStation(id: string): Promise<boolean> {
+  const { data, error } = await admin.from("karta_geometrie").select("karta").contains("netz", { orte: [{ id }] }).limit(1);
+  if (error) throw new Fehler(500, error.message);
+  return !!data?.length;
+}
 // Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): brojevi kao odgovori (km vozila), erkennung-ispis,
 // heute_loeschen – samo za prijavljene račune s popisa `testmodus_emails` (Admin → Einstellungen; baza: ist_tester).
 // Secret WIEWEIT_TESTMODUS ostaje glavni prekidač: 0 = nitko (zadano uključeno). Po zahtjevu, bez dijeljenja među zahtjevima.
@@ -241,13 +280,20 @@ async function tagLaden(datum: unknown, spiel = STANDARD): Promise<TagDaten> {
   if (datum > heute(spiel)) throw new Fehler(404, "tag_nicht_frei");
   const ck = `${spiel}|${datum}`;
   const c = CACHE.get(ck);
-  if (c && Date.now() - c.t < 5 * 60000) return c.d;
-  const { data, error } = await admin
-    .from("daily_offers")
-    .select("id, game_date, status, rules_version, daily_offer_content(full_day)")
-    .eq("igra", spiel)
-    .eq("game_date", datum)
-    .maybeSingle();
+  const geo = geoLaden(IGRE?.d[spiel]?.karta ?? ""); // 106-06: mreža karte usporedno s danom
+  if (c && Date.now() - c.t < 5 * 60000) {
+    await geo;
+    return c.d;
+  }
+  const [{ data, error }] = await Promise.all([
+    admin
+      .from("daily_offers")
+      .select("id, game_date, status, rules_version, daily_offer_content(full_day)")
+      .eq("igra", spiel)
+      .eq("game_date", datum)
+      .maybeSingle(),
+    geo,
+  ]);
   if (error) throw new Fehler(500, error.message);
   if (!data || data.status === "draft") throw new Fehler(404, "kein_fahrplan");
   const inhalt = Array.isArray(data.daily_offer_content) ? data.daily_offer_content[0] : data.daily_offer_content;
@@ -348,10 +394,10 @@ async function statsLaden(offerId: number, frisch = false): Promise<Stats> {
 // Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): udio današnjih vožnji s istim odgovorom – iz answer_daily_stats
 // (satni izračun); samo kad pitanje ima barem 20 vožnji, inače igra pokazuje riječ rijetkosti
 // 68-01 (Kresimir 6. 12. 2026): udio među igračima istog jezika sadržaja (answer_daily_stats.sprache, prag 20 po jeziku)
-const ANTEIL_CACHE = new Map<number, { t: number; a: Map<string, number>; n: Map<string, number> }>();
-async function anteilLaden(offerId: number, richtung: string, qid: string, canonical: string, sprache: string): Promise<number | null> {
-  let c = ANTEIL_CACHE.get(offerId);
-  if (!c || Date.now() - c.t > 2 * 60000) {
+// 106-06: predmemorija drži obećanje – jedan upit po danu (prije je svaki odgovor dana, dok je prazna, slao vlastiti isti upit)
+type Anteile = { a: Map<string, number>; n: Map<string, number> };
+const ANTEIL_CACHE = new Map<number, { t: number; p: Promise<Anteile | null> }>();
+async function anteileDesTages(offerId: number): Promise<Anteile | null> {
     const { data, error } = await admin
       .from("answer_daily_stats")
       .select("direction, question_id, canonical, sprache, share, n_total")
@@ -376,8 +422,18 @@ async function anteilLaden(offerId: number, richtung: string, qid: string, canon
       const g = n.get(k.slice(0, k.lastIndexOf("|"))) ?? 0;
       if (g > 0) a.set(k, v / g);
     }
-    c = { t: Date.now(), a, n };
-    ANTEIL_CACHE.set(offerId, c);
+    return { a, n };
+}
+async function anteilLaden(offerId: number, richtung: string, qid: string, canonical: string, sprache: string): Promise<number | null> {
+  let z = ANTEIL_CACHE.get(offerId);
+  if (!z || Date.now() - z.t > 2 * 60000) {
+    z = { t: Date.now(), p: anteileDesTages(offerId) };
+    ANTEIL_CACHE.set(offerId, z);
+  }
+  const c = await z.p;
+  if (!c) {
+    if (ANTEIL_CACHE.get(offerId) === z) ANTEIL_CACHE.delete(offerId); // greška: sljedeći poziv pokušava ponovno
+    return null;
   }
   const q = `${sprache}|${richtung}|${qid}`;
   if ((c.n.get(q) ?? 0) < 20) return null;
@@ -774,7 +830,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
 async function eigeneFahrt(uid: string, t: TagDaten) {
   const { data, error } = await admin
     .from("journeys")
-    .select("*")
+    .select("*, recalc_jobs(status)") // 106-06: čeka li vožnja preračun (bez zasebnog poziva claim_recalc_jobs)
     .eq("owner_id", uid)
     .eq("daily_offer_id", t.offerId)
     .is("superseded_at", null) // „nicht offiziell“ (nadjačane pri spajanju) se ne vraćaju
@@ -884,9 +940,9 @@ async function aktionAboVerwalten(uid: string) {
 // deno-lint-ignore no-explicit-any
 async function aktionFahrt(uid: string, b: any) {
   if (typeof b?.datum === "string" && DATUM.test(b.datum)) await archivPruefen(uid, b.datum, spielAus(b));
-  let t = await tagLadenVoll(b.datum, false, spielAus(b), uiAus(b));
-  let j = await eigeneFahrt(uid, t);
-  if (j) {
+  const osnovni = await tagLaden(b.datum, spielAus(b)); // 106-06: vožnja usporedno s ostatkom dana (dan je već u predmemoriji)
+  let [t, j] = await Promise.all([tagLadenVoll(b.datum, false, spielAus(b), uiAus(b)), eigeneFahrt(uid, osnovni)]);
+  if (j && ((j.recalc_jobs ?? []) as { status: string }[]).some((x) => x.status === "queued" || x.status === "running")) {
     // čeka li vlastita vožnja preračun? (03b) – greška ovdje ne smije spriječiti prikaz vožnje
     const r = await preracunObraditi(5, j.id).catch((e) => {
       console.error(e);
@@ -1167,7 +1223,7 @@ async function aktionCron(geheim: string) {
 
   // 1. „Stand“ statistike za danas (ne boduje se); 2. jučer: konačna rijetkost JEDNOM (ponoć) → preračun tog dana (45-P1: naknadno
   // priznanje više ne preračunava cijeli dan). Sprint 10b: za svako izdanje igre koje ima dan.
-  for (const spiel of Object.keys(IGRE?.d ?? {}).filter((s) => IGRE!.d[s].aktiv && GEO[IGRE!.d[s].karta])) {
+  for (const spiel of Object.keys(IGRE?.d ?? {}).filter((s) => IGRE!.d[s].aktiv && IGRE!.geo.has(IGRE!.d[s].karta))) {
     const gDatum = gestern(spiel); // 57-09: „jučer“ po zoni igre (gb zaključuje sat kasnije)
     // deno-lint-ignore no-explicit-any
     const b: Record<string, any> = spiel === STANDARD ? bericht : (bericht[spiel] = {});
@@ -1470,6 +1526,45 @@ async function aktionZusammenfuehren(uid: string, b: any) {
   return r;
 }
 
+// ---------- spajanje dvaju pravih računa (26. 12. 2026, plan izdanja C5b) ----------
+// Igrač je prijavljen na jedan račun (JWT poziva) i upravo je prijavom dokazao drugi (anderes_token) – npr. Apple sa skrivenom
+// adresom i račun na pravu adresu. „bleibt“ kaže koji ostaje: „ich“ = račun poziva, „anderes“ = račun iz anderes_token
+// (igra uvijek ostavlja račun s kojeg je igrač krenuo). Sve seli baza (konto_merge, jedna transakcija), zatim se drugi račun briše.
+// Ponovljen poziv nakon prekida je bezopasan: što je već preseljeno ostaje, briše se ono što je ostalo.
+// deno-lint-ignore no-explicit-any
+async function aktionKontenVerbinden(uid: string, b: any) {
+  const token = typeof b.anderes_token === "string" ? b.anderes_token : "";
+  if (!token) throw new Fehler(400, "alt_token_fehlt");
+  const { data, error } = await admin.auth.getClaims(token);
+  const claims = data?.claims as { sub?: string; is_anonymous?: boolean } | undefined;
+  if (error || typeof claims?.sub !== "string") throw new Fehler(401, "alte_sitzung");
+  if (claims.is_anonymous === true) throw new Fehler(403, "nur_konten"); // gost ide putem „zusammenfuehren“
+  if (claims.sub === uid) return { verschoben: 0, nicht_offiziell: 0 };
+  const bleibt = b.bleibt === "anderes" ? claims.sub : uid;
+  const weg = bleibt === uid ? claims.sub : uid;
+  const { data: r, error: e1 } = await admin.rpc("konto_merge", { p_weg: weg, p_bleibt: bleibt });
+  if (e1) {
+    // baza javlja „konto:<kod>“: zwei_abos (pretplata ili obitelj na oba računa), nur_konten, admin, fehlt
+    const m = /^konto:([a-z_]+)$/.exec(e1.message);
+    if (m) throw new Fehler(409, m[1] === "zwei_abos" ? "zwei_abos" : "konten_nicht_moeglich");
+    throw new Fehler(500, e1.message);
+  }
+  // račun koji odlazi: Google / Apple su već preseljeni, ostatak (sesije, e-pošta kao način prijave, profil) nestaje s njim
+  const { error: e2 } = await admin.auth.admin.deleteUser(weg);
+  if (e2) throw new Fehler(500, e2.message);
+  // adresa: prava umjesto skrivene Appleove (ili ona na koju se igrač prijavljivao kodom) – slobodna je tek nakon brisanja
+  const email = (r as { email?: string | null } | null)?.email;
+  if (email) {
+    const { error: e3 } = await admin.auth.admin.updateUserById(bleibt, { email, email_confirm: true });
+    if (e3) console.error("konten_verbinden email", e3.message);
+  }
+  // Erfolge i Bahnpunkte jednom iznova, kao kod gosta (45-P2)
+  const { error: e4 } = await admin.rpc("fortschritt_sicher", { p_user: bleibt });
+  if (e4) console.error("fortschritt_sicher", e4.message);
+  const erg = r as { verschoben?: number; nicht_offiziell?: number } | null;
+  return { verschoben: erg?.verschoben ?? 0, nicht_offiziell: erg?.nicht_offiziell ?? 0 };
+}
+
 // ---------- Fahrgast (02e, odluke Kresimira 18. 11. 2026) ----------
 const PROFIL_FELDER = "fahrgast_nr, spitzname, heimat_station, heimat_ort, heimat_region";
 
@@ -1482,7 +1577,7 @@ async function aktionProfil(uid: string, b: any) {
     if ("spitzname" in b) neu.spitzname = await spitznamePruefen(admin, b.spitzname);
     if ("heimat_station" in b) {
       const st = b.heimat_station == null || b.heimat_station === "" ? null : text(b.heimat_station, 60);
-      if (st && !istStation(st)) throw new Error("bahnhof_unbekannt");
+      if (st && !(await istStation(st))) throw new Error("bahnhof_unbekannt");
       neu.heimat_station = st;
     }
     if ("heimat_ort" in b || "heimat_region" in b) {
@@ -1535,20 +1630,41 @@ async function aktionKontoLoeschen(uid: string) {
   return { geloescht: true };
 }
 
+// 106-06: podaci za svaki zahtjev – verzija (na hladnoj instanci usporedno), pravila, igre i karta zajedno
+async function osnovaLaden(spiel: unknown): Promise<void> {
+  const v = verzijeLaden();
+  if (VERZIJE) await v;
+  // karta je dio šifre igre (IG001-K-DE-L-de) – mreža kreće odmah; greška se javlja tek kad je radnja stvarno treba (tagLaden)
+  const karta = typeof spiel === "string" ? /^IG\d{3}-K-(.+)-L-[a-z]{2,3}$/.exec(spiel)?.[1] : null;
+  if (karta) void geoLaden(karta).catch(() => {});
+  await Promise.all([regelnLaden(), igrenLaden()]); // 64-01a, 77-07
+}
+const START_INSTANZ = Date.now();
+let zahtjeva = 0;
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ code: "nur_post", fehler: "nur_post" }, 405);
+  const poc = Date.now();
+  const kalt = zahtjeva++ === 0;
+  let osnova = 0;
+  let akcija = "";
   try {
-    await Promise.all([regelnLaden(), igrenLaden()]); // 64-01a, 77-07
     // automatski posao (pg_cron): tajni ključ u zaglavlju umjesto igračevog JWT-a
     const cron = req.headers.get("x-wieweit-cron");
-    if (cron !== null) return json(await aktionCron(cron));
-    const { uid, aal } = await nutzer(req);
+    if (cron !== null) {
+      await osnovaLaden(null);
+      return json(await aktionCron(cron));
+    }
     // deno-lint-ignore no-explicit-any
     const b: any = await req.json().catch(() => {
       throw new Fehler(400, "anfrage_ungueltig");
     });
-    return await testCtx.run(await istTester(uid), async () => {
+    akcija = String(b?.aktion ?? "").slice(0, 30);
+    // 106-06: igrač (token, tester) i osnovni podaci zajedno
+    const [{ uid, aal, tester }] = await Promise.all([nutzer(req).then(async (n) => ({ ...n, tester: await istTester(n.uid) })), osnovaLaden(b?.igra ?? b?.spiel)]);
+    osnova = Date.now() - poc;
+    return await testCtx.run(tester, async () => {
     switch (b?.aktion) {
       case "antwort":
         return json(await aktionAntwort(b));
@@ -1558,6 +1674,8 @@ Deno.serve(async (req) => {
         return json(await aktionFahrt(uid, b));
       case "zusammenfuehren":
         return json(await aktionZusammenfuehren(uid, b));
+      case "konten_verbinden":
+        return json(await aktionKontenVerbinden(uid, b));
       case "profil":
         return json(await aktionProfil(uid, b));
       case "konto_loeschen":
@@ -1599,6 +1717,7 @@ Deno.serve(async (req) => {
         await adminPruefen(uid, aal);
         // 61-06: kod testnih podataka admin vidi pravi tekst greške (korak + poruka baze) umjesto „serverfehler“
         try {
+          await geoLaden(IGRE?.d[spielAus(b)]?.karta ?? "");
           return json(await testdatenSchritt(admin, uid, b, { spielDaten, heute, fehler: (s, c) => new Fehler(s, c) }));
         } catch (e) {
           if (e instanceof Fehler) throw e;
@@ -1614,5 +1733,9 @@ Deno.serve(async (req) => {
     if (e instanceof Fehler || e instanceof PaddleFehler) return fehlerJson(e);
     console.error(e);
     return json({ code: "serverfehler", fehler: "serverfehler" }, 500);
+  } finally {
+    // 106-06, korak 0: trajanje u zapisu funkcije – hladna instanca i spori pozivi; bez podataka o igraču
+    const ms = Date.now() - poc;
+    if (kalt || ms > 800) console.log(JSON.stringify({ mjerenje: "fahrt", akcija, kalt, ms, osnova, radnja: ms - osnova, instanca_ms: poc - START_INSTANZ }));
   }
 });

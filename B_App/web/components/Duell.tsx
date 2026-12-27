@@ -241,7 +241,7 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
         <p className="leise">{t("allgemein.laedt")}</p>
       ) : (
         <>
-          <ProfilKarte p={profil} rating={d.wertung.rating} s={d.wertung.siege} r={d.wertung.remis} n={d.wertung.niederlagen} />
+          <ProfilKarte p={profil} weiche={d.wertung.variante === "weiche"} rating={d.wertung.rating} s={d.wertung.siege} r={d.wertung.remis} n={d.wertung.niederlagen} />
           {/* 72-04: gostu napomenu zamjenjuje gumb „mit Konto“ */}
           {fs.st?.angemeldet !== false && <FahrscheinZeile st={fs.st} laden={fs.laden} />}
           <SperreHinweis sperre={sperre} />
@@ -541,8 +541,14 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
   const geladen = d != null;
   const gegnerName = d?.gegner?.name;
   useEffect(() => {
-    if (geladen) meldeTitel?.(t("duell.titel_gegen", { name: gegnerName ?? t("duell.gegner") }));
-  }, [geladen, gegnerName, meldeTitel]);
+    // 106-09: bez protivnika „traži se protivnik“ (prije „gegen Gegner“, turski „Rakip: Rakip“)
+    if (geladen)
+      meldeTitel?.(
+        gegnerName
+          ? t("duell.titel_gegen", { name: gegnerName })
+          : t(endStatus === "beendet" || endStatus === "abgelehnt" ? "duell.geloeschter_fahrgast" : endStatus === "abgelaufen" || endStatus === "zurueckgezogen" ? "duell.ohne_gegner" : "duell.gegner_gesucht")
+      );
+  }, [geladen, gegnerName, endStatus, meldeTitel]);
 
   if (fehler && !d)
     return (
@@ -555,7 +561,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
   const s = d.schritt;
   const istWeiche = d.variante === "weiche";
   // 85: „{n} von 15“ samo u klasičnom duelu; Skretnica: broj točnih
-  const meinStand = istWeiche ? t("duell.w_stand", { r: d.punkte_ich }) : t("duell.von_15", { n: d.punkte_ich });
+  const meinStand = istWeiche ? `✓ ${d.punkte_ich}` : t("duell.von_15", { n: d.punkte_ich });
 
   return (
     <div className="duell">

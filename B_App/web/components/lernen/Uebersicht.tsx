@@ -24,7 +24,7 @@ import {
   type LernStation,
   type Sprache,
 } from "@/lib/lernen";
-import { stanicaIme, ZAHLEN_FARBE, linienFarbe, SPRACH_NAME, LINIE_NAME, zahlFertig } from "./konstanten";
+import { stanicaIme, ZAHLEN_FARBE, linienFarbe, LINIE_NAME, zahlFertig } from "./konstanten";
 import type { LernKartaIgra } from "./LernKartaFeld";
 import { WortListe } from "./WortListe";
 import { AboHinweis, Schloss } from "./AboHinweis";
@@ -90,7 +90,7 @@ export function Uebersicht({
   // 56-05 (odluka Kresimira 3. 12. 2026): otvorena samo zona u kojoj se uči, ostale jedan redak koji se otvara dodirom
   const [offeneZonen, setOffeneZonen] = useState<Set<string>>(new Set());
   // 90-17: „🇭🇷 Hrvatski“ – zastava samo kad jezik ima jezik sučelja (uiVon)
-  const sprachOpt = (s: Sprache) => `${uiVon[s] ? `${flagge(uiVon[s])} ` : ""}${SPRACH_NAME[s] ? t(SPRACH_NAME[s]) : sprachName(s)}`;
+  const sprachOpt = (s: Sprache) => `${uiVon[s] ? `${flagge(uiVon[s])} ` : ""}${sprachName(uiVon[s] ?? s)}`; // 106-03: izvorni naziv iz baze
   const istZahlen = linie === ZAHLEN_LINIE;
   const stationen = daten.stationen.filter((s) => s.linie === linie);
   const alle = daten.stationen.flatMap((s) => s.kods);

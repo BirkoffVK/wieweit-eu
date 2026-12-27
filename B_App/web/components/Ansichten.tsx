@@ -10,7 +10,7 @@ import { anteilDeutschland } from "@/lib/felder";
 import { LEERES_NETZ } from "@/lib/tagNetz"; // Sprint 102-04: „Moja karta“ – samo polja
 import { D, DE_KM2, FM, KARTE, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, prozText } from "@/lib/spieldaten";
 import { ergebnisseLaden, heuteDatum, type TagesErgebnis } from "@/lib/speicher";
-import { SERVER_AKTIV, heuteLoeschen, meineFahrten, tagAnzeige } from "@/lib/server";
+import { SERVER_AKTIV, heuteLoeschen, meineFahrten } from "@/lib/server";
 import { ANSICHT_EVENT } from "./Konto";
 import { statistikOeffnen } from "./Statistik";
 import { PROSLAVA_TEST } from "./Proslava";
@@ -97,7 +97,7 @@ export function KarteInhalt() {
       <section className="karte-text">
         <div className="ergebnis-schild">
           <span className="leise">{t("pfad.deine_karte")}</span>
-          <strong>{daten ? t("allgemein.prozent", { n: fmtZahl(g.proz, { maximumFractionDigits: 1 }) }) : "…"}</strong>
+          <strong>{daten ? t("karte.proz_flaeche", { proz: t("allgemein.prozent", { n: fmtZahl(g.proz, { maximumFractionDigits: 1 }) }) }) : "…"}</strong>
           <span>
             {daten ? t("karte.n_von_feldern", { n: g.n, von: D.felder.length }) : t("allgemein.laedt")}
           </span>
@@ -164,7 +164,6 @@ export function FahrtenListe({ liste }: { liste: FahrtZeile[] }) {
         <li key={`${e.tag ?? ""}-${e.datum}`}>
           <span className="tl-datum">
             {datumText(e.datum)}
-            {e.tag ? ` · ${t("spiel.tag_nr", { n: tagAnzeige(e.tag) })}` : ""}
           </span>
           <span className="tl-strecke">
             {ST[e.von]?.name ?? e.von} → {ST[e.nach]?.name ?? e.nach}

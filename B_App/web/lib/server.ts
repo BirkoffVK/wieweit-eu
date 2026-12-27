@@ -10,6 +10,7 @@ import { lernSync, lernUmschreiben, type LernAntwort } from "./lernSync";
 import type { LernStand } from "./lernen";
 
 import { aktuelleSprache, t, textDa } from "./texte";
+import { ABO_EVENT } from "./abo";
 import { inhaltUi } from "./liga";
 import { testmodusSetzen } from "./testmodus";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -124,6 +125,10 @@ function sb(): SupabaseClient {
 // sesija: postojeća ili nova anonimna (bez e-pošte; povezivanje s računom kasnije)
 let sitzungP: Promise<void> | null = null;
 let authHoerer = false;
+/** 106-15: je li igrač gost – zadnje poznato stanje, bez čekanja (za izbornike); nepoznato = gost */
+let gastSada = true;
+export const sitzungGast = () => gastSada;
+const gastMerken = (s?: SitzungInfo | null) => void (gastSada = !s || !!s.user.is_anonymous || !s.user.email);
 export function sitzung(): Promise<void> {
   if (!authHoerer && typeof window !== "undefined" && SERVER_AKTIV) {
     // Sprint 39 (nalaz Android 27. 11.): Testmodus provjeriti pri svakoj promjeni sesije (vraćena sesija, prijava,
@@ -131,6 +136,7 @@ export function sitzung(): Promise<void> {
     // 39b: poziv odgođen (setTimeout) – supabase-js ne preporučuje pozive klijenta unutar ovog callbacka
     authHoerer = true;
     sb().auth.onAuthStateChange((_ev, session) => {
+      gastMerken(session);
       setTimeout(() => void testmodusPruefen(session), 0);
     });
   }
@@ -190,7 +196,7 @@ export async function testmodusPruefen(s?: SitzungInfo | null): Promise<void> {
 }
 
 export class ServerFehler extends Error {
-  constructor(msg: string, public status: number) {
+  constructor(msg: string, public status: number, public code?: string) {
     super(msg);
   }
 }
@@ -244,6 +250,7 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   if (error) {
     let msg = t("fehler.keine_verbindung");
     let status = 0;
+    let code: string | undefined;
     const ctx = (error as { context?: Response }).context;
     if (ctx && typeof ctx.json === "function") {
       status = ctx.status;
@@ -251,6 +258,7 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
         const j = await ctx.json();
         // Sprint 37: server šalje kod (+ vrijednosti), tekst je na jeziku igre; poruke iz baze dolaze kao tekst
         const k = typeof j?.code === "string" ? `server.${j.code}` : "";
+        if (typeof j?.code === "string") code = j.code;
         if (k && textDa(k)) msg = t(k, j.werte);
         else if (j?.fehler) msg = dbText(j.fehler); // 44-02: poruka baze kroz fahrt (npr. kandidat_waehlen) – kod
 
@@ -258,7 +266,7 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
         // tijelo nije JSON
       }
     }
-    throw new ServerFehler(msg, status);
+    throw new ServerFehler(msg, status, code);
   }
   return data as T;
 }
@@ -319,6 +327,9 @@ export const serverAntwort = (b: {
 }) => mitFrist(rufen<ServerErkennung>({ aktion: "antwort", ...b }), 6000);
 
 export const serverHin = (p: HinPaket) => mitFrist(rufen<{ status: ServerStatus; fahrt: ServerFahrt }>({ aktion: "hin", ...p }), 25000);
+/** 106-06 (P13): ima li igrač službenu vožnju za ovaj dan – izravno iz baze (da / ne), bez pokretanja Edge funkcije */
+export const voznjaPostoji = (datum: string, spiel = SPIEL_ID) =>
+  mitFrist(sitzung().then(() => rpc<boolean>("voznja_postoji", { p_igra: spiel, p_datum: datum })), 8000);
 export const serverFahrt = (datum: string, spiel?: string) => mitFrist(rufen<{ fahrt: ServerFahrt | null }>({ aktion: "fahrt", datum, ...(spiel ? { spiel } : {}) }), 20000);
 // 04c: Tagesstand – uživo nakon vožnje; hin = null dok nema min (20) službenih vožnji dana
 export type Histogramm = { n: number; radar: number; avg: number | null; max: number | null; bins: number[]; hinter?: number; vor?: number; gleich?: number };
@@ -339,16 +350,26 @@ export const serverKandidat = (b: { datum: string; position: number; nr: number 
 // Anonimni igrač → updateUser({ email }) → kod (email_change) → isti identitet postaje račun (povijest ostaje).
 // E-pošta već ima račun (npr. s drugog uređaja) → prijava kodom (signInWithOtp) → vožnje ovog uređaja se spajaju
 // na račun (merge_accounts; isti dan: ranija vožnja ostaje službena, mlađa „nicht offiziell“).
-export type Konto = { anonym: boolean; email: string | null };
+// verborgen (26. 12. 2026): igrač je pri prijavi s Appleom sakrio adresu – račun nosi Appleovu prosljednu adresu, koja se ne prikazuje
+export type Konto = { anonym: boolean; email: string | null; verborgen?: boolean };
 const ALT_KEY = "wieweit-alt-sitzung"; // anonimna sesija ovog uređaja dok traje prijava na postojeći račun
+const APPLE_VERBORGEN = /@privaterelay\.appleid\.com$/i;
 
 export async function kontoLaden(): Promise<Konto> {
   await sitzung();
   const { data } = await sb().auth.getSession();
   const u = data.session?.user;
   void testmodusPruefen(data.session); // Sprint 39: nakon prijave / odjave osvježi Testmodus
-  return { anonym: !u || !!u.is_anonymous || !u.email, email: u?.email ?? null };
+  return { anonym: !u || !!u.is_anonymous || !u.email, email: u?.email ?? null, verborgen: APPLE_VERBORGEN.test(u?.email ?? "") };
 }
+
+/** 106-08: prijava uspjela bez ponovnog učitavanja – zaglavlje, Fahrgast i kartice Aboa čitaju stanje iznova */
+export const KONTO_EVENT = "wieweit-konto";
+const kontoGeaendert = () => {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(KONTO_EVENT));
+  window.dispatchEvent(new CustomEvent(ABO_EVENT));
+};
 
 export type CodeArt = "verbinden" | "anmelden";
 
@@ -379,8 +400,13 @@ export async function codeBestaetigen(email: string, code: string, art: CodeArt)
   const { error } = await sb().auth.verifyOtp({ email, token, type: art === "verbinden" ? "email_change" : "email" });
   if (error) throw authFehler(error);
   void mailSpracheMerken().catch(() => {}); // 65-07b: račun pamti jezik za sljedeći kod
-  if (art === "verbinden") return null;
-  return zusammenfuehren();
+  if (art === "verbinden") {
+    kontoGeaendert();
+    return null;
+  }
+  const erg = await zusammenfuehren();
+  kontoGeaendert();
+  return erg;
 }
 
 // spajanje (i ponovni pokušaj pri sljedećem otvaranju, ako je prekinuto)
@@ -410,6 +436,132 @@ export async function zusammenfuehren(): Promise<{ verschoben: number; nicht_off
   return erg;
 }
 
+// ---------- još jedan način prijave i spajanje dvaju računa (26. 12. 2026, plan izdanja C5b) ----------
+// Povod: tko se prijavi Appleom i sakrije adresu, a kasnije kodom ili Googleom na pravu adresu, dobije dva računa.
+// 1) Prijavljeni račun dodaje način prijave: Google / Apple (linkIdentity) ili, uz skrivenu adresu, svoju e-poštu (updateUser + kod).
+// 2) Taj Google / Apple / adresa već ima SVOJ račun → igrač potvrdi spajanje i dokaže drugi račun prijavom na njega;
+//    sve prelazi na račun s kojeg je krenuo, drugi se briše (Edge fahrt „konten_verbinden“, baza konto_merge).
+//    Gost ne ide ovuda – njegov je put zusammenfuehren().
+export type Anmeldeweg = "email" | OAuthAnbieter;
+export type Verbunden = { verschoben: number; nicht_offiziell: number };
+const nebenKlient = () => createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+
+// načini prijave koje račun već ima (svježe sa servera, ne iz spremljene sesije)
+export async function anmeldewegeLaden(): Promise<Anmeldeweg[]> {
+  await sitzung();
+  const { data, error } = await sb().auth.getUserIdentities();
+  if (error) throw authFehler(error);
+  const p = new Set((data?.identities ?? []).map((i) => i.provider));
+  return (["email", "google", "apple"] as const).filter((w) => p.has(w));
+}
+
+// e-pošta uz skrivenu adresu, korak 1: „code“ = kod je poslan na novu adresu · „vorhanden“ = adresa već ima svoj račun (→ spajanje)
+export async function emailZusatzSenden(email: string): Promise<"code" | "vorhanden"> {
+  await sitzung();
+  await mailSpracheMerken().catch(() => {});
+  const { error } = await sb().auth.updateUser({ email });
+  if (!error) return "code";
+  if (error.code === "email_exists" || /already|registered|exists/i.test(error.message)) return "vorhanden";
+  throw authFehler(error);
+}
+
+// korak 2: kod s nove adrese; adresa računa je od sada ta (prijava kodom, a i Googleom s istom adresom, vodi na isti račun)
+// Uvjet u Supabaseu: Authentication → Email → „Secure email change“ isključen (inače traži i kod sa stare, skrivene adrese).
+export async function emailZusatzBestaetigen(email: string, code: string): Promise<void> {
+  const { error } = await sb().auth.verifyOtp({ email, token: code.replace(/\s/g, ""), type: "email_change" });
+  if (error) throw authFehler(error);
+  const { data } = await sb().auth.getUser();
+  if ((data.user?.email ?? "").toLowerCase() !== email) throw new ServerFehler(t("auth.fehler"), 0);
+}
+
+// spajanje, adresa ima svoj račun – korak 1: kod na tu adresu (prijava na drugi račun u zasebnom klijentu; ova prijava ostaje)
+let kontenKlient: ReturnType<typeof nebenKlient> | null = null;
+export async function kontenCodeSenden(email: string): Promise<void> {
+  kontenKlient = nebenKlient();
+  const { error } = await kontenKlient.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  if (error) throw authFehler(error);
+}
+
+// korak 2: kod dokazuje drugi račun → sve s njega prelazi na ovaj, drugi se briše
+export async function kontenCodeBestaetigen(email: string, code: string): Promise<Verbunden> {
+  if (!kontenKlient) throw new ServerFehler(t("auth.otp_expired"), 0);
+  const { data, error } = await kontenKlient.auth.verifyOtp({ email, token: code.replace(/\s/g, ""), type: "email" });
+  if (error || !data.session) throw authFehler(error ?? { message: "invalid token" });
+  const { data: ich } = await sb().auth.getSession();
+  if (ich.session) lernUmschreiben(data.session.user.id, ich.session.user.id);
+  const erg = await rufen<Verbunden>({ aktion: "konten_verbinden", anderes_token: data.session.access_token, bleibt: "ich" });
+  kontenKlient = null;
+  await sb().auth.refreshSession(); // adresa i načini prijave ovog računa su se promijenili
+  return erg;
+}
+
+// Google / Apple: sesija računa koji OSTAJE čeka ovdje dok se igrač prijavljuje na drugi račun (povratak je novo učitavanje stranice)
+const KONTEN_KEY = "wieweit-konten-sitzung";
+type KontenWartet = { refresh_token: string; uid: string };
+function kontenLesen(): KontenWartet | null {
+  try {
+    const k = JSON.parse(localStorage.getItem(KONTEN_KEY) ?? "null") as KontenWartet | null;
+    return k?.refresh_token && k.uid ? k : null;
+  } catch {
+    return null;
+  }
+}
+function kontenVergessen() {
+  try {
+    localStorage.removeItem(KONTEN_KEY);
+  } catch {}
+}
+
+// prijavljeni račun dodaje Google / Apple (preglednik odlazi pružatelju; ishod javlja oauthRueckkehr: „verbunden“ ili „vorhanden“)
+export async function oauthZusatz(anbieter: OAuthAnbieter): Promise<void> {
+  await sitzung();
+  oauthMerken({ art: "zusatz", anbieter, zeit: Date.now() });
+  const { error } = await sb().auth.linkIdentity({ provider: anbieter, options: { redirectTo: oauthZiel() } });
+  if (error) {
+    oauthMerken(null);
+    throw authFehler(error);
+  }
+}
+
+// igrač je potvrdio spajanje: prijava na drugi račun njegovim Googleom / Appleom; nakon povratka spaja oauthRueckkehr
+export async function kontenStarten(anbieter: OAuthAnbieter): Promise<void> {
+  await sitzung();
+  const { data } = await sb().auth.getSession();
+  const s = data.session;
+  if (!s || s.user.is_anonymous) throw new ServerFehler(t("auth.fehler"), 0);
+  try {
+    localStorage.setItem(KONTEN_KEY, JSON.stringify({ refresh_token: s.refresh_token, uid: s.user.id } satisfies KontenWartet));
+  } catch {
+    throw new ServerFehler(t("auth.fehler"), 0);
+  }
+  oauthMerken({ art: "konten", anbieter, zeit: Date.now() });
+  const { error } = await sb().auth.signInWithOAuth({ provider: anbieter, options: { redirectTo: oauthZiel() } });
+  if (error) {
+    oauthMerken(null);
+    kontenVergessen();
+    throw authFehler(error);
+  }
+}
+
+// povratak s drugog računa: spoji ga na polazni i vrati prijavu na polazni račun (i kad spajanje ne uspije)
+async function kontenAbschliessen(andere: { user: { id: string } } | null, fehler: boolean): Promise<OAuthStand> {
+  const k = kontenLesen();
+  kontenVergessen();
+  // odustao kod pružatelja, greška ili isti račun: prijava je i dalje na polaznom računu
+  if (!k || !andere || andere.user.id === k.uid) return fehler ? "fehler" : null;
+  const { data: r, error } = await nebenKlient().auth.refreshSession({ refresh_token: k.refresh_token });
+  if (error || !r.session) return "konten_fehler"; // sesija polaznog računa više ne vrijedi – ostaje prijava na drugi račun, ništa nije spojeno
+  let stand: OAuthStand = "zusammengelegt";
+  try {
+    lernUmschreiben(andere.user.id, k.uid);
+    await rufen<Verbunden>({ aktion: "konten_verbinden", anderes_token: r.session.access_token, bleibt: "anderes" });
+  } catch (e) {
+    stand = e instanceof ServerFehler && e.code === "zwei_abos" ? "zwei_abos" : "konten_fehler";
+  }
+  await sb().auth.setSession({ access_token: r.session.access_token, refresh_token: r.session.refresh_token });
+  return stand;
+}
+
 // ---------- Sprint 25-0: prijava Googleom (odluka Kresimira 23. 11. 2026) ----------
 // Isti tok kao e-pošta, samo bez koda:
 // - gost → linkIdentity: isti identitet postaje račun (povijest ostaje); traži „Allow manual linking“ u Supabaseu;
@@ -417,8 +569,10 @@ export async function zusammenfuehren(): Promise<{ verschoben: number; nicht_off
 //   pri sljedećem otvaranju igre (Spiel.tsx), kao kod prijave kodom.
 // Povratak s Googlea je novo učitavanje stranice; što se čekalo, piše u localStorage (OAUTH_KEY, vrijedi 15 min).
 export type OAuthAnbieter = "google" | "apple"; // Apple: 24. 12. 2026 (Services ID com.wieweit.web, tajna u Supabaseu vrijedi 6 mjeseci)
-export type OAuthStand = "verbunden" | "angemeldet" | "fehler" | "unterwegs" | null;
-type OAuthWartet = { art: CodeArt; anbieter: OAuthAnbieter; zeit: number };
+// vorhanden = taj Google / Apple već ima svoj račun (igrač odlučuje o spajanju) · zusammengelegt · zwei_abos / konten_fehler = spajanje nije uspjelo
+export type OAuthStand = "verbunden" | "angemeldet" | "fehler" | "unterwegs" | "vorhanden" | "zusammengelegt" | "zwei_abos" | "konten_fehler" | null;
+// zusatz = prijavljeni račun dodaje način prijave · konten = prijava na drugi račun radi spajanja (C5b)
+type OAuthWartet = { art: CodeArt | "zusatz" | "konten"; anbieter: OAuthAnbieter; zeit: number };
 const OAUTH_KEY = "wieweit-oauth";
 // s kojeg se pružatelja igrač upravo vratio (za poruku u KontoHinweis); postavlja oauthRueckkehr
 let oauthZuletzt: OAuthAnbieter = "google";
@@ -497,10 +651,19 @@ export async function oauthRueckkehr(): Promise<OAuthStand> {
     window.history.replaceState(window.history.state, "", url.toString());
   } catch {}
   const f = START_FEHLER;
+  if (w.art === "konten") {
+    oauthMerken(null);
+    return kontenAbschliessen(!f && s && !s.user.is_anonymous ? s : null, !!f && f.error !== "access_denied");
+  }
   if (!f) {
     oauthMerken(null);
     if (!s || s.user.is_anonymous) return null; // odustao prije Googlea (tipka „natrag“)
     if (w.art === "verbinden") return "verbunden";
+    if (w.art === "zusatz") {
+      // novi način prijave je na računu tek ako ga server pokazuje (tipka „natrag“ kod pružatelja ne ostavlja grešku)
+      const wege = await anmeldewegeLaden().catch(() => [] as Anmeldeweg[]);
+      return wege.includes(w.anbieter) ? "verbunden" : null;
+    }
     // spajanje vožnji, poruku i osvježavanje preuzima Spiel.tsx (zusammenfuehren), ako ima što spojiti
     let alt = false;
     try {
@@ -520,6 +683,7 @@ export async function oauthRueckkehr(): Promise<OAuthStand> {
     } catch {}
   }
   oauthMerken(null);
+  if (w.art === "zusatz" && vorhanden && s && !s.user.is_anonymous) return "vorhanden"; // pitanje o spajanju postavlja KontoHinweis
   return f.error === "access_denied" ? null : "fehler"; // access_denied = igrač je na Googleu odustao
 }
 
@@ -925,7 +1089,8 @@ export type DuellSchritt =
   | { schritt: "waehlen"; runde: number; vorab: true; themen: DuellBereich[]; anzahl: number; weiche?: boolean; angebot?: undefined }
   | { schritt: "frage"; runde: number; pos: number; bereich: DuellBereich }
   | { schritt: "weiche" }; // 85: igrač igra Skretnicu
-export type DuellWertung = { rating: number; duelle: number; siege: number; remis: number; niederlagen: number };
+// variante (106-09): u pregledu Duella ocjena vrste koju je igrač zadnju završio (Skretnica ima svoju)
+export type DuellWertung = { rating: number; duelle: number; siege: number; remis: number; niederlagen: number; variante?: "klassisch" | "weiche" };
 export type DuellListeZeile = {
   id: string;
   art: "liga" | "zufall" | "offen";
@@ -1090,8 +1255,10 @@ export const duellLinkUrl = (code: string) => `${typeof window !== "undefined" ?
 export const duellRundeWaehlen = (duell: string, bereich: DuellBereich) =>
   rpc<DuellFrage>("duell_runde_waehlen", { p_duell: duell, p_bereich: bereich });
 export const duellFrage = (duell: string) => rpc<DuellFrage>("duell_frage", { p_duell: duell });
-export const duellAntworten = (duell: string, runde: number, pos: number, antwort: number | null) =>
-  duellGeaendert(rpc<DuellAntwort>("duell_antworten", { p_duell: duell, p_runde: runde, p_pos: pos, p_antwort: antwort }));
+export const duellAntworten = async (duell: string, runde: number, pos: number, antwort: number | null) => {
+  const r = await rpc<DuellAntwort>("duell_antworten", { p_duell: duell, p_runde: runde, p_pos: pos, p_antwort: antwort });
+  return r.schritt.schritt === "frage" ? r : duellGeaendert(Promise.resolve(r)); // 106-09: tek kad više nema pitanja
+};
 export const duellDran = () => rpc<number>("duell_dran");
 // ---------- Sprint 85 (Kresimir 12. 12. 2026): Skretnica (Weiche) – tvrdnja točno / netočno, 90 s, netočno −5 s; vrijeme i provjera na serveru ----------
 export type WeicheLetzte = { richtig: boolean; aussage_richtig: boolean; richtige: string | null } | null;
@@ -1128,7 +1295,11 @@ export type WeicheDetail = {
 };
 export const weicheStarten = (duell: string, bereiche: string[]) =>
   duellGeaendert(rpc<WeicheZug>("weiche_starten", { p_duell: duell, p_bereiche: bereiche }));
-export const weicheZug = (duell: string, antwort: boolean | null) => duellGeaendert(rpc<WeicheZug>("weiche_zug", { p_duell: duell, p_antwort: antwort }));
+// 106-09: oznake i popis se osvježavaju tek na kraju igre, ne nakon svake tvrdnje
+export const weicheZug = async (duell: string, antwort: boolean | null) => {
+  const r = await rpc<WeicheZug>("weiche_zug", { p_duell: duell, p_antwort: antwort });
+  return r.ende ? duellGeaendert(Promise.resolve(r)) : r;
+};
 export type WeicheProfil = {
   wertung: DuellWertung;
   best: number | null;

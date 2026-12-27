@@ -324,7 +324,7 @@ export default function Karte({
       }
     }
     const setzen = (x: number, y: number, r: number, text: string, fs: number, linksZuerst: boolean, muss = false): Platz | null => {
-      const breite = text.length * fs * 0.56, abst = r + fs * 0.32;
+      const breite = text.length * fs * 0.6, abst = r + fs * 0.32;
       const seiten: ("l" | "r" | "o" | "u")[] = linksZuerst ? ["l", "r", "o", "u"] : ["r", "l", "o", "u"];
       const kandidat = (sd: "l" | "r" | "o" | "u") => {
         if (sd === "l" || sd === "r") {
@@ -345,9 +345,17 @@ export default function Karte({
           const k = kandidat(sd);
           if (innen(k.b) && pruefen(k.b)) return nehmen(k);
         }
+      // 106-12 B: važan natpis malo dalje od točke, zatim i preko ruba – ali nikad preko drugog natpisa (prije se crtao svejedno)
       if (muss) {
-        const k = seiten.map(kandidat).find((k) => innen(k.b)) ?? kandidat(seiten[0]);
-        return nehmen(k);
+        for (const dalje of [1.2, 2.4])
+          for (const sd of ["o", "u"] as const) {
+            const k = kandidat(sd);
+            const d = (sd === "o" ? -1 : 1) * dalje * fs;
+            const w = { b: { ...k.b, y1: k.b.y1 + d, y2: k.b.y2 + d }, p: { ...k.p, y: k.p.y + d } };
+            if (innen(w.b) && !boxen.some((c) => ueber(w.b, c))) return nehmen(w);
+          }
+        const k = seiten.map(kandidat).find((k) => !boxen.some((c) => ueber(k.b, c)));
+        if (k) return nehmen(k);
       }
       return null;
     };
@@ -362,8 +370,11 @@ export default function Karte({
       const p = setzen(o.x, o.y, hier ? vozR : radius(o), o.name, fs, links(o), prio(o) <= 3);
       if (p) plaetze.set(o.id, p);
     }
-    for (const t of stops) {
-      if (!t.name) continue;
+    // trenutno mjesto vlaka prvo; naziv koji već stoji uz kolodvor se ne ponavlja
+    const napisani = new Set(orte.filter((o) => plaetze.has(o.id)).map((o) => o.name));
+    for (const t of [...stops].sort((a, b) => Number(b.hier) - Number(a.hier))) {
+      if (!t.name || napisani.has(t.name)) continue;
+      napisani.add(t.name);
       const p = setzen(t.x, t.y, t.hier ? vozR : stopR, t.name, proPx != null ? 12.5 * proPx : 16 * ls, false, true);
       if (p) stopPlaetze.set(t.key, p);
     }

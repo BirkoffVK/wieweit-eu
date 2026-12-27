@@ -282,8 +282,9 @@ export function FahrscheinZeile({ st, laden }: { st: FahrscheineStand | null; la
 }
 
 /** Fahrgast (37-05, „pregledi svugdje“): ista kartica kao na stranici Duell, samo za prijavljene. */
-export function FahrgastFahrscheine() {
+/** 106-17 c: blok (naslov) crta se tek kad ima sadržaja – gost ga ne vidi. */
+export function FahrgastFahrscheine({ blok }: { blok: (inhalt: React.ReactNode) => React.ReactNode }) {
   const { st, laden } = useFahrscheine(true);
   if (!st || !st.angemeldet) return null;
-  return <FahrscheinZeile st={st} laden={laden} />;
+  return <>{blok(<FahrscheinZeile st={st} laden={laden} />)}</>;
 }

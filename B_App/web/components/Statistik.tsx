@@ -19,7 +19,7 @@ import { fahrtenbuchOeffnen, fahrtZeilen } from "./Fahrgast";
 import Fahrtenbuch from "./Fahrtenbuch";
 import { MeldungenKarte } from "./FahrgastKarten";
 import { KarteInhalt } from "./Ansichten";
-import { regionName } from "@/lib/regionen";
+import { landName, regionName } from "@/lib/regionen";
 import { meinArchiv, meineFahrten, meineStatistik, probeStarten, type MeineFahrt, type MeineStatistik, type StatTag } from "@/lib/server";
 import { landProzText, prozText } from "@/lib/spieldaten";
 import { ABO_EVENT } from "@/lib/abo";
@@ -59,7 +59,7 @@ const fahrzeuge = () => [...HAUPT.D.regeln.fahrzeuge, HAUPT.D.regeln.jackpot];
 // 75-06: naziv teme iz naziva grupa skupine igrača (Duell.tsx bereichName); 82-03: bez emojija – ikonu crta BereichBaum / Kachel
 const bereichName = (b: string | null | undefined) => (b && BEREICH[b] ? duellBereichName(b) : (b ?? ""));
 // 37-12b: datum i Tag N uz rekord
-const tagText = (x: StatTag | null | undefined) => (x ? t("stat2.datum_tag", { d: datumKurz(x.d), n: x.nr }) : undefined);
+const tagText = (x: StatTag | null | undefined) => (x ? fmtDatum(`${x.d.slice(0, 10)}T12:00:00Z`, { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" }) : undefined); // 106-14: bez broja dana
 const TEASER: Record<Exclude<StatAbschnitt, "uebersicht" | "duell" | "kalender">, TextKey> = {
   fahrten: "stat2.t_fahrten",
   beste: "stat2.t_beste",
@@ -113,19 +113,20 @@ function tabInUrl(tab: StatTab) {
 }
 
 export function StatistikAnsicht({ nav }: { nav: React.ReactNode }) {
+  const [naslov, setNaslov] = useState<TextKey>("pfad.statistik"); // 106-17 h: naslov = otvorena kartica (putni dnevnik nije „Statistika“)
   return (
     <main className="seite ohne-karte">
       <Kopf nav={nav} />
       <section className="karte-text">
-        <PfadZeile titel={t("pfad.statistik")} />
-        <StatistikTeil />
+        <PfadZeile titel={t(naslov)} />
+        <StatistikTeil onTab={(x) => setNaslov(x === "pregled" ? "pfad.statistik" : TAB_TITEL[x])} />
       </section>
       <Fuss />
     </main>
   );
 }
 
-function StatistikTeil() {
+function StatistikTeil({ onTab }: { onTab: (tab: StatTab) => void }) {
   const [w] = useState(() => {
     const x = wunsch;
     wunsch = null;
@@ -135,6 +136,7 @@ function StatistikTeil() {
   const [s, setS] = useState<MeineStatistik | null | undefined>(undefined);
   const [fehler, setFehler] = useState(false);
   const [namen, setNamen] = useState<Record<string, { name: string }>>(HAUPT.ST as Record<string, { name: string }>);
+  const [regije, setRegije] = useState<Record<string, string>>({});
   const [ziel, setZiel] = useState<StatAbschnitt | undefined>(w?.abschnitt);
   const [tab, setTabRoh] = useState<StatTab>(() => w?.tab ?? (w?.abschnitt ? TAB_VON[w.abschnitt] : (tabAusUrl() ?? "pregled")));
   // kartica se otvara s otvorenim odjeljcima (inače bi kartica Karta / Putni dnevnik pokazala samo sklopljene naslove)
@@ -144,6 +146,7 @@ function StatistikTeil() {
     setAuf((o) => ({ ...o, ...Object.fromEntries((Object.keys(TAB_VON) as StatAbschnitt[]).filter((a) => TAB_VON[a] === x).map((a) => [a, true])) }));
   };
   useEffect(() => tabInUrl(tab), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => onTab(tab), [tab]); // eslint-disable-line react-hooks/exhaustive-deps
   // Kresimir 27. 11. 2026 (13:57): poglavlja na sklapanje – otvoren samo pregled i vrh Wissena, sve od „Seltenste Antworten“ dolje zatvoreno
   const [auf, setAuf] = useState<Record<string, boolean>>({ wissen: true });
   const klapp = (k: string) => setAuf((o) => ({ ...o, [k]: !o[k] }));
@@ -186,12 +189,18 @@ function StatistikTeil() {
   useEffect(() => {
     const ids = (spiel ? [spiel] : spieleKey.split(",")).filter((x) => x && x !== HAUPT.id);
     const basis = HAUPT.ST as Record<string, { name: string }>;
-    if (!ids.length) return setNamen(basis);
+    // 106-17 l: nazivi pokrajina iz karata (iso → naziv); kontinent: naziv zemlje na jeziku igrača (landName)
+    const izKarata = (ks: { laender: unknown }[]) => Object.fromEntries(ks.flatMap((k) => (k.laender as { name: string; iso?: string }[]).flatMap((x) => (x.iso?.includes("-") ? [[x.iso, x.name]] : []))));
+    if (!ids.length) {
+      setRegije(izKarata([HAUPT.karte]));
+      return setNamen(basis);
+    }
     let weg = false;
     Promise.all(ids.map((id) => ligaLaden(id).catch(() => null))).then((ls) => {
       if (weg) return;
       const st: Record<string, { name: string }>[] = ls.flatMap((l) => (l ? [l.ST] : []));
       setNamen(Object.assign({}, basis, ...st));
+      setRegije(izKarata([HAUPT.karte, ...ls.flatMap((l) => (l ? [l.karte] : []))]));
     });
     return () => {
       weg = true;
@@ -306,7 +315,8 @@ function StatistikTeil() {
           <Kachel wert={t("einheit.km", { n: zahl(u.weiteste) })} text={t("stat.weiteste_fahrt")} unter={tagText(u.weiteste_d)} onClick={() => springe("beste")} />
           <Kachel
             wert={landProzText(u.erobert)}
-            text={t("stat.land_erobert")}
+            text={t("karte.flaeche_erobert")}
+            unter={spiel ? undefined : spielName(u.karte)}
             onClick={() => springe("karte")}
           />
           <Kachel wert={zahl(u.serie)} text={t("stat.serie")} onClick={() => springe("serien")} />
@@ -665,13 +675,13 @@ function StatistikTeil() {
         {voll && s.karte_info && (
           <>
             <p className="st-gross">
-              {landProzText(s.karte_info.proz)} · {t("stat2.bahnhoefe", { n: zahl(s.karte_info.bahnhoefe), von: zahl(s.karte_info.bahnhoefe_alle) })}
+              {t("karte.proz_flaeche", { proz: landProzText(s.karte_info.proz) })} · {t("stat2.bahnhoefe", { n: zahl(s.karte_info.bahnhoefe), von: zahl(s.karte_info.bahnhoefe_alle) })}
             </p>
             {s.karte_info.laender.length > 0 && (
               <ul className="st-balken">
                 {s.karte_info.laender.map((l) => (
                   <li key={l.bl}>
-                    <span className="st-b-name">{l.name || regionName(l.bl.includes("-") ? l.bl.replace("-", "|") : `${HAUPT.info.id.toUpperCase()}|${l.bl}`) || l.bl}</span>
+                    <span className="st-b-name">{l.name || regionName(l.bl.replace("-", "|")) || regije[l.bl] || (l.bl.includes("-") ? l.bl : landName(l.bl))}</span>
                     <span className="st-b-spur" aria-hidden>
                       <i style={{ width: `${Math.max(2, Math.min(100, l.proz))}%` }} />
                     </span>

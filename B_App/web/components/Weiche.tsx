@@ -174,7 +174,7 @@ export function WeicheSpiel({ id, start, fertig }: { id: string; start: Aktiv; f
   return (
     <div className={`duell-frage weiche-spiel${blitz ? ` w-${blitz}` : ""}`}>
       <p className="leise klein weiche-kopf">
-        <BereichMitIkona b={z.bereich} /> · {t("duell.w_stand", { r: z.richtig_n })}
+        <BereichMitIkona b={z.bereich} /> · ✓ {z.richtig_n}
       </p>
       <div className="duell-zeit" role="timer" aria-label={t("duell.sekunden_aria", { n: Math.ceil(rest) })}>
         <span style={{ width: `${(rest / 90) * 100}%` }} className={rest < 15 ? "knapp" : ""} />
@@ -188,6 +188,9 @@ export function WeicheSpiel({ id, start, fertig }: { id: string; start: Aktiv; f
     </div>
   );
 }
+
+// 106-09: znakovi umjesto riječi – bez jednine i množine na 39 jezika
+const wErgebnis = (x: { richtig: number; fehler: number }) => `✓ ${x.richtig} · ✗ ${x.fehler}`;
 
 /** Pregled nakon igre: svaka tvrdnja, moj / protivnikov odgovor, točan odgovor i objašnjenje. */
 export function WeicheTabelle({ id, beendet }: { id: string; beendet: boolean }) {
@@ -203,8 +206,8 @@ export function WeicheTabelle({ id, beendet }: { id: string; beendet: boolean })
     <section className="weiche-tabelle">
       {d.ich && (
         <p>
-          <b>{t("duell.w_ergebnis", { r: d.ich.richtig, f: d.ich.fehler })}</b>
-          {d.gegner && <span className="leise"> · {t("duell.gegner")}: {t("duell.w_ergebnis", { r: d.gegner.richtig, f: d.gegner.fehler })}</span>}
+          <b>{wErgebnis(d.ich)}</b>
+          {d.gegner && <span className="leise"> · {t("duell.gegner")}: {wErgebnis(d.gegner)}</span>}
         </p>
       )}
       <ol>

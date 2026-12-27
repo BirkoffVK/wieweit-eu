@@ -6,7 +6,7 @@ import { D, SPIEL_ID } from "@/lib/spieldaten";
 import { useSponsoren } from "@/lib/sponsoren";
 import { tagAnzeige } from "@/lib/server";
 import { useEffect, useRef, useState } from "react";
-import { LIGA_EVENT, MEINE_SPIELE_EVENT, alleSpiele, ligaName, ligaNameIzvorno, meineSpiele, startPfad } from "@/lib/liga";
+import { LIGA_EVENT, MEINE_SPIELE_EVENT, alleSpiele, ligaName, ligaNameIzvorno, meineSpiele, startPfad, zemljaIgre } from "@/lib/liga";
 import type { SpielInfo } from "@/lib/typen";
 import { SpielZnak } from "./SpielZnak";
 import { spielGruppen } from "./SpielOptionen";
@@ -48,7 +48,7 @@ export function SpielFlaggen() {
   // 24. 12. 2026 (Kresimir): u izborniku samo nacionalne igre – KO i IR slijede iz izabrane zemlje i ne biraju se izravno
   const zemlje = alle.filter((s) => (s.razina ?? "nac") === "nac");
   // 90-15: moje igre i za zaglavlje stranica Workera (Reisen, kolodvori) – samo pohrana preglednika, Worker profil ne čita
-  const zaWorker = JSON.stringify(meine.map((s) => ({ p: s.pfad, k: s.karta, s: s.sprache, z: s.znak, n: ligaName(s) })));
+  const zaWorker = JSON.stringify(meine.map((s) => ({ p: s.pfad, k: s.karta, s: s.sprache, z: s.znak, n: ligaName(s), l: zemljaIgre(s) })));
   useEffect(() => {
     try {
       localStorage.setItem("wieweit:meine_spiele", zaWorker);

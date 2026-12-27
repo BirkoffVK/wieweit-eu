@@ -4,16 +4,20 @@
 // 1 zemlja (nacionalne igre, predložena zemlja uređaja / adrese na vrhu) → 2 jezik (samo ako ih zemlja ima više: Švicarska, Kanada …).
 // Kraj: vlastita zemlja (wieweit:eigene_igra), jezik sučelja (kolačić + preglednik, profil se usklađuje pri učitavanju – uiNeu), adresa igre;
 // tri vožnje (zajednička, Interrail, zemlja) slaže standardSpiele. Zatim vodič (Vodic.tsx čeka ovaj ekran).
+// Sprint 106-05 (P3, Kresimir 27. 12. 2026: „prvo i igrač bira uvijek i prvo nacionalnu ligu“): na „/“ (i na adresi KO / IR igre bez izabrane
+// zemlje) ovaj ekran dolazi PRIJE ijedne igre (prop ulaz, Spiel.tsx). Treći korak: Interrail regija, samo kad ih zemlja ima više (Njemačka:
+// DACH i Simplon). Kontinent i jedina IR regija dodjeljuju se same. Nazivi zemalja i jezika na njihovu jeziku (106-03), zastava zemlje (106-04).
 // Vidi ga samo novi igrač (bez starog uvoda i bez vodiča); dialog (aria-modal) blokira tiho osvježavanje verzije.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SPIEL_ID, alleSpiele, flagge, zemljaIgre } from "@/lib/liga";
-import { landName } from "@/lib/regionen";
-import { sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
+import { SPIEL_ID, alleSpiele, igraKratko, igraUredjaja, igraZaZemlju, irIgre, meineSpieleSetzen, zastavaZemlje, zemljaIgre, zemljaIzabrana } from "@/lib/liga";
+import { landNameIzvorno } from "@/lib/regionen";
+import { sprachKurzName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 import { otvoren, oznaciVidjen } from "@/lib/carobnjaci";
 import type { SpielInfo } from "@/lib/typen";
 import { SERVER_AKTIV, rechtMerken } from "@/lib/server";
 import { BedingungenSatz } from "./Bedingungen";
+import { SpielZnak } from "./SpielZnak";
 
 export const WILLKOMMEN = "wieweit:willkommen";
 const INTRO = "wieweit:intro:gesehen";
@@ -29,9 +33,11 @@ export function willkommenOffen(): boolean {
 
 type Izbor = { spiel: SpielInfo; ui: string };
 
-export function Willkommen() {
+/** ulaz: nijedna igra još nije učitana; ziel = KO / IR igra iz poveznice (otvara se ako joj izabrana zemlja pripada) */
+export function Willkommen({ ulaz, ziel: zielSpiel }: { ulaz?: boolean; ziel?: SpielInfo } = {}) {
   const [offen, setOffen] = useState(false);
   const [zemlja, setZemlja] = useState<string | null>(null);
+  const [jezik, setJezik] = useState<Izbor | null>(null); // izabrana zemlja i jezik – čeka se Interrail regija
   const [laeuft, setLaeuft] = useState(false);
   const prvi = useRef<HTMLButtonElement>(null);
   useEffect(() => setOffen(willkommenOffen()), []);
@@ -46,7 +52,7 @@ export function Willkommen() {
   }, [offen]);
   useEffect(() => {
     if (offen) prvi.current?.focus();
-  }, [offen, zemlja]);
+  }, [offen, zemlja, jezik]);
 
   // zemlje = nacionalne igre; uz svaku jezici sučelja njezinih igara (igra + jezik)
   const zemlje = useMemo(() => {
@@ -56,9 +62,9 @@ export function Willkommen() {
       for (const ui of s.sprachen?.length ? s.sprachen : [s.sprache ?? "de-DE"]) if (!l.some((x) => x.ui === ui)) l.push({ spiel: s, ui });
       m.set(zemljaIgre(s)!, l);
     }
-    const jetzt = zemljaIgre(alleSpiele().find((s) => s.id === SPIEL_ID));
+    const jetzt = zemljaIgre(ulaz ? igraUredjaja() : alleSpiele().find((s) => s.id === SPIEL_ID));
     return [...m.entries()]
-      .map(([karta, izbori]) => ({ karta, izbori, naziv: landName(karta) }))
+      .map(([karta, izbori]) => ({ karta, izbori, naziv: [...new Set(izbori.map((x) => landNameIzvorno(karta, x.ui)))].join(" - ") }))
       .sort((a, b) => (a.karta === jetzt ? -1 : b.karta === jetzt ? 1 : a.naziv.localeCompare(b.naziv)));
   }, [offen, igre]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -71,43 +77,73 @@ export function Willkommen() {
   if (!offen || !zemlje.length) return null;
   const odabrana = zemlje.find((z) => z.karta === zemlja);
 
-  function kreni(x: Izbor) {
+  // 106-05: zemlja u više Interrail regija → još taj izbor, inače odmah igra
+  function dalje(x: Izbor) {
+    const ir = irIgre(x.spiel, x.ui);
+    if (ir.length > 1) setJezik(x);
+    else kreni(x);
+  }
+  function kreni(x: Izbor, ir?: SpielInfo) {
     setLaeuft(true);
     try {
       localStorage.setItem(WILLKOMMEN, "1");
       oznaciVidjen("willkommen");
-      localStorage.setItem("wieweit:eigene_igra", x.spiel.id); // vlastita zemlja (standardSpiele)
     } catch {}
-    const ziel = x.spiel.pfad || "/";
+    zemljaIzabrana(x.spiel, ir); // vlastita zemlja i IR regija (standardSpiele)
+    const cilj = zielSpiel && igraZaZemlju(zielSpiel, x.spiel) ? zielSpiel : x.spiel;
+    const ziel = `${cilj.pfad || "/"}${ulaz ? window.location.search + window.location.hash : ""}`; // ?einladung=, ?duell= ostaju
     if (x.ui !== uiSprache()) {
       uiNeuMerken(true); // profil preuzima jezik pri sljedećem učitavanju (useProfilSprachen)
       uiSpracheSetzen(x.ui, ziel);
       return;
     }
-    if (x.spiel.id !== SPIEL_ID) {
+    if (ulaz || x.spiel.id !== SPIEL_ID) {
       window.location.assign(ziel);
       return;
     }
+    meineSpieleSetzen(null); // zastavice i kartice s novom IR igrom (profil je kod novog igrača prazan)
     setOffen(false);
     window.dispatchEvent(new Event("wieweit:carobnjak")); // vodič kreće (88-07: lib/carobnjaci)
   }
-  const zemljaKlik = (z: (typeof zemlje)[number]) => (z.izbori.length === 1 ? kreni(z.izbori[0]) : setZemlja(z.karta));
-  const znak = (s: SpielInfo, ui?: string) => flagge(ui ?? s.sprache);
+  const zemljaKlik = (z: (typeof zemlje)[number]) => (z.izbori.length === 1 ? dalje(z.izbori[0]) : setZemlja(z.karta));
 
   return createPortal(
     <div className="willkommen-sloj">
       <section className="willkommen kasten" role="dialog" aria-modal="true" aria-labelledby="wk-titel" aria-busy={laeuft}>
         <h2 id="wk-titel">{t("willkommen.titel")}</h2>
-        {!odabrana ? (
+        {jezik ? (
+          <>
+            <p className="leise">{t("willkommen.ir")}</p>
+            <div className="willkommen-liste">
+              {irIgre(jezik.spiel, jezik.ui).map((s, i) => (
+                <button key={s.id} ref={i === 0 ? prvi : undefined} type="button" className="willkommen-izbor" disabled={laeuft} onClick={() => kreni(jezik, s)}>
+                  <span className="wk-znak" aria-hidden="true">
+                    <SpielZnak s={s} groesse={28} />
+                  </span>
+                  <span className="wk-ir">
+                    <b>{igraKratko(s)}</b>
+                    {/* zemlje regije: same zastave, naziv za čitač ekrana */}
+                    <span role="img" aria-label={(s.laender ?? []).map((l) => landNameIzvorno(l)).join(", ")}>
+                      {(s.laender ?? []).map(zastavaZemlje).join(" ")}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button type="button" className="link-knopf" disabled={laeuft} onClick={() => setJezik(null)}>
+              {t("willkommen.natrag")}
+            </button>
+          </>
+        ) : !odabrana ? (
           <>
             <p className="leise">{t("willkommen.zemlja")}</p>
             <div className="willkommen-liste">
               {zemlje.map((z, i) => (
                 <button key={z.karta} ref={i === 0 ? prvi : undefined} type="button" className="willkommen-izbor" disabled={laeuft} onClick={() => zemljaKlik(z)}>
                   <span className="wk-znak" aria-hidden="true">
-                    {znak(z.izbori[0].spiel)}
+                    {zastavaZemlje(z.karta)}
                   </span>
-                  <span>{z.naziv}</span>
+                  <span lang={z.izbori[0].ui}>{z.naziv}</span>
                 </button>
               ))}
             </div>
@@ -117,11 +153,11 @@ export function Willkommen() {
             <p className="leise">{t("willkommen.jezik", { zemlja: odabrana.naziv })}</p>
             <div className="willkommen-liste">
               {odabrana.izbori.map((x, i) => (
-                <button key={x.ui} ref={i === 0 ? prvi : undefined} type="button" className="willkommen-izbor" disabled={laeuft} onClick={() => kreni(x)}>
+                <button key={x.ui} ref={i === 0 ? prvi : undefined} type="button" className="willkommen-izbor" disabled={laeuft} onClick={() => dalje(x)}>
                   <span className="wk-znak" aria-hidden="true">
-                    {znak(x.spiel, x.ui)}
+                    {zastavaZemlje(odabrana.karta)}
                   </span>
-                  <span>{sprachName(x.ui)}</span>
+                  <span lang={x.ui}>{sprachKurzName(x.ui)}</span>
                 </button>
               ))}
             </div>

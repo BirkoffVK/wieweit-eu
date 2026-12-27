@@ -166,6 +166,11 @@ button.kachel:hover { border-color: var(--teal); }
 /* 73-05: dok server provjerava vožnju dana – mjesto rezervirano, sadržaj skriven (bez skoka) */
 .start-laedt > :not(.kopf) { visibility: hidden; }
 .k-wegweiser { position: absolute; top: 10px; right: 10px; background: var(--flaeche); border: 1px solid var(--linie); border-left: 4px solid var(--teal); border-radius: var(--r-m); padding: 6px 10px; font-size: var(--fs-s); min-width: 128px; box-shadow: var(--schatten); }
+/* 106-12: oblačić i pločica mjesta dijele širinu karte – dugi naziv i km ostaju vidljivi */
+.karte-rahmen .k-wegweiser { max-width: 156px; }
+.karte-rahmen:has(.k-wegweiser) .k-ortsschild { max-width: calc(100% - 184px); }
+.karte-rahmen:has(.k-wegweiser) .k-ortsschild, .fahrt-seite .karte-rahmen:has(.k-wegweiser) .k-ortsschild { flex-wrap: wrap; row-gap: 0; }
+.karte-rahmen .k-wegweiser div > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-wegweiser small { color: var(--leise); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; }
 .k-wegweiser div { display: flex; justify-content: space-between; gap: var(--sp-3); }
 .k-wegweiser b { color: var(--teal); font-variant-numeric: tabular-nums; }
@@ -227,6 +232,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .uhr .uhr-hell { position: absolute; inset: 0; color: var(--auf-farbe); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 .eingabe { display: flex; gap: var(--sp-2); }
 .eingabe input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche-2); font-size: var(--fs-m); }
+.eingabe.umbenennen { flex-wrap: wrap; }
+.eingabe.umbenennen input { flex: 1 1 100%; }
 .eingabe input:focus { outline: var(--fokus); }
 .meldung { margin: 0; color: var(--rot); }
 .versuche { margin: 0; color: var(--leise); font-size: var(--fs-s); }
@@ -311,6 +318,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .test-tag { display: flex; gap: var(--sp-2); align-items: center; color: var(--leise); font-size: var(--fs-s); margin-top: 8px; }
 .test-tag select { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-s); padding: 4px 8px; }
 .fuss { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; justify-content: center; color: var(--leise); font-size: var(--fs-xs); text-align: center; }
+/* 106-17 f: podloga da se poveznice čitaju i preko krajolika */
+.fuss { padding: 12px; background: color-mix(in srgb, var(--bg) 85%, transparent); border-radius: var(--r-m); }
 .quellen { width: 100%; font-size: var(--fs-xs); }
 
 .k-wegweiser { padding: 6px 8px; min-width: 150px; }
@@ -354,7 +363,7 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 
 /* ---------- navigacija (mobitel: traka dolje, računalo: u zaglavlju) ---------- */
 .link-knopf { background: none; border: 0; padding: 4px 0; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; }
-.seite { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.seite { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 
 /* ---------- mala karta iznad pitanja (mobitel) ---------- */
 .mini-karte { margin: 0 0 10px; }
@@ -568,6 +577,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* 90-07: tri kartice vožnji na Heute (i na 320 px tri u redu, uže) */
 .fk-stand { margin: 0 0 6px; font-size: var(--fs-s); color: var(--leise); }
 .fahrt-karten { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+/* 106-17 d: četiri igre na mobitelu u dva reda */
+@media (max-width: 480px) { .fahrt-karten:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .liga-leiste:has(.fahrt-karten) { width: 100%; }
 .fahrt-karte { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; min-height: 44px; padding: 8px 4px; border: 1px solid var(--linie);
   border-radius: var(--r-m); background: var(--flaeche); color: var(--tinte); font: inherit; cursor: pointer; text-align: center; }
@@ -743,6 +754,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* Sprint 19c – nakon duela */
 .duell-danach { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .duell-danach p { margin: 0; }
+/* 106-09: tri gumba rezultata iste visine i s dugim natpisima (turski na 375 px) */
+.duell-danach > .zeile { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr)); grid-auto-rows: 1fr; width: 100%; }
 .duell-einladen { border: 1px dashed var(--linie); border-radius: var(--r-m); padding: 8px 12px; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .duell-einladen select { min-height: 44px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; padding: 0 10px; }
 .duell-warten { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; border-top: 1px solid var(--linie); padding-top: 8px; }
@@ -836,15 +849,19 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 /* ---------- Sprint 27: prvi dolazak ---------- */
 /* prvo pokretanje (Willkommen.tsx): zemlja i jezik – preko cijele stranice, popis se pomiče unutar okvira (mobitel i računalo) */
 .willkommen-sloj { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: var(--sp-4); background: var(--overlay); }
-.willkommen { width: min(100%, 520px); max-height: calc(100dvh - 2 * var(--sp-4)); display: flex; flex-direction: column; gap: var(--sp-3); }
+.willkommen { width: min(100%, 520px); min-width: 0; box-sizing: border-box; max-height: calc(100dvh - 2 * var(--sp-4)); display: flex; flex-direction: column; gap: var(--sp-3); }
 .willkommen h2 { margin: 0; }
 .willkommen p { margin: 0; }
-.willkommen-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); overflow-y: auto; min-height: 0; padding: 2px; }
+/* 106-02: minmax(0, …) i prijelom – dugi naziv („Bosna i Hercegovina“) ne širi stupac preko ruba uskog zaslona */
+.willkommen-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--sp-2); overflow-y: auto; min-height: 0; padding: 2px; }
 .willkommen-izbor { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--linie);
   border-radius: var(--r-m); background: var(--flaeche); color: var(--tinte); font: inherit; text-align: left; cursor: pointer; }
 .willkommen-izbor:hover, .willkommen-izbor:focus-visible { border-color: var(--radnja); }
-.wk-znak { font-size: 1.5rem; line-height: 1; }
-@media (max-width: 380px) { .willkommen-liste { grid-template-columns: 1fr 1fr; } }
+.willkommen-izbor { min-width: 0; }
+.willkommen-izbor > span:last-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.wk-znak { font-size: 1.5rem; line-height: 1; flex: none; }
+.wk-ir { display: flex; flex-direction: column; gap: 2px; }
+@media (max-width: 480px) { .willkommen-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* uvod u Lernen (LernenUvod.tsx) – isti izbori kao ekran dobrodošlice; izabrani jezik s rubom */
 .lernen-uvod { display: flex; flex-direction: column; gap: var(--sp-3); }
@@ -1242,6 +1259,8 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 
 /* Sprint 37-02 (odluka Kresimira 25. 11. 2026): Freunde – kartica lige, karta vožnji, statistika lige */
 .duell-tabs.zwei { grid-template-columns: repeat(2, 1fr); }
+.duell-tabs.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } /* 106-10 */
+@media (max-width: 480px) { .duell-tabs.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .liga-kopf { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0 0 4px; }
 .liga-kopf p { margin: 0; }
 .liga-karte { margin: 0 0 8px; }

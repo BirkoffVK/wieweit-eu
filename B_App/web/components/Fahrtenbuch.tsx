@@ -5,11 +5,12 @@
 // prikaz. Pregled vožnji (journeys) i dalje stiže u preglednik; za starije dane bez Aboa prikazuje se samo km.
 // Sprint 12 (odluka 20. 11. 2026): SVE lige u jednom kalendaru – dan s oznakom po ligi, dodir otvara vožnje toga dana.
 // Imena stanica i vozila dolaze iz lige vožnje (ligaLaden; aktivna liga je već učitana).
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FahrzeugBild } from "./FahrzeugBild";
 import { type FahrtZeile } from "./Ansichten";
-import { zonenDatum } from "@/lib/fahrt";
-import { fahrzeugById } from "@/lib/netz";
+import { tagPfad, zonenDatum } from "@/lib/fahrt";
+import { fahrzeugById, letzteStation } from "@/lib/netz";
+import { tagNetz } from "@/lib/tagNetz";
 import { km2Text, prozText } from "@/lib/spieldaten";
 import { L, LIGA_EVENT, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
 import { tagFahren } from "./spiel/allgemein";
@@ -355,6 +356,17 @@ function Teil({
   endgueltig: boolean;
 }) {
   const ende = teil.ende;
+  // 106-12: zadnji dostignuti kolodvor iz trase dana; dan bez trase (stariji od rasporeda) ostaje na spremljenom
+  const bis = useMemo(() => {
+    const pocetak = liga.D.spiel?.start;
+    const tag = pocetak ? liga.D.tage[Math.round((Date.parse(`${datum}T12:00:00Z`) - Date.parse(`${pocetak}T12:00:00Z`)) / 86400000)] : undefined;
+    if (!tag || tag.von !== von || ende.radar) return ende.station;
+    try {
+      return letzteStation(tagPfad(tagNetz(tag, liga.ST), tag), ende.km).id;
+    } catch {
+      return ende.station;
+    }
+  }, [liga, datum, von, ende]);
   const name = (id: string) => liga.ST[id]?.name ?? id;
   return (
     <ol className="fahrtenbuch">
@@ -395,7 +407,7 @@ function Teil({
       <li className="fb-start">
         <span className="fb-emoji">{ende.radar ? "📸" : "🏁"}</span>
         <span className="fb-ort">
-          {tx("fahrt.endstation", { ort: <BahnhofLink key="o" id={ende.station} name={name(ende.station)} /> })}
+          {tx("fahrt.endstation", { ort: <BahnhofLink key="o" id={bis} name={name(bis)} /> })}
         </span>
         <span className="fb-km">{km2Text(ende.km2)}</span>
         <span className="fb-info">{ende.radar ? t("fahrtenbuch.geblitzt_wertung") : t("fahrtenbuch.der_moeglichen_flaeche", { proz: prozText(ende.proz) })}</span>

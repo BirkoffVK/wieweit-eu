@@ -1,13 +1,14 @@
 "use client";
-// Sprint 90-10: znak igre – zastava iz jezika sučelja igre (flagge) ili, kad igra ima polje znak (IR regija, zajednička vožnja), slika
+// Sprint 90-10: znak igre – zastava zemlje igre ili, kad igra ima polje znak (IR regija, zajednička vožnja), slika
 // /znakovi/<znak>.webp (Worker iz spremnika „znakovi“). Slika se ne učita → ništa (pravilo: bez znaka se ne pokazuje ništa, ne zamjenski emoji).
 import { useState } from "react";
-import { flagge } from "@/lib/liga";
+import { zastavaZemlje } from "@/lib/liga";
 import type { SpielInfo } from "@/lib/typen";
 
 // 87-14 (Kresimir 15. 12. 2026): igra kontinenta bez znaka – zastava kontinenta iz šifre karte (KO-EU → 🇪🇺), ne zastava jezika igre (en → 🇬🇧)
-type Znak = Pick<SpielInfo, "sprache" | "znak" | "karta">;
-const zastava = (s: Znak) => (s.karta?.startsWith("KO-") ? flagge(`xx-${s.karta.slice(3)}`) : flagge(s.sprache));
+// 106-04 (Kresimir 26. 12. 2026: „zastave moraju odgovarati“): nacionalna igra – zastava ZEMLJE (Moldavija 🇲🇩), ne jezika igre (ro-RO → 🇷🇴)
+type Znak = Pick<SpielInfo, "sprache" | "znak" | "karta" | "land">;
+const zastava = (s: Znak) => zastavaZemlje(s.karta?.startsWith("KO-") ? s.karta.slice(3) : (s.land ?? s.karta ?? ""));
 
 export function SpielZnak({ s, groesse = 20 }: { s: Znak | undefined; groesse?: number }) {
   const [fehler, setFehler] = useState(false);

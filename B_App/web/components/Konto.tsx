@@ -4,7 +4,7 @@
 // Bez prijave igra se anonimno na ovom uređaju; s računom su službene vožnje na svim uređajima.
 import { IconKonto } from "./Icons";
 import { useEffect, useState } from "react";
-import { SERVER_AKTIV, ab16Merken, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthAnbieter, oauthRueckkehr, oauthStarten, type CodeArt, type Konto, type OAuthAnbieter } from "@/lib/server";
+import { KONTO_EVENT, SERVER_AKTIV, ab16Merken, abmelden, anmeldewegeLaden, codeBestaetigen, codeSenden, emailZusatzBestaetigen, emailZusatzSenden, kontenCodeBestaetigen, kontenCodeSenden, kontenStarten, kontoLaden, oauthAnbieter, oauthRueckkehr, oauthStarten, oauthZusatz, type Anmeldeweg, type CodeArt, type Konto, type OAuthAnbieter } from "@/lib/server";
 
 import { t, tn, tx, type TextKey } from "@/lib/texte";
 import { useVersionSperre } from "@/lib/version";
@@ -174,18 +174,23 @@ export function KontoKnopf() {
   const [konto, setKonto] = useState<Konto | null>(null);
   useEffect(() => {
     if (!SERVER_AKTIV) return;
-    kontoLaden()
-      .then(setKonto)
-      .catch(() => setKonto(null));
+    const laden = () =>
+      void kontoLaden()
+        .then(setKonto)
+        .catch(() => setKonto(null));
+    laden();
+    window.addEventListener(KONTO_EVENT, laden); // 106-08
+    return () => window.removeEventListener(KONTO_EVENT, laden);
   }, []);
   if (!SERVER_AKTIV || !konto) return null;
   const an = !konto.anonym;
-  const titel = an ? t("konto.konto_email", { email: konto.email }) : t("konto.anmelden");
+  const verborgen = an && !!konto.verborgen; // skrivena Appleova adresa se ne prikazuje
+  const titel = verborgen ? t("konto.apple_verborgen") : an ? t("konto.konto_email", { email: konto.email }) : t("konto.anmelden");
   return (
     <button
       className={`thema konto-knopf${an ? " an" : " gast"}`}
       data-vodic="putnik"
-      title={an ? t("konto.angemeldet_als_titel", { email: konto.email }) : t("konto.anmelden_titel")}
+      title={verborgen ? t("konto.apple_verborgen") : an ? t("konto.angemeldet_als_titel", { email: konto.email }) : t("konto.anmelden_titel")}
       aria-label={titel}
       onClick={() => (an ? fahrgastOeffnen() : fahrgastOeffnen("konto"))}
     >
@@ -207,12 +212,17 @@ export function KontoKnopf() {
 
 export function KontoHinweis() {
   const [teile, setTeile] = useState<HinweisTeil[] | null>(null);
+  // 26. 12. 2026 (C5b): Google / Apple koji je igrač htio dodati već ima svoj račun – pitanje „spojiti oba računa?“
+  const [frage, setFrage] = useState(false);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<string | null>(null);
   useEffect(() => {
     setTeile(hinweisLesen());
     // Sprint 25-0: povratak s Googlea – poruka u istom prozoru (ostaje do OK)
     if (SERVER_AKTIV)
       oauthRueckkehr()
         .then((stand) => {
+          if (stand === "vorhanden") return setFrage(true);
           const neu: HinweisTeil[] | null =
             stand === "verbunden"
               ? [{ k: oauthAnbieter() === "apple" ? "konto.apple_verbunden" : "konto.google_verbunden" }]
@@ -220,13 +230,50 @@ export function KontoHinweis() {
                 ? anmeldeHinweisTeile(null)
                 : stand === "fehler"
                   ? [{ k: oauthAnbieter() === "apple" ? "konto.apple_fehler" : "konto.google_fehler" }]
-                  : null;
+                  : stand === "zusammengelegt"
+                    ? [{ k: "konto.zusammengelegt" }]
+                    : stand === "zwei_abos"
+                      ? [{ k: "server.zwei_abos" }]
+                      : stand === "konten_fehler"
+                        ? [{ k: "fehler.etwas_schiefgelaufen" }]
+                        : null;
           if (!neu) return;
           hinweisMerken(neu);
+          // nakon spajanja (i neuspjelog) prijava je opet na polaznom računu – igra se učitava iznova, poruka ostaje do OK
+          if (stand === "zusammengelegt" || stand === "zwei_abos" || stand === "konten_fehler") return window.location.reload();
           setTeile(neu);
         })
         .catch(() => {});
   }, []);
+  // potvrda spajanja: preglednik odlazi na Google / Apple (prijava na drugi račun), pri uspjehu se ne vraća ovamo
+  async function zusammenlegen() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await kontenStarten(oauthAnbieter());
+      window.setTimeout(() => setLaeuft(false), 5000);
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+      setLaeuft(false);
+    }
+  }
+  if (frage)
+    return (
+      <div className="konto-hinweis-hg" role="dialog" aria-modal="true">
+        <div className="konto-hinweis">
+          <p>{t("konto.zwei_konten")}</p>
+          {meldung && <p className="meldung">{meldung}</p>}
+          <div className="zeile konto-links">
+            <button className="knopf haupt" disabled={laeuft} onClick={zusammenlegen}>
+              {laeuft ? "…" : t("konto.zusammenlegen")}
+            </button>
+            <button className="knopf" disabled={laeuft} onClick={() => setFrage(false)}>
+              {t("allgemein.abbrechen")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   if (!teile) return null;
   const text = hinweisText(teile);
   function schliessen() {
@@ -259,14 +306,21 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [fertig, setFertig] = useState<string | null>(null);
-  useVersionSperre(art != null || laeuft || email !== "" || code !== ""); // Sprint 40: prijava u tijeku (kod)
+  // 26. 12. 2026 (C5b): prijavljeni račun dodaje način prijave. wege = što račun već ima (null dok se ne učita);
+  // zusatz: code = kod s nove adrese · frage = adresa već ima svoj račun, spojiti? · konten = kod drugog računa (spajanje)
+  const [wege, setWege] = useState<Anmeldeweg[] | null>(null);
+  const [zusatz, setZusatz] = useState<"code" | "frage" | "konten" | null>(null);
+  useVersionSperre(art != null || zusatz != null || laeuft || email !== "" || code !== ""); // Sprint 40: prijava u tijeku (kod)
 
   useEffect(() => {
     if (!SERVER_AKTIV) return;
     kontoLaden()
-      .then(setKonto)
+      .then((k) => {
+        setKonto(k);
+        if (!k.anonym && !kompakt) anmeldewegeLaden().then(setWege, () => setWege(null));
+      })
       .catch(() => setKonto(null));
-  }, []);
+  }, [kompakt]);
 
   // Test 24. 11. 2026: povratak s Googlea tipkom „natrag“ – gumbi opet uključeni (vidi mitOAuth)
   useEffect(() => {
@@ -349,6 +403,82 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     }
   }
 
+  // ---- 26. 12. 2026 (C5b): još jedan način prijave na prijavljenom računu ----
+  // Google / Apple: preglednik odlazi pružatelju; ishod (povezano ili „već ima svoj račun“) javlja KontoHinweis nakon povratka
+  async function wegDazu(anbieter: OAuthAnbieter) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await oauthZusatz(anbieter);
+      window.setTimeout(() => setLaeuft(false), 5000);
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+      setLaeuft(false);
+    }
+  }
+
+  // e-pošta uz skrivenu Appleovu adresu: kod na novu adresu, ili pitanje o spajanju ako adresa već ima svoj račun
+  async function zusatzSenden(ev?: React.FormEvent) {
+    ev?.preventDefault();
+    const e = email.trim().toLowerCase();
+    if (!EMAIL.test(e)) return setMeldung(t("konto.email_ungueltig"));
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      if (zusatz === "konten") await kontenCodeSenden(e);
+      else setZusatz((await emailZusatzSenden(e)) === "code" ? "code" : "frage");
+      setEmail(e);
+      setCode("");
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  // „Spojiti“: kod ide na adresu drugog računa – tek točan kod dokazuje da je i taj račun igračev
+  async function kontenCode() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await kontenCodeSenden(email);
+      setCode("");
+      setZusatz("konten");
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  async function zusatzBestaetigen(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (!/^\d{6,10}$/.test(code.replace(/\s/g, ""))) return setMeldung(t("konto.code_eingeben"));
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      if (zusatz === "konten") {
+        // drugi račun je spojen i obrisan: igra se učitava iznova (vožnje, lige, dueli), poruka ostaje do OK
+        const r = await kontenCodeBestaetigen(email, code);
+        const teile: HinweisTeil[] = [{ k: "konto.zusammengelegt" }];
+        if (r.nicht_offiziell) teile.push({ k: "konto.nicht_offiziell", n: r.nicht_offiziell });
+        hinweisMerken(teile);
+        window.location.reload();
+        return;
+      }
+      await emailZusatzBestaetigen(email, code);
+      setKonto({ anonym: false, email, verborgen: false });
+      setFertig(t("konto.email_verbunden"));
+      anmeldewegeLaden().then(setWege, () => {});
+      setZusatz(null);
+      setEmail("");
+      setCode("");
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLaeuft(false);
+    }
+  }
 
   // A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis)
   async function abmeldenJetzt() {
@@ -367,22 +497,116 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
 
   // Sprint 25 (M3): prijavljeni ne vidi blok računa u Tagesbilanzu – samo u Fahrgast → Konto
   if (!konto.anonym && kompakt) return null;
-  if (!konto.anonym)
+  if (!konto.anonym) {
+    // što računu još nedostaje: Google (ne u preglednicima unutar aplikacija), Apple; e-pošta samo uz skrivenu Appleovu adresu
+    // (račun s pravom adresom već se može prijaviti kodom na nju)
+    const mitGoogle = !!wege && !wege.includes("google") && googleMoeglich();
+    const mitApple = !!wege && !wege.includes("apple");
+    const mitEmail = !!wege && !!konto.verborgen;
     return (
       <>
         {kopf(t("konto.konto"))}
         <div className="kasten konto-box">
           {fertig && <p className="konto-ok">{fertig}</p>}
-          <p>
-            {tx("konto.angemeldet_als", { email: <b key="e">{konto.email}</b> })}
-          </p>
+          <p>{konto.verborgen ? t("konto.apple_verborgen") : tx("konto.angemeldet_als", { email: <b key="e">{konto.email}</b> })}</p>
+          {!zusatz && (mitGoogle || mitApple || mitEmail) && (
+            <>
+              <p className="leise klein">{t("konto.weiterer_weg")}</p>
+              {mitGoogle && (
+                <button className="knopf google-knopf" type="button" disabled={laeuft} onClick={() => wegDazu("google")}>
+                  <img src={GOOGLE_ZEICHEN} alt="" width={40} height={40} />
+                  <span>{t("konto.mit_google")}</span>
+                </button>
+              )}
+              {mitApple && (
+                <button className="knopf apple-knopf" type="button" disabled={laeuft} onClick={() => wegDazu("apple")}>
+                  <img className="apple-hell" src={APPLE_ZEICHEN("white")} alt="" width={31} height={44} />
+                  <img className="apple-dunkel" src={APPLE_ZEICHEN("black")} alt="" width={31} height={44} />
+                  <span>{t("konto.mit_apple")}</span>
+                </button>
+              )}
+              {mitEmail && (
+                <form className="eingabe konto-form" onSubmit={zusatzSenden}>
+                  <label className="konto-label" htmlFor="konto-email-z">
+                    {t("konto.email")}
+                  </label>
+                  <input
+                    id="konto-email-z"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setMeldung(null);
+                    }}
+                    placeholder={t("konto.email_platzhalter")}
+                    autoComplete="email"
+                    inputMode="email"
+                  />
+                  <button className="knopf haupt" disabled={laeuft || !email.trim()}>
+                    {laeuft ? "…" : t("konto.code_senden")}
+                  </button>
+                </form>
+              )}
+            </>
+          )}
+          {zusatz === "frage" && (
+            <>
+              <p>{t("konto.zwei_konten")}</p>
+              <div className="zeile konto-links">
+                <button className="knopf haupt" type="button" disabled={laeuft} onClick={kontenCode}>
+                  {laeuft ? "…" : t("konto.zusammenlegen")}
+                </button>
+                <button className="knopf" type="button" disabled={laeuft} onClick={() => setZusatz(null)}>
+                  {t("allgemein.abbrechen")}
+                </button>
+              </div>
+            </>
+          )}
+          {(zusatz === "code" || zusatz === "konten") && (
+            <>
+              <p>{tx("konto.code_geschickt", { email: <b key="e">{email}</b> })}</p>
+              <form className="eingabe" onSubmit={zusatzBestaetigen}>
+                <input
+                  value={code}
+                  onChange={(e) => {
+                    setCode(e.target.value);
+                    setMeldung(null);
+                  }}
+                  placeholder="123456"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={12}
+                />
+                <button className="knopf haupt" disabled={laeuft || !code.trim()}>
+                  {laeuft ? "…" : t("konto.bestaetigen")}
+                </button>
+              </form>
+              <div className="zeile konto-links">
+                <button className="knopf" type="button" disabled={laeuft} onClick={() => zusatzSenden()}>
+                  {t("konto.neuer_code")}
+                </button>
+                <button
+                  className="knopf"
+                  type="button"
+                  disabled={laeuft}
+                  onClick={() => {
+                    setZusatz(null);
+                    setCode("");
+                  }}
+                >
+                  {t("konto.andere_email")}
+                </button>
+              </div>
+            </>
+          )}
           <button className="knopf" disabled={laeuft} onClick={abmeldenJetzt}>
-            {laeuft ? "…" : t("konto.abmelden")}
+            {t("konto.abmelden")}
           </button>
           {meldung && <p className="meldung">{meldung}</p>}
         </div>
       </>
     );
+  }
 
   if (!offen)
     return (

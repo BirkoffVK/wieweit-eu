@@ -55,22 +55,32 @@ export const vidjen = (id: CarobnjakId) => vidjeni().has(id);
 /** čarobnjak još treba pokazati: uključen i nije viđen */
 export const otvoren = (id: CarobnjakId) => ukljucen(id) && !vidjen(id);
 
-export function oznaciVidjen(id: CarobnjakId) {
-  if (id === "hilfe") return;
+function vidjenUpisi(id: CarobnjakId) {
   const v = vidjeni();
-  if (!v.has(id)) {
-    v.add(id);
-    schreiben(VIDJENI, [...v]);
-    carobnjakProfilSetzen(id, true);
-  }
+  if (v.has(id)) return;
+  v.add(id);
+  schreiben(VIDJENI, [...v]);
+  if (id !== "hilfe") carobnjakProfilSetzen(id, true); // „hilfe“ (oblačić kod ❓) pamti samo preglednik
+}
+export function oznaciVidjen(id: CarobnjakId) {
+  vidjenUpisi(id);
   melden();
 }
 
 export type Stanje = { id: CarobnjakId; k: number } | null;
-export const aktivan = (): Stanje => lesen<Stanje>(AKTIVAN, null);
+let sada: Stanje | undefined; // stanje ovog otvaranja igre; u pregledniku samo dok čarobnjak nije gotov
+export const aktivan = (): Stanje => (sada !== undefined ? sada : lesen<Stanje>(AKTIVAN, null));
 export function aktivanSetzen(s: Stanje) {
+  sada = s;
   schreiben(AKTIVAN, s);
   melden();
+}
+/** 106-15 (P6): zadnji korak je na zaslonu – čarobnjak i oblačić ❓ su viđeni i kad ih igrač ne zatvori (pri sljedećem otvaranju se ne vraćaju) */
+export function zadnjiPokazan(s: NonNullable<Stanje>, hilfe: boolean) {
+  sada = s;
+  vidjenUpisi(s.id);
+  if (hilfe) vidjenUpisi("hilfe");
+  schreiben(AKTIVAN, null);
 }
 
 /** ❓: čarobnjak ispočetka (makne „viđen“ – i iz profila) */
@@ -92,7 +102,7 @@ export async function carobnjaciLaden() {
     if (p) {
       profilGeladen = true;
       const v = vidjeni();
-      for (const id of v) if (!p.includes(id)) carobnjakProfilSetzen(id, true);
+      for (const id of v) if (id !== "hilfe" && !p.includes(id)) carobnjakProfilSetzen(id, true);
       for (const id of p) v.add(id);
       schreiben(VIDJENI, [...v]);
     }

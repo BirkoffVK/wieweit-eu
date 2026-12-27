@@ -114,6 +114,14 @@ export function ortBei(p: PfadPunkt[], klein: KleinAufPfad[], km: number): strin
   return best.name;
 }
 
+// 106-12 (P1): mjesto dolaska = zadnji kolodvor trase do kojeg je vlak stvarno stigao (73-02), ne kolodvor polja u kojem je stao.
+// Jedini izvor za sve prikaze nakon vožnje; isto pravilo u bazi: ruta_stigao()
+export function letzteStation(p: PfadPunkt[], km: number): PfadPunkt {
+  let best = p[0];
+  for (const s of p) if (s.km <= km + 0.01 && s.km >= best.km) best = s;
+  return best;
+}
+
 export function naechsteStation(p: PfadPunkt[], km: number): PfadPunkt {
   return p.reduce((best, s) => (Math.abs(s.km - km) < Math.abs(best.km - km) ? s : best), p[0]);
 }

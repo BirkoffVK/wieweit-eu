@@ -3,10 +3,10 @@
 // Baza pamti koju je verziju igrač vidio, na kojem jeziku i kada (recht_bestaetigung); vrijedi i za goste. Provjera je najviše jednom dnevno.
 import { useEffect, useState } from "react";
 import { SERVER_AKTIV, rechtHinweis, rechtMerken, type RechtHinweisDaten } from "@/lib/server";
-import { fmtDatum, t, tx, uiSprache } from "@/lib/texte";
+import { aktuelleSprache, fmtDatum, t, tx } from "@/lib/texte";
 import { willkommenOffen } from "./Willkommen";
 
-const adresse = (seite: "terms" | "privacy", verzija?: number) => `/${seite}/?sprache=${encodeURIComponent(uiSprache())}${verzija ? `&verzija=${verzija}` : ""}`;
+const adresse = (seite: "terms" | "privacy", verzija?: number) => `/${seite}/?sprache=${encodeURIComponent(aktuelleSprache())}${verzija ? `&verzija=${verzija}` : ""}`;
 
 /** „Wenn du spielst, gelten: Nutzungsbedingungen · Datenschutz“ */
 export function BedingungenSatz() {

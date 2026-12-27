@@ -67,7 +67,7 @@ function Verlauf({ werte }: { werte: number[] }) {
   );
 }
 
-export function ProfilKarte({ p, rating, s, r, n }: { p: DuellProfil | null; rating: number; s: number; r: number; n: number }) {
+export function ProfilKarte({ p, rating, s, r, n, weiche = false }: { p: DuellProfil | null; weiche?: boolean; rating: number; s: number; r: number; n: number }) {
   return (
     <div data-vodic="duel-profil" className="kasten duell-profil">
       <div className="dp-oben">
@@ -79,7 +79,8 @@ export function ProfilKarte({ p, rating, s, r, n }: { p: DuellProfil | null; rat
           </small>
         </span>
         {p?.verlauf ? <Verlauf werte={p.verlauf} /> : <span className="dp-luecke" />}
-        {p?.platz != null && (
+        {/* 106-09: mjesto je s ljestvice klasičnog duela – uz ocjenu Skretnice se ne pokazuje */}
+        {p?.platz != null && !weiche && (
           <span className="dp-platz">
             <b>{fmtZahl(p.platz)}.</b>
             <small className="leise">

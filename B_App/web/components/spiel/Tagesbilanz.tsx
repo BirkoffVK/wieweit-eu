@@ -8,7 +8,7 @@ import Vergleich from "../Vergleich";
 import { Fuss, TestTag } from "../Teile";
 import type { Ergebnis, Fahrzeug, Frage, Modus, PfadPunkt, Tag } from "@/lib/typen";
 import { anteilDeutschland, flaeche, wertung, type Eintritt } from "@/lib/felder";
-import { fahrzeugById, kleinAufPfad, ortBei } from "@/lib/netz";
+import { fahrzeugById, kleinAufPfad, letzteStation } from "@/lib/netz";
 import { fahrtFaktor, kmFuer, type Ende } from "@/lib/fahrt";
 import { ergebnisseLaden } from "@/lib/speicher";
 import { SERVER_AKTIV, datumFuerTag } from "@/lib/server";
@@ -150,9 +150,9 @@ export default function Tagesbilanz(props: {
   // 73-02: „… km bis X“, oznaka na karti i „Durchfahren“ iz jednog izvora – zadnji kolodvor trase do kojeg je vlak stvarno stigao
   // (hinEnde.station je polje u kojem je vlak stao; to može biti polje sljedećeg kolodvora prije samog kolodvora)
   const durchfahren = pfad.filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01).map((p) => p.id);
-  const bisOrt = durchfahren[durchfahren.length - 1] ?? von;
+  const bisOrt = letzteStation(pfad, hinEnde?.radar ? 0 : hinEnde?.km ?? 0).id;
   const gesamt = anteilDeutschland([...frueher.ids, ...tagFelder], FM, DE_KM2);
-  const ligaZeile = t("teilen.liga_zeile", { n: tagNr });
+  const ligaZeile = `${t("meta.seitenname")} · ${fmtDatum(`${fahrtDatum}T12:00:00Z`, { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })}`;
   const teilen = [
     ligaZeile,
     `🚆 ${ST[von].name} → ${ST[nach].name}`,
@@ -182,9 +182,8 @@ export default function Tagesbilanz(props: {
       const x = erg[k];
       const neu = Math.min(L_km, pos + (x?.km || 0));
       const fz = fahrzeugById(x?.fahrzeug, R);
-      const ort = ortBei(pfad, klein, neu);
-      // Kresimir 15. 12. 2026: kolodvor trase kao poveznica (mala mjesta bez stranice ostaju tekst)
-      const ortId = pfad.find((p) => p.name === ort && p.km <= neu + 0.01)?.id ?? null;
+      // 106-12: nakon vožnje svugdje kolodvor trase (ne mala mjesta) – isti naziv na kartici, karti i u popisu
+      const { name: ort, id: ortId } = letzteStation(pfad, neu);
       buch.push({
         nr: k + 1,
         emoji: fz?.emoji ?? "⚠️",
@@ -277,7 +276,7 @@ export default function Tagesbilanz(props: {
       km,
       strecken: [{ pfad, segmente: segmenteAus(erg, 0, L_km, R, { idx: s.idx, pos: km }) }],
       zustand: { hin: w.ids, frueher: frueher.ids },
-      hier: ortBei(pfad, klein, km),
+      hier: letzteStation(pfad, km).name,
       schild: t("bilanz.replay_schild", { i: s.idx + 1, n: schritte.length }),
       ich: s.emoji,
     };
@@ -419,7 +418,7 @@ export default function Tagesbilanz(props: {
         )}
         {/* Kresimir 15. 12. 2026: blok „Otkrij današnju rutu“ (trasa, prijeđeno, Putovanja) uklonjen – kolodvori su poveznice u putnom dnevniku */}
         <p className="gesamt-de">
-          {tx("bilanz.deine_karte", { n: <b key="n">{gesamt.n}</b>, von: D.felder.length, proz: <b key="p">{t("allgemein.prozent", { n: fmtZahl(gesamt.proz, { maximumFractionDigits: 1 }) })}</b> })}{" "}
+          {tx("bilanz.deine_karte", { n: <b key="n">{gesamt.n}</b>, von: D.felder.length, proz: <b key="p">{t("karte.proz_flaeche", { proz: t("allgemein.prozent", { n: fmtZahl(gesamt.proz, { maximumFractionDigits: 1 }) }) })}</b> })}{" "}
           {tn("bilanz.land_erobert", frueher.tage)}
         </p>
 
@@ -517,7 +516,7 @@ export default function Tagesbilanz(props: {
             className="knopf"
             onClick={async () => {
               try {
-                await navigator.clipboard.writeText(`${t("bilanz.abgelehnt_kopf", { n: tagNr })}\n${abgelehnt.join("\n")}`);
+                await navigator.clipboard.writeText(`WieWeit? ${fahrtDatum}\n${abgelehnt.join("\n")}`);
                 setAbgKopiert(true);
               } catch {}
             }}

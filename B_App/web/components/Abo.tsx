@@ -6,7 +6,7 @@
 // - bez lažne hitnosti; kupnja usred probe: igra iskreno kaže da proba završava
 // Ovdje je samo prikaz – prava provjeravaju baza (mein_status, recht) i Edge funkcije.
 import { useCallback, useEffect, useState } from "react";
-import { ABO_EVENT, ABO_WACHE_EVENT, FAMILIE_BEREIT, KAUF_BEREIT, kaufen, type KaufPlan } from "@/lib/abo";
+import { ABO_EVENT, ABO_WACHE_EVENT, FAMILIE_BEREIT, KAUF_BEREIT, LIGEN_OHNE_ABO, kaufen, type KaufPlan } from "@/lib/abo";
 import { FamilieTeil } from "./Familie";
 import { usePreise } from "./usePreise";
 import { D, SPIELE, SPIEL_ID, ST } from "@/lib/spieldaten";
@@ -17,16 +17,10 @@ import Karte from "./Karte";
 import { heutigerTag } from "./spiel/allgemein";
 import { aboVerwalten, kaeufer, meinStatus, probeStarten, type AboStatus } from "@/lib/server";
 
-import { t, tx, fmtDatum, aktuelleZone } from "@/lib/texte";
+import { t, tx, fmtDatum } from "@/lib/texte";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const datum = (iso: string | null | undefined) => // Sprint 37: format jezika i zona igre
   iso ? fmtDatum(iso, { day: "numeric", month: "long", year: "numeric" }) : "";
-// preostali dani po kalendaru (Europe/Berlin), ne po satima – inače sat koji malo kasni daje „15“ umjesto 14
-const berlinTag = (ms: number) => {
-  const d = new Intl.DateTimeFormat("en-CA", { timeZone: aktuelleZone() }).format(new Date(ms)); // JJJJ-MM-DD (zona igre)
-  return Date.parse(`${d}T12:00:00Z`) / 86400000;
-};
-const tageBis = (iso: string | null | undefined) => (iso ? Math.max(0, Math.round(berlinTag(Date.parse(iso)) - berlinTag(Date.now()))) : 0);
 const nbsp = (s: string) => s.replace(/ /g, " "); // „3,99 €“ ne lomi se između broja i valute
 
 export function aboGeaendert() {
@@ -60,7 +54,6 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
   const [meldung, setMeldung] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
-  const [probeWahl, setProbeWahl] = useState(false);
   const [kauf, setKauf] = useState(false); // Test 24. 11. 2026: „Abo“ otvara cijene
 
   const laden = useCallback(() => meinStatus().then(setSt).catch(() => setSt(null)), []);
@@ -86,9 +79,6 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
   const probeAktiv = !!st.probe?.aktiv && !aboAktiv;
   // Sprint 25 (N1) je skrivao blok igraču bez Aboa. Test 24. 11. 2026 (odluka Kresimira): uvijek jedno od tri stanja,
   // isto složeno – bez Aboa „Abo“, s Aboom „Abo kündigen“, nakon otkaza „Doch behalten“; taj gumb je uvijek zelen.
-  void probeWahl;
-  void setProbeWahl;
-  void probe;
 
   // nakon checkouta: Paddle šalje webhook – čekamo do ~40 s da baza upiše Abo
   async function nachKauf() {
@@ -140,7 +130,6 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
     try {
       const s = await probeStarten();
       setSt(s);
-      setProbeWahl(false);
       setOk(t("abo.probe_laeuft", { bis: datum(s.probe?.bis) }));
       aboGeaendert();
     } catch (e) {
@@ -244,6 +233,15 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
       )}
       {!aboAktiv && !ueberFamilie && kauf && (
         <>
+          {/* 106-08 (P8): proba i ovdje, iznad cijena – samo tko je još nije iskoristio; 106-11: proba ne diže granicu liga */}
+          {!anonym && st.angemeldet && st.probe_moeglich && (
+            <>
+              <button className="knopf" disabled={laeuft} onClick={probe}>
+                {t("stat2.probe")}
+              </button>
+              <p className="leise klein">{t("abo.probe_umfang", { n: LIGEN_OHNE_ABO })}</p>
+            </>
+          )}
           {st.umfang && (
             <p className="leise klein">{t("abo.umfang", { n: st.umfang.fahrscheine, g: st.umfang.gruppe, l: st.umfang.ligen })}</p>
           )}

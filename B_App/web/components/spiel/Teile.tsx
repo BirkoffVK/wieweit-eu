@@ -9,16 +9,16 @@ import SprachKnopf from "../SprachKnopf";
 import { HilfeKnopf, KontoKnopf } from "../Konto";
 import { Marke, SpielFlaggen } from "../Teile";
 import type { Ergebnis, PfadPunkt, Regeln } from "@/lib/typen";
-import { fahrzeugById, kleinAufPfad, ortNahe } from "@/lib/netz";
+import { fahrzeugById, kleinAufPfad, letzteStation, ortNahe } from "@/lib/netz";
 import { netzAusPfad } from "@/lib/tagNetz";
 import { D, SPIEL_ID, ST } from "@/lib/spieldaten";
 import { SponsorFrei, SponsorMarke } from "../Sponsor";
 import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import type { Speicher } from "./allgemein";
-import { SERVER_AKTIV, startseiteGesehen } from "@/lib/server";
+import { SERVER_AKTIV, datumFuerTag, startseiteGesehen } from "@/lib/server";
 import { heuteDatum } from "@/lib/speicher";
 
-import { t, tx, tId } from "@/lib/texte";
+import { fmtDatum, t, tx, tId } from "@/lib/texte";
 // zaglavlje igre dana: marka, navigacija, (km uživo), pomoć, račun, ton, jezik (45-03: umjesto teme). Izbor lige je od 26. 11. na Heute (LigaLeiste).
 // liga = false usred vožnje (pitanja): na mobitelu samo logo bez natpisa.
 export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.ReactNode; tagNr: number; extra?: React.ReactNode; liga?: boolean }) {
@@ -26,7 +26,7 @@ export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.React
     // Sprint 26 (B6): usred vožnje (liga = false) na mobitelu samo logo bez natpisa
     <header className={liga ? "kopf" : "kopf fahrt"}>
       {/* Sprint 31 (G5): jedan h1 po prikazu – za čitač zaslona */}
-      <h1 className="sr">{t("kopf.sr_titel", { n: tagNr })}</h1>
+      <h1 className="sr">{t("meta.seitenname")} · {fmtDatum(`${datumFuerTag(tagNr)}T12:00:00Z`, { day: "numeric", month: "long", timeZone: "UTC" })}</h1>
       <Marke />
       {nav}
       {/* 37-11b (odluka Kresimira 27. 11. 2026): bez „Tag N“ u zaglavlju – zbunjuje; zaglavlje isto na svim prikazima i na Workeru */}
@@ -68,16 +68,8 @@ export function KartenRahmen(props: {
   onHand?: (aktiv: boolean) => void;
 }) {
   const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse, verdeckt, halte, folge, nah, hand, auto, onHand } = props;
-  const feldName = folge
-    ? (km: number) => {
-        let id: string | undefined;
-        for (const e of folge) {
-          if (e.km > km + 1e-6) break;
-          id = e.id;
-        }
-        return id ? ST[id]?.name : undefined;
-      }
-    : undefined;
+  // 106-12: zadnji dostignuti kolodvor (prije kolodvor polja – mogao je biti onaj do kojeg vlak još nije stigao)
+  const feldName = folge ? (km: number) => letzteStation(pfad, km).name : undefined;
   return (
     <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
       {/* 56-02 (odluka Kresimira 2. 12. 2026): „cijela trasa“ = kadar zumiran na trasu (kao dnevni trokut), ne cijela Njemačka */}

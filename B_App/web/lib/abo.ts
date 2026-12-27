@@ -1,4 +1,4 @@
-import { t, aktuelleSprache, intlSprache } from "./texte";
+import { t, aktuelleSprache, intlZahl } from "./texte";
 import { versionSperre } from "./version";
 import { OHNE_CENT, PLUS_STEUER, type PreisArt } from "./preis";
 export type { PreisArt };
@@ -16,6 +16,7 @@ export type { PreisArt };
 export const KASSE_EVENT = "wieweit-kasse"; // Paddle prozor otvoren (detail true) / zatvoren (false) – dijalog „Konto“ se dotad skloni
 const kasse = (offen: boolean) => window.dispatchEvent(new CustomEvent(KASSE_EVENT, { detail: offen }));
 export const ABO_WACHE_EVENT = "wieweit-abo-wache"; // 105-11: stranica pretplate otvorena – Spiel 30 min pazi na promjenu
+export const LIGEN_OHNE_ABO = 3; // 106-11: vrijedi i na probi (baza liga_grenzen) – samo za tekst uz probu
 export const ABO_EVENT = "wieweit-abo"; // stanje Aboa/probe promijenjeno (Spiel ponovno provjerava status)
 // Sprint 104 (Kresimir 23. i 24. 12. 2026): Family = 2 × Solo, 4 igrača; velike zemlje plaćaju u svojoj valuti. Iznosi žive samo u Paddleu
 // (upisuje ih tools/paddle/cijene.mjs) – igra ih čita preko preiseLaden(), nikad fiksno u kodu.
@@ -125,7 +126,7 @@ export function preiseLaden(): Promise<PreisListe> {
 export function preisText(p: Preis): string {
   const betrag = OHNE_CENT.includes(p.waehrung) ? p.betrag : p.betrag / 100;
   const stellen = Number.isInteger(betrag) ? 0 : 2;
-  const preis = new Intl.NumberFormat(intlSprache(), { style: "currency", currency: p.waehrung, minimumFractionDigits: stellen, maximumFractionDigits: stellen }).format(betrag);
+  const preis = new Intl.NumberFormat(intlZahl(), { style: "currency", currency: p.waehrung, minimumFractionDigits: stellen, maximumFractionDigits: stellen }).format(betrag);
   return p.plusSteuer ? t("abo.plus_steuer", { preis }) : preis;
 }
 

@@ -21,7 +21,7 @@ import { ligaAntworten, ligaMonat, ligaStatistik, type LigaAntworten, type LigaS
 import type { PfadPunkt, Tag } from "@/lib/typen";
 import { prozText } from "@/lib/spieldaten";
 
-import { t, tId } from "@/lib/texte";
+import { t, tId, tn } from "@/lib/texte";
 // boje vožnji redom tablice dana (dovoljno različite i u tamnoj temi)
 const FARBEN = ["#1C6E8C", "#E8743B", "#3FAD6A", "#9B5DE5", "#D64545", "#C99A06", "#FF4FA3", "#2A8DB0", "#6B8E23", "#A0522D", "#4B6CB7", "#8A949A"];
 const SIVO = "#B9C3C3";
@@ -91,7 +91,7 @@ export function LigaKopf({ ligaId, tab, lt }: { ligaId: string; tab: LigaTabelle
           </li>
         ))}
       </ul>
-      <p className="leise klein">{t("ligen.k_zeile", { m: tab.zeilen.length, n: gefahren })}</p>
+      <p className="leise klein">{tn("ligen.mitglieder", tab.zeilen.length)} · {t("ligen.gefahren_von", { n: gefahren, von: tab.zeilen.length })}</p>
     </div>
   );
 }

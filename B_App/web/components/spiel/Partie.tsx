@@ -10,7 +10,7 @@ import { Fuss, TestTag } from "../Teile";
 import { SperreHinweis, useSperre } from "../Sperre";
 import type { Ergebnis, Frage } from "@/lib/typen";
 import { erkennen, indexBauen, normalisieren } from "@/lib/erkennen";
-import { fahrzeugById, kleinAufPfad, ortBei, pfadAusIds } from "@/lib/netz";
+import { fahrzeugById, kleinAufPfad, letzteStation, ortBei, pfadAusIds } from "@/lib/netz";
 import { pozadinaFahrt } from "@/lib/pozadina";
 import { tagNetz } from "@/lib/tagNetz";
 import { eroberteIds, feldFolge, moeglicheIds } from "@/lib/felder";
@@ -26,6 +26,7 @@ import {
   serverHin,
   serverKandidat,
   ServerFehler,
+  voznjaPostoji,
   type ServerFahrt,
 } from "@/lib/server";
 import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText } from "@/lib/spieldaten";
@@ -256,7 +257,7 @@ export default function Partie({
       datum: heuteDatum(),
       von,
       nach,
-      hin: { km2: h.km2, moeglich: h.moeglich, proz: h.proz, endstation: h.station, ...(h.radar ? { radar: true } : {}) },
+      hin: { km2: h.km2, moeglich: h.moeglich, proz: h.proz, endstation: letzteStation(pfad, h.radar ? 0 : h.km).id, ...(h.radar ? { radar: true } : {}) },
       km2: h.km2,
       moeglich: h.moeglich,
       proz: h.moeglich ? (100 * h.km2) / h.moeglich : 0,
@@ -432,7 +433,11 @@ export default function Partie({
     let aus = false;
     (async () => {
       try {
-        const r = await serverFahrt(datum);
+        // 106-06: najprije baza (ima li vožnje) – funkcija `fahrt` samo kad je ima; na grešku kao prije. Odgovor „ne“ vrijedi samo za
+        // današnji dan: za starije dane funkcija provjerava pravo na arhivu
+        const ima = heute ? await voznjaPostoji(datum).catch(() => true) : true;
+        if (aus) return;
+        const r = ima ? await serverFahrt(datum) : { fahrt: null };
         if (aus) return;
         const o = zust.current.offen;
         if (r.fahrt) {
@@ -725,6 +730,22 @@ export default function Partie({
   }
 
   // Supabase način: prepoznaje server; pogodak donosi odgovor (ime, rijetkost) koji se upiše u pitanje
+  // 106-06, korak g: pregled upisa i „Senden“ za isti tekst dijele jedan poziv (pregled ništa ne sprema, prepoznavanje je isto).
+  // Odgovor se koristi najviše 60 s; neuspjeli pregled se ne pamti
+  const antwortCache = useRef<{ k: string; t: number; p: ReturnType<typeof serverAntwort> } | null>(null);
+  const antwortHolen = (b: Parameters<typeof serverAntwort>[0]) => {
+    const k = JSON.stringify([b.datum, b.position, b.frage_id, b.eingabe, !!b.ja]);
+    const c = antwortCache.current;
+    if (c && c.k === k && Date.now() - c.t < 60000) return c.p;
+    const p = serverAntwort(b);
+    const neu = { k, t: Date.now(), p };
+    antwortCache.current = neu;
+    p.catch(() => {
+      if (antwortCache.current === neu) antwortCache.current = null;
+    });
+    return p;
+  };
+
   async function sendenServer(text: string, ja: boolean) {
     if (!frage) return;
     const f = frage;
@@ -734,7 +755,7 @@ export default function Partie({
     setPrueft(true);
     setMeldung(null);
     const fragen1 = () =>
-      serverAntwort({
+      antwortHolen({
         datum,
         position: i + 1,
         frage_id: f.id,
@@ -791,7 +812,7 @@ export default function Partie({
     };
     const t = window.setTimeout(() => {
       if (SERVER_AKTIV) {
-        serverAntwort({ datum, position: i + 1, frage_id: f.id, eingabe: text })
+        antwortHolen({ datum, position: i + 1, frage_id: f.id, eingabe: text })
           .then((r) => r.typ === "treffer" && zeigen(r.name, r.korrigiert))
           .catch(() => {});
       } else if (index) {
@@ -933,7 +954,7 @@ export default function Partie({
         <FamilieHinweis />
         <section className="kasten fahrkarte tag-fahrt">
           <div className="fk-kopf">
-            <span>{t("start.fahrt_tag", { n: tagNr })}</span>
+            <span>{t("start.fahrt_des_tages")}</span>
             <span className="leise">
               {t("start.eine_fahrt")}
               <Tipp text={t("tipp.eine_fahrt")} label={t("tipp.was_ist", { name: t("start.eine_fahrt") })} />

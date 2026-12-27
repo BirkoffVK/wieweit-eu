@@ -1,7 +1,7 @@
 // Pokrajine za Fahrgast → Heimat → Ort (DE Bundesland, AT Bundesland, CH Kanton …); ključ u bazi „LAND|KOD“.
 // 78-00k (Kresimir 10. 12. 2026: sadržaj bez builda): države, pokrajine i mjesta iz baze (heimat_regionen, heimat_orte) preko Workera –
 // /daten/heimat/index.json (države), /daten/heimat/<LAND>.json ({ regionen, orte: [[mjesto, pokrajina, „PLZ PLZ …“]] }). Nova zemlja bez builda.
-import { tId } from "./texte";
+import { landEigenName, tId } from "./texte";
 
 const BASIS = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 /** pokrajine po državi – puni ih heimatLaden (rezerva za naziv; prijevod iz tekstova region.<LAND>_<kod>) */
@@ -39,3 +39,5 @@ export function regionName(code: string | null | undefined): string {
   return tId("region.", `${land}_${r}`, REGIONEN[land]?.[r] ?? "");
 }
 export const landName = (land: string): string => tId("land.", land, land);
+/** 106-03: izbornik zemalja – naziv na jeziku te zemlje (Hrvatska, Ελλάδα), rezerva naziv na jeziku sučelja */
+export const landNameIzvorno = (land: string, sprache?: string): string => landEigenName(land, sprache) ?? landName(land);

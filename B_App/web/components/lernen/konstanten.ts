@@ -38,8 +38,6 @@ export const zahlAntwort = (st: LernStand, id: string, richtig: boolean): LernSt
 
 export const linienFarbe = (id: string) => FARBEN[(Number(id) - 1 + FARBEN.length) % FARBEN.length];
 
-export const SPRACH_NAME: Record<Sprache, TextKey> = { de: "lernen.sprache_de", hr: "lernen.sprache_hr", en: "lernen.sprache_en" };
-
 // ime linije (područja); nova linija = novi ključ ovdje i u de-DE.json
 export const LINIE_NAME: Record<string, TextKey> = {
   "01": "lernen.linie_01",

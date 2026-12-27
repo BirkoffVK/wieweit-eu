@@ -9,7 +9,6 @@ import { aktivanSetzen, otvoren, oznaciVidjen } from "@/lib/carobnjaci";
 import { flagge } from "@/lib/liga";
 import { sprachName, t } from "@/lib/texte";
 import type { Sprache } from "@/lib/lernen";
-import { SPRACH_NAME } from "./konstanten";
 
 export const LERNEN_UVOD = "wieweit:lernen_uvod";
 export function lernenUvodOffen(): boolean {
@@ -48,7 +47,7 @@ export function LernenUvod({
   const ZADNJI = 5;
   const naslov = useRef<HTMLHeadingElement>(null);
   useEffect(() => naslov.current?.focus(), [korak]);
-  const name = (s: Sprache) => (SPRACH_NAME[s] ? t(SPRACH_NAME[s]) : sprachName(s));
+  const name = (s: Sprache) => sprachName(uiVon[s] ?? s); // 106-03: izvorni naziv iz baze; oznaka skupine (chi, cls) → jezik sučelja (it-CH, es-CL)
   const izbor = (s: Sprache, an: boolean, klik: () => void) => (
     <button key={s} type="button" className={an ? "willkommen-izbor an" : "willkommen-izbor"} aria-pressed={an} onClick={klik}>
       <span className="wk-znak" aria-hidden="true">
