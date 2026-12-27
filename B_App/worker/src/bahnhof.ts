@@ -55,6 +55,7 @@ export const ligaName = (s: SpielInfo) => {
     const n = T(k);
     return n === k ? z : n;
   }
+  if (s.kurz && s.kurz !== s.id) return s.kurz; // 106-03: KO / IR – naziv igre (Europe, DACH), ne šifra karte
   return s.karta ?? sprachName(s.sprache ?? "de-DE");
 };
 // lige u kojima je mjesto (Bundesliga prva)
@@ -205,7 +206,7 @@ ${ligen
           // 73-04: trasa dana Von → cilj (prije „mit {andere}“ iz trokuta – prijedlog ispred imena)
           const strecke = t.stationen.map((x) => O()[x]?.n ?? x).join(" → ");
           const zahlen = t.start != null || t.ziel != null ? T("bahnhof.ab_hierher", { ab: zelle(t.start), her: zelle(t.ziel) }) : "";
-          const inner = `<span><b>${esc(datumKurz(t.datum))}</b> <span class="leise klein">· ${esc(T("spiel.tag_nr", { n: t.tag }))}</span><br><span class="klein">${esc(strecke)}${zahlen /* zelle je već escapiran */}</span></span>`;
+          const inner = `<span><b>${esc(datumKurz(t.datum))}</b><br><span class="klein">${esc(strecke)}${zahlen /* zelle je već escapiran */}</span></span>`;
           const href = tagLink(s, t.datum);
           return `<li>${href ? `<a href="${href}">${inner}</a>` : `<div class="tag-ohne">${inner}</div>`}</li>`;
         })

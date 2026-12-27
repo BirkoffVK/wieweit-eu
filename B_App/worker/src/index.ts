@@ -47,7 +47,7 @@ import {
   type Uebersicht,
   type Umgebung,
 } from "./seiten";
-import { t as T, aktuelleSprache, intlCode, mitUiSprache, texteVorbereiten, uiAusAnfrage, uiAusBrowser, uiAusParam, uiFrancuski, wunschSprachen } from "./texte";
+import { t as T, aktuelleSprache, intlCode, mitUiSprache, texteVorbereiten, uiAusAnfrage, uiAusBrowser, uiAusParam, uiFrancuski } from "./texte";
 import { aktuelleIgra, bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitIgra, mitKarta, pfadHatKarta, uiFuerBahnhof, uiFuerKarta } from "./sprachpfad";
 import { rechtTag, rechtVerzija, rechtZiel, seiteRecht, type RechtDaten } from "./recht"; // 105-01
 import { vertragSeite, vertragZiel, type VertragEnv } from "./vertrag"; // 105-10
@@ -241,18 +241,21 @@ function einstieg(host: string): string | null {
   if (sub.includes(".") || NIE_UMLEITEN.has(sub)) return null;
   return hauptSpiele().find((s) => s.einstieg === sub)?.pfad ?? null;
 }
-/** „/“ → zapamćena igra (kolačić wieweit_start, postavlja igra) > jezik preglednika > prva glavna igra. */
-function startPfad(req: Request, quebec: boolean): string {
+/** „/“ → zapamćena igra (kolačić wieweit_start, postavlja igra). 106-05 (P3): bez nje null – ljuska igre na „/“ najprije nudi izbor zemlje. */
+function startPfad(req: Request): string | null {
   const m = /(?:^|;\s*)wieweit_start=([a-z-]+)/.exec(req.headers.get("Cookie") ?? "");
   const gemerkt = m ? hauptSpiele().find((s) => s.pfad === `/${m[1]}/`) : undefined;
-  if (gemerkt) return gemerkt.pfad;
-  for (const tag of [...(quebec ? ["fr-ca"] : []), ...wunschSprachen(req)]) {
-    const s =
-      hauptSpiele().find((h) => h.sprache?.toLowerCase() === tag) ??
-      hauptSpiele().find((h) => h.sprache?.toLowerCase().split("-")[0] === tag.split("-")[0]);
-    if (s) return s.pfad;
-  }
-  return hauptSpiele()[0]?.pfad ?? "/de/";
+  return gemerkt?.pfad ?? null;
+}
+/** 106-05: ljuska igre na „/“ – naslov i opis na jeziku poveznice, kolačića ili preglednika; ovisi o kolačiću, ne pamti se */
+async function ulazSeite(req: Request, env: Env, url: URL, keks: string): Promise<Response> {
+  const r = await env.ASSETS.fetch(new Request(`${url.origin}/de/`, { method: "GET" }));
+  const s = slikaPregleda(new Response(r.body, { status: r.status, headers: r.headers }), url.origin);
+  const jezik = uiAusParam(url) || (/^[a-z]{2,3}-[A-Z]{2}$/.test(keks) ? keks : "") || (ausQuebec(req) ? uiFrancuski() : uiAusBrowser(req)) || "en-GB";
+  const n = jezik === "de-DE" ? s : await metaNaJeziku(s, env, jezik);
+  n.headers.set("Cache-Control", "no-store");
+  n.headers.set("Vary", "Cookie, Accept-Language");
+  return n;
 }
 // 105-12: zemlja i pokrajina po IP adresi (Cloudflare); lokalno ih nema
 const ort = (req: Request) => (req as Request & { cf?: { country?: string; regionCode?: string } }).cf ?? {};
@@ -369,7 +372,10 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     // 44-04: poddomena-ulaz → glavna domena i putanja igre; „/“ → igra jezika (upit ostaje: ?duell=, ?einladung=, ?ansicht=, prijava)
     const ulaz = einstieg(url.hostname);
     if (ulaz) return umleiten(`https://${domain()}${ulaz}${url.search}`);
-    if (pfad === "/") return umleiten(`${url.origin}${startPfad(req, ausQuebec(req))}${url.search}`);
+    if (pfad === "/") {
+      const start = startPfad(req);
+      return start ? umleiten(`${url.origin}${start}${url.search}`) : ulazSeite(req, env, url, keks);
+    }
 
     // kanonski oblik s kosom crtom na kraju (kao igra: trailingSlash)
     const rs = pfad.match(REISEN);

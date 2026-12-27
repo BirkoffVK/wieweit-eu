@@ -2,7 +2,7 @@
 // Podaci dolaze iz baze (reisen_tag / reisen_uebersicht / reisen_archiv – pragovi su već primijenjeni u bazi).
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
-import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
+import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, datumText, intlZahl, landEigenName, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
 import { aktuelleIgra, aktuelleKarta, bahnhofBasis, igraQuery, kartaSprachen, kartaVon, seitenKarta } from "./sprachpfad";
 import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
 import { rechtLinks } from "./recht"; // 105-01
@@ -77,7 +77,13 @@ export const ligen = (): Liga[] => spiele();
 export const haupt = (): Liga => hauptSpiel() ?? { id: "", name: "", kurz: "", art: "haupt", pfad: "/de/" };
 export const reisenBasis = (s: Liga) => `${s.pfad}reisen/`;
 // 73-04: jedna liga bez imena – lige se razlikuju samo po jeziku (kao web/lib/liga.ts ligaName)
-export const ligaTitel = (s: Liga & { sprache?: string }) => sprachName(s.sprache ?? "de-DE");
+// 106-03: čip = zemlja na svom jeziku (Hrvatska, Ελλάδα), KO i IR = naziv igre – prije jezik igre („srpski“ dvaput, „Macedonian (North Macedonia)“)
+type LigaZemlja = Liga & { sprache?: string; razina?: string; land?: string; karta?: string };
+export const ligaTitel = (s: LigaZemlja) => {
+  const z = s.land ?? s.karta;
+  if ((s.razina ?? "nac") !== "nac") return s.kurz && s.kurz !== s.id ? s.kurz : (s.karta ?? "");
+  return (z && landEigenName(z, s.sprache)) || z || sprachName(s.sprache ?? "de-DE");
+};
 type OrtVoll = { n: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
 const OV = () => sadrzaj().orte as Record<string, OrtVoll>;
 const KARTEN = () => sadrzaj().karten;
@@ -86,7 +92,7 @@ const MEDIEN = () => sadrzaj().medien;
 export const esc = (t: unknown) =>
   String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 export const name = (id: string) => ORTE()[id]?.n ?? id;
-export const zahl = (n: number) => n.toLocaleString(aktuelleSprache());
+export const zahl = (n: number) => n.toLocaleString(intlZahl());
 const proz = (x: number | null | undefined) => (x == null ? "–" : T("allgemein.prozent", { n: Math.round(x) }));
 export const zelle = (z: Zelle | undefined) => (typeof z === "number" ? zahl(z) : esc(z ?? "–"));
 // 05c: poveznica na stranicu stanice (slug = ID s „-“)
@@ -94,14 +100,12 @@ export const slug = (id: string) => id.replace(/_/g, "-");
 export const bahnhofLink = (id: string) => (ORTE()[id] ? `<a href="${bahnhofBasis(kartaVon(id))}${slug(id)}/${igraQuery()}">${esc(name(id))}</a>` : esc(name(id)));
 
 export function datumLang(iso: string) {
-  return new Intl.DateTimeFormat(intlSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
-    new Date(`${iso}T12:00:00Z`)
-  );
+  return datumText(new Date(`${iso}T12:00:00Z`), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 export const datumKurz = (iso: string) =>
-  new Intl.DateTimeFormat(intlSprache(), { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+  datumText(new Date(`${iso}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" });
 const monatName = (ym: string) =>
-  new Intl.DateTimeFormat(intlSprache(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-15T12:00:00Z`));
+  datumText(new Date(`${ym}-15T12:00:00Z`), { month: "long", year: "numeric", timeZone: "UTC" });
 // 73-04: dan je jedna trasa Von → cilj (Sprint 60) – nema više „Tagesdreieck“; stari nazivi funkcija ostaju
 const dreieck = (st: string[]) => st.map(name).join(" → ");
 const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" → ");
@@ -136,11 +140,11 @@ const pozadinaJs = () =>
   // 90-15: naglasak u boji zemlje (90-14) – boje koje je igra spremila za kartu
   `(function(){try{var f=JSON.parse(localStorage.getItem("wieweit:land:${seitenKarta().toUpperCase()}")||"null");if(f&&f.a){var s=document.documentElement.style;s.setProperty("--land-a",f.a);s.setProperty("--land-b",f.b);s.setProperty("--land-c",f.c)}}catch(e){}})();`;
 // 90-15: znakovi mojih igara u zaglavlju kao poveznice (iz pohrane preglednika – igra ih upisuje u SpielFlaggen; profil se ne čita);
-// zastava iz jezika sučelja igre ili slika /znakovi/<znak>.webp (greška → ništa); igra ove karte istaknuta
+// zastava zemlje igre (106-04: x.l, ne jezik) ili slika /znakovi/<znak>.webp (greška → ništa); igra ove karte istaknuta
 // 16. 12. 2026: pozadina, boje i istaknuta zastava po karti otvorene igre (?igra=), inače karte adrese
 // 16. 12. 2026: igra kontinenta bez znaka – zastava kontinenta iz karte (KO-EU → EU), kao SpielZnak u igri (ne zastava jezika en-GB → GB)
 const meineJs = () =>
-  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(seitenKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.k||"").indexOf("KO-")===0?x.k.slice(3):(x.s||"").split("-")[1];if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
+  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(seitenKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.k||"").indexOf("KO-")===0?x.k.slice(3):x.l||x.k;if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
 const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;/[?&]sprache=/.test(location.search)?location.assign(location.pathname):location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
@@ -356,7 +360,7 @@ export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = haupt(), amSelbe
   const basis = reisenBasis(liga);
   const spielName = T("meta.seitenname");
   const titel = T("worker.tag_titel", { spiel: spielName, datum: datumKurz(t.datum), jahr: t.datum.slice(0, 4), dreieck: dreieck(t.stationen) });
-  const beschreibung = `${T("worker.tag_beschreibung", { n: t.tag, dreieck: dreieck(t.stationen), fahrten: t.statistik_ok ? T("worker.tag_beschreibung_fahrten", { n: zahl(t.fahrten) }) : "" })}`;
+  const beschreibung = `${T("worker.tag_beschreibung_datum", { datum: datumLang(t.datum), dreieck: dreieck(t.stationen), fahrten: t.statistik_ok ? T("worker.tag_beschreibung_fahrten", { n: zahl(t.fahrten) }) : "" })}`;
   const st = t.statistik;
   // pitanje koje taj dan nitko nije dobio (zadano mjesto zamijenila su lokalna pitanja) se ne prikazuje (19. 11. 2026)
   const gestellt = (f: Frage) => t.fahrten === 0 || f.fahrten > 0;
@@ -397,7 +401,7 @@ export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = haupt(), amSelbe
     itemListElement: krumen.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })),
   };
 
-  const inhalt = `<p class="caps">${esc(T("navi.reisen"))} · ${esc(T("spiel.tag_nr", { n: t.tag }))}</p>
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}</p>
 <h1>${esc(datumLang(t.datum))}</h1>
 <p class="leise">${esc(T("worker.tag_strecke"))} <b>${dreieckLinks(t.stationen)}</b></p>
 ${t.endgueltig || t.datum !== heuteZone(ligaZone(liga)) ? "" : `<p class="hinweis klein">${esc(T("worker.vorlaeufig"))}</p>` /* 73-04: „bis Mitternacht“ samo za tekući dan */}
@@ -430,7 +434,7 @@ function gesternZone(zone?: string): string {
 }
 
 function tagZeile(t: ArchivTag, liga: Liga = haupt()): string {
-  return `<li><a href="${reisenBasis(liga)}${t.datum}/"><span><b>${esc(datumKurz(t.datum))}</b> <span class="leise klein">· ${esc(T("spiel.tag_nr", { n: t.tag }))}</span><br><span class="klein">${esc(
+  return `<li><a href="${reisenBasis(liga)}${t.datum}/"><span><b>${esc(datumKurz(t.datum))}</b><br><span class="klein">${esc(
     dreieck(t.stationen)
   )}</span></span><span class="leise klein">${t.fahrten != null ? esc(T("worker.n_fahrten", { n: zahl(t.fahrten) })) : ""}</span></a></li>`;
 }
@@ -438,7 +442,7 @@ function tagZeile(t: ArchivTag, liga: Liga = haupt()): string {
 // pilule lige (kao na /de/bahnhof/) – samo kad ima više igara
 function ligaPillen(aktiv: Liga, ziel: (s: Liga) => string): string {
   if (ligen().length < 2) return "";
-  return `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${ligen().map(
+  return `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${[aktiv, ...ligen().filter((s) => s.id !== aktiv.id)].map( // 106-17 g: izabrana igra prva, uvijek vidljiva
     (s) => `<a href="${ziel(s)}" class="${s.id === aktiv.id ? "an" : ""}"${s.id === aktiv.id ? ' aria-current="page"' : ""}>${esc(ligaTitel(s))}</a>`
   ).join("")}</nav>`;
 }
@@ -446,12 +450,12 @@ function ligaPillen(aktiv: Liga, ziel: (s: Liga) => string): string {
 export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = haupt()): string {
   const basis = reisenBasis(liga);
   const heute = d.heute
-    ? `<section class="kachel"><p class="caps">${esc(T("navi.heute"))} · ${esc(T("spiel.tag_nr", { n: d.heute.tag }))}</p><h1>${esc(T("start.ab", { ort: name(d.heute.stationen[0]) }))}</h1>
+    ? `<section class="kachel"><p class="caps">${esc(T("navi.heute"))} · ${esc(datumKurz(d.heute.datum))}</p><h1>${esc(T("start.ab", { ort: name(d.heute.stationen[0]) }))}</h1>
 <p class="leise">${esc(T("worker.heute_text"))}</p><a class="knopf" href="${esc(liga.pfad)}">${esc(T("worker.jetzt_spielen"))}</a></section>`
     : "";
   const g = d.gestern;
   const gestern = g
-    ? `<section class="kachel"><p class="caps">${esc(g.datum === gesternZone(ligaZone(liga)) ? T("worker.gestern_unterwegs") : T("worker.zuletzt_unterwegs"))} · ${esc(T("spiel.tag_nr", { n: g.tag }))}</p><h2 style="margin-top:4px"><a href="${basis}${g.datum}/">${esc(dreieck(g.stationen))}</a></h2>
+    ? `<section class="kachel"><p class="caps">${esc(g.datum === gesternZone(ligaZone(liga)) ? T("worker.gestern_unterwegs") : T("worker.zuletzt_unterwegs"))}</p><h2 style="margin-top:4px"><a href="${basis}${g.datum}/">${esc(dreieck(g.stationen))}</a></h2>
 <p class="leise">${esc(datumLang(g.datum))}${g.fahrten != null ? ` · ${esc(T("worker.n_offizielle_fahrten", { n: zahl(g.fahrten) }))}` : ""}</p>
 <div id="deine-fahrt" data-datum="${g.datum}" data-spiel="${esc(liga.id)}" data-kompakt data-link="${basis}${g.datum}/" hidden></div>
 <a class="knopf zweit" href="${basis}${g.datum}/">${esc(T("worker.zum_tag"))}</a></section>${schwersteKarte(g.schwerste, T("worker.schwerste_gestern"))}`

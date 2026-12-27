@@ -4,7 +4,7 @@
 // Podaci: erfolge_oeffentlich() – katalog i udio igrača po razini (zbirno, bez imena igrača). Tajne stavke bez imena i teksta.
 // „Teilen“ iz proslave u igri vodi ovamo; slika za pregled = ikona Erfolga.
 import { esc, rahmen, type Umgebung } from "./seiten";
-import { aktuelleSprache, t as T, type TextKey } from "./texte";
+import { intlZahl, t as T, type TextKey } from "./texte";
 
 export type ErfolgTeil = { id: string; ikona: string; geheim: boolean; name: string | null; text: string | null; hinweis: string | null; anteil: number };
 export type ErfolgOeff = {
@@ -22,8 +22,8 @@ export type ErfolgOeff = {
 export type ErfolgeOeff = { familien: ErfolgOeff[] };
 
 const GRUPPEN = ["fahren", "wissen", "karte", "duell", "gemeinsam", "zuege", "geheim"];
-const zahl = (n: number) => n.toLocaleString(aktuelleSprache());
-const proz = (p: number | undefined) => T("allgemein.prozent", { n: (p ?? 0).toLocaleString(aktuelleSprache(), { maximumFractionDigits: 1 }) });
+const zahl = (n: number) => n.toLocaleString(intlZahl());
+const proz = (p: number | undefined) => T("allgemein.prozent", { n: (p ?? 0).toLocaleString(intlZahl(), { maximumFractionDigits: 1 }) });
 const material = (n: number) => T(`stufe_mat.${Math.min(Math.max(n, 1), 8)}` as TextKey);
 const gruppeName = (g: string) => T(`erfolg_gruppe.${g}` as TextKey);
 // isto kao u igri: {n} = prag; prag 1 → text_eins; 999 = „alle“

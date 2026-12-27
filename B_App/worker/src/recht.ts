@@ -7,7 +7,7 @@ import daten from "./daten.json";
 import { OHNE_CENT, PLUS_STEUER, type PreisArt } from "../../web/lib/preis";
 import { RECHT_SEITEN, rechtHtml, type RechtSeite } from "../../web/lib/rechtText";
 import { esc, rahmen, type Umgebung } from "./seiten";
-import { aktuelleSprache, intlCode, sprachKurzName, t as T, type TextKey } from "./texte";
+import { aktuelleSprache, intlCode, sprachName, t as T, type TextKey } from "./texte";
 
 export type RechtDaten = { verzija: number; vrijedi_od: string; sprache: string; tekst: string; ersatz: boolean; sprachen: string[] };
 type Paddle = { token: string; preise: Record<PreisArt, string> };
@@ -63,9 +63,9 @@ export function seiteRecht(u: Umgebung, seite: RechtSeite, d: RechtDaten | null,
     return rahmen(u, kopf, `<section class="kachel"><h1>${esc(titel)}</h1><p>${esc(T("recht.kommt"))}</p><p><a class="knopf" href="/">${esc(T("recht.zum_spiel"))}</a></p></section>`);
   const sprachen =
     d.sprachen.length > 1
-      ? `<details class="recht-wahl klein"><summary>${esc(T("recht.sprachen"))}: <b lang="${esc(intlCode(d.sprache))}">${esc(sprachKurzName(d.sprache))}</b></summary><nav class="recht-sprachen" aria-label="${esc(T("recht.sprachen"))}">${d.sprachen
+      ? `<details class="recht-wahl klein"><summary>${esc(T("recht.sprachen"))}: <b lang="${esc(intlCode(d.sprache))}">${esc(sprachName(d.sprache))}</b></summary><nav class="recht-sprachen" aria-label="${esc(T("recht.sprachen"))}">${d.sprachen
           .map((s) => {
-            const n = `<span lang="${esc(intlCode(s))}">${esc(sprachKurzName(s))}</span>`;
+            const n = `<span lang="${esc(intlCode(s))}">${esc(sprachName(s))}</span>`;
             return s === d.sprache ? `<b aria-current="true">${n}</b>` : `<a href="/${seite}/?sprache=${encodeURIComponent(s)}${nr ? `&amp;verzija=${nr}` : ""}&amp;wahl=1">${n}</a>`;
           })
           .join("")}</nav></details>`

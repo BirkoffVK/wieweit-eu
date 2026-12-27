@@ -102,7 +102,7 @@ ${kopfCss}
 .tage a:hover { border-color: var(--teal-hell); }
 .blaettern { display: flex; justify-content: space-between; gap: 8px; margin: 18px 0; flex-wrap: wrap; }
 .hinweis { border-left: 4px solid var(--gelb); padding: 6px 12px; background: var(--flaeche); border-radius: 0 10px 10px 0; }
-.fuss { max-width: 980px; margin: 0 auto; padding: 24px 16px 28px; color: var(--leise); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; text-align: center; }
+.fuss { max-width: 980px; margin: 0 auto; padding: 24px 16px 28px; color: var(--leise); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; text-align: center; background: color-mix(in srgb, var(--bg) 85%, transparent); border-radius: 12px; } /* 106-17 f: čitljivo preko krajolika */
 .fuss a { color: inherit; }
 .fuss-recht { width: 100%; line-height: 1.9; }
 /* 105-01: pravne stranice (recht.ts) */
@@ -114,6 +114,8 @@ ${kopfCss}
 .recht table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.9rem; overflow-wrap: normal; }
 .recht th, .recht td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--linie); font-weight: 400; }
 .recht thead th { font-weight: 600; }
+/* 106-17 b: tablica do tri stupca (cjenik) stane na mobitel */
+@media (max-width: 560px) { .recht table:not(:has(tr > :nth-child(4))) { min-width: 0; font-size: 0.82rem; overflow-wrap: break-word; hyphens: auto; } .recht table:not(:has(tr > :nth-child(4))) :is(th, td) { padding-right: 6px; } }
 .recht .preis { font-weight: 700; }
 .recht-wahl { margin: 0 0 10px; }
 .recht-wahl summary { cursor: pointer; padding: 10px 0; }
@@ -130,6 +132,7 @@ ${kopfCss}
 .vt-feld > span { font-weight: 600; font-size: 0.92rem; }
 .vertrag input:not([type="radio"]):not([type="hidden"]), .vertrag select, .vertrag textarea { font: inherit; color: var(--tinte); background: var(--bg); border: 1px solid var(--linie); border-radius: 10px; padding: 10px 12px; width: 100%; }
 .vertrag .vt-wahl input[type="date"] { width: auto; }
+@media (max-width: 480px) { .vertrag .vt-wahl input[type="date"] { flex: 1 0 100%; width: 100%; } } /* 106-17 a: datum u svom redu */
 .vt-grund { display: none; margin-top: 6px; }
 .vertrag fieldset:has(input[value="ausserordentlich"]:checked) .vt-grund { display: flex; }
 .vertrag button.knopf { align-self: flex-start; font: inherit; font-weight: 700; cursor: pointer; }

@@ -115,6 +115,14 @@ const textSprache = () => UI.getStore() || SPRACHE;
  *  66-01: samo jezici s kvačicom (Übersetzung › Jezici u igri); ostali i dalje rade za tko ih već ima (kolačić). */
 export const sprachenListe = () => (MENUE ?? Object.keys(SPRACHEN)).filter((s) => s === "de-DE" || bekannt(s));
 export const uiJetzt = () => textSprache();
+// Sprint 106-03: izvorni nazivi jezika i zemalja iz baze (paket de-DE: eigen.sprache.<jezik>, eigen.land.<ZEMLJA>[_<jezik>] – slaže ih
+// ui_eigennamen iz jezici i land.*); Intl samo rezerva – preglednik i Worker nemaju nazive za sve jezike („Mazedonisch“, „AM“, „Irish“)
+const eigen = (k: string): string | undefined => {
+  const w = SPRACHEN["de-DE"]?.[k];
+  return typeof w === "string" ? w : undefined;
+};
+/** Naziv zemlje na jeziku te zemlje (Ελλάδα, Hrvatska); sprache = jezik u zemlji s više jezika (CH + fr-CH → Suisse). */
+export const landEigenName = (land: string, sprache?: string): string | undefined => (sprache && eigen(`eigen.land.${land}_${sprache}`)) || eigen(`eigen.land.${land}`);
 /** 81-07 (Kresimir 11. 12. 2026): izbornik jezika po ZEMLJI – isto kao web/lib/texte.ts sprachGruppen (zemlja s jednim jezikom = jedna
  *  stavka, zemlja s više jezika = skupina „Schweiz · Suisse · Svizzera“ sa stavkama sprachKurzName). (45-03f: prije po jeziku.) */
 export function sprachGruppen(liste: string[]): { titel: string; sprachen: string[] }[] {
@@ -126,6 +134,8 @@ export function sprachGruppen(liste: string[]): { titel: string; sprachen: strin
   const titel = (land: string, sprachen: string[]) => {
     if (sprachen.length === 1) return sprachName(sprachen[0]);
     const namen = sprachen.map((s) => {
+      const e = landEigenName(land, s);
+      if (e) return e;
       try {
         return new Intl.DisplayNames([intlCode(s)], { type: "region" }).of(land) ?? land;
       } catch {
@@ -138,6 +148,8 @@ export function sprachGruppen(liste: string[]): { titel: string; sprachen: strin
 }
 /** 81-07: naziv jezika bez zemlje na samom tom jeziku („Français“) – stavka unutar skupine zemlje (isto kao web/lib/texte.ts). */
 export function sprachKurzName(code: string): string {
+  const e = eigen(`eigen.sprache.${code}`);
+  if (e) return e.replace(/\s*\([^)]*\)$/, ""); // „Deutsch (Schweiz)“ → „Deutsch“
   if (SKUPINA[code]) return SKUPINA[code][1];
   let n = code.split("-")[0];
   try {
@@ -148,7 +160,7 @@ export function sprachKurzName(code: string): string {
 /** Naziv jezika na samom tom jeziku (isto kao web/lib/texte.ts sprachName). */
 export function sprachName(code: string): string {
   try {
-    return NAZIV[code] ?? new Intl.DisplayNames([intlCode(code)], { type: "language" }).of(code) ?? code;
+    return eigen(`eigen.sprache.${code}`) ?? NAZIV[code] ?? new Intl.DisplayNames([intlCode(code)], { type: "language" }).of(code) ?? code;
   } catch {
     return code;
   }
@@ -166,6 +178,28 @@ export const sprachKurz = (s: string) => KRATICA[s] ?? s.split("-")[0].toUpperCa
 export const intlCode = (s: string) => INTL[s] ?? s;
 export const intlSprache = () => intlCode(aktuelleSprache());
 export const aktuelleZone = () => ZONE;
+
+// Sprint 106-03: jezici za koje Chrome nema datume (piše ih na jeziku preglednika: „So., 27.12.“ u makedonskom) – nazivi dana i mjeseci iz
+// tekstova (format.*), brojevi po srodnom jeziku. Isto u web/lib/texte.ts i worker/src/texte.ts.
+const OHNE_INTL: Record<string, string> = { az: "tr-TR", bs: "hr-HR", ga: "en-GB", hy: "ru-RU", is: "de-DE", ka: "ru-RU", la: "it-IT", lb: "de-DE", mk: "de-DE", mt: "en-GB", sq: "de-DE" };
+/** Jezik za Intl.NumberFormat (brojevi, cijene). */
+export const intlZahl = () => OHNE_INTL[aktuelleSprache().split("-")[0]] ?? intlSprache();
+export function datumText(d: Date, o: Intl.DateTimeFormatOptions): string {
+  const l = aktuelleSprache().split("-")[0];
+  if (!(l in OHNE_INTL) || o.hour) return new Intl.DateTimeFormat(intlSprache(), o).format(d);
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: o.timeZone, weekday: "short", day: "numeric", month: "numeric", year: "numeric" }).formatToParts(d).map((x) => [x.type, x.value])
+  );
+  const iz = (k: TextKey, i: number) => t(k).split("|")[i] ?? "";
+  const mj = Number(p.month) - 1;
+  const godina = o.year ? (o.year === "2-digit" ? p.year.slice(2) : p.year) : "";
+  const crta = l === "ga" || l === "mt" ? "/" : ".";
+  let s: string;
+  if (o.month === "long" || o.month === "short") s = o.day ? `${p.day}${["is", "lb", "bs"].includes(l) ? "." : ""} ${iz("format.monate_datum", mj)} ${godina}` : `${iz("format.monate", mj)} ${godina}`;
+  else s = [p.day, p.month, godina].filter(Boolean).join(crta) + (crta === "." && !godina ? "." : "");
+  const w = o.weekday ? iz(o.weekday === "long" ? "format.tage_lang" : "format.tage_kurz", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(p.weekday)) : "";
+  return (w ? `${w}, ` : "") + s.trim();
+}
 
 function wert(key: string): Wert | undefined {
   const pseudo = textSprache() === PSEUDO;
