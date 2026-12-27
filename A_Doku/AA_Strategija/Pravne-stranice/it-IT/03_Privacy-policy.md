@@ -44,7 +44,7 @@ Ci avvaliamo di fornitori di servizi che trattano i dati per nostro conto:
 
 | Fornitore | Compito | Luogo |
 |---|---|---|
-| Supabase | Banca dati, accesso, funzioni server | Banca dati a Francoforte, Germania; società madre statunitense |
+| Supabase | Banca dati, accesso, funzioni server | Banca dati a Francoforte, Germania; società con sede a Singapore |
 | Cloudflare | Distribuzione del sito web, protezione dagli attacchi | Rete mondiale; società statunitense |
 | Scaleway | Invio dei codici di accesso e di altre email necessarie | Francia |
 | Zoho | La nostra casella di posta | Centro dati nell'UE |

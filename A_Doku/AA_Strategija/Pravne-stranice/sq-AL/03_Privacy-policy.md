@@ -44,7 +44,7 @@ Përdorim ofrues shërbimesh që përpunojnë të dhëna për ne:
 
 | Ofruesi | Detyra | Vendi |
 |---|---|---|
-| Supabase | Baza e të dhënave, identifikimi, funksionet e serverit | Baza e të dhënave në Frankfurt, Gjermani; shoqëria mëmë në SHBA |
+| Supabase | Baza e të dhënave, identifikimi, funksionet e serverit | Baza e të dhënave në Frankfurt, Gjermani; shoqëri me seli në Singapor |
 | Cloudflare | Shpërndarja e faqes së internetit, mbrojtja nga sulmet | Rrjet mbarëbotëror; kompani nga SHBA |
 | Scaleway | Dërgimi i kodeve të identifikimit dhe i emaileve të tjera të nevojshme | Francë |
 | Zoho | Kutia jonë postare | Qendër të dhënash në BE |

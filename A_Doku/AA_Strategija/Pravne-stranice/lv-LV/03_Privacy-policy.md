@@ -44,7 +44,7 @@ Mēs izmantojam pakalpojumu sniedzējus, kas apstrādā datus mūsu vārdā:
 
 | Pakalpojumu sniedzējs | Uzdevums | Vieta |
 |---|---|---|
-| Supabase | Datubāze, pierakstīšanās, servera funkcijas | Datubāze Frankfurtē, Vācijā; mātesuzņēmums ASV |
+| Supabase | Datubāze, pierakstīšanās, servera funkcijas | Datubāze Frankfurtē, Vācijā; Singapūras uzņēmums |
 | Cloudflare | Tīmekļa vietnes piegāde, aizsardzība pret uzbrukumiem | Visas pasaules tīkls; ASV uzņēmums |
 | Scaleway | Pierakstīšanās kodu un citu nepieciešamo e-pastu sūtīšana | Francija |
 | Zoho | Mūsu pastkaste | ES datu centrs |

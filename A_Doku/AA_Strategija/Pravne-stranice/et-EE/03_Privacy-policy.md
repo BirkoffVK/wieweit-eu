@@ -44,7 +44,7 @@ Kasutame teenusepakkujaid, kes töötlevad andmeid meie nimel:
 
 | Teenusepakkuja | Ülesanne | Koht |
 |---|---|---|
-| Supabase | Andmebaas, sisselogimine, serverifunktsioonid | Andmebaas Frankfurdis, Saksamaal; emaettevõte USA-s |
+| Supabase | Andmebaas, sisselogimine, serverifunktsioonid | Andmebaas Frankfurdis, Saksamaal; Singapuris asuv ettevõte |
 | Cloudflare | Veebisaidi edastamine, kaitse rünnakute eest | Ülemaailmne võrk; USA ettevõte |
 | Scaleway | Sisselogimiskoodide ja muude vajalike e-kirjade saatmine | Prantsusmaa |
 | Zoho | Meie postkast | Andmekeskus EL-is |

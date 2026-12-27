@@ -44,7 +44,7 @@ Uporabljamo ponudnike storitev, ki obdelujejo podatke za nas:
 
 | Ponudnik | Naloga | Kraj |
 |---|---|---|
-| Supabase | Zbirka podatkov, prijava, strežniške funkcije | Zbirka podatkov v Frankfurtu v Nemčiji; matična družba v ZDA |
+| Supabase | Zbirka podatkov, prijava, strežniške funkcije | Zbirka podatkov v Frankfurtu v Nemčiji; družba s sedežem v Singapurju |
 | Cloudflare | Dostava spletnega mesta, zaščita pred napadi | Svetovno omrežje; družba iz ZDA |
 | Scaleway | Pošiljanje prijavnih kod in drugih potrebnih e-poštnih sporočil | Francija |
 | Zoho | Naš e-poštni predal | Podatkovno središče v EU |

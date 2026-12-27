@@ -44,7 +44,7 @@ Využíváme poskytovatele služeb, kteří pro nás údaje zpracovávají:
 
 | Poskytovatel | Úkol | Místo |
 |---|---|---|
-| Supabase | Databáze, přihlašování, serverové funkce | Databáze ve Frankfurtu v Německu; mateřská společnost v USA |
+| Supabase | Databáze, přihlašování, serverové funkce | Databáze ve Frankfurtu v Německu; společnost se sídlem v Singapuru |
 | Cloudflare | Doručování webových stránek, ochrana před útoky | Celosvětová síť; americká společnost |
 | Scaleway | Zasílání přihlašovacích kódů a dalších nezbytných e-mailů | Francie |
 | Zoho | Naše e-mailová schránka | Datové centrum v EU |

@@ -44,7 +44,7 @@ Usamos prestadores de serviços que tratam dados para nós:
 
 | Prestador | Tarefa | Local |
 |---|---|---|
-| Supabase | Banco de dados, login, funções de servidor | Banco de dados em Frankfurt, Alemanha; matriz nos EUA |
+| Supabase | Banco de dados, login, funções de servidor | Banco de dados em Frankfurt, Alemanha; empresa com sede em Singapura |
 | Cloudflare | Entrega do site, proteção contra ataques | Rede mundial; empresa dos EUA |
 | Scaleway | Envio de códigos de login e de outros e-mails necessários | França |
 | Zoho | Nossa caixa de correio | Data center na UE |

@@ -44,7 +44,7 @@ Folosim furnizori de servicii care prelucrează date pentru noi:
 
 | Furnizor | Sarcină | Loc |
 |---|---|---|
-| Supabase | Bază de date, autentificare, funcții de server | Baza de date în Frankfurt, Germania; societate-mamă din SUA |
+| Supabase | Bază de date, autentificare, funcții de server | Baza de date în Frankfurt, Germania; societate cu sediul în Singapore |
 | Cloudflare | Livrarea site-ului, protecție împotriva atacurilor | Rețea mondială; societate din SUA |
 | Scaleway | Trimiterea codurilor de autentificare și a altor e-mailuri necesare | Franța |
 | Zoho | Căsuța noastră de e-mail | Centru de date în UE |

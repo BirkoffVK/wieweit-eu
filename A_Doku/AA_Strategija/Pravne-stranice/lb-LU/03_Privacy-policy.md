@@ -44,7 +44,7 @@ Mir benotzen Déngschtleeschter, déi Daten an eisem Optrag veraarbechten:
 
 | Ubidder | Aufgab | Plaz |
 |---|---|---|
-| Supabase | Datebank, Umeldung, Serverfunktiounen | Datebank zu Frankfurt, Däitschland; Mammegesellschaft an den USA |
+| Supabase | Datebank, Umeldung, Serverfunktiounen | Datebank zu Frankfurt, Däitschland; Firma mat Sëtz zu Singapur |
 | Cloudflare | Liwwere vun der Websäit, Schutz virun Ugrëff | Weltwäit Netzwierk; US-Firma |
 | Scaleway | Schécke vu Codes fir d'Umeldung an aneren néidegen E-Mailen | Frankräich |
 | Zoho | Eis Mailbox | Rechenzentrum an der EU |

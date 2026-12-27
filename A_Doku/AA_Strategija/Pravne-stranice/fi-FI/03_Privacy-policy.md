@@ -44,7 +44,7 @@ Käytämme palveluntarjoajia, jotka käsittelevät tietoja puolestamme:
 
 | Palveluntarjoaja | Tehtävä | Paikka |
 |---|---|---|
-| Supabase | Tietokanta, kirjautuminen, palvelintoiminnot | Tietokanta Frankfurtissa, Saksassa; yhdysvaltalainen emoyhtiö |
+| Supabase | Tietokanta, kirjautuminen, palvelintoiminnot | Tietokanta Frankfurtissa, Saksassa; singaporelainen yhtiö |
 | Cloudflare | Verkkosivuston toimittaminen, suojaus hyökkäyksiltä | Maailmanlaajuinen verkko; yhdysvaltalainen yhtiö |
 | Scaleway | Kirjautumiskoodien ja muiden välttämättömien sähköpostien lähettäminen | Ranska |
 | Zoho | Postilaatikkomme | Tietokeskus EU:ssa |

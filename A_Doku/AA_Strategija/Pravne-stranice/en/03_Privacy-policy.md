@@ -44,7 +44,7 @@ We use service providers that process data for us:
 
 | Provider | Task | Place |
 |---|---|---|
-| Supabase | Database, sign-in, server functions | Database in Frankfurt, Germany; US parent company |
+| Supabase | Database, sign-in, server functions | Database in Frankfurt, Germany; company based in Singapore |
 | Cloudflare | Delivering the website, protection from attacks | Worldwide network; US company |
 | Scaleway | Sending sign-in codes and other necessary emails | France |
 | Zoho | Our mailbox | EU data centre |

@@ -48,6 +48,23 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - **Apple (24. 12. 2026):** gumb „Mit Apple anmelden“ ispod Googleova, isti tok (`oauthStarten("apple")`), vidi se i u preglednicima unutar aplikacija. Services ID `com.wieweit.web`, App ID `com.wieweit.quiz`; tajna u Supabaseu vrijedi 6 mjeseci – nova: `node tools/apple/tajna.mjs` (ključ .p8 izvan repozitorija). Znak: samo službene, nepromijenjene datoteke `public/anmelden/apple-logo-white.svg` i `apple-logo-black.svg` (iz Appleova paketa „Logo-Sign-in-with-Apple“: „Left White / Black Logo Medium“, znak za gumbe s tekstom), nikad crtež. Gumb po Appleovim pravilima: crn (u tamnoj temi bijel), sistemski font, visina 44 px uz slova 19 px (233 %), znak visok kao gumb.
 - Detalji i testna lista: `A_Doku/AC_Sprint/Done/25-0_Sprint_Prijava_Google_Apple.md` (Apple dio → `AC_Sprint/ZZ_kasnije/43_Sprint_Prijava_Apple.md`).
 
+## Još jedan način prijave i spajanje dvaju računa (26. 12. 2026, plan izdanja C5b)
+- **Povod:** tko se prijavi Appleom i sakrije adresu, a kasnije kodom ili Googleom na pravu adresu, dobije dva računa. Skrivena Appleova adresa
+  (`…@privaterelay.appleid.com`) se ne prikazuje: piše „Angemeldet mit Apple (E-Mail verborgen)“ (`Konto.verborgen`).
+- **Dodaj način prijave** (Fahrgast → Konto, prijavljeni račun): gumbi Google / Apple za ono što račun još nema (`oauthZusatz` → `linkIdentity`;
+  isti službeni gumbi i tekstovi kao pri prijavi) i, samo uz skrivenu adresu, polje za e-poštu s kodom (`emailZusatzSenden` / `emailZusatzBestaetigen`
+  → `updateUser` + `email_change`). U Supabaseu mora biti **isključen „Secure email change“** (inače traži i kod sa stare, skrivene adrese).
+- **Spoji dva računa:** ako taj Google / Apple / adresa već ima svoj račun, igra pita „Beide zusammenlegen?“. Igrač drugi račun dokazuje prijavom
+  na njega (Google / Apple: još jedan odlazak pružatelju, `kontenStarten`; e-pošta: kod u zasebnom klijentu, `kontenCodeSenden`). **Ostaje račun
+  s kojeg je krenuo**, drugi se briše. Edge `fahrt` radnja `konten_verbinden { anderes_token, bleibt }` → baza `konto_merge(p_weg, p_bleibt)`
+  (jedna transakcija) → `deleteUser(weg)` → po potrebi nova adresa → `fortschritt_sicher`.
+- **Što prelazi:** pretplata i obitelj, vožnje (isti dan: ranija ostaje službena), lige, dueli, Učenje, uvjeti, favoriti, kupljene i zamijenjene
+  vozne karte, osvojene razine Erfolga, zabrana, Google / Apple kao način prijave (`auth.identities`). Profil i rang duela: vrijedi račun koji
+  ostaje, prazno se dopuni. Adresa računa koji ostaje mijenja se samo kad je njegova skrivena, ili kad se kodom prijavljivao samo drugi račun.
+- **Odbija se** (`zwei_abos`, tekst `server.zwei_abos`): oba računa imaju aktivnu pretplatu ili su u obitelji – tada spaja Kresimir ručno
+  (`select public.konto_merge(weg, bleibt)` nakon što jedna pretplata završi, zatim brisanje računa `weg` u Supabaseu). Admin-račun se ne spaja.
+- Gost → račun ide i dalje starim putem (`zusammenfuehren`); novi put traži dva prava računa.
+
 ## Duell (Sprint 19, odluke Kresimira 20. i 22. 11. 2026)
 - Igraju i gosti (odluka 23. 11. 2026, prekidač `duell_konst()->'gaeste'`; gost → račun zadržava duele).
 - **Tok (odluka 23. 11. 2026):** izazivač odmah igra cijeli duel (5 rundi × 3 pitanja, sam bira područja), protivnik dobiva
@@ -74,7 +91,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   `admin_bp_setzen`; „Alle neu berechnen“ ukinut 29. 11. 2026). `content/erfolge.yaml` je samo početno punjenje
   (`npm run supabase:erfolge` dodaje nove, `-- --ueberschreiben` prepiše). Nazivi Erfolga nisu u datoteci jezika.
   **Po jeziku (44-09, O3):** osnova (de-DE) u `erfolg_familien`, prijevodi u `erfolg_texte` (prazno = osnova); tekst uvijek preko
-  `erfolg_text(familie, jezik, polje)` – igrač na svom jeziku sučelja (`ui_sprache_von`), javna stranica na jeziku zahtjeva (`erfolge_oeffentlich(p_sprache)`),
+  `erfolg_text(familie, jezik, polje)` – igrač na svom jeziku sučelja (`ui_sprache_von`; bez izbora jezik nacionalne igre, ne Europe – 106-17), javna stranica na jeziku zahtjeva (`erfolge_oeffentlich(p_sprache)`),
   admin uređuje po izabranom jeziku (`admin_erfolg_setzen` s `sprache`).
 - **Guthaben** = zarađeno − zamijenjeno (`bahnpunkte_tausch`); `bahnpunkte_tauschen(art, anzahl)`: 200 = 1 Fahrschein,
   500 = 1 Gruppenfahrschein (`fahrscheine.grund = 'tausch'`, vrijede kao besplatne: rok i zaliha). Greške `bp:xxx` → `erfolge.fehler_xxx`.

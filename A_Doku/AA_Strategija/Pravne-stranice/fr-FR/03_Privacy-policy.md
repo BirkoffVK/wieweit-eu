@@ -44,7 +44,7 @@ Nous faisons appel à des prestataires de services qui traitent des données pou
 
 | Prestataire | Tâche | Lieu |
 |---|---|---|
-| Supabase | Base de données, connexion, fonctions serveur | Base de données à Francfort, Allemagne ; société mère aux États-Unis |
+| Supabase | Base de données, connexion, fonctions serveur | Base de données à Francfort, Allemagne ; société établie à Singapour |
 | Cloudflare | Mise à disposition du site web, protection contre les attaques | Réseau mondial ; société américaine |
 | Scaleway | Envoi des codes de connexion et des autres e-mails nécessaires | France |
 | Zoho | Notre boîte e-mail | Centre de données dans l'UE |

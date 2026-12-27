@@ -44,7 +44,7 @@ Vi anlitar tjänsteleverantörer som behandlar uppgifter för vår räkning:
 
 | Leverantör | Uppgift | Plats |
 |---|---|---|
-| Supabase | Databas, inloggning, serverfunktioner | Databas i Frankfurt, Tyskland; moderbolag i USA |
+| Supabase | Databas, inloggning, serverfunktioner | Databas i Frankfurt, Tyskland; företag med säte i Singapore |
 | Cloudflare | Leverans av webbplatsen, skydd mot angrepp | Världsomspännande nätverk; amerikanskt företag |
 | Scaleway | Utskick av inloggningskoder och andra nödvändiga e-postmeddelanden | Frankrike |
 | Zoho | Vår e-postbrevlåda | Datacenter i EU |

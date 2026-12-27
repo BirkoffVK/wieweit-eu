@@ -44,7 +44,7 @@ Wir setzen Dienstleister ein, die Daten in unserem Auftrag verarbeiten:
 
 | Anbieter | Aufgabe | Ort |
 |---|---|---|
-| Supabase | Datenbank, Anmeldung, Serverfunktionen | Datenbank in Frankfurt, Deutschland; US-Mutterunternehmen |
+| Supabase | Datenbank, Anmeldung, Serverfunktionen | Datenbank in Frankfurt, Deutschland; Unternehmen mit Sitz in Singapur |
 | Cloudflare | Auslieferung der Website, Schutz vor Angriffen | Weltweites Netzwerk; US-Unternehmen |
 | Scaleway | Versand von Anmeldecodes und anderen notwendigen E-Mails | Frankreich |
 | Zoho | Unser E-Mail-Postfach | Rechenzentrum in der EU |

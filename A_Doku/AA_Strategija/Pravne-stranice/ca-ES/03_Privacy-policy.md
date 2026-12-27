@@ -44,7 +44,7 @@ Fem servir proveïdors de serveis que tracten dades per a nosaltres:
 
 | Proveïdor | Tasca | Lloc |
 |---|---|---|
-| Supabase | Base de dades, inici de sessió, funcions de servidor | Base de dades a Frankfurt, Alemanya; empresa matriu dels EUA |
+| Supabase | Base de dades, inici de sessió, funcions de servidor | Base de dades a Frankfurt, Alemanya; empresa amb seu a Singapur |
 | Cloudflare | Lliurament del lloc web, protecció contra atacs | Xarxa mundial; empresa dels EUA |
 | Scaleway | Enviament de codis d'inici de sessió i altres correus electrònics necessaris | França |
 | Zoho | La nostra bústia de correu | Centre de dades de la UE |

@@ -31,6 +31,8 @@ kroz veliku tablicu ide s diska i istiskuje iz memorije podatke igrača. Prostor
 - **Teške admin funkcije s `pg_advisory_xact_lock`** (dvije iste se ne vrte istodobno); igrači nikad ne čekaju na takvo zaključavanje.
 - Nova ili promijenjena funkcija nad velikim tablicama: prije predaje `EXPLAIN (ANALYZE)` za jedan izvor; ako se pojavi milijunski međurezultat
   ili sort na disk, prepisati redoslijed spoja. Potrošnja: `extensions.pg_stat_statements` (samo čitanje).
+- **Stranica admina pri otvaranju ne broji** (Sprint 107): brojke su iz snimke `admin_stanje` (vrste `izvor`, `weiche`, `pitanja`), uz njih piše starost,
+  a gumb broji dio po dio (izvor × jezik). Ima li sadržaja uopće pita se s `exists` preko indeksa.
 - Plan i mjerenja: `../A_Doku/AC_Sprint/Sprint-98/98_Sprint_Zdravlje_baze_admin_funkcije.md`.
 
 ## Pravila

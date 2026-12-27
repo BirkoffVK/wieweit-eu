@@ -44,7 +44,7 @@ Nużaw fornituri ta' servizzi li jipproċessaw data għalina:
 
 | Fornitur | Kompitu | Post |
 |---|---|---|
-| Supabase | Bażi ta' data, dħul, funzjonijiet tas-server | Bażi ta' data fi Frankfurt, il-Ġermanja; kumpanija omm Amerikana |
+| Supabase | Bażi ta' data, dħul, funzjonijiet tas-server | Bażi ta' data fi Frankfurt, il-Ġermanja; kumpanija bbażata f'Singapor |
 | Cloudflare | It-twassil tas-sit web, protezzjoni minn attakki | Netwerk dinji; kumpanija Amerikana |
 | Scaleway | Il-bgħit ta' kodiċijiet tad-dħul u ta' emails meħtieġa oħra | Franza |
 | Zoho | Il-kaxxa postali elettronika tagħna | Ċentru tad-data fl-UE |

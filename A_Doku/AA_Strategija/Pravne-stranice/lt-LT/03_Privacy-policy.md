@@ -44,7 +44,7 @@ Naudojamės paslaugų teikėjais, kurie tvarko duomenis mūsų vardu:
 
 | Teikėjas | Užduotis | Vieta |
 |---|---|---|
-| Supabase | Duomenų bazė, prisijungimas, serverio funkcijos | Duomenų bazė Frankfurte, Vokietijoje; patronuojančioji bendrovė JAV |
+| Supabase | Duomenų bazė, prisijungimas, serverio funkcijos | Duomenų bazė Frankfurte, Vokietijoje; Singapūro bendrovė |
 | Cloudflare | Svetainės pateikimas, apsauga nuo atakų | Pasaulinis tinklas; JAV bendrovė |
 | Scaleway | Prisijungimo kodų ir kitų būtinų el. laiškų siuntimas | Prancūzija |
 | Zoho | Mūsų pašto dėžutė | Duomenų centras ES |

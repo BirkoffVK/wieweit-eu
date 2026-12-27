@@ -28,6 +28,7 @@ Test za nacionalno: bi li Nijemac, Francuz ili Amerikanac dao iste odgovore? Ako
 ## Teme i ponavljanje
 
 - Teme dolaze iz `B_App/content/izdanja/banka/banka_<razina>.tsv`; iskorištene su u `iskoristeno.tsv`. Kad banka presuši u nekom području, **prvo dopiši nove teme u banku**, pa piši.
+- Vlastite teme za slaba područja: `tools/izdanje/teme/nac_izvan_europe.txt` + `teme_dopuna.py <ISO>`, zatim `pisanje --pod dopuna`. Ime mape mora početi s „dopuna“, inače alat piše sva područja. Prepoznatljive teme (igrači, premijeri, parkovi, jela) prolaze puno bolje od općih.
 - Registar `B_App/content/izdanja/registar/<igra>.tsv` drži sve što igra već ima. Mora biti svjež prije pisanja.
 - Tri mreže: postojeća pitanja u upitu, skripta `provjera` (preklapanje odgovora), Sonnet pregled.
 

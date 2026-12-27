@@ -44,7 +44,7 @@ Við notum þjónustuveitendur sem vinna gögn fyrir okkur:
 
 | Þjónustuveitandi | Verkefni | Staðsetning |
 |---|---|---|
-| Supabase | Gagnagrunnur, innskráning, netþjónsaðgerðir | Gagnagrunnur í Frankfurt, Þýskalandi; bandarískt móðurfélag |
+| Supabase | Gagnagrunnur, innskráning, netþjónsaðgerðir | Gagnagrunnur í Frankfurt, Þýskalandi; fyrirtæki með aðsetur í Singapúr |
 | Cloudflare | Afhending vefsíðunnar, vörn gegn árásum | Net um allan heim; bandarískt fyrirtæki |
 | Scaleway | Sending innskráningarkóða og annarra nauðsynlegra tölvupósta | Frakkland |
 | Zoho | Pósthólfið okkar | Gagnaver í ESB |

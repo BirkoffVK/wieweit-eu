@@ -44,7 +44,7 @@ Koristimo pružaoce usluga koji obrađuju podatke za nas:
 
 | Pružalac | Zadatak | Mesto |
 |---|---|---|
-| Supabase | Baza podataka, prijava, serverske funkcije | Baza podataka u Frankfurtu, Nemačka; matična kompanija u SAD |
+| Supabase | Baza podataka, prijava, serverske funkcije | Baza podataka u Frankfurtu, Nemačka; kompanija sa sedištem u Singapuru |
 | Cloudflare | Isporuka veb-sajta, zaštita od napada | Svetska mreža; kompanija iz SAD |
 | Scaleway | Slanje kodova za prijavu i drugih neophodnih poruka e-pošte | Francuska |
 | Zoho | Naše poštansko sanduče | Data centar u EU |

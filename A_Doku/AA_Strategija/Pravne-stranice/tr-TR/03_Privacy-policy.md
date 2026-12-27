@@ -44,7 +44,7 @@ Verileri bizim adımıza işleyen hizmet sağlayıcılar kullanıyoruz:
 
 | Sağlayıcı | Görev | Yer |
 |---|---|---|
-| Supabase | Veritabanı, giriş, sunucu işlevleri | Veritabanı Frankfurt, Almanya'da; ana şirket ABD'de |
+| Supabase | Veritabanı, giriş, sunucu işlevleri | Veritabanı Frankfurt, Almanya'da; şirket merkezi Singapur'da |
 | Cloudflare | İnternet sitesinin sunulması, saldırılara karşı koruma | Dünya çapında ağ; ABD şirketi |
 | Scaleway | Giriş kodlarının ve diğer gerekli e-postaların gönderilmesi | Fransa |
 | Zoho | Posta kutumuz | AB veri merkezi |

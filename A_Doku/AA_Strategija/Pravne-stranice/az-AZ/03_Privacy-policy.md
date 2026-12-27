@@ -44,7 +44,7 @@ Bizim üçün məlumat emal edən xidmət provayderlərindən istifadə edirik:
 
 | Provayder | Vəzifə | Yer |
 |---|---|---|
-| Supabase | Verilənlər bazası, giriş, server funksiyaları | Verilənlər bazası Almaniyanın Frankfurt şəhərindədir; baş şirkət ABŞ-dadır |
+| Supabase | Verilənlər bazası, giriş, server funksiyaları | Verilənlər bazası Almaniyanın Frankfurt şəhərindədir; şirkət Sinqapurda yerləşir |
 | Cloudflare | Saytın çatdırılması, hücumlardan qorunma | Dünya üzrə şəbəkə; ABŞ şirkəti |
 | Scaleway | Giriş kodlarının və digər zəruri e-poçtların göndərilməsi | Fransa |
 | Zoho | Poçt qutumuz | Aİ-dəki məlumat mərkəzi |

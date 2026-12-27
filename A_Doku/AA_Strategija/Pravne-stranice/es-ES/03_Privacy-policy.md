@@ -44,7 +44,7 @@ Utilizamos proveedores de servicios que tratan datos por nuestra cuenta:
 
 | Proveedor | Función | Lugar |
 |---|---|---|
-| Supabase | Base de datos, inicio de sesión, funciones de servidor | Base de datos en Fráncfort, Alemania; empresa matriz estadounidense |
+| Supabase | Base de datos, inicio de sesión, funciones de servidor | Base de datos en Fráncfort, Alemania; empresa con sede en Singapur |
 | Cloudflare | Distribución del sitio web, protección contra ataques | Red mundial; empresa estadounidense |
 | Scaleway | Envío de códigos de inicio de sesión y otros correos necesarios | Francia |
 | Zoho | Nuestro buzón de correo | Centro de datos en la UE |

@@ -44,7 +44,7 @@ Utimur praebitoribus servitiorum qui data pro nobis tractant:
 
 | Praebitor | Munus | Locus |
 |---|---|---|
-| Supabase | Thesaurus datorum, intratio, functiones servitoris | Thesaurus datorum Francofurti, in Germania; societas mater Americana |
+| Supabase | Thesaurus datorum, intratio, functiones servitoris | Thesaurus datorum Francofurti, in Germania; societas sedem Singapurae habens |
 | Cloudflare | Situs interretialis distribuendus, tutela ab impetibus | Rete orbis terrarum; societas Americana |
 | Scaleway | Codices intrationis et alii nuntii electronici necessarii mittendi | Francogallia |
 | Zoho | Arca nostra epistularum electronicarum | Centrum datorum in Unione Europaea |

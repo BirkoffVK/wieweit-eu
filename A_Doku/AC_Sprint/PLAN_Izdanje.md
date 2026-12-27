@@ -8,9 +8,10 @@ Tko: **K** = Kresimir · **C** = Claude (ova sesija) · **VS** = sesija u VS Cod
 - [x] A2 Prijevod na 36 jezika igre, s neovisnom provjerom svakog jezika (zasebna sesija, 24. 12.: 36 mapa × 5 datoteka, struktura 0 razlika, 738 nalaza provjere, 735 uneseno; dvojbena mjesta, varijante i primjedbe na en / de / hr u `Pravne-stranice/PRIJEVODI_izvjestaj.md`) – C
 - [x] A3 Nacrti svih 39 jezika u bazu (`tools/recht/nacrti.mjs`, dodati 36 mapa u `JEZICI`); tekstovi su spremni od 24. 12. – VS
 - [x] A4 Pregled u adminu i objava stranica – K (objavljeno 25. 12., provjereno na webu)
-- [ ] A5 Ugovori o obradi podataka sklopljeni i spremljeni: Supabase, Cloudflare, Scaleway, Zoho – K
+- [~] A5 Ugovori o obradi podataka sklopljeni i spremljeni: Supabase, Cloudflare, Scaleway, Zoho – K (26. 12.: Scaleway, Cloudflare i Supabase spremljeni u `A_Doku/AA_Strategija/Ugovori-obrada/`, vrijede prihvaćanjem uvjeta, bez potpisa; Zoho: zahtjev predan, čeka odobrenje i potpis kroz Zoho Sign na kontakt@wieweit.com, zatim provjeriti je li obuhvaćena organizacija Zoho Maila)
 - [x] A6 Rok čuvanja podataka o plaćanju: riješeno (Krešimir 25. 12.: čuva sve dokumente; pitanje se vraća tek krajem 2029., vidi H6)
 - [x] A7 Ime je Krešimir Gotovac; u Impressumu, uvjetima i zaštiti podataka ispravljeno 25. 12. (39 jezika)
+- [x] A8 Zaštita podataka, redak Supabase: ugovorna strana je Supabase Pte. Ltd. (Singapur), pa „društvo sa sjedištem u Singapuru“ umjesto „matično društvo iz SAD-a“; 26. 12. ispravljeno u datotekama svih 39 jezika (struktura 0 razlika) i u bazi u verziji 1 (`Done/20261226100000_recht_supabase_singapur.sql`, 39 tekstova, provjereno na test.wieweit.com/privacy/) – C
 
 ## B. Igra radi ono što piše (Sprint 105)
 - [x] B1 105-01 stranice i 105-02 pretplata i povrat: kod gotov, SQL izveden; čeka objavu
@@ -32,7 +33,7 @@ Tko: **K** = Kresimir · **C** = Claude (ova sesija) · **VS** = sesija u VS Cod
 - [x] C3 Domena `mail.wieweit.com` i adresa `noreply@mail.wieweit.com` prijavljene Appleu 24. 12. 2026. (SPF potvrđen)
 - [x] C4 Službeni Appleov znak: Kresimir preuzeo paket 24. 12., u igri nepromijenjene datoteke `public/anmelden/apple-logo-white.svg` i `apple-logo-black.svg`
 - [x] C5 Gumb „Mit Apple anmelden“ objavljen, prijevodi u bazi; **prijava radi (Kresimir 24. 12. 2026)**
-- [ ] C5b Povezivanje računa kad igrač sakrije adresu (Apple pa kod ili Google = dva računa) – C
+- [~] C5b Povezivanje računa kad igrač sakrije adresu (Apple pa kod ili Google = dva računa) – C. 26. 12. napisano oboje (opis: `B_App/pravila/igraci.md`, „Još jedan način prijave i spajanje dvaju računa“): 1) prijavljeni račun dodaje Google / Apple ili, uz skrivenu adresu, e-poštu (`web/lib/server.ts`, `web/components/Konto.tsx`); 2) spajanje dvaju računa (`supabase/migrations/Done/20261226110000_konto_merge.sql` – funkcija `konto_merge` je u bazi od 26. 12., poziva je samo `service_role`; radnja `konten_verbinden` u `supabase/functions/fahrt/index.ts`); šest novih tekstova na 39 jezika (`Done/20261226110100_konto_merge_texte.sql`, u bazi od 26. 12.: 234 retka, provjereno). Provjera tipova prolazi; dvije probe u bazi (poništene transakcije): par s pretplatom na oba računa odbijen (`konto:zwei_abos`); par s jednom pretplatom spojen bez greške (15 vožnji prešlo, 16 na računu koji ostaje, oba načina prijave preseljena, adresa se ne mijenja); brisanje drugog računa i tok u igri nisu isprobani. „Secure email change“ u Supabaseu isključen (Krešimir 26. 12.). Igra, Worker i funkcija `fahrt` objavljeni (Krešimir 26. 12.). **Ostaje:** proba s dva računa (C7) – K
 - [ ] C6 Podsjetnik za obnovu tajne svakih 6 mjeseci (prva do 8. 6. 2027.) – C
 - [~] C7 Proba: prijava radi na računalu i na iPhoneu (Kresimir 24. 12.); 25. 12. isprobano sve osim skrivene adrese – K
 
@@ -40,7 +41,7 @@ Tko: **K** = Kresimir · **C** = Claude (ova sesija) · **VS** = sesija u VS Cod
 - [x] D1 Family cijene unesene; gumbi čitaju cijenu iz Paddlea („+ tax“ za SAD i Kanadu) – kod čeka objavu
 - [x] D2 Probna kupnja Family u Sandboxu (104-07) – K (25. 12.: u Paddleu ispitano sve osim Live)
 - [x] D3 Obavijesti `adjustment.created` i `adjustment.updated` u Paddleu, proba povrata u Sandboxu (uz 105-02) – K
-- [ ] D4 Paddle Live: proizvodi, cijene, ključ (`customer.read`, `subscription.read`, `subscription.write`, `transaction.read`), webhook (svi `subscription.*`, `transaction.completed`, `adjustment.created`, `adjustment.updated`; iz Sandboxa se ne prenosi); provjera domene traži objavljene pravne stranice na wieweit.com – K uz C
+- [x] D4 Paddle Live – **radi (Krešimir 26. 12.)**; ranije istog dana: račun i domena test.wieweit.com odobreni, podaci za isplatu predani, proizvodi Solo i Family s 4 cijene stvoreni (`tools/paddle/cijene.mjs`; Solo `pri_01mas0vsr5jnxm9p8hz1yv8yyc` / `pri_01mas0vswtz8ebt129j8n8h28t`, Family `pri_01mas0vt1acwaqqr091mb6q67e` / `pri_01mas0vt62v1dsftw9abmcn10f`, mjesečno / godišnje). Ostaje: Family cijene u bazu, wieweit.com prijaviti, ključ (`customer.read`, `subscription.read`, `subscription.write`, `transaction.read`), webhook (svi `subscription.*`, `transaction.completed`, `adjustment.created`, `adjustment.updated`; iz Sandboxa se ne prenosi); provjera domene traži objavljene pravne stranice na wieweit.com – K uz C
 - [ ] D5 Odluka o paketu karata (jednokratna kupnja): ostaje isključen ili se dopunjuju uvjeti i povrat – K
 
 ## E. Domena i tehnika

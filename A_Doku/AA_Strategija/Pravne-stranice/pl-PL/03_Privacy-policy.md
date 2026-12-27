@@ -44,7 +44,7 @@ Korzystamy z usługodawców, którzy przetwarzają dane w naszym imieniu:
 
 | Dostawca | Zadanie | Miejsce |
 |---|---|---|
-| Supabase | Baza danych, logowanie, funkcje serwerowe | Baza danych we Frankfurcie w Niemczech; spółka dominująca z USA |
+| Supabase | Baza danych, logowanie, funkcje serwerowe | Baza danych we Frankfurcie w Niemczech; spółka z siedzibą w Singapurze |
 | Cloudflare | Dostarczanie witryny, ochrona przed atakami | Sieć ogólnoświatowa; firma z USA |
 | Scaleway | Wysyłanie kodów logowania i innych niezbędnych wiadomości e-mail | Francja |
 | Zoho | Nasza skrzynka pocztowa | Centrum danych w UE |

@@ -535,3 +535,9 @@ Engleski izvor zaključen nakon potpunog pregleda objašnjenja (623 ispravljena,
 - **U tijeku:** hu, ro, bg, el. **Pripremljeni:** tr, uk, ru, da, sv, nb, fi, is, ga, mt, lb, et, lv, lt, az, hy, ka, mk, sq. **Na kraju prilagodbom:** sr, bs (hr), at, chd (de), chf (fr), chi (it), us, au, cae (en).
 - **Izvor se popravlja usput** iz nalaza svakog jezika; popis svih promjena: `prijevod/kasne_izmjene.txt` (22. 12.: 123 pitanja). Prije upisa svaki gotov jezik mora proći **zadnji krug** po `upute/duel_kasne_izmjene.md`.
 - Nakon toga SQL (en-GB + jezici, `weiche`, `weiche_grund`, status izdanja), pokreće Kresimir. Zatim IR duel i nacionalni dio.
+
+## IR i nacionalna izvan Europe (27. 12. 2026.)
+- **IR, 11 regija** (US 6, CA 3, AU 2), po 192 pitanja, 371.734 odgovora, iz pretplate. **U bazi i provjereno 10** (pitanja, odgovori i tekstovi po jeziku jednaki popisima, `freigabe = false`, registar osvježen). AU-SW (330500, 24 datoteke) čeka upis.
+- **Nacionalna US, CA, AU, MX** (Haiku Batch, Sonnet pregled): US 192 pitanja / 15.479 odgovora, CA 192 / 12.513 (cae + caf), AU 189 / 10.109, MX 192 / 9.784. Simulacija 24 / 24 / 23 / 24 dana. SQL `20261227340100`–`340400` (44 datoteke) provjeren, čeka upis. Trošak Batcha 4,09 $.
+- Upis: `izvedi_sql.ps1 -Uzorak "202612273*.sql"` (68 datoteka), zatim provjera baze i registar (`ir AU-SW`, `nac US CA AU MX`).
+- **Dalje:** IR Meksiko i Srednja Amerika (IR-MXCA). Ostatak Latinske Amerike čeka, bez Brazila. Ništa se ne uključuje prije 1. 1. 2027.

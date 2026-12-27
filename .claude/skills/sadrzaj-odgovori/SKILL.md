@@ -25,8 +25,10 @@ Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pre
 
 1. `pregled-paketi` → agenti → `pregled-spoji`
 2. `dugi-rep-paketi` → agenti → `dugi-rep-spoji`
+   Jeftinije (27. 12., US/CA/AU/MX, ≈ 0,55 $ po zemlji): `dugi_rep_batch.py 04 posalji <ISO> --da` (3 kuta), `preuzmi`, pa `--krug 2` (po abecedi i podvrstama, jače razmišljanje). Prvi krug doda oko 20 odgovora po listi, drugi još oko 40.
 3. Čišćenje. Nacionalne: `content/izdanja/ed_04/nac/batch_cisti.py`, zatim `cisti_nac.py` (oba imaju `--pod`); za novo izdanje kopiraj obrazac.
 4. Poznatost: samo KO i IR (bez razmišljanja, 3 prolaza, medijan). Nacionalne je preskaču, stupanj 1-5 dolazi iz pisanja.
+   Nakon čišćenja i odabira još jedan Sonnet pregled samo točnosti, 1 agent po zemlji: `zadnji_pregled.py gradi|primijeni <ISO>` + `upute/zadnji_pregled.md` (našao 1 %: strani lanci, marke umjesto trgovina, slova abecede, „Prezime, Ime“). Zatim `popravi_oblike.py` („Houston, Texas“ → „Houston“) i ponovno odabir.
 5. Odabir (`sadrzaj-pitanja`), **tek onda prijevod**, da se ne plaća prijevod rezerve.
 6. `prijevod` → `preuzmi` → `prijevod-spoji`, uz razmišljanje (`effort: low`).
 
@@ -37,6 +39,7 @@ Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pre
 - Početni glagol: `ujednaci_glagol.py <ISO …>`, prije SQL-a.
 - Krivi susjedni jezik u retku: nb/da, cs/sk, sr/bs/hr, lv/lt, fr/lb, de/lb, mt/en.
 - Granice se znaju zalijepiti uz tekst pitanja ili sadržavati krivo slovo; pogledaj nekoliko pitanja po ligi.
+- Nakon svakog prijevoda `prijevod_susjed.py 04 <igra> <jezik> [nac]`: nalazi prijevod upisan na susjedni redak. Zatim pogledaj dvostruke nazive (dva izvorna pojma, isti prijevod).
 - Isti `pv` na svim jezicima, prepisuje se s izvora.
 
 ## Zapis

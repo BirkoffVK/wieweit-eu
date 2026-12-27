@@ -44,7 +44,7 @@ Recorremos a prestadores de serviços que tratam dados por nossa conta:
 
 | Prestador | Função | Local |
 |---|---|---|
-| Supabase | Base de dados, início de sessão, funções de servidor | Base de dados em Frankfurt, Alemanha; empresa-mãe dos EUA |
+| Supabase | Base de dados, início de sessão, funções de servidor | Base de dados em Frankfurt, Alemanha; empresa com sede em Singapura |
 | Cloudflare | Disponibilização do site, proteção contra ataques | Rede mundial; empresa dos EUA |
 | Scaleway | Envio de códigos de início de sessão e de outros e-mails necessários | França |
 | Zoho | A nossa caixa de correio | Centro de dados na UE |

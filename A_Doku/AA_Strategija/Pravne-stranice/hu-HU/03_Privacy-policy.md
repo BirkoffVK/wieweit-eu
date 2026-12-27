@@ -44,7 +44,7 @@ Olyan szolgáltatókat veszünk igénybe, amelyek a megbízásunkból adatokat k
 
 | Szolgáltató | Feladat | Hely |
 |---|---|---|
-| Supabase | Adatbázis, bejelentkezés, szerverfunkciók | Az adatbázis a németországi Frankfurtban; egyesült államokbeli anyavállalat |
+| Supabase | Adatbázis, bejelentkezés, szerverfunkciók | Az adatbázis a németországi Frankfurtban; szingapúri székhelyű vállalat |
 | Cloudflare | A webhely kiszolgálása, támadások elleni védelem | Világméretű hálózat; egyesült államokbeli vállalat |
 | Scaleway | Bejelentkezési kódok és egyéb szükséges e-mailek küldése | Franciaország |
 | Zoho | A postafiókunk | EU-beli adatközpont |

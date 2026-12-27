@@ -44,7 +44,7 @@ We maken gebruik van dienstverleners die gegevens voor ons verwerken:
 
 | Aanbieder | Taak | Plaats |
 |---|---|---|
-| Supabase | Database, inloggen, serverfuncties | Database in Frankfurt, Duitsland; Amerikaans moederbedrijf |
+| Supabase | Database, inloggen, serverfuncties | Database in Frankfurt, Duitsland; bedrijf gevestigd in Singapore |
 | Cloudflare | Levering van de website, bescherming tegen aanvallen | Wereldwijd netwerk; Amerikaans bedrijf |
 | Scaleway | Verzenden van inlogcodes en andere noodzakelijke e-mails | Frankrijk |
 | Zoho | Onze mailbox | Datacentrum in de EU |

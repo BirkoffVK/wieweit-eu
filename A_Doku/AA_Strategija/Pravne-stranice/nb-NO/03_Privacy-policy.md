@@ -44,7 +44,7 @@ Vi bruker tjenesteleverandører som behandler opplysninger for oss:
 
 | Leverandør | Oppgave | Sted |
 |---|---|---|
-| Supabase | Database, innlogging, serverfunksjoner | Database i Frankfurt, Tyskland; morselskap i USA |
+| Supabase | Database, innlogging, serverfunksjoner | Database i Frankfurt, Tyskland; selskap med sete i Singapore |
 | Cloudflare | Levering av nettstedet, beskyttelse mot angrep | Verdensomspennende nettverk; amerikansk selskap |
 | Scaleway | Sending av innloggingskoder og andre nødvendige e-poster | Frankrike |
 | Zoho | Postkassen vår | Datasenter i EU |

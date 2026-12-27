@@ -27,6 +27,8 @@ BE, IE, ME, MD, AL i XK nemaju svoj duel paket, jer duel ide po jeziku. Njihova 
 - Pitanje ne odaje odgovor, ni dijelom riječi. Činjenica mora biti sigurna; ako nije, pitanje se ne piše.
 - KO i IR: ništa što ovisi o riječi, pisanju ili početnom slovu, jer se prevodi 1:1.
 
+- U tekstu u bazi nema oznaka: ni `*` ispred točnog odgovora, ni `*naslov*` u pitanju ili objašnjenju. Igra ih prikazuje doslovno, a `*` odaje odgovor (27. 12. očišćeno 20.000 redaka ed_02 i ed_03). Prije SQL-a potražiti `*`; smiju ostati samo pravi nazivi (*NSYNC, M*A*S*H, Q*bert).
+
 ## Distraktori
 
 - Iste vrste i slične duljine kao točan odgovor, stvarna mogućnost koju bi igrač odabrao. Bez šaljivih i bez stalno istih.
@@ -112,3 +114,8 @@ Tijek po regiji vodi jedan voditelj po `tools/izdanje/upute/duel_ir_voditelj.md`
 - Isti pojam u više lista daje gotovo isto pitanje; voditelj na kraju traži parove s istim točnim odgovorom.
 - Šifre se među regijama ponavljaju s drugim odgovorom: u ID pitanja mora ući regija. Prijenos oznaka ili tekstova nikad po rednom broju u ID-u, nego po šifri izvora (greška 99-04).
 - Agentima izričito zabraniti brisanje i pisanje u `/tmp` (to je korisnikov Temp).
+
+## Duel postoji samo po jeziku (Krešimir, 27. 12. 2026.)
+- Interrail i kontinentalna igra nemaju svoj duel. Ne govoriti „IR duel“ ni „KO duel“; to su duel pitanja jezika X, napisana iz odgovora tih lista.
+- Pitanja iz IR lista ne prevode se: svako ide samo u duel jezika na kojem je napisano (`tools/izdanje/duel_dopuna_sql.py`).
+- Prije upisa usporediti s pitanjima tog jezika u bazi; isti odgovor i preklapanje riječi pitanja od 0,5 naviše = isto pitanje, preskače se.

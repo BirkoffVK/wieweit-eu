@@ -44,7 +44,7 @@ Feiceann imreoirí eile i do shraitheanna agus i do chomhraic do leasainm, d'ái
 
 | Soláthraí | Cúram | Áit |
 |---|---|---|
-| Supabase | Bunachar sonraí, síniú isteach, feidhmeanna freastalaí | Bunachar sonraí in Frankfurt, an Ghearmáin; máthairchuideachta sna Stáit Aontaithe |
+| Supabase | Bunachar sonraí, síniú isteach, feidhmeanna freastalaí | Bunachar sonraí in Frankfurt, an Ghearmáin; cuideachta atá lonnaithe i Singeapór |
 | Cloudflare | An suíomh gréasáin a sheachadadh, cosaint ar ionsaithe | Líonra domhanda; cuideachta sna Stáit Aontaithe |
 | Scaleway | Cóid sínithe isteach agus ríomhphoist riachtanacha eile a sheoladh | An Fhrainc |
 | Zoho | Ár mbosca poist | Lárionad sonraí san AE |
