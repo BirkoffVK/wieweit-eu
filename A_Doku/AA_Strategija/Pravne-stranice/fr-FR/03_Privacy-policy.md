@@ -33,6 +33,8 @@ Téléphone : +49 163 7287284
 
 Lorsque tu joues, ton fuseau horaire, ton pays et ta région sont déduits de ton adresse IP, par exemple pour que les règles de ton pays s'appliquent. Ton profil ne contient que le fuseau horaire. Ton adresse IP est enregistrée avec ta session de connexion, comme décrit dans le tableau.
 
+**Comptage des visites.** Lorsque tu ouvres une page, nous ajoutons une visite à un total journalier : d'où elle vient, par exemple d'un moteur de recherche ou d'une publicité, et quelle page a été ouverte. Nous le faisons sans cookies et n'enregistrons à cette occasion ni ton adresse IP ni aucune autre information sur toi. Base juridique (RGPD): Intérêt légitime, art. 6, paragraphe 1, point f).
+
 Tu n'es pas tenu de nous fournir d'autres données que celles qui sont techniquement nécessaires. Sans adresse e-mail, tu ne peux pas créer de compte, mais tu peux quand même jouer en tant qu'invité. Nous ne prenons pas de décisions automatisées produisant des effets juridiques.
 
 Merci de ne pas saisir d'informations personnelles dans les champs de réponse ou les pseudos.

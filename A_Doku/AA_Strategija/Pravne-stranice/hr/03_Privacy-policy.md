@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Kad igraš, tvoja se vremenska zona, zemlja i regija određuju iz IP adrese, na primjer da za tebe vrijede pravila tvoje zemlje. U profilu je samo vremenska zona. Tvoja se IP adresa sprema uz sesiju prijave, kako piše u tablici.
 
+**Brojanje posjeta.** Kad otvoriš stranicu, dnevnom zbroju dodajemo jedan posjet: odakle je došao, na primjer s tražilice ili oglasa, i koja je stranica otvorena. To radimo bez kolačića i uz to ne spremamo ni tvoju IP adresu ni bilo što drugo o tebi. Pravna osnova (GDPR): Legitimni interes, čl. 6. st. 1. t. (f).
+
 Ne moraš nam dati nikakve podatke osim tehnički nužnih. Bez adrese e-pošte ne možeš otvoriti račun, ali i dalje možeš igrati kao gost. Ne donosimo automatizirane odluke s pravnim učinkom.
 
 U polja za odgovore i u nadimak nemoj upisivati osobne podatke.

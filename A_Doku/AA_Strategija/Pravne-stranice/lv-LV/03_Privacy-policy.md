@@ -33,6 +33,8 @@ Tālrunis: +49 163 7287284
 
 Kad tu spēlē, no tavas IP adreses tiek noteikta tava laika josla, valsts un reģions, piemēram, lai tiktu piemēroti tavas valsts noteikumi. Tavā profilā ir tikai laika josla. Tava IP adrese tiek glabāta kopā ar tavu pierakstīšanās sesiju, kā aprakstīts tabulā.
 
+**Apmeklējumu skaitīšana.** Kad tu atver lapu, mēs dienas kopsummai pieskaitām vienu apmeklējumu: no kurienes tas nācis, piemēram, no meklētājprogrammas vai reklāmas, un kura lapa atvērta. To darām bez sīkdatnēm un līdz ar to nesaglabājam ne tavu IP adresi, ne ko citu par tevi. Juridiskais pamats (VDAR): Leģitīmās intereses, 6. panta 1. punkta f) apakšpunkts.
+
 Tev nav mums jāsniedz nekādi dati papildus tiem, kas tehniski nepieciešami. Bez e-pasta adreses tu nevari izveidot kontu, taču joprojām vari spēlēt kā viesis. Mēs nepieņemam automatizētus lēmumus, kas rada tiesiskas sekas.
 
 Lūdzu, neraksti personisku informāciju atbilžu laukos vai iesaukās.

@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Ko igraš, se iz tvojega IP-naslova izpeljejo tvoj časovni pas, država in regija, na primer zato, da veljajo pravila za tvojo državo. Tvoj profil vsebuje samo časovni pas. Tvoj IP-naslov se shrani skupaj s prijavno sejo, kot je opisano v preglednici.
 
+**Štetje obiskov.** Ko odpreš stran, dnevnemu seštevku prištejemo en obisk: od kod je prišel, na primer iz iskalnika ali oglasa, in katera stran je bila odprta. To počnemo brez piškotkov in pri tem ne shranimo ne tvojega IP-naslova ne česa drugega o tebi. Pravna podlaga (GDPR): Zakoniti interes, člen 6(1)(f).
+
 Ni ti treba posredovati nobenih podatkov poleg tehnično potrebnih. Brez e-poštnega naslova ne moreš ustvariti računa, lahko pa še vedno igraš kot gost. Ne sprejemamo avtomatiziranih odločitev s pravnim učinkom.
 
 Prosimo, ne vpisuj osebnih podatkov v polja za odgovore ali vzdevke.

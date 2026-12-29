@@ -13,8 +13,8 @@ Preseljeno doslovno iz `B_App/CLAUDE.md` 22. 12. 2026. Noviji datum vrijedi ispr
   Svaka objava dobiva oznaku `?von=<mreža>-<video>-<jezik>`, npr. `https://wieweit.com/?von=tiktok-ep25-hr` (do 30 znakova);
   pravilo: `.claude/skills/video-kvaliteta/poveznice.md`.
   Prikaz: admin › Statistika › „Dolasci po izvoru“ (`admin_dolasci`). Preglednici koji ne šalju `Sec-Fetch-*` se ne broje.
-- **Cloudflare Web Analytics se ne uključuje** (tokeni ostaju prazni): skripta čita podatke iz preglednika, a pravila o privatnosti je ne
-  spominju. Tko je ipak želi, najprije dopuni pravila na svim jezicima. Ranije: `A_Doku/AC_Sprint/Done/22_Sprint_Statistik_Mediadaten.md`.
+- **Cloudflare Web Analytics se ne uključuje** (tokeni ostaju prazni): skripta čita podatke iz preglednika, a pravila o privatnosti
+  spominju samo naše brojanje bez kolačića (verzija 2, 29. 12. 2026.). Tko je ipak želi, najprije dopuni pravila na svim jezicima. Ranije: `A_Doku/AC_Sprint/Done/22_Sprint_Statistik_Mediadaten.md`.
 
 ## Sponzori na vozilima (Sprint 23, odluke Kresimira 23. 11. 2026)
 - Mjesto = vozilo u ligi (8 po ligi); prikaz nakon odgovora, u Tagesbilanzu, legendi i Fahrtenbuchu – logo + ime +

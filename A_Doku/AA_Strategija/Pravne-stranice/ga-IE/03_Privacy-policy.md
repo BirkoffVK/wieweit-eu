@@ -33,6 +33,8 @@ Teileafón: +49 163 7287284
 
 Nuair a imríonn tú, díorthaítear do chrios ama, do thír agus do réigiún ó do sheoladh IP, mar shampla ionas go mbeidh feidhm ag na rialacha do do thír. Níl i do phróifíl ach an crios ama. Stóráiltear do sheoladh IP le do sheisiún sínithe isteach, mar a thuairiscítear sa tábla.
 
+**Cuairteanna a chomhaireamh.** Nuair a osclaíonn tú leathanach, cuirimid cuairt amháin le hiomlán laethúil: cad as a dtáinig sí, mar shampla ó inneall cuardaigh nó ó fhógra, agus cén leathanach a osclaíodh. Déanaimid é sin gan fianáin agus ní stórálaimid do sheoladh IP ná aon rud eile fút leis. Bunús dlí (RGCS): Leas dlisteanach, Airteagal 6(1)(f).
+
 Ní gá duit aon sonraí a thabhairt dúinn thar a bhfuil riachtanach go teicniúil. Gan seoladh ríomhphoist ní féidir leat cuntas a chruthú, ach is féidir leat imirt mar aoi fós. Ní dhéanaimid cinntí uathoibrithe a bhfuil éifeacht dhlíthiúil acu.
 
 Ná clóscríobh faisnéis phearsanta i réimsí freagartha ná i leasainmneacha, le do thoil.

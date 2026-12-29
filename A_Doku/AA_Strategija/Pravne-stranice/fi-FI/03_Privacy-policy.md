@@ -33,6 +33,8 @@ Puhelin: +49 163 7287284
 
 Kun pelaat, aikavyöhykkeesi, maasi ja alueesi päätellään IP-osoitteestasi, esimerkiksi jotta maasi sääntöjä sovelletaan. Profiilissasi on vain aikavyöhyke. IP-osoitteesi tallennetaan kirjautumisistuntosi yhteyteen taulukossa kuvatulla tavalla.
 
+**Käyntien laskeminen.** Kun avaat sivun, lisäämme päivän kokonaismäärään yhden käynnin: mistä se tuli, esimerkiksi hakukoneesta tai mainoksesta, ja mikä sivu avattiin. Teemme tämän ilman evästeitä, emmekä tallenna sen yhteydessä IP-osoitettasi tai mitään muuta sinusta. Oikeusperuste (tietosuoja-asetus, GDPR): Oikeutettu etu, 6 artiklan 1 kohdan f alakohta.
+
 Sinun ei tarvitse antaa meille muita tietoja kuin ne, jotka ovat teknisesti välttämättömiä. Ilman sähköpostiosoitetta et voi luoda tiliä, mutta voit silti pelata vieraana. Emme tee automaattisia päätöksiä, joilla on oikeusvaikutuksia.
 
 Älä kirjoita henkilötietoja vastauskenttiin tai lempinimiin.

@@ -33,6 +33,8 @@ Telefonas: +49 163 7287284
 
 Kai žaidi, iš tavo IP adreso nustatoma tavo laiko juosta, šalis ir regionas, pavyzdžiui, kad būtų taikomos tavo šalies taisyklės. Tavo profilyje yra tik laiko juosta. Tavo IP adresas saugomas kartu su prisijungimo seansu, kaip aprašyta lentelėje.
 
+**Apsilankymų skaičiavimas.** Kai atveri puslapį, prie dienos sumos pridedame vieną apsilankymą: iš kur jis atėjo, pavyzdžiui, iš paieškos sistemos ar reklamos, ir kuris puslapis atvertas. Tai darome be slapukų ir kartu neišsaugome nei tavo IP adreso, nei jokios kitos informacijos apie tave. Teisinis pagrindas (BDAR): Teisėtas interesas, 6 straipsnio 1 dalies f punktas.
+
 Neprivalai mums pateikti jokių duomenų, išskyrus tuos, kurie techniškai būtini. Be el. pašto adreso negali susikurti paskyros, tačiau vis tiek gali žaisti kaip svečias. Nepriimame automatizuotų sprendimų, sukeliančių teisines pasekmes.
 
 Prašome neįrašyti asmeninės informacijos į atsakymų laukus ar slapyvardžius.

@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Wann s du spills, ginn deng Zäitzon, däi Land an deng Regioun aus denger IP-Adress ofgeleet, zum Beispill fir datt d'Reegele fir däi Land gëllen. An dengem Profil steet nëmmen d'Zäitzon. Deng IP-Adress gëtt mat denger Sessioun vun der Umeldung gespäichert, wéi an der Tabell beschriwwen.
 
+**Zielung vun de Visitten.** Wann s du eng Säit opmëss, rechne mir enger Dagessumm eng Visitt bäi: vu wou d'Visitt koum, zum Beispill vun enger Sichmaschinn oder enger Annonce, a wéi eng Säit opgemaach gouf. Dat maache mir ouni Cookien, a mir späicheren dobäi weder deng IP-Adress nach soss eppes iwwer dech. Rechtsgrondlag (DSGVU): Berechtegten Interessi, Art. 6 Abs. 1 Bst. f.
+
 Du muss eis keng Date ginn, déi iwwer dat erausginn, wat technesch néideg ass. Ouni E-Mail-Adress kanns du kee Kont uleeën, mee du kanns trotzdeem als Gaascht spillen. Mir treffe keng automatiséiert Entscheedunge mat rechtlecher Wierkung.
 
 Tipp w.e.g. keng perséinlech Informatiounen an d'Äntwertfelder oder an d'Spëtznimm an.

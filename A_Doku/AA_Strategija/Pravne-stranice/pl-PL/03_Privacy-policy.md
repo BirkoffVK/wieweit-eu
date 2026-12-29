@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Gdy grasz, na podstawie twojego adresu IP ustalane są twoja strefa czasowa, kraj i region, na przykład po to, aby stosować zasady obowiązujące w twoim kraju. Twój profil zawiera tylko strefę czasową. Twój adres IP jest przechowywany wraz z sesją logowania, zgodnie z opisem w tabeli.
 
+**Liczenie odwiedzin.** Gdy otwierasz stronę, dodajemy jedną wizytę do sumy dziennej: skąd nastąpiło wejście, na przykład z wyszukiwarki lub reklamy, i którą stronę otwarto. Robimy to bez plików cookie i nie zapisujemy przy tym ani twojego adresu IP, ani żadnych innych informacji o tobie. Podstawa prawna (RODO): Prawnie uzasadniony interes, art. 6 ust. 1 lit. f.
+
 Nie musisz podawać nam żadnych danych poza tymi, które są technicznie niezbędne. Bez adresu e-mail nie możesz utworzyć konta, ale nadal możesz grać jako gość. Nie podejmujemy zautomatyzowanych decyzji wywołujących skutki prawne.
 
 Prosimy, nie wpisuj danych osobowych w polach odpowiedzi ani w pseudonimach.

@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Oynadığında saat dilimin, ülken ve bölgen IP adresinden türetilir; örneğin ülkenin kurallarının uygulanabilmesi için. Profilinde yalnızca saat dilimi bulunur. IP adresin, tabloda açıklandığı gibi oturumunla birlikte saklanır.
 
+**Ziyaretlerin sayılması.** Bir sayfa açtığında günlük toplama bir ziyaret ekleriz: ziyaretin nereden geldiği, örneğin bir arama motorundan veya reklamdan, ve hangi sayfanın açıldığı. Bunu çerez kullanmadan yaparız ve bununla birlikte ne IP adresini ne de seninle ilgili başka bir bilgiyi kaydederiz. Hukuki dayanak (GDPR): Meşru menfaat, md. 6(1)(f).
+
 Teknik olarak gerekli olanın ötesinde bize hiçbir veri vermek zorunda değilsin. E-posta adresi olmadan hesap oluşturamazsın, ancak yine de misafir olarak oynayabilirsin. Hukuki sonuç doğuran otomatik kararlar vermeyiz.
 
 Lütfen yanıt alanlarına veya takma adlara kişisel bilgi yazma.

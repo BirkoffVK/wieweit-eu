@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Amikor játszol, az időzónádat, az országodat és a régiódat az IP-címedből állapítjuk meg, például azért, hogy az országodra vonatkozó szabályok érvényesüljenek. A profilod csak az időzónát tartalmazza. Az IP-címedet a bejelentkezési munkameneteddel együtt tároljuk, a táblázatban leírtak szerint.
 
+**Látogatások számlálása.** Amikor megnyitsz egy oldalt, egy napi összeghez hozzáadunk egy látogatást: honnan érkezett, például keresőből vagy hirdetésből, és melyik oldal nyílt meg. Ezt sütik nélkül tesszük, és közben sem az IP-címedet, sem más rád vonatkozó adatot nem tárolunk el. Jogalap (GDPR): Jogos érdek, 6. cikk (1) bekezdés f) pont.
+
 A technikailag szükségesen túl nem kell adatot megadnod nekünk. E-mail-cím nélkül nem hozhatsz létre fiókot, de vendégként így is játszhatsz. Nem hozunk joghatással járó automatizált döntéseket.
 
 Kérjük, ne írj személyes adatokat a válaszmezőkbe vagy a becenevekbe.

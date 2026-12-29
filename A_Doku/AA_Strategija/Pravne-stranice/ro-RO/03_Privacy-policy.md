@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Când joci, fusul tău orar, țara și regiunea sunt deduse din adresa ta IP, de exemplu pentru ca regulile țării tale să se aplice. Profilul tău conține doar fusul orar. Adresa ta IP este stocată împreună cu sesiunea de autentificare, așa cum este descris în tabel.
 
+**Numărarea vizitelor.** Când deschizi o pagină, adăugăm o vizită la un total zilnic: de unde a venit, de exemplu de la un motor de căutare sau dintr-o reclamă, și ce pagină a fost deschisă. Facem acest lucru fără cookie-uri și nu salvăm odată cu aceasta nici adresa ta IP, nici altceva despre tine. Temei juridic (RGPD): Interes legitim, art. 6 alin. (1) lit. (f).
+
 Nu ai obligația să ne dai alte date în afară de cele necesare din punct de vedere tehnic. Fără o adresă de e-mail nu poți crea un cont, dar poți juca în continuare ca vizitator. Nu luăm decizii automatizate care produc efecte juridice.
 
 Te rugăm să nu tastezi informații personale în câmpurile de răspuns sau în porecle.

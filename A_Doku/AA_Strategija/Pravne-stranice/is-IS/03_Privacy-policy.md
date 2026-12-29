@@ -33,6 +33,8 @@ Sími: +49 163 7287284
 
 Þegar þú spilar eru tímabeltið þitt, land og landsvæði leidd af IP-tölunni þinni, til dæmis til þess að reglurnar fyrir landið þitt gildi. Prófíllinn þinn inniheldur aðeins tímabeltið. IP-talan þín er geymd með innskráningarlotunni, eins og lýst er í töflunni.
 
+**Talning heimsókna.** Þegar þú opnar síðu bætum við einni heimsókn við dagstölu: hvaðan heimsóknin kom, til dæmis frá leitarvél eða auglýsingu, og hvaða síða var opnuð. Þetta gerum við án vafrakaka og vistum hvorki IP-töluna þína né neitt annað um þig í tengslum við það. Lagagrundvöllur (GDPR): Lögmætir hagsmunir, f-liður 1. mgr. 6. gr.
+
 Þú þarft ekki að veita okkur nein gögn umfram það sem er tæknilega nauðsynlegt. Án netfangs getur þú ekki stofnað reikning, en þú getur samt spilað sem gestur. Við tökum engar sjálfvirkar ákvarðanir sem hafa réttaráhrif.
 
 Vinsamlegast sláðu ekki persónuupplýsingar inn í svarreiti eða gælunöfn.

@@ -33,6 +33,8 @@ Telefoon: +49 163 7287284
 
 Wanneer je speelt, worden je tijdzone, land en regio afgeleid uit je IP-adres, bijvoorbeeld zodat de regels voor jouw land worden toegepast. Je profiel bevat alleen de tijdzone. Je IP-adres wordt bij je inlogsessie opgeslagen, zoals beschreven in de tabel.
 
+**Tellen van bezoeken.** Wanneer je een pagina opent, tellen we één bezoek op bij een dagtotaal: waar het bezoek vandaan kwam, bijvoorbeeld van een zoekmachine of een advertentie, en welke pagina is geopend. Dat doen we zonder cookies en we slaan daarbij je IP-adres of andere gegevens over jou niet op. Rechtsgrond (AVG): Gerechtvaardigd belang, art. 6, lid 1, punt f).
+
 Je hoeft ons geen gegevens te geven buiten wat technisch nodig is. Zonder e-mailadres kun je geen account aanmaken, maar je kunt nog steeds als gast spelen. We nemen geen geautomatiseerde besluiten met rechtsgevolgen.
 
 Typ alsjeblieft geen persoonlijke informatie in antwoordvelden of bijnamen.

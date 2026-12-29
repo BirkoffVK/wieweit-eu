@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Kui mängid, tuletatakse sinu IP-aadressist sinu ajavöönd, riik ja piirkond, näiteks selleks, et kohalduksid sinu riigi reeglid. Sinu profiilis on ainult ajavöönd. Sinu IP-aadressi säilitatakse koos sisselogimise seansiga, nagu on kirjeldatud tabelis.
 
+**Külastuste loendamine.** Kui avad lehe, lisame päeva kogusummale ühe külastuse: kust see tuli, näiteks otsingumootorist või reklaamist, ja milline leht avati. Teeme seda ilma küpsisteta ega salvesta seejuures sinu IP-aadressi ega midagi muud sinu kohta. Õiguslik alus (GDPR): Õigustatud huvi, artikli 6 lõike 1 punkt f.
+
 Sa ei pea meile andma rohkem andmeid, kui on tehniliselt vajalik. Ilma e-posti aadressita ei saa sa kontot luua, kuid külalisena saad ikkagi mängida. Me ei tee õigusliku toimega automatiseeritud otsuseid.
 
 Palun ära sisesta vastuseväljadele ega hüüdnimedesse isiklikku teavet.

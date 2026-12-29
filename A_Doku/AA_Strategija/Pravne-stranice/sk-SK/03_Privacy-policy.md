@@ -33,6 +33,8 @@ Telefón: +49 163 7287284
 
 Keď hráš, z tvojej IP adresy sa odvodzuje tvoje časové pásmo, krajina a región, napríklad aby platili pravidlá pre tvoju krajinu. Tvoj profil obsahuje iba časové pásmo. Tvoja IP adresa sa ukladá s tvojou prihlasovacou reláciou, ako je opísané v tabuľke.
 
+**Počítanie návštev.** Keď otvoríš stránku, k dennému súčtu pripočítame jednu návštevu: odkiaľ prišla, napríklad z vyhľadávača alebo z reklamy, a ktorá stránka bola otvorená. Robíme to bez súborov cookie a neukladáme pri tom ani tvoju IP adresu, ani nič iné o tebe. Právny základ (GDPR): Oprávnený záujem, čl. 6 ods. 1 písm. f).
+
 Nemusíš nám poskytnúť žiadne údaje nad rámec toho, čo je technicky potrebné. Bez e-mailovej adresy si nemôžeš vytvoriť účet, ale stále môžeš hrať ako hosť. Neprijímame automatizované rozhodnutia s právnymi účinkami.
 
 Nezadávaj, prosím, osobné údaje do polí na odpovede ani do prezývok.

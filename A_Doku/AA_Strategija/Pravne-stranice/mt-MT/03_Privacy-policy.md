@@ -33,6 +33,8 @@ Telefown: +49 163 7287284
 
 Meta tilgħab, iż-żona tal-ħin, il-pajjiż u r-reġjun tiegħek jiġu dedotti mill-indirizz IP tiegħek, pereżempju biex japplikaw ir-regoli ta' pajjiżek. Il-profil tiegħek fih biss iż-żona tal-ħin. L-indirizz IP tiegħek jinħażen mas-sessjoni ta' dħul tiegħek, kif deskritt fit-tabella.
 
+**Għadd taż-żjarat.** Meta tiftaħ paġna, inżidu żjara waħda ma' total ta' kuljum: minn fejn ġiet, pereżempju minn magna tat-tiftix jew minn reklam, u liema paġna nfetħet. Nagħmlu dan mingħajr cookies u ma naħżnu magħha la l-indirizz IP tiegħek u lanqas xi ħaġa oħra dwarek. Bażi legali (GDPR): Interess leġittimu, Artikolu 6(1)(f).
+
 M'għandek għalfejn tagħtina l-ebda data lil hinn minn dik li hija teknikament meħtieġa. Mingħajr indirizz tal-email ma tistax toħloq kont, iżda xorta tista' tilgħab bħala mistieden. Ma nieħdux deċiżjonijiet awtomatizzati b'effett legali.
 
 Jekk jogħġbok tittajpjax informazzjoni personali fil-kaxex tat-tweġibiet jew fil-laqmijiet.

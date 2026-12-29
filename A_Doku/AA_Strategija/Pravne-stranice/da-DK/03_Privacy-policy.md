@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Når du spiller, udledes din tidszone, dit land og din region af din IP-adresse, for eksempel så reglerne for dit land finder anvendelse. Din profil indeholder kun tidszonen. Din IP-adresse gemmes sammen med din login-session som beskrevet i tabellen.
 
+**Optælling af besøg.** Når du åbner en side, lægger vi ét besøg til en dagssum: hvor besøget kom fra, for eksempel fra en søgemaskine eller en annonce, og hvilken side der blev åbnet. Det gør vi uden cookies, og vi gemmer hverken din IP-adresse eller andet om dig i den forbindelse. Retsgrundlag (GDPR): Legitim interesse, artikel 6, stk. 1, litra f.
+
 Du behøver ikke at give os andre oplysninger end dem, der er teknisk nødvendige. Uden en e-mailadresse kan du ikke oprette en konto, men du kan stadig spille som gæst. Vi træffer ikke automatiske afgørelser med retsvirkning.
 
 Undlad venligst at skrive personlige oplysninger i svarfelter eller kaldenavne.

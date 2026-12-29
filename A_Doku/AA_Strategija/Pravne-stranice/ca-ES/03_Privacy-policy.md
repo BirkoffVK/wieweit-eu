@@ -33,6 +33,8 @@ Telèfon: +49 163 7287284
 
 Quan jugues, la teva zona horària, el teu país i la teva regió es dedueixen de la teva adreça IP, per exemple perquè s'apliquin les regles del teu país. El teu perfil només conté la zona horària. La teva adreça IP es desa amb la teva sessió iniciada, tal com es descriu a la taula.
 
+**Recompte de visites.** Quan obres una pàgina, sumem una visita a un total diari: d'on ve, per exemple d'un cercador o d'un anunci, i quina pàgina s'ha obert. Ho fem sense galetes i no desem amb això ni la teva adreça IP ni cap altra dada sobre tu. Base jurídica (RGPD): Interès legítim, art. 6.1.f.
+
 No cal que ens facilitis cap dada més enllà de les tècnicament necessàries. Sense una adreça electrònica no pots crear un compte, però igualment pots jugar com a convidat. No prenem decisions automatitzades amb efectes jurídics.
 
 Si us plau, no escriguis dades personals als camps de resposta ni als sobrenoms.

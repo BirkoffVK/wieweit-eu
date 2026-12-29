@@ -33,6 +33,8 @@ Telefone: +49 163 7287284
 
 Quando jogas, o teu fuso horário, país e região são deduzidos do teu endereço IP, por exemplo para que se apliquem as regras do teu país. O teu perfil contém apenas o fuso horário. O teu endereço IP é armazenado com a tua sessão iniciada, conforme descrito na tabela.
 
+**Contagem de visitas.** Quando abres uma página, somamos uma visita a um total diário: de onde veio, por exemplo de um motor de busca ou de um anúncio, e que página foi aberta. Fazemo-lo sem cookies e não guardamos com isso nem o teu endereço IP nem qualquer outra informação sobre ti. Fundamento jurídico (RGPD): Interesse legítimo, artigo 6.º, n.º 1, alínea f).
+
 Não tens de nos fornecer dados além dos tecnicamente necessários. Sem um endereço de e-mail não podes criar uma conta, mas podes jogar na mesma como convidado. Não tomamos decisões automatizadas com efeitos jurídicos.
 
 Por favor, não escrevas informações pessoais nos campos de resposta nem nas alcunhas.

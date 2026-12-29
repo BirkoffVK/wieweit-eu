@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Kur luan, zona jote kohore, shteti dhe rajoni nxirren nga adresa jote IP, për shembull që të zbatohen rregullat për shtetin tënd. Profili yt përmban vetëm zonën kohore. Adresa jote IP ruhet bashkë me sesionin tënd të identifikimit, siç përshkruhet në tabelë.
 
+**Numërimi i vizitave.** Kur hap një faqe, i shtojmë një vizitë një totali ditor: nga erdhi, për shembull nga një motor kërkimi ose nga një reklamë, dhe cila faqe u hap. Këtë e bëjmë pa cookie dhe nuk ruajmë bashkë me të as adresën tënde IP, as ndonjë gjë tjetër për ty. Baza ligjore (GDPR): Interesi i ligjshëm, neni 6(1)(f).
+
 Nuk je i detyruar të na japësh asnjë të dhënë përtej asaj që është teknikisht e nevojshme. Pa një adresë emaili nuk mund të krijosh llogari, por prapë mund të luash si vizitor. Nuk marrim vendime të automatizuara me efekt ligjor.
 
 Të lutemi të mos shkruash të dhëna personale në fushat e përgjigjeve ose në pseudonime.

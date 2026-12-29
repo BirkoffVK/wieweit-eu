@@ -33,6 +33,8 @@ Telefono: +49 163 7287284
 
 Quando giochi, dal tuo indirizzo IP vengono ricavati il fuso orario, il Paese e la regione, per esempio per applicare le regole del tuo Paese. Il tuo profilo contiene solo il fuso orario. Il tuo indirizzo IP è conservato insieme alla tua sessione di accesso, come descritto nella tabella.
 
+**Conteggio delle visite.** Quando apri una pagina, aggiungiamo una visita a un totale giornaliero: da dove proviene, per esempio da un motore di ricerca o da un annuncio, e quale pagina è stata aperta. Lo facciamo senza cookie e senza salvare il tuo indirizzo IP o altre informazioni su di te. Base giuridica (GDPR): Legittimo interesse, art. 6, par. 1, lett. f).
+
 Non sei obbligato a fornirci dati oltre a quelli tecnicamente necessari. Senza un indirizzo email non puoi creare un account, ma puoi comunque giocare come ospite. Non adottiamo decisioni automatizzate con effetti giuridici.
 
 Ti preghiamo di non digitare informazioni personali nei campi delle risposte o nei nickname.

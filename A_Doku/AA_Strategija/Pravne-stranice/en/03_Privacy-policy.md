@@ -33,6 +33,8 @@ Phone: +49 163 7287284
 
 When you play, your time zone, country and region are derived from your IP address, for example so that the rules for your country apply. Your profile contains only the time zone. Your IP address is stored with your sign-in session, as described in the table.
 
+**Counting visits.** When you open a page, we add one to a daily total: where the visit came from, for example a search engine or an ad, and which page was opened. We do this without cookies, and we do not save your IP address or anything else about you with it. Legal basis (GDPR): Legitimate interest, Art. 6(1)(f).
+
 You do not have to give us any data beyond what is technically needed. Without an email address you cannot create an account, but you can still play as a guest. We do not make automated decisions with legal effect.
 
 Please do not type personal information into answer fields or nicknames.

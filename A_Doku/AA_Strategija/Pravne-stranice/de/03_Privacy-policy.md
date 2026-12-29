@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Beim Spielen werden deine Zeitzone, dein Land und deine Region aus deiner IP-Adresse abgeleitet, zum Beispiel damit die Regeln für dein Land gelten. In deinem Profil steht nur die Zeitzone. Deine IP-Adresse wird bei deiner Anmeldesitzung gespeichert, wie in der Tabelle beschrieben.
 
+**Zählung der Besuche.** Wenn du eine Seite öffnest, erhöhen wir eine Tagessumme um eins: woher der Besuch kam, zum Beispiel von einer Suchmaschine oder einer Anzeige, und welche Seite geöffnet wurde. Das geschieht ohne Cookies, und wir speichern dabei weder deine IP-Adresse noch andere Angaben über dich. Rechtsgrundlage (DSGVO): Berechtigtes Interesse, Art. 6 Abs. 1 lit. f.
+
 Über das technisch Notwendige hinaus musst du uns keine Daten geben. Ohne E-Mail-Adresse kannst du kein Konto anlegen, aber trotzdem als Gast spielen. Wir treffen keine automatisierten Entscheidungen mit rechtlicher Wirkung.
 
 Bitte gib in Antwortfeldern und Spitznamen keine persönlichen Informationen ein.

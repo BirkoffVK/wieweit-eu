@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Når du spiller, utledes tidssonen, landet og regionen din fra IP-adressen din, for eksempel slik at reglene for landet ditt blir brukt. Profilen din inneholder bare tidssonen. IP-adressen din lagres sammen med innloggingsøkten din, slik det er beskrevet i tabellen.
 
+**Telling av besøk.** Når du åpner en side, legger vi til ett besøk i en dagssum: hvor besøket kom fra, for eksempel fra en søkemotor eller en annonse, og hvilken side som ble åpnet. Vi gjør dette uten informasjonskapsler og lagrer verken IP-adressen din eller noe annet om deg i den forbindelse. Rettslig grunnlag (GDPR): Berettiget interesse, artikkel 6 nr. 1 bokstav f.
+
 Du trenger ikke å gi oss andre opplysninger enn dem som er teknisk nødvendige. Uten en e-postadresse kan du ikke opprette en konto, men du kan fortsatt spille som gjest. Vi treffer ingen automatiserte avgjørelser med rettsvirkning.
 
 Ikke skriv personopplysninger i svarfelt eller kallenavn.

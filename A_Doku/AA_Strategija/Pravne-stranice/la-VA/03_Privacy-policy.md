@@ -33,6 +33,8 @@ Telephonum: +49 163 7287284
 
 Cum ludis, zona horaria, terra et regio tua ex inscriptione IP tua derivantur, exempli gratia ut regulae pro terra tua adhibeantur. Profilum tuum solam zonam horariam continet. Inscriptio IP tua cum sessione intrationis servatur, ut in tabula describitur.
 
+**Numeratio visitationum.** Cum paginam aperis, summae diurnae unam visitationem addimus: unde venerit, exempli gratia ex machina quaesitoria vel ex nuntio commerciali, et quae pagina aperta sit. Hoc sine crustulis facimus neque inscriptionem IP tuam neque quidquam aliud de te simul servamus. Fundamentum legale (GDPR): Interesse legitimum, Art. 6(1)(f).
+
 Necesse non est ulla data nobis dare praeter ea quae ratione technica necessaria sunt. Sine inscriptione electronica rationem creare non potes, sed ut hospes tamen ludere potes. Decreta automatica quae effectum iuridicum habeant non facimus.
 
 Quaesumus ne indicia personalia in campos responsorum aut in cognomina scribas.

@@ -33,6 +33,8 @@ Telefon: +49 163 7287284
 
 Oynadığın zaman saat qurşağın, ölkən və bölgən IP ünvanından müəyyən edilir, məsələn, ölkənin qaydalarının tətbiq olunması üçün. Profilində yalnız saat qurşağı saxlanılır. IP ünvanın cədvəldə təsvir edildiyi kimi, giriş sessiyanla birlikdə saxlanılır.
 
+**Ziyarətlərin sayılması.** Səhifə açdığın zaman gündəlik cəmə bir ziyarət əlavə edirik: ziyarətin haradan gəldiyi, məsələn, axtarış sistemindən və ya reklamdan, və hansı səhifənin açıldığı. Bunu kukilərsiz edirik və bununla birlikdə nə IP ünvanını, nə də sənin haqqında başqa bir məlumatı saxlayırıq. Hüquqi əsas (GDPR): Qanuni maraq, maddə 6(1)(f).
+
 Texniki baxımdan lazım olandan artıq heç bir məlumat verməyə borclu deyilsən. E-poçt ünvanı olmadan hesab yarada bilməzsən, lakin yenə də qonaq kimi oynaya bilərsən. Hüquqi nəticə doğuran avtomatlaşdırılmış qərarlar qəbul etmirik.
 
 Xahiş edirik, cavab sahələrinə və ləqəblərə fərdi məlumat yazma.
