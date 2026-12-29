@@ -64,8 +64,8 @@ U redu je: slika pri dijeljenju poveznice, opisi na svim jezicima, prava greška
 
 | # | Što | Tko |
 |---|---|---|
-| **109-09** | Google Search Console i Bing: prijava domene i mape stranica; Google potvrda naziva i logotipa za prijavu računom | K uz C |
-| **109-10** | Brojanje posjeta: Cloudflareov token u igru i Worker (N12). Može i prije, čim domena radi | K, C |
+| **109-09** | ~~Google Search Console i Bing: prijava domene i mape stranica~~ **gotovo 29. 12.**; Google potvrda naziva i logotipa za prijavu računom | K uz C |
+| **109-10** | Brojanje dolazaka po izvoru: broji Worker, samo dnevni zbroj, bez kolačića i bez Cloudflareove skripte (umjesto N12). **GOTOVO 29. 12.: objavljeno i provjereno uživo (dolazak se broji, osvježavanje i robot ne). Tajna `WIEWEIT_ZONE_GEHEIM` upisana isti dan; prije je nije bilo, pa nisu radile ni vremenske zone igrača (37-05)** | K, C |
 | **109-11** | Sitnice: stranica 404 na jeziku igrača (N9), opis aplikacije po jeziku (N10), sigurnosna zaglavlja (N11; oprezno zbog Paddlea, Googlea i Applea) | C |
 | **109-12** | Pravila o pristupačnosti (BFSG): provjeriti vrijedi li izuzeće za najmanje tvrtke | K uz C |
 

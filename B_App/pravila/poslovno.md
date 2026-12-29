@@ -8,8 +8,13 @@ Preseljeno doslovno iz `B_App/CLAUDE.md` 22. 12. 2026. Noviji datum vrijedi ispr
   igrači, bez IP-adresa i kolačića. Regije: Regio lige kao približna slika; mjesto stanovanja se ne pita.
 - Baza: snimak `statistik_tag` (noću `statistik_nacht`, 23:35 UTC), `admin_statistik(von, bis, gruppe, spiel)` (danas
   uživo), izvoz CSV i ispis u PDF. Nova mjera = `statistik_tag_werte` + stupac u `statistik.js`.
-- Posjete: **Cloudflare Web Analytics** – `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` (igra), `CF_ANALYTICS_TOKEN` (Worker);
-  prazno = bez skripte (lokalno); postavlja se kod objave. Detalji: `A_Doku/AC_Sprint/Done/22_Sprint_Statistik_Mediadaten.md`.
+- Posjete (109-10, 29. 12. 2026.): **dolasci po izvoru broji Worker** (`worker/src/dolasci.ts` → `dolazak_melden` → `dolasci_tag`):
+  samo dan, izvor, stranica zemlje i zbroj; bez kolačića, bez skripte u pregledniku, IP adresa i puna adresa izvora se ne spremaju.
+  Svaka objava dobiva oznaku `?von=<mreža>-<video>-<jezik>`, npr. `https://wieweit.com/?von=tiktok-ep25-hr` (do 30 znakova);
+  pravilo: `.claude/skills/video-kvaliteta/poveznice.md`.
+  Prikaz: admin › Statistika › „Dolasci po izvoru“ (`admin_dolasci`). Preglednici koji ne šalju `Sec-Fetch-*` se ne broje.
+- **Cloudflare Web Analytics se ne uključuje** (tokeni ostaju prazni): skripta čita podatke iz preglednika, a pravila o privatnosti je ne
+  spominju. Tko je ipak želi, najprije dopuni pravila na svim jezicima. Ranije: `A_Doku/AC_Sprint/Done/22_Sprint_Statistik_Mediadaten.md`.
 
 ## Sponzori na vozilima (Sprint 23, odluke Kresimira 23. 11. 2026)
 - Mjesto = vozilo u ligi (8 po ligi); prikaz nakon odgovora, u Tagesbilanzu, legendi i Fahrtenbuchu – logo + ime +

@@ -43,3 +43,4 @@ Nađeš grešku: ispravi je i pogledaj ponovno samo taj dio. Nakon jednog kruga 
 Kratka poruka na hrvatskom: putanja datoteke, trajanje, što je novo, što je pogledano na sličicama, a što nije, i poznate mane. Podsjetnik ako treba: otvorenu datoteku
 ponovno učitati (File > Revert). Najviše jedno pitanje, na kraju.
 Zatim isti dan: `V-NN-<Naziv>.md` (stanje), fond priča ako se priča promijenila, katalozi, bilješka `project_video_krug2`.
+- **Poveznice za objavu:** uz predaju napiši gotove poveznice s oznakom (`?von=tiktok-ep25-hr`) po [poveznice.md](poveznice.md) i zapiši ih u datoteku epizode.
