@@ -64,9 +64,9 @@ U redu je: slika pri dijeljenju poveznice, opisi na svim jezicima, prava greška
 
 | # | Što | Tko |
 |---|---|---|
-| **109-09** | ~~Google Search Console i Bing: prijava domene i mape stranica~~ **gotovo 29. 12.**; Google potvrda naziva i logotipa za prijavu računom | K uz C |
-| **109-10** | Brojanje dolazaka po izvoru: broji Worker, samo dnevni zbroj, bez kolačića i bez Cloudflareove skripte (umjesto N12). **GOTOVO 29. 12.: objavljeno i provjereno uživo (dolazak se broji, osvježavanje i robot ne). Tajna `WIEWEIT_ZONE_GEHEIM` upisana isti dan; prije je nije bilo, pa nisu radile ni vremenske zone igrača (37-05)** | K, C |
-| **109-11** | Sitnice: stranica 404 na jeziku igrača (N9), opis aplikacije po jeziku (N10), sigurnosna zaglavlja (N11; oprezno zbog Paddlea, Googlea i Applea) | C |
+| **109-09** | ~~Google Search Console i Bing: prijava domene i mape stranica~~ **gotovo 29. 12.**; Google potvrda naziva i logotipa za prijavu računom: logotip `A_Doku/AB_Art/logo-google/wieweit-google-120.png`, na naslovnici dodana poveznica na pravila o privatnosti (Google je traži); **potvrđeno i objavljeno 29. 12.; aplikacija prebačena iz „Testing“ u „In production“** | K uz C |
+| **109-10** | Brojanje dolazaka po izvoru: broji Worker, samo dnevni zbroj, bez kolačića i bez Cloudflareove skripte (umjesto N12). **GOTOVO 29. 12.: objavljeno i provjereno uživo (dolazak se broji, osvježavanje i robot ne). Tajna `WIEWEIT_ZONE_GEHEIM` upisana isti dan; prije je nije bilo, pa nisu radile ni vremenske zone igrača (37-05). Pravila o privatnosti: verzija 2 s odlomkom o brojanju posjeta, 39 jezika, objavljeno i provjereno uživo** | K, C |
+| **109-11** | Sitnice: stranica 404 na jeziku igrača (N9), opis aplikacije po jeziku (N10), sigurnosna zaglavlja (N11; oprezno zbog Paddlea, Googlea i Applea). **29. 12.: 404 već radi na jeziku igrača; opis aplikacije (`/manifest/<jezik>.webmanifest`) i zaglavlja (`mitSchutz` u `worker/src/index.ts`) objavljeni i provjereni uživo** | C |
 | **109-12** | Pravila o pristupačnosti (BFSG): provjeriti vrijedi li izuzeće za najmanje tvrtke | K uz C |
 
 ## Izvedeno 28. 12. (109-01, 109-02, 109-03)

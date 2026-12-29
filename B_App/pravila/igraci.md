@@ -39,6 +39,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   ligi). Zabrana prelazi i na račun kad se gost prijavi. Tko sam izađe, smije natrag.
 
 ## Prijava Googleom (Sprint 25-0, odluka Kresimira 23. 11. 2026)
+- **Google Cloud projekt „Wie weit“ (broj 474959070044) je na računu dabrory.games@gmail.com**, ne na nova.rjesenja@. Naziv i logotip potvrđeni su 29. 12. 2026. (Google je odmah nakon potvrde još prikazivao stari oblik „Wie weit?“), stanje „In production“ (Google Auth Platform › Branding / Audience; „Back to testing“ ne dirati). Jedina povratna adresa je `https://auth.wieweit.com/auth/v1/callback`. Promjena naziva, logotipa ili adresa traži novu potvrdu; dabrory.games@ mora ostati vlasnik domene u Search Consoleu.
 - Uz e-poštu s kodom: gumb „Mit Google anmelden“ (`components/Konto.tsx`); Apple slijedi kad bude Apple Developer račun.
 - Isti tok kao e-pošta: gost → `linkIdentity` (isti identitet postaje račun; u Supabaseu mora biti uključen „Allow manual linking“);
   Google-račun već ima račun → prijava + `zusammenfuehren()`. Kod: `lib/server.ts` (`oauthStarten`, `oauthRueckkehr`).

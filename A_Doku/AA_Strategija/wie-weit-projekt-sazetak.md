@@ -229,6 +229,8 @@ Sljedeća dva odlomka prepisana su doslovno iz verzije od 16. 11. 2026.
 
 Zaključak: zeleno svjetlo za „Wie weit?". Ovo je vlastita procjena, a ne pravni savjet.
 
+**Dopuna 29. 12. 2026.:** wieweit.org je stranica za sustavni coaching i razvoj timova (Njemačka; domena od 23. 12. 2025., dakle prije naše). Drugi posao, drugi logotip i boje. TMview za „wieweit“ i dalje samo „konfliktwieweiter.ch“ (istekao), pa ni oni nemaju objavljen žig. U oglasima ne koristiti njihovu rečenicu „Wie weit willst du gehen?“ ni ljubičasto-tirkizni W.
+
 ---
 
 ## 10. Uzor: Dokle? (dokle.eu)
