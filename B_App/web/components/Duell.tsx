@@ -582,12 +582,12 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
         </div>
         {frage && (
           <span className="leise klein duell-kopf-runde" aria-hidden>
-            {t("duell.kopf_runde", { r: frage.runde, p: frage.pos })}
+            {t("duell.kopf_frage", { r: frage.runde, p: frage.pos, n: d.runden.find((r) => r.nr === frage.runde)?.n ?? (d.runden_n === 3 ? 5 : 3) })}
           </span>
         )}
       </div>
       {/* Sprint 37-01: kartica protivnika – jedan redak (ne za vrijeme pitanja) */}
-      {!frage && d.gegner && <GegnerZeile user={d.gegner.user} themaText={bereichText} />}
+      {!frage && d.gegner && <GegnerZeile user={d.gegner.user} themaText={bereichText} stand={d.status} weiche={istWeiche} />}
 
       {weiche ? (
         <WeicheSpiel key={id} id={id} start={weiche} fertig={weicheWeiter} />
@@ -721,7 +721,8 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
               </div>
             </div>
           )}
-          {istWeiche ? <WeicheTabelle id={id} beendet={d.status === "beendet"} /> : <RundenTabelle d={d} />}
+          {/* 109-08 (B4): dok vrsta i teme nisu izabrane, rundi još nema (prije: prazna tablica starog duela, 5 × 3) */}
+          {istWeiche ? <WeicheTabelle id={id} beendet={d.status === "beendet"} /> : s.schritt === "waehlen" && !d.runden.length ? null : <RundenTabelle d={d} />}
         </>
       )}
     </div>

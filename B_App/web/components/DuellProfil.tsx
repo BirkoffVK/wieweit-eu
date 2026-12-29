@@ -73,12 +73,14 @@ export function ProfilKarte({ p, rating, s, r, n, weiche = false }: { p: DuellPr
       <div className="dp-oben">
         <span className="dp-rang">
           <b>{rating}</b>
+          {/* 109-08 (B3): Skretnica i klasični duel imaju svaki svoju ocjenu i omjer – piše čija je ova (vrsta zadnjeg duela) */}
           <small className="leise">
             {t("duell.st_rang")}
+            {s + r + n > 0 && <> · {t(weiche ? "duell.v_weiche" : "duell.v_klassisch")}</>}
             <Tipp text={t("tipp.duell_rang")} label={t("tipp.duell_rang_label")} />
           </small>
         </span>
-        {p?.verlauf ? <Verlauf werte={p.verlauf} /> : <span className="dp-luecke" />}
+        {p?.verlauf && !weiche ? <Verlauf werte={p.verlauf} /> : <span className="dp-luecke" />}
         {/* 106-09: mjesto je s ljestvice klasičnog duela – uz ocjenu Skretnice se ne pokazuje */}
         {p?.platz != null && !weiche && (
           <span className="dp-platz">
@@ -387,17 +389,18 @@ export function RanglisteTab({ p }: { p: DuellProfil | null }) {
 }
 
 // kartica protivnika: jedan redak ispod zaglavlja duela
-export function GegnerZeile({ user, themaText }: { user: string; themaText: ThemaText }) {
+// 109-08 (B5): stand = stanje duela – omjer se čita ponovno kad duel završi; u Skretnici bez omjera klasičnih duela
+export function GegnerZeile({ user, themaText, stand, weiche = false }: { user: string; themaText: ThemaText; stand?: string; weiche?: boolean }) {
   const [g, setG] = useState<DuellGegnerProfil | null>(null);
   useEffect(() => {
     duellGegnerProfil(user)
       .then(setG)
       .catch(() => setG(null));
-  }, [user]);
+  }, [user, stand]);
   if (!g) return null;
   const w = g.wertung;
   const teile: string[] = [];
-  if (w.duelle > 0) teile.push(t("duell.st_sun", { s: w.siege, r: w.remis, n: w.niederlagen }));
+  if (w.duelle > 0 && !weiche) teile.push(t("duell.st_sun", { s: w.siege, r: w.remis, n: w.niederlagen }));
   if (g.thema) teile.push(t("duell.gg_stark", { thema: themaText(g.thema.bereich) }));
   if (g.h2h.s + g.h2h.r + g.h2h.n > 0) teile.push(t("duell.gg_gegeneinander", { s: g.h2h.s, n: g.h2h.n }));
   if (!teile.length) return null;

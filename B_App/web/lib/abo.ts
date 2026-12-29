@@ -130,6 +130,28 @@ export function preisText(p: Preis): string {
   return p.plusSteuer ? t("abo.plus_steuer", { preis }) : preis;
 }
 
+// 28. 12. 2026: Paddleova poveznica za plaćanje (Checkout settings › Default payment link = https://wieweit.com/): iz e-pošte o neuspjeloj
+// naplati ili promjeni kartice kupac stiže na /?_ptxn=txn_…. Paddle inače učitavamo tek pri kupnji, pa se prozor ovdje otvara sam.
+export function zahlungAusLink(danach: () => void) {
+  const q = new URLSearchParams(window.location.search);
+  const id = q.get("_ptxn");
+  if (!id) return;
+  q.delete("_ptxn"); // osvježavanje stranice ne otvara prozor ponovno
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}${window.location.hash}`);
+  if (!TOKEN || !/^txn_[a-z0-9]+$/.test(id)) return;
+  paddle()
+    .then((P) => {
+      nachKauf = danach;
+      versionSperre("paddle", true);
+      kasse(true);
+      P.Checkout.open({
+        transactionId: id, // bez locale: jezik igre tada još nije učitan, Paddle uzima jezik preglednika
+        settings: { displayMode: "overlay", theme: document.documentElement.dataset.theme === "dunkel" ? "dark" : "light" },
+      });
+    })
+    .catch((e) => console.error("paddle", e));
+}
+
 // checkout kao prozor iznad igre; user_id ide u custom_data → webhook zna kome pripada Abo
 // Sprint 104: familie_monat / familie_jahr – Family; familieId = preuzimanje plaćanja postojeće obitelji (član plaća dalje)
 export type KaufPlan = "monat" | "jahr" | "paket" | "familie_monat" | "familie_jahr";

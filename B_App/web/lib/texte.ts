@@ -230,7 +230,7 @@ export function uiSpracheSetzen(s: string, ziel?: string) {
   document.cookie = s
     ? `${UI_COOKIE}=${encodeURIComponent(s)}; path=/; max-age=31536000; SameSite=Lax`
     : `${UI_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
-  if (ziel) window.location.assign(ziel);
+  if (ziel && new URL(ziel, window.location.href).href !== window.location.href) window.location.assign(ziel);
   else window.location.reload(); // rijetka radnja: cijela igra iznova, svi tekstovi dosljedno na novom jeziku
 }
 
@@ -254,7 +254,12 @@ function wert(key: string): Wert | undefined {
 
 function ersetzen(text: string, vars?: Vars): string {
   if (!vars) return text;
-  return text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k] ?? "") : m));
+  // datum u nekim jezicima već završava točkom (hr „2027.“, bg „г.“) – na kraju rečenice samo jedna
+  return text.replace(/\{(\w+)\}(\.(?!\.))?/g, (m, k, tocka = "") => {
+    if (!(k in vars)) return m;
+    const v = String(vars[k] ?? "");
+    return tocka && v.endsWith(".") ? v : v + tocka;
+  });
 }
 
 /** Postoji li ključ (npr. kod greške sa servera: server.<kod>). */

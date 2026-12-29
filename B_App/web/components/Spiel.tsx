@@ -13,10 +13,10 @@ import type { SpielInfo } from "@/lib/typen";
 import { BedingungenHinweis } from "./Bedingungen";
 import { MassnahmenHinweis } from "./Sperre";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, tageLaden, igraMerken, spieleSetzen, datumFuerTag, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, tageLaden, tageLadeFehler, tageLadeFehlerMerken, igraMerken, spieleSetzen, datumFuerTag, duellDran, gruppeDran, duellLinkAnnehmen, gastErlauben, rechtNachholen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineGeaendert, meineSpiele, meineSpieleSetzen, sucheljeZa, ortsSpracheLaden, startMerken, type Liga, eigeneMerken, igraUredjaja, igraZaZemlju, izabranaNac } from "@/lib/liga";
-import { ABO_EVENT, ABO_WACHE_EVENT } from "@/lib/abo";
+import { LIGA_EVENT, LIGEN, igrenLaden, igrenListeLaden, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineGeaendert, meineSpiele, meineSpieleSetzen, sucheljeZa, ortsSpracheLaden, startMerken, type Liga, eigeneMerken, igraUredjaja, igraZaZemlju, izabranaNac, landTitel, startPfad } from "@/lib/liga";
+import { ABO_EVENT, ABO_WACHE_EVENT, zahlungAusLink } from "@/lib/abo";
 import { tagFehler } from "@/lib/tagplan";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
@@ -60,6 +60,15 @@ import { PSEUDO, fmtDatum, spracheBereit, spracheSetzen, t, uiGespeichert, uiNeu
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const BASIS = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+// 109-08 (B2): prije nego što je jezik zemlje poznat nema teksta („Lädt …“ iz builda bio je njemački svima, a Worker ga ne smije mijenjati)
+const LadePunkte = () => (
+  <p className="lade-punkte" aria-busy="true">
+    <i />
+    <i />
+    <i />
+  </p>
+);
 
 function adresseSetzen(l: Liga) {
   const pfad = l.info.pfad; // 44-04: i glavna igra na svojoj putanji (/de/)
@@ -207,7 +216,8 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
   const [liga, setLiga] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   // 106-05: novi igrač bez izabrane zemlje – samo izbor zemlje, bez ijedne igre (ziel = KO / IR igra iz poveznice)
-  const [ulaz, setUlaz] = useState<{ ziel?: SpielInfo } | null>(null);
+  // 109-05: i na adresi zemlje (/hr/) – predlozena = ta zemlja, prva na popisu; račun gosta nastaje tek nakon izbora
+  const [ulaz, setUlaz] = useState<{ ziel?: SpielInfo; predlozena?: SpielInfo } | null>(null);
 
   // 78-00h2: id null = igra iz adrese, "" = glavna igra (HAUPT) – oboje tek nakon popisa igara iz Workera
   const wechseln = useCallback(async (id: string | null, adresse: boolean) => {
@@ -221,33 +231,38 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         const korijen = window.location.pathname.replace(BASIS, "").split("/").filter(Boolean).length === 0;
         const trazena = korijen ? undefined : ligaInfo(ziel);
         const mitLand = !!trazena && (trazena.razina ?? "nac") !== "nac";
+        const nac = izabranaNac();
+        if (!nac && willkommenOffen()) {
+          const predlozena = korijen || mitLand ? igraUredjaja() : trazena;
+          const jezik = predlozena?.sprache ?? "en-GB";
+          await spracheBereit(jezik, predlozena?.sprachen);
+          spracheSetzen(jezik, predlozena?.zeitzone);
+          document.title = landTitel(korijen || mitLand ? undefined : trazena);
+          return setUlaz({ ziel: mitLand ? trazena : undefined, predlozena });
+        }
         if (korijen || mitLand) {
-          const nac = izabranaNac();
-          if (!nac && willkommenOffen()) {
-            const uredjaj = igraUredjaja();
-            const jezik = uredjaj?.sprache ?? "en-GB";
-            await spracheBereit(jezik);
-            spracheSetzen(jezik, uredjaj?.zeitzone);
-            return setUlaz({ ziel: trazena });
-          }
-          const moja = nac ?? igraUredjaja() ?? LIGEN.find((s) => s.sprache === "en-GB" && (s.razina ?? "nac") === "nac");
+          const moja = nac ?? igraUredjaja() ?? LIGEN.find((s) => s.sprache === "en-GB" && (s.razina ?? "nac") === "nac" && !s.zu);
           if (moja && (korijen || !igraZaZemlju(trazena!, moja))) {
             ziel = moja.id;
             window.history.replaceState(null, "", `${moja.pfad}${window.location.search}${window.location.hash}`);
           }
         }
       }
+      if (SERVER_AKTIV) rechtNachholen().catch(() => {});
       const [l] = await Promise.all([ligaLaden(ziel), igrenLaden()]);
       // 44-01: jezik sučelja i jezik igre prije prvog prikaza; 84-01: sučelje samo iz jezika igre; 16. 12.: KO / IR – jezici nacionalne igre igrača
       const su = sucheljeZa(l.info);
       await spracheBereit(su.sprache, su.sprachen);
+      // 109-08: jezik zemlje već ovdje, prije gosta – rečenica uz provjeru robota i poruke inače su njemačke do ligaSetzen
+      spracheSetzen(su.sprache, l.info.zeitzone);
+      gastErlauben(); // 109-05: zemlja je poznata – gost smije nastati
       // 64-03d: nazivi i tekstovi kolodvora na jeziku sučelja; 16. 12.: jezik koji se stvarno pokazuje (izbor ili jezik nacionalne igre) –
       // prazan izbor („kao igra“) je na KO / IR ostavljao jezik karte (KO-EU: engleski)
       // Sprint 100-04 (23. 12. 2026): nazivi i dani usporedo; nazivi zadržavaju prikaz najviše 1 s (stignu li kasnije, upisuju se u iste
       // objekte kolodvora i vide se od sljedećeg crtanja)
       await Promise.all([
         Promise.race([ortsSpracheLaden(l, uiSprache() || su.sprache || ""), new Promise((ok) => setTimeout(ok, 1000))]),
-        tageLaden(l.id, l.D).catch(() => {}), // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
+        tageLaden(l.id, l.D).catch((e) => tageLadeFehlerMerken(l.D, text(e))), // 61-04 / 77-08: dani igre iz rasporeda (pitanja na jeziku igre)
       ]);
       ligaSetzen(l);
       startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
@@ -259,6 +274,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         meineSpieleSetzen(nove);
         if (SERVER_AKTIV) spieleSetzen(nove).catch(() => {});
       }
+      document.title = landTitel(l.info); // 109-02
       setFehler(null);
       setUlaz(null);
       setLiga(l.id);
@@ -270,6 +286,8 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
   }, []);
 
   useEffect(() => {
+    // Paddle: poveznica za plaćanje ili promjenu kartice (?_ptxn=) – odmah, prije izbora zemlje i provjere robota (kupac može biti na novom uređaju)
+    zahlungAusLink(() => window.dispatchEvent(new CustomEvent(ABO_EVENT)));
     wechseln(startLiga ?? null, false);
     // prekinuto spajanje računa (prijava na postojeći račun): ponoviti, pa učitati vožnje računa
     if (SERVER_AKTIV)
@@ -311,13 +329,13 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
         <header className="kopf">
           <Marke />
         </header>
-        <Willkommen ulaz ziel={ulaz.ziel} />
+        <Willkommen ulaz ziel={ulaz.ziel} predlozena={ulaz.predlozena} />
       </main>
     );
   if (!liga)
     return (
       <main className="seite">
-        <p className="leise">{t("allgemein.laedt")}</p>
+        <LadePunkte />
       </main>
     );
   // nova liga = nova igra (sve stanje dana, prikaz, spremljeni ključevi su po ligi)
@@ -407,6 +425,12 @@ function SpielAnsicht() {
     window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
   };
   const [fokus, setFokus] = useState(false); // dok je pitanje otvoreno, navigacija se skriva
+  // 109-02: tekst o igri (#landseite, puni ga Worker) samo na Heute prije i nakon vožnje, i samo za zemlju s kojom je stranica otvorena
+  const [mirno, setMirno] = useState(true);
+  useEffect(() => {
+    const el = document.getElementById("landseite");
+    if (el) el.hidden = !(ansicht === "heute" && mirno && el.dataset.pfad === startPfad());
+  }, [ansicht, mirno]);
   const duellDranZahl = useDuellDran();
   const gruppeDranZahl = useDuellDran(gruppeDran);
   // ikona računa u zaglavlju traži prikaz (npr. „mehr“)
@@ -493,7 +517,7 @@ function SpielAnsicht() {
   if (tagNr == null)
     return (
       <main className="seite">
-        <p className="leise">{t("allgemein.laedt")}</p>
+        <LadePunkte />
       </main>
     );
   const wechsleTag = (n: number) => {
@@ -513,28 +537,9 @@ function SpielAnsicht() {
       marke={{ duell: duellDranZahl, ligen: gruppeDranZahl }}
     />
   );
-  // za ovaj dan još nema plana ili plan nije valjan (Sprint 60: jedna trasa Von → cilj)
-  const planFehler = tagFehler(D.tage[tagNr - 1]);
-  if (planFehler && ansicht === "heute")
-    return (
-      <main className="seite ohne-karte">
-        <Kopf nav={nav} />
-        <section className="karte-text">
-          <h1 className="ansicht-titel">{fmtDatum(`${datumFuerTag(tagNr)}T12:00:00Z`, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</h1>
-          <p>
-            {D.tage[tagNr - 1]
-                ? t("spiel.fahrplan_ungueltig", { fehler: planFehler })
-                : t("spiel.kein_fahrplan")}{" "}
-            {D.tage.length ? t("spiel.vorbereitet_tage", { n: D.tage.length }) : ""}
-          </p>
-          {TESTMODUS && D.tage.length > 0 && <TestTag tagNr={Math.min(Math.max(tagNr, 1), D.tage.length)} wechsleTag={wechsleTag} />}
-        </section>
-        <Fuss />
-      </main>
-    );
-  // igra dana ostaje montirana (skrivena) dok su otvoreni drugi prikazi, da se stanje ne izgubi
-  return (
-    <PfadKontext.Provider value={schritte}>
+  // račun, vodič i obavijesti – i kad dan nema vožnje (109-08 A3: bez njih se ondje nisu otvarali „?“ ni prijava)
+  const dodaci = (
+    <>
       <KontoHinweis />
       {/* Sprint 37-03: kartica igrača – otvara se s bilo kojeg imena */}
       <SpielerKarteHost />
@@ -548,6 +553,45 @@ function SpielAnsicht() {
       <BedingungenHinweis />
       {/* 105-07: uklonjen nadimak ili naziv lige */}
       <MassnahmenHinweis />
+    </>
+  );
+  // za ovaj dan još nema plana ili plan nije valjan (Sprint 60: jedna trasa Von → cilj)
+  const planFehler = tagFehler(D.tage[tagNr - 1]);
+  // 109-08 (A3): dani se nisu učitali (provjera robota, mreža) – prava poruka i novi pokušaj, ne „Još nema voznog reda“
+  const ladeFehler = D.tage.length ? null : tageLadeFehler(D);
+  if (planFehler && ansicht === "heute")
+    return (
+      <PfadKontext.Provider value={schritte}>
+      {dodaci}
+      <main className="seite ohne-karte">
+        <Kopf nav={nav} />
+        <section className="karte-text">
+          <h1 className="ansicht-titel">{fmtDatum(`${datumFuerTag(tagNr)}T12:00:00Z`, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</h1>
+          {ladeFehler ? (
+            <>
+              <p className="meldung">{ladeFehler}</p>
+              <button className="knopf" onClick={() => window.location.reload()}>
+                {t("fehler.neu_laden")}
+              </button>
+            </>
+          ) : (
+            <p>
+              {D.tage[tagNr - 1]
+                ? t("spiel.fahrplan_ungueltig", { fehler: planFehler })
+                : t("spiel.kein_fahrplan")}{" "}
+              {D.tage.length ? t("spiel.vorbereitet_tage", { n: D.tage.length }) : ""}
+            </p>
+          )}
+          {TESTMODUS && D.tage.length > 0 && <TestTag tagNr={Math.min(Math.max(tagNr, 1), D.tage.length)} wechsleTag={wechsleTag} />}
+        </section>
+        <Fuss />
+      </main>
+      </PfadKontext.Provider>
+    );
+  // igra dana ostaje montirana (skrivena) dok su otvoreni drugi prikazi, da se stanje ne izgubi
+  return (
+    <PfadKontext.Provider value={schritte}>
+      {dodaci}
       {/* 86-03: pozadina u bojama zemlje. 90-13 (O4): na svim prikazima (Freunde, Duel, Statistika, Postignuća, Lernen, ❓) – uvijek zemlja izabrane igre;
           bez nje samo velika karta (Karte – karta zemlje je ondje sadržaj). Mala karta s vožnjom samo na Heute dok vožnja traje (Pozadina mitFahrt). */}
       {ansicht !== "karte" && <Pozadina mitFahrt={ansicht === "heute"} />}
@@ -559,7 +603,10 @@ function SpielAnsicht() {
             wechsleTag={wechsleTag}
             nav={nav}
             aktiv={ansicht === "heute"}
-            meldePhase={(p) => setFokus(p === "lesen" || p === "frage")}
+            meldePhase={(p) => {
+              setFokus(p === "lesen" || p === "frage");
+              setMirno(p === "start" || p === "ende");
+            }}
           />
         )}
       </div>

@@ -15,7 +15,7 @@ import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 import { landName, landNameIzvorno } from "./regionen";
 
-import { PSEUDO, intlSprache, spracheSetzen, sprachKurzName, sprachName, t } from "./texte";
+import { PSEUDO, aktuelleSprache, intlSprache, spracheSetzen, sprachKurzName, sprachName, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -98,7 +98,7 @@ export function workerSpieleMerken() {
 const BASIS = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 const KOPIJA = "wieweit:daten:"; // + igre | igra:<igra> | karta:<KARTA>
 // područja sadržaja (inhalt_verzija) o kojima ovisi pojedina adresa – isto kao ključ predmemorije u Workeru (worker/src/daten.ts)
-const B_IGRE = ["igre", "karte"];
+const B_IGRE = ["igre", "karte", "postavke"]; // 109-01: postavke = zatvorene zemlje
 const B_IGRA = ["igre", "karte", "regeln"];
 const B_KARTA = ["karte"];
 
@@ -306,11 +306,17 @@ export const ligaNameIzvorno = (s: SpielInfo | undefined) => {
   return VISE_JEZIKA.has(z) ? `${land} - ${sprachKurzName(sprache)}` : land;
 };
 
+/** 109-02: naslov stranice (kartica preglednika, tražilica) – isto kao Worker (landseite.ts landTitel); bez zemlje („/“, KO, IR) opći */
+export const landTitel = (s?: SpielInfo): string => {
+  const z = s && (s.razina ?? "nac") === "nac" ? zemljaIgre(s) : undefined;
+  return z ? t("landseite.titel", { land: landNameIzvorno(z, aktuelleSprache()) }) : t("landseite.titel_start");
+};
+
 // liga iz adrese: ?liga=<id>; inače glavna igra – 78-00h2: radi za svaku putanju karte iz popisa igara (/at/ …), tek nakon igrenListeLaden()
 // 57-05: igra i iz putanje (/hr/, /gb/ …) – prije samo ?liga=<id>; nepoznata putanja = glavna igra
 export function ligaAusUrl(pfad: string, suche: string): string {
   const id = new URLSearchParams(suche).get("liga");
-  if (id && ligaInfo(id)) return id;
+  if (id && ligaInfo(id) && !ligaInfo(id)!.zu) return id;
   const seg = pfad.split("/").filter(Boolean)[0];
   return (seg && LIGEN.find((s) => s.art === "haupt" && s.pfad.split("/").filter(Boolean)[0] === seg)?.id) || LIGEN[0]?.id || HAUPT.id; // 78-00h2: zadano prva igra popisa (HAUPT se možda još učitava)
 }
@@ -326,7 +332,7 @@ export function startMerken(pfad = L.info.pfad) {
 
 // 44-05: igre igrača (do 3, iz profila) – žive vrijednosti za zastavice u zaglavlju; bez profila = prva glavna igra
 export const MEINE_SPIELE_EVENT = "wieweit:meine-spiele";
-const HAUPTSPIELE = () => LIGEN.filter((s) => s.art === "haupt");
+const HAUPTSPIELE = () => LIGEN.filter((s) => s.art === "haupt" && !s.zu); // 109-01: bez zatvorenih zemalja (izbor, izbornik, moje igre)
 let MEINE: string[] = [];
 // 89 (Kresimir 12. 12. 2026, privremeno do onboardinga): bez izbora u profilu tri igre – zemlja igrača (prva igra s kojom je došao) + Njemačka
 // + GB; igrač iz Njemačke ili GB kao treću dobiva Austriju. („Glupo, ali će poslužiti za sada“ – s Interrailom igre kojima igrač prirodno pripada.)

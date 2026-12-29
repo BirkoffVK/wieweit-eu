@@ -90,7 +90,7 @@ export const speicherKeyFuer = (spiel: string, tag: number) => `wieweit:${spiel}
 
 // Dani su apsolutni i ne ponavljaju se (odluka 17. 11.): Tag 1 = start lige (content/spiele.yaml), od lokalne ponoći
 export function heutigerTagFuer(start: string | undefined): number {
-  const [j, m, d] = (start ?? "2026-11-01").split("-").map(Number);
+  const [j, m, d] = (start || "2026-11-01").split("-").map(Number); // 109-08: i prazan početak (igra bez dana)
   const heute = new Date();
   heute.setHours(0, 0, 0, 0);
   return Math.round((heute.getTime() - new Date(j, m - 1, d).getTime()) / 86400000) + 1;

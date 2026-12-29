@@ -8,7 +8,9 @@ import type { SpielInfo } from "@/lib/typen";
 // 87-14 (Kresimir 15. 12. 2026): igra kontinenta bez znaka – zastava kontinenta iz šifre karte (KO-EU → 🇪🇺), ne zastava jezika igre (en → 🇬🇧)
 // 106-04 (Kresimir 26. 12. 2026: „zastave moraju odgovarati“): nacionalna igra – zastava ZEMLJE (Moldavija 🇲🇩), ne jezika igre (ro-RO → 🇷🇴)
 type Znak = Pick<SpielInfo, "sprache" | "znak" | "karta" | "land">;
-const zastava = (s: Znak) => zastavaZemlje(s.karta?.startsWith("KO-") ? s.karta.slice(3) : (s.land ?? s.karta ?? ""));
+// 28. 12. 2026: samo Europa ima zastavu kontinenta; KO-SA je kao šifra zemlje davao 🇸🇦 (Saudijska Arabija), KO-NA 🇳🇦 (Namibija) → globus
+const KONTINENT: Record<string, string> = { "KO-EU": "🇪🇺", "KO-NA": "🌎", "KO-SA": "🌎", "KO-OC": "🌏" }; // texte:ignore (znak, ne tekst)
+const zastava = (s: Znak) => (s.karta?.startsWith("KO-") ? (KONTINENT[s.karta] ?? "") : zastavaZemlje(s.land ?? s.karta ?? ""));
 
 export function SpielZnak({ s, groesse = 20 }: { s: Znak | undefined; groesse?: number }) {
   const [fehler, setFehler] = useState(false);

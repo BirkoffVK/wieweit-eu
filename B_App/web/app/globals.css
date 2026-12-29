@@ -699,6 +699,11 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .duell-suche-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--teal-hell); animation: duell-puls 1.2s ease-in-out infinite; }
 @keyframes duell-puls { 50% { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { .duell-suche-punkt { animation: none; } }
+/* 109-08 (B2): učitavanje bez teksta – tri točke */
+.lade-punkte { display: flex; justify-content: center; gap: 8px; margin: 30vh 0 0; }
+.lade-punkte i { width: 10px; height: 10px; border-radius: 50%; background: var(--teal-hell); animation: duell-puls 1.2s ease-in-out infinite; }
+.lade-punkte i:nth-child(2) { animation-delay: 0.2s; }
+.lade-punkte i:nth-child(3) { animation-delay: 0.4s; }
 .duell-offen-angebot { border-top: 1px solid var(--linie); padding-top: 8px; margin-top: 4px; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .duell-knopf { margin: 4px 0; }
 .duell { display: flex; flex-direction: column; gap: var(--sp-3); }
@@ -736,6 +741,11 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .duell-runden > li > button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: var(--sp-3); align-items: center; padding: 8px 12px; min-height: 44px;
   border: 1px solid var(--linie); border-radius: var(--r-m); background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
 .duell-runden > li > button:disabled { cursor: default; opacity: 1; }
+/* 109-08 (A6): na mobitelu naziv teme u svom retku, krugovi obaju igrača ispod (5 + 5 ne stane uz temu) */
+@media (max-width: 520px) {
+  .duell-runden > li > button { grid-template-columns: 1fr auto; row-gap: var(--sp-2); }
+  .duell-r-mitte { grid-column: 1 / -1; grid-row: 1; }
+}
 .duell-r-mitte { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .duell-r-punkte { display: flex; gap: var(--sp-1); }
 .duell-r-punkte i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -861,7 +871,11 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .willkommen-izbor > span:last-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .wk-znak { font-size: 1.5rem; line-height: 1; flex: none; }
 .wk-ir { display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 480px) { .willkommen-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 109-08: redovi po sadržaju (prije stisnuti na 48 px – dva retka naziva prelazila su u susjedni gumb), manji slog da „Deutschland“ stane */
+@media (max-width: 480px) {
+  .willkommen-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; }
+  .willkommen-izbor { padding: var(--sp-2); font-size: var(--fs-s); }
+}
 
 /* uvod u Lernen (LernenUvod.tsx) – isti izbori kao ekran dobrodošlice; izabrani jezik s rubom */
 .lernen-uvod { display: flex; flex-direction: column; gap: var(--sp-3); }
@@ -2042,6 +2056,8 @@ button.st-k-knopf { cursor: pointer; }
 /* 72-07: Lernen – „✕ Prekini“ desno u retku broja pitanja */
 .lernen-frage-kopf { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-2); } /* 73-08: jedan red */
 .lernen-frage-kopf-text { flex: 1; min-width: 0; }
+/* 108-18: brojevi su u nekim jezicima jedna duga riječ (fi, sk, nl) – prijelom umjesto izlaska iz gumba */
+.lernen-frage .duell-frage-text, .lernen-frage .duell-antworten button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .lernen-abbrechen { order: 2; margin-left: auto; flex: none; }
 
 /* 73-07: dok je modalni dijalog otvoren (Konto & Abo), stranica iza se ne pomiče */
@@ -2097,6 +2113,14 @@ a.kachel { color: inherit; text-decoration: none; }
 .weiche-marken i.r { background: var(--uspjeh); color: var(--auf-farbe); }
 .weiche-marken i.f { background: var(--rot); color: var(--auf-farbe); }
 @media (prefers-reduced-motion: reduce) { .weiche-karte { transition: none; transform: none !important; } }
+/* 109-02: tekst o igri ispod igre (sadržaj upisuje Worker, worker/src/landseite.ts) */
+.landseite { max-width: 560px; margin: 0 auto; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); font-size: var(--fs-s); }
+.landseite:empty { display: none; }
+.landseite h2 { margin: 0; font-size: 1.05rem; }
+.landseite p { margin: 6px 0 0; }
+.landseite ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; padding: 0; list-style: none; }
+.landseite a { color: inherit; display: inline-block; padding: 6px 0; }
+@media (min-width: 900px) { .landseite { max-width: var(--stupac); padding-bottom: 32px; } }
 /* 85: Duell › Statistik – prekidač Klassisch · Weiche, ljestvica Skretnice */
 .dp-vrsta { margin-bottom: var(--sp-2); }
 .dp-rangliste { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }

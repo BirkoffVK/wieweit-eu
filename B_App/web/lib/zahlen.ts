@@ -1,7 +1,9 @@
 // Sprint 52 (odluka Kresimira 1. 12. 2026): linija „Brojevi“ u modu učenja – pitanja se NE spremaju, generiraju se ovdje
 // (broj → riječ, riječ → broj, račun, pravopis, redni broj) do 1.000.000. Bez DOM-a. Napredak po stanici (lib/lernen.ts → stand.z).
-// Novi jezik = nova funkcija zapisa (pravila jezika, CLDR spellout) u WORT / ORDINAL.
+// hr, de, en su ovdje; svi ostali jezici Učenja u lib/zahlenJezici.ts (novi jezik = novi zapis tamo).
 import type { LernFrage, Sprache } from "./lernen";
+import { BROJEVI } from "./zahlenJezici";
+const iz = <T,>(f: (b: (typeof BROJEVI)[string]) => T) => Object.fromEntries(Object.entries(BROJEVI).map(([k, b]) => [k, f(b)])) as Record<Sprache, T>;
 
 // ---------- hrvatski ----------
 const HR_E = ["nula", "jedan", "dva", "tri", "četiri", "pet", "šest", "sedam", "osam", "devet"];
@@ -108,13 +110,14 @@ function enOrdinal(n: number): string {
   return w.slice(0, -letzt.length) + neu;
 }
 
-export const zahlWort: Record<Sprache, (n: number) => string> = { hr: hrWort, de: deWort, en: enWort };
-export const ordinalWort: Record<Sprache, (n: number) => string> = { hr: hrOrdinal, de: deOrdinal, en: enOrdinal };
+export const zahlWort: Record<Sprache, (n: number) => string> = { ...iz((b) => b.wort), hr: hrWort, de: deWort, en: enWort };
+export const ordinalWort: Record<Sprache, (n: number) => string> = { ...iz((b) => b.ord), hr: hrOrdinal, de: deOrdinal, en: enOrdinal };
 
 // ---------- sat (govorni oblik, 12 sati; min = 0 | 15 | 30 | 45) ----------
 const sat12 = (h: number) => ((h - 1 + 12) % 12) + 1;
 const hrSati = (h: number) => (h === 1 ? "jedan sat" : h >= 2 && h <= 4 ? `${hrWort(h)} sata` : `${hrWort(h)} sati`);
 export const uhrWort: Record<Sprache, (h: number, m: number) => string> = {
+  ...iz((b) => b.uhr),
   de: (h, m) => {
     const a = sat12(h), b = sat12(h + 1);
     const w = (x: number) => deWort(x);
@@ -143,6 +146,7 @@ export const uhrWort: Record<Sprache, (h: number, m: number) => string> = {
 const hrEura = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "euro" : "eura");
 const hrCenti = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "cent" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "centa" : "centi");
 export const preisWort: Record<Sprache, (cent: number) => string> = {
+  ...iz((b) => b.preis),
   de: (c) => {
     const e = Math.floor(c / 100), r = c % 100;
     if (!e) return `${deWort(r)} Cent`;
@@ -224,7 +228,12 @@ function falschGeschrieben(w: string, sp: Sprache, z: () => number): string[] {
       ? [[/ß/, "ss"], [/ie/, "ei"], [/zehn/, "zen"], [/sieb/, "sieben"], [/ch/, "sch"], [/ö/, "o"], [/ü/, "u"]]
       : sp === "hr"
         ? [[/č/, "ć"], [/ć/, "č"], [/ije/, "je"], [/st/, "s"], [/naest/, "nest"], [/š/, "s"]]
-        : [[/ty/, "tie"], [/for/, "four"], [/ou/, "o"], [/th/, "t"], [/ee/, "e"], [/ve/, "f"]];
+        : sp === "en"
+          ? [[/ty/, "tie"], [/for/, "four"], [/ou/, "o"], [/th/, "t"], [/ee/, "e"], [/ve/, "f"]]
+          : [];
+  // ostali jezici: jedno slovo bez kvačice ili naglaska (veintidós → veintidos)
+  const kvacice = [...w].flatMap((c, i) => { const b = c.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return !regeln.length && b && b !== c ? [w.slice(0, i) + b + w.slice(i + 1)] : []; });
+  for (const x of mischen(kvacice, z).slice(0, 2)) out.add(x);
   for (const [re, neu] of mischen(regeln, z)) if (re.test(w)) out.add(w.replace(re, neu));
   for (let i = 0; out.size < 6 && i < 20; i++) {
     const k = 1 + Math.floor(z() * (w.length - 2));
@@ -274,8 +283,10 @@ export function zahlFrage(s: ZahlStation, ziel: Sprache, z: () => number = Math.
     return fertig("preis", fmtP, P(c), [...new Set(mischen(kand, z).map(P))].filter((x) => x !== P(c)).slice(0, 3));
   }
   if (art === "ordinal") {
-    const n = zahlZiehen(s, z);
-    const falsch = falscheZahlen(n, s, z).filter((v) => v >= 1);
+    const bis = Math.min(s.bis, BROJEVI[ziel]?.ordBis ?? 1000); // irski i malteški: redni samo do 100
+    const n = zahlZiehen({ ...s, bis }, z);
+    const kand = falscheZahlen(n, s, z).filter((v) => v >= 1 && v <= bis);
+    const falsch = [...new Set([...kand, n - 2, n - 20, n + 2])].filter((v) => v >= 1 && v <= bis && v !== n).slice(0, 3);
     return fertig("ordinal", `${n}.`, ordinalWort[ziel](n), falsch.map((v) => ordinalWort[ziel](v)));
   }
   const n = zahlZiehen(s, z);

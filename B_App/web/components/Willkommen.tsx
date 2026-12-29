@@ -10,12 +10,12 @@
 // Vidi ga samo novi igrač (bez starog uvoda i bez vodiča); dialog (aria-modal) blokira tiho osvježavanje verzije.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SPIEL_ID, alleSpiele, igraKratko, igraUredjaja, igraZaZemlju, irIgre, meineSpieleSetzen, zastavaZemlje, zemljaIgre, zemljaIzabrana } from "@/lib/liga";
+import { SPIEL_ID, alleSpiele, igraKratko, igraZaZemlju, irIgre, meineSpieleSetzen, zastavaZemlje, zemljaIgre, zemljaIzabrana } from "@/lib/liga";
 import { landNameIzvorno } from "@/lib/regionen";
 import { sprachKurzName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 import { otvoren, oznaciVidjen } from "@/lib/carobnjaci";
 import type { SpielInfo } from "@/lib/typen";
-import { SERVER_AKTIV, rechtMerken } from "@/lib/server";
+import { SERVER_AKTIV, rechtMerken, rechtVormerken } from "@/lib/server";
 import { BedingungenSatz } from "./Bedingungen";
 import { SpielZnak } from "./SpielZnak";
 
@@ -33,8 +33,8 @@ export function willkommenOffen(): boolean {
 
 type Izbor = { spiel: SpielInfo; ui: string };
 
-/** ulaz: nijedna igra još nije učitana; ziel = KO / IR igra iz poveznice (otvara se ako joj izabrana zemlja pripada) */
-export function Willkommen({ ulaz, ziel: zielSpiel }: { ulaz?: boolean; ziel?: SpielInfo } = {}) {
+/** ulaz: nijedna igra još nije učitana; ziel = KO / IR igra iz poveznice (otvara se ako joj izabrana zemlja pripada); predlozena = prva na popisu */
+export function Willkommen({ ulaz, ziel: zielSpiel, predlozena }: { ulaz?: boolean; ziel?: SpielInfo; predlozena?: SpielInfo } = {}) {
   const [offen, setOffen] = useState(false);
   const [zemlja, setZemlja] = useState<string | null>(null);
   const [jezik, setJezik] = useState<Izbor | null>(null); // izabrana zemlja i jezik – čeka se Interrail regija
@@ -62,17 +62,17 @@ export function Willkommen({ ulaz, ziel: zielSpiel }: { ulaz?: boolean; ziel?: S
       for (const ui of s.sprachen?.length ? s.sprachen : [s.sprache ?? "de-DE"]) if (!l.some((x) => x.ui === ui)) l.push({ spiel: s, ui });
       m.set(zemljaIgre(s)!, l);
     }
-    const jetzt = zemljaIgre(ulaz ? igraUredjaja() : alleSpiele().find((s) => s.id === SPIEL_ID));
+    const jetzt = zemljaIgre(ulaz ? predlozena : alleSpiele().find((s) => s.id === SPIEL_ID));
     return [...m.entries()]
       .map(([karta, izbori]) => ({ karta, izbori, naziv: [...new Set(izbori.map((x) => landNameIzvorno(karta, x.ui)))].join(" - ") }))
       .sort((a, b) => (a.karta === jetzt ? -1 : b.karta === jetzt ? 1 : a.naziv.localeCompare(b.naziv)));
   }, [offen, igre]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 105-06: uvjeti su prikazani na ovom ekranu – zapiši verziju, jezik i vrijeme
+  // 105-06: uvjeti su prikazani na ovom ekranu – zapiši verziju, jezik i vrijeme (109-05: na ulazu tek pri izboru zemlje, kreni())
   const vidi = offen && zemlje.length > 0;
   useEffect(() => {
-    if (vidi && SERVER_AKTIV) rechtMerken("gezeigt").catch(() => {});
-  }, [vidi]);
+    if (vidi && !ulaz && SERVER_AKTIV) rechtMerken("gezeigt").catch(() => {});
+  }, [vidi, ulaz]);
 
   if (!offen || !zemlje.length) return null;
   const odabrana = zemlje.find((z) => z.karta === zemlja);
@@ -89,6 +89,7 @@ export function Willkommen({ ulaz, ziel: zielSpiel }: { ulaz?: boolean; ziel?: S
       localStorage.setItem(WILLKOMMEN, "1");
       oznaciVidjen("willkommen");
     } catch {}
+    if (ulaz && SERVER_AKTIV) rechtVormerken();
     zemljaIzabrana(x.spiel, ir); // vlastita zemlja i IR regija (standardSpiele)
     const cilj = zielSpiel && igraZaZemlju(zielSpiel, x.spiel) ? zielSpiel : x.spiel;
     const ziel = `${cilj.pfad || "/"}${ulaz ? window.location.search + window.location.hash : ""}`; // ?einladung=, ?duell= ostaju
@@ -98,7 +99,9 @@ export function Willkommen({ ulaz, ziel: zielSpiel }: { ulaz?: boolean; ziel?: S
       return;
     }
     if (ulaz || x.spiel.id !== SPIEL_ID) {
-      window.location.assign(ziel);
+      // 109-05: ista adresa s # se s assign ne učitava iznova
+      if (new URL(ziel, window.location.href).href === window.location.href) window.location.reload();
+      else window.location.assign(ziel);
       return;
     }
     meineSpieleSetzen(null); // zastavice i kartice s novom IR igrom (profil je kod novog igrača prazan)

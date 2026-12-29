@@ -146,12 +146,14 @@ export function indexBauen(frage: Frage, sprache: string | null = frage.sprache 
   const M = modulFuer(sprache);
   const schluessel = new Map<string, number[]>();
   const proRoh = new Map<string, Eintrag>();
+  const namen = new Map<string, number>(); // 109-08 (A8): naziv → prvi odgovor s tim nazivom
   frage.antworten.forEach((a, i) => {
     // Sprint 25 (O1): prije ponoći server vraća samo vlastiti odgovor, ostala mjesta su null
     if (!a) return;
     for (const roh of [a.n, ...(a.a ?? [])]) {
       const k = M.normalisieren(roh);
       if (!k) continue;
+      if (roh === a.n && !namen.has(k)) namen.set(k, i);
       const liste = schluessel.get(k) || [];
       if (!liste.includes(i)) liste.push(i);
       schluessel.set(k, liste);
@@ -164,6 +166,12 @@ export function indexBauen(frage: Frage, sprache: string | null = frage.sprache 
       }
     }
   });
+  // 109-08 (A8): naziv odgovora ima prednost pred istim aliasom drugog odgovora („Prokletije“ je i alias od „Bjeshkët e Nemuna“), a od dva
+  // odgovora istog naziva vrijedi prvi – igrač ga ne može napisati točnije, pa pitanje „koji?“ nema smisla. Isti alias dvaju odgovora i dalje pita.
+  for (const [k, i] of namen) {
+    schluessel.set(k, [i]);
+    proRoh.get(k)!.idxs = [i];
+  }
   return { schluessel, eintraege: [...proRoh.values()], modul: M, woerter: woerterBauen(frage, M) };
 }
 

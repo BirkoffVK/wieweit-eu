@@ -30,8 +30,9 @@ export function AboKarte({ onAbo, ohneLinks = false }: { onAbo: () => void; ohne
 
   if (!st || !st.angemeldet) return null;
   const abo = st.abo?.aktiv ? st.abo : null;
-  const probe = !abo && st.probe?.aktiv ? st.probe : null;
-  const aktiv = !!abo || !!probe;
+  const familie = !abo && st.familie?.aktiv ? st.familie : null; // član obitelji: st.abo je samo vlastita pretplata (Test 28. 12. 2026)
+  const probe = !abo && !familie && st.probe?.aktiv ? st.probe : null;
+  const aktiv = !!abo || !!familie || !!probe;
 
   async function testen() {
     setLaeuft(true);
@@ -50,6 +51,7 @@ export function AboKarte({ onAbo, ohneLinks = false }: { onAbo: () => void; ohne
   let zustand: string | null = null;
   if (abo?.gekuendigt_zum) zustand = t("abokarte.endet", { d: datum(abo.gekuendigt_zum) });
   else if (abo?.bis) zustand = t("abokarte.bis", { d: datum(abo.bezahlt_bis ?? abo.bis) }); // plaćeno do; „bis“ ima 3 dana rezerve
+  else if (familie?.gekuendigt_zum) zustand = t("abokarte.endet", { d: datum(familie.gekuendigt_zum) });
   else if (probe?.bis) zustand = tn("abokarte.probe", tageBis(probe.bis));
 
   return (

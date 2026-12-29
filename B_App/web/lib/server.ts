@@ -9,6 +9,7 @@ import { D, SPIEL_ID, startPfad } from "./spieldaten";
 import { lernSync, lernUmschreiben, type LernAntwort } from "./lernSync";
 import type { LernStand } from "./lernen";
 
+import { roboterToken } from "./turnstile";
 import { aktuelleSprache, t, textDa } from "./texte";
 import { ABO_EVENT } from "./abo";
 import { inhaltUi } from "./liga";
@@ -35,6 +36,10 @@ export const tagAnzeige = (n: number) => n + (D.spiel?.prvi_dan_nr ?? 1) - 1;
 const tageGeladen = new WeakMap<Spieldaten, string>();
 const MEHRSPRACHIG = new Set<string>(); // 81-04: igre s više jezika sadržaja (dan nosi „jezici“)
 const DAN_MS = 86400000;
+// 109-08 (A3): zašto se dani nisu učitali (poruka za igrača) – briše se nakon uspješnog učitavanja
+const LADE_FEHLER = new WeakMap<Spieldaten, string>();
+export const tageLadeFehler = (daten: Spieldaten) => LADE_FEHLER.get(daten) ?? null;
+export const tageLadeFehlerMerken = (daten: Spieldaten, poruka: string) => void LADE_FEHLER.set(daten, poruka);
 export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void> {
   const jezikKljuc = inhaltUi(aktuelleSprache());
   if (!SERVER_AKTIV || tageGeladen.get(daten) === jezikKljuc) return;
@@ -47,7 +52,8 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
   ]);
   if (error) throw dbFehler(error);
   const zeilen = (data ?? []) as { day_no: number; game_date: string; public_day: Tag }[];
-  const start = zeilen[0]?.game_date ?? "";
+  // 109-08 (A2): igra bez ijednog objavljenog dana zadržava početak iz Workera – prazan početak je rušio igru (Novi Zeland)
+  const start = zeilen[0]?.game_date ?? daten.spiel?.start ?? "";
   if (daten.spiel) daten.spiel = { ...daten.spiel, start, prvi_dan_nr: zeilen[0]?.day_no ?? daten.spiel.prvi_dan_nr };
   const tage: Tag[] = [];
   // 81-04: igra s više jezika (Švicarska) – pitanje na jeziku sadržaja igrača (baza: igra_jezik_za po jeziku sučelja); bez prijevoda osnovni
@@ -73,6 +79,7 @@ export async function tageLaden(spiel: string, daten: Spieldaten): Promise<void>
   }
   daten.tage = tage;
   tageGeladen.set(daten, jezikKljuc);
+  LADE_FEHLER.delete(daten);
 }
 
 // 75-06 / 77-08: nazivi grupa (teme duela 01–24, podgrupe) za izvor pitanja igre (gruppen_namen) – "" kad izvor nema naziv
@@ -122,6 +129,18 @@ function sb(): SupabaseClient {
   return client;
 }
 
+// 109-05 (O5): provjera robota pred prijavu (lib/turnstile.ts); bez ključa ništa
+const captcha = async (aktion: string) => {
+  const captchaToken = await roboterToken(process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY ?? "", aktion, aktuelleSprache().slice(0, 2), t("auth.roboter_bitte"));
+  return captchaToken ? { captchaToken } : {};
+};
+
+// 109-05 (O4, Krešimir 28. 12. 2026): račun gosta nastaje tek kad je zemlja izabrana. Dok je otvoren samo izbor zemlje, sitzung() novog
+// posjetitelja čeka (tko već ima sesiju, ne čeka); otpušta Spiel.tsx kad otvara igru.
+let gastFrei: () => void = () => {};
+const gastErlaubt = new Promise<void>((ok) => (gastFrei = ok));
+export const gastErlauben = () => gastFrei();
+
 // sesija: postojeća ili nova anonimna (bez e-pošte; povezivanje s računom kasnije)
 let sitzungP: Promise<void> | null = null;
 let authHoerer = false;
@@ -147,8 +166,10 @@ export function sitzung(): Promise<void> {
         void mailSpracheMerken().catch(() => {});
         return void testmodusPruefen(data.session);
       }
-      const { error } = await sb().auth.signInAnonymously();
-      if (error) throw new ServerFehler(t("server.anmeldung_fehlgeschlagen", { grund: error.message }), 0);
+      await gastErlaubt;
+      const { error } = await sb().auth.signInAnonymously({ options: await captcha("gast") });
+      // 109-08 (A3): poruka na jeziku igrača (auth.captcha_failed), nikad engleski tekst Supabasea
+      if (error) throw authFehler(/captcha/i.test(error.message) ? { ...error, message: error.message, code: "captcha_failed" } : error);
       testmodusSetzen(false);
       void mailSpracheMerken().catch(() => {});
     })().catch((e) => {
@@ -371,6 +392,10 @@ const kontoGeaendert = () => {
   window.dispatchEvent(new CustomEvent(ABO_EVENT));
 };
 
+// 109-05: račun može nositi drugi jezik nego što ga igrač sada gleda (prijava s novog uređaja). Tuđi račun prije prijave ne diramo;
+// jezik ide uz zahtjev, a predložak e-pošte ga čita iz .RedirectTo (supabase/templates/code_anmelden.html).
+const codeZiel = () => `${window.location.origin}/?sprache=${aktuelleSprache().slice(0, 2)}`;
+
 export type CodeArt = "verbinden" | "anmelden";
 
 // korak 1: pošalji kod; vraća koja se vrsta potvrde očekuje
@@ -389,7 +414,7 @@ export async function codeSenden(email: string): Promise<CodeArt> {
       localStorage.setItem(ALT_KEY, JSON.stringify({ refresh_token: s.refresh_token, uid: s.user.id }));
     } catch {}
   }
-  const { error } = await sb().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  const { error } = await sb().auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: codeZiel(), ...(await captcha("code")) } });
   if (error) throw authFehler(error);
   return "anmelden";
 }
@@ -478,7 +503,7 @@ export async function emailZusatzBestaetigen(email: string, code: string): Promi
 let kontenKlient: ReturnType<typeof nebenKlient> | null = null;
 export async function kontenCodeSenden(email: string): Promise<void> {
   kontenKlient = nebenKlient();
-  const { error } = await kontenKlient.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  const { error } = await kontenKlient.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: codeZiel(), ...(await captcha("code")) } });
   if (error) throw authFehler(error);
 }
 
@@ -1645,8 +1670,21 @@ export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p
 
 // ---------- 105-06 (Kresimir 25. 12. 2026): uvjeti koje je igrač vidio, pristanak, potvrda 16+ ----------
 export type RechtHinweisDaten = { verzija: number; vrijedi_od: string; pristanak: boolean; aenderung: boolean };
-export const rechtMerken = (art: "gezeigt" | "zustimmung" | "ablehnung", verzija?: number) =>
-  sitzung().then(() => rpc<null>("recht_merken", { p_art: art, p_verzija: verzija ?? null, p_sprache: aktuelleSprache() }));
+export const rechtMerken = (art: "gezeigt" | "zustimmung" | "ablehnung", verzija?: number, sprache = aktuelleSprache()) =>
+  sitzung().then(() => rpc<null>("recht_merken", { p_art: art, p_verzija: verzija ?? null, p_sprache: sprache }));
+// 109-05: pri izboru zemlje računa još nema – jezik prikazanih uvjeta čeka u pregledniku i upisuje se čim gost nastane
+const RECHT_OFFEN = "wieweit:recht_offen";
+export function rechtVormerken() {
+  try {
+    localStorage.setItem(RECHT_OFFEN, aktuelleSprache());
+  } catch {}
+}
+export async function rechtNachholen(): Promise<void> {
+  const sprache = localStorage.getItem(RECHT_OFFEN);
+  if (!sprache) return;
+  await rechtMerken("gezeigt", undefined, sprache);
+  localStorage.removeItem(RECHT_OFFEN);
+}
 /** Potvrda „imam najmanje 16 godina“ prije otvaranja računa – pozvati i pričekati prije slanja koda i prije odlaska na Google / Apple. */
 export const ab16Merken = () => sitzung().then(() => rpc<null>("recht_merken", { p_art: "ab16_konto" }));
 const RECHT_TAG = "wieweit:recht_geprueft"; // igrač + dan: baza se pita najviše jednom dnevno

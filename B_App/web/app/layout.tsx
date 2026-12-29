@@ -6,7 +6,7 @@ import { t, aktuelleSprache } from "@/lib/texte";
 export const metadata: Metadata = {
   title: t("meta.titel"),
   description: t("meta.beschreibung"),
-  robots: { index: false, follow: false }, // prototip: ne indeksirati
+  robots: { index: false, follow: false }, // 109-04: ne mijenjati – Worker ga zamijeni na wieweit.com kad je INDEXIEREN "1" (wrangler.jsonc)
   // Sprint 28 (H1, odluka Kresimira 24. 11. 2026): slika za dijeljenje, ikone i manifest („Zum Home-Bildschirm“)
   metadataBase: new URL("https://wieweit.com"),
   manifest: "/manifest.webmanifest",
@@ -48,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        {/* 109-02: tekst o igri za ovu zemlju – puni ga Worker (worker/src/landseite.ts), React sadržaj ne dira; vidljivost u Spiel.tsx */}
+        <section id="landseite" className="landseite" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
         {CF_ANALYTICS ? (
           <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS })} />
         ) : null}
