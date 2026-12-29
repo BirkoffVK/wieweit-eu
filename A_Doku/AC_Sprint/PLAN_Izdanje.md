@@ -16,7 +16,7 @@ Tko: **K** = Kresimir · **C** = Claude (ova sesija) · **VS** = sesija u VS Cod
 ## B. Igra radi ono što piše (Sprint 105)
 - [x] B1 105-01 stranice i 105-02 pretplata i povrat: kod gotov, SQL izveden; čeka objavu
 - [x] B2 105-09 ispravak povrata i brisanje računa platitelja: SQL izveden 24. 12., kod čeka objavu (zajedno s 105-02) – VS
-- [~] B3 105-10 otkaz i odustanak bez prijave (`/cancel/`, `/withdraw/`): SQL u bazi, Worker i funkcije objavljeni 24. 12., proba s pravom e-poštom otvorena; Paddleov ključ treba `customer.read` i `subscription.read` – VS, K
+- [x] B3 105-10 otkaz i odustanak bez prijave (`/cancel/`, `/withdraw/`): SQL u bazi, Worker i funkcije objavljeni 24. 12., odustanak isproban 28. 12., otkaz bez prijave s pravim Paddleom nije isproban (Krešimir 29. 12.: ne isprobava se više); Paddleov ključ treba `customer.read` i `subscription.read` – VS, K
 - [~] B4 105-11 povrati u adminu (godišnja uz mjesec dana, starost uplate): SQL u bazi i kod objavljen 24. 12.; proba u Sandboxu otvorena – VS
 - [x] B5 105-03 izvoz i brisanje podataka – VS
 - [x] B6 105-04 napredak u Učenju na računu – VS
@@ -55,18 +55,18 @@ Tko: **K** = Kresimir · **C** = Claude (ova sesija) · **VS** = sesija u VS Cod
 
 ## F. Završni test
 - [~] F1 Kupnja Solo i Family, poziv u Family, otkaz, povrat u 14 dana – K s testerima. 28. 12. na pravom Paddleu sve prošlo; još čeka Paddleovo odobrenje povrata Family
-- [~] F2 Otkaz i odustanak bez prijave: ekran, e-pošta, admin – K. 28. 12. odustanak prošao (ekran, e-pošta, admin); otkaz bez prijave (`/cancel/`) s pravim Paddleom nije isproban
+- [x] F2 Otkaz i odustanak bez prijave: ekran, e-pošta, admin – K. 28. 12. odustanak prošao (ekran, e-pošta, admin); otkaz bez prijave (`/cancel/`) s pravim Paddleom nije isproban (Krešimir 29. 12.: ostaje tako)
 - [x] F3 Brisanje računa: gost, igrač, platitelj – K. 28. 12.: igrač (proba5) i član obitelji (proba8) obrisani, u bazi ništa ne ostaje (154 stupca); platitelj (proba7) ne može dok je plaćeno; dvostruka točka iza datuma ispravljena (`ersetzen` u igri i Workeru, čeka objavu); gost obrisan bez ostatka
 - [ ] F4 Prijava: kod, Google, Apple; iPhone i Android – K
 - [ ] F5 Dueli i lige s pravim ljudima – K s testerima (Krešimir 28. 12.: nema posebnog kruga testera; umjesto toga završni pregled ChatGPT + Claude, Sprint 109-08)
 
 ## G. Otvaranje
-- [ ] G1 Ukloniti testne igrače i testne oglase; `Kod-otvaranja/105_01_prototip_maknuti.sql` – C priprema, K odobrava; postojeća baza ostaje pod istim nazivom `wieweit-dev`, nova se ne kupuje (Krešimir 28. 12., Sprint 109-06)
-- [ ] G1b Pravne stranice: datum = dan otvaranja, još uvijek verzija 1, probni zapisi o uvjetima brišu se: `Kod-otvaranja/105_02_pravne_stranice_datum.sql` – C izvodi, K odobrava
+- [x] G1 Ukloniti testne igrače i testne oglase; `Kod-otvaranja/105_01_prototip_maknuti.sql` – C priprema, K odobrava; postojeća baza ostaje pod istim nazivom `wieweit-dev`, nova se ne kupuje (Krešimir 28. 12., Sprint 109-06) **Izvedeno 29. 12. 2026.:** 5 probnih računa, 54 gosta, 17 vožnji, 11 duela i 3 lige obrisani, oznaka „prototip“ maknuta (`Done/105_00…01`). Ostaje proba7 (obrisati nakon Paddleova povrata).
+- [x] G1b Pravne stranice: datum = dan otvaranja, još uvijek verzija 1, probni zapisi o uvjetima brišu se: `Kod-otvaranja/105_02_pravne_stranice_datum.sql` – C izvodi, K odobrava **Izvedeno 29. 12. 2026.:** vrijedi od 29. 12. 2026., 32 probna zapisa obrisana.
 - [x] G2 Uključeno zatvaranje GB i BR 27. 12. 2026. (SQL, na zahtjev Krešimira) Greška 28. 12.: UK se još mogao izabrati u popisu zemalja – popravljeno i objavljeno 28. 12. (Sprint 109-01)
-- [ ] G3 Uključiti tražilice – C priprema; stranice zemalja objavljene 28. 12.; mapa stranica potpuna, 1200 adresa (Sprint 109); prekidač je samo `INDEXIEREN` u `worker/wrangler.jsonc` i vrijedi samo za wieweit.com, 109-04 ([Sprint 109](Sprint-109/109_Sprint_Izgled_na_internetu.md))
-- [ ] G3b Ugasiti Testmodus: isprazniti popis testera (admin, Regeln › Test) i `npx supabase secrets set WIEWEIT_TESTMODUS=0 --remote=fjbgvvpywfjjprdkdnxv`; secret ne brisati (Sprint 109-07) – K
-- [ ] G4 Objava – K
+- [x] G3 Uključiti tražilice – C priprema; stranice zemalja objavljene 28. 12.; mapa stranica potpuna, 1200 adresa (Sprint 109); prekidač je samo `INDEXIEREN` u `worker/wrangler.jsonc` i vrijedi samo za wieweit.com, 109-04 ([Sprint 109](Sprint-109/109_Sprint_Izgled_na_internetu.md)) **29. 12.: `INDEXIEREN` je u kodu „1“, objavljeno i provjereno uživo: 67 stranica zemalja `index, follow`, mapa 1283 adrese, test.wieweit.com skriven.**
+- [x] G3b Ugasiti Testmodus: isprazniti popis testera (admin, Regeln › Test) i `npx supabase secrets set WIEWEIT_TESTMODUS=0 --remote=fjbgvvpywfjjprdkdnxv`; secret ne brisati (Sprint 109-07) – K **29. 12.: popis prazan, secret je 0 (provjereno).**
+- [x] G4 Objava – K **IGRA OTVORENA 29. 12. 2026.** (igra, Worker, admin)
 
 ## H. Nakon otvaranja
 - [ ] H1 Ujedinjeno Kraljevstvo: predstavnik za zaštitu podataka (čl. 27 UK GDPR), zatim otvoriti

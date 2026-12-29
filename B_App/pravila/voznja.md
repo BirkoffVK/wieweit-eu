@@ -145,6 +145,7 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
   (samo u tom odgovoru pitanja) → „Meinst du X?“; zajednička riječ ne daje ništa.
 - Dvosmislen unos (isti alias kod više odgovora) → traži dopunu, ne „nicht gefunden". Naziv odgovora ima prednost pred istim aliasom drugog odgovora; od dva odgovora istog naziva vrijedi prvi (109-08, 28. 12. 2026.).
 - Odbijeni pokušaji prikazuju se odvojeno od priznatih, s razlogom (`grenzen`).
+- **Dopuna popisa samo u nacionalnim igrama** (Krešimir 29. 12. 2026.): u KO i IR igrač ne šalje nepriznate odgovore, ni sam ni automatski (okidač `journey_answers_kandidat`, `igre.razina <> 'nac'`). Veliki jezici nadjačali bi male, a popisi na svim jezicima ne mogu se održavati.
 - `grenzen` uvijek vidljivo i istaknuto ispod pitanja.
 
 ## Bodovanje i ruta (lekcije iz Dokle?)
