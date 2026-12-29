@@ -28,18 +28,18 @@ def zastava(znak):
     e, ob = ikona(os.path.join(BASE, 'svg', 'zastave', znak + '.svg'), 1.18, -0.12); oboji(ob, ZASTAVA_FARBE[znak])
     render('zastave', znak); weg(e, ob)
 
-def zastave_webp_pregled(S=128, cols=6):
+def zastave_webp_pregled(S=128, cols=6, samo=None, pregled='_zastave'):  # samo = popis znakova (28. 12. 2026: pregled novih)
     import numpy as np
     sc = bpy.context.scene; s = sc.render.image_settings
     os.makedirs(os.path.join(BASE, 'render', 'zastave', 'webp'), exist_ok=True)
     s.file_format = 'WEBP'; s.color_mode = 'RGBA'; s.quality = 90
-    kodovi = list(ZASTAVA_FARBE)
+    kodovi = list(samo or ZASTAVA_FARBE)
     for kod in kodovi:
         im = bpy.data.images.load(os.path.join(BASE, 'render', 'zastave', kod + '.png'))
         im.save_render(os.path.join(BASE, 'render', 'zastave', 'webp', kod + '.webp'), scene=sc); bpy.data.images.remove(im)
     s.file_format = 'PNG'
     n = len(kodovi); rows = (n + cols - 1) // cols
-    for ime, bg in (('_zastave', (0.96, 0.96, 0.94)), ('_zastave-tamno', (0.10, 0.12, 0.15))):
+    for ime, bg in ((pregled, (0.96, 0.96, 0.94)), (pregled + '-tamno', (0.10, 0.12, 0.15))):
         Wd, Hd = cols * (S + 8) + 8, rows * (S + 8) + 8
         A = np.ones((Hd, Wd, 4), dtype=np.float32); A[..., :3] = bg
         for i, kod in enumerate(kodovi):
