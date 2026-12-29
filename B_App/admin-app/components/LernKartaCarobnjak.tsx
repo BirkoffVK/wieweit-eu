@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Carobnjak, useKorak, type KorakStanje } from "./Carobnjak";
 import { Gruppe } from "./Gruppe";
+import { LernenBrojke } from "./PitanjaBrojke";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { LernKartaSvg, type KartaStanica } from "@web/components/lernen/LernKartaSvg";
@@ -298,6 +299,8 @@ export default function LernKartaCarobnjak() {
           </Carobnjak>
         )}
       </div>
+      {/* 108-04: brojke Učenja po liniji (prije na kartici „Pitanja“) */}
+      <LernenBrojke />
     </Gruppe>
   );
 }

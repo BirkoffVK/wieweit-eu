@@ -1,98 +1,24 @@
 "use client";
-// Sprint 62-01 (odluke Kresimira 4. 12. 2026): Inhalte › Fragen – sadržaj po JEZIKU i po grupama (pitanja su vezana uz jezik:
-// njemački = master, ostali jezici = prijevodi). Gore izbor jezika (s brojem pitanja), ispod tri pregleda:
-//   Duell-Fragen po temi (grupa Kataloga 01–24) · Katalog po grupi · Lernen po liniji.
-// Podaci: admin_inhalt_sprachen, admin_fragen_uebersicht (samo čitanje). Uređivanje sadržaja: editor (Sprint 46).
-// 107-01: brojke iz snimke (admin_stanje, vrsta pitanja); „Prebroji“ broji izabrani jezik dio po dio (izvor × vožnja / duel, Lernen).
-// 63-07a: Katalog i s odgovorima po grupi; „Šifra“ – jedna šifra na svim jezicima (admin_code_info; KI = strojni prijevod).
-import { useEffect, useMemo, useRef, useState } from "react";
+// Sprint 108-04 (Kresimir 27. 12. 2026): Sadržaj › Duel (prije „Pitanja“) – samo duel: aktivna duel-pitanja po jeziku i po grupi.
+// Brojke Vožnje po grupi su na Sadržaj › Vožnja, Učenja po liniji na Učenje (components/PitanjaBrojke.tsx: zajednički izbor jezika i „Prebroji“).
+// Podaci: admin_inhalt_sprachen, admin_fragen_uebersicht (samo čitanje, snimka 107-01). Uređivanje sadržaja: editor (Sprint 46).
+// 63-07a: „Šifra“ – jedna šifra na svim jezicima (admin_code_info; KI = strojni prijevod).
+import { useMemo, useState } from "react";
 import { rpc } from "@/lib/admin";
 import { Gruppe } from "./Gruppe";
+import { PitanjaKopf, bereichName, spracheName, summe, usePitanja } from "./PitanjaBrojke";
 import { aktionFehler } from "./Protokoll";
-import { Tipp } from "./Tipp";
-import { fmtDatum, fmtZahl, sprachName, t, textDa } from "@web/lib/texte";
+import { fmtZahl, t } from "@web/lib/texte";
 
-type Sprache = { sprache: string; naziv: string | null }; // 16. 12.: naziv iz tablice jezici
-type DuellZeile = { gruppe: string; name: string; bereich: string | null; aktiv: number; nie: number; leicht: number; mittel: number; schwer: number };
-type KatalogZeile = { gruppe: string; name: string; bereich: string | null; fragen: number; bereit: number; text: number; antworten: number; antworten_text: number };
 type CodeZeile = { code: string; teil: string; sprache: string; text: string; zusatz: string | null; qa: string; edition?: string };
 type CodeInfo = { code: string; art: string; zeilen: CodeZeile[] };
-type LernZeile = { linie: string; begriffe: number; woerter: number; saetze: number; beschreibungen: number };
-type Dio = { dio: "voznja" | "duel" | "lernen"; izvor: string };
-// snimljeno = najstariji dio (null: nije prebrojano), fali = dijelovi bez snimke
-type Uebersicht = { sprache: string; snimljeno: string | null; fali: number; dijelovi: Dio[]; duell: DuellZeile[]; katalog: KatalogZeile[]; lernen: LernZeile[] };
-
-const MASTER = "de"; // zadani jezik pregleda
-const SPEICHER = "wieweit-admin:inhalt-sprache";
-const bereichName = (b: string | null) => (b && textDa(`duell.bereich_${b}`) ? t(`duell.bereich_${b}` as Parameters<typeof t>[0]) : (b ?? "–"));
-const linieName = (l: string) => (textDa(`lernen.linie_${l}`) ? t(`lernen.linie_${l}` as Parameters<typeof t>[0]) : l);
-// 72-11: jezik sučelja admina (prije lang dokumenta = jezik builda, pa „Englisch“ i u hrvatskom sučelju)
-// 16. 12. 2026: naš kod varijante (chi, cls, cos, pes, at, us …) Intl ne zna ili ga čita kao drugi jezik (chi = kineski) – naziv iz tablice jezici ima prednost
-function spracheName(code: string, naziv?: string | null): string {
-  if (naziv) return `${naziv} (${code})`;
-  const n = sprachName(code); // 107-12: jezik na svom jeziku
-  return n.charAt(0).toUpperCase() + n.slice(1);
-}
-const summe = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((s, x) => s + f(x), 0);
-const dioName = (d: Dio) => (d.dio === "lernen" ? t("admin.app_fr_lernen_titel") : `${t(d.dio === "duel" ? "admin.app_fr_duell_titel" : "admin.app_fr_katalog_titel")} · ${d.izvor}`);
 
 export default function Fragen() {
-  const [sprachen, setSprachen] = useState<Sprache[] | null>(null);
-  const [sprache, setSprache] = useState<string>(() => {
-    try {
-      return localStorage.getItem(SPEICHER) || MASTER;
-    } catch {
-      return MASTER;
-    }
-  });
-  const [d, setD] = useState<Uebersicht | null>(null);
-  const [fehler, setFehler] = useState<string | null>(null);
-  const [zaehlt, setZaehlt] = useState<string | null>(null); // napredak brojanja
-  const aktuell = useRef(sprache); // brojanje staje kad se izabere drugi jezik ili napusti stranica
+  const p = usePitanja("duel");
+  const { d, sprachen } = p;
   const [code, setCode] = useState("");
   const [info, setInfo] = useState<CodeInfo | null>(null);
   const [codeFehler, setCodeFehler] = useState<string | null>(null);
-
-  useEffect(() => {
-    rpc<Sprache[]>("admin_inhalt_sprachen")
-      .then(setSprachen)
-      .catch((e) => setFehler(aktionFehler(e)));
-  }, []);
-  useEffect(() => {
-    let weg = false;
-    aktuell.current = sprache;
-    setD(null);
-    setFehler(null);
-    rpc<Uebersicht>("admin_fragen_uebersicht", { p_sprache: sprache })
-      .then((x) => !weg && setD(x))
-      .catch((e) => !weg && setFehler(aktionFehler(e)));
-    try {
-      localStorage.setItem(SPEICHER, sprache);
-    } catch {}
-    return () => {
-      weg = true;
-      aktuell.current = "";
-    };
-  }, [sprache]);
-
-  async function zaehlen() {
-    if (!d) return;
-    const s = d.sprache;
-    setFehler(null);
-    try {
-      for (const [i, x] of d.dijelovi.entries()) {
-        if (aktuell.current !== s) return;
-        setZaehlt(t("admin.st_laeuft", { i: fmtZahl(i + 1), n: fmtZahl(d.dijelovi.length), was: dioName(x) }));
-        await rpc("admin_pitanja_snimi", { p_sprache: s, p_dio: x.dio, p_izvor: x.izvor });
-      }
-      const neu = await rpc<Uebersicht>("admin_fragen_uebersicht", { p_sprache: s });
-      if (aktuell.current === s) setD(neu);
-    } catch (e) {
-      if (aktuell.current === s) setFehler(aktionFehler(e));
-    } finally {
-      setZaehlt(null);
-    }
-  }
 
   async function codeZeigen() {
     setCodeFehler(null);
@@ -122,35 +48,9 @@ export default function Fragen() {
 
   return (
     <Gruppe bereich="inhalte">
-      <div className="a-werkzeuge">
-        <h2 className="a-zwischentitel">{t("admin.app_fragen")}</h2>
-        <Tipp text={t("admin.app_fr_tipp")} label={t("tipp.was_ist", { name: t("admin.app_fragen") })} />
-        <div className="a-zeile-rechts">
-          {d && <span className="a-leise a-klein">{d.snimljeno ? t("admin.st_vom", { datum: fmtDatum(d.snimljeno, { dateStyle: "short", timeStyle: "short" }) }) : t("admin.st_nema")}</span>}
-          <Tipp text={t("admin.app_fr_zaehlen_tipp")} label={t("tipp.was_ist", { name: t("admin.app_fr_zaehlen") })} />
-          <button type="button" className="a-knopf" disabled={!d || !d.dijelovi.length || !!zaehlt} onClick={() => void zaehlen()}>
-            {zaehlt ? t("allgemein.laedt") : t("admin.app_fr_zaehlen")}
-          </button>
-        </div>
-      </div>
+      <PitanjaKopf p={p} titel={t("admin.app_fragen")} tipp={t("admin.app_fr_tipp")} />
 
-      {/* izbor jezika sadržaja */}
-      {sprachen && (
-        <div className="a-reiter a-sprachen" role="tablist" aria-label={t("admin.app_fr_sprache")}>
-          {sprachen.map((s) => (
-            <button key={s.sprache} type="button" role="tab" aria-selected={s.sprache === sprache} className={s.sprache === sprache ? "a-reiter-punkt an" : "a-reiter-punkt"} onClick={() => setSprache(s.sprache)}>
-              {spracheName(s.sprache, s.naziv)}
-            </button>
-          ))}
-        </div>
-      )}
-      {fehler && <p className="a-meldung">{fehler}</p>}
-      {zaehlt && <p className="a-hinweisbox">{zaehlt}</p>}
-      {!zaehlt && !!d?.fali && <p className="a-hinweisbox">{t("admin.app_fr_fehlt", { n: fmtZahl(d.fali), alle: fmtZahl(d.dijelovi.length) })}</p>}
-
-      {!d ? (
-        !fehler && <p className="a-leise">{t("allgemein.laedt")}</p>
-      ) : (
+      {d && (
         <>
           <div className="a-kacheln a-kacheln-3">
             <div className="a-kachel">
@@ -159,18 +59,6 @@ export default function Fragen() {
               <span className="a-leise">
                 {t("admin.app_fr_duell_u", { nie: fmtZahl(summe(d.duell, (x) => x.nie)) })}
               </span>
-            </div>
-            <div className="a-kachel">
-              <span className="a-leise">{t("admin.app_fr_katalog")}</span>
-              <b>{fmtZahl(summe(d.katalog, (x) => x.text))}</b>
-              <span className="a-leise">
-                {t("admin.app_fr_katalog_u", { bereit: fmtZahl(summe(d.katalog, (x) => x.bereit)) })}
-              </span>
-            </div>
-            <div className="a-kachel">
-              <span className="a-leise">{t("admin.app_fr_lernen")}</span>
-              <b>{fmtZahl(summe(d.lernen, (x) => x.woerter))}</b>
-              <span className="a-leise">{t("admin.app_fr_lernen_u", { begriffe: fmtZahl(summe(d.lernen, (x) => x.begriffe)) })}</span>
             </div>
           </div>
 
@@ -204,67 +92,6 @@ export default function Fragen() {
             </div>
           </section>
 
-          <section className="a-karte a-stapel">
-            <h3 className="a-zwischentitel">{t("admin.app_fr_katalog_titel")}</h3>
-            <div className="a-tab-scroll">
-              <table className="a-tab">
-                <thead>
-                  <tr>
-                    <th>{t("admin.app_fr_gruppe")}</th>
-                    <th>{t("admin.app_bs_bereich")}</th>
-                    <th>{t("admin.app_fr_k_fragen")}</th>
-                    <th>{t("admin.app_bs_bereit")}</th>
-                    <th>{t("admin.app_fr_k_text")}</th>
-                    <th>{t("admin.app_fr_k_antworten")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {d.katalog.map((x) => (
-                    <tr key={x.gruppe}>
-                      <td>
-                        <b>{x.gruppe}</b> {x.name}
-                      </td>
-                      <td>{bereichName(x.bereich)}</td>
-                      <td>{fmtZahl(x.fragen)}</td>
-                      <td>{fmtZahl(x.bereit)}</td>
-                      <td>{fmtZahl(x.text)}</td>
-                      <td>{fmtZahl(x.antworten_text)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="a-karte a-stapel">
-            <h3 className="a-zwischentitel">{t("admin.app_fr_lernen_titel")}</h3>
-            <div className="a-tab-scroll">
-              <table className="a-tab">
-                <thead>
-                  <tr>
-                    <th>{t("admin.app_fr_linie")}</th>
-                    <th>{t("admin.app_fr_l_begriffe")}</th>
-                    <th>{t("admin.app_fr_l_woerter")}</th>
-                    <th>{t("admin.app_fr_l_saetze")}</th>
-                    <th>{t("admin.app_fr_l_beschreibungen")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {d.lernen.map((x) => (
-                    <tr key={x.linie}>
-                      <td>
-                        <b>{x.linie}</b> {linieName(x.linie)}
-                      </td>
-                      <td>{fmtZahl(x.begriffe)}</td>
-                      <td>{fmtZahl(x.woerter)}</td>
-                      <td>{fmtZahl(x.saetze)}</td>
-                      <td>{fmtZahl(x.beschreibungen)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
           <section className="a-karte a-stapel">
             <h3 className="a-zwischentitel">{t("admin.app_fr_code_titel")}</h3>
             <form className="a-filter" onSubmit={(e) => (e.preventDefault(), code.trim() && codeZeigen())}>

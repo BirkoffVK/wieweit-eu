@@ -9,6 +9,8 @@ import { igraNaziv, igreMerken, kartaIgre, karteMerken } from "@/lib/igre";
 import { adminTexteDa, texteHolen, texteOsvjezi, texteVergessen } from "@/lib/texteSpeicher";
 import Shell from "./Shell";
 import { adminTexte, PSEUDO, spracheBereit, spracheSetzen, t, texteLader, texteNeuLaden, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
+import { roboterToken } from "@web/lib/turnstile";
+import { TURNSTILE_SITEKEY } from "@/lib/config";
 import deAdmin from "@web/texte-admin/de-DE.json";
 
 // 45-03j: tekstovi admina (admin.*) su odvojeni od igre – de-DE ugrađen, en-GB / hr-HR iz /daten/texte-admin/ (vorbereiten.mjs)
@@ -163,7 +165,8 @@ export default function AdminApp({ children }: { children: ReactNode }) {
     const f = new FormData(ev.currentTarget);
     setLaeuft(true);
     setMeldung(null);
-    const { error } = await sb().auth.signInWithPassword({ email: String(f.get("email") ?? "").trim(), password: String(f.get("passwort") ?? "") });
+    const captchaToken = await roboterToken(TURNSTILE_SITEKEY, "admin"); // 109-05: Supabase ga traži i ovdje čim je zaštita uključena
+    const { error } = await sb().auth.signInWithPassword({ email: String(f.get("email") ?? "").trim(), password: String(f.get("passwort") ?? ""), options: { captchaToken } });
     setLaeuft(false);
     if (error) return setMeldung(t("server.anmeldung_fehlgeschlagen", { grund: error.message }));
     await pruefen();

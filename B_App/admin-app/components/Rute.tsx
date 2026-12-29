@@ -37,7 +37,7 @@ async function fahrt<T>(body: Record<string, unknown>): Promise<T> {
   }
   return data as T;
 }
-const rtFehler = (e: unknown) => {
+export const rtFehler = (e: unknown) => {
   const kod = e instanceof Error ? e.message : "";
   return textDa(`admin.rt_fehler_${kod}`) ? t(`admin.rt_fehler_${kod}` as Parameters<typeof t>[0]) : aktionFehler(e);
 };
@@ -52,6 +52,18 @@ export async function rutenSlozen(karta: string, od: string, dana: number, prega
     kodovi.push(...(r.kodovi ?? []));
   }
   return { neu: kodovi.length, kodovi };
+}
+
+// 108-05 (Kresimir 27. 12. 2026): nove rute bez datuma u niz plana (Edge fahrt „rute_niz“, po DIO ruta); datum dobivaju tek u rasporedu
+export async function rutenNizSlozen(plan: string, broj: number, napredak?: (n: number) => void) {
+  let neu = 0;
+  for (let n = 0; n < broj; n += DIO) {
+    napredak?.(n);
+    const r = await fahrt<{ neu: number }>({ aktion: "rute_niz", karta: plan, broj: Math.min(DIO, broj - n) });
+    if (!r.neu) break;
+    neu += r.neu;
+  }
+  return neu;
 }
 
 const zadanoOd = (s: Stanje) => (s.plan_do && s.plan_do >= s.heute ? plus(s.plan_do, 1) : s.heute); // dan nakon zadnjeg u planu, ne prije danas

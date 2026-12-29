@@ -14,6 +14,7 @@ const P = {
 
 export const KAZALO = [
   // igre i raspored
+  { id: "pustanje", href: "/carobnjaci/pustanje/", put: ["admin.nv_carobnjaci", "admin.kal_tab"] },
   { id: "raspored", href: "/inhalte/spielplan/", put: P.ko },
   { id: "liga_nova", href: "/carobnjaci/nac/", put: ["admin.nv_carobnjaci", "admin.lg_nac_tab"] },
   { id: "aktivna", href: "/inhalte/igre/", put: P.igre },

@@ -23,6 +23,7 @@ export const GRUPPEN: { key: GruppeKey; href: string; text: TextKey; hilfe: Text
   {
     key: "carobnjaci", href: "/carobnjaci/ko/", text: "admin.nv_carobnjaci", hilfe: "admin.nv_hilfe_carobnjaci",
     reiter: [
+      { href: "/carobnjaci/pustanje/", text: "admin.kal_tab" }, // 108-08: izdanje od datuma za sve igre
       { href: "/carobnjaci/ko/", text: "admin.lg_ko_tab" }, // 93-02: KO liga (kontinent)
       { href: "/carobnjaci/ir/", text: "admin.lg_ir_tab" }, // 93-03: IR lige
       { href: "/carobnjaci/nac/", text: "admin.lg_nac_tab" }, // 93-04: nacionalne lige (Č1 Pokretanje u _arhiva/admin_2026-12-16/)

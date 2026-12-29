@@ -13,6 +13,7 @@ import { rpc } from "@/lib/admin";
 import { frage } from "./Dialog";
 import EditorKi from "./EditorKi";
 import { Gruppe } from "./Gruppe";
+import { VoznjaBrojke } from "./PitanjaBrojke";
 import { aktionFehler } from "./Protokoll";
 import { Tipp } from "./Tipp";
 import { fmtZahl, t, textDa } from "@web/lib/texte";
@@ -403,6 +404,8 @@ export default function EditorKatalog() {
           )}
         </section>
       )}
+      {/* 108-04: brojke Vožnje po grupi (prije na kartici „Pitanja“) */}
+      <VoznjaBrojke />
     </Gruppe>
   );
 }

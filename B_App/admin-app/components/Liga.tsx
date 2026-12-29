@@ -74,9 +74,11 @@ type Spremnost = {
   postavke: St;
   aktivna: St;
 };
-type Plan = { do: string | null; dana: number };
+type Plan = { do: string | null; dana: number; slobodno?: number }; // 108-02: slobodno = složeni dani plana bez datuma
 
 const TAG_MS = 86_400_000;
+/** dokle seže KO plan od dana `od`: zadnji dan s datumom, zatim još toliko dana koliko je slobodnih dana plana */
+const planDo = (p: Plan, od: string) => plus(p.do && p.do >= plus(od, -1) ? p.do : plus(od, -1), p.slobodno ?? 0);
 const DIO = 10; // dana po pozivu admin_raspored_anwenden
 const ZALIHA = 30; // prijedlog: rute / paketi za 30 dana unaprijed
 const plus = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * TAG_MS).toISOString().slice(0, 10);
@@ -255,7 +257,8 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
         ? "gotovo"
         : "nedostaje",
     igra: igra === undefined ? null : !igra || izvoriUIgri < izvori.length ? "nedostaje" : (sp?.izvori.stanje ?? null),
-    plan: !plan ? null : plan.do && plan.do >= plus(heute, 13) ? "gotovo" : "nedostaje",
+    // 108-02: plan seže do zadnjeg dana s datumom + slobodni dani plana (bez datuma)
+    plan: !plan ? null : planDo(plan, heute) >= plus(heute, 13) ? "gotovo" : "nedostaje",
     rute: izIgre(sp?.rute.stanje),
     paketi: izIgre(sp?.paketi.stanje),
     raspored: izIgre(sp?.raspored.stanje),
@@ -350,7 +353,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
   // ---- raspored (od dana iza zadnjeg; KO ne dalje od zajedničkog plana)
   const od = ab || (sp?.raspored.do && sp.raspored.do >= heute ? plus(sp.raspored.do, 1) : heute);
   const rasporedDo = plus(od, tage - 1);
-  const doPlana = plan?.do ?? null;
+  const doPlana = plan ? planDo(plan, od) : null;
   const rasporedOk = !!igra && tage >= 1 && tage <= 400 && (vrsta !== "ko" || (!!doPlana && rasporedDo <= doPlana));
   const rasporedSlozi = () =>
     radnja(async () => {
@@ -553,7 +556,7 @@ export default function Liga({ vrsta }: { vrsta: LigaVrsta }) {
           </>
         );
       case "plan":
-        return <ZajednickiPlan onPromjena={osvjezi} />;
+        return <ZajednickiPlan />; // 108-02: samo stanje, dani se slažu u Sadržaj › Paketi
       case "rute":
         // 95-01: rute su karte (ne igre); 107-10: sažetak + „Složi rute“, sve ostalo u Karte › Rute
         return <RuteSazetak key={karta} plan={karta} onChange={osvjezi} />;
