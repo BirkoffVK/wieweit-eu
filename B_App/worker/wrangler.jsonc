@@ -22,7 +22,7 @@
     "SUPABASE_URL": "https://auth.wieweit.com",
     // JEDINI prekidač za tražilice (109-04): "1" tek kod otvaranja, pa npm run deploy. Vrijedi samo za wieweit.com (src/index.ts JAVNA_DOMENA);
     // test.wieweit.com ostaje noindex i Disallow. Build igre uvijek ima noindex – Worker ga na stranicama zemalja zamijeni.
-    "INDEXIEREN": "0",
+    "INDEXIEREN": "1",
     // Sprint 22: token Cloudflare Web Analytics (javni, stoji u stranici; Cloudflare → Web Analytics → Add a site).
     // Prazno = stranice Reisen/Bahnhof bez brojanja posjeta (lokalno uvijek prazno). Postavlja se kod objave (Sprint 07/08).
     "CF_ANALYTICS_TOKEN": ""

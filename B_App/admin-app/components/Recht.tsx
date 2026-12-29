@@ -15,8 +15,8 @@ type Liste = { aktuell: Partial<Record<RechtSeite, { verzija: number; vrijedi_od
 type Sprache = { code: string; spiel: boolean };
 
 const NAME: Record<RechtSeite, TextKey> = { impressum: "fuss.impressum", terms: "fuss.nutzung", privacy: "fuss.datenschutz", refunds: "fuss.erstattung", pricing: "fuss.preise" };
-// dok je INDEXIEREN 0, igra je na test.wieweit.com (kod otvaranja promijeniti u wieweit.com)
-const WEB = "https://test.wieweit.com";
+// javna adresa igre (od otvaranja 29. 12. 2026)
+const WEB = "https://wieweit.com";
 const OFFIZIELL = "en-GB";
 const heute = (plus = 0) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() + plus * 86400000));
 const tag = (iso: string) => fmtDatum(iso, { day: "2-digit", month: "2-digit", year: "numeric" });
