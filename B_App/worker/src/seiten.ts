@@ -4,7 +4,7 @@
 import daten from "./daten.json"; // 78-00i: samo izgled (cssVars, kopfCss) i verzija objave koda
 import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, datumText, intlZahl, landEigenName, sprachGruppen, sprachKurz, sprachKurzName, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
 import { aktuelleIgra, aktuelleKarta, bahnhofBasis, igraQuery, kartaSprachen, kartaVon, seitenKarta } from "./sprachpfad";
-import { hauptSpiel, inhalt as sadrzaj, spiele } from "./inhalt";
+import { hauptSpiel, inhalt as sadrzaj, offeneSpiele, spiele } from "./inhalt";
 import { rechtLinks } from "./recht"; // 105-01
 import { vertragLinks } from "./vertrag"; // 105-10
 
@@ -72,7 +72,9 @@ const ORTE = () => sadrzaj().orte;
 export type Liga = { id: string; name: string; kurz: string; art: string; pfad: string; zeitzone?: string };
 // 57-09: dan igre po zoni karte (spiele.zeitzone, Admin › Mreža) – „danas“, „jučer“ i „privremeno“ na Reisen
 export const ligaZone = (s: Liga) => s.zeitzone || aktuelleZone();
-export const ligen = (): Liga[] => spiele();
+export const ligen = (): Liga[] => offeneSpiele(); // 109-01: bez zatvorenih zemalja
+// 109-03 (O2): u tražilice samo stranice nacionalnih igara
+const indexLiga = (s: Liga & { razina?: string }) => (s.razina ?? "nac") === "nac";
 // prazna igra samo dok sadržaj još nije učitan (baza nikad nije odgovorila)
 export const haupt = (): Liga => hauptSpiel() ?? { id: "", name: "", kurz: "", art: "haupt", pfad: "/de/" };
 export const reisenBasis = (s: Liga) => `${s.pfad}reisen/`;
@@ -142,19 +144,16 @@ const pozadinaJs = () =>
 // 90-15: znakovi mojih igara u zaglavlju kao poveznice (iz pohrane preglednika – igra ih upisuje u SpielFlaggen; profil se ne čita);
 // zastava zemlje igre (106-04: x.l, ne jezik) ili slika /znakovi/<znak>.webp (greška → ništa); igra ove karte istaknuta
 // 16. 12. 2026: pozadina, boje i istaknuta zastava po karti otvorene igre (?igra=), inače karte adrese
-// 16. 12. 2026: igra kontinenta bez znaka – zastava kontinenta iz karte (KO-EU → EU), kao SpielZnak u igri (ne zastava jezika en-GB → GB)
+// 16. 12. 2026: igra kontinenta bez znaka – zastava EU, ostali kontinenti globus (28. 12.: KO-SA je davao zastavu Saudijske Arabije), kao SpielZnak u igri
 const meineJs = () =>
-  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(seitenKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else{var z=(x.k||"").indexOf("KO-")===0?x.k.slice(3):x.l||x.k;if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
+  `(function(){try{var l=JSON.parse(localStorage.getItem("wieweit:meine_spiele")||"[]"),c=document.getElementById("meine-spiele");if(!c||!l.length)return;var k=${JSON.stringify(seitenKarta().toUpperCase())},lab=${JSON.stringify(T("kopf.spiel_wechseln", { name: "{{n}}" }))};l.forEach(function(x){var a=document.createElement("a");a.className="flagge"+(x.k===k?" an":"");a.href=x.p;a.title=x.n;a.setAttribute("aria-label",lab.replace("{{n}}",x.n));if(x.z){var i=document.createElement("img");i.className="spiel-znak";i.src="/znakovi/"+x.z+".webp";i.alt="";i.width=24;i.height=24;i.onerror=function(){i.remove()};a.appendChild(i)}else if((x.k||"").indexOf("KO-")===0){a.textContent={"KO-EU":"🇪🇺","KO-NA":"🌎","KO-SA":"🌎","KO-OC":"🌏"}[x.k]||""}else{var z=x.l||x.k;if(z&&/^[A-Z]{2}$/.test(z))a.textContent=String.fromCodePoint(127462+z.charCodeAt(0)-65,127462+z.charCodeAt(1)-65)}c.appendChild(a)});c.hidden=false}catch(e){}})();`;
 const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;/[?&]sprache=/.test(location.search)?location.assign(location.pathname):location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
 const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}})();`; // 90-03: \uD83D\uDD0A vi\u0161e nije u zaglavlju (samo Putnik \u203A Postavke u igri)
 
-// 77-07 (O3): adresa nosi kartu, jezik je izbor posjetitelja (kolačić) – jedna adresa po stranici, bez jezičnih inačica adrese
-const HREFLANG = ["de-DE", "de-AT", "de-CH", "x-default"];
-function hreflang(u: Umgebung, pfad: string): string {
-  return HREFLANG.map((c) => `<link rel="alternate" hreflang="${c}" href="${esc(`${u.origin}${pfad}`)}">`).join("\n");
-}
+// 77-07 (O3): adresa nosi kartu, jezik je izbor posjetitelja (kolačić) – jedna adresa po stranici, bez jezičnih inačica adrese.
+// 109-03: zato ove stranice nemaju hreflang (prije su sve, i hrvatske, javljale de-DE/AT/CH); imaju ga samo stranice zemalja (landseite.ts)
 
 const navigacija = () => `<nav class="navi" aria-label="${esc(T("navi.aria"))}">
     <a href="${start()}"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
@@ -204,7 +203,6 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
   !k.bild || k.bild === "/og.png" ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ""
 }
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${hreflang(u, k.pfad)}
 ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
@@ -418,7 +416,7 @@ ${blaettern}`;
   const bild = t.stationen.map((id) => MEDIEN()[id]?.bild?.src).find(Boolean);
   return rahmen(
     u,
-    { titel, beschreibung, pfad: `${basis}${t.datum}/`, index: t.statistik_ok, aktiv: "reisen", jsonld, fotos: orte.fotos, zone: ligaZone(liga), ...(bild ? { bild } : {}) },
+    { titel, beschreibung, pfad: `${basis}${t.datum}/`, index: t.statistik_ok && indexLiga(liga), aktiv: "reisen", jsonld, fotos: orte.fotos, zone: ligaZone(liga), ...(bild ? { bild } : {}) },
     inhalt,
     true
   );
@@ -474,7 +472,7 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = haupt()
       titel: T("worker.reisen_titel"),
       beschreibung: T("worker.reisen_beschreibung"),
       pfad: basis,
-      index: true,
+      index: indexLiga(liga),
       zone: ligaZone(liga),
       aktiv: "reisen",
     },
@@ -498,7 +496,7 @@ export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = haupt()
       titel: T("worker.archiv_titel"),
       beschreibung: T("worker.archiv_beschreibung"),
       pfad: `${reisenBasis(liga)}archiv/`,
-      index: true,
+      index: indexLiga(liga),
       aktiv: "reisen",
     },
     inhalt
@@ -514,21 +512,30 @@ export function seiteNichtGefunden(u: Umgebung, pfad: string, text: string): str
   );
 }
 
-/** 105-12: igra se u zemlji posjetitelja ne nudi (uvjeti, točka 15); otkaz, odustanak i pravne stranice ostaju. */
-export function seiteGesperrt(u: Umgebung): string {
-  const titel = T("gesperrt.titel");
-  return rahmen(u, { titel, beschreibung: titel, pfad: "/", index: false, zu: true }, `<section class="kachel"><h1>${esc(titel)}</h1><p>${esc(T("gesperrt.text"))}</p><p>${vertragLinks()}</p></section>`);
+/** 109-08 (B1): adresa koja ne postoji – na jeziku posjetitelja, s povratkom u igru („/“ = zapamćena igra ili izbor zemlje) */
+export function seiteUnbekannt(u: Umgebung): string {
+  const text = T("worker.seite_fehlt");
+  return rahmen(u, { titel: T("worker.nicht_gefunden_titel"), beschreibung: text, pfad: "/", index: false }, `<section class="kachel"><h1>${esc(text)}</h1><p><a class="knopf" href="/">${esc(T("worker.jetzt_spielen"))}</a></p></section>`);
+}
+
+/** 105-12: igra se u zemlji posjetitelja ne nudi (uvjeti, točka 15); otkaz, odustanak i pravne stranice ostaju.
+ *  109-01 (O7): vonAussen = posjetitelj iz druge zemlje na adresi zatvorene (/gb/) – ista stranica, s putem na izbor zemlje. */
+export function seiteGesperrt(u: Umgebung, vonAussen = false): string {
+  const titel = T(vonAussen ? "gesperrt.land" : "gesperrt.titel");
+  const dalje = vonAussen ? `<p><a class="knopf" href="/">${esc(T("worker.jetzt_spielen"))}</a></p>` : "";
+  return rahmen(u, { titel, beschreibung: titel, pfad: "/", index: false, zu: true }, `<section class="kachel"><h1>${esc(titel)}</h1>${dalje}<p>${esc(T("gesperrt.text"))}</p><p>${vertragLinks()}</p></section>`);
 }
 
 // ---------- sitemap i robots ----------
-export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[] }[], bahnhoefe: { id: string; zuletzt: string }[] = [], weitere: string[] = []): string {
+// 109-03: „/“ i sve otvorene zemlje (prije samo prva igra popisa, /ko-eu/); Reisen samo nacionalnih igara
+export function sitemap(u: Umgebung, zemlje: string[], tageProLiga: { liga: Liga; tage: string[] }[], bahnhoefe: { id: string; zuletzt: string }[] = [], weitere: string[] = []): string {
   const urls = [
-    { loc: start(), prio: "1.0" }, // 44-04: „/“ je preusmjeravanje
+    ...zemlje.map((loc) => ({ loc, prio: "1.0" })),
     ...[...new Set(bahnhoefe.map((b) => kartaVon(b.id)))].map((k) => ({ loc: bahnhofBasis(k), prio: "0.6" })), // 77-07: popis kolodvora po karti
-    ...tageProLiga.flatMap(({ liga, tage }) => [
+    ...tageProLiga.filter((x) => indexLiga(x.liga)).flatMap(({ liga, tage }) => [
       { loc: reisenBasis(liga), prio: liga.art === "haupt" ? "0.8" : "0.6" },
       { loc: `${reisenBasis(liga)}archiv/`, prio: "0.5" },
-      ...tage.filter((t) => t.index).map((t) => ({ loc: `${reisenBasis(liga)}${t.datum}/`, prio: "0.6", lastmod: t.datum })),
+      ...tage.map((t) => ({ loc: `${reisenBasis(liga)}${t}/`, prio: "0.6", lastmod: t })),
     ]),
     ...bahnhoefe.map((b) => ({ loc: `${bahnhofBasis(kartaVon(b.id))}${slug(b.id)}/`, prio: "0.7", lastmod: b.zuletzt })), // 77-07: jedna adresa (karta kolodvora)
     ...weitere.map((loc) => ({ loc, prio: "0.5" })), // Sprint 37-08: stranice Erfolga
@@ -542,7 +549,10 @@ ${urls.map((x) => `<url><loc>${esc(u.origin + x.loc)}</loc>${"lastmod" in x && x
 export function robots(u: Umgebung): string {
   // 24. 12. 2026: i prije otvaranja igre pregled poveznice (slika, naslov) smiju čitati aplikacije za poruke; tražilice i dalje ne (i „noindex“ ostaje)
   const pregled = ["facebookexternalhit", "WhatsApp", "Twitterbot", "TelegramBot", "LinkedInBot", "Slackbot-LinkExpanding", "Discordbot"];
+  // 109-04 (O3): roboti koji skupljaju sadržaj za učenje modela ne smiju (pitanja su naš sadržaj); tražilice i pretraga umjetne inteligencije
+  // smiju (OAI-SearchBot, Claude-SearchBot, PerplexityBot … – vrijedi „*“). Google-Extended ne utječe na Google pretragu.
+  const ucenje = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "meta-externalagent", "Amazonbot", "CCBot", "Bytespider"];
   return u.indexieren
-    ? `User-agent: *\nAllow: /\nSitemap: ${u.origin}/sitemap.xml\n`
+    ? `${ucenje.map((x) => `User-agent: ${x}\n`).join("")}Disallow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${u.origin}/sitemap.xml\n`
     : `${pregled.map((x) => `User-agent: ${x}\n`).join("")}Allow: /\n\nUser-agent: *\nDisallow: /\n`;
 }

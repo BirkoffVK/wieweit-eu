@@ -6,6 +6,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import deDE from "../../web/texte/de-DE.json";
 import { rpcFuer, verzija, type DatenEnv } from "./daten";
+import { jednom } from "./jednom";
 
 type Mnozina = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 type Wert = string | Mnozina;
@@ -20,44 +21,40 @@ const BASIS: Record<string, string> = { "de-AT": "de-DE", "de-CH": "de-DE" };
 let TEXTE_V = -1;
 let ALLE: string[] = [];
 let MENUE: string[] | null = null;
-const GELADEN = new Map<string, Promise<void>>();
+const GELADEN = new Set<string>(); // jezici učitani u ovoj verziji
 const bekannt = (s: string) => !!(SPRACHEN[s] || BASIS[s] || ALLE.includes(s));
 async function jezikLaden(env: DatenEnv, s: string): Promise<void> {
   if (!s || s === PSEUDO) return;
-  let p = GELADEN.get(s);
-  if (!p) {
-    p = (async () => {
-      const d = await rpcFuer(env)<Record<string, Wert> | null>("ui_texte_sprache", { p_sprache: s });
-      if (!d) return;
+  // 109: bez zajedničkog obećanja (jednom.ts); greška = sljedeći zahtjev pokušava ponovno
+  await jednom(`text:${s}`, () => GELADEN.has(s), async () => {
+    const v = TEXTE_V;
+    const d = await rpcFuer(env)<Record<string, Wert> | null>("ui_texte_sprache", { p_sprache: s });
+    if (d) {
       const { _basis, ...j } = d;
       if (typeof _basis === "string" && _basis !== s) {
         BASIS[s] = _basis;
         await jezikLaden(env, _basis);
       }
       SPRACHEN[s] = s === "de-DE" ? { ...(deDE as Record<string, Wert>), ...j } : j;
-    })().catch(() => {
-      GELADEN.delete(s);
-    });
-    GELADEN.set(s, p);
-  }
-  return p;
+    }
+    if (v === TEXTE_V) GELADEN.add(s);
+  }).catch((e) => console.error("texte", s, e));
 }
 /** Prije obrade zahtjeva: popis jezika i de-DE (nova verzija → sve iznova), zatim jezik sučelja ovog zahtjeva. */
 export async function texteVorbereiten(env: DatenEnv, ui = ""): Promise<void> {
   const v = await verzija(env, "texte").catch(() => TEXTE_V);
   if (v !== TEXTE_V) {
     const m = await rpcFuer(env)<{ index: string[]; alle: string[] }>("ui_sprachen_menue").catch(() => null);
-    if (m) {
-      for (const k of Object.keys(SPRACHEN)) if (k !== "de-DE") delete SPRACHEN[k];
-      SPRACHEN["de-DE"] = deDE as Record<string, Wert>;
+    if (m && v !== TEXTE_V) {
+      // 109: stari tekstovi ostaju dok novi ne stignu – drugi zahtjev ih možda upravo ispisuje (prije: nakratko njemački)
+      for (const k of Object.keys(SPRACHEN)) if (k !== "de-DE" && !m.alle.includes(k)) delete SPRACHEN[k];
       GELADEN.clear();
       ALLE = m.alle;
       MENUE = m.index;
       TEXTE_V = v;
     }
-    await jezikLaden(env, "de-DE");
   }
-  await jezikLaden(env, ui);
+  await Promise.all([jezikLaden(env, "de-DE"), ui === "de-DE" ? null : jezikLaden(env, ui)]);
 }
 
 // jezik s više varijanti: koja je osnovna kad preglednik traži samo jezik (basis se čita tek s tekstovima jezika)
@@ -213,7 +210,15 @@ function wert(key: string): Wert | undefined {
   if (w === undefined || !pseudo) return w;
   return typeof w === "string" ? `[${w}]` : (Object.fromEntries(Object.entries(w).map(([k, v]) => [k, `[${v}]`])) as Mnozina);
 }
-const ersetzen = (text: string, vars?: Vars) => (vars ? text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k] ?? "") : m)) : text);
+// datum u nekim jezicima već završava točkom (hr „2027.“, bg „г.“) – na kraju rečenice samo jedna (isto u web/lib/texte.ts)
+const ersetzen = (text: string, vars?: Vars) =>
+  vars
+    ? text.replace(/\{(\w+)\}(\.(?!\.))?/g, (m, k, tocka = "") => {
+        if (!(k in vars)) return m;
+        const v = String(vars[k] ?? "");
+        return tocka && v.endsWith(".") ? v : v + tocka;
+      })
+    : text;
 
 export function t(key: TextKey, vars?: Vars): string {
   const w = wert(key);

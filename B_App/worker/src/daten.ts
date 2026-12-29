@@ -13,13 +13,18 @@ type Unos = {
   bereich: string | string[]; // područje(a) čije verzije čine ključ predmemorije
   poziv: (m: RegExpMatchArray) => [fn: string, args: Record<string, unknown>];
   nach?: (d: unknown, m: RegExpMatchArray) => unknown; // dio odgovora (npr. index iz { index, alle })
+  zu?: boolean; // 109-01: odgovor ovisi o popisu zatvorenih zemalja (laender_gesperrt)
 };
+// 109-01 (Krešimir 28. 12. 2026: UK se još mogao izabrati): nacionalna igra zatvorene zemlje ostaje u popisu (nazivi u Statistici i putnom
+// dnevniku), s oznakom zu – igra je preskače u izboru zemlje. KO i IR igre ostaju zbog ostalih zemalja (Irska).
+type IgraZu = { razina?: string; land?: string; karta?: string; zu?: true };
+const igreZu = (d: unknown) => (Array.isArray(d) ? (d as IgraZu[]).map((s) => (landZu(s) ? { ...s, zu: true } : s)) : d);
 const POPIS: Unos[] = [
   // 78-00c: tekstovi sučelja igre (isti oblik kao dosadašnje datoteke web/public/daten/texte/*.json) – samo bereich 'spiel'
   { re: /^\/daten\/texte\/(index|alle)\.json$/, bereich: "texte", poziv: () => ["ui_sprachen_menue", {}], nach: (d, m) => (d as Record<string, unknown>)[m[1]] },
   { re: /^\/daten\/texte\/([a-z]{2}-[A-Z]{2})\.json$/, bereich: "texte", poziv: (m) => ["ui_texte_sprache", { p_sprache: m[1] }] },
   // 78-00h1: podaci igre (isti oblik kao dosadašnje public/daten/<igra>.json, karte_<igra>.json, orte/<igra>_<jezik>.json)
-  { re: /^\/daten\/igre\.json$/, bereich: ["igre", "karte"], poziv: () => ["igre_liste", {}] },
+  { re: /^\/daten\/igre\.json$/, bereich: ["igre", "karte", "postavke"], poziv: () => ["igre_liste", {}], nach: igreZu, zu: true },
   // 80-02: jezik igre 2–3 slova (chd); 87-05: IR karta u šifri igre i karte (IR-DACH)
   { re: /^\/daten\/igra\/(IG\d{3}-K-(?:[A-Z]{2}|IR-[A-Z0-9-]+|KO-[A-Z]{2})-L-[a-z]{2,3})\.json$/, bereich: ["igre", "karte", "regeln"], poziv: (m) => ["igra_daten", { p_igra: m[1] }] },
   // 78-00k: zavičaj igrača (države, pokrajine, mjesta) – heimat_regionen / heimat_orte
@@ -42,6 +47,7 @@ export const rpcFuer = (env: DatenEnv): Rpc => async <T>(fn: string, args: Recor
     method: "POST",
     headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(args),
+    signal: AbortSignal.timeout(8000), // 109: baza koja šuti ne smije zadržati stranicu
   });
   if (!r.ok) throw new Error(`${fn}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   return (await r.json()) as T;
@@ -61,6 +67,10 @@ export async function gesperrteLaender(env: DatenEnv): Promise<string[]> {
   }
   return GESPERRT?.l ?? [];
 }
+/** 109-01: zadnji učitani popis zatvorenih zemalja (nakon gesperrteLaender) */
+export const zatvorene = (): string[] => GESPERRT?.l ?? [];
+/** 109-01: nacionalna igra zemlje u kojoj se igra ne nudi (KO i IR nikad) */
+export const landZu = (s: { razina?: string; land?: string; karta?: string }) => (s.razina ?? "nac") === "nac" && zatvorene().includes(s.land ?? s.karta ?? "");
 async function verzijeLaden(rpc: Rpc): Promise<Record<string, number>> {
   if (VERZIJA && Date.now() - VERZIJA.t < 30_000) return VERZIJA.d;
   try {
@@ -92,7 +102,9 @@ export async function datenAntwort(req: Request, env: DatenEnv, ctx: ExecutionCo
     if (!m) continue;
     const sve = await verzijeLaden(rpc);
     const v = (Array.isArray(u.bereich) ? u.bereich : [u.bereich]).map((b) => sve[b] ?? 0).join(".");
-    const kljuc = new Request(`${new URL(req.url).origin}/__daten${pfad}?v=${v}`, { method: "GET" });
+    // popis i u ključu: ako ga baza nije dala, taj odgovor ne ostaje pod ključem ispravnog
+    const zu = u.zu ? `&zu=${(await gesperrteLaender(env)).join("-")}` : "";
+    const kljuc = new Request(`${new URL(req.url).origin}/__daten${pfad}?v=${v}${zu}`, { method: "GET" });
     const cache = caches.default;
     const stari = await cache.match(kljuc);
     // iz Cloudflare cachea: pregledniku opet kratko (spremljeni odgovor nosi 86400 – adrese bez ?v=, npr. tekstovi, ostale bi stare 24 h)

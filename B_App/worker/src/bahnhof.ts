@@ -7,7 +7,8 @@
 // Napomena na stranici: brojke su iz igre, nisu putnici Deutsche Bahna.
 import { t as T, aktuelleSprache, sprachName, type TextKey } from "./texte";
 import { aktuelleIgra, aktuelleKarta, bahnhofBasis, igraQuery, kartaVon } from "./sprachpfad";
-import { inhalt as sadrzaj, spiele as SPIELE, type SpielInfo } from "./inhalt";
+import { zatvorene } from "./daten";
+import { inhalt as sadrzaj, spiele as SPIELE, type Karte, type SpielInfo } from "./inhalt";
 import { bildSrcset, bildUrl, kmHinweis, datumKurz, datumLang, esc, frageKarte, rahmen, reisenBasis, slug, zahl, zelle, type Frage, type Umgebung, type Zelle } from "./seiten";
 
 // 78-00i: sadržaj iz baze (src/inhalt.ts) – funkcije umjesto konstanti (mijenja se u radu, bez deploya)
@@ -33,9 +34,14 @@ export type BahnhofListe = { stationen: Record<string, { trokut: number; zuletzt
 
 // 65-06: nazivi saveznih zemalja iz tekstova (region.DE_<kod>) – na jeziku stranice; nema teksta → kod
 function landName(k: string): string {
-  const key = `region.DE_${k}` as TextKey;
+  return regionName("DE", k) ?? k;
+}
+// 109-08 (A7): regija po zemlji kolodvora (region.HR_SL, region.AT_01) – prije se za sve zemlje tražio njemački naziv („SL“ u Hrvatskoj =
+// Saarland, „BE“ u Švicarskoj = Berlin); null = zemlja nema nazive regija
+function regionName(land: string, k: string): string | null {
+  const key = `region.${land}_${land === "AT" ? k.padStart(2, "0") : k}` as TextKey;
   const n = T(key);
-  return n === key ? k : n;
+  return n === key ? null : n;
 }
 function landName2(k: string): string {
   const key = `land.${k}` as TextKey;
@@ -261,7 +267,7 @@ ${fragen}`;
       titel,
       beschreibung,
       pfad: `${bahnhofBasis(kartaVon(id))}${slug(id)}/`,
-      index: ligen.some((s) => proLiga[s.id]?.index),
+      index: !zatvorene().includes(kartaVon(id).toUpperCase()) && ligen.some((s) => proLiga[s.id]?.index), // 109-01: ne kolodvori zatvorene zemlje
       aktiv: "reisen",
       bild: md?.bild ? md.bild.src : undefined,
       jsonld,
@@ -278,9 +284,15 @@ export function seiteBahnhoefe(u: Umgebung, listen: Record<string, BahnhofListe 
   const heuteMap = new Map<string, SpielInfo[]>();
   for (const s of SPIELE()) for (const id of listen[s.id]?.heute ?? []) if (O()[id]) heuteMap.set(id, [...(heuteMap.get(id) ?? []), s]);
   const trokut = (id: string) => SPIELE().reduce((n, s) => n + (listen[s.id]?.stationen[id]?.trokut ?? 0), 0);
+  // 109-08 (A7): naslovi po regijama samo kad svaka regija ima naziv; inače jedan popis pod nazivom zemlje (nikad sirova šifra)
+  const zemlja = aktuelleKarta().toUpperCase();
+  const regije = sichtbar.every((id) => regionName(O()[id].k ?? zemlja, O()[id].l));
   const nachLand = new Map<string, string[]>();
-  for (const id of sichtbar) nachLand.set(O()[id].l, [...(nachLand.get(O()[id].l) ?? []), id]);
-  const laender = [...nachLand.keys()].sort((a, b) => landName(a).localeCompare(landName(b), aktuelleSprache()));
+  for (const id of sichtbar) {
+    const n = regije ? regionName(O()[id].k ?? zemlja, O()[id].l)! : landName2(zemlja);
+    nachLand.set(n, [...(nachLand.get(n) ?? []), id]);
+  }
+  const laender = [...nachLand.keys()].sort((a, b) => a.localeCompare(b, aktuelleSprache()));
   // 73-04: bez oznaka i filtra lige (jedna liga – „Alle 81 / Bundesliga 81“); ?liga=… iz starih poveznica i dalje radi
   const eintrag = (id: string) => {
     const n = trokut(id);
@@ -310,7 +322,7 @@ ${heute.length ? `<h2>${esc(T("bahnhof.heute_im_tagesdreieck"))}</h2><ul class="
 <p><label class="bhf-suche"><span class="sr">${esc(T("bahnhof.suchen"))}</span><input type="search" id="bhf-suche" placeholder="${esc(T("bahnhof.suchen"))}" autocomplete="off"></label></p>
 <script>(function(){var f=document.getElementById("bhf-suche");if(!f)return;var n=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss")};f.addEventListener("input",function(){var q=n(f.value.trim());var az=document.querySelector("details.az");if(az&&q)az.open=true;document.querySelectorAll(".bahnhof-liste li").forEach(function(li){li.hidden=!!q&&n(li.textContent||"").indexOf(q)<0});document.querySelectorAll("main h2").forEach(function(h){var ul=h.nextElementSibling;if(ul&&ul.classList&&ul.classList.contains("bahnhof-liste")){h.hidden=!!q&&!ul.querySelector("li:not([hidden])")}})});})();</script>
 <details class="az"><summary>${esc(T("bahnhof.a_bis_z"))}</summary><ul class="bahnhof-liste">${az.map(eintrag).join("")}</ul></details>
-${laender.map((k) => `<h2>${esc(landName(k))}</h2><ul class="bahnhof-liste">${nachLand.get(k)!.sort((a, b) => O()[a].n.localeCompare(O()[b].n, aktuelleSprache())).map(eintrag).join("")}</ul>`).join("")}`;
+${laender.map((k) => `<h2>${esc(k)}</h2><ul class="bahnhof-liste">${nachLand.get(k)!.sort((a, b) => O()[a].n.localeCompare(O()[b].n, aktuelleSprache())).map(eintrag).join("")}</ul>`).join("")}`;
   return rahmen(
     u,
     {
@@ -318,7 +330,7 @@ ${laender.map((k) => `<h2>${esc(landName(k))}</h2><ul class="bahnhof-liste">${na
       beschreibung: T("bahnhof.liste_beschreibung"),
       pfad: bahnhofBasis(),
       // gefilterte Ansichten nicht indexieren (kanonisch bleibt /de/bahnhof/)
-      index: !filter,
+      index: !filter && !zatvorene().includes(aktuelleKarta().toUpperCase()),
       aktiv: "reisen",
     },
     inhalt
@@ -330,12 +342,12 @@ export function bahnhoefeFuerSitemap(listen: Record<string, BahnhofListe | null>
   const z = new Map<string, string>();
   for (const s of SPIELE())
     for (const [id, x] of Object.entries(listen[s.id]?.stationen ?? {})) if (O()[id] && (!z.has(id) || x.zuletzt > z.get(id)!)) z.set(id, x.zuletzt);
-  return [...z.entries()].map(([id, zuletzt]) => ({ id, zuletzt }));
+  // 109-01: kolodvori zatvorene zemlje (UK) rade zbog KO i IR igara, ali ne idu u tražilice
+  return [...z.entries()].filter(([id]) => !zatvorene().includes(kartaVon(id).toUpperCase())).map(([id, zuletzt]) => ({ id, zuletzt }));
 }
 
 // osnovna karta lige (statično, keširano dugo) – neutralne boje jer <image> ne vidi varijable teme
-export function karteSvgLiga(spiel: string): string | null {
-  const k = KARTEN()[spiel];
+export function karteSvgLiga(k: Karte | null): string | null {
   if (!k) return null;
   const l = k.laender.map((d) => `<path d="${d}"/>`).join("");
   const s = k.seen.map((d) => `<path d="${d}"/>`).join("");

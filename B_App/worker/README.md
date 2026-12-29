@@ -18,7 +18,10 @@ i slaže javne stranice **Reisen** iz baze. Statične datoteke igre imaju predno
 - **„Deine Fahrt“** nikad nije u keširanom HTML-u: preglednik ga puni sesijom iz igre (`localStorage` „wieweit-auth“, isti origin)
   preko funkcije `fahrt`. Sesija se ovdje ne osvježava (rotacija tokena mogla bi odjaviti anonimnog igrača) – ako je istekla,
   poveznica na igru. Stariji dani od jučer: „🔒 Meine Fahrtenbuch“ (prava pristupa na serveru dolaze sa Sprintom 06).
-- **`INDEXIEREN`** (`wrangler.jsonc`): `"0"` = sve stranice `noindex`, `robots.txt` → `Disallow: /`. Na `"1"` tek kod objave.
+- **`INDEXIEREN`** (`wrangler.jsonc`): jedini prekidač za tražilice (109-04). `"0"` = sve stranice `noindex`, `robots.txt` → `Disallow: /`. `"1"` tek kod
+  otvaranja i vrijedi samo za `wieweit.com`; `test.wieweit.com` ostaje skriven. Roboti za učenje modela ostaju isključeni i tada.
+- **Najviše 50 upita po zahtjevu** (Cloudflare, besplatni plan); lokalno te granice nema, pa se greška vidi tek uživo. Nikad upit po igri u petlji:
+  za sve igre odjednom služi `reisen_alle_igre` (109-03).
 - Tajni ključ Worker nikad ne treba. Javni ključ (`sb_publishable_…`) čita se iz `../web/.env.local`.
 
 ## Lokalno (Kresimir)
@@ -45,5 +48,5 @@ cd ../worker    && npm run dev        # podaci + .dev.vars, zatim wrangler dev �
 
 1. `cd B_App/web && npm run build:alle` (glavna igra + spremne Regio igre u `web/out/de/regio/<ime>/`; samo glavna: `npm run build`)
 2. `cd ../worker && npm run deploy` (podaci + `wrangler deploy` s javnim ključem kao `--var`; prvi put `npx wrangler login`)
-3. Cloudflare → Worker „wieweit“ → Domains: `wieweit.com` i `www.wieweit.com`.
-4. Kod javne objave: `INDEXIEREN` na `"1"` (i `robots` u `web/app/layout.tsx`).
+3. Cloudflare → Worker „wieweit“ → Domains: `wieweit.com` i `www.wieweit.com` (Worker `www` preusmjerava na `wieweit.com`).
+4. Kod javne objave: `INDEXIEREN` na `"1"` i ponovno `npm run deploy` (`web/app/layout.tsx` se ne dira).
