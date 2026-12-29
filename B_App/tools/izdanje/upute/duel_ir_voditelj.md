@@ -22,3 +22,12 @@ Pomoćne datoteke samo u svojoj podmapi scratchpada `ir_<R>`; ne mijenjaj alate 
 Korisne pouke iz DACH-a: agent ne vidi druge liste, pa ti na kraju potraži gotovo ista pitanja u dvije liste (isti točan odgovor); provjeri krive zapise imena u samim listama i javi ih (ne mijenjaj listu).
 Iz IBER-a: paketi za pregled sada imaju i objašnjenja u zagradi, pregledati i njih (činjenica, ne spominje točan odgovor). Odgovori počinju velikim slovom. Ako slijepi krug nađe 0 krivih na cijelom skupu, neka
 2 nova agenta još jednom strogo pročitaju najrizičnije liste (povijest, sport, zemljopis, ljudi).
+
+## SAD, Kanada, Meksiko, Australija (27. 12. 2026.)
+Vrijedi sve gore, uz ove razlike:
+- Mapa i naredbe: za nacionalnu `<R>` = US, CA, AU, MX → `duel.py 04 nac <R> <korak>`, mapa `duel/nac-<R>/`, `duel_slijepo.py 04 nac-<R>`; za regije kao gore.
+- **Bez prijevoda**: pitanja ostaju samo u duelu tog jezika. Prirodan jezik te zemlje (us: color, soccer, gas; cae: colour, washroom; au: ute, footy; mxs: ustedes, carro, camión; caf: quebečki francuski, fin de semaine, souper).
+- Igrači su iz cijele zemlje, ne samo iz regije: mjesni pojam dobiva u pitanju saveznu državu / provinciju / zemlju, a trag mora biti rješiv i nekome tko ondje ne živi.
+- Pitanje o osobi, klubu ili lancu samo uz činjenicu u koju si siguran; inače stil A ili `?`.
+- `spoji` uspoređuje i s postojećim duelom tog jezika (oko 20.000 pitanja) i sa zaključanim mapama istog jezika; „već postoji“ = drugi trag, ako ga nema `?`.
+

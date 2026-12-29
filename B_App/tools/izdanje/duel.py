@@ -25,6 +25,27 @@ sys.stdout.reconfigure(encoding='utf-8')
 CILJEVA = 40          # ciljnih odgovora po zahtjevu
 PROVJERA = 100        # pitanja po zahtjevu provjere
 BEZ_PAKETA = {'BE', 'IE', 'ME', 'MD', 'AL', 'XK'}   # zemlje koje dijele jezični paket → zemlja uvijek piše u pitanju
+# Zemlje izvan Europe (27. 12. 2026.): pitanja ostaju u duelu SVOG jezika, bez prijevoda. mapa → (jezik, igrači, pravilo za regije)
+SVOJ_JEZIK = {'US': ('us', 'all over the United States'), 'CA': ('cae', 'all over Canada'), 'AU': ('au', 'all over Australia'), 'MX': ('mxs', 'all over Mexico, Central America too'),
+              'MXCA': ('mxs', 'Mexico and all of Central America'), 'CA-E': ('caf', 'Quebec and all of French-speaking Canada'),
+              # Latinska Amerika i Novi Zeland (28. 12. 2026.): duel ide po jeziku, pa igrači dolaze iz svih zemalja tog jezika → zemlja uvijek piše u pitanju
+              **{z: ('ars', 'Argentina, Uruguay and Paraguay (one shared language pool: always name the country the fact belongs to)') for z in ('AR', 'UY', 'PY')},
+              'KONUS': ('ars', 'Argentina, Chile, Uruguay and Paraguay (always name the country the fact belongs to)'),
+              'CL': ('cls', 'all over Chile'), 'VE': ('ves', 'all over Venezuela'),
+              **{z: ('cos', 'Colombia and Ecuador (one shared language pool: always name the country the fact belongs to)') for z in ('CO', 'EC')},
+              'ANDI': ('cos', 'Colombia, Venezuela, Ecuador, Peru and Bolivia (always name the country the fact belongs to)'),
+              **{z: ('pes', 'Peru and Bolivia (one shared language pool: always name the country the fact belongs to)') for z in ('PE', 'BO')},
+              **{z: ('es', 'Spain, Cuba, the Dominican Republic, Puerto Rico and other Spanish-speaking countries (one shared language pool: always name the country or island the fact belongs to)') for z in ('CU', 'KARIB')},
+              **{z: ('mxs', 'Mexico and all of Central America (one shared language pool: always name the country the fact belongs to)') for z in ('CR', 'GT', 'HN', 'NI', 'PA', 'SV')},
+              'NZ': ('en', 'the United Kingdom, Ireland, New Zealand and other English-speaking countries (one shared language pool: always name New Zealand in the question)')}
+DUEL_REZERVA = {'mxs': 'es', 'caf': 'fr', 'ars': 'es', 'cls': 'es', 'cos': 'es', 'pes': 'es', 'ves': 'es'}           # jezik bez svog duela dobiva ovaj: s njim se uspoređuju ponavljanja
+
+
+def svoj(c):
+    z = c['igra'].split('-', 1)[1]
+    return SVOJ_JEZIK.get(z) or SVOJ_JEZIK.get(z.split('-')[0])
+
+
 PROVJERA_UP = (
     'You check multiple-choice quiz questions in {JEZIK} (4 options; * = correct, + = wrong but believable on its own, - = obviously wrong on its own). '
     '{PUBLIKA}\nReport ONLY real errors:\n'
@@ -41,7 +62,11 @@ def arg(a, k, z):
 
 
 def popuni(t, c):
-    if c['razina'] == 'ko':
+    if c['razina'] != 'ko' and svoj(c):
+        pub = f'Players come from {svoj(c)[1]}; they all get the same questions, whatever state, province or country they live in.'
+        poz = ('**Interesting for all these players**: when the fact belongs to one state, province, country or city and is not widely known, name that place in the question. '
+               'The questions stay in this one language, so natural, idiomatic wording of the players is welcome.')
+    elif c['razina'] == 'ko':
         pub = 'Players come from all over Europe.'
         poz = ('**Known across Europe**, not only in one country: the questions are translated 1:1 for players in 40 countries – no brands, dishes, TV or '
                'customs of a single country as the point, and nothing that depends on a word, its spelling or first letter.')
@@ -59,7 +84,7 @@ def popuni(t, c):
 
 def k_izvor(ed, c, d, a):
     pv, po = arg(a, '--pv', 10400 if c['razina'] != 'nac' else 8000), arg(a, '--po', 10 ** 6)
-    j, zg = lit(c['jezik']), lit(c['izvor'])
+    j, zg = lit(c['jezik']), lit(c['izvor']); jd = lit(DUEL_REZERVA.get(c['jezik'], c['jezik']))
     L = upit(f"""select f.code, f.gruppe, coalesce(f.bereich, g.bereich) bereich, t.frage, t.grenzen,
  (select jsonb_agg(jsonb_build_object('c', x.code, 'n', x.name, 'al', x.aliase, 'pv', x.pv_monat) order by x.pv_monat desc nulls last, x.code)
     from (select a.code, at.name, at.aliase, at.pv_monat from public.katalog_antworten a
@@ -73,7 +98,7 @@ def k_izvor(ed, c, d, a):
     pisi(d / 'izvor' / 'liste.json', L)
     st = upit(f"select t.text q, ot.text o from public.duell_fragen f join public.duell_texte t on t.code = f.id and t.sprache = f.sprache "
               f"join public.duell_optionen o on o.frage_id = f.id and o.richtig join public.duell_texte ot on ot.code = o.code and ot.sprache = f.sprache "
-              f"where f.sprache = {j} and f.aktiv")
+              f"where f.sprache = {jd} and f.aktiv")
     pisi(d / 'izvor' / 'postojeci_duel.json', [[x['q'], x['o']] for x in st])
     n = sum(len(x['cilj']) for x in L)
     print(f'{c["igra"]} ({c["izvor"]}, {c["jezik"]}): {len(L)} lista, {n} ciljeva (pv ≥ {pv}), postojećih duel pitanja jezika: {len(st)}')
@@ -171,9 +196,15 @@ def k_spoji(ed, c, d, a):
     for q, o in citaj(d / 'izvor' / 'postojeci_duel.json', []):
         post.setdefault(norm(o), []).append(rijeci(q))
     if c['razina'] != 'ko':                            # KO istog izdanja još nije aktivan u bazi
-        ko = d.parent / 'ko' / ('gotovo_en-GB.json' if c['jezik'] == 'en' else f"prijevod/final/{c['jezik']}.json")
+        ko = d.parent / 'ko' / ('gotovo_en-GB.json' if c['jezik'] == 'en' else f"prijevod/final/{DUEL_REZERVA.get(c['jezik'], c['jezik'])}.json")
         for q in citaj(ko, []):
             post.setdefault(norm(next(o['t'] for o in q['o'] if o['r'])), []).append(rijeci(q['q']))
+    if c['razina'] != 'ko' and svoj(c):                # već zaključane mape istog jezika
+        for g in d.parent.glob('*/gotovo.json'):
+            z = g.parent.name.split('-', 1)[-1]
+            if g.parent != d and (SVOJ_JEZIK.get(z) or SVOJ_JEZIK.get(z.split('-')[0]) or [''])[0] == c['jezik']:
+                for q in citaj(g):
+                    post.setdefault(norm(next(o['t'] for o in q['o'] if o['r'])), []).append(rijeci(q['q']))
     res = {}
     for mapa in ('izlaz', 'izlaz_popravak'):          # popravak zamjenjuje prvu verziju
         for f in sorted((d / mapa).glob('*.txt')) if (d / mapa).exists() else []:

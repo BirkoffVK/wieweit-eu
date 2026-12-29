@@ -1,5 +1,6 @@
 # Dugi rep nacionalnih lista preko Haiku Batcha: tri nezavisna prolaza po pitanju (različit kut), spajanje, zatim čišćenje (content/izdanja/ed_04/nac/batch_cisti.py).
 #   py -X utf8 tools/izdanje/dugi_rep_batch.py 04 posalji US CA AU MX [--da]
+#   Interrail: … 03 posalji US-NE ANDI --ir --pod dopuna [--da]
 #   py -X utf8 tools/izdanje/dugi_rep_batch.py 04 preuzmi US CA AU MX      → dugi_rep/izlaz/<id>.txt, zatim `izdanje.py … dugi-rep-spoji`
 import re, sys
 from pathlib import Path
@@ -23,8 +24,12 @@ You get one question, its limits and the answers already on the list. Write furt
 Output only lines, nothing else: name|alias|alias|familiarity   (familiarity 1-5, always last: 5 = everybody says it, 1 = rare; aliases are optional and mean exactly the same thing)"""
 
 
+IR = '--ir' in sys.argv; POD = sys.argv[sys.argv.index('--pod') + 1] if '--pod' in sys.argv else ''     # 28. 12. 2026: --ir US-NE …, --pod dopuna
+RAZ = 'ir' if IR else 'nac'
+
+
 def posalji(ed, z, args):
-    c = igra_cfg('nac', z); d = mapa(ed, c); req = []
+    c = igra_cfg(RAZ, z); d = mapa(ed, c) / POD; req = []
     k2 = '--krug' in args and args[args.index('--krug') + 1] == '2'
     for q in citaj(d / 'kandidati' / 'pregledano.json'):
         if '--samo' in args and not q['id'].startswith(args[args.index('--samo') + 1]): continue      # npr. --samo D = samo dopuna
@@ -34,11 +39,11 @@ def posalji(ed, z, args):
         for k, v in (KUT2 if k2 else KUT).items():
             req.append({'custom_id': f"r{k}__{q['id']}", 'params': {'model': MODEL, 'max_tokens': 24000, 'output_config': {'effort': 'high' if k2 else 'medium'},
                         'system': S.replace('{OPSEG}', opseg(c)).replace('{JEZIK}', c['jezik_naziv']).replace('{KUT}', v), 'messages': [{'role': 'user', 'content': t}]}})
-    tu, ti, usd = procjena(req, izlaz_po_zahtjevu=6000 if k2 else 1000); batch_posalji(d, f"dugi_rep{'2' if k2 else ''}_nac-{z}", req, args, tu, ti, usd, izlaz='dugi_rep/batch_izlaz'); return usd
+    tu, ti, usd = procjena(req, izlaz_po_zahtjevu=6000 if k2 else 1000); batch_posalji(d, f"dugi_rep{'2' if k2 else ''}_{RAZ}-{z}", req, args, tu, ti, usd, izlaz='dugi_rep/batch_izlaz'); return usd
 
 
 def preuzmi(ed, z):
-    d = mapa(ed, igra_cfg('nac', z)); batch_preuzmi(d); (d / 'dugi_rep' / 'izlaz').mkdir(parents=True, exist_ok=True); sve = vise = 0
+    d = mapa(ed, igra_cfg(RAZ, z)) / POD; batch_preuzmi(d); (d / 'dugi_rep' / 'izlaz').mkdir(parents=True, exist_ok=True); sve = vise = 0
     for q in citaj(d / 'kandidati' / 'pregledano.json'):
         N = {}
         for k in {**KUT, **KUT2}:
@@ -54,6 +59,6 @@ def preuzmi(ed, z):
     print(z, 'novih', sve, 'u više prolaza', vise)
 
 
-ed, akc = sys.argv[1:3]; Z = [x for x in sys.argv[3:] if x.isupper() and len(x) == 2]
+ed, akc = sys.argv[1:3]; Z = [x for x in sys.argv[3:] if x.isupper() and (IR and len(x) > 1 or len(x) == 2)]
 if akc == 'posalji': print('ukupno procjena $', round(sum(posalji(ed, z, sys.argv) for z in Z), 2))
 else: [preuzmi(ed, z) for z in Z]

@@ -3,11 +3,15 @@
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); from zajednicko import igra_cfg, norm  # noqa: E402
-B = Path(__file__).resolve().parents[2] / 'content/izdanja/ed_04/nac'
-for z in sys.argv[2:]:
-    c = igra_cfg('nac', z); d = B / f'nac-{z}'; o = d / 'zadnji'; o.mkdir(exist_ok=True)
+ED = sys.argv[sys.argv.index('--ed') + 1] if '--ed' in sys.argv else '04'     # 28. 12. 2026: --ed 03
+B = Path(__file__).resolve().parents[2] / f'content/izdanja/ed_{ED}/nac'
+IR = '--ir' in sys.argv                    # --ir: regija, sva ocijenjena pitanja iz kandidati/poznatost.json (bez van_rucno)
+for z in [x for x in sys.argv[2:] if x not in ('--ir', '--ed', ED)]:
+    c = igra_cfg('ir' if IR else 'nac', z); d = B.parent / 'ir' / f'ir-{z}' if IR else B / f'nac-{z}'; izv = d / 'kandidati' / ('poznatost.json' if IR else 'dopunjeno.json'); o = d / 'zadnji'; o.mkdir(exist_ok=True)
     if sys.argv[1] == 'gradi':
-        K = json.loads((d / 'final' / f"{c['jezik']}.json").read_text(encoding='utf-8')); pak, zn = [[]], 0
+        K = json.loads((izv if IR else d / 'final' / f"{c['jezik']}.json").read_text(encoding='utf-8')); v = d / 'kandidati/van_rucno.json'
+        if IR and v.exists(): K = [q for q in K if q['id'] not in json.loads(v.read_text(encoding='utf-8'))]
+        pak, zn = [[]], 0
         for q in K:
             t = f"### {q['id']} – {q['frage']}\nGranice: {q['grenzen']}\n" + '; '.join(a['name'] for a in q['antworten']) + '\n'
             if zn + len(t) > 45000: pak.append([]); zn = 0
@@ -16,7 +20,7 @@ for z in sys.argv[2:]:
         print(z, len(K), 'pitanja', len(pak), 'paketa')
     else:
         V = {}; [V.setdefault(k, set()).update(norm(x) for x in v) for f in sorted(o.glob('izlaz_*.json')) for k, v in json.loads(f.read_text(encoding='utf-8')).items()]
-        p = d / 'kandidati/dopunjeno.json'; K = json.loads(p.read_text(encoding='utf-8')); n = 0; nema = []
+        p = izv; K = json.loads(p.read_text(encoding='utf-8')); n = 0; nema = []
         for q in K:
             s = V.get(q['id'], set()); ima = {norm(a['name']) for a in q['antworten']}; nema += [(q['id'], x) for x in s - ima]
             m = len(q['antworten']); q['antworten'] = [a for a in q['antworten'] if norm(a['name']) not in s]; n += m - len(q['antworten'])

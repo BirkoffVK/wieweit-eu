@@ -19,7 +19,7 @@ if korak == 'priprema':
     (d / 'izvor' / 'zabranjeno.txt').write_text('# Already in the continent game\n' + '\n'.join(sorted(set(reg('ko') + ko))) + f'\n\n# Already in the national game ({drz})\n'
                                                + '\n'.join(sorted(set(reg(f'nac-{drz}')))) + '\n', encoding='utf-8')
     B = [r.split('\t') for r in (IZDANJA / 'banka' / 'banka_ir.tsv').read_text(encoding='utf-8').splitlines()[1:]]
-    random.Random(ed + drz).shuffle(B); sve = [k for k in citaj(IZDANJA / 'lokalne_igre.json') if k.split('-')[1] == drz]
+    random.Random(ed + drz).shuffle(B); sve = [k for k in citaj(IZDANJA / 'lokalne_igre.json') if k.split('-')[1] == drz and not k.endswith('-SVE')]
     moje = sorted(B[sve.index(c['gebiet'])::len(sve)])
     (d / 'izvor' / 'ponuda.tsv').write_text('\n'.join('\t'.join([r[1], r[2].replace('{REGION}', c['opis']), r[3]]) for r in moje) + '\n', encoding='utf-8')
     print(c['igra'], 'ponuda', len(moje))

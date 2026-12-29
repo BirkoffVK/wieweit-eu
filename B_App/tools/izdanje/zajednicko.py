@@ -59,7 +59,47 @@ NAC_IZVAN_EUROPE = {
            'Local topics are welcome; a British, American or German player would NOT give the same answers. Never use a question that would work just as well in any other country.'),
     'MX': ('Mexico', 'the national game of Mexico. Questions are about Mexico only – things Mexicans in every state of the country know (not one state or city). '
            'Local topics are welcome; a Spanish, Argentine or American player would NOT give the same answers. Use the everyday Spanish of Mexico, never that of Spain. Every question starts with "Nombra".'),
+    # 27. 12. 2026 (navečer): ostatak Latinske Amerike bez Brazila i Novi Zeland
+    'AR': ('Argentina', 'the national game of Argentina. Questions are about Argentina only – things Argentines in every province of the country know (not one province or city). '
+           'Local topics are welcome; a Spanish, Mexican or Chilean player would NOT give the same answers. Use the everyday Spanish of Argentina, never that of Spain. Every question starts with "Nombra".'),
+    'CL': ('Chile', 'the national game of Chile. Questions are about Chile only – things Chileans in every region of the country know (not one region or city). '
+           'Local topics are welcome; a Spanish, Argentine or Peruvian player would NOT give the same answers. Use the everyday Spanish of Chile, never that of Spain. Every question starts with "Nombra".'),
+    'CO': ('Colombia', 'the national game of Colombia. Questions are about Colombia only – things Colombians in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Mexican or Venezuelan player would NOT give the same answers. Use the everyday Spanish of Colombia, never that of Spain. Every question starts with "Nombra".'),
+    'PE': ('Peru', 'the national game of Peru. Questions are about Peru only – things Peruvians in every region of the country know (not one region or city). '
+           'Local topics are welcome; a Spanish, Chilean or Colombian player would NOT give the same answers. Use the everyday Spanish of Peru, never that of Spain. Every question starts with "Nombra".'),
+    'VE': ('Venezuela', 'the national game of Venezuela. Questions are about Venezuela only – things Venezuelans in every state of the country know (not one state or city). '
+           'Local topics are welcome; a Spanish, Colombian or Mexican player would NOT give the same answers. Use the everyday Spanish of Venezuela, never that of Spain. Every question starts with "Nombra".'),
+    'BO': ('Bolivia', 'the national game of Bolivia. Questions are about Bolivia only – things Bolivians in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Peruvian or Argentine player would NOT give the same answers. Use the everyday Spanish of Bolivia, never that of Spain. Every question starts with "Nombra".'),
+    'EC': ('Ecuador', 'the national game of Ecuador. Questions are about Ecuador only – things Ecuadorians in every province of the country know (not one province or city). '
+           'Local topics are welcome; a Spanish, Colombian or Peruvian player would NOT give the same answers. Use the everyday Spanish of Ecuador, never that of Spain. Every question starts with "Nombra".'),
+    'PY': ('Paraguay', 'the national game of Paraguay. Questions are about Paraguay only – things Paraguayans in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Argentine or Brazilian player would NOT give the same answers. Use the everyday Spanish of Paraguay, never that of Spain. Every question starts with "Nombra".'),
+    'UY': ('Uruguay', 'the national game of Uruguay. Questions are about Uruguay only – things Uruguayans in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Argentine or Brazilian player would NOT give the same answers. Use the everyday Spanish of Uruguay, never that of Spain. Every question starts with "Nombra".'),
+    'CU': ('Cuba', 'the national game of Cuba. Questions are about Cuba only – things Cubans in every province of the country know (not one province or city). '
+           'Local topics are welcome; a Spanish, Mexican or Dominican player would NOT give the same answers. Use the everyday Spanish of Cuba, never that of Spain. Every question starts with "Nombra".'),
+    'CR': ('Costa Rica', 'the national game of Costa Rica. Questions are about Costa Rica only – things Costa Ricans in every province of the country know (not one province or city). '
+           'Local topics are welcome; a Spanish, Mexican or Panamanian player would NOT give the same answers. Use the everyday Spanish of Costa Rica, never that of Spain. Every question starts with "Nombra".'),
+    'GT': ('Guatemala', 'the national game of Guatemala. Questions are about Guatemala only – things Guatemalans in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Mexican or Salvadoran player would NOT give the same answers. Use the everyday Spanish of Guatemala, never that of Spain. Every question starts with "Nombra".'),
+    'HN': ('Honduras', 'the national game of Honduras. Questions are about Honduras only – things Hondurans in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Mexican or Guatemalan player would NOT give the same answers. Use the everyday Spanish of Honduras, never that of Spain. Every question starts with "Nombra".'),
+    'NI': ('Nicaragua', 'the national game of Nicaragua. Questions are about Nicaragua only – things Nicaraguans in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Mexican or Costa Rican player would NOT give the same answers. Use the everyday Spanish of Nicaragua, never that of Spain. Every question starts with "Nombra".'),
+    'PA': ('Panama', 'the national game of Panama. Questions are about Panama only – things Panamanians in every province of the country know (not one province or city). '
+           'Local topics are welcome; a Spanish, Colombian or Costa Rican player would NOT give the same answers. Use the everyday Spanish of Panama, never that of Spain. Every question starts with "Nombra".'),
+    'SV': ('El Salvador', 'the national game of El Salvador. Questions are about El Salvador only – things Salvadorans in every department of the country know (not one department or city). '
+           'Local topics are welcome; a Spanish, Mexican or Guatemalan player would NOT give the same answers. Use the everyday Spanish of El Salvador, never that of Spain. Every question starts with "Nombra".'),
+    'NZ': ('New Zealand', 'the national game of New Zealand (Aotearoa). Questions are about New Zealand only – things New Zealanders on both islands know (not one region or city). '
+           'Local topics are welcome; an Australian, British or American player would NOT give the same answers. Use New Zealand English spelling and words; well-known Māori names and words are welcome as answers. Every question starts with "Name".'),
 }
+
+
+# Zemlje čiji izvor nosi šifru jezika susjeda (BO → pes, CR → mxs …): u upitima piše pravi naziv jezika te zemlje
+NAC_JEZIK_NAZIV = {**{k: f'español ({v})' for k, v in {'BO': 'Bolivia', 'EC': 'Ecuador', 'PY': 'Paraguay', 'UY': 'Uruguay', 'CU': 'Cuba', 'CR': 'Costa Rica', 'GT': 'Guatemala',
+                   'HN': 'Honduras', 'NI': 'Nicaragua', 'PA': 'Panamá', 'SV': 'El Salvador'}.items()}, 'NZ': 'New Zealand English'}
 
 
 # ---------------------------------------------------------------- igra = razina + oznaka
@@ -89,7 +129,7 @@ def igra_cfg(razina, igra, izvor=None):
     lok = json.loads((IZDANJA / 'lokalne_igre.json').read_text(encoding='utf-8')).get(gebiet) if razina == 'ir' and (IZDANJA / 'lokalne_igre.json').exists() else None
     if lok:
         return {'razina': razina, 'igra': kljuc_igre(razina, igra), 'oznaka': igra, 'izvor': izvor or lok['izvor'], 'jezik': lok['jezik'], 'jezik_naziv': lok['jezik_naziv'],
-                'dodatni': lok['dodatni'], 'razina_db': r, 'gebiet': gebiet, 'opis': lok['opis'], 'zemlje': lok['drzave'].split(', '), 'drzave': lok['drzave'], 'opseg': lok.get('opseg'), 'glagol': lok.get('glagol', 'Name')}
+                'dodatni': lok['dodatni'], 'razina_db': f"ir:{lok.get('liga', gebiet)}", 'aktiv': lok.get('aktiv', True), 'gebiet': gebiet, 'opis': lok['opis'], 'zemlje': lok['drzave'].split(', '), 'drzave': lok['drzave'], 'opseg': lok.get('opseg'), 'glagol': lok.get('glagol', 'Name')}
     if not zg:
         red = upit(f"select z.id, (select count(*) from public.katalog_fragen f where f.zielgruppe = z.id and f.razina = {lit(r)}) n "
                    f"from public.zielgruppen z where z.gebiet = {lit(gebiet)} order by 2 desc, z.sortierung")
@@ -115,7 +155,7 @@ def igra_cfg(razina, igra, izvor=None):
     elif razina == 'nac':
         opis, zemlje = f'{NAC_IZVAN_EUROPE.get(gebiet, (z["name"],))[0]} ({gebiet})', [gebiet]
     return {'razina': razina, 'igra': kljuc_igre(razina, igra), 'oznaka': igra, 'izvor': z['id'], 'jezik': z['sprache'],
-            'jezik_naziv': z['jezik'] or z['sprache'], 'dodatni': list(z['dod'] or []), 'razina_db': r, 'gebiet': gebiet,
+            'jezik_naziv': (NAC_JEZIK_NAZIV.get(gebiet) if razina == 'nac' else None) or z['jezik'] or z['sprache'], 'dodatni': list(z['dod'] or []), 'razina_db': r, 'gebiet': gebiet,
             'opis': opis, 'zemlje': zemlje, 'opseg': NAC_IZVAN_EUROPE[gebiet][1] if razina == 'nac' and gebiet in NAC_IZVAN_EUROPE else None}
 
 

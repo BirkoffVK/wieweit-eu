@@ -14,7 +14,9 @@ assert razina == 'ko'
 D = B / 'content' / 'izdanja' / f'ed_{ed}' / 'duel' / razina
 MIG = B / 'supabase' / 'migrations'
 G = json.loads((D / 'gotovo_en-GB.json').read_text(encoding='utf-8'))
-ID = {'en': ('en-GB', 'GB'), 'us': ('en-US', 'US'), 'au': ('en-AU', 'AU'), 'cae': ('en-CA', 'CA')}
+ID = {'en': ('en-GB', 'GB'), 'us': ('en-US', 'US'), 'au': ('en-AU', 'AU'), 'cae': ('en-CA', 'CA'), 'mxs': ('es-MX', 'MX'), 'caf': ('fr-CAE', 'CAE'),
+      'ars': ('es-AR', 'AR'), 'cls': ('es-CL', 'CL'), 'cos': ('es-CO', 'CO'), 'pes': ('es-PE', 'PE'), 'ves': ('es-VE', 'VE')}
+VRIJEME = {'mxs': '20261228120000', 'caf': '20261228120000', **{v: '20261228221000' for v in ('ars', 'cls', 'cos', 'pes', 'ves')}}   # ostali su upisani 23. 12.
 TEKST = ('chf', 'chi')   # Švicarska: ista pitanja kao chd, dodaje se samo tekst (chd ide prije, abecedno)
 for n, j in enumerate(jj):
     zg, iso = ID.get(j) or L[j][:2]
@@ -41,7 +43,7 @@ for n, j in enumerate(jj):
         dio.append(t); vel += g
     dijelovi.append(dio)
     for i, d in enumerate(dijelovi, 1):
-        (MIG / f'20261223100000_ed{ed}_duel_{razina}_{j}_{i:02d}.sql').write_text(
+        (MIG / f'{VRIJEME.get(j, "20261223100000")}_ed{ed}_duel_{razina}_{j}_{i:02d}.sql').write_text(
             f"-- Duel ed_{ed} KO {zg} {i}/{len(dijelovi)}: {len(d)} pitanja, neaktivno. Izvor: B_App/tools/izdanje/duel_sql.py\n"
             "begin;\n"
             "create temp table x on commit drop as select * from jsonb_to_recordset($ex$[" + ',\n'.join(d) + "]$ex$::jsonb)\n"

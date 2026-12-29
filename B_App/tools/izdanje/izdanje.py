@@ -634,6 +634,10 @@ def sifre(ed, c, d, q):
             vlastiti = [int(x['code'].split('.')[2]) for x in sve.get(p, []) if x['zielgruppe'] == c['izvor'] and x['code'].split('.')[2].isdigit()]
             svi = [int(x['code'].split('.')[2]) for x in sve.get(p, []) if x['code'].split('.')[2].isdigit()]
             n = max(vlastiti, default=max(svi + [69])) + 1
+            for x in [x for x in moji if x['id'][0] == 'S' and x.get('code')]:   # 28. 12.: zajedničko IR pitanje (S…) zadržava šifru iz europskih regija
+                if any(y['code'] == x['code'] and y['zielgruppe'] == c['izvor'] for y in sve.get(p, [])):
+                    sys.exit(f"Šifra {x['code']} već postoji u {c['izvor']}")
+                moji.remove(x); uzete.add(x['code'])
             for x in list(moji):
                 k = isto.get((p, c['jezik'], x['frage'].strip().casefold()))
                 if k and k not in uzete:
@@ -963,7 +967,7 @@ def k_sql(ed, c, d, a):
                 continue
             fr.append({'zielgruppe': zg, 'edition': ed, 'code': x['code'], 'gruppe': x['gruppe'], 'untergruppe': x['untergruppe'],
                        'razina': c['razina_db'], 'typ': 'offen', 'komplett': False, 'kurzliste': x['kurzliste'], 'leichtigkeit': x['leichtigkeit'],
-                       'aktiv': True, 'freigabe': False, 'status': 'bereit', 'status_katalog': 'Spremno', 'qa': '00', 'version': 1,
+                       'aktiv': c.get('aktiv', True), 'freigabe': False, 'status': 'bereit', 'status_katalog': 'Spremno', 'qa': '00', 'version': 1,
                        'antworten_art': 'universal', 'geltung': geltung, 'quelle': f'izdanje ed_{ed} {DANAS} ({c["igra"]}, 97)',
                        'quelle_sprache': c['jezik'], 'stand': DANAS, 'meta': {'schwierigkeit': x['schwierigkeit'], 'izdanje_id': x['id']}})
             for y in x['antworten']:
