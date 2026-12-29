@@ -10,7 +10,7 @@ import { Tipp } from "./Tipp";
 import { PfadZeile } from "./Pfad";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
-import { KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoDialogWunschHolen } from "./Konto";
+import { KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoAbmelden, kontoDialogWunschHolen } from "./Konto";
 import { MehrTeil, RegelnKnopf, StatistikTeil } from "./Ansichten";
 import { type FahrtbuchZeile } from "./Fahrtenbuch";
 import { AboTeil, paddlePortal } from "./Abo";
@@ -119,9 +119,15 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
             {/* Test 24. 11. 2026 (odluke Kresimira): bez trake skokova i bez naslova s objašnjenjima – stranica je kraća.
                 Redoslijed: kartica bodova (→ stranica Erfolge) · 6 liga (2 × 3) · Fahrtenbuch i Bilanz odabrane lige · Profil … */}
             {fehler && <p className="meldung">{fehler}</p>}
-            {/* 90-01 (Kresimir 12. 12. 2026: „Putnik je nepregledan“): 6 blokova – 1 Moje igre · 2 Moj napredak · 3 Vozne karte · 4 Profil ·
+            {/* 90-01 (Kresimir 12. 12. 2026: „Putnik je nepregledan“): 6 blokova – 1 Profil · 2 Moje igre · 3 Moj napredak · 4 Vozne karte ·
                 5 Postavke · 6 Račun i pretplata. Statistika (gumbi igara, putni dnevnik, pločice, prijave odgovora) privremeno ispod – seli u 90-04 … 90-05. */}
             {!profil && !fehler && <p className="leise">{t("allgemein.laedt")}</p>}
+            {/* Krešimir 29. 12. 2026: Profil (nadimak, odjava / prijava) je prvi, iznad „Moje igre“ */}
+            {profil && (
+              <FgBlock titel={t("fahrgast.profil")}>
+                <ProfilBlock profil={profil} setProfil={setProfil} anonym={konto ? konto.anonym : null} onAnmelden={() => setKontoOffen(true)} />
+              </FgBlock>
+            )}
             {profil && (
               <FgBlock titel={t("fahrgast.moje_igre")} tipp={t("tipp.moje_igre")}>
                 <SpracheTeil profil={profil} setProfil={setProfil} />
@@ -138,11 +144,6 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
                 </FgBlock>
               )}
             />
-            {profil && (
-              <FgBlock titel={t("fahrgast.profil")}>
-                <ProfilBlock profil={profil} setProfil={setProfil} />
-              </FgBlock>
-            )}
             <FgBlock titel={t("fahrgast.postavke")}>
               <EinstellungenZeile />
             </FgBlock>
@@ -223,8 +224,21 @@ function NapredakBlock({ fahrten }: { fahrten: MeineFahrt[] | null }) {
 }
 
 // 90-01: Profil – sklopljeno pokazuje nadimak i zavičaj; „Ändern“ otvara ime, prekidače i zavičaj (gumb sa stanjem, ne <details> – iPhone)
-function ProfilBlock({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
+// Krešimir 29. 12. 2026: odjava / prijava pokraj nadimka (prije samo u dijalogu „Račun i pretplata“); anonym = null dok se račun učitava
+function ProfilBlock({ profil, setProfil, anonym, onAnmelden }: { profil: Profil; setProfil: (p: Profil) => void; anonym: boolean | null; onAnmelden: () => void }) {
   const [offen, setOffen] = useState(false);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  async function abmeldenJetzt() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await kontoAbmelden();
+    } catch (e) {
+      setMeldung(text(e));
+      setLaeuft(false);
+    }
+  }
   const station = profil.heimat_station ? D.netz.orte.find((o) => o.id === profil.heimat_station)?.name : null;
   const heimat = [station, profil.heimat_ort].filter(Boolean).join(" · ");
   return (
@@ -238,10 +252,23 @@ function ProfilBlock({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
             </span>
           )}
         </span>
-        <button className="knopf klein" type="button" aria-expanded={offen} onClick={() => setOffen(!offen)}>
-          {offen ? t("allgemein.schliessen") : t("fahrgast.profil_aendern")}
-        </button>
+        <span className="fg-profil-knoepfe">
+          <button className="knopf klein" type="button" aria-expanded={offen} onClick={() => setOffen(!offen)}>
+            {offen ? t("allgemein.schliessen") : t("fahrgast.profil_aendern")}
+          </button>
+          {anonym === true && (
+            <button className="knopf klein gruen" type="button" aria-haspopup="dialog" onClick={onAnmelden}>
+              {t("konto.anmelden")}
+            </button>
+          )}
+          {anonym === false && (
+            <button className="knopf klein" type="button" disabled={laeuft} onClick={abmeldenJetzt}>
+              {t("konto.abmelden")}
+            </button>
+          )}
+        </span>
       </div>
+      {meldung && <p className="meldung">{meldung}</p>}
       {offen && (
         <>
           <NameTeil profil={profil} setProfil={setProfil} />

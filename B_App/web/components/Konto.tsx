@@ -136,6 +136,14 @@ export function kontoSpeicherLeeren() {
   } catch {}
 }
 
+// A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis). Dijalog računa i Putnik › Profil.
+export async function kontoAbmelden(): Promise<void> {
+  await abmelden();
+  kontoSpeicherLeeren();
+  hinweisMerken([{ k: "konto.abgemeldet" }]);
+  window.location.href = window.location.pathname;
+}
+
 // 04e: upute („So funktioniert's“) – odluka Kresimira 19. 11. 2026: tekst s uputama makne se s Heute, ostaje samo „?“
 // Kresimir 15. 12. 2026: ❓ je izbornik (pravi <select> preko gumba, kao jezik) – „So funktioniert's“ i svi uključeni čarobnjaci; nema posebne stranice s popisom
 export function HilfeKnopf() {
@@ -480,15 +488,11 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     }
   }
 
-  // A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis)
   async function abmeldenJetzt() {
     setLaeuft(true);
     setMeldung(null);
     try {
-      await abmelden();
-      kontoSpeicherLeeren();
-      hinweisMerken([{ k: "konto.abgemeldet" }]);
-      window.location.href = window.location.pathname;
+      await kontoAbmelden();
     } catch (err) {
       setMeldung(err instanceof Error ? err.message : String(err));
       setLaeuft(false);
