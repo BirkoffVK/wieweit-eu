@@ -26,6 +26,8 @@ Kad se dva zapisa razlikuju, vrijedi noviji datum. Nova odluka ide u tematsku da
 - `DELETE` / `UPDATE` uvijek s `WHERE`, i u funkcijama koje zove admin.
 - Novi okidač nikad ne pokreće puni izračun ni čitanje povijesti igrača.
 - Migracije: nove u `supabase/migrations/`, izvedene u `migrations/Done/`.
+  SQL koji mijenja **bazu** (tablice, funkcije, prava, okidači) je kod i ide u git: `git add -f …/Done/<datoteka>.sql` (mapa je inače isključena).
+  SQL sa **sadržajem** (pitanja, odgovori, prijevodi, oznake) ne ide. Prije dodavanja: bez tajni, e-adresa i podataka igrača.
 - Ništa se ne briše; zastarjelo ide u `_arhiva/`.
 
 **Jezik**
