@@ -4,6 +4,7 @@
 // Tekstovi: landseite.* (baza ui_texte). Zemlja i kolodvor stoje u prvom padežu – isti oblik radi na svim jezicima, bez sklonidbe.
 // U tražilice idu samo „/“ i nacionalne igre otvorenih zemalja; KO i IR igre ne (odluka O2: igrač ih ne bira izravno).
 import { rpcFuer, type DatenEnv } from "./daten";
+import { rechtLinks } from "./recht";
 import { hauptSpiele, type SpielInfo } from "./inhalt";
 import { datumKurz, esc, name, reisenBasis, type Uebersicht } from "./seiten";
 import { bahnhofBasen, bahnhofBasis } from "./sprachpfad";
@@ -68,7 +69,7 @@ export function startText(): string {
   const zemlje = landSpiele()
     .map((s) => ({ pfad: s.pfad, naziv: landNaziv(s, s.sprache) }))
     .sort((a, b) => a.naziv.localeCompare(b.naziv));
-  return `<h2>${esc(T("landseite.frage"))}</h2><p>${esc(T("landseite.text"))}</p><p>${esc(T("landseite.mehr"))}</p><p class="leise">${esc(T("willkommen.zemlja"))}</p><ul>${zemlje.map((z) => `<li>${link(z.pfad, z.naziv)}</li>`).join("")}</ul>`;
+  return `<h2>${esc(T("landseite.frage"))}</h2><p>${esc(T("landseite.text"))}</p><p>${esc(T("landseite.mehr"))}</p><p class="leise">${esc(T("willkommen.zemlja"))}</p><ul>${zemlje.map((z) => `<li>${link(z.pfad, z.naziv)}</li>`).join("")}</ul><p class="leise klein">${rechtLinks()}</p>`; // 109-09: Google za potvrdu naziva traži poveznicu na pravila o privatnosti na naslovnici
 }
 
 /** Naziv stranice za Google („WieWeit?“ iznad naslova rezultata) – samo na „/“ */

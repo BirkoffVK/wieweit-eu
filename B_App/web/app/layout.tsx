@@ -7,9 +7,8 @@ export const metadata: Metadata = {
   title: t("meta.titel"),
   // 29. 12. 2026: bez description i robots – piše ih samo Worker (ljuskaSeite). Što stoji ovdje, React pri pokretanju doda još jednom iz
   // builda: Google je uz „index“ vidio i „noindex“ i odbio stranicu, a opis je na svakom jeziku imao i njemački.
-  // Sprint 28 (H1, odluka Kresimira 24. 11. 2026): slika za dijeljenje, ikone i manifest („Zum Home-Bildschirm“)
+  // Sprint 28 (H1, odluka Kresimira 24. 11. 2026): slika za dijeljenje i ikone; manifest („Zum Home-Bildschirm“) od 109-11 upisuje Worker na jeziku igrača
   metadataBase: new URL("https://wieweit.com"),
-  manifest: "/manifest.webmanifest",
   // 37-11b: ista ikona kao stranice Workera (SVG logo), PNG za starije preglednike
   icons: { icon: [{ url: "/wieweit-logo.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
   openGraph: {

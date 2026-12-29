@@ -155,6 +155,9 @@ export function zahlungAusLink(danach: () => void) {
 // checkout kao prozor iznad igre; user_id ide u custom_data → webhook zna kome pripada Abo
 // Sprint 104: familie_monat / familie_jahr – Family; familieId = preuzimanje plaćanja postojeće obitelji (član plaća dalje)
 export type KaufPlan = "monat" | "jahr" | "paket" | "familie_monat" | "familie_jahr";
+/** Jezici čija se Paddleova oznaka razlikuje od prva dva slova naše. */
+const PADDLE_JEZIK: Record<string, string> = { "nb-NO": "no", "pt-BR": "pt-BR" };
+
 export async function kaufen(plan: KaufPlan, kunde: { uid: string; email: string }, danach: () => void, familieId?: string) {
   const familie = plan === "familie_monat" || plan === "familie_jahr";
   if (plan === "paket" ? !PAKET_BEREIT : familie ? !FAMILIE_BEREIT : !KAUF_BEREIT) throw new Error(t("abo.kauf_eingerichtet"));
@@ -169,7 +172,7 @@ export async function kaufen(plan: KaufPlan, kunde: { uid: string; email: string
     customData: { user_id: kunde.uid, ...(familie ? { familie: "1", ...(familieId ? { familie_id: familieId } : {}) } : {}) },
     settings: {
       displayMode: "overlay",
-      locale: aktuelleSprache().slice(0, 2), // Sprint 37: jezik igre (Paddle: kratka oznaka jezika)
+      locale: PADDLE_JEZIK[aktuelleSprache()] ?? aktuelleSprache().slice(0, 2), // Sprint 37: jezik igre; što Paddle nema, prikaže na engleskom
       allowLogout: false,
       theme: document.documentElement.dataset.theme === "dunkel" ? "dark" : "light",
     },

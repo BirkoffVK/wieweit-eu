@@ -268,9 +268,46 @@ const umleiten = (ziel: string) =>
   new Response(null, { status: 302, headers: { Location: ziel, "Cache-Control": "no-store", Vary: "Cookie, Accept-Language" } });
 
 export default {
-  // 44-01: jezik sučelja iz kolačića vrijedi za cijeli zahtjev (i nakon await)
-  // 77-07 (O3): adresa nosi kartu (sprachpfad.ts); stranica kolodvora na jeziku sučelja posjetitelja, bez kolačića na jeziku karte
-  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  fetch: async (req: Request, env: Env, ctx: ExecutionContext): Promise<Response> => mitSchutz(req, await bearbeiten(req, env, ctx)),
+} satisfies ExportedHandler<Env>;
+
+// 109-11 (29. 12. 2026): sigurnosna zaglavlja. Namjerno bez popisa dopuštenih skripti (Paddle, Turnstile, Google, Apple, skripte Nexta u HTML-u):
+// samo ono što ne može pokvariti plaćanje ni prijavu. Zaglavlje koje stranica već ima (vertrag.ts) ostaje.
+const SCHUTZ: [string, string][] = [
+  ["Content-Security-Policy", "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"],
+  ["X-Frame-Options", "SAMEORIGIN"],
+  ["X-Content-Type-Options", "nosniff"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  ["Permissions-Policy", "camera=(), microphone=(), geolocation=()"],
+];
+function mitSchutz(req: Request, r: Response): Response {
+  const url = new URL(req.url);
+  const html = (r.headers.get("Content-Type") ?? "").startsWith("text/html");
+  const https = url.protocol === "https:" && url.hostname.endsWith(JAVNA_DOMENA);
+  if (!html && !https) return r;
+  const neu = new Response(r.body, r);
+  if (https) neu.headers.set("Strict-Transport-Security", "max-age=31536000");
+  if (html) for (const [k, v] of SCHUTZ) if (!neu.headers.has(k)) neu.headers.set(k, v);
+  return neu;
+}
+
+/** 109-11: opis aplikacije (početni zaslon) na jeziku igrača; id = dosadašnji start_url, pa instalirana aplikacija ostaje ista */
+const MANIFEST = /^\/manifest\/([a-z]{2}-[A-Z]{2})\.webmanifest$/;
+const manifestAntwort = (jezik: string) =>
+  new Response(
+    JSON.stringify({
+      id: "/", name: "WieWeit? – Quiz", short_name: "WieWeit?", description: T("meta.og_beschreibung"), lang: intlCode(jezik),
+      start_url: "/", scope: "/", display: "standalone", background_color: "#F5F6F3", theme_color: "#1C6E8C",
+      icons: ["any", "maskable"].flatMap((purpose) =>
+        [192, 512].map((n) => ({ src: `/icon-${n}${purpose === "any" ? "" : "-maskable"}.png`, sizes: `${n}x${n}`, type: "image/png", purpose }))
+      ),
+    }),
+    { headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" } }
+  );
+
+// 44-01: jezik sučelja iz kolačića vrijedi za cijeli zahtjev (i nakon await)
+// 77-07 (O3): adresa nosi kartu (sprachpfad.ts); stranica kolodvora na jeziku sučelja posjetitelja, bez kolačića na jeziku karte
+async function bearbeiten(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const pfad = url.pathname;
     // 109-04: jedna adresa igre – www vodi na wieweit.com (put i upit ostaju; 308 čuva POST obrazaca)
@@ -283,12 +320,20 @@ export default {
       if (krajolik) return bildAusStorage(env, ctx, "krajolici", krajolik[1], "svg");
     }
     // 78-00i: sadržaj iz baze (po verziji) – posrednik /daten/* i /api/zone ga ne trebaju
-    const ohneInhalt = pfad.startsWith("/daten/") || pfad === "/api/zone" || pfad === "/robots.txt"; // 100-03: i robots.txt
+    const mf = pfad.match(MANIFEST);
+    const ohneInhalt = !!mf || pfad.startsWith("/daten/") || pfad === "/api/zone" || pfad === "/robots.txt"; // 100-03: i robots.txt
     const [zu] = await Promise.all([
       immerOffen(pfad) ? false : gesperrteLaender(env).then((l) => l.includes(ort(req).country ?? "")), // 109-01: popis treba i bez zemlje posjetitelja
       texteVorbereiten(env).catch(() => {}), // 78-00d: popis jezika i tekstovi iz baze (po verziji)
       ohneInhalt ? null : inhaltVorbereiten(env, url.origin, ctx).catch((e) => console.error("inhalt", e)),
     ]);
+    if (mf && req.method === "GET") {
+      const u = new URL("/", url);
+      u.searchParams.set("sprache", mf[1]);
+      const jezik = uiAusParam(u) || "en-GB"; // nepoznat jezik → engleski
+      await texteVorbereiten(env, jezik).catch(() => {});
+      return mitUiSprache(jezik, () => manifestAntwort(jezik));
+    }
     const keks = uiAusAnfrage(req);
     if (zu) {
       const jezik = keks || uiAusBrowser(req) || (ort(req).country === "BR" ? "pt-BR" : "en-GB");
@@ -324,8 +369,7 @@ export default {
     const stranica = izvor && !bahnhofPfad().test(pfad) ? hauptSpiele().find((s) => `${pfad}/`.startsWith(s.pfad))?.pfad : "";
     if (izvor) ctx.waitUntil(dolazakMelden(env, izvor, (stranica ?? "").replaceAll("/", "")));
     return antw;
-  },
-} satisfies ExportedHandler<Env>;
+}
 
 // 23. 12. 2026 (Kresimir: „natpis mora biti na jeziku na kojem je igra pošiljatelja“): pregled poveznice (WhatsApp …) radi telefon
 // pošiljatelja – naslov i opis ljuske igre na jeziku iz poveznice; slika ostaje /og.png, igra se primatelju otvara na njegovu jeziku.
@@ -349,7 +393,7 @@ function ljuskaSeite(r: Response, u: Umgebung, jezik: string, s: Ljuska): Respon
     .on("head", {
       element: (e) =>
         void e.append(
-          `<meta name="robots" content="${u.indexieren && s.index ? "index, follow" : "noindex, nofollow"}"><meta name="description" content="${esc(opisDug)}"><link rel="canonical" href="${esc(adresa)}"><meta property="og:url" content="${esc(adresa)}">${kopf}`,
+          `<link rel="manifest" href="/manifest/${jezik}.webmanifest"><meta name="robots" content="${u.indexieren && s.index ? "index, follow" : "noindex, nofollow"}"><meta name="description" content="${esc(opisDug)}"><link rel="canonical" href="${esc(adresa)}"><meta property="og:url" content="${esc(adresa)}">${kopf}`,
           { html: true }
         ),
     })

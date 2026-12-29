@@ -202,7 +202,7 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
   /* 23. 12. 2026: og.png je 1200 × 630 – veličina unaprijed, pregled odmah velik */
   !k.bild || k.bild === "/og.png" ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ""
 }
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest/${aktuelleSprache()}.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
