@@ -5,8 +5,8 @@ import "./globals.css";
 import { t, aktuelleSprache } from "@/lib/texte";
 export const metadata: Metadata = {
   title: t("meta.titel"),
-  description: t("meta.beschreibung"),
-  robots: { index: false, follow: false }, // 109-04: ne mijenjati – Worker ga zamijeni na wieweit.com kad je INDEXIEREN "1" (wrangler.jsonc)
+  // 29. 12. 2026: bez description i robots – piše ih samo Worker (ljuskaSeite). Što stoji ovdje, React pri pokretanju doda još jednom iz
+  // builda: Google je uz „index“ vidio i „noindex“ i odbio stranicu, a opis je na svakom jeziku imao i njemački.
   // Sprint 28 (H1, odluka Kresimira 24. 11. 2026): slika za dijeljenje, ikone i manifest („Zum Home-Bildschirm“)
   metadataBase: new URL("https://wieweit.com"),
   manifest: "/manifest.webmanifest",

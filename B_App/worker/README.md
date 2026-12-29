@@ -48,5 +48,7 @@ cd ../worker    && npm run dev        # podaci + .dev.vars, zatim wrangler dev �
 
 1. `cd B_App/web && npm run build:alle` (glavna igra + spremne Regio igre u `web/out/de/regio/<ime>/`; samo glavna: `npm run build`)
 2. `cd ../worker && npm run deploy` (podaci + `wrangler deploy` s javnim ključem kao `--var`; prvi put `npx wrangler login`)
+   - Tajna `WIEWEIT_ZONE_GEHEIM` (jednom, `npx wrangler secret put WIEWEIT_ZONE_GEHEIM`; vrijednost = `server_geheimnisse.zone_worker`) mora
+     postojati u Workeru. Bez nje se tiho ne upisuju ni vremenske zone igrača ni dolasci po izvoru. Provjera: `npx wrangler secret list`.
 3. Cloudflare → Worker „wieweit“ → Domains: `wieweit.com` i `www.wieweit.com` (Worker `www` preusmjerava na `wieweit.com`).
-4. Kod javne objave: `INDEXIEREN` na `"1"` i ponovno `npm run deploy` (`web/app/layout.tsx` se ne dira).
+4. `INDEXIEREN` je od otvaranja (29. 12. 2026.) `"1"`. Oznake `robots` i `description` igre piše samo Worker (`ljuskaSeite`), nikad `web/app/layout.tsx`: React bi ih pri pokretanju dodao još jednom i Google bi stranicu odbio. Provjeriti uvijek pokrenutu stranicu (DOM), ne samo HTML.

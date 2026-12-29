@@ -53,6 +53,7 @@ import { t as T, aktuelleSprache, intlCode, mitUiSprache, texteVorbereiten, uiAu
 import { aktuelleIgra, bahnhofPfad, bahnhofBasis, basisKarta, kartaAusPfad, kartaVon, mitIgra, mitKarta, pfadHatKarta, uiFuerBahnhof, uiFuerKarta } from "./sprachpfad";
 import { rechtTag, rechtVerzija, rechtZiel, seiteRecht, type RechtDaten } from "./recht"; // 105-01
 import { vertragSeite, vertragZiel, type VertragEnv } from "./vertrag"; // 105-10
+import { dolazakMelden, izvorDolaska } from "./dolasci";
 import { hreflang, istNac, landTag, landText, landTitel, landUrls, startText, webSeite } from "./landseite"; // 109-02 / 109-03
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
@@ -316,7 +317,13 @@ export default {
     // 16. 12. 2026: otvorena igra iz poveznice igre (?igra=) – samo poznata igra
     const igraParam = url.searchParams.get("igra") ?? "";
     const igra = igraParam && spiele().some((s) => s.id === igraParam) ? igraParam : "";
-    return mitUiSprache(ui, () => mitKarta(karta, () => mitIgra(igra, () => anfrage(req, env, ctx, ui, keks))));
+    const antw = await mitUiSprache(ui, () => mitKarta(karta, () => mitIgra(igra, () => anfrage(req, env, ctx, ui, keks))));
+    // 109-10: dolazak po izvoru, samo dnevni zbroj (dolasci.ts); nakon odgovora, igrač ne čeka
+    const izvor = url.hostname === JAVNA_DOMENA && antw.status === 200 && (antw.headers.get("Content-Type") ?? "").startsWith("text/html") ? izvorDolaska(req, url) : null;
+    // kolodvori svih zemalja su na /de/bahnhof/ – broje se pod „ostalo“, ne kao Njemačka
+    const stranica = izvor && !bahnhofPfad().test(pfad) ? hauptSpiele().find((s) => `${pfad}/`.startsWith(s.pfad))?.pfad : "";
+    if (izvor) ctx.waitUntil(dolazakMelden(env, izvor, (stranica ?? "").replaceAll("/", "")));
+    return antw;
   },
 } satisfies ExportedHandler<Env>;
 
@@ -337,9 +344,16 @@ function ljuskaSeite(r: Response, u: Umgebung, jezik: string, s: Ljuska): Respon
   h.delete("ETag");
   return new HTMLRewriter()
     .on("html", { element: (e) => void e.setAttribute("lang", intlCode(jezik)) })
-    .on("head", { element: (e) => void e.append(`<link rel="canonical" href="${esc(adresa)}"><meta property="og:url" content="${esc(adresa)}">${kopf}`, { html: true }) })
+    // 29. 12. 2026: robots i description piše samo Worker – iz builda (layout.tsx) React bi ih pri pokretanju dodao još jednom
+    .on('meta[name="robots"], meta[name="description"]', { element: (e) => void e.remove() })
+    .on("head", {
+      element: (e) =>
+        void e.append(
+          `<meta name="robots" content="${u.indexieren && s.index ? "index, follow" : "noindex, nofollow"}"><meta name="description" content="${esc(opisDug)}"><link rel="canonical" href="${esc(adresa)}"><meta property="og:url" content="${esc(adresa)}">${kopf}`,
+          { html: true }
+        ),
+    })
     .on("head > title", { element: (e) => void e.setInnerContent(titel) })
-    .on('meta[name="robots"]', sadrzaj(u.indexieren && s.index ? "index, follow" : "noindex, nofollow"))
     .on("section#landseite", {
       element: (e) => {
         e.setAttribute("data-pfad", s.pfad);
@@ -348,7 +362,6 @@ function ljuskaSeite(r: Response, u: Umgebung, jezik: string, s: Ljuska): Respon
     })
     .on('meta[property="og:image"]', sadrzaj(`${u.origin}/og.png`))
     .on('meta[name="twitter:image"]', sadrzaj(`${u.origin}/og.png`))
-    .on('meta[name="description"]', sadrzaj(opisDug))
     .on('meta[property="og:title"]', sadrzaj(titel))
     .on('meta[name="twitter:title"]', sadrzaj(titel))
     .on('meta[property="og:description"]', sadrzaj(opis))

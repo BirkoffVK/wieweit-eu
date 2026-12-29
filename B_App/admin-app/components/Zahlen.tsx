@@ -27,7 +27,9 @@ type Daten = {
 type Karten = { bestand: Record<string, number> | null; tage: Record<string, number | string>[] };
 
 const START = "2026-11-16"; // Tag 1
-const CF_NAME = "Cloudflare Web Analytics"; // texte:ignore – naziv proizvoda
+type Dolasci = { ukupno: number; izvori: { izvor: string; danas: number; n: number }[]; zemlje: { zemlja: string; danas: number; n: number }[] }; // 109-10
+const OGLAS_LINK = "https://wieweit.com/?von=tiktok"; // texte:ignore – primjer poveznice
+const IZVOR_TEKST: Record<string, TextKey> = { izravno: "admin.dol_izravno", druge: "admin.dol_druge" };
 const SPALTEN: [string, TextKey][] = [
   ["periode", "admin.st_sp_periode"], ["tage", "admin.st_sp_tage"], ["aktive_schnitt", "admin.st_sp_aktive_schnitt"], ["aktive_gesamt", "admin.st_sp_aktive_gesamt"],
   ["neue", "admin.st_sp_neue"], ["gaeste_schnitt", "admin.st_sp_gaeste_schnitt"], ["angemeldet_schnitt", "admin.st_sp_angemeldet_schnitt"], ["fahrten", "admin.st_sp_fahrten"],
@@ -64,6 +66,7 @@ export default function Zahlen() {
   const [spiele, setSpiele] = useState<{ spiel: string; name: string }[]>([]);
   const [d, setD] = useState<Daten | null>(null);
   const [fs, setFs] = useState<Karten | null>(null);
+  const [dol, setDol] = useState<Dolasci | null>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [filterAuf, setFilterAuf] = useState(false); // 73-10: na mobitelu polja filtra sklopljena (brzi rasponi uvijek vidljivi)
@@ -98,6 +101,7 @@ export default function Zahlen() {
         setMeldung(null);
         // karte: tek nakon statistike, zasebno – greška ovdje ne skriva statistiku
         setFs(await rpc<Karten>("admin_fahrscheine", { p_von: von, p_bis: bis }).catch(() => null));
+        setDol(await rpc<Dolasci>("admin_dolasci", { p_von: von, p_bis: bis }).catch(() => null));
       } catch (e) {
         if (zuletzt.current === schluessel) {
           zuletzt.current = ""; // ponovni pokušaj istog izbora je dopušten
@@ -343,15 +347,39 @@ export default function Zahlen() {
             )}
           </section>
 
-          <section className="a-karte a-nicht-drucken">
-            <h3 className="a-zwischentitel">{t("admin.besuche")}</h3>
-            <p className="a-leise a-klein">
-              {t("admin.besuche_a")} <b>{CF_NAME}</b> {t("admin.besuche_b")}{" "}
-              <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer">
-                {t("admin.dashboard")}
-              </a>
-              .
-            </p>
+          {/* 109-10: dolasci po izvoru (broji Worker, samo dnevni zbroj; ne ovisi o izabranoj igri) */}
+          <section className="a-karte">
+            <h3 className="a-zwischentitel">{t("admin.dol_titel")}</h3>
+            <p className="a-leise a-klein">{t("admin.dol_hinweis", { link: OGLAS_LINK })}</p>
+            {!dol?.izvori.length ? (
+              <p className="a-leise">{t("admin.noch_keine_daten")}</p>
+            ) : (
+              <div className="a-tab-scroll">
+                {[
+                  { kopf: "admin.dol_izvor" as TextKey, zeilen: dol.izvori.map((x) => ({ k: x.izvor, ime: IZVOR_TEKST[x.izvor] ? t(IZVOR_TEKST[x.izvor]) : x.izvor, danas: x.danas, n: x.n })) },
+                  { kopf: "admin.dol_stranica" as TextKey, zeilen: dol.zemlje.map((x) => ({ k: x.zemlja, ime: x.zemlja ? `/${x.zemlja}/` : t("admin.dol_naslovnica"), danas: x.danas, n: x.n })) },
+                ].map((tab) => (
+                  <table key={tab.kopf} className="a-tab">
+                    <thead>
+                      <tr>
+                        <th>{t(tab.kopf)}</th>
+                        <th>{t("admin.dol_danas")}</th>
+                        <th>{t("admin.dol_razdoblje")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tab.zeilen.map((x) => (
+                        <tr key={x.k}>
+                          <td>{x.ime}</td>
+                          <td>{zahl(x.danas)}</td>
+                          <td>{zahl(x.n)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ))}
+              </div>
+            )}
             <p className="a-leise a-klein">{t("admin.nacht_hinweis")}</p>
           </section>
         </>
