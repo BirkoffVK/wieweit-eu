@@ -30,8 +30,8 @@ Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje 
 - Nakon vožnje igrač vidi pitanja i sve odgovore. Dani su apsolutni i ne ponavljaju se.
 - Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): **samo prijavljeni računi s popisa `testmodus_emails`** (Admin → Einstellungen, do 5 adresa;
   baza `bin_tester()` / `ist_tester(uid)`; `lib/testmodus.ts` + `useTestmodus()`; Edge Function po zahtjevu). Kao odgovor broj = km vozila
-  (15 … 175), 0 = ništa; izbor dana, „Tag zurücksetzen“, „Feier testen“, erkennung-ispis. Secret `WIEWEIT_TESTMODUS=0` gasi sve. Prije
-  objave ništa ne treba isključivati – popis se isprazni. Bez servera (lokalni razvoj) Testmodus je uvijek uključen.
+  (15 … 175), 0 = ništa; izbor dana, „Tag zurücksetzen“, „Feier testen“, erkennung-ispis. Secret `WIEWEIT_TESTMODUS=0` gasi ga na serveru.
+  Na dan otvaranja: popis isprazniti (inače igra testerima i dalje pokazuje alate) i secret staviti na 0, nikad obrisati (Sprint 109-07). Bez servera (lokalni razvoj) Testmodus je uvijek uključen.
 - Rezultat dana sprema se u pregledniku (`wieweit:de:ergebnisse`: dnevni %, km², osvojena polja); stanje partije `wieweit:de:v3:tag:N`. Kasnije službena vožnja na serveru (Sprint 02).
 - **Stanje dana: server je izvor istine (23. 12. 2026, Kresimir: „jednom zauvijek sinkronizirati“).** Lokalna kopija u pregledniku vrijedi samo
   dok server nije dostupan ili dok predaja čeka slanje (`offen`). Kad server odgovori: postoji službena vožnja → ona je stanje dana; ne postoji,
@@ -74,6 +74,25 @@ kad se kategorija vrati, njihov popis kreće od nule (rijetkost dok nema igrača
 jasne granice; svakodnevna formulacija bez stručnih izraza. Teško = traži znanje, ne stručne pojmove.
 Otvorene kategorije (`typ: offen`) najmanje 100 odgovora, zatvorene 30+, pitanja s rute 20+ (osim `kurzliste`/`komplett`).
 Nakon svake promjene sadržaja: `npm run pruefen` (0 grešaka).
+
+## Plan paketa bez datuma (Sprint 108, Kresimir 27. 12. 2026) – vrijedi ispred starijih odlomaka o paketima
+
+- **Svako izdanje mora u svakoj igri dati najmanje 20 dana bez ponavljanja.** Dan troši po jedno pitanje iz svakog od 8 područja, pa broj dana
+  karte određuje njezino najslabije područje, a broj dana koji sigurno mogu izaći sve igre određuje najslabija karta.
+- **Paketi se slažu posebno, bez datuma, i sve su igre jednako dugačke:** točno 20 dana po izdanju (`pakete_plan`: razina `ko` | `ir:<KARTA>` |
+  `nac:<KARTA>` + izdanje + redni broj → 8 šifri, iste na svim jezicima). Višak pitanja ostaje nesložen (kasnije ide u sljedeće izdanje).
+  Izdanje koje u nekoj karti nema 20 dana se ne slaže.
+- Admin **Sadržaj › Paketi**: zbirni pregled po karti (`admin_paketi_pregled`), kvačice za izdanja i karte, jedan gumb za sve
+  (`admin_plan_slozi`, karta po karta). Pojedini paketi i pitanja se ne prikazuju.
+- **KO se više ne slaže po datumu:** `zajednicki_plan` je samo zapis koji je dan plana pao na koji datum; datum dobiva sljedeći slobodni dan
+  plana tek kad raspored složi dan igre (`zajednicki_paket`). Bez rute se dan plana ne troši.
+- **Rute bez datuma (108-05):** svaki plan ruta (karta, ili zemlja na karti IR lige) ima rute numerirane 1, 2, 3 … (`rute.plan`, `rute.nr`),
+  cilj jednak broju dana pitanja (20 po izdanju). `rute_plan` je zapis koji je datum dobio koju rutu; „Složi rute“ po datumu uzima najprije
+  slobodne rute niza. Dan igre treba paket i rutu: „sigurno dana“ karte je manji od ta dva broja.
+- **Puštanje (108-08): jedan kalendar za sve igre** (`kalendar_izdanja`: datum → izdanje + dan plana), admin Čarobnjaci › Puštanje. Sve igre istog
+  dana imaju isto izdanje i isti dan plana; n-ti dan kalendara = n-ta ruta. Od prvog dana kalendara stari paketi i krugovi ne vrijede, iza zadnjeg
+  dana igre nemaju novih dana. U igru idu samo odobrena pitanja. Liga bez izdanja tih dana nema igru. Odvoženi dan se ne mijenja.
+- Stanje i pojedinosti: `../A_Doku/AC_Sprint/Sprint-108/108_Sprint_Paketi_plan_bez_datuma.md`.
 
 ## Provjera odgovora (normalizacija)
 
@@ -124,7 +143,7 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
   **Nein** / Esc šalje točno ono što je upisano.
 - ~~Unos od jedne riječi koji odgovara dijelu više naziva → ponudi najčešći (po `seltenheit_start`).~~ Sprint 92: samo **razlikovna riječ**
   (samo u tom odgovoru pitanja) → „Meinst du X?“; zajednička riječ ne daje ništa.
-- Dvosmislen unos (isti alias kod više odgovora) → traži dopunu, ne „nicht gefunden".
+- Dvosmislen unos (isti alias kod više odgovora) → traži dopunu, ne „nicht gefunden". Naziv odgovora ima prednost pred istim aliasom drugog odgovora; od dva odgovora istog naziva vrijedi prvi (109-08, 28. 12. 2026.).
 - Odbijeni pokušaji prikazuju se odvojeno od priznatih, s razlogom (`grenzen`).
 - `grenzen` uvijek vidljivo i istaknuto ispod pitanja.
 

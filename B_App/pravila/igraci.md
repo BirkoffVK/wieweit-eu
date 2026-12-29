@@ -150,3 +150,8 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 
 **Pravne stranice do otvaranja igre (Kresimir 25. 12. 2026):** sve je verzija 1, koliko god se puta mijenjala; ispravak ide SQL-om u verziju 1 i u datoteke `Pravne-stranice`, ne kao nova verzija. Datum i rokovi (30 dana) teku tek od otvaranja (`Kod-otvaranja/105_02…`).
 **Učenje bez pretplate (Kresimir 25. 12. 2026):** samo prva stanica na prve tri linije izbornika (`stationFrei` u `web/lib/lernen.ts`); ostalo uz Abo ili probu.
+
+## Gost i provjera robota (109-05, 28. 12. 2026)
+
+- Račun gosta nastaje tek kad je zemlja izabrana; ništa na ekranu izbora zemlje ne smije trebati sesiju.
+- Svaki novi poziv `signInAnonymously`, `signInWithOtp`, `signInWithPassword` ili `resend` mora poslati token iz `web/lib/turnstile.ts`, i u adminu; inače ga Supabase odbija kad je zaštita uključena.

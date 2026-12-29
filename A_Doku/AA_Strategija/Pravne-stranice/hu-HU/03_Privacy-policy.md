@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Technikai adatok** egy oldal megnyitásakor: IP-cím, időpont, oldal, böngésző | A játék kiszolgálása és a támadások elleni védelme | A biztonságos szolgáltatáshoz fűződő jogos érdek, 6. cikk (1) bekezdés f) pont |
 | **Bejelentkezési munkamenet**, vendégeknél is: IP-cím, böngésző, a bejelentkezés és az utolsó használat időpontja | A bejelentkezett állapot megtartása és a visszaélések felismerése | 6. cikk (1) bekezdés b) pont; a biztonságos szolgáltatáshoz fűződő jogos érdek, 6. cikk (1) bekezdés f) pont |
+| **Robotellenőrzés** vendégprofil létrehozásakor vagy ha bejelentkezési kódot kérsz: IP-cím, a kapcsolat és a böngésző technikai adatai | Az emberek megkülönböztetése a robotoktól és a hamis profilok tömeges létrehozásának megakadályozása | A biztonságos szolgáltatáshoz fűződő jogos érdek, 6. cikk (1) bekezdés f) pont |
 | **A neked megjelenített felhasználási feltételek**: verzió, nyelv és időpont. **Életkor**: csak a megerősítésed, hogy legalább 16 éves vagy, és hogy ezt mikor adtad meg, a születési dátumod nem | Annak igazolása, hogy elolvashattad a feltételeket és megerősítetted az életkorodat | Jogos érdek, 6. cikk (1) bekezdés f) pont |
 | **Vendégprofil**: véletlenszerű játékosazonosító, nyelv, időzóna, kiválasztott játékok | Hogy játszhass, és az előrehaladásod megmaradjon | A használatra vonatkozó megállapodás, 6. cikk (1) bekezdés b) pont |
 | **Fiók**: e-mail-cím; Google- vagy Apple-bejelentkezésnél a fiókazonosító és a szolgáltató által küldött alapvető profiladatok is, például a neved. Az Apple lehetővé teszi, hogy elrejtsd az e-mail-címedet; ekkor csak egy továbbítási címet kapunk | Bejelentkezés és játék több eszközön | 6. cikk (1) bekezdés b) pont |
@@ -48,6 +49,8 @@ Olyan szolgáltatókat veszünk igénybe, amelyek a megbízásunkból adatokat k
 | Cloudflare | A webhely kiszolgálása, támadások elleni védelem | Világméretű hálózat; egyesült államokbeli vállalat |
 | Scaleway | Bejelentkezési kódok és egyéb szükséges e-mailek küldése | Franciaország |
 | Zoho | A postafiókunk | EU-beli adatközpont |
+
+**Robotellenőrzés.** Ehhez a Cloudflare Turnstile szolgáltatást használjuk. Az ellenőrzés a háttérben fut; csak ritkán kell bejelölnöd egy négyzetet. E technikai adatok kiolvasása szükséges ahhoz, hogy megvédjük a játékot a robotoktól. A Cloudflare az adatokat a megbízásunkból, valamint saját felelősségére a robotfelismerés javítása érdekében kezeli. Bővebben a Cloudflare [Turnstile adatvédelmi kiegészítésében](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Az alábbiak saját felelősségi körükben járnak el:
 - A **Paddle** (Egyesült Királyság, USA) értékesíti az előfizetéseinket. Amikor megnyitod az előfizetési ajánlatot vagy az árakat bemutató oldalunkat, vagy a játékban megtekintesz egy futó előfizetést, a böngésződ csatlakozik a Paddle-höz, hogy az országodnak megfelelő árat tudjuk megjeleníteni. A Paddle megkapja az IP-címedet. Vásárláskor az e-mail-címedet és a játékosazonosítódat is elküldjük. A Paddle [adatvédelmi nyilatkozata](https://www.paddle.com/legal/privacy) érvényes.

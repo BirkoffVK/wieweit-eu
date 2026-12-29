@@ -18,6 +18,7 @@ Telephonum: +49 163 7287284
 |---|---|---|
 | **Data technica** cum paginam aperis: inscriptio IP, tempus, pagina, navigatrum | Ad lusum praebendum et ab impetibus protegendum | Interesse legitimum in servitio tuto, Art. 6(1)(f) |
 | **Sessio intrationis**, etiam hospitum: inscriptio IP, navigatrum, tempus intrationis et ultimi usus | Ad sessionem tuam servandam et abusus deprehendendos | Art. 6(1)(b); interesse legitimum in servitio tuto, Art. 6(1)(f) |
+| **Probatio contra robota** cum profilum hospitis creatur vel codicem intrationis petis: inscriptio IP, notitiae technicae de conexu et navigatro | Ad homines a robotis distinguendos et creationem magnae copiae profilorum falsorum prohibendam | Interesse legitimum in servitio tuto, Art. 6(1)(f) |
 | **Condiciones utendi tibi monstratae**: versio, lingua et tempus. **Aetas**: solum confirmatio tua te saltem 16 annos habere, et quando eam dederis, non dies natalis tuus | Ut demonstrare possimus te condiciones legere potuisse et aetatem tuam confirmavisse | Interesse legitimum, Art. 6(1)(f) |
 | **Profilum hospitis**: numerus lusoris fortuitus, lingua, zona horaria, lusus electi | Ut ludere possis et progressus tuus servetur | Conventio de usu, Art. 6(1)(b) |
 | **Ratio**: inscriptio electronica; in intratione per Google vel Apple etiam numerus rationis et data fundamentalia profili quae praebitor mittit, velut nomen tuum. Apple tibi permittit inscriptionem electronicam celare; tunc solum inscriptionem ad transmittendum accipimus | Intratio et lusus in pluribus instrumentis | Art. 6(1)(b) |
@@ -48,6 +49,8 @@ Utimur praebitoribus servitiorum qui data pro nobis tractant:
 | Cloudflare | Situs interretialis distribuendus, tutela ab impetibus | Rete orbis terrarum; societas Americana |
 | Scaleway | Codices intrationis et alii nuntii electronici necessarii mittendi | Francogallia |
 | Zoho | Arca nostra epistularum electronicarum | Centrum datorum in Unione Europaea |
+
+**Probatio contra robota.** Ad hoc Cloudflare Turnstile utimur. Probatio occulte fit; raro tantum quadratum tibi signandum est. Has notitias technicas legere necesse est ut ludus a robotis defendatur. Cloudflare data mandatu nostro tractat et, sub propria responsalitate, ut robota melius agnoscat. Plura in [additamento de re privata Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) societatis Cloudflare.
 
 Hi sub sua ipsorum responsabilitate agunt:
 - **Paddle** (Regnum Unitum, Civitates Foederatae Americae) subnotationes nostras vendit. Cum oblationem subnotationis aut paginam pretiorum nostram aperis, vel subnotationem currentem in lusu inspicis, navigatrum tuum cum societate Paddle conectitur, ut pretium rectum pro terra tua monstrare possimus. Paddle inscriptionem IP tuam accipit. Cum emis, etiam inscriptionem electronicam tuam et numerum lusoris mittimus. Adhibetur [declaratio de secreto datorum](https://www.paddle.com/legal/privacy) societatis Paddle.

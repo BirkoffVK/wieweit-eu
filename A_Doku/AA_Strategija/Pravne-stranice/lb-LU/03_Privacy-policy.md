@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Technesch Daten**, wann s du eng Säit opméchs: IP-Adress, Zäit, Säit, Browser | Fir d'Spill ze liwweren an et virun Ugrëff ze schützen | Berechtegten Interessi un engem séchere Service, Art. 6 Abs. 1 Bst. f |
 | **Sessioun vun der Umeldung**, och bei Gäscht: IP-Adress, Browser, Zäit vun der Umeldung a vun der leschter Notzung | Fir datt s du ugemellt bleifs a fir Mëssbrauch z'erkennen | Art. 6 Abs. 1 Bst. b; berechtegten Interessi un engem séchere Service, Art. 6 Abs. 1 Bst. f |
+| **Roboterpréifung** wann e Gaaschtprofil ugeluecht gëtt oder wann s du en Umeldungscode ufrees: IP-Adress, technesch Informatiounen iwwer Verbindung a Browser | Mënsche vu Roboter z'ënnerscheeden an ze verhënneren, datt massenhaft falsch Profiler ugeluecht ginn | Berechtegten Interessi un engem séchere Service, Art. 6 Abs. 1 Bst. f |
 | **Notzungsbedingungen, déi dir gewise goufen**: Versioun, Sprooch an Zäit. **Alter**: nëmmen deng Bestätegung, datt s du mindestens 16 Joer al bass, a wéini s du se ginn hues, net däi Gebuertsdatum | Fir beweisen ze kënnen, datt s du d'Bedingunge liese konnts an däin Alter bestätegt hues | Berechtegten Interessi, Art. 6 Abs. 1 Bst. f |
 | **Gaaschtprofil**: eng zoufälleg Spiller-ID, Sprooch, Zäitzon, Quizspiller, déi s du gewielt hues | Fir datt s du spille kanns an däi Fortschrëtt erhale bleift | Ofmaachung iwwer d'Notzung, Art. 6 Abs. 1 Bst. b |
 | **Kont**: E-Mail-Adress; bei der Umeldung mat Google oder Apple och d'ID vum Kont an déi grondleeënd Profildaten, déi den Ubidder schéckt, wéi däin Numm. Apple léisst dech deng E-Mail-Adress verstoppen; mir kréien dann nëmmen eng Adress fir d'Weiderleedung | Umeldung a Spillen op méi Apparater | Art. 6 Abs. 1 Bst. b |
@@ -48,6 +49,8 @@ Mir benotzen Déngschtleeschter, déi Daten an eisem Optrag veraarbechten:
 | Cloudflare | Liwwere vun der Websäit, Schutz virun Ugrëff | Weltwäit Netzwierk; US-Firma |
 | Scaleway | Schécke vu Codes fir d'Umeldung an aneren néidegen E-Mailen | Frankräich |
 | Zoho | Eis Mailbox | Rechenzentrum an der EU |
+
+**Roboterpréifung.** Dofir benotze mir Cloudflare Turnstile. D'Préifung leeft am Hannergrond; nëmme seele muss du eng Këscht ukräizen. D'Liese vun dësen techneschen Informatiounen ass néideg, fir d'Spill viru Roboter ze schützen. Cloudflare veraarbecht d'Donnéeën an eisem Optrag an, ënner eegener Verantwortung, fir seng Erkennung vu Roboter ze verbesseren. Méi dozou am [Turnstile-Dateschutzzousaz](https://www.cloudflare.com/turnstile-privacy-policy/) vu Cloudflare.
 
 Dës handelen ënner hirer eegener Responsabilitéit:
 - **Paddle** (Vereenegt Kinnekräich, USA) verkeeft eis Abonnementer. Wann s du d'Aboangebot oder eis Säit mat de Präisser opméchs oder dir e lafenden Abo am Spill ukucks, verbënnt däi Browser sech mat Paddle, fir datt mir de richtege Präis fir däi Land weise kënnen. Paddle kritt deng IP-Adress. Wann s du keefs, schécke mir och deng E-Mail-Adress an deng Spiller-ID. Den [Dateschutzhiweis](https://www.paddle.com/legal/privacy) vu Paddle gëllt.

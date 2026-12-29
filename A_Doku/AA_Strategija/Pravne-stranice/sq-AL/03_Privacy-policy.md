@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Të dhëna teknike** kur hap një faqe: adresa IP, koha, faqja, shfletuesi | Për ta ofruar lojën dhe për ta mbrojtur nga sulmet | Interesi i ligjshëm për një shërbim të sigurt, neni 6(1)(f) |
 | **Sesioni i identifikimit**, edhe për vizitorët: adresa IP, shfletuesi, koha e identifikimit dhe e përdorimit të fundit | Për të të mbajtur të identifikuar dhe për të zbuluar keqpërdorimet | Neni 6(1)(b); interesi i ligjshëm për një shërbim të sigurt, neni 6(1)(f) |
+| **Kontrolli i robotëve** kur krijohet një profil vizitori ose kërkon një kod identifikimi: adresa IP, të dhëna teknike për lidhjen dhe shfletuesin | Dallimi i njerëzve nga robotët dhe parandalimi i krijimit masiv të profileve të rreme | Interesi i ligjshëm për një shërbim të sigurt, neni 6(1)(f) |
 | **Kushtet e përdorimit që të janë shfaqur**: versioni, gjuha dhe koha. **Mosha**: vetëm konfirmimi yt se je të paktën 16 vjeç dhe kur e ke dhënë, jo data jote e lindjes | Për të qenë në gjendje të tregojmë se ke pasur mundësi t’i lexosh kushtet dhe ke konfirmuar moshën tënde | Interesi i ligjshëm, neni 6(1)(f) |
 | **Profili i vizitorit**: një ID e rastësishme lojtari, gjuha, zona kohore, lojërat e zgjedhura | Që të mund të luash dhe përparimi yt të ruhet | Marrëveshja për përdorimin, neni 6(1)(b) |
 | **Llogaria**: adresa e emailit; me identifikimin përmes Google ose Apple, edhe ID-ja e llogarisë dhe të dhënat bazë të profilit që dërgon ofruesi, si emri yt. Apple të lejon ta fshehësh adresën tënde të emailit; atëherë ne marrim vetëm një adresë përcjellëse | Identifikimi dhe luajtja në disa pajisje | Neni 6(1)(b) |
@@ -48,6 +49,8 @@ Përdorim ofrues shërbimesh që përpunojnë të dhëna për ne:
 | Cloudflare | Shpërndarja e faqes së internetit, mbrojtja nga sulmet | Rrjet mbarëbotëror; kompani nga SHBA |
 | Scaleway | Dërgimi i kodeve të identifikimit dhe i emaileve të tjera të nevojshme | Francë |
 | Zoho | Kutia jonë postare | Qendër të dhënash në BE |
+
+**Kontrolli i robotëve.** Për këtë përdorim Cloudflare Turnstile. Kontrolli punon në sfond; vetëm rrallë duhet të shënosh një kuti. Leximi i këtyre të dhënave teknike është i nevojshëm për ta mbrojtur lojën nga robotët. Cloudflare i përpunon të dhënat në emrin tonë dhe, nën përgjegjësinë e vet, për të përmirësuar dallimin e robotëve. Më shumë te [shtojca e privatësisë për Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) e Cloudflare.
 
 Këta veprojnë nën përgjegjësinë e tyre:
 - **Paddle** (Mbretëria e Bashkuar, SHBA) shet abonimet tona. Kur hap ofertën e abonimit ose faqen tonë të çmimeve, ose shikon një abonim në vazhdim në lojë, shfletuesi yt lidhet me Paddle që të mund të të tregojmë çmimin e duhur për shtetin tënd. Paddle merr adresën tënde IP. Kur blen, dërgojmë edhe adresën tënde të emailit dhe ID-në e lojtarit. Zbatohet [njoftimi i privatësisë](https://www.paddle.com/legal/privacy) i Paddle.

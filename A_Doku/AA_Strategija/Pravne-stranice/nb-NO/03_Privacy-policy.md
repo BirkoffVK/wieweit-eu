@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Tekniske data** når du åpner en side: IP-adresse, tidspunkt, side, nettleser | For å levere spillet og beskytte det mot angrep | Berettiget interesse i en sikker tjeneste, artikkel 6 nr. 1 bokstav f |
 | **Innloggingsøkt**, også for gjester: IP-adresse, nettleser, tidspunkt for innlogging og siste bruk | For å holde deg innlogget og oppdage misbruk | Artikkel 6 nr. 1 bokstav b; berettiget interesse i en sikker tjeneste, artikkel 6 nr. 1 bokstav f |
+| **Robotsjekk** når en gjesteprofil opprettes eller du ber om en innloggingskode: IP-adresse, tekniske opplysninger om tilkobling og nettleser | Å skille mennesker fra roboter og hindre masseoppretting av falske profiler | Berettiget interesse i en sikker tjeneste, artikkel 6 nr. 1 bokstav f |
 | **Vilkårene for bruk som ble vist til deg**: versjon, språk og tidspunkt. **Alder**: bare din bekreftelse på at du er minst 16 år, og når du ga den, ikke fødselsdatoen din | For å kunne vise at du kunne lese vilkårene og bekreftet alderen din | Berettiget interesse, artikkel 6 nr. 1 bokstav f |
 | **Gjesteprofil**: en tilfeldig spiller-ID, språk, tidssone, valgte spill | Slik at du kan spille og fremgangen din blir tatt vare på | Avtalen om bruk, artikkel 6 nr. 1 bokstav b |
 | **Konto**: e-postadresse; ved innlogging med Google eller Apple også konto-ID-en og de grunnleggende profilopplysningene leverandøren sender, for eksempel navnet ditt. Apple lar deg skjule e-postadressen din; da får vi bare en videresendingsadresse | Innlogging og spilling på flere enheter | Artikkel 6 nr. 1 bokstav b |
@@ -48,6 +49,8 @@ Vi bruker tjenesteleverandører som behandler opplysninger for oss:
 | Cloudflare | Levering av nettstedet, beskyttelse mot angrep | Verdensomspennende nettverk; amerikansk selskap |
 | Scaleway | Sending av innloggingskoder og andre nødvendige e-poster | Frankrike |
 | Zoho | Postkassen vår | Datasenter i EU |
+
+**Robotsjekk.** Til dette bruker vi Cloudflare Turnstile. Sjekken kjører i bakgrunnen; bare sjelden må du krysse av i en boks. Det er nødvendig å lese disse tekniske opplysningene for å beskytte spillet mot roboter. Cloudflare behandler opplysningene på våre vegne og dessuten på eget ansvar for å forbedre gjenkjenningen av roboter. Mer i Cloudflares [personverntillegg for Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Disse opptrer som selvstendige behandlingsansvarlige:
 - **Paddle** (Storbritannia, USA) selger abonnementene våre. Når du åpner abonnementstilbudet eller prissiden vår, eller ser på et løpende abonnement i spillet, kobler nettleseren din seg til Paddle slik at vi kan vise riktig pris for landet ditt. Paddle mottar IP-adressen din. Når du kjøper, sender vi også e-postadressen og spiller-ID-en din. Paddles [personvernerklæring](https://www.paddle.com/legal/privacy) gjelder.

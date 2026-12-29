@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Tehnilised andmed** lehe avamisel: IP-aadress, aeg, leht, brauser | Mängu edastamiseks ja selle kaitsmiseks rünnakute eest | Õigustatud huvi turvalise teenuse vastu, artikli 6 lõike 1 punkt f |
 | **Sisselogimise seanss**, ka külalistel: IP-aadress, brauser, sisselogimise ja viimase kasutamise aeg | Sinu sisselogituna hoidmine ja väärkasutuse avastamine | Artikli 6 lõike 1 punkt b; õigustatud huvi turvalise teenuse vastu, artikli 6 lõike 1 punkt f |
+| **Robotikontroll** kui luuakse külalisprofiil või küsid sisselogimiskoodi: IP-aadress, ühenduse ja brauseri tehnilised andmed | Inimeste eristamine robotitest ja võltsprofiilide massilise loomise takistamine | Õigustatud huvi turvalise teenuse vastu, artikli 6 lõike 1 punkt f |
 | **Sulle näidatud kasutustingimused**: versioon, keel ja aeg. **Vanus**: ainult sinu kinnitus, et oled vähemalt 16-aastane, ja selle andmise aeg, mitte sinu sünnikuupäev | Võimalus näidata, et said tingimusi lugeda ja kinnitasid oma vanust | Õigustatud huvi, artikli 6 lõike 1 punkt f |
 | **Külalisprofiil**: juhuslik mängija ID, keel, ajavöönd, valitud mängud | Et saaksid mängida ja sinu edenemine säiliks | Kasutusleping, artikli 6 lõike 1 punkt b |
 | **Konto**: e-posti aadress; Google'i või Apple'i kaudu sisselogimisel ka konto ID ja põhilised profiiliandmed, mille teenusepakkuja saadab, näiteks sinu nimi. Apple lubab sul oma e-posti aadressi peita; siis saame ainult edasisuunamisaadressi | Sisselogimine ja mängimine mitmes seadmes | Artikli 6 lõike 1 punkt b |
@@ -48,6 +49,8 @@ Kasutame teenusepakkujaid, kes töötlevad andmeid meie nimel:
 | Cloudflare | Veebisaidi edastamine, kaitse rünnakute eest | Ülemaailmne võrk; USA ettevõte |
 | Scaleway | Sisselogimiskoodide ja muude vajalike e-kirjade saatmine | Prantsusmaa |
 | Zoho | Meie postkast | Andmekeskus EL-is |
+
+**Robotikontroll.** Selleks kasutame Cloudflare Turnstile'i. Kontroll toimub taustal; ainult harva pead märkima ruudu. Nende tehniliste andmete lugemine on vajalik, et kaitsta mängu robotite eest. Cloudflare töötleb andmeid meie ülesandel ja omal vastutusel ka selleks, et parandada robotite tuvastamist. Rohkem Cloudflare'i [Turnstile'i privaatsuslisas](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Need tegutsevad omal vastutusel:
 - **Paddle** (Ühendkuningriik, USA) müüb meie tellimusi. Kui avad tellimuspakkumise või meie hinnalehe või vaatad mängus kehtivat tellimust, loob sinu brauser ühenduse Paddle'iga, et saaksime näidata sinu riigi õiget hinda. Paddle saab sinu IP-aadressi. Kui teed ostu, saadame ka sinu e-posti aadressi ja mängija ID. Kehtib Paddle'i [privaatsusteade](https://www.paddle.com/legal/privacy).

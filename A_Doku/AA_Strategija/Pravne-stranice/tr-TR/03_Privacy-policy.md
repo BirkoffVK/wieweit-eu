@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | Bir sayfa açtığında **teknik veriler**: IP adresi, zaman, sayfa, tarayıcı | Oyunu sunmak ve saldırılara karşı korumak | Güvenli bir hizmete ilişkin meşru menfaat, md. 6(1)(f) |
 | Misafirler için de geçerli olan **oturum**: IP adresi, tarayıcı, giriş ve son kullanım zamanı | Oturumunun açık kalmasını sağlamak ve kötüye kullanımı tespit etmek | md. 6(1)(b); güvenli bir hizmete ilişkin meşru menfaat, md. 6(1)(f) |
+| **Robot denetimi** misafir profili oluşturulurken veya giriş kodu istediğinde: IP adresi, bağlantı ve tarayıcıya ilişkin teknik bilgiler | İnsanları robotlardan ayırmak ve sahte profillerin toplu olarak oluşturulmasını önlemek | Güvenli bir hizmete ilişkin meşru menfaat, md. 6(1)(f) |
 | **Sana gösterilen kullanım koşulları**: sürüm, dil ve zaman. **Yaş**: yalnızca en az 16 yaşında olduğuna dair onayın ve bunu ne zaman verdiğin, doğum tarihin değil | Koşulları okuyabildiğini ve yaşını onayladığını gösterebilmek | Meşru menfaat, md. 6(1)(f) |
 | **Misafir profili**: rastgele bir oyuncu kimliği, dil, saat dilimi, seçilen oyunlar | Oynayabilmen ve ilerlemenin saklanması için | Kullanıma ilişkin sözleşme, md. 6(1)(b) |
 | **Hesap**: e-posta adresi; Google veya Apple ile girişte ayrıca hesap kimliği ve sağlayıcının gönderdiği adın gibi temel profil verileri. Apple e-posta adresini gizlemene olanak tanır; bu durumda yalnızca bir yönlendirme adresi alırız | Giriş yapmak ve birden fazla cihazda oynamak | md. 6(1)(b) |
@@ -48,6 +49,8 @@ Verileri bizim adımıza işleyen hizmet sağlayıcılar kullanıyoruz:
 | Cloudflare | İnternet sitesinin sunulması, saldırılara karşı koruma | Dünya çapında ağ; ABD şirketi |
 | Scaleway | Giriş kodlarının ve diğer gerekli e-postaların gönderilmesi | Fransa |
 | Zoho | Posta kutumuz | AB veri merkezi |
+
+**Robot denetimi.** Bunun için Cloudflare Turnstile kullanıyoruz. Denetim arka planda çalışır; yalnızca nadiren bir kutuyu işaretlemen gerekir. Bu teknik bilgilerin okunması, oyunu robotlardan korumak için gereklidir. Cloudflare verileri bizim adımıza işler; ayrıca robot tanımayı geliştirmek için kendi sorumluluğunda da işler. Ayrıntılar Cloudflare'in [Turnstile gizlilik ekinde](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Aşağıdakiler kendi sorumlulukları altında hareket eder:
 - **Paddle** (Birleşik Krallık, ABD) aboneliklerimizi satar. Abonelik teklifini veya fiyat sayfamızı açtığında ya da oyunda devam eden bir aboneliği görüntülediğinde, ülken için doğru fiyatı gösterebilmemiz amacıyla tarayıcın Paddle'a bağlanır. Paddle IP adresini alır. Satın aldığında e-posta adresini ve oyuncu kimliğini de göndeririz. Paddle'ın [gizlilik bildirimi](https://www.paddle.com/legal/privacy) geçerlidir.

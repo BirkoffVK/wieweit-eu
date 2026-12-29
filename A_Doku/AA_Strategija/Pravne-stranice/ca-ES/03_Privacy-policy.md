@@ -18,6 +18,7 @@ Telèfon: +49 163 7287284
 |---|---|---|
 | **Dades tècniques** quan obres una pàgina: adreça IP, hora, pàgina, navegador | Oferir el joc i protegir-lo d'atacs | Interès legítim en un servei segur, art. 6.1.f |
 | **Sessió iniciada**, també per als convidats: adreça IP, navegador, moment de l'inici de sessió i del darrer ús | Mantenir la teva sessió iniciada i detectar usos indeguts | Art. 6.1.b; interès legítim en un servei segur, art. 6.1.f |
+| **Comprovació de robots** quan es crea un perfil de convidat o demanes un codi d'inici de sessió: adreça IP, dades tècniques de la connexió i del navegador | Distingir les persones dels robots i evitar la creació massiva de perfils falsos | Interès legítim en un servei segur, art. 6.1.f |
 | **Condicions d'ús que se t'han mostrat**: versió, idioma i hora. **Edat**: només la teva confirmació que tens com a mínim 16 anys, i quan la vas donar, no la teva data de naixement | Poder demostrar que vas poder llegir les condicions i que vas confirmar la teva edat | Interès legítim, art. 6.1.f |
 | **Perfil de convidat**: un identificador de jugador aleatori, idioma, zona horària, jocs triats | Perquè puguis jugar i es conservi el teu progrés | Contracte d'ús, art. 6.1.b |
 | **Compte**: adreça electrònica; amb l'inici de sessió amb Google o Apple, també l'identificador del compte i les dades bàsiques de perfil que envia el proveïdor, com ara el teu nom. Apple et permet ocultar la teva adreça electrònica; llavors només rebem una adreça de reenviament | Iniciar sessió i jugar en diversos dispositius | Art. 6.1.b |
@@ -48,6 +49,8 @@ Fem servir proveïdors de serveis que tracten dades per a nosaltres:
 | Cloudflare | Lliurament del lloc web, protecció contra atacs | Xarxa mundial; empresa dels EUA |
 | Scaleway | Enviament de codis d'inici de sessió i altres correus electrònics necessaris | França |
 | Zoho | La nostra bústia de correu | Centre de dades de la UE |
+
+**Comprovació de robots.** Per a això fem servir Cloudflare Turnstile. Funciona en segon pla; només rarament has de marcar una casella. Llegir aquestes dades tècniques és necessari per protegir el joc dels robots. Cloudflare tracta les dades per encàrrec nostre i, sota la seva pròpia responsabilitat, per millorar la detecció de robots. Més informació a l'[annex de privadesa de Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) de Cloudflare.
 
 Els següents actuen sota la seva pròpia responsabilitat:
 - **Paddle** (Regne Unit, EUA) ven les nostres subscripcions. Quan obres l'oferta de subscripció o la nostra pàgina de preus, o consultes dins del joc una subscripció en curs, el teu navegador es connecta amb Paddle perquè puguem mostrar el preu correcte per al teu país. Paddle rep la teva adreça IP. Quan compres, també enviem la teva adreça electrònica i l'identificador de jugador. S'aplica l'[avís de privadesa](https://www.paddle.com/legal/privacy) de Paddle.

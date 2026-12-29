@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Technische Daten** beim Aufruf einer Seite: IP-Adresse, Zeitpunkt, Seite, Browser | Um das Spiel auszuliefern und vor Angriffen zu schützen | Berechtigtes Interesse an einem sicheren Dienst, Art. 6 Abs. 1 lit. f |
 | **Anmeldesitzung**, auch bei Gästen: IP-Adresse, Browser, Zeitpunkt der Anmeldung und der letzten Nutzung | Damit du angemeldet bleibst und wir Missbrauch erkennen | Art. 6 Abs. 1 lit. b; berechtigtes Interesse an einem sicheren Dienst, Art. 6 Abs. 1 lit. f |
+| **Roboterprüfung** beim Anlegen eines Gastprofils oder wenn du einen Anmeldecode anforderst: IP-Adresse, technische Angaben zu Verbindung und Browser | Menschen von Robotern unterscheiden und das massenhafte Anlegen falscher Profile verhindern | Berechtigtes Interesse an einem sicheren Dienst, Art. 6 Abs. 1 lit. f |
 | **Dir angezeigte Nutzungsbedingungen**: Fassung, Sprache und Zeitpunkt. **Alter**: nur deine Bestätigung, dass du mindestens 16 bist, und wann du sie gegeben hast, nicht dein Geburtsdatum | Um zeigen zu können, dass du die Bedingungen lesen konntest und dein Alter bestätigt hast | Berechtigtes Interesse, Art. 6 Abs. 1 lit. f |
 | **Gastprofil**: eine zufällige Spieler-ID, Sprache, Zeitzone, gewählte Spiele | Damit du spielen kannst und dein Fortschritt erhalten bleibt | Nutzungsvereinbarung, Art. 6 Abs. 1 lit. b |
 | **Konto**: E-Mail-Adresse; bei Anmeldung mit Google oder Apple auch die Konto-ID und die grundlegenden Profildaten, die der Anbieter übermittelt, etwa dein Name. Bei Apple kannst du deine E-Mail-Adresse verbergen; wir erhalten dann nur eine Weiterleitungsadresse | Anmeldung und Spielen auf mehreren Geräten | Art. 6 Abs. 1 lit. b |
@@ -48,6 +49,8 @@ Wir setzen Dienstleister ein, die Daten in unserem Auftrag verarbeiten:
 | Cloudflare | Auslieferung der Website, Schutz vor Angriffen | Weltweites Netzwerk; US-Unternehmen |
 | Scaleway | Versand von Anmeldecodes und anderen notwendigen E-Mails | Frankreich |
 | Zoho | Unser E-Mail-Postfach | Rechenzentrum in der EU |
+
+**Roboterprüfung.** Dafür nutzen wir Cloudflare Turnstile. Die Prüfung läuft im Hintergrund; nur selten musst du ein Kästchen anklicken. Das Auslesen dieser technischen Angaben ist nötig, um das Spiel vor Robotern zu schützen. Cloudflare verarbeitet die Daten in unserem Auftrag und außerdem in eigener Verantwortung, um seine Robotererkennung zu verbessern. Mehr dazu im [Turnstile-Datenschutzzusatz](https://www.cloudflare.com/turnstile-privacy-policy/) von Cloudflare.
 
 In eigener Verantwortung handeln:
 - **Paddle** (Vereinigtes Königreich, USA) verkauft unsere Abos. Wenn du das Abo-Angebot oder unsere Preisseite öffnest oder im Spiel ein laufendes Abo ansiehst, verbindet sich dein Browser mit Paddle, damit wir den richtigen Preis für dein Land anzeigen können. Paddle erhält dabei deine IP-Adresse. Wenn du kaufst, übermitteln wir auch deine E-Mail-Adresse und Spieler-ID. Es gilt die [Datenschutzerklärung von Paddle](https://www.paddle.com/legal/privacy).

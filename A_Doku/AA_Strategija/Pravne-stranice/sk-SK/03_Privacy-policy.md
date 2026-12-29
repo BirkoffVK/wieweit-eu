@@ -18,6 +18,7 @@ Telefón: +49 163 7287284
 |---|---|---|
 | **Technické údaje** pri otvorení stránky: IP adresa, čas, stránka, prehliadač | Na doručenie hry a jej ochranu pred útokmi | Oprávnený záujem na bezpečnej službe, čl. 6 ods. 1 písm. f) |
 | **Prihlasovacia relácia**, aj u hostí: IP adresa, prehliadač, čas prihlásenia a posledného použitia | Na udržanie tvojho prihlásenia a odhaľovanie zneužitia | Čl. 6 ods. 1 písm. b); oprávnený záujem na bezpečnej službe, čl. 6 ods. 1 písm. f) |
+| **Kontrola robotov** keď vzniká profil hosťa alebo keď si vyžiadaš prihlasovací kód: IP adresa, technické údaje o pripojení a prehliadači | Rozlíšenie ľudí od robotov a zabránenie hromadnému zakladaniu falošných profilov | Oprávnený záujem na bezpečnej službe, čl. 6 ods. 1 písm. f) |
 | **Podmienky používania zobrazené tebe**: verzia, jazyk a čas. **Vek**: iba tvoje potvrdenie, že máš aspoň 16 rokov, a kedy bolo udelené, nie tvoj dátum narodenia | Aby bolo možné preukázať, že podmienky bolo možné prečítať a že tvoj vek bol potvrdený | Oprávnený záujem, čl. 6 ods. 1 písm. f) |
 | **Profil hosťa**: náhodné ID hráča, jazyk, časové pásmo, vybrané hry | Aby sa dalo hrať a tvoj postup zostal zachovaný | Zmluva o používaní, čl. 6 ods. 1 písm. b) |
 | **Účet**: e-mailová adresa; pri prihlásení cez Google alebo Apple aj ID účtu a základné údaje profilu, ktoré posiela poskytovateľ, napríklad tvoje meno. Apple ti umožňuje skryť e-mailovú adresu; vtedy dostaneme iba preposielaciu adresu | Prihlásenie a hranie na viacerých zariadeniach | Čl. 6 ods. 1 písm. b) |
@@ -48,6 +49,8 @@ Využívame poskytovateľov služieb, ktorí spracúvajú údaje pre nás:
 | Cloudflare | Doručovanie webovej stránky, ochrana pred útokmi | Celosvetová sieť; spoločnosť z USA |
 | Scaleway | Posielanie prihlasovacích kódov a ďalších nevyhnutných e-mailov | Francúzsko |
 | Zoho | Naša poštová schránka | Dátové centrum v EÚ |
+
+**Kontrola robotov.** Používame na to Cloudflare Turnstile. Kontrola beží na pozadí; len zriedka musíš zaškrtnúť políčko. Čítanie týchto technických údajov je nevyhnutné na ochranu hry pred robotmi. Cloudflare údaje spracúva z nášho poverenia a na vlastnú zodpovednosť aj na zlepšenie rozpoznávania robotov. Viac v [dodatku o ochrane súkromia pre Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) spoločnosti Cloudflare.
 
 Títo príjemcovia konajú vo vlastnej zodpovednosti:
 - **Paddle** (Spojené kráľovstvo, USA) predáva naše predplatné. Keď otvoríš ponuku predplatného alebo našu stránku s cenami, prípadne si v hre zobrazíš bežiace predplatné, tvoj prehliadač sa pripojí k Paddle, aby sme ti mohli ukázať správnu cenu pre tvoju krajinu. Paddle dostane tvoju IP adresu. Pri kúpe posielame aj tvoju e-mailovú adresu a ID hráča. Platí [oznámenie o ochrane osobných údajov spoločnosti Paddle](https://www.paddle.com/legal/privacy).

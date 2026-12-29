@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Tehnički podaci** pri otvaranju stranice: IP adresa, vrijeme, stranica, preglednik | Za isporuku igre i zaštitu od napada | Legitimni interes za sigurnu uslugu, čl. 6. st. 1. t. (f) |
 | **Sesija prijave**, i za goste: IP adresa, preglednik, vrijeme prijave i zadnjeg korištenja | Da ostaneš prijavljen/a i da otkrijemo zloupotrebu | Čl. 6. st. 1. t. (b); legitimni interes za sigurnu uslugu, čl. 6. st. 1. t. (f) |
+| **Provjera robota** kad nastaje gostujući profil ili kad zatražiš kod za prijavu: IP adresa, tehnički podaci o vezi i pregledniku | Razlikovanje ljudi od robota i sprječavanje masovnog otvaranja lažnih profila | Legitimni interes za sigurnu uslugu, čl. 6. st. 1. t. (f) |
 | **Uvjeti korištenja koji su ti prikazani**: verzija, jezik i vrijeme. **Dob**: samo tvoja potvrda da imaš najmanje 16 godina i kad si je dao/la, a ne datum rođenja | Da možemo pokazati da si uvjete mogao/la pročitati i da si potvrdio/la dob | Legitimni interes, čl. 6. st. 1. t. (f) |
 | **Gostujući profil**: nasumični ID igrača, jezik, vremenska zona, odabrane igre | Da možeš igrati i da ti se sačuva napredak | Ugovor o korištenju, čl. 6. st. 1. t. (b) |
 | **Račun**: adresa e-pošte; kod prijave Googleom ili Appleom i ID računa te osnovni podaci profila koje šalje pružatelj, na primjer tvoje ime. Apple ti omogućuje da sakriješ adresu e-pošte; tada dobivamo samo adresu za prosljeđivanje | Prijava i igranje na više uređaja | Čl. 6. st. 1. t. (b) |
@@ -48,6 +49,8 @@ Koristimo pružatelje usluga koji obrađuju podatke za nas:
 | Cloudflare | Isporuka web-stranice, zaštita od napada | Svjetska mreža; društvo iz SAD-a |
 | Scaleway | Slanje kodova za prijavu i drugih nužnih e-poruka | Francuska |
 | Zoho | Naš poštanski sandučić | Podatkovni centar u EU-u |
+
+**Provjera robota.** Za to koristimo Cloudflare Turnstile. Provjera radi u pozadini; samo rijetko moraš staviti kvačicu. Čitanje tih tehničkih podataka nužno je da bismo igru zaštitili od robota. Cloudflare podatke obrađuje po našem nalogu, a na vlastitu odgovornost i radi poboljšanja svog prepoznavanja robota. Više u Cloudflareovu [dodatku o privatnosti za Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Na vlastitu odgovornost djeluju:
 - **Paddle** (Ujedinjeno Kraljevstvo, SAD) prodaje naše pretplate. Kad otvoriš ponudu pretplate ili našu stranicu s cijenama ili u igri pogledaš aktivnu pretplatu, tvoj se preglednik povezuje s Paddleom kako bismo prikazali točnu cijenu za tvoju zemlju. Paddle pritom dobiva tvoju IP adresu. Kad kupuješ, šaljemo i tvoju adresu e-pošte i ID igrača. Vrijede Paddleova [pravila o privatnosti](https://www.paddle.com/legal/privacy).

@@ -18,6 +18,7 @@ Phone: +49 163 7287284
 |---|---|---|
 | **Technical data** when you open a page: IP address, time, page, browser | To deliver the game and protect it from attacks | Legitimate interest in a secure service, Art. 6(1)(f) |
 | **Sign-in session**, also for guests: IP address, browser, time of sign-in and last use | Keeping you signed in and detecting misuse | Art. 6(1)(b); legitimate interest in a secure service, Art. 6(1)(f) |
+| **Robot check** when a guest profile is created or you request a sign-in code: IP address, technical details of your connection and browser | Telling people from robots and preventing the mass creation of fake profiles | Legitimate interest in a secure service, Art. 6(1)(f) |
 | **Terms of use shown to you**: version, language and time. **Age**: only your confirmation that you are at least 16, and when you gave it, not your date of birth | Being able to show that you could read the terms and confirmed your age | Legitimate interest, Art. 6(1)(f) |
 | **Guest profile**: a random player ID, language, time zone, chosen games | So that you can play and your progress is kept | Agreement on use, Art. 6(1)(b) |
 | **Account**: email address; with Google or Apple sign-in, also the account ID and the basic profile data the provider sends, such as your name. Apple lets you hide your email address; we then receive only a forwarding address | Sign-in and playing on several devices | Art. 6(1)(b) |
@@ -48,6 +49,8 @@ We use service providers that process data for us:
 | Cloudflare | Delivering the website, protection from attacks | Worldwide network; US company |
 | Scaleway | Sending sign-in codes and other necessary emails | France |
 | Zoho | Our mailbox | EU data centre |
+
+**Robot check.** We use Cloudflare Turnstile for this. It runs in the background; only rarely do you have to tick a box. Reading these technical details is necessary to protect the game from robots. Cloudflare processes the data on our behalf and, under its own responsibility, to improve its robot detection. More in Cloudflare's [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 These act under their own responsibility:
 - **Paddle** (United Kingdom, USA) sells our subscriptions. When you open the subscription offer or our pricing page, or view a running subscription in the game, your browser connects to Paddle so that we can show the right price for your country. Paddle receives your IP address. When you buy, we also send your email address and player ID. Paddle's [privacy notice](https://www.paddle.com/legal/privacy) applies.

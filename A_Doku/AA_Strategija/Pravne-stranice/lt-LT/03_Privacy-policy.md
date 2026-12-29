@@ -18,6 +18,7 @@ Telefonas: +49 163 7287284
 |---|---|---|
 | **Techniniai duomenys**, kai atveri puslapį: IP adresas, laikas, puslapis, naršyklė | Kad pateiktume žaidimą ir apsaugotume jį nuo atakų | Teisėtas interesas užtikrinti saugią paslaugą, 6 straipsnio 1 dalies f punktas |
 | **Prisijungimo seansas**, taip pat ir svečių: IP adresas, naršyklė, prisijungimo ir paskutinio naudojimo laikas | Kad liktum prisijungęs ir būtų galima nustatyti piktnaudžiavimą | 6 straipsnio 1 dalies b punktas; teisėtas interesas užtikrinti saugią paslaugą, 6 straipsnio 1 dalies f punktas |
+| **Robotų patikra** kai sukuriamas svečio profilis arba paprašai prisijungimo kodo: IP adresas, ryšio ir naršyklės techniniai duomenys | Atskirti žmones nuo robotų ir užkirsti kelią masiniam netikrų profilių kūrimui | Teisėtas interesas užtikrinti saugią paslaugą, 6 straipsnio 1 dalies f punktas |
 | **Tau parodytos naudojimo sąlygos**: versija, kalba ir laikas. **Amžius**: tik tavo patvirtinimas, kad tau yra bent 16 metų, ir kada jį pateikei, o ne gimimo data | Kad galėtume įrodyti, jog galėjai perskaityti sąlygas ir patvirtinai savo amžių | Teisėtas interesas, 6 straipsnio 1 dalies f punktas |
 | **Svečio profilis**: atsitiktinis žaidėjo ID, kalba, laiko juosta, pasirinkti žaidimai | Kad galėtum žaisti ir būtų išsaugota tavo pažanga | Naudojimo sutartis, 6 straipsnio 1 dalies b punktas |
 | **Paskyra**: el. pašto adresas; prisijungiant per Google arba Apple – taip pat paskyros ID ir pagrindiniai profilio duomenys, kuriuos atsiunčia teikėjas, pavyzdžiui, tavo vardas. Apple leidžia paslėpti el. pašto adresą; tada gauname tik persiuntimo adresą | Prisijungimas ir žaidimas keliuose įrenginiuose | 6 straipsnio 1 dalies b punktas |
@@ -48,6 +49,8 @@ Naudojamės paslaugų teikėjais, kurie tvarko duomenis mūsų vardu:
 | Cloudflare | Svetainės pateikimas, apsauga nuo atakų | Pasaulinis tinklas; JAV bendrovė |
 | Scaleway | Prisijungimo kodų ir kitų būtinų el. laiškų siuntimas | Prancūzija |
 | Zoho | Mūsų pašto dėžutė | Duomenų centras ES |
+
+**Robotų patikra.** Tam naudojame „Cloudflare Turnstile“. Patikra veikia fone; tik retai reikia pažymėti langelį. Šių techninių duomenų nuskaitymas būtinas, kad apsaugotume žaidimą nuo robotų. „Cloudflare“ duomenis tvarko mūsų pavedimu ir taip pat savo atsakomybe, kad pagerintų robotų atpažinimą. Daugiau „Cloudflare“ [„Turnstile“ privatumo priede](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Šie veikia savo pačių atsakomybe:
 - **Paddle** (Jungtinė Karalystė, JAV) parduoda mūsų prenumeratas. Kai atveri prenumeratos pasiūlymą ar mūsų kainų puslapį arba žaidime peržiūri galiojančią prenumeratą, tavo naršyklė prisijungia prie Paddle, kad galėtume parodyti tavo šaliai tinkamą kainą. Paddle gauna tavo IP adresą. Kai perki, taip pat perduodame tavo el. pašto adresą ir žaidėjo ID. Taikomas Paddle [privatumo pranešimas](https://www.paddle.com/legal/privacy).

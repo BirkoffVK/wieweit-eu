@@ -18,6 +18,7 @@ Telefone: +49 163 7287284
 |---|---|---|
 | **Dados técnicos** quando você abre uma página: endereço IP, horário, página, navegador | Para fornecer o jogo e protegê-lo contra ataques | Interesse legítimo em um serviço seguro, art. 6º, nº 1, alínea “f” |
 | **Sessão de login**, também para convidados: endereço IP, navegador, horário do login e do último uso | Manter você conectado e detectar usos indevidos | Art. 6º, nº 1, alínea “b”; interesse legítimo em um serviço seguro, art. 6º, nº 1, alínea “f” |
+| **Verificação de robôs** quando um perfil de convidado é criado ou você pede um código de login: endereço IP, dados técnicos da conexão e do navegador | Distinguir pessoas de robôs e impedir a criação em massa de perfis falsos | Interesse legítimo em um serviço seguro, art. 6º, nº 1, alínea “f” |
 | **Termos de uso mostrados a você**: versão, idioma e horário. **Idade**: apenas sua confirmação de que você tem pelo menos 16 anos e quando você a deu, não sua data de nascimento | Poder demonstrar que você pôde ler os termos e confirmou sua idade | Interesse legítimo, art. 6º, nº 1, alínea “f” |
 | **Perfil de convidado**: um ID de jogador aleatório, idioma, fuso horário, jogos escolhidos | Para que você possa jogar e seu progresso seja mantido | Contrato de uso, art. 6º, nº 1, alínea “b” |
 | **Conta**: endereço de e-mail; no login com Google ou Apple, também o ID da conta e os dados básicos de perfil que o provedor envia, como seu nome. A Apple permite ocultar seu endereço de e-mail; nesse caso, recebemos apenas um endereço de encaminhamento | Login e jogo em vários dispositivos | Art. 6º, nº 1, alínea “b” |
@@ -48,6 +49,8 @@ Usamos prestadores de serviços que tratam dados para nós:
 | Cloudflare | Entrega do site, proteção contra ataques | Rede mundial; empresa dos EUA |
 | Scaleway | Envio de códigos de login e de outros e-mails necessários | França |
 | Zoho | Nossa caixa de correio | Data center na UE |
+
+**Verificação de robôs.** Para isso usamos o Cloudflare Turnstile. A verificação funciona em segundo plano; só raramente você precisa marcar uma caixa. A leitura desses dados técnicos é necessária para proteger o jogo contra robôs. A Cloudflare trata os dados em nosso nome e, sob sua própria responsabilidade, para melhorar a detecção de robôs. Saiba mais no [adendo de privacidade do Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) da Cloudflare.
 
 Estes atuam sob sua própria responsabilidade:
 - A **Paddle** (Reino Unido, EUA) vende nossas assinaturas. Quando você abre a oferta de assinatura ou nossa página de preços, ou visualiza no jogo uma assinatura em andamento, seu navegador se conecta à Paddle para que possamos mostrar o preço correto para o seu país. A Paddle recebe seu endereço IP. Quando você compra, enviamos também seu endereço de e-mail e seu ID de jogador. Aplica-se o [aviso de privacidade](https://www.paddle.com/legal/privacy) da Paddle.

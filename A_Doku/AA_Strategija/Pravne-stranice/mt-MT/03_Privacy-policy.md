@@ -18,6 +18,7 @@ Telefown: +49 163 7287284
 |---|---|---|
 | **Data teknika** meta tiftaħ paġna: indirizz IP, ħin, paġna, browser | Biex nipprovdu l-logħba u nipproteġuha minn attakki | Interess leġittimu f'servizz sigur, Artikolu 6(1)(f) |
 | **Sessjoni ta' dħul**, anke għall-mistednin: indirizz IP, browser, ħin tad-dħul u tal-aħħar użu | Biex inżommuk fil-kont u nidentifikaw użu ħażin | Artikolu 6(1)(b); interess leġittimu f'servizz sigur, Artikolu 6(1)(f) |
+| **Verifika kontra r-robots** meta jinħoloq profil ta' mistieden jew titlob kodiċi tad-dħul: indirizz IP, dettalji tekniċi dwar il-konnessjoni u l-browser | Biex niddistingwu n-nies mir-robots u nipprevjenu l-ħolqien bil-massa ta' profili foloz | Interess leġittimu f'servizz sigur, Artikolu 6(1)(f) |
 | **Kundizzjonijiet tal-użu murija lilek**: verżjoni, lingwa u ħin. **Età**: biss il-konferma tiegħek li għandek mill-inqas 16-il sena, u meta tajtha, mhux id-data tat-twelid tiegħek | Biex inkunu nistgħu nuru li stajt taqra l-kundizzjonijiet u kkonfermajt l-età tiegħek | Interess leġittimu, Artikolu 6(1)(f) |
 | **Profil ta' mistieden**: ID każwali ta' plejer, lingwa, żona tal-ħin, logħob magħżul | Biex tkun tista' tilgħab u jinżamm il-progress tiegħek | Ftehim dwar l-użu, Artikolu 6(1)(b) |
 | **Kont**: indirizz tal-email; bid-dħul permezz ta' Google jew Apple, anke l-ID tal-kont u d-data bażika tal-profil li jibgħat il-fornitur, bħal ismek. Apple tħallik taħbi l-indirizz tal-email tiegħek; f'dak il-każ nirċievu biss indirizz li jgħaddi l-messaġġi | Dħul u logħob fuq diversi apparati | Artikolu 6(1)(b) |
@@ -48,6 +49,8 @@ Nużaw fornituri ta' servizzi li jipproċessaw data għalina:
 | Cloudflare | It-twassil tas-sit web, protezzjoni minn attakki | Netwerk dinji; kumpanija Amerikana |
 | Scaleway | Il-bgħit ta' kodiċijiet tad-dħul u ta' emails meħtieġa oħra | Franza |
 | Zoho | Il-kaxxa postali elettronika tagħna | Ċentru tad-data fl-UE |
+
+**Verifika kontra r-robots.** Għal dan nużaw Cloudflare Turnstile. Il-verifika taħdem fl-isfond; rari biss ikollok timmarka kaxxa. Il-qari ta' dawn id-dettalji tekniċi huwa meħtieġ biex nipproteġu l-logħba mir-robots. Cloudflare tipproċessa d-data f'isimna u, taħt ir-responsabbiltà tagħha stess, biex ittejjeb l-għarfien tar-robots. Aktar fl-[anness dwar il-privatezza ta' Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) ta' Cloudflare.
 
 Dawn jaġixxu taħt ir-responsabbiltà tagħhom stess:
 - **Paddle** (ir-Renju Unit, l-Istati Uniti) ibiegħ l-abbonamenti tagħna. Meta tiftaħ l-offerta tal-abbonament jew il-paġna tal-prezzijiet tagħna, jew tara abbonament għaddej fil-logħba, il-browser tiegħek jikkonnettja ma' Paddle sabiex inkunu nistgħu nuru l-prezz it-tajjeb għal pajjiżek. Paddle jirċievi l-indirizz IP tiegħek. Meta tixtri, nibagħtu wkoll l-indirizz tal-email u l-ID tal-plejer tiegħek. Tapplika l-[avviż dwar il-privatezza](https://www.paddle.com/legal/privacy) ta' Paddle.

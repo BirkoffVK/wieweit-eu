@@ -18,6 +18,7 @@ Telefoon: +49 163 7287284
 |---|---|---|
 | **Technische gegevens** wanneer je een pagina opent: IP-adres, tijdstip, pagina, browser | Om het spel te leveren en tegen aanvallen te beschermen | Gerechtvaardigd belang bij een veilige dienst, art. 6, lid 1, punt f) |
 | **Inlogsessie**, ook voor gasten: IP-adres, browser, tijdstip van inloggen en van laatste gebruik | Om je ingelogd te houden en misbruik op te sporen | Art. 6, lid 1, punt b); gerechtvaardigd belang bij een veilige dienst, art. 6, lid 1, punt f) |
+| **Robotcontrole** wanneer een gastprofiel wordt aangemaakt of je een inlogcode aanvraagt: IP-adres, technische gegevens over verbinding en browser | Mensen van robots onderscheiden en voorkomen dat massaal valse profielen worden aangemaakt | Gerechtvaardigd belang bij een veilige dienst, art. 6, lid 1, punt f) |
 | **Aan jou getoonde gebruiksvoorwaarden**: versie, taal en tijdstip. **Leeftijd**: alleen je bevestiging dat je minstens 16 bent, en wanneer je die gaf, niet je geboortedatum | Om te kunnen aantonen dat je de voorwaarden kon lezen en je leeftijd hebt bevestigd | Gerechtvaardigd belang, art. 6, lid 1, punt f) |
 | **Gastprofiel**: een willekeurige speler-ID, taal, tijdzone, gekozen spellen | Zodat je kunt spelen en je voortgang wordt bewaard | Gebruiksovereenkomst, art. 6, lid 1, punt b) |
 | **Account**: e-mailadres; bij inloggen met Google of Apple ook de account-ID en de basisprofielgegevens die de aanbieder stuurt, zoals je naam. Bij Apple kun je je e-mailadres verbergen; dan ontvangen we alleen een doorstuuradres | Inloggen en spelen op meerdere apparaten | Art. 6, lid 1, punt b) |
@@ -48,6 +49,8 @@ We maken gebruik van dienstverleners die gegevens voor ons verwerken:
 | Cloudflare | Levering van de website, bescherming tegen aanvallen | Wereldwijd netwerk; Amerikaans bedrijf |
 | Scaleway | Verzenden van inlogcodes en andere noodzakelijke e-mails | Frankrijk |
 | Zoho | Onze mailbox | Datacentrum in de EU |
+
+**Robotcontrole.** Hiervoor gebruiken we Cloudflare Turnstile. De controle draait op de achtergrond; slechts zelden moet je een vakje aanvinken. Het uitlezen van deze technische gegevens is nodig om het spel tegen robots te beschermen. Cloudflare verwerkt de gegevens in onze opdracht en, onder eigen verantwoordelijkheid, om zijn herkenning van robots te verbeteren. Meer in het [privacyaddendum voor Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) van Cloudflare.
 
 De volgende partijen handelen onder hun eigen verantwoordelijkheid:
 - **Paddle** (Verenigd Koninkrijk, VS) verkoopt onze abonnementen. Wanneer je het abonnementsaanbod of onze prijzenpagina opent, of een lopend abonnement in het spel bekijkt, maakt je browser verbinding met Paddle, zodat we de juiste prijs voor jouw land kunnen tonen. Paddle ontvangt je IP-adres. Wanneer je koopt, sturen we ook je e-mailadres en speler-ID mee. De [privacyverklaring](https://www.paddle.com/legal/privacy) van Paddle is van toepassing.

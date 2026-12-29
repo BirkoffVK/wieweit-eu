@@ -19,7 +19,9 @@ Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pre
 - **Pogled igrača, ne pedantno.** Vrijedi ono što bi igrač prihvatio kao točno.
 - Pojam se ne izbacuje zato što je iz drugog dijela svijeta.
 - Agenti pišu iz vlastitog znanja i kod dugog repa izmišljaju, najviše kod malih mjesta, hotela, mostova i klubova. Zato **nakon svakog dugog repa ide čišćenje**, i to na cijeloj listi.
-- Kratke liste ostaju kratke ako su pitanje i tema dobri.
+- Kratke liste ostaju kratke ako su pitanje i tema dobri, ali **najviše 5 odgovora u paketu znači da točan odgovor igrača većinom ne prolazi**: provjeri prije objave i dopuni. Ako u stvarnosti postoje samo 1-2 odgovora, proširi pitanje. Obrazac (uputa, provjera drugim agentom, spajanje, SQL): `content/izdanja/ed_03/nac/dopuna_kratkih/` (28. 12.).
+- Kad se odgovor izbaci jer je isti pojam kao drugi, njegov zapis mora postati alias tog drugog (`& šifra|zapis|cilj`).
+- Prije gašenja starog odgovora ispiši šifru **i naziv** uz razlog: agent zna pogriješiti broj (ugasio bi točan Tori umjesto krivog Tootsi).
 
 ## Redoslijed
 
@@ -41,7 +43,9 @@ Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pre
 - Granice se znaju zalijepiti uz tekst pitanja ili sadržavati krivo slovo; pogledaj nekoliko pitanja po ligi.
 - Nakon svakog prijevoda `prijevod_susjed.py 04 <igra> <jezik> [nac]`: nalazi prijevod upisan na susjedni redak. Zatim pogledaj dvostruke nazive (dva izvorna pojma, isti prijevod).
 - Isti `pv` na svim jezicima, prepisuje se s izvora.
+- **Prijevod preuzet iz drugog izvora** (npr. fr-FR → caf): ista šifra ne jamči isti pojam. Najprije provjeri značenje svakog retka prema izvornom jeziku; kod krivog pojma stari naziv ne smije ostati ni kao alias. Obrazac: `content/izdanja/ed_03/ko/caf_prilagodba/` (`znacenje.py`, `primijeni.py`).
 
 ## Zapis
 
 Prije zamjene gotove datoteke ostavi kopiju (`.prije_<što>`). Ništa se ne briše.
+- **IR regije izvan Europe i SAD-a**: nakon čišćenja uvijek još `zadnji_pregled.py gradi <R> --ir` + 4 nova Sonnet agenta (čišćenje samo je u MXCA izbacilo 2 %, dodatni pregled još 575 krivih). Izbačeno pročitaj sam; preuzak nalaz vrati, nepotvrđeno iz izvještaja izbaci.

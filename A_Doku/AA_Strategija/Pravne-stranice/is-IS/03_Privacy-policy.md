@@ -18,6 +18,7 @@ Sími: +49 163 7287284
 |---|---|---|
 | **Tæknileg gögn** þegar þú opnar síðu: IP-tala, tími, síða, vafri | Til að afhenda leikinn og verja hann gegn árásum | Lögmætir hagsmunir af öruggri þjónustu, f-liður 1. mgr. 6. gr. |
 | **Innskráningarlota**, einnig hjá gestum: IP-tala, vafri, tími innskráningar og síðustu notkunar | Að viðhalda innskráningu þinni og greina misnotkun | b-liður 1. mgr. 6. gr.; lögmætir hagsmunir af öruggri þjónustu, f-liður 1. mgr. 6. gr. |
+| **Vélmennaprófun** þegar gestaprófíll er búinn til eða þú biður um innskráningarkóða: IP-tala, tæknilegar upplýsingar um tengingu og vafra | Að greina fólk frá vélmennum og koma í veg fyrir fjöldastofnun falskra prófíla | Lögmætir hagsmunir af öruggri þjónustu, f-liður 1. mgr. 6. gr. |
 | **Notkunarskilmálar sem þér voru sýndir**: útgáfa, tungumál og tími. **Aldur**: aðeins staðfesting þín á því að þú hafir náð að minnsta kosti 16 ára aldri og hvenær þú gafst hana, ekki fæðingardagur þinn | Að geta sýnt fram á að þú hafir getað lesið skilmálana og staðfest aldur þinn | Lögmætir hagsmunir, f-liður 1. mgr. 6. gr. |
 | **Gestaprófíll**: spilaraauðkenni valið af handahófi, tungumál, tímabelti, valdir leikir | Svo að þú getir spilað og framvinda þín varðveitist | Samningur um notkun, b-liður 1. mgr. 6. gr. |
 | **Reikningur**: netfang; við innskráningu með Google eða Apple einnig auðkenni reikningsins og grunnupplýsingar prófíls sem þjónustuveitandinn sendir, svo sem nafnið þitt. Apple leyfir þér að fela netfangið þitt; þá fáum við aðeins áframsendingarnetfang | Innskráning og spilun á mörgum tækjum | b-liður 1. mgr. 6. gr. |
@@ -48,6 +49,8 @@ Við notum þjónustuveitendur sem vinna gögn fyrir okkur:
 | Cloudflare | Afhending vefsíðunnar, vörn gegn árásum | Net um allan heim; bandarískt fyrirtæki |
 | Scaleway | Sending innskráningarkóða og annarra nauðsynlegra tölvupósta | Frakkland |
 | Zoho | Pósthólfið okkar | Gagnaver í ESB |
+
+**Vélmennaprófun.** Til þess notum við Cloudflare Turnstile. Prófunin keyrir í bakgrunni; aðeins sjaldan þarftu að haka í reit. Lestur þessara tæknilegu upplýsinga er nauðsynlegur til að verja leikinn fyrir vélmennum. Cloudflare vinnur gögnin fyrir okkar hönd og auk þess á eigin ábyrgð til að bæta greiningu sína á vélmennum. Nánar í [persónuverndarviðauka Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) hjá Cloudflare.
 
 Þessir aðilar starfa á eigin ábyrgð:
 - **Paddle** (Bretlandi, Bandaríkjunum) selur áskriftirnar okkar. Þegar þú opnar áskriftartilboðið eða verðsíðuna okkar, eða skoðar virka áskrift í leiknum, tengist vafrinn þinn við Paddle svo að við getum sýnt rétt verð fyrir landið þitt. Paddle fær IP-töluna þína. Þegar þú kaupir sendum við einnig netfangið þitt og spilaraauðkenni. [Persónuverndartilkynning](https://www.paddle.com/legal/privacy) Paddle gildir.

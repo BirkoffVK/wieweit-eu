@@ -61,7 +61,7 @@ Prije slanja učitaj `sadrzaj-baza` (procjena, „da“). Iz `B_App/`: `py -X ut
 4. Pregled svakog pitanja. **Iz pretplate (Kresimir 22. 12., kad ima limita):** `paketi` → Sonnet agenti po `tools/izdanje/upute/duel_pregled.md`, 4-5 paketa po agentu → `spoji`. Batchem: `provjera --da` → `primijeni` → `popravak`. Što i dalje ne valja, popravi Claude ručno.
 5. `uzorak 30`: pročitaj ih kao igrač. Pogledaj i raspodjelu `+` koju ispiše `spoji`.
 6. Prijevod iz pretplate: odlomak „Prijevod iz pretplate“ niže. Varijante (at, chd, chf, chi, us, au, cae, sr, bs): `duel_varijanta.py`, uputa `duel_varijanta.md`.
-7. SQL: `py -X utf8 tools/izdanje/duel_sql.py 04 ko <j> …` (neaktivno, `in_arbeit`, smije se ponoviti). Pokreće ga Kresimir: `izvedi_sql.ps1 -Uzorak "20261223*_ed04_duel_ko_*.sql"`. Datoteke koje su već u `Done/` ne slagati ponovno bez razloga.
+7. SQL: `py -X utf8 tools/izdanje/duel_sql.py 04 ko <j> …` (neaktivno, `in_arbeit`, smije se ponoviti). Pokreće ga Kresimir: `izvedi_sql.ps1 -Uzorak "20261223*_ed04_duel_ko_*.sql"`. Datoteke koje su već u `Done/` ne slagati ponovno bez razloga. **Nova skupina s vlastitim jezikom (varijanta) mora u `duell_quelle_jezik`** (inače ide u osnovni jezik, npr. es-MX u `es`; popravljeno 28. 12., zatim `reindex` dva indeksa `duell_fragen_jezik*`).
 8. Kresimir: čarobnjak Duel i Skretnica, korak Izdanja, pa Skretnica (osvježenje).
 
 Upute za Haiku su u `tools/izdanje/upute/duel.md`: promjena pravila ovdje znači promjenu i ondje.
@@ -119,3 +119,10 @@ Tijek po regiji vodi jedan voditelj po `tools/izdanje/upute/duel_ir_voditelj.md`
 - Interrail i kontinentalna igra nemaju svoj duel. Ne govoriti „IR duel“ ni „KO duel“; to su duel pitanja jezika X, napisana iz odgovora tih lista.
 - Pitanja iz IR lista ne prevode se: svako ide samo u duel jezika na kojem je napisano (`tools/izdanje/duel_dopuna_sql.py`).
 - Prije upisa usporediti s pitanjima tog jezika u bazi; isti odgovor i preklapanje riječi pitanja od 0,5 naviše = isto pitanje, preskače se.
+
+## Zemlje izvan Europe (27. 12. 2026.)
+- Tijek kao za IR izvore, i za `nac`; voditelj po `duel_ir_voditelj.md` (zadnji odlomak). Glavna sesija: `spoji` → `duel_ir_zakljucaj.py 04 <mapa>` → `duel_svijet_sql.py 04 <vrijeme> <jezik>`. Zaključavati mapu po mapu: ostale odmah vide nova ponavljanja.
+- **Prije SQL-a pretražiti pitanja na proste i uvredljive riječi i novije tragedije** (pucnjave, ubojstva djece); izbaciti ili zamijeniti preko `svijet_zakrpa.json`. Slijepi krug i pregled to ne javljaju.
+- `bez_kurziva` pokvari M*A*S*H u MAS*H; velika početna slova odgovora ujednačuje `duel_svijet_sql.py`. Quebec: bez razmaka ispred ? ! ;
+- Potrošnja: 43.000 pitanja = oko 17 % tjednog limita (Ultra 2x), 8-9 voditelja odjednom prolazi.
+- **Varijanta za novu zemlju** (npr. mxs iz es, caf iz fr): redak u `duel_varijanta.py` (`IZ`) i `upute/duel_varijanta.md`, pa jedan voditelj po `upute/duel_varijanta_voditelj.md`; oko 1,5 % tjednog limita. Naslove filmova i serija glavna sesija pročita posebno: ondje ostaje najviše europskih inačica. Na kraju usporediti s pitanjima iz listi iste zemlje (`svijet_ponavlja_ko.json`).

@@ -18,6 +18,7 @@ Teileafón: +49 163 7287284
 |---|---|---|
 | **Sonraí teicniúla** nuair a osclaíonn tú leathanach: seoladh IP, am, leathanach, brabhsálaí | Chun an cluiche a sholáthar agus é a chosaint ar ionsaithe | Leas dlisteanach i seirbhís shlán, Airteagal 6(1)(f) |
 | **Seisiún sínithe isteach**, d'aíonna freisin: seoladh IP, brabhsálaí, am sínithe isteach agus na húsáide deireanaí | Tú a choinneáil sínithe isteach agus mí-úsáid a bhrath | Airteagal 6(1)(b); leas dlisteanach i seirbhís shlán, Airteagal 6(1)(f) |
+| **Seiceáil róbat** nuair a chruthaítear próifíl aoi nó nuair a iarrann tú cód sínithe isteach: seoladh IP, sonraí teicniúla faoin gceangal agus faoin mbrabhsálaí | Daoine a aithint ó róbait agus cruthú próifílí bréige ar mhórscála a chosc | Leas dlisteanach i seirbhís shlán, Airteagal 6(1)(f) |
 | **Téarmaí úsáide a taispeánadh duit**: leagan, teanga agus am. **Aois**: do dheimhniú amháin go bhfuil tú 16 bliana d'aois ar a laghad, agus cathain a thug tú é, ní do dháta breithe | A bheith in ann a thaispeáint go bhféadfá na téarmaí a léamh agus gur dheimhnigh tú d'aois | Leas dlisteanach, Airteagal 6(1)(f) |
 | **Próifíl aoi**: aitheantas imreora randamach, teanga, crios ama, cluichí roghnaithe | Ionas gur féidir leat imirt agus go gcoinnítear do dhul chun cinn | Comhaontú úsáide, Airteagal 6(1)(b) |
 | **Cuntas**: seoladh ríomhphoist; le síniú isteach Google nó Apple, aitheantas an chuntais freisin agus na sonraí próifíle bunúsacha a sheolann an soláthraí, amhail d'ainm. Ligeann Apple duit do sheoladh ríomhphoist a cheilt; ní fhaighimid ansin ach seoladh atreoraithe | Síniú isteach agus imirt ar roinnt gléasanna | Airteagal 6(1)(b) |
@@ -48,6 +49,8 @@ Feiceann imreoirí eile i do shraitheanna agus i do chomhraic do leasainm, d'ái
 | Cloudflare | An suíomh gréasáin a sheachadadh, cosaint ar ionsaithe | Líonra domhanda; cuideachta sna Stáit Aontaithe |
 | Scaleway | Cóid sínithe isteach agus ríomhphoist riachtanacha eile a sheoladh | An Fhrainc |
 | Zoho | Ár mbosca poist | Lárionad sonraí san AE |
+
+**Seiceáil róbat.** Úsáidimid Cloudflare Turnstile chuige seo. Ritheann an tseiceáil sa chúlra; is annamh a bhíonn ort tic a chur i mbosca. Tá gá leis na sonraí teicniúla seo a léamh chun an cluiche a chosaint ar róbait. Próiseálann Cloudflare na sonraí thar ár gceann agus, faoina fhreagracht féin, chun an chaoi a n-aithníonn sé róbait a fheabhsú. Tuilleadh eolais in [aguisín príobháideachais Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) Cloudflare.
 
 Gníomhaíonn siad seo a leanas faoina bhfreagracht féin:
 - Díolann **Paddle** (an Ríocht Aontaithe, na Stáit Aontaithe) ár síntiúis. Nuair a osclaíonn tú tairiscint an tsíntiúis nó ár leathanach praghsanna, nó nuair a fhéachann tú ar shíntiús atá ar siúl sa chluiche, ceanglaíonn do bhrabhsálaí le Paddle ionas gur féidir linn an praghas ceart do do thír a thaispeáint. Faigheann Paddle do sheoladh IP. Nuair a cheannaíonn tú, seolaimid do sheoladh ríomhphoist agus d'aitheantas imreora freisin. Tá feidhm ag [fógra príobháideachta](https://www.paddle.com/legal/privacy) Paddle.

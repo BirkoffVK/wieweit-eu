@@ -18,6 +18,7 @@ Tālrunis: +49 163 7287284
 |---|---|---|
 | **Tehniskie dati**, kad atver lapu: IP adrese, laiks, lapa, pārlūks | Lai nodrošinātu spēli un aizsargātu to pret uzbrukumiem | Leģitīmās intereses nodrošināt drošu pakalpojumu, 6. panta 1. punkta f) apakšpunkts |
 | **Pierakstīšanās sesija**, arī viesiem: IP adrese, pārlūks, pierakstīšanās un pēdējās izmantošanas laiks | Lai tu paliktu pierakstījies un lai atklātu ļaunprātīgu izmantošanu | 6. panta 1. punkta b) apakšpunkts; leģitīmās intereses nodrošināt drošu pakalpojumu, 6. panta 1. punkta f) apakšpunkts |
+| **Robotu pārbaude** kad tiek izveidots viesa profils vai tu pieprasi pierakstīšanās kodu: IP adrese, savienojuma un pārlūka tehniskie dati | Atšķirt cilvēkus no robotiem un novērst viltus profilu masveida izveidi | Leģitīmās intereses nodrošināt drošu pakalpojumu, 6. panta 1. punkta f) apakšpunkts |
 | **Tev parādītie lietošanas noteikumi**: versija, valoda un laiks. **Vecums**: tikai tavs apstiprinājums, ka tev ir vismaz 16 gadi, un tā sniegšanas laiks, nevis tavs dzimšanas datums | Lai varētu parādīt, ka tev bija iespēja izlasīt noteikumus un ka apstiprināji savu vecumu | Leģitīmās intereses, 6. panta 1. punkta f) apakšpunkts |
 | **Viesa profils**: nejaušs spēlētāja ID, valoda, laika josla, izvēlētās spēles | Lai tu varētu spēlēt un tavs progress tiktu saglabāts | Lietošanas līgums, 6. panta 1. punkta b) apakšpunkts |
 | **Konts**: e-pasta adrese; pierakstoties ar Google vai Apple, arī konta ID un pakalpojuma sniedzēja nosūtītie profila pamatdati, piemēram, tavs vārds. Apple ļauj tev paslēpt e-pasta adresi; tad mēs saņemam tikai pārsūtīšanas adresi | Pierakstīšanās un spēlēšana vairākās ierīcēs | 6. panta 1. punkta b) apakšpunkts |
@@ -48,6 +49,8 @@ Mēs izmantojam pakalpojumu sniedzējus, kas apstrādā datus mūsu vārdā:
 | Cloudflare | Tīmekļa vietnes piegāde, aizsardzība pret uzbrukumiem | Visas pasaules tīkls; ASV uzņēmums |
 | Scaleway | Pierakstīšanās kodu un citu nepieciešamo e-pastu sūtīšana | Francija |
 | Zoho | Mūsu pastkaste | ES datu centrs |
+
+**Robotu pārbaude.** Šim nolūkam izmantojam Cloudflare Turnstile. Pārbaude notiek fonā; tikai reti tev jāatzīmē rūtiņa. Šo tehnisko datu nolasīšana ir nepieciešama, lai aizsargātu spēli no robotiem. Cloudflare datus apstrādā mūsu uzdevumā un arī uz savu atbildību, lai uzlabotu robotu atpazīšanu. Vairāk Cloudflare [Turnstile privātuma pielikumā](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Šie uzņēmumi paši ir atbildīgi par savu veikto datu apstrādi:
 - **Paddle** (Apvienotā Karaliste, ASV) pārdod mūsu abonementus. Kad tu atver abonementa piedāvājumu vai mūsu cenu lapu vai spēlē apskati spēkā esošu abonementu, tavs pārlūks izveido savienojumu ar Paddle, lai mēs varētu parādīt tavai valstij atbilstošo cenu. Paddle saņem tavu IP adresi. Kad tu pērc, mēs nosūtām arī tavu e-pasta adresi un spēlētāja ID. Ir piemērojams Paddle [privātuma paziņojums](https://www.paddle.com/legal/privacy).

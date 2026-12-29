@@ -18,6 +18,7 @@ Telefon: +49 163 7287284
 |---|---|---|
 | **Date tehnice** când deschizi o pagină: adresa IP, ora, pagina, browserul | Pentru a furniza jocul și a-l proteja de atacuri | Interes legitim într-un serviciu sigur, art. 6 alin. (1) lit. (f) |
 | **Sesiunea de autentificare**, și pentru vizitatori: adresa IP, browserul, momentul autentificării și al ultimei utilizări | Menținerea autentificării tale și detectarea abuzurilor | Art. 6 alin. (1) lit. (b); interes legitim într-un serviciu sigur, art. 6 alin. (1) lit. (f) |
+| **Verificarea roboților** când se creează un profil de vizitator sau ceri un cod de autentificare: adresa IP, date tehnice despre conexiune și browser | Deosebirea oamenilor de roboți și împiedicarea creării în masă de profiluri false | Interes legitim într-un serviciu sigur, art. 6 alin. (1) lit. (f) |
 | **Condițiile de utilizare care ți-au fost afișate**: versiunea, limba și momentul. **Vârsta**: doar confirmarea ta că ai cel puțin 16 ani și momentul în care ai dat-o, nu data nașterii | Pentru a putea dovedi că ai putut citi condițiile și că ți-ai confirmat vârsta | Interes legitim, art. 6 alin. (1) lit. (f) |
 | **Profil de vizitator**: un ID aleatoriu de jucător, limba, fusul orar, jocurile alese | Ca să poți juca și să ți se păstreze progresul | Contractul de utilizare, art. 6 alin. (1) lit. (b) |
 | **Cont**: adresa de e-mail; la autentificarea cu Google sau Apple, și ID-ul contului și datele de bază de profil pe care le trimite furnizorul, cum ar fi numele tău. Apple îți permite să îți ascunzi adresa de e-mail; atunci primim doar o adresă de redirecționare | Autentificare și joc pe mai multe dispozitive | Art. 6 alin. (1) lit. (b) |
@@ -48,6 +49,8 @@ Folosim furnizori de servicii care prelucrează date pentru noi:
 | Cloudflare | Livrarea site-ului, protecție împotriva atacurilor | Rețea mondială; societate din SUA |
 | Scaleway | Trimiterea codurilor de autentificare și a altor e-mailuri necesare | Franța |
 | Zoho | Căsuța noastră de e-mail | Centru de date în UE |
+
+**Verificarea roboților.** Pentru aceasta folosim Cloudflare Turnstile. Verificarea rulează în fundal; doar rareori trebuie să bifezi o casetă. Citirea acestor date tehnice este necesară pentru a proteja jocul de roboți. Cloudflare prelucrează datele în numele nostru și, pe propria răspundere, pentru a-și îmbunătăți recunoașterea roboților. Mai multe în [anexa de confidențialitate Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) de la Cloudflare.
 
 Următorii acționează sub propria responsabilitate:
 - **Paddle** (Regatul Unit, SUA) vinde abonamentele noastre. Când deschizi oferta de abonament sau pagina noastră de prețuri ori vezi în joc un abonament în curs, browserul tău se conectează la Paddle pentru a-ți putea arăta prețul corect pentru țara ta. Paddle primește adresa ta IP. Când cumperi, trimitem și adresa ta de e-mail și ID-ul de jucător. Se aplică [nota de confidențialitate](https://www.paddle.com/legal/privacy) a Paddle.

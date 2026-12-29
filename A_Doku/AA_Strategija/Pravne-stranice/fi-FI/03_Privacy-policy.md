@@ -18,6 +18,7 @@ Puhelin: +49 163 7287284
 |---|---|---|
 | **Tekniset tiedot**, kun avaat sivun: IP-osoite, aika, sivu, selain | Pelin toimittaminen ja sen suojaaminen hyökkäyksiltä | Oikeutettu etu turvalliseen palveluun, 6 artiklan 1 kohdan f alakohta |
 | **Kirjautumisistunto**, myös vieraille: IP-osoite, selain, kirjautumisen ja viimeisimmän käytön aika | Kirjautumisen voimassa pitäminen ja väärinkäytösten havaitseminen | 6 artiklan 1 kohdan b alakohta; oikeutettu etu turvalliseen palveluun, 6 artiklan 1 kohdan f alakohta |
+| **Robottitarkistus** kun vierasprofiili luodaan tai pyydät kirjautumiskoodia: IP-osoite, yhteyden ja selaimen tekniset tiedot | Ihmisten erottaminen roboteista ja valeprofiilien massaluonnin estäminen | Oikeutettu etu turvalliseen palveluun, 6 artiklan 1 kohdan f alakohta |
 | **Sinulle näytetyt käyttöehdot**: versio, kieli ja aika. **Ikä**: vain vahvistuksesi siitä, että olet vähintään 16-vuotias, ja sen antamisaika, ei syntymäaikaasi | Mahdollisuus osoittaa, että olet voinut lukea ehdot ja vahvistanut ikäsi | Oikeutettu etu, 6 artiklan 1 kohdan f alakohta |
 | **Vierasprofiili**: satunnainen pelaajatunnus, kieli, aikavyöhyke, valitut pelit | Jotta voit pelata ja edistymisesi säilyy | Käyttöä koskeva sopimus, 6 artiklan 1 kohdan b alakohta |
 | **Tili**: sähköpostiosoite; Google- tai Apple-kirjautumisessa myös tilin tunnus ja palveluntarjoajan lähettämät perusprofiilitiedot, kuten nimesi. Applen avulla voit piilottaa sähköpostiosoitteesi; tällöin saamme vain edelleenlähetysosoitteen | Kirjautuminen ja pelaaminen useilla laitteilla | 6 artiklan 1 kohdan b alakohta |
@@ -48,6 +49,8 @@ Käytämme palveluntarjoajia, jotka käsittelevät tietoja puolestamme:
 | Cloudflare | Verkkosivuston toimittaminen, suojaus hyökkäyksiltä | Maailmanlaajuinen verkko; yhdysvaltalainen yhtiö |
 | Scaleway | Kirjautumiskoodien ja muiden välttämättömien sähköpostien lähettäminen | Ranska |
 | Zoho | Postilaatikkomme | Tietokeskus EU:ssa |
+
+**Robottitarkistus.** Käytämme tähän Cloudflare Turnstilea. Tarkistus toimii taustalla; vain harvoin sinun täytyy rastittaa ruutu. Näiden teknisten tietojen lukeminen on tarpeen, jotta voimme suojata peliä roboteilta. Cloudflare käsittelee tietoja meidän lukuumme ja omalla vastuullaan myös parantaakseen robottien tunnistusta. Lisää Cloudflaren [Turnstilen tietosuojaliitteessä](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 Seuraavat toimivat omalla vastuullaan:
 - **Paddle** (Yhdistynyt kuningaskunta, Yhdysvallat) myy tilauksemme. Kun avaat tilaustarjouksen tai hinnastosivumme tai tarkastelet voimassa olevaa tilausta pelissä, selaimesi muodostaa yhteyden Paddleen, jotta voimme näyttää maasi oikean hinnan. Paddle saa IP-osoitteesi. Kun ostat, lähetämme myös sähköpostiosoitteesi ja pelaajatunnuksesi. Paddlen [tietosuojailmoitusta](https://www.paddle.com/legal/privacy) sovelletaan.

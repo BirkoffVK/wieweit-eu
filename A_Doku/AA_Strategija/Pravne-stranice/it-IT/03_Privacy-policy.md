@@ -18,6 +18,7 @@ Telefono: +49 163 7287284
 |---|---|---|
 | **Dati tecnici** quando apri una pagina: indirizzo IP, ora, pagina, browser | Fornire il gioco e proteggerlo dagli attacchi | Legittimo interesse a un servizio sicuro, art. 6, par. 1, lett. f) |
 | **Sessione di accesso**, anche per gli ospiti: indirizzo IP, browser, ora dell'accesso e dell'ultimo utilizzo | Mantenere attivo il tuo accesso e individuare gli abusi | Art. 6, par. 1, lett. b); legittimo interesse a un servizio sicuro, art. 6, par. 1, lett. f) |
+| **Controllo anti-robot** quando viene creato un profilo ospite o chiedi un codice di accesso: indirizzo IP, dati tecnici sulla connessione e sul browser | Distinguere le persone dai robot e impedire la creazione in massa di profili falsi | Legittimo interesse a un servizio sicuro, art. 6, par. 1, lett. f) |
 | **Condizioni d'uso che ti sono state mostrate**: versione, lingua e ora. **Età**: solo la tua conferma di avere almeno 16 anni e quando l'hai data, non la tua data di nascita | Poter dimostrare che hai potuto leggere le condizioni e che hai confermato la tua età | Legittimo interesse, art. 6, par. 1, lett. f) |
 | **Profilo ospite**: un ID giocatore casuale, lingua, fuso orario, giochi scelti | Permetterti di giocare e conservare i tuoi progressi | Accordo sull'utilizzo, art. 6, par. 1, lett. b) |
 | **Account**: indirizzo email; con l'accesso tramite Google o Apple, anche l'ID dell'account e i dati di base del profilo inviati dal fornitore, come il tuo nome. Apple ti permette di nascondere il tuo indirizzo email; in tal caso riceviamo solo un indirizzo di inoltro | Accesso e gioco su più dispositivi | Art. 6, par. 1, lett. b) |
@@ -48,6 +49,8 @@ Ci avvaliamo di fornitori di servizi che trattano i dati per nostro conto:
 | Cloudflare | Distribuzione del sito web, protezione dagli attacchi | Rete mondiale; società statunitense |
 | Scaleway | Invio dei codici di accesso e di altre email necessarie | Francia |
 | Zoho | La nostra casella di posta | Centro dati nell'UE |
+
+**Controllo anti-robot.** Per questo usiamo Cloudflare Turnstile. Il controllo avviene in background; solo raramente devi spuntare una casella. La lettura di questi dati tecnici è necessaria per proteggere il gioco dai robot. Cloudflare tratta i dati per nostro conto e, sotto la propria responsabilità, per migliorare il riconoscimento dei robot. Maggiori informazioni nell'[addendum sulla privacy di Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) di Cloudflare.
 
 I seguenti soggetti agiscono sotto la propria responsabilità:
 - **Paddle** (Regno Unito, USA) vende i nostri abbonamenti. Quando apri l'offerta di abbonamento o la nostra pagina dei prezzi, o visualizzi nel gioco un abbonamento in corso, il tuo browser si collega a Paddle affinché possiamo mostrare il prezzo giusto per il tuo Paese. Paddle riceve il tuo indirizzo IP. Quando acquisti, inviamo anche il tuo indirizzo email e il tuo ID giocatore. Si applica l'[informativa sulla privacy](https://www.paddle.com/legal/privacy) di Paddle.
