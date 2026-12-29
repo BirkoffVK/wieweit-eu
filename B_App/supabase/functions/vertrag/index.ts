@@ -239,7 +239,7 @@ Deno.serve(async (req) => {
       }
       // 5. bez imena i adrese
       if (v.mail)
-        await mail(MAIL_AN, `Wie weit? ${e.art === "widerruf" ? "Widerruf" : "Kündigung"} #${id}: ${r.erledigt ? "automatisch erledigt" : "bitte bearbeiten"}`, `Ergebnis: ${r.ergebnis}\nBestätigung per E-Mail: ${versandt ? "gesendet" : "NICHT gesendet"}\n\nhttps://admin.wieweit.com/betrieb/system/`).catch((x) => console.error("vertrag dojava", id, String(x)));
+        await mail(MAIL_AN, `Wie weit? ${e.art === "widerruf" ? "Widerruf" : "Kündigung"} #${id}: ${r.erledigt ? "automatisch erledigt" : "bitte bearbeiten"}`, `Ergebnis: ${r.ergebnis}\nBestätigung per E-Mail: ${versandt ? "gesendet" : "NICHT gesendet"}\n\nhttps://admin.wieweit.com/betrieb/abos/`).catch((x) => console.error("vertrag dojava", id, String(x)));
     }
     zeilen = bestaetigung(await texte(e.sprache), e, id, v.am, (s) => s);
   } catch (x) {

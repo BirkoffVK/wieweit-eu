@@ -72,6 +72,7 @@ export type SpielInfo = {
   land?: string; // 96-13: zemlja lige (MT, IS, LU voze na karti IR lige – karta = IR-APEN, land = MT); inače = karta
   sprachen?: string[]; // 84-01: jezici sučelja igre (jedan; Švicarska: de-CH, fr-CH, it-CH) – sučelje slijedi zemlju
   znak?: string; // 90-10: znak igre (slika /znakovi/<znak>.webp); bez polja zastava iz jezika sučelja
+  zu?: boolean; // 109-01: zemlja je zatvorena (admin › Regeln) – igra se ne nudi, naziv ostaje za stare vožnje
   razina?: "ko" | "ir" | "nac"; // 90-07: razina igre (puni Sprint 87 – igre.json); bez polja = nacionalna, kartice bez naziva razine
 };
 

@@ -87,8 +87,9 @@ npx supabase secrets set WIEWEIT_TESTMODUS=1 --remote=fjbgvvpywfjjprdkdnxv
 ```
 - `login` otvori preglednik (prijava na Supabase račun dabrory.games) – samo prvi put.
 - `npx` preuzme Supabase CLI u privremenu mapu (ne dira `package.json`); `--use-api` = bez Dockera.
-- `WIEWEIT_TESTMODUS=1` (samo razvoj): brojevi kao odgovori i Rückfahrt bez čekanja, kao Testmodus u igri.
-  **Prije puštanja:** `npx supabase secrets unset WIEWEIT_TESTMODUS --remote=fjbgvvpywfjjprdkdnxv`.
+- `WIEWEIT_TESTMODUS=1`: brojevi kao odgovori i Rückfahrt bez čekanja, ali samo za račune s popisa `testmodus_emails` (admin, Regeln › Test).
+  **Na dan otvaranja:** `npx supabase secrets set WIEWEIT_TESTMODUS=0 --remote=fjbgvvpywfjjprdkdnxv` i isprazniti taj popis.
+  **Secret nikad ne brisati** (`unset`): kod ga bez vrijednosti smatra uključenim (`functions/fahrt/index.ts`, `TESTMODUS_GLOBAL`).
 - Provjera: Supabase → **Edge Functions** → `fahrt` je na popisu (status Active).
 
 Sljedeći put dovoljno je `npm run supabase:sync` (iz `web`) i `npx supabase functions deploy fahrt --remote=fjbgvvpywfjjprdkdnxv --use-api` (iz `B_App`).
@@ -158,8 +159,9 @@ nove verzije `complete_hin` / `complete_rueck`). Edge Function: akcija `zusammen
 5. **Supabase → Authentication → Emails → Templates** (vlastiti predlošci rade tek uz custom SMTP):
    - „Magic Link“ → sadržaj iz `templates/code_anmelden.html`
    - „Change Email Address“ → `templates/code_verbinden.html`
-   - predmet za oba (65-07b, jezik po `user_metadata.sprache` – igra ga upisuje, `lib/server.ts` `mailSpracheMerken`; 31 jezik, ostali engleski; generirano 6. 12. 2026):
-     `{{ $s := or .Data.sprache "de" }}{{ if eq $s "de" }}Dein Code für WieWeit?: {{ .Token }}{{ else if eq $s "hr" }}Tvoj kod za WieWeit?: {{ .Token }}{{ else if eq $s "bg" }}Твоят код за WieWeit?: {{ .Token }}{{ else if eq $s "cs" }}Tvůj kód pro WieWeit?: {{ .Token }}{{ else if eq $s "da" }}Din kode til WieWeit?: {{ .Token }}{{ else if eq $s "el" }}Ο κωδικός σου για το WieWeit?: {{ .Token }}{{ else if eq $s "es" }}Tu código para WieWeit?: {{ .Token }}{{ else if eq $s "et" }}Sinu WieWeit?-i kood: {{ .Token }}{{ else if eq $s "fi" }}Sinun koodisi WieWeit?: {{ .Token }}{{ else if eq $s "fr" }}Ton code pour WieWeit? : {{ .Token }}{{ else if eq $s "ga" }}Do chód do WieWeit?: {{ .Token }}{{ else if eq $s "hu" }}A WieWeit?-kódod: {{ .Token }}{{ else if eq $s "is" }}Kóðinn þinn fyrir WieWeit?: {{ .Token }}{{ else if eq $s "it" }}Il tuo codice per WieWeit?: {{ .Token }}{{ else if eq $s "la" }}Tuum signum pro WieWeit?: {{ .Token }}{{ else if eq $s "lt" }}Tavo WieWeit? kodas: {{ .Token }}{{ else if eq $s "lv" }}Tavs kods WieWeit?: {{ .Token }}{{ else if eq $s "mk" }}Твојот код за WieWeit?: {{ .Token }}{{ else if eq $s "mt" }}Il-kodiċi tiegħek għal WieWeit?: {{ .Token }}{{ else if eq $s "nb" }}Din kode for WieWeit?: {{ .Token }}{{ else if eq $s "nl" }}Jouw code voor WieWeit?: {{ .Token }}{{ else if eq $s "pl" }}Twój kod do WieWeit?: {{ .Token }}{{ else if eq $s "pt" }}O teu código para WieWeit?: {{ .Token }}{{ else if eq $s "ro" }}Codul tău pentru WieWeit?: {{ .Token }}{{ else if eq $s "sk" }}Tvoj kód pre WieWeit?: {{ .Token }}{{ else if eq $s "sl" }}Tvoja koda za WieWeit?: {{ .Token }}{{ else if eq $s "sq" }}Kodi yt për WieWeit?: {{ .Token }}{{ else if eq $s "sr" }}Tvoj kod za WieWeit?: {{ .Token }}{{ else if eq $s "sv" }}Din kod för WieWeit?: {{ .Token }}{{ else if eq $s "tr" }}WieWeit? için kodun: {{ .Token }}{{ else if eq $s "uk" }}Твій код для WieWeit?: {{ .Token }}{{ else }}Your WieWeit? code: {{ .Token }}{{ end }}`
+   - predmet za oba: `WieWeit? - {{ .Token }}` (`templates/predmet.txt`), isti za sve jezike: Supabase dopušta najviše 255 znakova, pa grane po jeziku ne stanu
+     (zato predložak iz 65-07b do 28. 12. 2026 nikad nije bio spremljen). Jezik sadržaja (109-05, 28. 12. 2026): najprije jezik iz zahtjeva (`.RedirectTo`, `lib/server.ts` `codeZiel`),
+     inače `user_metadata.sprache` (`mailSpracheMerken`); 37 jezika, ostali engleski.
 6. Bez koraka 3–5 Supabaseov ugrađeni servis šalje samo članovima tima (Kresimir), 2 poruke na sat, i to s linkom umjesto
    koda (link radi samo ako se otvori u istom pregledniku).
 
