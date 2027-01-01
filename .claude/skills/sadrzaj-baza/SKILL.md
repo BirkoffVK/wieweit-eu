@@ -36,5 +36,9 @@ description: Haiku Batch i upis sadržaja u bazu za Wie weit? - procjena troška
 3. Statistika tablica: pogledaj `pg_stat_user_tables`. Baza to često sama napravi; `VACUUM (ANALYZE)` samo ako fali.
 4. Razlikovne riječi (`_tmp/razlikovna/generiraj.ts` ili čarobnjak, korak „Izdanje gotovo“).
 5. Zapis: dokument sprinta i memorija, s brojkama i stvarnim troškom.
+6. **Složeni dani nose vlastitu kopiju** pitanja i odgovora (`daily_offer_content.full_day`): promjena u katalogu ne ulazi u dane koji su već složeni. Nakon svake dopune ili ispravka ponovno složi pogođene dane bez vožnji, s istom rutom i paketom (`raspored_tag(…, true)`; obrazac: `20261229152000_dani_osvjezi.sql`). Dan s vožnjama vraća `gesperrt`; ondje se mijenja samo popis pojedinog pitanja (obrazac: `content/izdanja/ed_03/nac/dopuna_hr_pjesme/gradi.ts`).
+7. **Pregled lista po jezicima:** izvoz radi po jezicima koje pitanje stvarno ima, ne samo po `quelle_sprache` (Kavkaz: izvor `uk`, tekstovi az/hy/ka). Prije upisa pokreni provjeru pisma (`content/izdanja/ed_03/ir/pregled_29_12/rad/pismo.mjs`): nalazi nazive u krivom pismu.
+
+8. **Brisanje vožnji ne vraća brojače.** `fahrt_histogramm`, `daily_summary`, `bahnhof_tag`, `frage_zaehler` (+ `_sprache`, `answer_daily_stats`) i `statistik_tag` zadržavaju obrisane vožnje („102 vožnji danas“ umjesto 6, 29. 12.), i za buduće dane. Nakon brisanja probnih vožnji ponovno ih sve izračunaj iz `journeys`; obrasci: `Done/20261229200000` do `20261229204000_…_iz_voznji.sql`.
 
 Odobrenje, `admin_izdanje_status` i objava su Kresimirovi.

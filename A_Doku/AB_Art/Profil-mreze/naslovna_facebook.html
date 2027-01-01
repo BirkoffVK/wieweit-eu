@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Naslovna slika za Facebook stranicu (30. 12. 2026.), 1640 x 924.
+     Računalo prikazuje samo srednji pojas 1640 x 607 (y 158-766), mobitel gotovo sve; sve važno stoji u tom pojasu.
+     Izrada: chrome --headless --allow-file-access-from-files --window-size=1640,924 --screenshot=<izlaz.png> <ova datoteka> -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:700;src:url(../../../B_App/web/public/fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(../../../B_App/web/public/fonts/poppins-latin-600-normal.woff2)}
+*{margin:0}
+body{width:1640px;height:924px;overflow:hidden;position:relative;font-family:P;color:#14191B;
+ background:radial-gradient(circle at 62% 40%,#fff 0,#F5F6F3 60%,#EDF0EC 100%)}
+svg.put{position:absolute;inset:0}
+.znak{position:absolute;left:112px;top:206px;height:150px}
+h1{position:absolute;left:252px;top:206px;font-size:128px;line-height:150px;letter-spacing:-3px}
+h1 b{color:#F4B41E}
+p{position:absolute;left:122px;top:384px;font-weight:600;font-size:46px;line-height:60px;color:#1C6E8C}
+</style>
+<svg class="put" width="1640" height="924" viewBox="0 0 1640 924">
+ <g stroke="#1C6E8C" stroke-width="4" fill="none" opacity=".13">
+  <path d="M0 120 L150 60 L330 118 L520 40 L640 0"/><path d="M0 800 L170 850 L360 812 L520 924"/><path d="M1640 610 L1500 700 L1545 850 L1400 924"/></g>
+ <g fill="#1C6E8C" opacity=".16"><circle cx="150" cy="60" r="12"/><circle cx="330" cy="118" r="12"/><circle cx="520" cy="40" r="12"/><circle cx="170" cy="850" r="12"/><circle cx="360" cy="812" r="12"/><circle cx="1500" cy="700" r="12"/><circle cx="1545" cy="850" r="12"/></g>
+ <path id="c" d="M430 668 C 760 740, 1080 700, 1240 560 S 1400 330, 1500 270" fill="none" stroke="#1C6E8C" stroke-width="16" stroke-linecap="round"/>
+ <g id="v"></g>
+</svg>
+<img class="znak" src="../../../B_App/web/public/wieweit-logo.svg">
+<h1>WieWeit<b>?</b></h1>
+<p>The rarer your answer,<br>the further you go.</p>
+<script>
+const c=document.getElementById('c'),L=c.getTotalLength(),v=document.getElementById('v');
+const n=['zu_fuss','fahrrad','bus','auto','zug','schnellzug','flugzeug','rakete'];
+const d=[92,98,106,114,124,136,152,184], z=26;                      // sve veće prema cilju
+let uk=d.reduce((a,b)=>a+b,0)-(d[0]+d[7])/2, raz=(L-uk)/7, s=0;
+n.forEach((ime,i)=>{ if(i) s+=(d[i-1]+d[i])/2+raz; const p=c.getPointAtLength(s);
+ const e=document.createElementNS('http://www.w3.org/2000/svg','image');
+ e.setAttribute('href','../blender/render/fahrzeuge/'+ime+'.png');
+ e.setAttribute('x',p.x-d[i]/2);e.setAttribute('y',p.y-d[i]/2);e.setAttribute('width',d[i]);e.setAttribute('height',d[i]);v.append(e);});
+</script>

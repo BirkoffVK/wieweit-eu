@@ -42,6 +42,8 @@ Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pre
 - Krivi susjedni jezik u retku: nb/da, cs/sk, sr/bs/hr, lv/lt, fr/lb, de/lb, mt/en.
 - Granice se znaju zalijepiti uz tekst pitanja ili sadržavati krivo slovo; pogledaj nekoliko pitanja po ligi.
 - Nakon svakog prijevoda `prijevod_susjed.py 04 <igra> <jezik> [nac]`: nalazi prijevod upisan na susjedni redak. Zatim pogledaj dvostruke nazive (dva izvorna pojma, isti prijevod).
+- **Jezik i pismo provjeri skriptom nakon svakog prijevoda** (pitanje, granice i nazivi): riječ s pomiješanom ćirilicom i latinicom, tekst na susjednom jeziku, naziv latinicom u bg/el/mk/uk/hy/ka, granice u uglatim zagradama. Obrazac: `content/izdanja/ed_04/nac/dopuna_604/brza/` (29. 12. nađeno 4.554 naziva i 2.900 tekstova). Dva odgovora istog naziva su bezopasna, igra priznaje prvi.
+- **Granice ne smiju isključiti ono što igrač prirodno upiše** („državna banka“, „samo ATP“): radije proširi pitanje nego gasi točne odgovore.
 - Isti `pv` na svim jezicima, prepisuje se s izvora.
 - **Prijevod preuzet iz drugog izvora** (npr. fr-FR → caf): ista šifra ne jamči isti pojam. Najprije provjeri značenje svakog retka prema izvornom jeziku; kod krivog pojma stari naziv ne smije ostati ni kao alias. Obrazac: `content/izdanja/ed_03/ko/caf_prilagodba/` (`znacenje.py`, `primijeni.py`).
 
@@ -49,3 +51,7 @@ Upute za agente: `B_App/tools/izdanje/upute/` (`pregled.md`, `dugi_rep.md`); pre
 
 Prije zamjene gotove datoteke ostavi kopiju (`.prije_<što>`). Ništa se ne briše.
 - **IR regije izvan Europe i SAD-a**: nakon čišćenja uvijek još `zadnji_pregled.py gradi <R> --ir` + 4 nova Sonnet agenta (čišćenje samo je u MXCA izbacilo 2 %, dodatni pregled još 575 krivih). Izbačeno pročitaj sam; preuzak nalaz vrati, nepotvrđeno iz izvještaja izbaci.
+- **Velika dopuna jedne teme u svim ligama** (lektira, pjesme): obrazac `content/izdanja/ed_03/nac/lektira_29_12/` (`UPUTA.md`, `PROVJERA.md`, `spoji.mjs`). Kod drugog čitanja gledaj i što je izbačeno: provjera zna izbaciti točno zbog pretpostavke (srpski pisci u BiH i Crnoj Gori vraćeni). Ime autora nije alias djela. Kad se dvojnik gasi, njegov naziv dodaj kao alias preživjelom.
+- **Prije SQL-a traži ostatke obrade** u nazivima i aliasima: `→`, `->`, `=>`, `familiarity`, `sin alias`, `no alias`, `format:`, samostalan `-` (29. 12. nađeno 35 u bazi).
+- **Broj odgovora ne pokazuje je li popis kratak.** Mjerilo je koliko točnih odgovora stvarno postoji: 45 naslova školske lektire ili 54 engleska nogometaša sa SP-a je prekratko, a 7 pasmina je potpuno. Prije objave agent za svako otvoreno pitanje napiše što bi igrač rekao, a nema (30. 12.: 164 jako kratka pitanja u samo 5 dana). Obrazac (paketi, uputa, provjera drugim agentom, `spoji.mjs`, `radno/upis.sh`): `content/izdanja/ed_03/nac/dopuna_A_30_12/`.
+- **Kad se zatvoren popis čisti, provjeri što ostaje.** Ako ostane 3-5 odgovora, proširi pitanje ili granicu (30. 12. mađarski vjetrovi).

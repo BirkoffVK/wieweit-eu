@@ -173,7 +173,7 @@ for o in aktivni | bijeli:
             if z_noge - 0.15 < z < z_noge:                  # predmet na podu (npr. traka) ne smije biti ispod plohe
                 dna.append(z)
 z_plohe = min(dna) - 0.003
-PLOHA_Z = {"EP32": -0.005}                                # 20. 12.: peron - ploha na tlu ispod kolosijeka, rub perona ostaje vidljiv
+PLOHA_Z = {"EP32": -0.005, "EP27": 0.104}                                # 20. 12.: peron - ploha na tlu ispod kolosijeka, rub perona ostaje vidljiv; 29. 12.: EP27 pod na pločniku (likovi su lebdjeli 12 cm)
 z_plohe = PLOHA_Z.get(EP, z_plohe)
 
 # izbačeno iz čiste scene na Kresimirov zahtjev (20. 12.: EP04 bez police i lokomotive)

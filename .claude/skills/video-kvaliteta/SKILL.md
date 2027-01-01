@@ -30,6 +30,7 @@ Nađeš grešku: ispravi je i pogledaj ponovno samo taj dio. Nakon jednog kruga 
 - `mp4_proba.py -- spremi v2`: 540×960, H.264, 24 sl./s, bez zvuka, u `A_Doku/AB_Art/Video-MPEG-proba/EPNN-<Mjesto>_v2_…mp4`. `krug2.sh` to već radi.
 - Nakon ispravaka na već renderiranom videu povećaj oznaku (`v3`), da se stari i novi ne pomiješaju.
 - Konačna veličina (1080×1920) tek kad Kresimir odobri probu.
+- Zvuk na gotov video (efekti i crkutanje likova, mapa `A_Video_Zvuk`): [zvuk.md](zvuk.md).
 
 ## Primjedbe (Kresimir ili Gemini)
 

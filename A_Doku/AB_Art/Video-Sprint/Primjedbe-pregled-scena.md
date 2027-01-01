@@ -198,3 +198,5 @@ EP20 → EP25 → EP28 → EP27 → EP13 (EP14, EP26, EP29 nakon toga).
 - „Z-fighting“ na aerodromu (EP25): treperile su sjene zbog previše svjetala, riješeno istom rasvjetom.
 - Stare scene su u `Video -2 krug/Arhiva/*_prije_svjetla_2026-12-23.blend`, stari videi u `Video-MPEG-proba/Arhiva/Skecevi_prije_svjetla_2026-12-23`. Čeka: ponovno snimanje i pregled.
 - EP28 (Kresimir 23. 12.): televizor se nije vidio. Kamera dalje i 15° ulijevo, cijeli TV i zaslon s logom u kadru od početka do kraja; scena složena iznova (v4), čeka snimanje.
+- EP27 (Kresimir 29. 12.): cura prepolako hoda po kamen. Hod dvaput brži (`brzina=2.0`), sve iza njega i autobus 30 sličica ranije; 414 sličica (17,25 s), scena složena iznova (v4), čeka snimanje. Zvuk (`zvuk_ep27_v2.py`) nakon hoda treba pomaknuti.
+- EP27 (29. 12.): likovi, drvo i kamen lebdjeli su 12 cm iznad poda. Pod je sada na visini pločnika, autobus i pad kamena također, lopta na početku 5 cm više, cura hoda po tlu. Snimljeno i zvuk složen 29. 12. (`zvuk_ep27_v3.py`).

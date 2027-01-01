@@ -8,7 +8,7 @@ import oglas_natpisi as ON
 # pitanje i odgovori: napisao Claude za ovaj oglas (Kresimir 22. 12.: svaki oglas ima svoje pitanje); kilometri iz V-41, dio B: isti put od oko 766 km -> bus +49 km, raketa +134 km
 # 39 jezika = jezici sučelja u bazi 22. 12. 2026. (Geminijev tekst je imao 35)
 KRAJ_KARTICA = 306
-# gornja kartica = jezik oglasa; donja = njemački, a u de i de-CH engleski. Odgovor je uvijek na jeziku kartice (Kresimir 22. 12., nakon Geminijeva pregleda): donja ga uzima iz DRUGI.
+# Obje kartice su na jeziku oglasa (Kresimir 29. 12.; od 22. do 29. 12. donja je bila njemačka, u de i de-CH engleska).
 # "rijetko" (domaća stvar zemlje) se više ne prikazuje, ostaje samo kao zapis
 TEKST = {
     "hr": dict(pitanje="Navedi nešto što ide u kofer.", carape="Čarape", bus="autobus", rijetko="Ajvar", naslov="Igrajte zajedno na 39 jezika", podnaslov="3 besplatne vožnje svaki dan"),
@@ -55,14 +55,27 @@ TEKST = {
     "tr": dict(pitanje="Bavula konan bir şey söyle.", carape="Çorap", bus="otobüs", rijetko="Salça", naslov="39 dilde birlikte oynayın", podnaslov="Her gün 3 ücretsiz yolculuk"),
     "uk": dict(pitanje="Назви щось, що кладуть у валізу.", carape="Шкарпетки", bus="автобус", rijetko="Сало", naslov="Грайте разом 39 мовами", podnaslov="3 безкоштовні поїздки щодня"),
 }
-DRUGI = dict(DE=("Nenne etwas, das in den Koffer kommt.", "Wärmflasche", "Rakete"), EN=("Name something that goes in a suitcase.", "Hot-water bottle", "rocket"))
+# donja kartica: termofor i raketa na jeziku oglasa (Kresimir 29. 12.); raketa je ista riječ kao u build_ep24.py
+RAKETA = {
+    "hr": ("Termofor", "raketa"), "de": ("Wärmflasche", "Rakete"), "az": ("Qrelka", "raket"), "bg": ("Термофор", "ракета"),
+    "bs": ("Termofor", "raketa"), "ca": ("Bossa d'aigua calenta", "coet"), "cs": ("Termofor", "raketa"), "da": ("Varmedunk", "raket"),
+    "de-CH": ("Bettflasche", "Rakete"), "el": ("Θερμοφόρα", "ρουκέτα"), "en": ("Hot-water bottle", "rocket"), "es": ("Bolsa de agua caliente", "cohete"),
+    "es-AR": ("Bolsa de agua caliente", "cohete"), "et": ("Kuumaveepudel", "rakett"), "fi": ("Kuumavesipullo", "raketti"), "fr": ("Bouillotte", "fusée"),
+    "ga": ("Buidéal te", "roicéad"), "hu": ("Melegvizes palack", "rakéta"), "hy": ("Ջեռակ", "հրթիռ"), "is": ("Hitapoki", "eldflaug"),
+    "it": ("Borsa dell'acqua calda", "razzo"), "ka": ("სათბურა", "რაკეტა"), "la": ("Uter aquae calidae", "rocheta"), "lb": ("Bull", "Rakéit"),
+    "lt": ("Guminė šildyklė", "raketa"), "lv": ("Termofors", "raķete"), "mk": ("Термофор", "ракета"), "mt": ("Borża tal-misħun", "rokit"),
+    "nb": ("Varmeflaske", "rakett"), "nl": ("Warmwaterkruik", "raket"), "pl": ("Termofor", "rakieta"), "pt-BR": ("Bolsa de água quente", "foguete"),
+    "pt-PT": ("Saco de água quente", "foguete"), "ro": ("Buiotă", "rachetă"), "ru": ("Грелка", "ракета"), "sk": ("Termofor", "raketa"),
+    "sl": ("Termofor", "raketa"), "sq": ("Termofor", "raketë"), "sr": ("Termofor", "raketa"), "sr-ME": ("Termofor", "raketa"),
+    "sv": ("Värmeflaska", "raket"), "tr": ("Termofor", "roket"), "uk": ("Грілка", "ракета"),
+}
 
 
 def kartice(jezik):
-    T = TEKST[jezik]; dr = "EN" if jezik.startswith("de") else "DE"
+    T = TEKST[jezik]; kod = jezik.split("-")[0].upper()
     return [
-        dict(jezik=jezik.split("-")[0].upper(), pitanje=T["pitanje"], odgovor=T["carape"], vozilo="bus", naziv=T["bus"], km="+49 km", od=1, odg=52),
-        dict(jezik=dr, pitanje=DRUGI[dr][0], odgovor=DRUGI[dr][1], vozilo="rakete", naziv=DRUGI[dr][2], km="+134 km", jak=True, od=10, odg=146),
+        dict(jezik=kod, pitanje=T["pitanje"], odgovor=T["carape"], vozilo="bus", naziv=T["bus"], km="+49 km", od=1, odg=52),
+        dict(jezik=kod, pitanje=T["pitanje"], odgovor=RAKETA[jezik][0], vozilo="rakete", naziv=RAKETA[jezik][1], km="+134 km", jak=True, od=10, odg=146),
     ]
 
 

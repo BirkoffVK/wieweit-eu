@@ -38,7 +38,9 @@ type Props = {
   // dopuna 37-02: boja polja (npr. statistika lige – boja člana koji je polje najčešće osvojio)
   feldFarben?: Record<string, string>;
   fuellen?: boolean; // ispuni okvir (izreže rubove) umjesto da cijela slika stane – za malu kartu iznad pitanja
-  verdeckt?: boolean; // Sprint 60: trasa samo do vlaka (km) – ostatak trase i cilj skriveni do kraja vožnje
+  // 30. 12. 2026 (Kresimir; ukida skrivanje cilja iz Sprinta 60): tijekom vožnje cijela trasa dana blijedo siva sa svim svojim kolodvorima
+  // i ciljem; prijeđeni dio (do km) preko nje u boji kao dosad
+  restGrau?: boolean;
   // 69 (Kresimir 6. 12. 2026): blizak zum za „folgt“ – visina isječka u jedinicama karte, širina po stvarnom obliku okvira
   // (niska široka karta rezultata); vozilo, a kasnije logo partnera, mora se jasno vidjeti
   nah?: number;
@@ -95,7 +97,7 @@ export default function Karte({
   ich,
   karte,
   feldFarben,
-  verdeckt = false,
+  restGrau = false,
   nah,
   hand = false,
   auto = false,
@@ -121,12 +123,12 @@ export default function Karte({
     return () => ro.disconnect();
   }, [kamera, nah]);
   const st = stationMap(netz);
-  // 25. 12. 2026 (Kresimir): kadar uvijek prema CIJELOJ ruti dana (i dok je ostatak trase skriven – crta se i dalje samo do vlaka)
+  // 25. 12. 2026 (Kresimir): kadar uvijek prema CIJELOJ ruti dana (i dok je ostatak trase siv)
   const kadarPunkte = [...dreieck.flat(), ...(strecken ?? []).flatMap((l) => l.pfad), ...(pfad ?? []), ...[...vonIds, ...nachIds].map((id) => stationMap(netz)[id]).filter(Boolean)];
   const kadar = kadarPunkte.length ? routenRahmen(kadarPunkte, px) : null;
-  // Sprint 60: skrivena trasa – samo prijeđeni dio (do položaja vlaka)
+  // tijekom vožnje u boji samo prijeđeni dio (do položaja vlaka), ostatak crta .k-rest
   const schnitt = (p: PfadPunkt[]): PfadPunkt[] => {
-    if (!verdeckt || !p.length) return p;
+    if (!restGrau || !p.length) return p;
     const vor = p.filter((q) => q.km <= km + 0.01);
     return [...vor, { ...vor[vor.length - 1], ...position(p, km), id: "", km }];
   };
@@ -251,7 +253,8 @@ export default function Karte({
   };
   // 2. 12. 2026 (Kresimir): kod bliskog zuma (kamera „folgt“) natpisi manji nego točke i crte – inače su ogromni i odrezani
   const ls = zoom ? 0.42 : s;
-  const beschriften = new Set<string>([...vonIds, ...nachIds, ...naPfadu]);
+  const trasaIds = new Set([...(pfad ?? []), ...(strecken ?? []).flatMap((l) => l.pfad)].map((p) => p.id)); // cijela trasa, i dio koji još nije prijeđen
+  const beschriften = new Set<string>([...vonIds, ...nachIds, ...naPfadu, ...(restGrau ? trasaIds : [])]);
   const links = (o: { x: number; y: number; id: string }) =>
     netz.orte.some((q) => q.id !== o.id && beschriften.has(q.id) && q.x > o.x && q.x - o.x < 90 && Math.abs(q.y - o.y) < 15);
   // 72-02: jedinica karte po px ekrana (preserveAspectRatio meet = manje mjerilo, slice = veće); bez mjere (prerender) stari izračun
@@ -267,14 +270,14 @@ export default function Karte({
   const istHalt = (id: string) => haltSet.has(id) || vonIds.includes(id) || nachIds.includes(id);
   const radius = (o: { id: string }) => {
     const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
-    const r = gew ? 9 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 7.5 : naPfadu.has(o.id) ? 5 : 3.4; // 23. 12.: svi kolodvori trase jednako (prijeđeni puni, budući prazni)
+    const r = gew ? 9 : vonIds.includes(o.id) || nachIds.includes(o.id) ? 7.5 : naPfadu.has(o.id) || (restGrau && trasaIds.has(o.id)) ? 5 : 3.4; // 23. 12.: svi kolodvori trase jednako (prijeđeni puni, budući prazni)
     return proPx != null ? r * proPx : r * s;
   };
   // vozilo i točke manjih mjesta također u px ekrana (69: kod bliskog zuma „nah“ vozilo veće)
   const vozR = (ich ? (zoom && nah ? 22 : 15) : 11) * (proPx ?? s);
   // 23. 12. 2026 (Kresimir: „prolazni kolodvori se ne prikazuju“): od kolodvora trase samo oni na kojima vlak staje – trasa kroz ostale ostaje
-  const trasaIds = new Set([...(pfad ?? []), ...(strecken ?? []).flatMap((l) => l.pfad)].map((p) => p.id)); // cijela trasa, i dio koji se još ne crta
-  const orteSichtbar = netz.orte.filter((o) => !(trasaIds.has(o.id) || naPfadu.has(o.id)) || istHalt(o.id));
+  // 30. 12. 2026: tijekom vožnje (restGrau) svi kolodvori trase; natpis prolaznih samo kad ima mjesta
+  const orteSichtbar = netz.orte.filter((o) => restGrau || !(trasaIds.has(o.id) || naPfadu.has(o.id)) || istHalt(o.id));
   const rub = (o: { id: string }, jak: boolean) => (proPx != null ? (jak ? 2 : 1.2) * proPx : (jak ? 3 : 1.5) * s);
   // 72-02: natpisi koji bi se preklopili se ne crtaju – redom važnosti: Von/Nach/odabrano, prijeđeni kolodvori, ostali na trasi, mala mjesta
   // 73-06: natpis ostaje unutar vidljivog dijela karte (na rubu ide na unutarnju stranu točke), ne leži na kružićima drugih
@@ -445,7 +448,8 @@ export default function Karte({
       {K.seen.map((x) => (
         <path key={x.name} d={x.d} className="k-see" />
       ))}
-      {netz.kanten.map(([a, b]) => (
+      {restGrau && pfad && <path d={linie(pfad)} className="k-rest" style={{ strokeWidth: 5 * lw }} />}
+      {!restGrau && netz.kanten.map(([a, b]) => (
         <line key={a + b} x1={st[a].x} y1={st[a].y} x2={st[b].x} y2={st[b].y} className="k-gleis" style={{ strokeWidth: 3 * lw }} />
       ))}
       {dreieck.map((p, k) => (
@@ -482,7 +486,7 @@ export default function Karte({
         const auf = naPfadu.has(o.id);
         const istVon = vonIds.includes(o.id), istNach = nachIds.includes(o.id);
         const gew = gewaehlt && (gewaehlt.von === o.id || gewaehlt.nach === o.id);
-        const cls = ["k-st", auf ? "auf" : "", auf && erreicht(o.id) ? "erreicht" : "", istVon ? "von" : "", istNach ? "nach" : "", gew ? "gew" : ""].join(" ");
+        const cls = ["k-st", auf ? "auf" : "", auf && erreicht(o.id) ? "erreicht" : "", restGrau && !auf ? "rest" : "", istVon ? "von" : "", istNach ? "nach" : "", gew ? "gew" : ""].join(" ");
         const r = radius(o);
         const p = plaetze.get(o.id);
         return (

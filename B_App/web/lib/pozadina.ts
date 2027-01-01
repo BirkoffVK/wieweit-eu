@@ -3,10 +3,10 @@
 import { useSyncExternalStore } from "react";
 import type { PfadPunkt } from "./typen";
 
-/** ids = kolodvori trase dana redom; km = prijeđeno od polazišta; fertig = vožnja gotova (tek tada se smije vidjeti cijela trasa i cilj);
+/** ids = kolodvori trase dana redom; km = prijeđeno od polazišta;
  *  unterwegs = igrač odgovara na pitanja vožnje (13. 12., Kresimir: mala karta samo tada – nakon vožnje animacija je na glavnoj karti) */
 // Sprint 102: pfad = točke trase (iz mreže dana) – pozadina više nema mrežu karte
-export type PozadinaFahrt = { ids: string[]; pfad?: PfadPunkt[]; km: number; fertig: boolean; unterwegs: boolean } | null;
+export type PozadinaFahrt = { ids: string[]; pfad?: PfadPunkt[]; km: number; unterwegs: boolean } | null;
 
 let FAHRT: PozadinaFahrt = null;
 const SLUSATELJI = new Set<() => void>();
@@ -19,7 +19,7 @@ const pretplata = (f: () => void) => {
 };
 
 export function pozadinaFahrt(f: PozadinaFahrt) {
-  if (f && FAHRT && f.km === FAHRT.km && f.fertig === FAHRT.fertig && f.unterwegs === FAHRT.unterwegs && f.ids === FAHRT.ids && f.pfad === FAHRT.pfad) return;
+  if (f && FAHRT && f.km === FAHRT.km && f.unterwegs === FAHRT.unterwegs && f.ids === FAHRT.ids && f.pfad === FAHRT.pfad) return;
   FAHRT = f;
   javi();
 }

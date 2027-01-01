@@ -59,7 +59,7 @@ export function KartenRahmen(props: {
   // Test 24. 11. 2026 (odluka Kresimira): ista mala karta kao kod pitanja (bez prekidača kamere; Wegweiser crta pozivatelj ispod karte)
   mini?: boolean;
   klasse?: string; // dodatna klasa okvira (npr. bilanz-karte: na mobitelu niža karta)
-  verdeckt?: boolean; // Sprint 60: tijekom vožnje trasa samo do vlaka (cilj na kraju)
+  restGrau?: boolean; // 30. 12. 2026: tijekom vožnje cijela trasa dana sivo, prijeđeni dio u boji (Karte)
   halte?: string[]; // 23. 12. 2026: kolodvori koji se prikazuju (polazište, cilj)
   folge?: { id: string; km: number }[]; // polja duž trase – naziv područja na mjestima zaustavljanja
   nah?: number; // 69: blizak zum za „folgt“ (visina isječka u jedinicama karte, oblik kao okvir) – vozilo / logo partnera vidljivi
@@ -67,15 +67,15 @@ export function KartenRahmen(props: {
   auto?: boolean;
   onHand?: (aktiv: boolean) => void;
 }) {
-  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse, verdeckt, halte, folge, nah, hand, auto, onHand } = props;
+  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse, restGrau, halte, folge, nah, hand, auto, onHand } = props;
   // 106-12: zadnji dostignuti kolodvor (prije kolodvor polja – mogao je biti onaj do kojeg vlak još nije stigao)
   const feldName = folge ? (km: number) => letzteStation(pfad, km).name : undefined;
   return (
     <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
       {/* 56-02 (odluka Kresimira 2. 12. 2026): „cijela trasa“ = kadar zumiran na trasu (kao dnevni trokut), ne cijela Njemačka */}
       <Karte
-        // Sprint 102-04 (Kresimir 23. 12. 2026): od mreže samo trasa dana – tijekom vožnje do vlaka (cilj na kraju), poslije cijela
-        netz={netzAusPfad(verdeckt ? [pfad] : [pfad, ...(strecken ?? []).map((s) => s.pfad)], verdeckt ? km ?? 0 : Infinity)}
+        // Sprint 102-04 (Kresimir 23. 12. 2026): od mreže samo trasa dana; 30. 12.: cijela i tijekom vožnje
+        netz={netzAusPfad([pfad, ...(strecken ?? []).map((s) => s.pfad)])}
         felder={D.felder}
         zustand={zustand}
         pfad={pfad}
@@ -86,7 +86,7 @@ export function KartenRahmen(props: {
         dreieck={(strecken ?? []).map((s) => s.pfad)}
         ich={ich}
         fuellen={mini}
-        verdeckt={verdeckt}
+        restGrau={restGrau}
         halte={halte}
         feldName={feldName}
         nah={nah}

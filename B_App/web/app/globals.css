@@ -142,9 +142,13 @@ button.kachel:hover { border-color: var(--teal); }
 .k-feld.moeglich { stroke: var(--z-moeglich-rand); stroke-dasharray: 5 4; }
 .k-gleis { stroke: var(--k-gleis); stroke-linecap: round; }
 .k-route { fill: none; stroke: var(--k-route); stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+/* 30. 12. 2026: ostatak trase dana tijekom vožnje – blijedo sivo, kolodvori i natpisi prigušeni */
+.k-rest { fill: none; stroke: var(--leise); stroke-linecap: round; stroke-linejoin: round; opacity: 0.4; }
 .k-seg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .k-st circle { fill: var(--k-st-fuell); stroke: var(--k-gleis); }
 .k-st.auf circle { stroke: var(--k-route); }
+.k-st.rest circle { stroke: color-mix(in srgb, var(--leise) 60%, var(--k-st-fuell)); }
+.k-st.rest text { fill: var(--leise); }
 .k-st.erreicht circle { fill: var(--tinte); stroke: var(--tinte); }
 .k-st.von circle { stroke: var(--k-start); }
 .k-st.nach circle { stroke: var(--rot); }

@@ -227,9 +227,9 @@ export default function Partie({
   // Sprint 102-03: mreža dana (koridor rute) umjesto mreže cijele karte – isti kolodvori trase i ista polja
   const netzTag = tagNetz(tag, ST);
   const pfad = useMemo(() => pfadAusIds(netzTag, trasse.ids), [trasse, netzTag]);
-  // 86-03: pozadina (varijanta D) – vožnja dana za malu kartu i krajolik po području; cijela trasa i cilj tek na kraju
+  // 86-03: pozadina (varijanta D) – vožnja dana za malu kartu i krajolik po području
   useEffect(() => {
-    pozadinaFahrt({ ids: trasse.ids, pfad, km: pos, fertig: phase === "ende", unterwegs: phase !== "start" && phase !== "ende" });
+    pozadinaFahrt({ ids: trasse.ids, pfad, km: pos, unterwegs: phase !== "start" && phase !== "ende" });
   }, [trasse, pfad, pos, phase]);
   useEffect(() => () => pozadinaFahrt(null), []);
   const L = pfad[pfad.length - 1].km;
@@ -963,8 +963,8 @@ export default function Partie({
           {/* Sprint 25 (tekst, pravilo 1.7): jedina rečenica pravila */}
           <p className="fk-regel">{t("start.regel")}</p>
           <p className="tag-von">
-            {tx("start.ab", { ort: <BahnhofLink key="o" id={tag.von} name={ST[tag.von].name} /> })}{" "}
-            <Tipp text={t("start.ziel_geheim")} label={t("start.ziel_geheim_label")} />
+            {/* 30. 12. 2026: bez ⓘ „Das Ziel siehst du am Ende“ (start.ziel_geheim) – cijela trasa se vidi tijekom vožnje */}
+            {tx("start.ab", { ort: <BahnhofLink key="o" id={tag.von} name={ST[tag.von].name} /> })}
           </p>
         </section>
         {/* 60-10 (odluka Kresimira 4. 12. 2026): prvi ekran bez karte – samo „Heute ab X“, gumb i vozila */}
@@ -1168,10 +1168,9 @@ export default function Partie({
           kamera={kamera}
           setKamera={setKamera}
           hier={hier}
-          // Sprint 60: cilj je skriven do kraja vožnje – na karti samo prijeđeni km
           // 73-05: oznaka u jednom retku – uz mjesto samo km
           schild={posAnim >= L ? t("fahrt.ziel_erreicht_schild") : kmText(posAnim)}
-          verdeckt={!hinEnde}
+          restGrau
           reichweite={phase === "karte" && i + 1 < fragen.length ? { faktor, ziel: L } : null}
           ich={ich}
         />

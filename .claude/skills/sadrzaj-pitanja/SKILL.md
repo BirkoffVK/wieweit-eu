@@ -44,3 +44,8 @@ Test za nacionalno: bi li Nijemac, Francuz ili Amerikanac dao iste odgovore? Ako
 ## Nakon pisanja
 
 Pregled, dugi rep, čišćenje i prijevod: skill `sadrzaj-odgovori`. Batch i upis: `sadrzaj-baza`.
+
+- **Naziv lige ne ide u tekst pitanja** („Simplon-Länder“, „Simplon bölgesi“): igrač ga ne razumije. Napiši zemlje; ako mjesto nije bitno, izostavi ga. Provjera: traži naziv lige u `frage` i `grenzen` (29. 12. nađeno u 40 pitanja).
+- **Škola** u pitanju znači od 1. razreda osnovne do kraja gimnazije (12 godina). Lektira = sva djela iz nastave materinjeg jezika, domaći **i** strani autori, i dječje knjige, bajke, balade i pjesme. Tekst pitanja ne smije suziti na domaće ako igrač to ne očekuje.
+- **Pjesme:** traži poznatu pjesmu ili pjesmicu koju znaju djeca i odrasli, nikad „koja se uči napamet“. Naslov i prvi stih su isti odgovor (alias).
+- **Srpski i crnogorski** pisati od početka na srpskom, ne prepravljati hrvatski: Srbija i Balkan ekavica, Crna Gora ijekavica, uz srpske riječi (stanica, fudbal, ostrvo, hleb/hljeb, muzika, opština, rasa, pantalone). Provjera i ispravak: `content/izdanja/ed_03/nac/srpski_30_12/ispravi.mjs` (30. 12. ispravljeno 181 od 1.434), za odgovore `odgovori.mjs` u istoj mapi (hrvatski naziv ostaje alias).

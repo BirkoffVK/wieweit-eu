@@ -158,7 +158,7 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
 
   // vožnja: prijeđeni dio do km igrača; kolodvor igrača = zadnji kolodvor trase do tog km
   const km = fahrt?.km ?? 0;
-  const mreza = netzAusPfad([pfad], fahrt?.fertig ? Infinity : km);
+  const mreza = netzAusPfad([pfad]);
   const prijedjeno = pfad ? [...pfad.filter((x) => x.km <= km), position(pfad, km)] : [];
   const linija = (pts: { x: number; y: number }[]) => pts.map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("");
   const kod = pfad ? (pfad.filter((x) => x.km <= km + 0.01).pop() ?? pfad[0]).id : null;
@@ -195,7 +195,7 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
       </div>
       <svg className="pz-mreza" viewBox={`0 0 ${w} ${h}`}>
         {obris}
-        {/* Sprint 102-04 (Kresimir 23. 12. 2026): samo današnja trasa – tijekom vožnje do vlaka, nakon vožnje cijela; bez vožnje samo obris */}
+        {/* Sprint 102-04 (Kresimir 23. 12. 2026): samo današnja trasa, uvijek cijela (30. 12.); bez vožnje samo obris */}
         {mreza.kanten.map(([x, y], i) => {
           const s1 = mreza.orte.find((o) => o.id === x), s2 = mreza.orte.find((o) => o.id === y);
           return s1 && s2 ? <line key={i} x1={s1.x} y1={s1.y} x2={s2.x} y2={s2.y} className="pz-kante" /> : null;
@@ -207,12 +207,11 @@ export default function Pozadina({ mitFahrt = true }: { mitFahrt?: boolean }) {
       {pfad && mitFahrt && fahrt?.unterwegs && (
         <svg className="pz-dan" viewBox={`0 0 ${w} ${h}`}>
           {obris}
+          <path d={linija(pfad)} className="pz-rest" />
           {prijedjeno.length > 1 && <path d={linija(prijedjeno)} className="pz-trasa" />}
-          {pfad
-            .filter((x) => x.km <= km)
-            .map((x) => (
-              <circle key={x.id} cx={x.x} cy={x.y} r={r} className={x.km <= km ? "pz-halt da" : "pz-halt"} />
-            ))}
+          {pfad.map((x) => (
+            <circle key={x.id} cx={x.x} cy={x.y} r={r} className={x.km <= km ? "pz-halt da" : "pz-halt"} />
+          ))}
           {tocka &&
             (anim && prijedjeno.length > 1 ? (
               <circle r={r * 1.5} className="pz-tocka">

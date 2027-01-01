@@ -74,7 +74,8 @@ Preseljeno doslovno iz `B_App/CLAUDE.md` 22. 12. 2026. Noviji datum vrijedi ispr
 
 ## Kadar karte u vožnji (odluka Kresimira 25. 12. 2026)
 - Mjerilo se računa iz **cijele rute dana** (`routenRahmen` u `web/components/Karte.tsx`), na svim kartama (KO, IR, nacionalne) – nikad stalan broj jedinica karte.
-- Vožnja kreće s „Cijela ruta“; linija se crta samo do vlaka, cilj i naziv cilja skriveni do kraja (smjer se smije naslutiti iz kadra).
+- Vožnja kreće s „Cijela ruta“; od 30. 12. 2026 cijela trasa, svi njezini kolodvori i cilj vide se od početka blijedo sivo, a u boji je samo dio do vlaka.
+  Natpis cilja uvijek, natpisi prolaznih kolodvora samo kad ima mjesta.
 - „Kamera prati“ = pola tog kadra oko vlaka. Izbor igrača ostaje i nakon odgovora.
 
 ## Automatsko osvježavanje na novu verziju (Sprint 40, odluka Kresimira 27. 11. 2026)

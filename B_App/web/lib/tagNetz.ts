@@ -34,14 +34,13 @@ export function tagNetz(tag: Tag | undefined, ST: Record<string, Station>): Netz
   return n;
 }
 
-/** Mreža za crtanje: kolodvori trase redom do km (tijekom vožnje – cilj tek na kraju) ili svi, veze između uzastopnih vidljivih. */
-export function netzAusPfad(pfade: (PfadPunkt[] | null | undefined)[], doKm = Infinity): Netz {
+/** Mreža za crtanje: svi kolodvori trase redom i veze između uzastopnih. */
+export function netzAusPfad(pfade: (PfadPunkt[] | null | undefined)[]): Netz {
   const orte = new Map<string, Station>();
   const kanten: [string, string, number][] = [];
   for (const p of pfade) {
     let vor: PfadPunkt | null = null;
     for (const t of p ?? []) {
-      if (t.km > doKm + 1e-6) break;
       if (!orte.has(t.id)) orte.set(t.id, t);
       if (vor) kanten.push([vor.id, t.id, t.km - vor.km]);
       vor = t;

@@ -11,8 +11,9 @@ build igre ih upisuje u `spiel.json` iz baze. Kod ih nikad ne upisuje ručno.
 ## Vožnja dana (Sprint 60, odluke Kresimira 4. 12. 2026)
 
 - **Jedna vožnja dnevno, uvijek jedan smjer, ista za sve igrače:** trasa Von → cilj iz plana dana (`Tag`: `von`, `ziel`, `trasse`, `fragen`).
-- Igrač na početku vidi samo **„Heute ab X“**; **cilj i cijela dionica otkrivaju se tek na kraju vožnje** (karta tijekom vožnje: `Karte` › `verdeckt`
-  crta trasu samo do vlaka, bez obruba mogućih polja). Skrivanje je samo u sučelju – podaci dana u pregledniku sadrže cilj.
+- **Cilj se više ne skriva (odluka Kresimira 30. 12. 2026; ukida skrivanje iz Sprinta 60):** tijekom vožnje karta crta cijelu trasu dana blijedo
+  sivo sa svim njezinim kolodvorima i ciljem (`Karte` › `restGrau`), prijeđeni dio u boji preko nje. Isto na KO, IR i nacionalnoj karti i na maloj
+  karti u pozadini (`Pozadina.tsx`). Bez obruba mogućih polja. Kartica na početku i dalje piše samo „Heute ab X“.
 - **8 pitanja, sva iz Kataloga**; nema lokalnog pitanja ni Rückfahrta (oboje uklonjeno iz koda 4. 12. 2026). Vozila ostaju na glavnom ekranu
   (pozicije za prodaju). Server (`fahrt`) uzima Von i cilj iz dana, ne iz zahtjeva.
 - Nakon Sprinta 61: paketi po 8 pitanja (po jedno iz 8 područja) složeni jednom u bazu, trase dana generirane posebno, raspored od 1. 11. 2026.

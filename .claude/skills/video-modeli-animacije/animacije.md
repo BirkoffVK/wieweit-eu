@@ -3,9 +3,9 @@
 ## Što postoji
 
 ```bash
-cd A_Doku/AB_Art/blender/oglas/kompleti
-grep -nE "^def A[0-9]+" animacije.py                                       # sve funkcije s parametrima
-grep -oE '@sifra\("A[0-9]+' animacije.py | sort -t A -k2 -n | tail -1      # zadnja zauzeta šifra
+L=/c/B_U_26/LKU/A_Tools/blender/AK/gradnja   # izvor animacija od 1.1.2027; u kompleti/ su samo preusmjerenja
+grep -nE "^def A[0-9]+" $L/animacije.py                                     # sve funkcije s parametrima
+grep -oE '@sifra\("A[0-9]+' $L/animacije.py | sort -t A -k2 -n | tail -1      # zadnja zauzeta šifra
 ```
 
 Opis što koja radi: `wie-weit-filmovi-popis-asseta-i-animacija.md`, poglavlje 2. **Iskoristi postojeću s drugim parametrima prije nego što praviš novu**
@@ -22,8 +22,8 @@ Opis što koja radi: `wie-weit-filmovi-popis-asseta-i-animacija.md`, poglavlje 2
 ## Nova animacija
 
 1. Prva slobodna šifra na kraju, bez obzira na temu.
-2. U `animacije.py`: `@sifra("A221")` + `def A221_<ime>(korijen, ..., kadar, trajanje=…, jacina=…)`; vraća završni kadar. Radi na sva tri lika jer mjere čita
-   s lika, ne iz brojki. Pomoćno bez pokreta ide u `alati.py`.
+2. U `$L/animacije.py` (LKU, ne u `kompleti/`): `@sifra("A221")` + `def A221_<ime>(korijen, ..., kadar, trajanje=…, jacina=…)`; vraća završni kadar. Radi na sva tri lika jer mjere čita
+   s lika, ne iz brojki. Pomoćno bez pokreta ide u `$L/alati.py`.
 3. Isti dan: redak u `KATALOG_ANIMACIJA.md` (stanje izrade i popis), u popis asseta i u `V-00-Pregled.md` poglavlje 7.
 4. `provjeri_katalog.py` → U REDU, zatim `izvoz_sifri.py` (isti ključ za Unity).
 

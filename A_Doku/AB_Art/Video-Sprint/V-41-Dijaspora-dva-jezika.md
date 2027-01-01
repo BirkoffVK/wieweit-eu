@@ -74,6 +74,7 @@ Wie = `FL100`, Weit = `FL127`, Little Q = `FL107`.
 
 - **Vrijedi (Kresimir 22. 12.: drugo pitanje za ovaj oglas):** „Navedi nešto što ide u kofer.“ / „Nenne etwas, das in den Koffer kommt.“ Wie: **Čarape**, autobus +49 km; Weit: **Ajvar**, raketa +134 km. Napisao Claude, Kresimir odobrio. U drugim jezicima rijedak odgovor je domaća stvar te zemlje, ne prijevod ajvara.
 - **Promijenjeno 22. 12. 2026. (Kresimir, nakon Geminijeva pregleda):** odgovor na donjoj kartici uvijek je na jeziku te kartice: njemački „Wärmflasche“, a u oglasima `de` i `de-CH` engleski „Hot-water bottle“. „Ajvar“ i domaće stvari po zemlji više se ne prikazuju.
+- **Promijenjeno 29. 12. 2026. (Kresimir):** u svim jezicima obje su kartice na jeziku oglasa: „Čarape“ i „Termofor“ (npr. pl „Skarpetki“ i „Termofor“). Njemačke i engleske donje kartice više nema. Riječi: `RAKETA` u `build_ep41.py`; stara 43 videa: `Video-MPEG-proba/Arhiva/E41-Oglas-41_njemacka-kartica_2026-12-22/`. Za provjeru izvornih govornika: ka, mt, lb, la.
 - Zamijenjeno pitanje (izdanje 03, `02.03.01`): „Navedi europski glavni grad.“ / „Nenne eine europäische Hauptstadt.“
 - **Wie: Berlin** (najčešći odgovor, jednako se piše na oba jezika): `🚌 +49 km · Srednje`. Pariz je u bazi rjeđi (vlak, +67 km), pa nije dobar primjer čestog odgovora.
 - **Weit: Valletta** (u bazi raketa, jednako na oba jezika; zamjena: Vaduz): `🚀 +134 km · Raketa!`.

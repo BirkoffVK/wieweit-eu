@@ -16,7 +16,8 @@ sys.path.insert(0, r"C:/B_U_26/wieweit-eu/A_Doku/AB_Art/blender/oglas/kompleti/"
 import ep_alati as EA
 from ep_alati import AN, lik3_lice, s
 EA.OUT = r"C:/B_U_26/wieweit-eu/A_Doku/AB_Art/Video -2 krug/_rad/blender/"
-scn, KRAJ = EA.pocetak(18.5)
+BRZE = 30                                                                 # 29. 12. (Kresimir): hod po kamen bio je usporen (2,5 s za 1 m); dvaput brži, sve iza njega i autobus 30 sličica ranije
+scn, KRAJ = EA.pocetak(18.5 - BRZE / 24.0)
 INFO = lambda *a: print("EP27", *a)
 O = EA.O
 X0 = 14.0
@@ -39,8 +40,9 @@ LOPTA = EA.kugla("EP27_Lopta", R_L, (0, 0, 0), (0.9, 0.12, 0.1), hrap=0.35)
 CES = EA.kugla("EP27_Ceser", 0.06, EA.tlo(X0 + 0.75, -1.25) + Vector((0, 0, 0.06)), (0.4, 0.25, 0.12), skala=(1, 1, 1.4))   # 21. 12. (Gemini 2): češer ispred cure (prema kameri) - ne okreće leđa dok ga diže
 
 # ---------------- autobus: dolazi iz dubine (-x) i prođe (8 m/s) ----------------
-BUS = O["Autobus"]; KOT = [o for o in O if o.name.startswith("AB_Kotac")]; r_kot = 0.17 * BUS.scale.x
-K_DODIR = s(14.0); V = 8.0 / AN._fps(); X_DOD = X0 - 3.87
+BUS = O["Autobus"]; BUS.location.z += Z0 + 0.004                          # 29. 12.: čista scena ima jednu plohu na visini pločnika (Z0), pa i autobus vozi po njoj
+KOT = [o for o in O if o.name.startswith("AB_Kotac")]; r_kot = 0.17 * BUS.scale.x
+K_DODIR = s(14.0) - BRZE; V = 8.0 / AN._fps(); X_DOD = X0 - 3.87
 x_bus = lambda f: X_DOD + V * (f - K_DODIR)
 for f in range(1, KRAJ + 1, 2):
     BUS.location.x = x_bus(f); BUS.keyframe_insert("location", index=0, frame=f)
@@ -56,7 +58,7 @@ bus = lambda: BUS.matrix_world.translation + Vector((0, 0, 1.5))
 K = {}
 # 903 baci loptu - zapne
 K_B = s(1.0)                                                              # 21. 12.: drži loptu objema rukama, pa baci
-AN.A146_nosi_predmet(L903, LOPTA, 1, K_B)
+AN.A146_nosi_predmet(L903, LOPTA, 1, K_B, gore=0.05)                      # 29. 12.: lopta je bila 4 cm ispod poda
 scn.frame_set(K_B); AN._osvjezi(); P_B = LOPTA.location.copy()
 fo, fp_, k = AN.A182_baci(L903, LOPTA, na_grani(), K_B, trajanje=0.9, odskok=0.0, kotrljanje=0.0)
 AN._sake_mirno(L903, k); AN._postavi_stanje(L903, L="prazno", R="prazno"); L903.pop("drzi", None)
@@ -92,7 +94,8 @@ k, fali = AN.A179_posegni(L104, na_grani(), kp + 3, trajanje=1.5); INFO("fali cm
 k = AN.A13_razocaranje(L104, max(k, kp + AN._kadrovi(1.8)) + 2, trajanje=1.2); K["104_razoc"] = k
 # pokušaj 2 - češer
 k = AN.A20_okreni_se(L104, CES.location, k + 2, trajanje=0.6)
-k = AN.A02_hoda(L104, [L104.matrix_world.translation.copy(), CES.location - (CES.location - L104.matrix_world.translation).normalized() * 0.32], k + 1, brzina=1.0)
+cilj = CES.location - (CES.location - L104.matrix_world.translation).normalized() * 0.32; cilj.z = Z0      # 29. 12.: na tlo, ne na visinu kamena
+k = AN.A02_hoda(L104, [L104.matrix_world.translation.copy(), cilj], k + 1, brzina=2.0)
 k = AN.A20_okreni_se(L104, CES.location, k + 1, trajanje=0.3)
 k = AN.A147_podigni_predmet(L104, CES, k + 1, trajanje=1.0); K["ceser"] = k
 k = AN.A20_okreni_se(L104, na_grani(), k + 1, trajanje=0.5)
@@ -108,7 +111,7 @@ i = 1
 while i < 200:
     tt = i / AN._fps(); pc = P0 + v0 * tt + 0.5 * g * tt * tt
     if tt > t1:
-        zt = EA.tlo(pc.x, pc.y).z + 0.06
+        zt = max(Z0, EA.tlo(pc.x, pc.y).z) + 0.06
         if pc.z <= zt: pc.z = zt; CES.location = pc; CES.keyframe_insert("location", frame=fo + i); break
     CES.location = pc; CES.keyframe_insert("location", frame=fo + i); i += 1
 K["kamen_pao"] = fo + i; k = max(k, fo + i)
